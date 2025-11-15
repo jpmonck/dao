@@ -20,6 +20,13 @@ interface Message {
   timestamp: Date;
 }
 
+declare global {
+  interface Window {
+    webkitSpeechRecognition: any;
+    SpeechRecognition: any;
+  }
+}
+
 export function ConversationInterface({ userId, userLevel }: ConversationInterfaceProps) {
   const [speakingStyle, setSpeakingStyle] = useState<string>("casual");
   const [isRecording, setIsRecording] = useState(false);
@@ -33,12 +40,9 @@ export function ConversationInterface({ userId, userLevel }: ConversationInterfa
     },
   ]);
   const [sessionId, setSessionId] = useState<string | null>(null);
-  const [audioLevel, setAudioLevel] = useState(0);
+  const [interimTranscript, setInterimTranscript] = useState("");
 
-  const mediaRecorderRef = useRef<MediaRecorder | null>(null);
-  const audioChunksRef = useRef<Blob[]>([]);
-  const audioContextRef = useRef<AudioContext | null>(null);
-  const analyserRef = useRef<AnalyserNode | null>(null);
+  const recognitionRef = useRef<any>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   // Auto-scroll to latest message
@@ -46,85 +50,104 @@ export function ConversationInterface({ userId, userLevel }: ConversationInterfa
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages]);
 
-  // Initialize audio visualization
-  const setupAudioVisualization = async (stream: MediaStream) => {
-    audioContextRef.current = new AudioContext();
-    analyserRef.current = audioContextRef.current.createAnalyser();
-    const source = audioContextRef.current.createMediaStreamSource(stream);
-    source.connect(analyserRef.current);
-    analyserRef.current.fftSize = 256;
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      
+      if (!SpeechRecognition) {
+        console.error("[v0] Web Speech API not supported in this browser");
+        return;
+      }
 
-    const dataArray = new Uint8Array(analyserRef.current.frequencyBinCount);
-    
-    const updateLevel = () => {
-      if (analyserRef.current && isRecording) {
-        analyserRef.current.getByteFrequencyData(dataArray);
-        const average = dataArray.reduce((a, b) => a + b) / dataArray.length;
-        setAudioLevel(average / 255);
-        requestAnimationFrame(updateLevel);
+      recognitionRef.current = new SpeechRecognition();
+      recognitionRef.current.continuous = true;
+      recognitionRef.current.interimResults = true;
+      recognitionRef.current.lang = 'zh-CN'; // Mandarin Chinese
+
+      recognitionRef.current.onresult = (event: any) => {
+        let interim = '';
+        let final = '';
+
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          const transcript = event.results[i][0].transcript;
+          if (event.results[i].isFinal) {
+            final += transcript;
+          } else {
+            interim += transcript;
+          }
+        }
+
+        if (interim) {
+          setInterimTranscript(interim);
+        }
+
+        if (final) {
+          setInterimTranscript('');
+          processTranscript(final);
+        }
+      };
+
+      recognitionRef.current.onerror = (event: any) => {
+        console.error("[v0] Speech recognition error:", event.error);
+        if (event.error === 'no-speech') {
+          // User stopped speaking, this is normal
+          return;
+        }
+        setIsRecording(false);
+        alert(`Speech recognition error: ${event.error}`);
+      };
+
+      recognitionRef.current.onend = () => {
+        if (isRecording) {
+          // Restart if still supposed to be recording
+          try {
+            recognitionRef.current.start();
+          } catch (error) {
+            console.error("[v0] Error restarting recognition:", error);
+          }
+        }
+      };
+    }
+
+    return () => {
+      if (recognitionRef.current) {
+        recognitionRef.current.stop();
       }
     };
-    updateLevel();
-  };
+  }, []);
 
   const startRecording = async () => {
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      
-      mediaRecorderRef.current = new MediaRecorder(stream);
-      audioChunksRef.current = [];
+      if (!recognitionRef.current) {
+        alert("Speech recognition not supported in this browser. Please use Chrome, Edge, or Safari.");
+        return;
+      }
 
-      mediaRecorderRef.current.ondataavailable = (event) => {
-        audioChunksRef.current.push(event.data);
-      };
-
-      mediaRecorderRef.current.onstop = async () => {
-        const audioBlob = new Blob(audioChunksRef.current, { type: 'audio/webm' });
-        await processAudio(audioBlob);
-        stream.getTracks().forEach(track => track.stop());
-      };
-
-      mediaRecorderRef.current.start();
+      recognitionRef.current.start();
       setIsRecording(true);
-      
-      await setupAudioVisualization(stream);
     } catch (error) {
       console.error("[v0] Error starting recording:", error);
-      alert("Could not access microphone. Please check permissions.");
+      alert("Could not start speech recognition. Please check permissions.");
     }
   };
 
   const stopRecording = () => {
-    if (mediaRecorderRef.current && isRecording) {
-      mediaRecorderRef.current.stop();
+    if (recognitionRef.current && isRecording) {
+      recognitionRef.current.stop();
       setIsRecording(false);
-      setAudioLevel(0);
-      
-      if (audioContextRef.current) {
-        audioContextRef.current.close();
-      }
+      setInterimTranscript('');
     }
   };
 
-  const processAudio = async (audioBlob: Blob) => {
+  const processTranscript = async (transcript: string) => {
+    if (!transcript.trim()) return;
+
     setIsProcessing(true);
 
     try {
-      // Convert audio to base64 for API
-      const reader = new FileReader();
-      reader.readAsDataURL(audioBlob);
-      
-      await new Promise((resolve) => {
-        reader.onloadend = resolve;
-      });
-
-      const audioData = reader.result as string;
-
-      // TODO: Send to pronunciation analysis API
-      // For now, simulate transcription
       const userMessage: Message = {
         role: "user",
-        content: "[Recorded audio - transcription coming soon]",
+        content: transcript,
         timestamp: new Date(),
       };
       setMessages(prev => [...prev, userMessage]);
@@ -134,7 +157,7 @@ export function ConversationInterface({ userId, userLevel }: ConversationInterfa
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          message: userMessage.content,
+          message: transcript,
           context: {
             userLevel,
             speakingStyle,
@@ -156,7 +179,7 @@ export function ConversationInterface({ userId, userLevel }: ConversationInterfa
       }
 
     } catch (error) {
-      console.error("[v0] Error processing audio:", error);
+      console.error("[v0] Error processing transcript:", error);
     } finally {
       setIsProcessing(false);
     }
@@ -270,6 +293,16 @@ export function ConversationInterface({ userId, userLevel }: ConversationInterfa
                   </div>
                 </div>
               ))}
+              {interimTranscript && (
+                <div className="flex justify-end">
+                  <div className="max-w-[80%] rounded-lg border-2 border-blue-400 bg-blue-50 p-4">
+                    <div className="mb-1 font-medium text-blue-900">
+                      {interimTranscript}
+                    </div>
+                    <div className="text-xs text-blue-600">Speaking...</div>
+                  </div>
+                </div>
+              )}
               <div ref={messagesEndRef} />
             </div>
           </CardContent>
@@ -279,13 +312,10 @@ export function ConversationInterface({ userId, userLevel }: ConversationInterfa
         <Card>
           <CardContent className="pt-6">
             <div className="flex flex-col items-center gap-4">
-              {/* Audio Level Visualizer */}
               {isRecording && (
-                <div className="h-2 w-full overflow-hidden rounded-full bg-slate-200">
-                  <div
-                    className="h-full bg-blue-600 transition-all duration-100"
-                    style={{ width: `${audioLevel * 100}%` }}
-                  />
+                <div className="flex items-center gap-2 text-sm text-red-600">
+                  <div className="h-3 w-3 animate-pulse rounded-full bg-red-600" />
+                  Listening...
                 </div>
               )}
 
@@ -307,7 +337,7 @@ export function ConversationInterface({ userId, userLevel }: ConversationInterfa
 
               <p className="text-center text-sm text-slate-600">
                 {isRecording
-                  ? "Recording... Click to stop"
+                  ? "Speak in Mandarin... Click to stop"
                   : isProcessing
                   ? "Processing your speech..."
                   : "Click to start speaking"}
@@ -347,6 +377,7 @@ export function ConversationInterface({ userId, userLevel }: ConversationInterfa
               <li>• Try to mimic the AI's pronunciation patterns</li>
               <li>• Practice regularly for best results</li>
               <li>• Don't worry about mistakes - they're part of learning!</li>
+              <li>• Works best in Chrome, Edge, or Safari browsers</li>
             </ul>
           </CardContent>
         </Card>
