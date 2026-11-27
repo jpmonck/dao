@@ -39,6 +39,14 @@ export default async function HskUnitPage({
   const words = getWordsForUnit(unitId);
   const grammar = getGrammarForUnit(unitId);
   const bandLabel = BAND_LABELS[unit.band as HskBand];
+  const unitTones = Array.from(
+    new Set(
+      words
+        .flatMap((word) => word.tones)
+        .filter((tone): tone is 1 | 2 | 3 | 4 => tone >= 1 && tone <= 4),
+    ),
+  ).sort();
+  const toneFocus = unitTones.length > 0 ? unitTones.join(",") : "1,2,3,4";
 
   return (
     <main className="min-h-screen bg-background text-foreground">
@@ -213,6 +221,48 @@ export default async function HskUnitPage({
               No grammar points have been recorded for this unit yet.
             </p>
           )}
+        </section>
+
+        <section
+          aria-labelledby="practice-heading"
+          className="mt-10 border-t border-border pt-8"
+        >
+          <h2 id="practice-heading" className="text-xl font-semibold">
+            Practice this unit
+          </h2>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Drills stay inside {bandLabel} vocabulary, and the tone drill is
+            aimed at the tones that actually appear in these words.
+          </p>
+          <div className="mt-4 grid gap-2 sm:grid-cols-3">
+            <Link
+              href={`/drills/tone?focus=${toneFocus}`}
+              className="rounded-lg border border-border bg-card p-4 transition-colors hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            >
+              <span className="block text-sm font-medium">Tone drill</span>
+              <span className="mt-1 block text-xs text-muted-foreground">
+                Tones {unitTones.join(", ")} — hear the difference and label it.
+              </span>
+            </Link>
+            <Link
+              href={`/drills/grammar?band=${unit.band}`}
+              className="rounded-lg border border-border bg-card p-4 transition-colors hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            >
+              <span className="block text-sm font-medium">Sentence building</span>
+              <span className="mt-1 block text-xs text-muted-foreground">
+                Put {bandLabel} sentences back in order.
+              </span>
+            </Link>
+            <Link
+              href={`/drills/listening?band=${unit.band}`}
+              className="rounded-lg border border-border bg-card p-4 transition-colors hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            >
+              <span className="block text-sm font-medium">Listening</span>
+              <span className="mt-1 block text-xs text-muted-foreground">
+                Understand lines from {bandLabel} dialogues.
+              </span>
+            </Link>
+          </div>
         </section>
 
         <nav

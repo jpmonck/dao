@@ -79,24 +79,29 @@ export default async function ReviewPage() {
       <Shell>
         <Card>
           <CardHeader>
-            <h2 className="text-lg font-semibold">Review is not connected yet</h2>
+            <h2 className="text-lg font-semibold">Scheduled review is not available here yet</h2>
           </CardHeader>
           <CardContent className="space-y-3 text-sm leading-relaxed">
             <p>
-              Add{" "}
-              <code className="rounded bg-secondary px-1 py-0.5 text-xs">
-                NEXT_PUBLIC_SUPABASE_URL
-              </code>{" "}
-              and{" "}
-              <code className="rounded bg-secondary px-1 py-0.5 text-xs">
-                NEXT_PUBLIC_SUPABASE_ANON_KEY
-              </code>{" "}
-              to your environment to load the review queue.
+              Spaced review keeps its schedule in an account, and this deployment
+              does not have that database connected. Nothing is lost: the
+              account-free drills below still record evidence in this browser
+              and feed the daily plan.
             </p>
-            <p className="text-muted-foreground">
-              No data has been changed. Once both variables are set, reload this
-              page.
-            </p>
+            <div className="flex flex-wrap gap-2 pt-1">
+              <Link href="/drills/tone" className="rounded-lg bg-primary px-3 py-1.5 font-medium text-primary-foreground">
+                Tone drill
+              </Link>
+              <Link href="/drills/grammar" className="rounded-lg border border-border px-3 py-1.5 font-medium">
+                Sentence building
+              </Link>
+              <Link href="/drills/listening" className="rounded-lg border border-border px-3 py-1.5 font-medium">
+                Listening
+              </Link>
+              <Link href="/placement" className="rounded-lg border border-border px-3 py-1.5 font-medium">
+                Placement
+              </Link>
+            </div>
           </CardContent>
         </Card>
       </Shell>

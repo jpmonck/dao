@@ -1,16 +1,29 @@
-import { redirect } from 'next/navigation';
+import { LocalProgress } from "@/components/progress/LocalProgress";
 import { createClient } from "@/lib/supabase/server";
 import { MainNav } from "@/components/layout/main-nav";
 import { AchievementSystem } from "@/components/game/AchievementSystem";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Trophy, TrendingUp, Calendar, Target } from 'lucide-react';
 
+function supabaseConfigured(): boolean {
+  return Boolean(
+    process.env.NEXT_PUBLIC_SUPABASE_URL &&
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
+  );
+}
+
 export default async function ProgressPage() {
+  // Progress is not a members-only room. Without an account the page shows
+  // this browser's own evidence; signed-in learners keep the full dashboard.
+  if (!supabaseConfigured()) {
+    return <LocalProgress />;
+  }
+
   const supabase = await createClient();
 
   const { data, error } = await supabase.auth.getUser();
   if (error || !data?.user) {
-    redirect("/auth/login");
+    return <LocalProgress />;
   }
 
   // Fetch user progress data

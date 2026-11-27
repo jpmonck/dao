@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { PlacementBanner } from "@/components/placement/PlacementBanner";
 import { getSpineStats } from "@/lib/content/load";
 import { cn } from "@/lib/utils";
 
@@ -57,6 +58,8 @@ export default function HskOverviewPage() {
             the grammar and listening practice needed to use it.
           </p>
         </header>
+
+        <PlacementBanner />
 
         <section aria-labelledby="spine-totals" className="mt-8">
           <h2 id="spine-totals" className="sr-only">
@@ -150,23 +153,6 @@ export default function HskOverviewPage() {
                         </dd>
                       </div>
                     </dl>
-
-                    <div className="mt-4">
-                      <div className="flex items-baseline justify-between gap-2">
-                        <span className="text-xs font-medium">Progress</span>
-                        <span className="text-xs text-muted-foreground">
-                          Not tracked yet
-                        </span>
-                      </div>
-                      <div
-                        aria-hidden="true"
-                        className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-secondary"
-                      />
-                      <p className="mt-1.5 text-xs leading-snug text-muted-foreground">
-                        Unit completion is not recorded yet, so no progress is
-                        shown.
-                      </p>
-                    </div>
 
                     <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
                       <span className="text-xs tabular-nums text-muted-foreground">

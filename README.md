@@ -37,6 +37,11 @@ is comprehensible input rather than decoration.
 - Browser pitch studio: microphone → F0 contour → semitone normalization → DTW
   against tone templates, with a coach that names the geometric defect.
 
+**Browsing.** Every one of the 10,940 words is browsable by band at
+`/vocabulary`, with search across hanzi, marked pinyin, numeric pinyin and
+English. `/progress` shows the evidence this browser has collected — placement,
+per-tone accuracy, drill totals and recent answers — without an account.
+
 **Planning.** A rule-based planner turns due reviews, tone weaknesses, the next
 unit and your available minutes into a small plan where every block says why it
 is there. Drill and placement evidence lives in this browser and feeds the
@@ -50,9 +55,10 @@ cp .env.example .env.local   # fill in Supabase; Azure is optional
 pnpm dev
 ```
 
-No account is needed to use `/hsk`, `/drills`, `/pronounce` or `/placement`.
-The dashboard and saved progress use Supabase; without it those routes redirect
-to login and the public content still works.
+No account is needed to use `/hsk`, `/drills`, `/pronounce`, `/placement`,
+`/vocabulary` or `/progress`. The dashboard and account-backed spaced review use
+Supabase; without it `/dashboard` asks you to sign in, `/review` explains what is
+unavailable, and the public content keeps working.
 
 Content is already generated into `content/generated/`. To rebuild it from the
 vendor sources:
@@ -67,7 +73,7 @@ pnpm content:dialogues
 
 ```bash
 pnpm typecheck          # tsc --noEmit
-pnpm test               # 133 node:test cases
+pnpm test               # 139 node:test cases
 pnpm content:verify     # spine integrity, pinyin/tone gates, provenance
 pnpm content:dialogues  # zero unintroduced words, A/B parity, syllable counts
 pnpm build              # production build
