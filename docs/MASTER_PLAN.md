@@ -412,11 +412,13 @@ Shipped, all typechecked, 116 tests green:
 - **Browser pitch studio.** Web Audio + autocorrelation F0, semitone normalization, DTW against tone templates, geometric coach explanations. No server tokens required.
 - **Placement test.** Seeded ladder with same/adjacent-band distractors; ≥70% to place, stop at <50%; returns the first unit per band.
 - **Navigation + dashboard shortcuts** for Drills, Speaking, Placement and Tutors.
+- **Closed adaptive loop, no account.** Tone and listening attempts are logged in this browser, reduced to per-tone accuracy, surfaced as "your tone evidence" on `/drills`, and fed to the planner, which adds a focused repair block (`/drills/tone?focus=3`) when a tone has both enough evidence and a real miss rate. Placement results travel the same way and set the band Today plans from.
 
 Deliberately deferred:
 
 - Persisting a placement result into profile/progress and seeding review cards from it.
 - Calibrating DTW thresholds (`MATCH_DISTANCE = 0.8`, `CLOSE_DISTANCE = 1.6`) against human ratings.
 - Pre-generating the audio pack; the budget is known, the spend is not yet made.
+
 
 

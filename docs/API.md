@@ -488,6 +488,7 @@ Query:
 | `seed` | integer | `1` | Same seed → same set. |
 | `band` | integer 1–7 | all bands | Restrict items to one band. |
 | `syllables` | `1` or `2` | all | `2` draws tone-*sequence* contrasts from two-syllable words. |
+| `focus` | tones, e.g. `3` or `2,3` | none | Only prompts whose pattern contains one of these tones. Used by the planner's weakness repair. |
 
 Each trial groups items with the same syllable structure that differ only in
 their tone pattern. With `syllables=2` the labels are surface tones: 3–3 sandhi
@@ -526,7 +527,9 @@ Trials carry 2–4 options; graders read `correctIndex`. A trial's `tones` array
 has one entry per syllable, and `formatTonePattern` renders it as `2–3` for the
 UI. Cached for an hour at the edge (`s-maxage=3600`,
 `stale-while-revalidate=86400`). A non-integer or out-of-range `count`, `seed`,
-`band` or `syllables` is a `400`; it is never silently clamped.
+`band`, `syllables` or `focus` is a `400`; it is never silently clamped. A
+`focus` that no bucket can satisfy yields an empty `trials` array rather than
+ignoring the filter.
 
 ## GET /api/drills/grammar
 

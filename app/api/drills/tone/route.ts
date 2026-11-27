@@ -79,6 +79,16 @@ export function GET(request: NextRequest): NextResponse {
     syllables = parsed as 1 | 2;
   }
 
+  let focus: number[] | undefined;
+  if (params.has("focus")) {
+    const raw = params.get("focus") ?? "";
+    const parts = raw.split(",").map((part) => part.trim());
+    if (parts.length === 0 || parts.some((part) => !/^[1-4]$/.test(part))) {
+      return badRequest("focus must be a comma-separated list of tones 1-4");
+    }
+    focus = Array.from(new Set(parts.map((part) => Number(part))));
+  }
+
   const bandRaw = params.get("band");
   let bands: number[] | undefined;
   if (bandRaw !== null) {
@@ -90,7 +100,7 @@ export function GET(request: NextRequest): NextResponse {
   }
 
   const index = buildMinimalPairIndex();
-  const trials = pickTrials({ index, count, seed, bands, syllables });
+  const trials = pickTrials({ index, count, seed, bands, syllables, focus });
   const stats = getMinimalPairStats(index);
 
   return NextResponse.json(

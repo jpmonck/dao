@@ -8,6 +8,7 @@ import {
   type ListeningItem,
   type ListeningKind,
 } from "@/lib/drills/listening-grade";
+import { recordPracticeAttempt } from "@/lib/drills/local-log";
 import { cn } from "@/lib/utils";
 
 type VoiceState = "pending" | "ready" | "missing";
@@ -147,6 +148,12 @@ export function ListeningDrill({
     (index: number) => {
       if (!current || chosenIndex !== null) return;
       const correct = gradeListening(current, index);
+      recordPracticeAttempt({
+        at: new Date().toISOString(),
+        kind: "listening",
+        band,
+        correct,
+      });
       setChosenIndex(index);
       setResults((previous) => [...previous, correct]);
       setAnnouncement(
@@ -155,7 +162,7 @@ export function ListeningDrill({
           : `Not quite. The line was ${current.hanzi}, ${current.pinyin}. ${current.en} Press Enter to continue.`,
       );
     },
-    [chosenIndex, current],
+    [band, chosenIndex, current],
   );
 
   const advance = useCallback(() => {

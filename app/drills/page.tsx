@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 import { exampleCoverage } from "@/lib/drills/grammar";
+import { WeaknessSummary } from "@/components/drills/WeaknessSummary";
 import { listeningCoverage } from "@/lib/drills/listening";
 import { buildMinimalPairIndex, getMinimalPairStats } from "@/lib/drills/minimal-pairs";
 
@@ -96,6 +97,8 @@ export default function DrillsPage() {
           </Link>
         </section>
       </div>
+
+      <WeaknessSummary />
 
       <h2 className="mt-10 text-sm font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">
         Coverage by band

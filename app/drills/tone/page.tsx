@@ -5,6 +5,7 @@ import {
   buildMinimalPairIndex,
   getMinimalPairStats,
   pickTrials,
+  toneName,
 } from "@/lib/drills/minimal-pairs";
 
 const TRIAL_COUNT = 10;
@@ -30,14 +31,28 @@ function parseSyllables(raw: string | undefined): 1 | 2 {
   return raw === "2" ? 2 : 1;
 }
 
+function parseFocus(raw: string | undefined): number[] {
+  if (!raw) return [];
+  return Array.from(
+    new Set(
+      raw
+        .split(",")
+        .map((part) => part.trim())
+        .filter((part) => /^[1-4]$/.test(part))
+        .map(Number),
+    ),
+  );
+}
+
 export default async function ToneDrillPage({
   searchParams,
 }: {
-  searchParams: Promise<{ band?: string; syllables?: string }>;
+  searchParams: Promise<{ band?: string; syllables?: string; focus?: string }>;
 }) {
-  const { band: bandParam, syllables: syllablesParam } = await searchParams;
+  const { band: bandParam, syllables: syllablesParam, focus: focusParam } = await searchParams;
   const band = parseBand(bandParam);
   const syllables = parseSyllables(syllablesParam);
+  const focus = parseFocus(focusParam);
 
   const index = buildMinimalPairIndex();
   const seed = band * 7919 + 1 + (syllables === 2 ? 104_729 : 0);
@@ -47,6 +62,7 @@ export default async function ToneDrillPage({
     bands: [band],
     seed,
     syllables,
+    focus,
   });
   const stats = getMinimalPairStats(index);
   const bandStats = stats.byBand[String(band)];
@@ -93,7 +109,9 @@ export default async function ToneDrillPage({
               return (
                 <li key={entry}>
                   <Link
-                    href={`/drills/tone?band=${entry}&syllables=${syllables}`}
+                    href={`/drills/tone?band=${entry}&syllables=${syllables}${
+                      focus.length > 0 ? `&focus=${focus.join(",")}` : ""
+                    }`}
                     aria-current={active ? "page" : undefined}
                     className={
                       active
@@ -114,7 +132,9 @@ export default async function ToneDrillPage({
             {([1, 2] as const).map((size) => (
               <li key={size}>
                 <Link
-                  href={`/drills/tone?band=${band}&syllables=${size}`}
+                  href={`/drills/tone?band=${band}&syllables=${size}${
+                    focus.length > 0 ? `&focus=${focus.join(",")}` : ""
+                  }`}
                   aria-current={size === syllables ? "page" : undefined}
                   className={
                     size === syllables
@@ -128,6 +148,13 @@ export default async function ToneDrillPage({
             ))}
           </ul>
         </nav>
+
+        {focus.length > 0 ? (
+          <p className="mt-3 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:border-amber-900/60 dark:bg-amber-950/40 dark:text-amber-200">
+            Focus set by your plan: {focus.map((tone) => toneName(tone)).join(" and ")}.
+            New sets will bias toward those tones.
+          </p>
+        ) : null}
 
         <p className="mt-3 text-xs text-muted-foreground">
           {sizeStats?.buckets ?? 0} playable{" "}
@@ -149,6 +176,7 @@ export default async function ToneDrillPage({
             count={TRIAL_COUNT}
             initialSeed={seed}
             syllables={syllables}
+            focus={focus}
           />
         </section>
       </div>

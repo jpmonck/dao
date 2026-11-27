@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 
 import type { HskBand } from "@/content/schema";
+import { readPracticeLog, weakTones } from "@/lib/drills/local-log";
 import { readStoredPlacement } from "@/lib/placement/local";
 import { composePlan } from "@/lib/planner/compose";
 import { PlanList } from "@/components/planner/PlanList";
@@ -39,10 +40,12 @@ export function TodayPlan({
   nextUnitByBand,
 }: TodayPlanProps) {
   const [band, setBand] = useState<HskBand>(defaultBand);
+  const [weak, setWeak] = useState<Array<1 | 2 | 3 | 4>>([]);
 
   useEffect(() => {
     const placement = readStoredPlacement();
     if (placement) setBand(placement.band);
+    setWeak(weakTones(readPracticeLog()));
   }, []);
 
   const plan = useMemo(
@@ -54,8 +57,9 @@ export function TodayPlan({
         dueCount,
         minutesAvailable,
         completedUnitCount,
+        weakTones: weak,
       }),
-    [band, completedUnitCount, dueCount, minutesAvailable, nextUnitByBand],
+    [band, completedUnitCount, dueCount, minutesAvailable, nextUnitByBand, weak],
   );
 
   return <PlanList plan={plan} />;

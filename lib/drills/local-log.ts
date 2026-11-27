@@ -1,0 +1,168 @@
+/**
+ * Local practice log.
+ *
+ * Drills are account-free, so their evidence lives in this browser. The log is
+ * deliberately small and boring: one row per answered item, capped, validated
+ * on read. Its only consumer is the planner, which needs to know which tones
+ * the learner keeps missing.
+ */
+
+export const PRACTICE_LOG_KEY = "dao.practice.v1";
+const MAX_ENTRIES = 500;
+/** A tone needs this much evidence before it can be called a weakness. */
+export const MIN_TONE_ATTEMPTS = 4;
+/** Below this miss rate, a tone is noise, not a weakness. */
+export const WEAK_TONE_MISS_RATE = 0.25;
+
+export type PracticeKind = "tone" | "listening" | "grammar";
+
+export interface PracticeAttempt {
+  /** ISO timestamp. */
+  at: string;
+  kind: PracticeKind;
+  band: number;
+  correct: boolean;
+  /** For tone drills: the tone pattern the prompt asked for. */
+  tones?: number[];
+}
+
+function isKind(value: unknown): value is PracticeKind {
+  return value === "tone" || value === "listening" || value === "grammar";
+}
+
+function isBand(value: unknown): value is number {
+  return typeof value === "number" && Number.isInteger(value) && value >= 1 && value <= 7;
+}
+
+function parseAttempt(value: unknown): PracticeAttempt | null {
+  if (typeof value !== "object" || value === null) return null;
+  const record = value as Record<string, unknown>;
+  if (!isKind(record.kind)) return null;
+  if (!isBand(record.band)) return null;
+  if (typeof record.correct !== "boolean") return null;
+  if (typeof record.at !== "string" || Number.isNaN(Date.parse(record.at))) return null;
+
+  const attempt: PracticeAttempt = {
+    at: record.at,
+    kind: record.kind,
+    band: record.band,
+    correct: record.correct,
+  };
+
+  if (Array.isArray(record.tones)) {
+    const tones = record.tones.filter(
+      (tone): tone is number =>
+        typeof tone === "number" && Number.isInteger(tone) && tone >= 1 && tone <= 4,
+    );
+    if (tones.length > 0) attempt.tones = tones.slice(0, 4);
+  }
+
+  return attempt;
+}
+
+function storageOf(explicit?: Storage): Storage | null {
+  if (explicit) return explicit;
+  if (typeof window === "undefined") return null;
+  try {
+    return window.localStorage;
+  } catch {
+    return null;
+  }
+}
+
+/** Parse a raw log, dropping anything malformed. Never throws. */
+export function parsePracticeLog(raw: string | null): PracticeAttempt[] {
+  if (!raw) return [];
+  let value: unknown;
+  try {
+    value = JSON.parse(raw);
+  } catch {
+    return [];
+  }
+  if (!Array.isArray(value)) return [];
+  return value.map(parseAttempt).filter((attempt): attempt is PracticeAttempt => attempt !== null);
+}
+
+export function readPracticeLog(storage?: Storage): PracticeAttempt[] {
+  const store = storageOf(storage);
+  if (!store) return [];
+  try {
+    return parsePracticeLog(store.getItem(PRACTICE_LOG_KEY));
+  } catch {
+    return [];
+  }
+}
+
+/** Append one attempt, keeping the newest `MAX_ENTRIES`. */
+export function recordPracticeAttempt(
+  attempt: PracticeAttempt,
+  storage?: Storage,
+): PracticeAttempt[] {
+  const store = storageOf(storage);
+  const clean = parseAttempt(attempt);
+  if (!store || !clean) return readPracticeLog(storage);
+  const next = [...readPracticeLog(storage), clean].slice(-MAX_ENTRIES);
+  try {
+    store.setItem(PRACTICE_LOG_KEY, JSON.stringify(next));
+  } catch {
+    // A blocked or full quota must not break a drill.
+  }
+  return next;
+}
+
+export function clearPracticeLog(storage?: Storage): void {
+  const store = storageOf(storage);
+  if (!store) return;
+  try {
+    store.removeItem(PRACTICE_LOG_KEY);
+  } catch {
+    // Ignore.
+  }
+}
+
+export interface ToneAccuracy {
+  tone: number;
+  attempts: number;
+  correct: number;
+  missRate: number;
+}
+
+/** Per-tone accuracy over every syllable in the log's tone drills. */
+export function toneAccuracy(log: ReadonlyArray<PracticeAttempt>): ToneAccuracy[] {
+  const rows = new Map<number, { attempts: number; correct: number }>();
+
+  for (const attempt of log) {
+    if (attempt.kind !== "tone") continue;
+    for (const tone of attempt.tones ?? []) {
+      const row = rows.get(tone) ?? { attempts: 0, correct: 0 };
+      row.attempts += 1;
+      if (attempt.correct) row.correct += 1;
+      rows.set(tone, row);
+    }
+  }
+
+  return [...rows.entries()]
+    .map(([tone, row]) => ({
+      tone,
+      attempts: row.attempts,
+      correct: row.correct,
+      missRate: row.attempts > 0 ? 1 - row.correct / row.attempts : 0,
+    }))
+    .sort((a, b) => b.missRate - a.missRate || a.tone - b.tone);
+}
+
+/**
+ * Tones worth repairing today, strongest first. Requires real evidence: a
+ * single miss is not a weakness, and a tone the learner has never drilled is
+ * not a weakness either.
+ */
+export function weakTones(
+  log: ReadonlyArray<PracticeAttempt>,
+  limit = 2,
+): Array<1 | 2 | 3 | 4> {
+  return toneAccuracy(log)
+    .filter((row) => row.attempts >= MIN_TONE_ATTEMPTS && row.missRate >= WEAK_TONE_MISS_RATE)
+    .filter((row): row is ToneAccuracy & { tone: 1 | 2 | 3 | 4 } => row.tone >= 1 && row.tone <= 4)
+    .slice(0, Math.max(0, limit))
+    .map((row) => row.tone);
+}

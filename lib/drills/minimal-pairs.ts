@@ -85,6 +85,11 @@ export interface PickTrialsOptions {
   /** Restrict to one- or two-syllable items. Omit for both. */
   syllables?: 1 | 2;
   /**
+   * Prefer prompts whose tone pattern contains one of these tones. Used by the
+   * planner's weakness-repair block; it narrows the pool, it does not invent.
+   */
+  focus?: ReadonlyArray<number>;
+  /**
    * Only build four-option trials that contain all of tones 1, 2, 3 and 4.
    * Buckets that cannot supply all four are skipped.
    */
@@ -441,7 +446,13 @@ function buildTrials(
       ? items.filter((item) => item.tones[0] >= 1 && item.tones[0] <= 4)
       : items;
 
+    const focus =
+      options.focus && options.focus.length > 0
+        ? new Set(options.focus.filter((tone) => tone >= 1 && tone <= 4))
+        : null;
+
     for (const prompt of promptPool) {
+      if (focus && !prompt.tones.some((tone) => focus.has(tone))) continue;
       candidates.push({ items, prompt });
     }
   }

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { ToneContour } from "@/components/audio/ToneContour";
+import { recordPracticeAttempt } from "@/lib/drills/local-log";
 import {
   describeConfusion,
   describeSequenceMiss,
@@ -24,6 +25,8 @@ export interface TonePairDrillProps {
   initialSeed?: number;
   /** One-syllable tone contrasts (default) or two-syllable sequences. */
   syllables?: ContrastSize;
+  /** Tones to bias new sets toward, from the planner's weakness repair. */
+  focus?: number[];
 }
 
 interface TrialResult {
@@ -90,6 +93,7 @@ export function TonePairDrill({
   count = 10,
   initialSeed = 1,
   syllables = 1,
+  focus = [],
 }: TonePairDrillProps) {
   const [currentTrials, setCurrentTrials] = useState<TonePairTrial[]>(trials);
   const [trialIndex, setTrialIndex] = useState(0);
@@ -207,6 +211,13 @@ export function TonePairDrill({
 
       const result = scoreAnswer(current, index);
       const tones = [...current.prompt.tones];
+      recordPracticeAttempt({
+        at: new Date().toISOString(),
+        kind: "tone",
+        band: band ?? 1,
+        correct: result.correct,
+        tones,
+      });
       setChosenIndex(index);
       setResults((previous) => [
         ...previous,
@@ -233,7 +244,7 @@ export function TonePairDrill({
         );
       }
     },
-    [chosenIndex, current],
+    [band, chosenIndex, current],
   );
 
   const advance = useCallback(() => {
@@ -325,6 +336,7 @@ export function TonePairDrill({
           syllables: String(nextMode),
         });
         if (band !== undefined) params.set("band", String(band));
+        if (focus.length > 0) params.set("focus", focus.join(","));
 
         const response = await fetch(`/api/drills/tone?${params.toString()}`, {
           cache: "no-store",
@@ -356,7 +368,7 @@ export function TonePairDrill({
         if (mountedRef.current) setLoading(false);
       }
     },
-    [band, count],
+    [band, count, focus],
   );
 
   const drillAgain = useCallback(() => {
