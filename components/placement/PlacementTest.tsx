@@ -276,43 +276,78 @@ export function PlacementTest({ test, band, count = test.maxItems }: PlacementTe
           >
             Band by band
           </h3>
-          <ul className="mt-3 space-y-3">
-            {result.perBand.map((row) => {
-              const isEstimate = row.band === result.estimatedBand;
-              const accuracy = percent(row.correct, row.answered);
-              return (
-                <li key={row.band}>
-                  <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-sm">
-                    <span className="font-medium">
+          {/*
+            A real table, not a flex row: the band, the count and the percentage
+            are three separate facts. Laying them out as adjacent spans made
+            screen readers (and copied text) read "HSK 16 / 6 (100%)".
+          */}
+          <table className="mt-3 w-full border-collapse text-sm">
+            <caption className="sr-only">
+              Accuracy by HSK band. The bar repeats the accuracy percentage.
+            </caption>
+            <thead>
+              <tr className="text-[11px] uppercase tracking-wide text-muted-foreground">
+                <th scope="col" className="pb-2 text-left font-semibold">
+                  Band
+                </th>
+                <th scope="col" className="pb-2 pl-3 text-right font-semibold">
+                  Correct
+                </th>
+                <th scope="col" className="pb-2 pl-3 text-left font-semibold">
+                  Accuracy
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {result.perBand.map((row) => {
+                const isEstimate = row.band === result.estimatedBand;
+                const accuracy = percent(row.correct, row.answered);
+                const skipped = row.answered === 0;
+                return (
+                  <tr key={row.band} className="border-t border-border">
+                    <th
+                      scope="row"
+                      className="whitespace-nowrap py-2 pr-2 text-left font-medium"
+                    >
                       {bandLabel(row.band)}
                       {isEstimate ? (
-                        <span className="ml-2 rounded-sm border border-border px-1.5 py-0.5 text-[11px] font-normal uppercase tracking-wide text-muted-foreground">
-                          estimate
-                        </span>
+                        <>
+                          {/* Keeps the badge off the band's text run, for
+                              screen readers and copy-paste. */}
+                          <span className="sr-only"> — </span>
+                          <span className="ml-2 rounded-sm border border-border px-1.5 py-0.5 align-middle text-[11px] font-normal uppercase tracking-wide text-muted-foreground">
+                            your estimate
+                          </span>
+                        </>
                       ) : null}
-                    </span>
-                    <span className="tabular-nums text-muted-foreground">
-                      {row.answered === 0
-                        ? "no answers"
-                        : `${row.correct} / ${row.answered} (${accuracy}%)`}
-                    </span>
-                  </div>
-                  <div
-                    aria-hidden="true"
-                    className="mt-1 h-2 w-full overflow-hidden rounded-full bg-secondary dark:bg-slate-800"
-                  >
-                    <div
-                      className={cn(
-                        "h-full rounded-full",
-                        isEstimate ? "bg-primary" : "bg-primary/50",
-                      )}
-                      style={{ width: `${accuracy}%` }}
-                    />
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
+                    </th>
+                    <td className="whitespace-nowrap py-2 pl-3 text-right tabular-nums text-muted-foreground">
+                      {skipped ? "—" : `${row.correct} of ${row.answered}`}
+                    </td>
+                    <td className="w-[45%] py-2 pl-3">
+                      <div className="flex items-center gap-2">
+                        <span className="w-20 shrink-0 tabular-nums text-muted-foreground">
+                          {skipped ? "no answers" : `${accuracy}%`}
+                        </span>
+                        <span
+                          aria-hidden="true"
+                          className="h-2 flex-1 overflow-hidden rounded-full bg-secondary dark:bg-slate-800"
+                        >
+                          <span
+                            className={cn(
+                              "block h-full rounded-full",
+                              isEstimate ? "bg-primary" : "bg-primary/50",
+                            )}
+                            style={{ width: `${accuracy}%` }}
+                          />
+                        </span>
+                      </div>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
         </section>
 
         <section

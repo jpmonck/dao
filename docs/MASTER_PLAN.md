@@ -398,7 +398,7 @@ Deliberately deferred:
 
 ## 18. Phase 1 log (2026-11-27, evening)
 
-Shipped, all typechecked, 163 tests green:
+Shipped, all typechecked, 165 tests green:
 
 - **Full HSK spine.** 175 units, 10,940 words, 593 official grammar examples, all seven bands (HSK 1–6 plus 7–9).
 - **Constrained dialogue corpus.** 175 mini-dialogues / 1,151 turns authored against each unit's cumulative vocabulary; `scripts/verify-dialogues.ts` enforces zero unintroduced words, A/B alternation, pinyin/CJK syllable parity, and band-scaled length caps.

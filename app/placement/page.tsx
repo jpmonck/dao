@@ -122,10 +122,11 @@ export default async function PlacementPage({
           </h2>
           <div className="mt-2 space-y-3 text-sm leading-relaxed text-muted-foreground">
             <p>
-              You will start at HSK X, unit Y, because those are the highest
-              band and the first unit of that band you actually demonstrated.
-              The report always names the band, the unit, and the accuracy that
-              decided it.
+              Your starting point is the highest band you demonstrated, at the
+              first unit of that band — never an average of your scores. The
+              report names the band, the unit and the exact count that decided
+              it, so the arithmetic is always visible: for example HSK 3, unit
+              1, 5 of 7 correct.
             </p>
             <p>
               A band is only recommended when you answered at least{" "}
