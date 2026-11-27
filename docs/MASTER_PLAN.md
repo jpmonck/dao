@@ -398,7 +398,7 @@ Deliberately deferred:
 
 ## 18. Phase 1 log (2026-11-27, evening)
 
-Shipped, all typechecked, 161 tests green:
+Shipped, all typechecked, 163 tests green:
 
 - **Full HSK spine.** 175 units, 10,940 words, 593 official grammar examples, all seven bands (HSK 1–6 plus 7–9).
 - **Constrained dialogue corpus.** 175 mini-dialogues / 1,151 turns authored against each unit's cumulative vocabulary; `scripts/verify-dialogues.ts` enforces zero unintroduced words, A/B alternation, pinyin/CJK syllable parity, and band-scaled length caps.
@@ -419,6 +419,9 @@ Shipped, all typechecked, 161 tests green:
 - **Account-free surfaces.** `/plan` composes the daily session from placement and local drill evidence with a 10/25/45/60-minute control; `/progress` renders the browser's own placement, tone accuracy, drill totals and recent answers; `/vocabulary` browses all 10,940 words by band with live search; word pages add character records, official examples, browser pronunciation and drill links. The HSK hub surfaces a stored placement, and every unit links to practice aimed at its band.
 - **Content repair.** Word overrides can correct a reading and target a single sense. Neutral-tone syllabus errors (东西 dōng xi, 多少 duō shao, 包子 bāo zi) and 237 curated glosses now cover every HSK band: dictionary artefacts the syllabus hides (花 spent vs. flower, 故事 story not "old practice", 加 add not Canada, 方言 dialect not an ancient dictionary) plus place-name, brand, person and constellation senses that must never outrank the common word. The ranker demotes administrative geography and brand names automatically, so 成功 leads with "success" instead of a Taiwan town.
 - **Closed adaptive loop, no account.** Tone and listening attempts are logged in this browser, reduced to per-tone accuracy, surfaced as "your tone evidence" on `/drills`, and fed to the planner, which adds a focused repair block (`/drills/tone?focus=3`) when a tone has both enough evidence and a real miss rate. Placement results travel the same way and set the band Today plans from.
+- **Per-language narration voices.** The lesson player resolves a Mandarin and an English voice separately, so English prompts are narrated by the browser's English voice instead of being skipped, and the "no Mandarin voice" notice only appears when a Mandarin segment actually needs speech.
+- **Hermetic, faster builds.** Geist now ships from the `geist` package (`geist/font/sans`, `geist/font/mono`) instead of `next/font/google`. A blocked `fonts.gstatic.com` used to fail the entire production build after a long timeout; the build now compiles in seconds with no network.
+- **Research grounding.** `docs/research/SLA_FOUNDATIONS.md` records what the evidence supports (output plus feedback, HVPT within trained features, retrieval practice), what it does not (equal vs expanding spacing, transfer to spontaneous speech), and the eight in-app experiments worth running.
 
 Deliberately deferred:
 

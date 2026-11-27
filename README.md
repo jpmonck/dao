@@ -80,7 +80,7 @@ pnpm content:dialogues
 
 ```bash
 pnpm typecheck          # tsc --noEmit
-pnpm test               # 161 node:test cases
+pnpm test               # 163 node:test cases
 pnpm content:verify     # spine integrity, pinyin/tone gates, provenance
 pnpm content:dialogues  # zero unintroduced words, A/B parity, syllable counts
 pnpm build              # production build
@@ -117,7 +117,13 @@ lib/
   placement/         ladder test and local result store
 scripts/             content build/verify, audio budget, DB sync
 docs/                API contracts, master plan, guides
+  research/          what the SLA evidence says, and what it does not
 ```
+
+The design rationale behind the lesson format, drill design and spacing is in
+[`docs/research/SLA_FOUNDATIONS.md`](docs/research/SLA_FOUNDATIONS.md): named
+studies, effect sizes, the 28 design implications we actually follow, and the
+claims we refuse to make.
 
 ## Audio
 
