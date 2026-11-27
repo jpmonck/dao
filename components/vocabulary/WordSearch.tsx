@@ -85,7 +85,7 @@ export function WordSearch() {
           {hits.map((hit) => (
             <li key={hit.id}>
               <Link
-                href={`/hsk/unit/${hit.unitId}`}
+                href={`/vocabulary/${hit.id}`}
                 className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 px-3 py-2 hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <span className="flex items-baseline gap-3">

@@ -102,7 +102,7 @@ export default async function VocabularyPage({
                 return (
                   <li key={word.id} className="rounded-lg border border-border bg-card p-3">
                     <Link
-                      href={`/hsk/unit/${word.unitId}`}
+                      href={`/vocabulary/${word.id}`}
                       className="block rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     >
                       <span className="flex flex-wrap items-baseline gap-x-2 gap-y-1">

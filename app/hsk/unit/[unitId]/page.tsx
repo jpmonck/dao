@@ -148,12 +148,17 @@ export default async function HskUnitPage({
             >
               {words.map((word) => (
                 <li key={word.id} className="min-w-0">
-                  <WordChip
-                    hanzi={word.hanzi}
-                    pinyin={word.pinyin}
-                    gloss={word.meanings[0] ?? ""}
-                    tones={word.tones}
-                  />
+                  <Link
+                    href={`/vocabulary/${word.id}`}
+                    className="block rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    <WordChip
+                      hanzi={word.hanzi}
+                      pinyin={word.pinyin}
+                      gloss={word.meanings[0] ?? ""}
+                      tones={word.tones}
+                    />
+                  </Link>
                 </li>
               ))}
             </ul>
