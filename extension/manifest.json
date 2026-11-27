@@ -1,0 +1,53 @@
+{
+  "manifest_version": 3,
+  "name": "Dao Shoulder Angel - Chinese Learning Assistant",
+  "version": "1.0.0",
+  "description": "Real-time Chinese language and cultural assistance for social media and web",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://web.wechat.com/*",
+    "https://weibo.com/*",
+    "https://www.douyin.com/*",
+    "https://www.xiaohongshu.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://web.wechat.com/*",
+        "https://weibo.com/*",
+        "https://www.douyin.com/*",
+        "https://www.xiaohongshu.com/*"
+      ],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["injected.js"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
+
