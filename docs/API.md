@@ -429,6 +429,224 @@ Errors:
 - `502` — Azure HTTP failure, timeout, unreachable region, or an invalid JSON response.
 - `500` — unexpected error. Because this route does not pre-check Supabase env vars, a missing Supabase configuration also surfaces here rather than as `503`.
 
+## GET /api/plan
+
+Today's plan for an anonymous caller. The server dashboard page uses
+`composePlan` directly with the learner's real backlog; this route is the
+public, honest version: review nothing, teach the next unit.
+
+Query:
+
+| Param | Type | Default | Notes |
+|---|---|---|---|
+| `minutes` | number | `20` | Time budget; non-numeric falls back to 20. |
+| `band` | integer 1–7 | `1` | Band to pull the next unit from. `7` means HSK 7–9. |
+
+```json
+{
+  "date": "2026-11-27",
+  "blocks": [
+    {
+      "id": "lesson",
+      "kind": "lesson",
+      "title": "First words 1",
+      "reason": "Next unit in HSK 1. 10 minutes covers the whole lesson.",
+      "minutes": 10,
+      "href": "/hsk/unit/hsk1-u001",
+      "required": false
+    },
+    {
+      "id": "tutor",
+      "kind": "tutor",
+      "title": "Tutor session",
+      "reason": "Production is the step most learners skip. Use it on the words you just met.",
+      "minutes": 10,
+      "href": "/tutors",
+      "required": false
+    }
+  ],
+  "totalMinutes": 20,
+  "budgetMinutes": 20,
+  "summary": "one lesson, speak in 20 of 20 minutes. New cards available today: 8.",
+  "warning": null
+}
+```
+
+`required` is true only for blocks that cost retention when skipped (due
+reviews). `warning` is a sentence when the budget cannot cover the required
+blocks, otherwise `null`. Response is `Cache-Control: no-store`.
+
+## GET /api/drills/tone
+
+Tone minimal-pair trials (HVPT). Public corpus data with no user state.
+
+Query:
+
+| Param | Type | Default | Notes |
+|---|---|---|---|
+| `count` | integer 1–40 | `10` | Number of trials. |
+| `seed` | integer | `1` | Same seed → same set. |
+| `band` | integer 1–7 | all bands | Restrict items to one band. |
+
+Each trial groups same-syllable items that differ only in tone:
+
+```json
+{
+  "trials": [
+    {
+      "id": "mp-1-0-qi-3",
+      "prompt": { "hanzi": "起", "pinyin": "qǐ", "tones": [3], "gloss": "to rise" },
+      "options": [
+        { "hanzi": "起", "pinyin": "qǐ", "plain": "qi", "tones": [3], "band": 1, "gloss": "to rise" },
+        { "hanzi": "气", "pinyin": "qì", "plain": "qi", "tones": [4], "band": 1, "gloss": "gas; air" },
+        { "hanzi": "七", "pinyin": "qī", "plain": "qi", "tones": [1], "band": 1, "gloss": "seven" }
+      ],
+      "correctIndex": 0,
+      "contrast": "same-syllable"
+    }
+  ],
+  "stats": {
+    "bucketCount": 330,
+    "itemCount": 1008,
+    "byBand": { "1": { "buckets": 39, "items": 196 }, "2": { "buckets": 8, "items": 83 } }
+  }
+}
+```
+
+Trials carry 2–4 options; graders read `correctIndex`. Cached for an hour at
+the edge (`s-maxage=3600`, `stale-while-revalidate=86400`). A non-integer or
+out-of-range `count`, `seed` or `band` is a `400`; it is never silently clamped.
+
+## GET /api/drills/grammar
+
+Grammar exercises derived only from official HSK example sentences.
+
+Query:
+
+| Param | Type | Required | Notes |
+|---|---|---|---|
+| `band` | integer 1–7 | yes | Band to drill. |
+| `count` | integer 1–50 | no (10) | Items returned; may be fewer if the band cannot support more. |
+| `seed` | integer | no (1) | Deterministic selection, kind rotation and shuffling. |
+| `grammar` | `g012,g013` | no | Restrict to these points; each must belong to `band`. |
+
+Three kinds, never invented Chinese:
+
+- `cloze` — official sentence with one blanked span and four options from the
+  same band's examples.
+- `order` — shuffled pieces that concatenate back to the official sentence.
+  `granularity: "clause"` for multi-clause examples; short single-clause
+  examples use `granularity: "word"` vocabulary tiles instead, and tiles are
+  limited to words (or single characters) the learner has already met.
+- `translate` — open-ended: write the official sentence; punctuation and
+  whitespace are not graded.
+
+```json
+{
+  "exercises": [
+    {
+      "id": "g016:e00:translate",
+      "kind": "translate",
+      "grammarId": "g016",
+      "grammarTitle": "都1",
+      "grammarPattern": "Plural subject + 都 + Verb",
+      "band": 1,
+      "exampleIndex": 0,
+      "exampleZh": "我们都学习汉语。",
+      "prompt": "We all study Chinese.",
+      "explanation": "The adverb 都 before the verb means 'all' …",
+      "explanationSource": "auto-drafted",
+      "openEnded": true,
+      "answer": "我们都学习汉语。"
+    },
+    {
+      "id": "g048:e00:cloze",
+      "kind": "cloze",
+      "grammarId": "g048",
+      "grammarTitle": "特指问句",
+      "grammarPattern": "Question word in the answer slot",
+      "band": 1,
+      "exampleIndex": 0,
+      "exampleZh": "他是哪国人？",
+      "prompt": "What country is he from?",
+      "explanation": "A wh-question uses a question word such as 谁 or 哪 …",
+      "explanationSource": "auto-drafted",
+      "openEnded": false,
+      "text": "他是哪＿＿？",
+      "answer": "国人",
+      "options": ["休息", "书包", "今天", "国人"]
+    }
+  ],
+  "coverage": {
+    "band": 1,
+    "grammarPoints": 70,
+    "pointsWithUsableExamples": 68,
+    "examples": 221,
+    "usableExamples": 68,
+    "maxExercises": 68,
+    "capable": { "cloze": 64, "order": 23, "translate": 68 }
+  }
+}
+```
+
+`coverage.capable` counts examples that can support each kind; one example can
+support several kinds, so the counts are not a partition. `explanationSource:
+"auto-drafted"` means the explanation has not been reviewed by a human and is
+surfaced as such in the UI.
+
+Errors: `400` for missing/non-integer `band`, out-of-range `count`, bad `seed`,
+malformed `grammar`, an unknown point, or a point from another band. `404` when
+the band has no usable examples, or the requested points cannot build an item.
+Cached for an hour (`s-maxage=3600`).
+
+## GET /api/placement
+
+Seeded HSK placement items. `band` is the learner's best guess; the ladder
+always starts at HSK 1 and probes up to two bands above the guess.
+
+Query:
+
+| Param | Type | Default | Notes |
+|---|---|---|---|
+| `band` | integer 1–7 | `1` | Best-guess band, shapes the ladder ceiling. |
+| `count` | integer | `20` | Item count (`PLACEMENT_MIN_ITEMS`–`PLACEMENT_MAX_ITEMS`). |
+| `seed` | integer | `1` | Same seed → same test. |
+
+```json
+{
+  "startBand": 1,
+  "maxItems": 20,
+  "seed": 1,
+  "bands": [1, 2, 3],
+  "items": [
+    {
+      "id": "pl-w00096",
+      "wordId": "w00096",
+      "hanzi": "觉得",
+      "pinyin": "jué de",
+      "band": 1,
+      "options": [
+        { "id": "pl-w00096:o0", "gloss": "to think that ...; to feel that ..." },
+        { "id": "pl-w00096:o1", "gloss": "dumpling" },
+        { "id": "pl-w00096:o2", "gloss": "older brother" },
+        { "id": "pl-w00096:o3", "gloss": "you're welcome" }
+      ],
+      "answerId": "pl-w00096:o0"
+    }
+  ],
+  "startUnits": [
+    { "band": 1, "unitId": "hsk1-u001", "title": "First words 1" },
+    { "band": 2, "unitId": "hsk2-u001", "title": "Everyday exchanges 1" }
+  ]
+}
+```
+
+Options carry no `correct` flag: grading compares `answerId`, which ships
+because grading runs client-side in the exported pure `gradePlacement`.
+`startUnits` gives the first unit of every band so the result screen can jump
+straight to a lesson. Cached for an hour. Non-integer or out-of-range `band`
+or `count`, or a non-integer `seed`, is a `400`.
+
 ## Known limits
 
 - **Pronunciation is unavailable without Azure.** No `AZURE_SPEECH_KEY` + `AZURE_SPEECH_REGION` means `503` with `configured: false`; there is no synthetic fallback. If Azure responds but did not recognise speech, the route returns `422`.
@@ -438,4 +656,6 @@ Errors:
 - **Public content routes read JSON from disk.** They use `lib/content/load.ts`, memoised per process, not the Postgres mirror. Content changes require a deploy or a rebuilt pack, even after `db:sync-spine`.
 - **Review seeding is fixed.** A learner with no `hsk_item_progress` rows is seeded with the first 12 words of HSK 1 unit 1; there is no placement-based seed in this API.
 - **Lesson completion is inferred.** `PATCH` maps expectation results to FSRS ratings (first-try correct = Good, recovered = Hard, never correct = Again); Easy is never inferred. It refuses to re-sync a session already marked `progressSyncedAt`.
+- **Placement does not rewrite progress.** Placement items are graded on the client and `/api/placement` is anonymous; nothing writes a band or seeds review cards. A placed learner still starts with the fixed review seed until the result is persisted by a caller.
+- **Drills never invent Chinese.** Every prompt, answer, distractor and ordering tile is a slice of an official example (or, for word tiles, a corpus word the learner has met). A band that cannot support a kind returns fewer items: `coverage.capable` is the honest ceiling, not a promise.
 - **Content payloads must stay server-side.** Do not import `lib/content/load.ts`, `lib/content/db.ts` or `lib/audio/tts.ts` into client components. Fetch these routes or render on the server; ship only the data a view needs.

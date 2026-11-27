@@ -393,3 +393,28 @@ Deliberately deferred:
 4. **Audio** — pre-generate HSK 1 word and sentence audio; serve from storage; remove per-request TTS from lesson paths.
 5. **Daily loop** — one page: review → scene → read, with mastery visibly moving.
 6. **Eval harness** — 50 golden utterances with human tone labels; wire into CI as a report (not yet a gate).
+
+---
+
+## 18. Phase 1 log (2026-11-27, evening)
+
+Shipped, all typechecked, 116 tests green:
+
+- **Full HSK spine.** 175 units, 10,940 words, 593 official grammar examples, all seven bands (HSK 1–6 plus 7–9).
+- **Constrained dialogue corpus.** 175 mini-dialogues / 1,151 turns authored against each unit's cumulative vocabulary; `scripts/verify-dialogues.ts` enforces zero unintroduced words, A/B alternation, pinyin/CJK syllable parity, and band-scaled length caps.
+- **Pimsleur-shaped lesson engine.** Scripted listen → prompt → pause → respond lessons with FSRS review integration and per-unit audio budgets.
+- **Audio plan.** 9,722 distinct clips, 62 minutes of runtime narration, 47,371 unique characters. One-time synthesis at $16/1M characters ≈ **$0.76** for the entire spine (`scripts/audio-report.ts`).
+- **Daily planner.** `composePlan` turns due reviews, tone weaknesses, next unit and a time budget into a small plan with reasons; `/api/plan` is the public version.
+- **Tone drills (HVPT).** 330 minimal-pair buckets / 1,008 items; seeded trials with instant contour feedback.
+- **Grammar drills.** Cloze, ordering and translation built only from official examples; ordering falls back to vocabulary tiles for single-clause beginner sentences.
+- **Two-voice dialogue reader** with speed control; **tutor sessions** with scripted pedagogic registers, local attempt memory, and end-of-session diagnostics.
+- **Browser pitch studio.** Web Audio + autocorrelation F0, semitone normalization, DTW against tone templates, geometric coach explanations. No server tokens required.
+- **Placement test.** Seeded ladder with same/adjacent-band distractors; ≥70% to place, stop at <50%; returns the first unit per band.
+- **Navigation + dashboard shortcuts** for Drills, Speaking, Placement and Tutors.
+
+Deliberately deferred:
+
+- Persisting a placement result into profile/progress and seeding review cards from it.
+- Calibrating DTW thresholds (`MATCH_DISTANCE = 0.8`, `CLOSE_DISTANCE = 1.6`) against human ratings.
+- Pre-generating the audio pack; the budget is known, the spend is not yet made.
+
