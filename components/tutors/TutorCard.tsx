@@ -1,3 +1,5 @@
+import Link from 'next/link';
+
 import { AvailabilityStrip } from './AvailabilityStrip';
 import type { Availability } from '@/lib/tutors/availability';
 import type { Tutor } from '@/lib/tutors/roster';
@@ -135,17 +137,15 @@ export function TutorCard({
       </div>
 
       <div className="flex flex-wrap items-center gap-2">
-        <button
-          type="button"
-          aria-disabled="true"
-          aria-describedby={noteId}
-          tabIndex={0}
-          className="inline-flex cursor-not-allowed items-center justify-center rounded-md border border-border bg-secondary px-3 py-2 text-sm font-medium text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+        <Link
+          href={`/tutors/${tutor.id}/session`}
+          className="inline-flex items-center justify-center gap-1.5 rounded-md bg-primary px-3 py-2 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
-          Sessions open soon
-        </button>
+          Start a session
+          <span aria-hidden="true">→</span>
+        </Link>
         <p id={noteId} className="text-[11px] leading-snug text-muted-foreground">
-          Profile pages are not live yet.
+          Scripted from your current unit. No booking, no payment.
         </p>
       </div>
     </article>
