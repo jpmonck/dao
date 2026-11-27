@@ -37,7 +37,7 @@ const KIND_LABEL: Record<Exercise["kind"], string> = {
 const INSTRUCTION: Record<Exercise["kind"], string> = {
   cloze: "Choose the missing word or phrase.",
   order:
-    "Put the fragments back into the official sentence. Choose a fragment to add it; choose it in your answer to remove it.",
+    "Put the pieces back into the official sentence. Choose a piece to add it; choose it in your answer to remove it.",
   translate: "Write the official Chinese sentence. Punctuation and spacing are not graded.",
 };
 
@@ -276,7 +276,9 @@ export function GrammarDrill({ exercises }: GrammarDrillProps) {
             tabIndex={-1}
             className="mt-3 text-sm text-muted-foreground outline-none"
           >
-            {INSTRUCTION[exercise.kind]}
+            {exercise.kind === "order" && exercise.granularity === "word"
+              ? `${INSTRUCTION.order} Here a piece is one word.`
+              : INSTRUCTION[exercise.kind]}
           </p>
           {exercise.kind === "order" && !result ? (
             <p className="mt-2 text-sm text-muted-foreground">

@@ -28,6 +28,34 @@ const official = JSON.parse(
 const pointById = new Map(official.map((point) => [point.id, point]));
 const officialSentences = new Set(official.flatMap((point) => point.examples.map((example) => example.zh)));
 
+interface WordEntry {
+  hanzi: string;
+  band: number;
+}
+
+const words = JSON.parse(
+  fs.readFileSync(path.join(process.cwd(), "content", "generated", "words.json"), "utf8"),
+) as WordEntry[];
+
+/** Vocabulary a learner knows by the end of `band`. */
+function vocabulary(band: number): Set<string> {
+  return new Set(words.filter((word) => word.band <= band).map((word) => word.hanzi));
+}
+
+/** Characters the learner has met by the end of `band`. */
+function characters(band: number): Set<string> {
+  const seen = new Set<string>();
+  for (const word of words) {
+    if (word.band > band) continue;
+    for (const char of word.hanzi) seen.add(char);
+  }
+  return seen;
+}
+
+function stripPunctuation(text: string): string {
+  return text.replace(/[\s\p{P}\p{S}]/gu, "");
+}
+
 type Band = 1 | 2 | 3 | 4 | 5 | 6 | 7;
 
 const BAND_ONE = generateExercises({ band: 1, count: 20, seed: 7 });
@@ -60,9 +88,16 @@ test("the real corpus produces full band 1 and band 5 sets", () => {
   const kinds = new Set(BAND_ONE.map((exercise) => exercise.kind));
   assert.ok(kinds.has("cloze"));
   assert.ok(kinds.has("translate"));
-  // Every short band 1 example is a list or a single clause, and enumeration
-  // commas do not make a list into a word-order task.
-  assert.equal(kinds.has("order"), false, "band 1 should not fabricate ordering items");
+  // Band 1 examples are short single clauses, so any ordering item must be
+  // built from vocabulary tiles rather than pretend to have clauses.
+  for (const exercise of BAND_ONE) {
+    if (exercise.kind !== "order") continue;
+    assert.equal(
+      exercise.granularity,
+      "word",
+      `${exercise.id} claims clause granularity for a single-clause example`,
+    );
+  }
 
   // Band 5 examples are long enough to support all three kinds.
   assert.deepEqual(
@@ -107,7 +142,8 @@ test("order fragments are a permutation that reconstructs the official sentence"
     assert.equal(exercise.solution.join(""), exercise.answer);
     assert.equal(exercise.answer, exercise.exampleZh);
     assert.equal(exercise.fragments.length, exercise.solution.length);
-    assert.ok(exercise.fragments.length >= 3 && exercise.fragments.length <= 12);
+    const maxFragments = exercise.granularity === "word" ? 8 : 12;
+    assert.ok(exercise.fragments.length >= 3 && exercise.fragments.length <= maxFragments);
     assert.deepEqual([...exercise.fragments].sort(), [...exercise.solution].sort());
     assert.notDeepEqual(exercise.fragments, exercise.solution, "fragments were not shuffled");
 
@@ -119,6 +155,30 @@ test("order fragments are a permutation that reconstructs the official sentence"
       remaining.splice(at, 1);
     }
     assert.deepEqual(remaining, []);
+  }
+});
+
+test("word tiles keep known words whole and never invent vocabulary", () => {
+  const orders = [1, 2, 3, 4, 5, 6, 7]
+    .flatMap((band) => generateExercises({ band: band as Band, count: 20, seed: 11 }))
+    .filter(isOrder)
+    .filter((exercise) => exercise.granularity === "word");
+
+  assert.ok(orders.length >= 7, "every band should contribute at least one word-tile item");
+
+  for (const exercise of orders) {
+    const known = vocabulary(exercise.band);
+    const knownChars = characters(exercise.band);
+    const tiles = exercise.solution.map(stripPunctuation).filter((tile) => tile.length > 0);
+
+    for (const tile of tiles) {
+      const ok = known.has(tile) || ([...tile].length === 1 && knownChars.has(tile));
+      assert.ok(ok, `${exercise.id} tile ${tile} is not taught by HSK ${exercise.band}`);
+    }
+
+    // The tiling must not degenerate into a character scramble.
+    const multiChar = tiles.filter((tile) => [...tile].length >= 2);
+    assert.ok(multiChar.length >= 2, `${exercise.id} tiles are mostly single characters`);
   }
 });
 
@@ -297,7 +357,10 @@ test("coverage reports usable examples and per-kind capability honestly", () => 
     assert.ok(coverage.capable.cloze > 0, `band ${band} cannot cloak`);
   }
 
-  assert.equal(exampleCoverage(1).capable.order, 0, "band 1 examples are lists or single clauses");
+  assert.ok(
+    exampleCoverage(1).capable.order > 0,
+    "band 1 short sentences should still support word-tile ordering",
+  );
   assert.ok(exampleCoverage(4).capable.order > 0, "band 4 has real multi-clause examples");
   assert.ok(exampleCoverage(7).capable.order > 0, "band 7 has real multi-clause examples");
 });

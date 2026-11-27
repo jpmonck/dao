@@ -58,9 +58,15 @@ export interface ClozeExercise extends ExerciseBase {
 
 export interface OrderExercise extends ExerciseBase {
   kind: "order";
-  /** Shuffled clause fragments for display. */
+  /**
+   * What a "piece" is. Clauses are the default because they test discourse
+   * order, not word retrieval. Short single-clause examples fall back to
+   * vocabulary tiles so beginners still get sentence-building practice.
+   */
+  granularity: "clause" | "word";
+  /** Shuffled pieces for display. */
   fragments: string[];
-  /** The same fragments in their original order. */
+  /** The same pieces in their original order. */
   solution: string[];
   /** Concatenating `solution` reproduces this string exactly. */
   answer: string;
@@ -113,6 +119,11 @@ const BAND_VALUES: readonly number[] = [1, 2, 3, 4, 5, 6, 7];
 const MIN_EXAMPLE_CHARS = 4;
 const ORDER_MIN_FRAGMENTS = 3;
 const ORDER_MAX_FRAGMENTS = 12;
+/** Word tiles stay short enough to read at a glance. */
+const ORDER_MAX_WORD_TILES = 8;
+const ORDER_MIN_MULTI_CHAR_TILES = 2;
+/** Longest dictionary word considered when tiling a sentence. */
+const MAX_WORD_LENGTH = 8;
 /** Long sentences make an ordering task a memory test, not a grammar test. */
 const ORDER_MAX_CHARS = 40;
 const MAX_GENERATED = 200;
@@ -786,15 +797,178 @@ export function splitFragments(zh: string): string[] {
 
 interface OrderPlan {
   solution: string[];
+  granularity: "clause" | "word";
 }
 
-function orderPlan(zh: string): OrderPlan | null {
-  if (zh.length > ORDER_MAX_CHARS) return null;
-  const solution = splitFragments(zh);
-  if (solution.length < ORDER_MIN_FRAGMENTS || solution.length > ORDER_MAX_FRAGMENTS) return null;
+let dictionaryCache: Map<HskBand, Set<string>> | null = null;
+let bandCharacterCache: Map<HskBand, Set<string>> | null = null;
+let maxDictionaryWord = 0;
+
+/**
+ * Cumulative vocabulary up to and including `band`. Read straight from the
+ * generated pack, like the grammar corpus, so tests and the app agree.
+ */
+function bandDictionary(band: HskBand): Set<string> {
+  if (!dictionaryCache) {
+    const file = path.join(process.cwd(), "content", "generated", "words.json");
+    const words = JSON.parse(fs.readFileSync(file, "utf8")) as Array<{
+      hanzi: string;
+      band: number;
+      chars?: string[];
+    }>;
+    const cache = new Map<HskBand, Set<string>>();
+    const charCache = new Map<HskBand, Set<string>>();
+    for (const candidate of BAND_VALUES) {
+      if (!isBand(candidate)) continue;
+      const set = new Set<string>();
+      const chars = new Set<string>();
+      for (const word of words) {
+        if (word.band > candidate) continue;
+        set.add(word.hanzi);
+        for (const char of word.chars ?? [...word.hanzi]) chars.add(char);
+      }
+      cache.set(candidate, set);
+      charCache.set(candidate, chars);
+    }
+    dictionaryCache = cache;
+    bandCharacterCache = charCache;
+    maxDictionaryWord = Math.min(
+      MAX_WORD_LENGTH,
+      words.reduce((longest, word) => Math.max(longest, [...word.hanzi].length), 1),
+    );
+  }
+  return dictionaryCache.get(band) ?? new Set<string>();
+}
+
+/** Characters the learner has met by `band`, even if never as a one-char word. */
+function bandCharacters(band: HskBand): Set<string> {
+  bandDictionary(band);
+  return bandCharacterCache?.get(band) ?? new Set<string>();
+}
+
+/**
+ * Greedy longest-match segmentation. Greedy is the right call here: it keeps
+ * known words whole (学习 stays one tile, not 学 + 习), and every character is
+ * still consumed, so the tiles always concatenate back to the sentence.
+ */
+function tileRun(run: string, dictionary: Set<string>): string[] {
+  const chars = [...run];
+  const out: string[] = [];
+  let i = 0;
+
+  while (i < chars.length) {
+    let take = 1;
+    const ceiling = Math.min(maxDictionaryWord, chars.length - i);
+    for (let length = ceiling; length > 1; length -= 1) {
+      const candidate = chars.slice(i, i + length).join("");
+      if (dictionary.has(candidate)) {
+        take = length;
+        break;
+      }
+    }
+    out.push(chars.slice(i, i + take).join(""));
+    i += take;
+  }
+
+  return out;
+}
+
+/**
+ * Split a sentence into Han runs, keeping punctuation attached to the run it
+ * follows. Leading punctuation is rejected by returning an empty list: there is
+ * no correct place for it once the runs are shuffled.
+ */
+function runsWithPunctuation(zh: string): Array<{ run: string; tail: string }> {
+  const out: Array<{ run: string; tail: string }> = [];
+  let run = "";
+
+  for (const char of [...zh]) {
+    if (/[\p{P}\p{S}]/u.test(char)) {
+      if (run.length > 0) {
+        out.push({ run, tail: "" });
+        run = "";
+      }
+      if (out.length === 0) return [];
+      out[out.length - 1].tail += char;
+      continue;
+    }
+    run += char;
+  }
+
+  if (run.length > 0) out.push({ run, tail: "" });
+  return out;
+}
+
+function stripPunctuation(text: string): string {
+  return text.replace(/[\s\p{P}\p{S}]/gu, "");
+}
+
+function hasTwoHan(text: string): boolean {
+  const han = text.replace(/[\s\p{P}\p{S}]/gu, "");
+  return [...han].length >= 2;
+}
+
+function wordTiles(zh: string, dictionary: Set<string>): string[] | null {
+  const runs = runsWithPunctuation(zh);
+  if (runs.length === 0) return null;
+
+  const tiles: string[] = [];
+  for (const { run, tail } of runs) {
+    const pieces = tileRun(run, dictionary);
+    if (pieces.length === 0) return null;
+    pieces[pieces.length - 1] += tail;
+    tiles.push(...pieces);
+  }
+
+  return tiles;
+}
+
+function wordOrderPlan(zh: string, band: HskBand): OrderPlan | null {
+  // An enumeration separated by 、 is a list, not a sentence to rebuild, and a
+  // sentence that opens with punctuation cannot be tiled without reordering it.
+  if (/[、]/.test(zh)) return null;
+  if (/^[\p{P}\p{S}]/u.test(zh)) return null;
+
+  const solution = wordTiles(zh, bandDictionary(band));
+  if (!solution) return null;
+  if (solution.length < ORDER_MIN_FRAGMENTS) return null;
+  if (solution.length > ORDER_MAX_WORD_TILES) return null;
   if (!solution.every(hasHan)) return null;
   if (new Set(solution).size < 2) return null;
-  return { solution };
+
+  // Never show a character the learner has not met. A tile is either a known
+  // word or a single known character.
+  const knownWords = bandDictionary(band);
+  const knownChars = bandCharacters(band);
+  for (const tile of solution) {
+    const bare = stripPunctuation(tile);
+    if (bare.length === 0) return null;
+    if (!knownWords.has(bare) && !(bare.length === 1 && knownChars.has(bare))) {
+      return null;
+    }
+  }
+
+  // Character-by-character scramble is not a grammar task: require real words.
+  const multiChar = solution.filter((tile) => hasTwoHan(tile)).length;
+  if (multiChar < ORDER_MIN_MULTI_CHAR_TILES) return null;
+
+  return { solution, granularity: "word" };
+}
+
+function orderPlan(zh: string, band: HskBand): OrderPlan | null {
+  if (zh.length > ORDER_MAX_CHARS) return null;
+
+  const clauses = splitFragments(zh);
+  if (
+    clauses.length >= ORDER_MIN_FRAGMENTS &&
+    clauses.length <= ORDER_MAX_FRAGMENTS &&
+    clauses.every(hasHan) &&
+    new Set(clauses).size >= 2
+  ) {
+    return { solution: clauses, granularity: "clause" };
+  }
+
+  return wordOrderPlan(zh, band);
 }
 
 function shuffleFragments(solution: readonly string[], rng: Rng): string[] {
@@ -897,7 +1071,7 @@ export function generateExercises(options: GenerateOptions): Exercise[] {
   // set so the three kinds are exercised rather than left to luck.
   if (wanted >= 5) {
     for (const bucket of buckets) {
-      const ordering = bucket.examples.find(({ example }) => orderPlan(example.zh) !== null);
+      const ordering = bucket.examples.find(({ example }) => orderPlan(example.zh, band) !== null);
       if (!ordering) continue;
       usedExamples.add(keyOf(bucket.point, ordering.index));
       picks.push({ point: bucket.point, index: ordering.index, forcedKind: "order" });
@@ -926,7 +1100,7 @@ export function generateExercises(options: GenerateOptions): Exercise[] {
     const { point, index } = pick;
     const example = point.examples[index];
     const cloze = cachedClozePlan(band, point, index, pool);
-    const ordering = orderPlan(example.zh);
+    const ordering = orderPlan(example.zh, band);
     const capabilities: Record<ExerciseKind, boolean> = {
       cloze: cloze !== null,
       order: ordering !== null,
@@ -959,6 +1133,7 @@ export function generateExercises(options: GenerateOptions): Exercise[] {
       const exercise: OrderExercise = {
         ...baseExercise(point, index, "order"),
         kind: "order",
+        granularity: ordering.granularity,
         fragments: shuffleFragments(ordering.solution, rng),
         solution: ordering.solution,
         answer: example.zh,
@@ -998,7 +1173,7 @@ export function exampleCoverage(band: HskBand): BandCoverage {
       usableExamples += 1;
       pointUsable += 1;
       capable.translate += 1;
-      if (orderPlan(example.zh)) capable.order += 1;
+      if (orderPlan(example.zh, band)) capable.order += 1;
       if (cachedClozePlan(band, point, index, pool)) capable.cloze += 1;
     });
     if (pointUsable > 0) pointsWithUsableExamples += 1;
