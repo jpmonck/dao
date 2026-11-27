@@ -2,6 +2,7 @@ import Link from "next/link";
 import {
   AudioLines,
   BookOpen,
+  CalendarCheck,
   Compass,
   Headphones,
   ListChecks,
@@ -43,11 +44,11 @@ const TRY = [
     cta: "Record a word",
   },
   {
-    href: "/placement",
-    icon: Compass,
-    title: "Placement",
-    body: "A seeded ladder across the bands. Answer honestly and it tells you where to start, with evidence.",
-    cta: "Find my level",
+    href: "/plan",
+    icon: CalendarCheck,
+    title: "Today's plan",
+    body: "Placement and drill evidence become a small session that says why each block is there. No account.",
+    cta: "Open today",
   },
 ];
 
