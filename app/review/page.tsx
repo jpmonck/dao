@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { redirect } from "next/navigation";
 import type { ReactNode } from "react";
 
 import { ReviewSession } from "@/components/review/ReviewSession";
@@ -111,7 +110,36 @@ export default async function ReviewPage() {
   const supabase = await createClient();
   const { data: auth } = await supabase.auth.getUser();
   if (!auth?.user) {
-    redirect("/auth/login?next=/review");
+    return (
+      <Shell>
+        <Card>
+          <CardHeader>
+            <h2 className="text-lg font-semibold">Review keeps its schedule in an account</h2>
+          </CardHeader>
+          <CardContent className="space-y-3 text-sm leading-relaxed">
+            <p>
+              Spaced review needs a place to store due dates, so it asks you to
+              sign in. Your placement and drill evidence stay in this browser
+              either way.
+            </p>
+            <div className="flex flex-wrap gap-2 pt-1">
+              <Link
+                href="/auth/login?next=/review"
+                className="rounded-lg bg-primary px-3 py-1.5 font-medium text-primary-foreground"
+              >
+                Sign in
+              </Link>
+              <Link href="/drills" className="rounded-lg border border-border px-3 py-1.5 font-medium">
+                Practice without an account
+              </Link>
+              <Link href="/plan" className="rounded-lg border border-border px-3 py-1.5 font-medium">
+                Today&apos;s plan
+              </Link>
+            </div>
+          </CardContent>
+        </Card>
+      </Shell>
+    );
   }
   const userId = auth.user.id;
 

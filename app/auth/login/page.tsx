@@ -97,6 +97,13 @@ export default function LoginPage() {
             </form>
           </CardContent>
         </Card>
+        <p className="mt-4 text-center text-sm leading-relaxed text-slate-600">
+          Or{" "}
+          <Link href="/plan" className="text-blue-600 underline underline-offset-4">
+            continue without an account
+          </Link>
+          . The drills and daily plan keep their evidence in this browser.
+        </p>
       </div>
     </div>
   );
