@@ -39,8 +39,13 @@ is comprehensible input rather than decoration.
 
 **Browsing.** Every one of the 10,940 words is browsable by band at
 `/vocabulary`, with search across hanzi, marked pinyin, numeric pinyin and
-English. `/progress` shows the evidence this browser has collected — placement,
-per-tone accuracy, drill totals and recent answers — without an account.
+English, and every word has a page with character breakdown, an official
+example and links into the drills. All 593 grammar points are browsable at
+`/grammar` with search across Chinese and English, the official pattern and
+every example sentence; each point links to the units that teach it.
+`/progress` shows the evidence this browser has collected — placement, per-tone
+accuracy, drill and review totals, completed units and recent answers — without
+an account.
 
 **Planning.** A rule-based planner turns due reviews, tone weaknesses, the next
 unit and your available minutes into a small plan where every block says why it
@@ -57,7 +62,7 @@ pnpm dev
 ```
 
 No account is needed to use `/hsk`, `/plan`, `/review`, `/drills`, `/pronounce`,
-`/placement`, `/vocabulary` or `/progress`. Review runs FSRS in this browser and
+`/placement`, `/vocabulary`, `/grammar` or `/progress`. Review runs FSRS in this browser and
 seeds its queue from your placement band; signing in adds cross-device sync. The
 dashboard still uses Supabase, so without it `/dashboard` asks you to sign in
 while the public content keeps working.
@@ -75,7 +80,7 @@ pnpm content:dialogues
 
 ```bash
 pnpm typecheck          # tsc --noEmit
-pnpm test               # 150 node:test cases
+pnpm test               # 158 node:test cases
 pnpm content:verify     # spine integrity, pinyin/tone gates, provenance
 pnpm content:dialogues  # zero unintroduced words, A/B parity, syllable counts
 pnpm build              # production build
@@ -92,6 +97,7 @@ scoring, the pronunciation coach, placement, and content verification.
 app/                 Next.js App Router routes
   api/               public content + drill + review + pronunciation routes
   hsk/               spine browser and unit pages (lesson, dialogue)
+  grammar/           public grammar reference, all 593 official points
   drills/            tone, grammar, listening
   pronounce/         pitch studio
   tutors/            tutor catalogue and scripted sessions
@@ -103,6 +109,7 @@ content/
   dialogues/         authored dialogues, one file per band
 lib/
   content/           loaders and the dialogue reader's data model
+  grammar/           display-only title normalisation for official points
   drills/            pure drill engines (server) + browser-safe halves
   planner/           rule-based daily plan
   tutors/            session composer, grading, local memory

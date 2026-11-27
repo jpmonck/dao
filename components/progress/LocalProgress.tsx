@@ -27,6 +27,7 @@ const KIND_LABEL: Record<PracticeKind, string> = {
   tone: "Tone",
   grammar: "Sentence",
   listening: "Listening",
+  review: "Review",
 };
 
 /** Long enough for a break, short enough to read at a glance. */

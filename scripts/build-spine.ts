@@ -155,17 +155,41 @@ const LOW_PRIORITY_SENSE =
   /^(surname|family name|variant of|old variant of|used in|abbr\. for|see also|also written|literary|archaic|classical|\(literary\)|\(archaic\)|\(classical\))/i;
 
 /**
- * Glosses that are true but not what a learner needs first: dynasty names and
- * administrative regions. 周 is the dynasty in one dictionary entry and "week"
- * in another, and a beginner meets the second one first.
+ * Glosses that are true but not what a learner needs first: place names,
+ * dynasty names, brands, people and constellations. 周 is the dynasty in one
+ * dictionary entry and "week" in another; 成功 is a town in Taiwan before it is
+ * "to succeed". A learner meets the common word first, always.
  */
-const PROPER_NOUN_SENSE = /\b(Dynasty|Province|County|Prefecture|Autonomous Region)\b/;
+const PROPER_NOUN_SENSE = new RegExp(
+  [
+    // Administrative geography: "X county in Y", "X District of Y".
+    String.raw`\b(township|county|district|prefecture|province|municipality|city|town|autonomous region)\b[^;]{0,40}\b(in|of)\b`,
+    String.raw`\b(in|of)\b[^;]{0,40}\b(township|county|district|prefecture|province|municipality|city|town)\b`,
+    // Historical polities and rulers.
+    String.raw`\b(dynasty|kingdom|khanate|emperor|reign|BC|AD)\b`,
+    // Brands, companies, media and apps.
+    String.raw`\b(Benz|Volkswagen|Hyundai|Lenovo|Geely|Toutiao|Toyota|Honda|Samsung|Apple|Microsoft|Google|LINE)\b`,
+    String.raw`\b(automobile manufacturer|car make|news magazine|brand name|messaging app)\b`,
+    // People: "Sun Tzu ... (c. 500 BC)", "Zhang Yang (1967-), film director".
+    String.raw`\b\d{3,4}\s*[-–]\s*\d{3,4}\b`,
+    String.raw`\b(film director|also known as|personal name|Japanese surname)\b`,
+    // Constellations and star signs.
+    String.raw`\b(constellation|star sign)\b`,
+    // Ethnic groups and languages named after a people.
+    String.raw`\bethnic group\b`,
+  ].join("|"),
+  "i",
+);
+
+function isUsefulMeaning(meaning: string): boolean {
+  return !LOW_PRIORITY_SENSE.test(meaning) && !PROPER_NOUN_SENSE.test(meaning);
+}
 
 function rankMeanings(meanings: string[]): string[] {
   const cleaned = meanings.map((m) => m.trim()).filter(Boolean);
   if (cleaned.length <= 1) return cleaned;
-  const good = cleaned.filter((m) => !LOW_PRIORITY_SENSE.test(m) && !PROPER_NOUN_SENSE.test(m));
-  const rest = cleaned.filter((m) => LOW_PRIORITY_SENSE.test(m) || PROPER_NOUN_SENSE.test(m));
+  const good = cleaned.filter(isUsefulMeaning);
+  const rest = cleaned.filter((m) => !isUsefulMeaning(m));
   // Keep at most one demoted sense, and only when nothing better exists.
   return good.length > 0 ? good : rest.slice(0, 1);
 }
@@ -197,9 +221,11 @@ function pickForm(
     : [];
 
   const pool: WordForm[] = matching.length > 0 ? matching : forms;
-  // Prefer a reading with real content over a surname-only reading.
+  // Prefer a reading with real content over a surname-only or place-name-only
+  // reading. 成功 has a Taiwan-town form listed first; the verb form is the one
+  // a learner needs.
   const usable = pool.filter((f) =>
-    rankMeanings(f.meanings ?? []).some((m) => !LOW_PRIORITY_SENSE.test(m)),
+    rankMeanings(f.meanings ?? []).some((m) => isUsefulMeaning(m)),
   );
   const candidates = usable.length > 0 ? usable : pool;
 
@@ -228,7 +254,7 @@ function formsFor(meta: CompleteEntry | undefined, pinyin: string): WordForm[] {
     : [];
   const pool: WordForm[] = matching.length > 0 ? matching : forms;
   return pool.filter((f) =>
-    rankMeanings(f.meanings ?? []).some((m) => !LOW_PRIORITY_SENSE.test(m)),
+    rankMeanings(f.meanings ?? []).some((m) => isUsefulMeaning(m)),
   );
 }
 

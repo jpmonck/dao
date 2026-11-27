@@ -14,7 +14,7 @@ export const MIN_TONE_ATTEMPTS = 4;
 /** Below this miss rate, a tone is noise, not a weakness. */
 export const WEAK_TONE_MISS_RATE = 0.25;
 
-export type PracticeKind = "tone" | "listening" | "grammar";
+export type PracticeKind = "tone" | "listening" | "grammar" | "review";
 
 export interface PracticeAttempt {
   /** ISO timestamp. */
@@ -27,7 +27,9 @@ export interface PracticeAttempt {
 }
 
 function isKind(value: unknown): value is PracticeKind {
-  return value === "tone" || value === "listening" || value === "grammar";
+  return (
+    value === "tone" || value === "listening" || value === "grammar" || value === "review"
+  );
 }
 
 function isBand(value: unknown): value is number {

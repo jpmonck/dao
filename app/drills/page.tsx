@@ -77,13 +77,21 @@ export default function DrillsPage() {
           <p className="mt-3 text-xs text-gray-500 dark:text-gray-400">
             {grammarTotal} usable official examples across {grammar.length} bands.
           </p>
-          <Link
-            href="/drills/grammar"
-            className="mt-4 inline-flex items-center gap-1 rounded-lg bg-blue-600 px-3 py-1.5 text-sm font-medium text-white transition-colors hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
-          >
-            Start grammar drills
-            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </Link>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <Link
+              href="/drills/grammar"
+              className="inline-flex items-center gap-1 rounded-lg bg-blue-600 px-3 py-1.5 text-sm font-medium text-white transition-colors hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+            >
+              Start grammar drills
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+            <Link
+              href="/grammar"
+              className="inline-flex items-center rounded-lg border px-3 py-1.5 text-sm font-medium dark:border-slate-700"
+            >
+              Browse the grammar reference
+            </Link>
+          </div>
         </section>
 
         <section className="rounded-xl border p-5 dark:border-slate-800">

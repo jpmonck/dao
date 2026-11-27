@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { BandRail } from "@/components/hsk/BandRail";
+import { LocalBandProgress } from "@/components/hsk/LocalBandProgress";
 import { UnitCard } from "@/components/hsk/UnitCard";
 import type { HskBand } from "@/content/schema";
 import { getSpineStats, getUnitSummaries } from "@/lib/content/load";
@@ -134,6 +135,10 @@ export default async function HskBandPage({
             </dd>
           </div>
         </dl>
+
+        <LocalBandProgress
+          units={units.map((unit) => ({ id: unit.id, index: unit.index, title: unit.title }))}
+        />
 
         <section aria-labelledby="units-heading" className="mt-10">
           <div className="flex flex-wrap items-baseline justify-between gap-2">

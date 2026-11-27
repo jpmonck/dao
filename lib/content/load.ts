@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
+import { grammarTitle } from "@/lib/grammar/display";
 import type {
   CharacterEntry,
   GrammarPoint,
@@ -137,6 +138,35 @@ export function getGrammar(grammarId: string): GrammarPoint | null {
   return load().grammarById.get(grammarId) ?? null;
 }
 
+/** All official grammar points, optionally for one band. */
+export function getGrammarPoints(band?: HskBand): GrammarPoint[] {
+  const points = load().grammar;
+  return band ? points.filter((point) => point.band === band) : points;
+}
+
+/** Units that teach a grammar point, in curriculum order. */
+export function getUnitsForGrammar(grammarId: string): Unit[] {
+  return load().units.filter((unit) => unit.grammarIds.includes(grammarId));
+}
+
+/**
+ * Grammar points whose official examples or pattern actually contain a word.
+ * A word page can then send the learner from the item to the structure that
+ * uses it, instead of a generic grammar drill link.
+ */
+export function getGrammarForWord(hanzi: string, band?: HskBand, limit = 4): GrammarPoint[] {
+  if (!hanzi) return [];
+  return load()
+    .grammar.filter(
+      (point) =>
+        (band === undefined || point.band <= band) &&
+        ((point.pattern ?? "").includes(hanzi) ||
+          point.examples.some((example) => example.zh.includes(hanzi))),
+    )
+    .sort((a, b) => b.band - a.band || b.order - a.order)
+    .slice(0, limit);
+}
+
 /**
  * Review material for a unit: the most recent earlier units of the same band,
  * newest first. Cross-day review is what the lesson script leans on so a short
@@ -236,6 +266,57 @@ export interface WordSearchHit {
   band: number;
   gloss: string;
   unitId: string;
+}
+
+export interface GrammarSearchHit {
+  id: string;
+  title: string;
+  titleEnglish: string | null;
+  pattern: string | null;
+  band: number;
+  category: string;
+  example: string;
+}
+
+/**
+ * Grammar search over the official titles, patterns and explanations.
+ *
+ * The pattern strings carry the searchable structure ("比 + adjective"), and
+ * the Chinese title carries the form a learner saw in a lesson, so both are
+ * matched before the longer explanation.
+ */
+export function searchGrammar(query: string, limit = 30): GrammarSearchHit[] {
+  const q = query.trim();
+  if (!q) return [];
+  const lower = q.toLowerCase();
+  const hits: Array<GrammarSearchHit & { score: number }> = [];
+  for (const point of load().grammar) {
+    const title = point.title.toLowerCase();
+    const titleEnglish = (point.titleEnglish ?? "").toLowerCase();
+    const pattern = (point.pattern ?? "").toLowerCase();
+    const explanation = (point.explanation ?? "").toLowerCase();
+    let score = 0;
+    if (title === lower) score = 100;
+    else if (titleEnglish === lower) score = 95;
+    else if (title.includes(lower)) score = 80;
+    else if (titleEnglish.includes(lower)) score = 70;
+    else if (pattern.includes(lower)) score = 60;
+    else if (point.categoryEnglish.toLowerCase().includes(lower)) score = 40;
+    else if (explanation.includes(lower)) score = 20;
+    else continue;
+    hits.push({
+      id: point.id,
+      title: grammarTitle(point.title),
+      titleEnglish: point.titleEnglish ?? null,
+      pattern: point.pattern,
+      band: point.band,
+      category: point.categoryEnglish,
+      example: point.examples[0]?.zh ?? "",
+      score,
+    });
+  }
+  hits.sort((a, b) => b.score - a.score || a.band - b.band || a.title.localeCompare(b.title));
+  return hits.slice(0, limit).map(({ score: _score, ...hit }) => hit);
 }
 
 export function searchWords(query: string, limit = 40): WordSearchHit[] {

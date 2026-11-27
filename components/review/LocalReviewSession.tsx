@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { SpeakButton } from "@/components/vocabulary/SpeakButton";
+import { recordPracticeAttempt } from "@/lib/drills/local-log";
 import { readStoredPlacement } from "@/lib/placement/local";
 import {
   clearLocalReviewCards,
@@ -138,6 +139,13 @@ export function LocalReviewSession() {
 
   function grade(rating: Rating) {
     if (!current || !cards) return;
+    recordPracticeAttempt({
+      at: new Date().toISOString(),
+      kind: "review",
+      band: current.band,
+      // Again is a miss; the other three ratings are successful recalls.
+      correct: rating > 1,
+    });
     const updated = gradeLocalReviewCard(cards, current.wordId, rating, new Date());
     writeLocalReviewCards(updated);
     setCards(updated);

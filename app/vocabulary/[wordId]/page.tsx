@@ -8,9 +8,11 @@ import { BAND_LABELS, type HskBand } from "@/content/schema";
 import {
   getCharacter,
   getGrammarForUnit,
+  getGrammarForWord,
   getUnit,
   getWord,
 } from "@/lib/content/load";
+import { grammarTitle } from "@/lib/grammar/display";
 
 const TONE_LABEL: Record<number, string> = {
   0: "neutral",
@@ -46,6 +48,7 @@ export default async function WordPage({ params }: PageProps) {
   const example = grammar
     .flatMap((point) => point.examples)
     .find((candidate) => candidate.zh.includes(word.hanzi));
+  const relatedGrammar = getGrammarForWord(word.hanzi, word.band as HskBand, 4);
   const toneFocus = Array.from(new Set(word.tones.filter((tone) => tone >= 1 && tone <= 4)));
   const focus = toneFocus.length > 0 ? toneFocus.join(",") : "1,2,3,4";
 
@@ -163,6 +166,38 @@ export default async function WordPage({ params }: PageProps) {
               ) : null}
             </blockquote>
             <SpeakButton text={example.zh} label="Hear the example sentence" />
+          </section>
+        ) : null}
+
+        {relatedGrammar.length > 0 ? (
+          <section aria-labelledby="grammar-heading" className="mt-10 border-t border-border pt-8">
+            <h2 id="grammar-heading" className="text-xl font-semibold">
+              Grammar points using this word
+            </h2>
+            <ul className="mt-3 space-y-2">
+              {relatedGrammar.map((point) => (
+                <li key={point.id}>
+                  <Link
+                    href={`/grammar/${point.id}`}
+                    className="block rounded-lg border border-border bg-card p-4 transition-colors hover:border-primary"
+                  >
+                    <span className="flex flex-wrap items-baseline justify-between gap-2">
+                      <span lang="zh-CN" className="text-base font-medium">
+                        {grammarTitle(point.title)}
+                      </span>
+                      <span className="text-xs text-muted-foreground">
+                        {point.categoryEnglish}
+                      </span>
+                    </span>
+                    {point.pattern ? (
+                      <span className="mt-1 block text-sm text-muted-foreground">
+                        {point.pattern}
+                      </span>
+                    ) : null}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </section>
         ) : null}
 

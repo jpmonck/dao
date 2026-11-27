@@ -398,7 +398,7 @@ Deliberately deferred:
 
 ## 18. Phase 1 log (2026-11-27, evening)
 
-Shipped, all typechecked, 150 tests green:
+Shipped, all typechecked, 158 tests green:
 
 - **Full HSK spine.** 175 units, 10,940 words, 593 official grammar examples, all seven bands (HSK 1–6 plus 7–9).
 - **Constrained dialogue corpus.** 175 mini-dialogues / 1,151 turns authored against each unit's cumulative vocabulary; `scripts/verify-dialogues.ts` enforces zero unintroduced words, A/B alternation, pinyin/CJK syllable parity, and band-scaled length caps.
@@ -412,10 +412,12 @@ Shipped, all typechecked, 150 tests green:
 - **Browser pitch studio.** Web Audio + autocorrelation F0, semitone normalization, DTW against tone templates, geometric coach explanations. No server tokens required.
 - **Placement test.** Seeded ladder with same/adjacent-band distractors; ≥70% to place, stop at <50%; returns the first unit per band.
 - **Navigation + dashboard shortcuts** for Drills, Speaking, Placement and Tutors.
+- **Public grammar reference.** `/grammar` and `/grammar/[pointId]` expose all 593 official points with search over Chinese and English titles, patterns, categories and explanations; each page carries the official examples with browser audio, the units that teach it, and a link into the grammar drill. Titles drop the syllabus's disambiguation digit (都1 → 都) without losing the point id.
+- **Word ↔ grammar links.** A word page now finds the grammar points at or below its band whose pattern or official example contains the word, so 了 leads to 了1/了2 instead of a generic drill link.
 - **Local unit completion.** Finishing a lesson (or pressing the unit button) records the unit in this browser, and `/plan` skips completed units instead of restarting at unit 1. `/progress` reports the count.
 - **Browser FSRS review.** `/review` seeds a queue from the placed band, stores cards and word snapshots in local storage, and runs the same FSRS scheduler in the browser. Guests can rate Again/Hard/Good/Easy with interval previews; the plan reads the local due count. Signing in still offers the account-backed queue with cross-device sync.
 - **Account-free surfaces.** `/plan` composes the daily session from placement and local drill evidence with a 10/25/45/60-minute control; `/progress` renders the browser's own placement, tone accuracy, drill totals and recent answers; `/vocabulary` browses all 10,940 words by band with live search; word pages add character records, official examples, browser pronunciation and drill links. The HSK hub surfaces a stored placement, and every unit links to practice aimed at its band.
-- **Content repair.** Word overrides can correct a reading and target a single sense. Neutral-tone syllabus errors (东西 dōng xi, 多少 duō shao, 包子 bāo zi) and 27 HSK 1 first glosses that led with the wrong dictionary sense (钱 money, 请 please, 热 hot, 在 at/in, 块 yuan, 面条儿 noodles, 很 very) are curated and verified.
+- **Content repair.** Word overrides can correct a reading and target a single sense. Neutral-tone syllabus errors (东西 dōng xi, 多少 duō shao, 包子 bāo zi) and 237 curated glosses now cover every HSK band: dictionary artefacts the syllabus hides (花 spent vs. flower, 故事 story not "old practice", 加 add not Canada, 方言 dialect not an ancient dictionary) plus place-name, brand, person and constellation senses that must never outrank the common word. The ranker demotes administrative geography and brand names automatically, so 成功 leads with "success" instead of a Taiwan town.
 - **Closed adaptive loop, no account.** Tone and listening attempts are logged in this browser, reduced to per-tone accuracy, surfaced as "your tone evidence" on `/drills`, and fed to the planner, which adds a focused repair block (`/drills/tone?focus=3`) when a tone has both enough evidence and a real miss rate. Placement results travel the same way and set the band Today plans from.
 
 Deliberately deferred:

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { searchWords } from "./load";
+import { searchGrammar, searchWords } from "./load";
 
 describe("searchWords", () => {
   it("returns nothing for an empty or whitespace query", () => {
@@ -37,5 +37,35 @@ describe("searchWords", () => {
   it("respects the limit", () => {
     const hits = searchWords("a", 5);
     assert.ok(hits.length <= 5);
+  });
+});
+
+
+describe("searchGrammar", () => {
+  it("returns nothing for an empty query", () => {
+    assert.deepEqual(searchGrammar(""), []);
+    assert.deepEqual(searchGrammar("  "), []);
+  });
+
+  it("finds a point by its Chinese title or pattern", () => {
+    const hits = searchGrammar("把");
+    assert.ok(hits.length > 0, "expected grammar hits for 把");
+    assert.ok(hits.some((hit) => hit.pattern?.includes("把")));
+    assert.ok(hits.every((hit) => hit.title.length > 0));
+  });
+
+  it("finds a point by an English term", () => {
+    const hits = searchGrammar("result complement");
+    assert.ok(hits.length > 0, "expected grammar hits for result complement");
+  });
+
+  it("strips the syllabus sense digit from displayed titles", () => {
+    const hits = searchGrammar("都");
+    assert.ok(hits.length > 0);
+    assert.ok(hits.every((hit) => !/\d$/.test(hit.title)));
+  });
+
+  it("respects the limit", () => {
+    assert.ok(searchGrammar("了", 4).length <= 4);
   });
 });

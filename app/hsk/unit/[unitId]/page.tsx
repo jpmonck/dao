@@ -6,6 +6,7 @@ import { DialogueReader } from "@/components/hsk/DialogueReader";
 import { UnitCompleteButton } from "@/components/hsk/UnitCompleteButton";
 import { WordChip } from "@/components/hsk/WordChip";
 import { BAND_LABELS, type HskBand } from "@/content/schema";
+import { grammarTitle } from "@/lib/grammar/display";
 import {
   getDialogue,
   getGrammarForUnit,
@@ -194,7 +195,14 @@ export default async function HskUnitPage({
                     className="rounded-lg border border-border bg-card p-4"
                   >
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
-                      <h3 className="text-base font-semibold">{point.title}</h3>
+                      <h3 className="text-base font-semibold">
+                        <Link
+                          href={`/grammar/${point.id}`}
+                          className="underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        >
+                          {grammarTitle(point.title)}
+                        </Link>
+                      </h3>
                       <span className="text-xs text-muted-foreground">
                         {point.categoryEnglish}
                       </span>
@@ -221,6 +229,13 @@ export default async function HskUnitPage({
                         ) : null}
                       </p>
                     ) : null}
+
+                    <Link
+                      href={`/grammar/${point.id}`}
+                      className="mt-2 inline-block text-sm font-medium text-primary underline underline-offset-4"
+                    >
+                      Read this point →
+                    </Link>
                   </li>
                 );
               })}

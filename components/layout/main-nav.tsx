@@ -11,6 +11,7 @@ import {
   BookOpen,
   MessageCircle,
   Library,
+  BookMarked,
   BarChart3,
   Settings,
   User,
@@ -85,6 +86,11 @@ const navigationItems = [
     key: "nav.vocabulary",
     href: "/vocabulary",
     icon: Library,
+  },
+  {
+    key: "nav.grammar",
+    href: "/grammar",
+    icon: BookMarked,
   },
   {
     key: "nav.progress",
