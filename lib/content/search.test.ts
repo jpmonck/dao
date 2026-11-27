@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { searchGrammar, searchWords } from "./load";
+import { getGrammarForWord, searchGrammar, searchWords } from "./load";
 
 describe("searchWords", () => {
   it("returns nothing for an empty or whitespace query", () => {
@@ -67,5 +67,22 @@ describe("searchGrammar", () => {
 
   it("respects the limit", () => {
     assert.ok(searchGrammar("了", 4).length <= 4);
+  });
+});
+
+
+describe("getGrammarForWord", () => {
+  it("returns nothing without a word", () => {
+    assert.deepEqual(getGrammarForWord(""), []);
+  });
+
+  it("finds grammar points at or below the word's band", () => {
+    const hits = getGrammarForWord("了", 1, 4);
+    assert.ok(hits.length > 0, "expected grammar points using 了");
+    assert.ok(hits.every((point) => point.band <= 1));
+  });
+
+  it("respects the limit", () => {
+    assert.ok(getGrammarForWord("了", 7, 2).length <= 2);
   });
 });
