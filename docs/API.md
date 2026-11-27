@@ -218,6 +218,29 @@ Public.
 
 An empty `q` returns `{ "query": "", "count": 0, "results": [] }` with no explicit cache header. Errors: none by design (only an unexpected `500`).
 
+## GET /api/hsk/words
+
+Public. A shallow word slice for browser-only features (the local FSRS queue).
+
+| Param | Type | Notes |
+|---|---|---|
+| `band` | number, optional | 1–7; anything else falls back to 1. |
+| `limit` | number, optional | Default 40; clamped to 1–200. |
+| `offset` | number, optional | Default 0; used to seed additional words in batches. |
+
+`200` — `{ band, offset, count, words }`; each word is `{ id, hanzi, pinyin, tones, band, gloss, unitId }` and `gloss` is the first recorded sense. Cached for an hour at the edge.
+
+```json
+{
+  "band": 1,
+  "offset": 0,
+  "count": 1,
+  "words": [
+    { "id": "w00001", "hanzi": "爱", "pinyin": "ài", "tones": [4], "band": 1, "gloss": "to love; to be fond of; to like", "unitId": "hsk1-u001" }
+  ]
+}
+```
+
 ## GET /api/review/queue
 
 Auth required.
