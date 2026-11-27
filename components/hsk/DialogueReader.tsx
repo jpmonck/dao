@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Pause, Play, RotateCcw, Volume2 } from "lucide-react";
+import { Eye, Pause, Play, RotateCcw, Volume2 } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
@@ -36,6 +36,15 @@ export function DialogueReader({ dialogue }: { dialogue: DialogueData }) {
   const [showEnglish, setShowEnglish] = useState(false);
   const [speed, setSpeed] = useState(0.9);
   const [supported, setSupported] = useState(true);
+  /**
+   * Shadowing turns the scene into a call-and-response: hear a line, repeat it
+   * into the silence, then hear the next one. This is the Pimsleur move that
+   * builds motor memory, and it needs no microphone to work.
+   */
+  const [shadow, setShadow] = useState(false);
+  const [gap, setGap] = useState(1);
+  const [awaitingIndex, setAwaitingIndex] = useState<number | null>(null);
+  const [revealed, setRevealed] = useState<ReadonlySet<number>>(new Set());
 
   const voicesRef = useRef<{ A: SpeechSynthesisVoice | null; B: SpeechSynthesisVoice | null }>({
     A: null,
@@ -47,10 +56,20 @@ export function DialogueReader({ dialogue }: { dialogue: DialogueData }) {
   const playingRef = useRef(false);
   const speedRef = useRef(speed);
   const indexRef = useRef<number | null>(null);
+  const shadowRef = useRef(false);
+  const gapRef = useRef(1);
 
   useEffect(() => {
     speedRef.current = speed;
   }, [speed]);
+
+  useEffect(() => {
+    shadowRef.current = shadow;
+  }, [shadow]);
+
+  useEffect(() => {
+    gapRef.current = gap;
+  }, [gap]);
 
   useEffect(() => {
     if (typeof window === "undefined" || !("speechSynthesis" in window)) {
@@ -93,6 +112,7 @@ export function DialogueReader({ dialogue }: { dialogue: DialogueData }) {
     indexRef.current = null;
     setPlaying(false);
     setActiveIndex(null);
+    setAwaitingIndex(null);
     clearTimer();
     if (typeof window !== "undefined" && "speechSynthesis" in window) {
       window.speechSynthesis.cancel();
@@ -130,6 +150,24 @@ export function DialogueReader({ dialogue }: { dialogue: DialogueData }) {
       utterance.onend = () => {
         if (!playingRef.current) return;
         const next = index + 1;
+
+        if (shadowRef.current) {
+          // Give the learner time to say the line themselves: roughly the
+          // spoken duration plus a breath, scaled by their chosen gap.
+          const hold = 700 + Math.min(5000, [...turn.hanzi].length * 260 * gapRef.current);
+          setAwaitingIndex(index);
+          timerRef.current = window.setTimeout(() => {
+            setAwaitingIndex(null);
+            if (!playingRef.current) return;
+            if (next >= dialogue.turns.length) {
+              stop();
+              return;
+            }
+            speakTurn(next);
+          }, hold);
+          return;
+        }
+
         if (next >= dialogue.turns.length) {
           stop();
           return;
@@ -157,12 +195,21 @@ export function DialogueReader({ dialogue }: { dialogue: DialogueData }) {
   const play = useCallback(
     (from: number) => {
       if (!supported) return;
+      setRevealed(new Set());
       playingRef.current = true;
       setPlaying(true);
       speakTurn(from);
     },
     [speakTurn, supported],
   );
+
+  const reveal = useCallback((index: number) => {
+    setRevealed((current) => {
+      const next = new Set(current);
+      next.add(index);
+      return next;
+    });
+  }, []);
 
   const toggle = useCallback(() => {
     if (playing) {
@@ -217,6 +264,7 @@ export function DialogueReader({ dialogue }: { dialogue: DialogueData }) {
       }
       if (event.key === "p") setShowPinyin((value) => !value);
       if (event.key === "e") setShowEnglish((value) => !value);
+      if (event.key === "s") setShadow((value) => !value);
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
@@ -255,6 +303,22 @@ export function DialogueReader({ dialogue }: { dialogue: DialogueData }) {
           type="button"
           onClick={() => {
             stop();
+            setShadow((value) => !value);
+          }}
+          aria-pressed={shadow}
+          disabled={!supported}
+          className={cn(
+            "rounded-md border px-2.5 py-1 text-xs font-medium transition-colors",
+            shadow ? "border-primary bg-primary text-primary-foreground" : "border-border hover:bg-accent",
+          )}
+        >
+          Shadow
+        </button>
+
+        <button
+          type="button"
+          onClick={() => {
+            stop();
             setActiveIndex(0);
           }}
           className="inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-2 text-sm font-medium transition-colors hover:bg-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
@@ -282,6 +346,28 @@ export function DialogueReader({ dialogue }: { dialogue: DialogueData }) {
           ))}
         </div>
 
+        {shadow ? (
+          <div className="flex items-center gap-1.5" role="group" aria-label="Repeat pause length">
+            <span className="text-xs text-muted-foreground">Pause</span>
+            {[1, 1.5, 2].map((value) => (
+              <button
+                key={value}
+                type="button"
+                onClick={() => setGap(value)}
+                aria-pressed={gap === value}
+                className={cn(
+                  "rounded-md border px-2 py-1 text-xs font-medium tabular-nums transition-colors",
+                  gap === value
+                    ? "border-primary bg-primary text-primary-foreground"
+                    : "border-border hover:bg-accent",
+                )}
+              >
+                {value}×
+              </button>
+            ))}
+          </div>
+        ) : null}
+
         <button
           type="button"
           onClick={() => setShowPinyin((value) => !value)}
@@ -307,6 +393,13 @@ export function DialogueReader({ dialogue }: { dialogue: DialogueData }) {
         </button>
       </div>
 
+      {shadow ? (
+        <p className="rounded-lg border border-border bg-muted/40 px-3 py-2 text-sm text-muted-foreground">
+          Shadowing: listen, then say the line out loud into the pause. The text of the line you are
+          hearing stays hidden until the scene moves on, so your ears do the work.
+        </p>
+      ) : null}
+
       {!supported ? (
         <p className="rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:border-amber-900/60 dark:bg-amber-950/40 dark:text-amber-200">
           This browser cannot speak. Install a Mandarin system voice to hear the scene; the text still
@@ -318,6 +411,8 @@ export function DialogueReader({ dialogue }: { dialogue: DialogueData }) {
         {dialogue.turns.map((turn, index) => {
           const isActive = activeIndex === index;
           const isA = turn.speaker === "A";
+          const isAwaiting = awaitingIndex === index;
+          const hidden = shadow && isActive && !revealed.has(index);
           return (
             <li
               key={`${turn.speaker}-${index}`}
@@ -339,36 +434,62 @@ export function DialogueReader({ dialogue }: { dialogue: DialogueData }) {
               </span>
 
               <div className="min-w-0 flex-1">
-                <p className="text-base leading-relaxed" lang="zh-CN">
-                  {turn.hanzi}
-                </p>
-                {showPinyin ? (
-                  <p className="mt-0.5 text-sm text-muted-foreground">{turn.pinyin}</p>
-                ) : null}
-                {showEnglish ? (
-                  <p className="mt-0.5 text-sm text-foreground/70">{turn.en}</p>
+                {hidden ? (
+                  <p className="text-sm italic text-muted-foreground">
+                    {isAwaiting ? "Your turn — say it out loud." : "Listen…"}
+                  </p>
+                ) : (
+                  <>
+                    <p className="text-base leading-relaxed" lang="zh-CN">
+                      {turn.hanzi}
+                    </p>
+                    {showPinyin ? (
+                      <p className="mt-0.5 text-sm text-muted-foreground">{turn.pinyin}</p>
+                    ) : null}
+                    {showEnglish ? (
+                      <p className="mt-0.5 text-sm text-foreground/70">{turn.en}</p>
+                    ) : null}
+                  </>
+                )}
+                {isAwaiting ? (
+                  <span className="mt-1 inline-flex items-center rounded-full bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary">
+                    Repeat now
+                  </span>
                 ) : null}
                 <span className="sr-only">{speakers.get(turn.speaker)}</span>
               </div>
 
-              <button
-                type="button"
-                onClick={() => replayLine(index)}
-                disabled={!supported}
-                aria-label={`Play line ${index + 1}: ${turn.hanzi}`}
-                className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-40"
-              >
-                <Volume2 className="h-4 w-4" aria-hidden="true" />
-              </button>
+              {hidden ? (
+                <button
+                  type="button"
+                  onClick={() => reveal(index)}
+                  aria-label={`Reveal line ${index + 1}`}
+                  className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                >
+                  <Eye className="h-4 w-4" aria-hidden="true" />
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => replayLine(index)}
+                  disabled={!supported}
+                  aria-label={`Play line ${index + 1}: ${turn.hanzi}`}
+                  className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-40"
+                >
+                  <Volume2 className="h-4 w-4" aria-hidden="true" />
+                </button>
+              )}
             </li>
           );
         })}
       </ol>
 
       <p aria-live="polite" className="sr-only">
-        {playing && activeIndex !== null
-          ? `Line ${activeIndex + 1} of ${dialogue.turns.length}.`
-          : ""}
+        {awaitingIndex !== null
+          ? `Your turn: repeat line ${awaitingIndex + 1}.`
+          : playing && activeIndex !== null
+            ? `Line ${activeIndex + 1} of ${dialogue.turns.length}.`
+            : ""}
       </p>
 
       {dialogue.notes ? (
@@ -378,7 +499,7 @@ export function DialogueReader({ dialogue }: { dialogue: DialogueData }) {
       ) : null}
 
       <p className="text-xs text-muted-foreground">
-        Space plays or pauses. P toggles pinyin, E toggles English.
+        Space plays or pauses. S toggles shadowing, P toggles pinyin, E toggles English.
       </p>
     </section>
   );
