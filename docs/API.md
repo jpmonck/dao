@@ -632,16 +632,20 @@ Query:
       "id": "ls-audio-3-1-0",
       "kind": "audio",
       "band": 3,
-      "unitId": "hsk3-u004",
+      "unitId": "hsk3-u010",
       "speaker": "A",
-      "hanzi": "那你先休息一下吧。",
-      "pinyin": "nà nǐ xiān xiū xi yī xià ba.",
-      "en": "Then take a rest first.",
-      "options": ["Then take a rest first.", "I have already finished it.", "He is not here today."],
-      "answerIndex": 0
+      "hanzi": "你昨天看的那个电影怎么样？",
+      "pinyin": "nǐ zuó tiān kàn de nà ge diàn yǐng zěn me yàng？",
+      "en": "How was that film you saw yesterday?",
+      "options": [
+        "Not bad. Characters are fairly hard.",
+        "How was that film you saw yesterday?",
+        "And, well, it shrank after one wash."
+      ],
+      "answerIndex": 1
     }
   ],
-  "coverage": { "band": 3, "lines": 182, "maxItems": 182 }
+  "coverage": { "band": 3, "lines": 140, "maxItems": 140 }
 }
 ```
 
