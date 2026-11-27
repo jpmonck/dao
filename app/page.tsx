@@ -88,6 +88,9 @@ export default function LandingPage() {
             <div className="text-sm text-slate-600">Dao</div>
           </Link>
           <div className="flex items-center gap-2 sm:gap-4">
+            <Link href="/plan" className="hidden text-sm text-slate-600 hover:text-slate-900 sm:inline">
+              Today
+            </Link>
             <Link href="/hsk" className="hidden text-sm text-slate-600 hover:text-slate-900 sm:inline">
               HSK path
             </Link>
@@ -256,6 +259,9 @@ export default function LandingPage() {
         <div className="container mx-auto flex flex-wrap items-center justify-between gap-2 px-4 py-8 text-sm text-slate-600">
           <p>© 2026 Dao · 华语指导</p>
           <div className="flex flex-wrap gap-4">
+            <Link href="/plan" className="hover:text-slate-900">
+              Today&apos;s plan
+            </Link>
             <Link href="/hsk" className="hover:text-slate-900">
               HSK spine
             </Link>

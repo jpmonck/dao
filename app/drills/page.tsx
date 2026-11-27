@@ -39,6 +39,13 @@ export default function DrillsPage() {
         Short sets you can finish in a few minutes. Every prompt comes from the HSK corpus, not from a
         generated example.
       </p>
+      <p className="mt-3 text-sm">
+        Not sure which one to open?{" "}
+        <Link href="/plan" className="font-medium text-blue-700 underline underline-offset-4 dark:text-blue-400">
+          Let today&apos;s plan choose
+        </Link>{" "}
+        — it reads your placement and this browser&apos;s drill evidence.
+      </p>
 
       <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <section className="rounded-xl border p-5 dark:border-slate-800">
