@@ -346,6 +346,11 @@ export function searchWords(query: string, limit = 40): WordSearchHit[] {
   return hits;
 }
 
+export function getCharacters(band?: HskBand): CharacterEntry[] {
+  const characters = load().characters;
+  return band ? characters.filter((c) => c.band === band) : characters;
+}
+
 export function getCharacter(hanzi: string): CharacterEntry | null {
   return load().characters.find((c) => c.hanzi === hanzi) ?? null;
 }
