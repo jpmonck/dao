@@ -33,3 +33,9 @@ test-results
 .idea
 .vscode/*
 !.vscode/extensions.json
+
+# generated audio (regenerate with `pnpm audio:generate`)
+public/audio
+
+# content packs are committed on purpose; the vendor dumps are large but are
+# the offline source of truth for `pnpm content:build`

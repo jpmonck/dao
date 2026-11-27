@@ -38,6 +38,32 @@ Everything below serves those two numbers.
 
 ---
 
+## What is built
+
+- **Generated HSK spine.** `pnpm content:build` produces a deterministic, offline pack: 10,940 words, 3,088 characters (1,200 with handwriting), 593 grammar points, 678 tasks, 427 topics, and 175 units across 7 bands. `pnpm content:verify` enforces schema, referential integrity, pinyin/tone agreement, manifest totals, and per-band assignment.
+- **Lesson-script engine.** Every unit becomes a deterministic eight-section audio timeline (`warmup`, `ear`, `mouth`, `tone`, `chunk`, `exchange`, `recall`, `close`) with expanding-gap recall (retests 1, 3 and 7 items later) and backwards build-up from the sentence-final chunk. Measured mean lesson length per band: HSK 1 10.2 min, HSK 2 8.3, HSK 3 14.9, HSK 4 19.8, HSK 5 22.4, HSK 6 25.3, HSK 7–9 30.4.
+- **Audio player.** `components/audio/AudioLessonPlayer.tsx` drives the timeline, countdown rings and tone-contour visuals, and falls back to browser speech synthesis when no pre-generated clip is available.
+- **Static audio pre-generation.** `pnpm audio:generate` produces content-addressed clips once; the current packs measure 175 units, 761,206 spoken characters, 35,701 unique characters, 8,958 unique clips, and $0.57 one-time at $16/1M characters. The clips are not checked in (`public/audio` is empty), so the player is on its browser-speech fallback until generation runs. There is no per-request lesson TTS in the code.
+- **FSRS v5 scheduler.** `lib/spaced-repetition/fsrs.ts` implements the 19-parameter FSRS-5 model (stability, difficulty, learning/relearning steps, deterministic fuzz), with pure `schedule`, `review` and `nextInterval` APIs.
+- **Review session UI.** `/review` and `components/review/*` present a due-first queue with new cards capped at 20%, four-rating grading, interval previews, and per-card results.
+- **Authored dialogues.** 60 vocabulary-constrained mini-dialogues, 20 each for HSK 1, 2 and 3 (362 turns). `scripts/verify-dialogues.ts` gates bands 1–2; the band-3 pack is loaded at runtime but is not yet in the verifier's whitelist.
+- **Simulated tutors.** Six teaching personas in `lib/tutors/roster.ts`, each with a different correction style, pace and register, plus deterministic weekly availability (`lib/tutors/availability.ts`) and a pure learner-memory model (`lib/tutors/memory.ts`).
+- **Pronunciation.** Real Azure Speech pronunciation assessment (segmental accuracy, fluency, completeness) plus a local pitch-contour tone scorer (`lib/pronunciation/tone-scorer.ts`) whose thresholds are explicitly uncalibrated. Azure returns no `zh-CN` tone score, so tone is measured locally and reported separately.
+
+## Known gaps
+
+- Pronunciation scoring thresholds are uncalibrated: the DTW boundaries (0.8 and 1.6 semitones) and the distance-to-score logistic were chosen by inspection, not fitted to human ratings. Treat any tone score as a screening signal, not a verdict.
+- Azure returns no `zh-CN` tone score, no syllable-level score and no prosody score; the tone number in the API is our pitch-contour result or `null`.
+- The tone scorer measures pitch shape only. It does not judge articulation, and it splits syllables proportionally rather than force-aligning them, so pauses can shift syllable boundaries.
+- Two words lack English glosses: `w07572` (精彩纷呈) and `w07793` (口哨儿). They carry `missing-english` in `reviewFlags`.
+- Browser speech synthesis quality varies by platform and voice. It is the offline fallback, not the product audio: the 8,958 clips are not checked in, and `public/audio` is empty until `pnpm audio:generate` runs with a TTS key.
+- The band-3 dialogue pack is authored and loaded, but `verify-dialogues.ts` still whitelists bands 1–2, so it is not CI-gated.
+- There is no runtime test of the DB-backed routes: no Supabase instance was available. The routes are type-checked, and their pure helpers are unit-tested, but the SQL and RLS paths have not been exercised end to end.
+- The Azure pronunciation path is type-checked and unit-tested at its boundaries, but it has not been verified against the live service.
+- Dialogues cover HSK 1–3 only. Bands 4+ have no authored dialogue and fall back to official grammar examples in the exchange section.
+
+---
+
 ## 2. Product thesis
 
 Most Mandarin apps teach words in isolation. Dao is a **simulation with a memory**, built on three loops:
@@ -135,7 +161,7 @@ Note: levels 7–9 are assessed by **one joint paper**. Build to the standard; d
 
 ### Unit math
 
-~15 + 20 + 25 + 30 + 36 + 40 + 60 = **226 units**. Each unit ships 8–12 assets. That is a content operation, not a feature. Budget for it explicitly.
+The generated spine has **175 units**: HSK 1 20, HSK 2 20, HSK 3 20, HSK 4 25, HSK 5 25, HSK 6 25, HSK 7–9 40. Unit size is fixed per band (15, 10, 25, 40, 64, 72, 140 words), so only the last unit of a band may be shorter. That is a content operation, not a feature. Budget for it explicitly.
 
 ### Content pipeline
 

@@ -32,5 +32,50 @@ jobs:
           cache: pnpm
 
       - run: pnpm install --frozen-lockfile
-      - run: pnpm typecheck
-      - run: pnpm build
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      # The spine is generated from vendored sources, so rebuild it in CI and
+      # fail if the committed packs differ. This is what stops hand-edited
+      # content from drifting away from the build script.
+      - name: Rebuild HSK spine
+        run: pnpm content:build
+
+      - name: Spine matches the build script
+        run: |
+          if ! git diff --quiet -- content/generated; then
+            echo "::error::content/generated is out of date. Run 'pnpm content:build' and commit the result."
+            git diff --stat -- content/generated
+            exit 1
+          fi
+
+      - name: Validate spine content
+        run: pnpm content:verify
+
+      - name: Unit tests
+        run: pnpm test
+
+      - name: Build
+        run: pnpm build
+
+  audio-budget:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.22.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      # Fails loudly if lesson generation breaks or the pre-generation bill
+      # changes by more than the threshold in the script.
+      - name: Audio budget report
+        run: pnpm audio:report

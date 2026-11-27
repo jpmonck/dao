@@ -4,6 +4,7 @@ import { LearningPathManager } from "@/lib/curriculum/path-manager";
 import { getCurriculumStage, type ProficiencyLevel } from "@/lib/curriculum/structure";
 import { MainNav } from "@/components/layout/main-nav";
 import { DashboardContent } from "@/components/dashboard/DashboardContent";
+import { TodayPanel } from "@/components/dashboard/TodayPanel";
 
 export default async function DashboardPage() {
   const supabase = await createClient();
@@ -93,9 +94,39 @@ export default async function DashboardPage() {
     };
   }
 
+  // Review debt and finished units are optional: if the spine migration has not
+  // been applied, the dashboard still renders with honest empty states.
+  let dueCount: number | null = null;
+  let completedUnitIds: string[] = [];
+  try {
+    const nowIso = new Date().toISOString();
+    const { count } = await supabase
+      .from("hsk_item_progress")
+      .select("*", { count: "exact", head: true })
+      .eq("user_id", data.user.id)
+      .lte("due", nowIso)
+      .not("state", "eq", "new");
+    dueCount = count ?? 0;
+
+    const { data: finished } = await supabase
+      .from("hsk_lesson_sessions")
+      .select("unit_id")
+      .eq("user_id", data.user.id)
+      .not("ended_at", "is", null);
+    completedUnitIds = Array.from(
+      new Set((finished ?? []).map((row) => row.unit_id as string)),
+    );
+  } catch {
+    dueCount = null;
+    completedUnitIds = [];
+  }
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-cyan-50">
       <MainNav />
+      <div className="container mx-auto px-4 pt-6">
+        <TodayPanel dueCount={dueCount} completedUnitIds={completedUnitIds} />
+      </div>
       <DashboardContent
         profile={profile}
         lessons={lessons || []}

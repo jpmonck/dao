@@ -19,6 +19,9 @@ const translations: Record<Language, Record<string, string>> = {
     // Navigation
     'nav.dashboard': 'Dashboard',
     'nav.learn': 'Learn',
+    'nav.curriculum': 'Curriculum',
+    'nav.review': 'Review',
+    'nav.tutors': 'Tutors',
     'nav.converse': 'Converse',
     'nav.vocabulary': 'Vocabulary',
     'nav.progress': 'Progress',
@@ -108,6 +111,9 @@ const translations: Record<Language, Record<string, string>> = {
     // Navigation
     'nav.dashboard': '仪表板',
     'nav.learn': '学习',
+    'nav.curriculum': '课程',
+    'nav.review': '复习',
+    'nav.tutors': '导师',
     'nav.converse': '对话',
     'nav.vocabulary': '词汇',
     'nav.progress': '进度',
@@ -197,6 +203,9 @@ const translations: Record<Language, Record<string, string>> = {
     // Same as zh, but will be rendered with pinyin
     'nav.dashboard': '仪表板',
     'nav.learn': '学习',
+    'nav.curriculum': '课程',
+    'nav.review': '复习',
+    'nav.tutors': '导师',
     'nav.converse': '对话',
     'nav.vocabulary': '词汇',
     'nav.progress': '进度',

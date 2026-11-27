@@ -1,0 +1,100 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+
+import { TutorCard } from '@/components/tutors/TutorCard';
+import {
+  availabilityFor,
+  nextOpenSlot,
+} from '@/lib/tutors/availability';
+import { TUTOR_ROSTER, disclaimer } from '@/lib/tutors/roster';
+
+export const dynamic = 'force-dynamic';
+
+export const metadata: Metadata = {
+  title: 'Tutors | Dao',
+  description:
+    'Six simulated Mandarin tutors with distinct correction styles, HSK bands, and weekly availability.',
+};
+
+const dateFormat = new Intl.DateTimeFormat('en-US', {
+  weekday: 'long',
+  month: 'long',
+  day: 'numeric',
+});
+
+export default function TutorsPage() {
+  const now = new Date();
+  const dateLabel = dateFormat.format(now);
+
+  return (
+    <main className="min-h-screen bg-background text-foreground">
+      <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
+        <header className="max-w-2xl space-y-3">
+          <nav aria-label="Breadcrumb">
+            <Link
+              href="/dashboard"
+              className="rounded-sm text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            >
+              Dashboard
+            </Link>
+          </nav>
+          <p className="text-xs font-semibold text-primary">
+            Simulated tutor roster
+          </p>
+          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+            Six tutors, six methods
+          </h1>
+          <p className="text-base leading-relaxed text-muted-foreground">
+            Each tutor teaches Mandarin differently. The badges and figures
+            describe how they correct, how much English they use, and how much
+            support they give.
+          </p>
+          <p className="text-sm text-muted-foreground">
+            {TUTOR_ROSTER.length} tutors · HSK 1–9 · {dateLabel}
+          </p>
+        </header>
+
+        <section
+          aria-labelledby="disclaimer-heading"
+          className="mt-6 rounded-xl border border-border bg-secondary/50 p-4 sm:p-5"
+        >
+          <h2 id="disclaimer-heading" className="text-sm font-semibold">
+            About these tutors
+          </h2>
+          <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+            {disclaimer}
+          </p>
+        </section>
+
+        <section aria-labelledby="roster-heading" className="mt-8">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 id="roster-heading" className="text-xl font-semibold">
+              The roster
+            </h2>
+            <p className="text-sm text-muted-foreground">
+              The weekly pattern is fixed.
+            </p>
+          </div>
+
+          <ul className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            {TUTOR_ROSTER.map((tutor) => (
+              <li key={tutor.id} className="min-w-0">
+                <TutorCard
+                  tutor={tutor}
+                  slots={availabilityFor(tutor.id, now)}
+                  nextOpen={nextOpenSlot(tutor.id, now)}
+                  dateLabel={dateLabel}
+                />
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <p className="mt-8 text-xs leading-relaxed text-muted-foreground">
+          Availability is simulated and repeats weekly. No real tutor, booking,
+          or payment is involved.
+        </p>
+      </div>
+    </main>
+  );
+}

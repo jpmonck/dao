@@ -16,6 +16,9 @@ import {
   UserCircle,
   Trophy,
   Sparkles,
+  GraduationCap,
+  RefreshCw,
+  Users,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -38,6 +41,21 @@ const navigationItems = [
     key: "nav.dashboard",
     href: "/dashboard",
     icon: LayoutDashboard,
+  },
+  {
+    key: "nav.curriculum",
+    href: "/hsk",
+    icon: GraduationCap,
+  },
+  {
+    key: "nav.review",
+    href: "/review",
+    icon: RefreshCw,
+  },
+  {
+    key: "nav.tutors",
+    href: "/tutors",
+    icon: Users,
   },
   {
     key: "nav.learn",

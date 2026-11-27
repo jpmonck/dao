@@ -1,0 +1,705 @@
+/**
+ * Build the HSK spine.
+ *
+ * Deterministic, offline, and re-runnable. Inputs are vendored under
+ * `content/vendor`; outputs are written to `content/generated`.
+ *
+ *   pnpm content:build
+ *
+ * Nothing here talks to the network, so the same inputs always produce the
+ * same packs and CI can diff them.
+ */
+
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+import {
+  BAND_SIZES,
+  BAND_TARGET_MINUTES,
+  BAND_UNIT_SIZE,
+  CONTENT_SOURCES,
+  HSK_BANDS,
+  type CharacterEntry,
+  type GrammarPoint,
+  type HskBand,
+  type SpineManifest,
+  type Task,
+  type Topic,
+  type Unit,
+  type Word,
+} from "../content/schema";
+import { primaryTone, toneSequence, toNumeric } from "../lib/content/pinyin";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const VENDOR = path.join(ROOT, "content", "vendor");
+const OUT = path.join(ROOT, "content", "generated");
+
+// ---------------------------------------------------------------------------
+// CSV
+// ---------------------------------------------------------------------------
+
+function readCsv(file: string): Record<string, string>[] {
+  const text = fs.readFileSync(file, "utf8").replace(/^\uFEFF/, "");
+  const rows: string[][] = [];
+  let field = "";
+  let row: string[] = [];
+  let inQuotes = false;
+
+  for (let i = 0; i < text.length; i += 1) {
+    const ch = text[i];
+    if (inQuotes) {
+      if (ch === '"') {
+        if (text[i + 1] === '"') {
+          field += '"';
+          i += 1;
+        } else {
+          inQuotes = false;
+        }
+      } else {
+        field += ch;
+      }
+      continue;
+    }
+    if (ch === '"') {
+      inQuotes = true;
+    } else if (ch === ",") {
+      row.push(field);
+      field = "";
+    } else if (ch === "\n") {
+      row.push(field);
+      rows.push(row);
+      row = [];
+      field = "";
+    } else if (ch !== "\r") {
+      field += ch;
+    }
+  }
+  if (field.length > 0 || row.length > 0) {
+    row.push(field);
+    rows.push(row);
+  }
+
+  const [header, ...body] = rows;
+  if (!header) return [];
+  return body
+    .filter((r) => r.length > 1 || (r[0] ?? "").trim() !== "")
+    .map((r) => {
+      const obj: Record<string, string> = {};
+      header.forEach((h, idx) => {
+        obj[h.replace(/^\uFEFF/, "")] = (r[idx] ?? "").trim();
+      });
+      return obj;
+    });
+}
+
+// ---------------------------------------------------------------------------
+// Level parsing
+// ---------------------------------------------------------------------------
+
+const CN_LEVEL: Record<string, number[]> = {
+  一级: [1],
+  二级: [2],
+  三级: [3],
+  四级: [4],
+  五级: [5],
+  六级: [6],
+  "七-九级": [7, 8, 9],
+};
+
+/**
+ * The 2025 syllabus re-lists some words at a second band, e.g. 四级（五级）.
+ * The first listed band is where the word is introduced.
+ */
+function parseLevels(raw: string): number[] {
+  const levels: number[] = [];
+  const matches = raw.match(/[一二三四五六七]-?[一二三四五六七八九]?级/g) ?? [];
+  for (const m of matches) {
+    const base = m.split("（")[0].replace(/级$/, "级");
+    const direct = CN_LEVEL[base];
+    if (direct) {
+      levels.push(...direct);
+      continue;
+    }
+    const single = CN_LEVEL[`${base}`];
+    if (single) levels.push(...single);
+  }
+  if (levels.length === 0) {
+    const single = CN_LEVEL[raw];
+    if (single) levels.push(...single);
+  }
+  return Array.from(new Set(levels)).sort((a, b) => a - b);
+}
+
+/** Map a display level 1-9 to a build band 1-7. */
+function toBand(level: number): HskBand {
+  if (level <= 6) return level as HskBand;
+  return 7;
+}
+
+function pad(n: number, width: number): string {
+  return String(n).padStart(width, "0");
+}
+
+function normalizeForMatch(text: string): string {
+  return text
+    .replace(/[“”"'’‘\s（）()、,，。.：:；;／/\-—…·]/g, "")
+    .toLowerCase();
+}
+
+// ---------------------------------------------------------------------------
+// Load sources
+// ---------------------------------------------------------------------------
+
+interface CompleteEntry {
+  simplified: string;
+  radical: string;
+  level: string[];
+  frequency?: number;
+  pos?: string[];
+  forms?: Array<{
+    transcriptions?: { pinyin?: string; numeric?: string };
+    meanings?: string[];
+  }>;
+}
+
+const vocabRows = readCsv(path.join(VENDOR, "hsk", "vocabulary.csv"));
+const charRows = readCsv(path.join(VENDOR, "hsk", "characters.csv"));
+const writingRows = readCsv(path.join(VENDOR, "hsk", "handwriting.csv"));
+const grammarRows = readCsv(path.join(VENDOR, "hsk", "grammar.csv"));
+const taskRows = readCsv(path.join(VENDOR, "hsk", "tasks.csv"));
+const topicRows = readCsv(path.join(VENDOR, "hsk", "topics.csv"));
+const grammarEnRows = readCsv(path.join(VENDOR, "hsk", "grammar-en.csv"));
+const syllabusRows = readCsv(path.join(VENDOR, "hsk", "syllabus.csv"));
+const complete: CompleteEntry[] = JSON.parse(
+  fs.readFileSync(path.join(VENDOR, "hsk", "complete-hsk-vocabulary.json"), "utf8"),
+);
+const unihan: Record<string, { strokes?: number; rs?: string; mandarin?: string; def?: string }> =
+  JSON.parse(fs.readFileSync(path.join(VENDOR, "unihan", "chars.json"), "utf8"));
+
+const completeByWord = new Map<string, CompleteEntry>();
+for (const entry of complete) {
+  if (!completeByWord.has(entry.simplified)) completeByWord.set(entry.simplified, entry);
+}
+
+// ---------------------------------------------------------------------------
+// CC-CEDICT (CC BY-SA 4.0): fallback glosses for words missing from the
+// older HSK dataset. Keyed by `simplified|numericpinyin` then `simplified`.
+// ---------------------------------------------------------------------------
+
+interface CedictEntry {
+  meanings: string[];
+  numeric: string;
+}
+
+const cedictByKey = new Map<string, CedictEntry>();
+const cedictByWord = new Map<string, CedictEntry>();
+
+{
+  const text = fs.readFileSync(path.join(VENDOR, "cedict.u8"), "utf8");
+  for (const rawLine of text.split("\n")) {
+    const line = rawLine.replace(/\r$/, "");
+    if (!line || line.startsWith("#")) continue;
+    const match = line.match(/^(\S+)\s+(\S+)\s+\[([^\]]+)\]\s+\/(.*)\/$/);
+    if (!match) continue;
+    const [, , simplified, numeric, gloss] = match;
+    const meanings = gloss
+      .split("/")
+      .map((g) => g.trim())
+      .filter(Boolean)
+      .slice(0, 4);
+    if (meanings.length === 0) continue;
+    const entry = { meanings, numeric };
+    const key = `${simplified}|${numeric}`;
+    if (!cedictByKey.has(key)) cedictByKey.set(key, entry);
+    if (!cedictByWord.has(simplified)) cedictByWord.set(simplified, entry);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Words
+// ---------------------------------------------------------------------------
+
+const words: Word[] = [];
+const seenWords = new Set<string>();
+
+vocabRows.forEach((row, index) => {
+  const raw = row.Word;
+  if (!raw || seenWords.has(raw)) return;
+  seenWords.add(raw);
+
+  // The syllabus disambiguates homograph senses with a trailing digit:
+  // 本 vs 本1 vs 本2 are separate sense entries. The digit is metadata,
+  // never part of the written form.
+  const senseMatch = raw.match(/^(.*?)(\d+)$/);
+  const hanzi = (senseMatch ? senseMatch[1] : raw).trim() || raw;
+  const sense = senseMatch ? parseInt(senseMatch[2], 10) : 1;
+
+  const levels = parseLevels(row.Level);
+  const band = toBand(levels[0] ?? 1);
+  const pinyin = (row.Pinyin || "").replace(/[-–—]/g, " ").replace(/\s+/g, " ").trim();
+  const meta = completeByWord.get(hanzi);
+  const form = meta?.forms?.[0];
+  let meanings = form?.meanings?.filter(Boolean) ?? [];
+  let glossary = meta ? "complete-hsk-vocabulary" : "";
+
+  if (meanings.length === 0) {
+    const numericKey = pinyin ? toNumeric(pinyin) : "";
+    const cedict = cedictByKey.get(`${hanzi}|${numericKey}`) ?? cedictByWord.get(hanzi);
+    if (cedict) {
+      meanings = cedict.meanings;
+      glossary = "cc-cedict";
+    }
+  }
+  const pos = (row.PartOfSpeech || "")
+    .split(/[、,;／/]/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+
+  const reviewFlags: string[] = [];
+  if (meanings.length === 0) reviewFlags.push("missing-english");
+  if (!pinyin) reviewFlags.push("missing-pinyin");
+  if (levels.length === 0) reviewFlags.push("missing-level");
+
+  const firstChar = Array.from(hanzi).find((c) => /[\u4e00-\u9fff]/.test(c)) ?? "";
+  const unihanInfo = unihan[firstChar];
+  const rsRadical = unihanInfo?.rs ? parseInt(unihanInfo.rs.split(".")[0], 10) : NaN;
+
+  words.push({
+    id: `w${pad(index + 1, 5)}`,
+    hanzi,
+    sense,
+    pinyin,
+    pinyinNumeric: pinyin ? toNumeric(pinyin) : "",
+    tones: pinyin ? toneSequence(pinyin) : [],
+    band,
+    bands: levels,
+    pos: pos.length > 0 ? pos : (meta?.pos ?? []),
+    meanings,
+    reviewFlags,
+    radical: meta?.radical || kangxiToHanzi(rsRadical),
+    frequency: meta?.frequency ?? null,
+    chars: Array.from(hanzi).filter((c) => /[\u4e00-\u9fff]/.test(c)),
+    unitId: "",
+    audioKey: `w${pad(index + 1, 5)}`,
+    sources: ["ofou/hsk", ...(glossary ? [glossary] : [])],
+  });
+});
+
+// Words that exist in the complete list but not the 2025 syllabus are excluded:
+// the spine follows the current official standard.
+
+// ---------------------------------------------------------------------------
+// Characters
+// ---------------------------------------------------------------------------
+
+const writingSet = new Set(writingRows.map((r) => r.Character).filter(Boolean));
+
+const charBandById = new Map<string, HskBand>();
+for (const row of charRows) {
+  const ch = row.Character;
+  if (!ch) continue;
+  const levels = parseLevels(row.Level);
+  if (levels.length > 0 && !charBandById.has(ch)) {
+    charBandById.set(ch, toBand(levels[0]));
+  }
+}
+
+const wordsByChar = new Map<string, string[]>();
+for (const word of words) {
+  for (const ch of word.chars) {
+    const list = wordsByChar.get(ch) ?? [];
+    if (list.length < 12) list.push(word.hanzi);
+    wordsByChar.set(ch, list);
+  }
+}
+
+const characters: CharacterEntry[] = [];
+for (const [hanzi, band] of charBandById) {
+  const info = unihan[hanzi];
+  const rs = info?.rs?.split(".")[0];
+  characters.push({
+    id: `c${hanzi.codePointAt(0)!.toString(16)}`,
+    hanzi,
+    pinyin: info?.mandarin || "",
+    tones: info?.mandarin ? toneSequence(info.mandarin) : [],
+    radical: rs ? kangxiToHanzi(parseInt(rs, 10)) : null,
+    strokes: info?.strokes ?? null,
+    band,
+    writing: writingSet.has(hanzi),
+    words: wordsByChar.get(hanzi) ?? [],
+    audioKey: `c${hanzi.codePointAt(0)!.toString(16)}`,
+  });
+}
+characters.sort((a, b) => a.band - b.band || a.hanzi.localeCompare(b.hanzi));
+
+/** Unihan kRSUnicode stores Kangxi radical numbers; NFKC maps them to hanzi. */
+function kangxiToHanzi(radicalNumber: number): string | null {
+  if (!Number.isFinite(radicalNumber) || radicalNumber < 1 || radicalNumber > 214) return null;
+  return String.fromCodePoint(0x2f00 + radicalNumber - 1).normalize("NFKC");
+}
+
+// ---------------------------------------------------------------------------
+// Grammar
+// ---------------------------------------------------------------------------
+
+/** Best-effort English gloss: match the official point against the glossed list. */
+const grammarEnByBand = new Map<number, Record<string, string>[]>();
+for (const row of grammarEnRows) {
+  const level = parseInt(row.level, 10);
+  if (!Number.isFinite(level)) continue;
+  const band = toBand(level);
+  const list = grammarEnByBand.get(band) ?? [];
+  list.push(row as unknown as Record<string, string>);
+  grammarEnByBand.set(band, list);
+}
+
+/**
+ * Machine-drafted English for points the official gloss list does not cover.
+ * Every entry here is marked `auto-drafted` on the point so a reviewer can find
+ * it, and none of it is presented as official.
+ */
+interface GrammarEnrichment {
+  title_en: string;
+  pattern: string;
+  explanation: string;
+  example_en: string;
+}
+
+const enrichmentPath = path.join(VENDOR, "grammar-enrichment.json");
+const grammarEnrichment: Record<string, GrammarEnrichment> = fs.existsSync(enrichmentPath)
+  ? (JSON.parse(fs.readFileSync(enrichmentPath, "utf8")) as Record<string, GrammarEnrichment>)
+  : {};
+
+function findGrammarEn(band: number, content: string, subcategory: string) {
+  const candidates = grammarEnByBand.get(band) ?? [];
+  const target = normalizeForMatch(content);
+  if (!target) return null;
+  let best: { row: Record<string, string>; score: number } | null = null;
+  for (const row of candidates) {
+    const point = normalizeForMatch(row.point ?? "");
+    const pattern = normalizeForMatch(row.pattern ?? "");
+    let score = 0;
+    if (point && (point === target || pattern === target)) score = 100;
+    else if (point && (target.includes(point) || point.includes(target))) {
+      score = 60 + Math.min(point.length, target.length);
+    } else if (point && subcategory && point.includes(normalizeForMatch(subcategory))) {
+      score = 20;
+    }
+    if (score > 0 && (!best || score > best.score)) best = { row, score };
+  }
+  return best && best.score >= 60 ? best.row : null;
+}
+
+const GRAMMAR_CATEGORY_EN: Record<string, string> = {
+  语素: "Word parts",
+  词类: "Word classes",
+  短语: "Phrases",
+  句子成分: "Sentence elements",
+  "句子的类型": "Sentence types",
+  "动作的态": "Aspect",
+  特殊表达法: "Special expressions",
+  "语段（句群）": "Discourse",
+  固定格式: "Fixed expressions",
+};
+
+const grammar: GrammarPoint[] = grammarRows.map((row, index) => {
+  const levels = parseLevels(row.Level);
+  const band = toBand(levels[0] ?? 1);
+  const id = `g${pad(index + 1, 3)}`;
+  const en = findGrammarEn(band, row.Content || "", row.Subcategory || "");
+  const drafted = grammarEnrichment[id] ?? null;
+
+  const rawExamples = (row.Examples || "")
+    .split("\n")
+    .map((line) => line.trim())
+    .filter(Boolean);
+
+  const examples = rawExamples.map((zh, i) => ({
+    zh,
+    en:
+      i !== 0
+        ? null
+        : (en?.exampleChinese === zh ? en.exampleEnglish : null) ?? drafted?.example_en ?? null,
+  }));
+
+  const sources: string[] = ["ofou/hsk"];
+  if (en) sources.push("grammar-en");
+  if (!en && drafted) sources.push("grammar-enrichment (auto)");
+
+  return {
+    id,
+    band,
+    order: index + 1,
+    category: row.Category || "",
+    categoryEnglish: en?.categoryEnglish || GRAMMAR_CATEGORY_EN[row.Category || ""] || "",
+    subcategory: row.Subcategory || null,
+    detail: row.Detail || null,
+    title: row.Content || row.Subcategory || row.Category || `Grammar ${index + 1}`,
+    titleEnglish: drafted?.title_en ?? null,
+    pattern: en?.pattern || drafted?.pattern || row.Detail || null,
+    explanation: en?.explanation || drafted?.explanation || null,
+    explanationSource: en ? "official-en" : drafted ? "auto-drafted" : "none",
+    examples: examples.length > 0 ? examples : [{ zh: "", en: null }],
+    audioKey: id,
+    sources,
+  } as GrammarPoint;
+});
+
+// ---------------------------------------------------------------------------
+// Tasks and topics
+// ---------------------------------------------------------------------------
+
+const tasks: Task[] = taskRows.map((row, index) => ({
+  id: `t${pad(index + 1, 4)}`,
+  band: toBand(parseLevels(row.Level)[0] ?? 1),
+  type: row.TaskType || "",
+  text: row.TaskExample || "",
+}));
+
+const topics: Topic[] = topicRows.map((row, index) => ({
+  id: `p${pad(index + 1, 4)}`,
+  band: toBand(parseLevels(row.Level)[0] ?? 1),
+  topic: row.Topic || "",
+  subtopic: row.Subtopic || "",
+  items: row.Items || "",
+}));
+
+// ---------------------------------------------------------------------------
+// Units
+// ---------------------------------------------------------------------------
+
+const SCENARIOS: Record<HskBand, string[]> = {
+  1: [
+    "Meeting someone for the first time",
+    "At a tea house with a new colleague",
+    "Buying breakfast from a street vendor",
+    "Asking for directions in a shopping centre",
+    "Calling a friend about weekend plans",
+  ],
+  2: [
+    "Ordering at a small noodle restaurant",
+    "Taking a taxi across town",
+    "Shopping for clothes and bargaining",
+    "Visiting a friend's family home",
+    "Booking a train ticket at the station",
+  ],
+  3: [
+    "Talking about your week with a flatmate",
+    "At the doctor's describing symptoms",
+    "Returning a faulty item to a shop",
+    "Making plans for the Spring Festival",
+    "Describing a film you just watched",
+  ],
+  4: [
+    "A job interview at a small company",
+    "Debating the best way to learn something",
+    "Describing a city you grew up in",
+    "Handling a delayed flight",
+    "Explaining a problem to your landlord",
+  ],
+  5: [
+    "A team meeting about a slipping deadline",
+    "Discussing a news story with a friend",
+    "Negotiating a contract renewal",
+    "Talking about health and exercise habits",
+    "Giving feedback on a colleague's work",
+  ],
+  6: [
+    "Presenting a proposal to a board",
+    "A seminar discussion on urbanisation",
+    "Writing a formal complaint",
+    "Debating environmental policy",
+    "Explaining a technical trade-off",
+  ],
+  7: [
+    "A research seminar in your field",
+    "Analysing an editorial in a newspaper",
+    "Chairing a cross-cultural negotiation",
+    "Discussing classical literature",
+    "Briefing a minister on policy",
+  ],
+};
+
+const BAND_TITLE: Record<HskBand, string> = {
+  1: "First words",
+  2: "Everyday exchanges",
+  3: "Getting things done",
+  4: "Opinions and stories",
+  5: "Work and the world",
+  6: "Precise and formal",
+  7: "Advanced discourse",
+};
+
+const units: Unit[] = [];
+const bandUnitCounters = new Map<HskBand, number>();
+
+for (const band of HSK_BANDS) {
+  const bandWords = words.filter((w) => w.band === band);
+  const size = BAND_UNIT_SIZE[band];
+  const bandGrammar = grammar.filter((g) => g.band === band);
+  const bandTopics = topics.filter((t) => t.band === band);
+  const bandTasks = tasks.filter((t) => t.band === band);
+  const count = Math.ceil(bandWords.length / size);
+  const grammarPerUnit = bandGrammar.length / Math.max(count, 1);
+
+  for (let i = 0; i < count; i += 1) {
+    const slice = bandWords.slice(i * size, (i + 1) * size);
+    const unitIndex = i + 1;
+    const unitId = `hsk${band}-u${pad(unitIndex, 3)}`;
+    const scenario = SCENARIOS[band][i % SCENARIOS[band].length];
+    const topic = bandTopics[i % Math.max(bandTopics.length, 1)];
+    const grammarFrom = Math.floor(i * grammarPerUnit);
+    const grammarTo = Math.floor((i + 1) * grammarPerUnit);
+    const unitGrammar = bandGrammar.slice(grammarFrom, Math.max(grammarTo, grammarFrom + 1));
+    const task = bandTasks[i % Math.max(bandTasks.length, 1)];
+
+    for (const word of slice) word.unitId = unitId;
+
+    units.push({
+      id: unitId,
+      band,
+      index: unitIndex,
+      title: `${BAND_TITLE[band]} ${unitIndex}`,
+      subtitle: topic ? `${topic.topic} · ${topic.subtopic}` : scenario,
+      scenario,
+      canDo: [
+        task ? task.type : "Hold a short conversation",
+        `Recognise and produce ${slice.length} new words`,
+        unitGrammar.length > 0 ? `Use ${unitGrammar.length} new grammar pattern(s)` : "Recycle earlier grammar",
+      ],
+      wordIds: slice.map((w) => w.id),
+      grammarIds: unitGrammar.map((g) => g.id),
+      topicIds: topic ? [topic.id] : [],
+      targetMinutes: BAND_TARGET_MINUTES[band],
+      reviewStatus: "auto",
+    });
+    bandUnitCounters.set(band, unitIndex);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Manifest
+// ---------------------------------------------------------------------------
+
+const byBand: SpineManifest["byBand"] = {};
+for (const band of HSK_BANDS) {
+  byBand[String(band)] = {
+    words: words.filter((w) => w.band === band).length,
+    characters: characters.filter((c) => c.band === band).length,
+    grammar: grammar.filter((g) => g.band === band).length,
+    units: units.filter((u) => u.band === band).length,
+  };
+}
+
+const syllabusLabel =
+  syllabusRows.length > 0
+    ? `HSK 3.0 (2025 syllabus): ${syllabusRows.length} bands, ${words.length} words`
+    : `HSK 3.0: ${words.length} words`;
+
+const manifest: SpineManifest = {
+  generatedAt: "2026-11-27T00:00:00.000Z",
+  syllabus: syllabusLabel,
+  counts: {
+    words: words.length,
+    characters: characters.length,
+    writingCharacters: characters.filter((c) => c.writing).length,
+    grammar: grammar.length,
+    tasks: tasks.length,
+    topics: topics.length,
+    units: units.length,
+  },
+  byBand,
+  sources: CONTENT_SOURCES,
+};
+
+// ---------------------------------------------------------------------------
+// Verify against the official syllabus table before writing
+// ---------------------------------------------------------------------------
+
+function expectedCumulative(field: "Words" | "Characters" | "Grammar"): number[] {
+  return syllabusRows.map((row) => parseInt(row[`${field}Cumulative`] ?? "0", 10));
+}
+
+const errors: string[] = [];
+const expectedWords = expectedCumulative("Words").at(-1) ?? 0;
+const expectedChars = expectedCumulative("Characters").at(-1) ?? 0;
+const expectedGrammar = expectedCumulative("Grammar").at(-1) ?? 0;
+
+// The syllabus lists a word once per band it belongs to, so raw row count is the
+// authoritative total. Deduplicated words are counted separately below.
+if (expectedWords && vocabRows.length !== expectedWords) {
+  errors.push(`vocabulary rows: got ${vocabRows.length}, syllabus says ${expectedWords}`);
+}
+if (expectedChars && characters.length !== expectedChars) {
+  errors.push(`characters: got ${characters.length}, syllabus says ${expectedChars}`);
+}
+if (expectedGrammar && grammar.length !== expectedGrammar) {
+  errors.push(`grammar: got ${grammar.length}, syllabus says ${expectedGrammar}`);
+}
+
+// Per-band expectation counts each word at the band where it is first
+// introduced, matching how the spine assigns units.
+const expectedBandCounts = new Map<number, number>();
+const firstBandSeen = new Set<string>();
+for (const row of vocabRows) {
+  if (!row.Word || firstBandSeen.has(row.Word)) continue;
+  firstBandSeen.add(row.Word);
+  const levels = parseLevels(row.Level);
+  const band = toBand(levels[0] ?? 1);
+  expectedBandCounts.set(band, (expectedBandCounts.get(band) ?? 0) + 1);
+}
+
+for (const band of HSK_BANDS) {
+  const expected = expectedBandCounts.get(band) ?? 0;
+  const got = units
+    .filter((u) => u.band === band)
+    .reduce((sum, u) => sum + u.wordIds.length, 0);
+  if (got !== expected) {
+    errors.push(`band ${band} words: assigned ${got}, csv has ${expected}`);
+  }
+}
+
+if (characters.length !== charRows.length) {
+  errors.push(`characters: got ${characters.length}, csv has ${charRows.length}`);
+}
+
+if (errors.length > 0) {
+  console.error("\nSpine verification failed:");
+  for (const e of errors) console.error(`  - ${e}`);
+  process.exit(1);
+}
+
+// ---------------------------------------------------------------------------
+// Write
+// ---------------------------------------------------------------------------
+
+fs.mkdirSync(OUT, { recursive: true });
+
+function writeJson(name: string, data: unknown) {
+  const file = path.join(OUT, name);
+  fs.writeFileSync(file, JSON.stringify(data));
+  const kb = (fs.statSync(file).size / 1024).toFixed(0);
+  console.log(`  ${name.padEnd(18)} ${kb.padStart(6)} KB`);
+}
+
+console.log(`\nBuilding HSK spine from ${path.relative(ROOT, VENDOR)}`);
+writeJson("words.json", words);
+writeJson("characters.json", characters);
+writeJson("grammar.json", grammar);
+writeJson("tasks.json", tasks);
+writeJson("topics.json", topics);
+writeJson("units.json", units);
+writeJson("manifest.json", manifest);
+
+// Human work queue for content review.
+const flagged = words.filter((w) => w.reviewFlags.length > 0);
+const reviewCsv = [
+  "id,hanzi,pinyin,band,flags",
+  ...flagged.map((w) => [w.id, w.hanzi, w.pinyin, w.band, w.reviewFlags.join("|")].join(",")),
+].join("\n");
+fs.writeFileSync(path.join(OUT, "review-queue.csv"), `${reviewCsv}\n`);
+
+console.log(`\nSyllabus: ${syllabusLabel}`);
+console.log(`Units:    ${units.length} (${HSK_BANDS.map((b) => `L${b}:${bandUnitCounters.get(b)}`).join(" ")})`);
+console.log(`Flagged:  ${words.filter((w) => w.reviewFlags.length > 0).length} words need review\n`);

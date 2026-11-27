@@ -1,0 +1,871 @@
+{
+  "band": 1,
+  "dialogues": [
+    {
+      "unitId": "hsk1-u001",
+      "title": "First Day, First Lesson",
+      "setting": "Two new classmates greet each other outside the classroom before their first lesson.",
+      "turns": [
+        {
+          "speaker": "A",
+          "hanzi": "同学们，你们好！",
+          "pinyin": "tóng xué men， nǐ men hǎo！",
+          "en": "Hello, everyone!"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "你们好！今天学习第一课。",
+          "pinyin": "nǐ men hǎo！ jīn tiān xué xí dì yī kè。",
+          "en": "Hello! Today we study lesson one."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "第一课，很好！",
+          "pinyin": "dì yī kè， hěn hǎo！",
+          "en": "Lesson one, very good!"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "我们学习吧！",
+          "pinyin": "wǒ men xué xí ba！",
+          "en": "Let's study!"
+        }
+      ],
+      "targetWords": [
+        "吧"
+      ],
+      "notes": "Deliberately simple: greetings plus 第一课. 吧 is the first softener the learner meets."
+    },
+    {
+      "unitId": "hsk1-u002",
+      "title": "Tea Before Class",
+      "setting": "A new colleague offers tea at a tea house and checks tomorrow's class plan.",
+      "turns": [
+        {
+          "speaker": "A",
+          "hanzi": "你好！喝茶吧。",
+          "pinyin": "nǐ hǎo！ hē chá ba。",
+          "en": "Hi! Let's have tea."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "好，我喝茶。",
+          "pinyin": "hǎo， wǒ hē chá。",
+          "en": "Sure, I'll have tea."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "你明天能不能来上课？",
+          "pinyin": "nǐ míng tiān néng bu néng lái shàng kè？",
+          "en": "Can you come to class tomorrow?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "能。明天上课。",
+          "pinyin": "néng。 míng tiān shàng kè。",
+          "en": "Yes. Class tomorrow."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "很好！",
+          "pinyin": "hěn hǎo！",
+          "en": "Great!"
+        }
+      ],
+      "targetWords": [
+        "茶"
+      ],
+      "notes": null
+    },
+    {
+      "unitId": "hsk1-u003",
+      "title": "Breakfast at the Shop",
+      "setting": "A customer buys a steamed bun from a street breakfast stall.",
+      "turns": [
+        {
+          "speaker": "A",
+          "hanzi": "你好！店里有包子？",
+          "pinyin": "nǐ hǎo！ diàn lǐ yǒu bāo zi？",
+          "en": "Hi! Do you have baozi in the shop?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "有。你买几个？",
+          "pinyin": "yǒu。 nǐ mǎi jǐ gè？",
+          "en": "Yes. How many?"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "我买一个。",
+          "pinyin": "wǒ mǎi yí gè。",
+          "en": "I'll buy one."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "好，你吃吧。",
+          "pinyin": "hǎo， nǐ chī ba。",
+          "en": "Okay, eat up."
+        }
+      ],
+      "targetWords": [
+        "店"
+      ],
+      "notes": "Prices need 块, which arrives in unit 7, so this early order sticks to 买 and 几个."
+    },
+    {
+      "unitId": "hsk1-u004",
+      "title": "Finding the Cinema",
+      "setting": "A shopper asks a passer-by how to get to the cinema inside a shopping centre.",
+      "turns": [
+        {
+          "speaker": "A",
+          "hanzi": "你好！电影院怎么去？",
+          "pinyin": "nǐ hǎo！ diàn yǐng yuàn zěn me qù？",
+          "en": "Hi! How do I get to the cinema?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "前边。",
+          "pinyin": "qián bian。",
+          "en": "Straight ahead."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "前边有什么？",
+          "pinyin": "qián bian yǒu shén me？",
+          "en": "What's ahead?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "前边是饭店，后边是电影院。",
+          "pinyin": "qián bian shì fàn diàn， hòu bian shì diàn yǐng yuàn。",
+          "en": "The restaurant is ahead; the cinema is behind it."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "好！",
+          "pinyin": "hǎo！",
+          "en": "Okay!"
+        }
+      ],
+      "targetWords": [
+        "饭店"
+      ],
+      "notes": null
+    },
+    {
+      "unitId": "hsk1-u005",
+      "title": "A Film Tomorrow",
+      "setting": "A phone call between friends about seeing a film tomorrow.",
+      "turns": [
+        {
+          "speaker": "A",
+          "hanzi": "你好！你明天去不去看电影？",
+          "pinyin": "nǐ hǎo！ nǐ míng tiān qù bu qù kàn diàn yǐng？",
+          "en": "Hi! Are you going to see a film tomorrow?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "去。电影很好看。",
+          "pinyin": "qù。 diàn yǐng hěn hǎo kàn。",
+          "en": "Yes. The film is very good."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "好，我想买一些水果。",
+          "pinyin": "hǎo， wǒ xiǎng mǎi yì xiē shuǐ guǒ。",
+          "en": "Great, I want to buy some fruit."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "好，明天去。",
+          "pinyin": "hǎo， míng tiān qù。",
+          "en": "Okay, see you tomorrow."
+        }
+      ],
+      "targetWords": [
+        "好看"
+      ],
+      "notes": null
+    },
+    {
+      "unitId": "hsk1-u006",
+      "title": "Eight in the Family",
+      "setting": "Two people meeting for the first time talk about family and tea.",
+      "turns": [
+        {
+          "speaker": "A",
+          "hanzi": "你好！你家有几口人？",
+          "pinyin": "nǐ hǎo！ nǐ jiā yǒu jǐ kǒu rén？",
+          "en": "Hi! How many people are in your family?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "八口人。",
+          "pinyin": "bā kǒu rén。",
+          "en": "Eight."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "你家有没有孩子？",
+          "pinyin": "nǐ jiā yǒu méi yǒu hái zi？",
+          "en": "Do you have children?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "有，我有一个孩子。",
+          "pinyin": "yǒu， wǒ yǒu yí gè hái zi。",
+          "en": "Yes, I have one child."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "好。你喝什么？",
+          "pinyin": "hǎo。 nǐ hē shén me？",
+          "en": "Okay. What are you drinking?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "我喝茶。",
+          "pinyin": "wǒ hē chá。",
+          "en": "I'm having tea."
+        }
+      ],
+      "targetWords": [
+        "家",
+        "几",
+        "喝"
+      ],
+      "notes": "吗 has not been taught yet, so the yes/no question uses 有没有."
+    },
+    {
+      "unitId": "hsk1-u007",
+      "title": "Tea with a New Colleague",
+      "setting": "A new colleague joins for tea and they talk about the tea.",
+      "turns": [
+        {
+          "speaker": "A",
+          "hanzi": "你好！你叫什么？",
+          "pinyin": "nǐ hǎo！ nǐ jiào shén me？",
+          "en": "Hi! What's your name?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "我叫小高。",
+          "pinyin": "wǒ jiào Xiǎo Gāo。",
+          "en": "I'm Xiao Gao."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "很高兴！你觉得这个茶怎么样？",
+          "pinyin": "hěn gāo xìng！ nǐ jué de zhè ge chá zěn me yàng？",
+          "en": "Nice to meet you! What do you think of this tea?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "很好，我很喜欢。",
+          "pinyin": "hěn hǎo， wǒ hěn xǐ huan。",
+          "en": "It's good, I like it a lot."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "好，我们一起喝吧。",
+          "pinyin": "hǎo， wǒ men yì qǐ hē ba。",
+          "en": "Great, let's drink together."
+        }
+      ],
+      "targetWords": [
+        "叫",
+        "觉得"
+      ],
+      "notes": null
+    },
+    {
+      "unitId": "hsk1-u008",
+      "title": "Two Baozi",
+      "setting": "A customer orders two steamed buns at a breakfast stall.",
+      "turns": [
+        {
+          "speaker": "A",
+          "hanzi": "你好！有包子吗？",
+          "pinyin": "nǐ hǎo！ yǒu bāo zi ma？",
+          "en": "Hi! Do you have baozi?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "有。你买几个？",
+          "pinyin": "yǒu。 nǐ mǎi jǐ gè？",
+          "en": "Yes. How many are you buying?"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "我买两个。",
+          "pinyin": "wǒ mǎi liǎng gè。",
+          "en": "I'll buy two."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "好，八块。",
+          "pinyin": "hǎo， bā kuài。",
+          "en": "Okay, eight yuan."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "好，给你钱。",
+          "pinyin": "hǎo， gěi nǐ qián。",
+          "en": "Here you go."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "好，谢谢！",
+          "pinyin": "hǎo， xiè xie！",
+          "en": "Thanks!"
+        }
+      ],
+      "targetWords": [
+        "买",
+        "两",
+        "吗"
+      ],
+      "notes": "First unit where 吗 and 两 are available, so the order can sound ordinary."
+    },
+    {
+      "unitId": "hsk1-u009",
+      "title": "Where Is the Bookshop?",
+      "setting": "A shopper asks for the bookshop and learns it is behind the supermarket.",
+      "turns": [
+        {
+          "speaker": "A",
+          "hanzi": "你好！请问，书店在哪里？",
+          "pinyin": "nǐ hǎo！ qǐng wèn， shū diàn zài nǎ lǐ？",
+          "en": "Hi! Excuse me, where is the bookshop?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "在前边。",
+          "pinyin": "zài qián bian。",
+          "en": "It's ahead."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "前边有超市吗？",
+          "pinyin": "qián bian yǒu chāo shì ma？",
+          "en": "Is there a supermarket ahead?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "有，书店在超市后边。",
+          "pinyin": "yǒu， shū diàn zài chāo shì hòu bian。",
+          "en": "Yes, the bookshop is behind the supermarket."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "好，谢谢！",
+          "pinyin": "hǎo， xiè xie！",
+          "en": "Okay, thanks!"
+        }
+      ],
+      "targetWords": [
+        "哪里"
+      ],
+      "notes": null
+    },
+    {
+      "unitId": "hsk1-u010",
+      "title": "The Film We Want",
+      "setting": "A phone call to confirm tomorrow's cinema plan.",
+      "turns": [
+        {
+          "speaker": "A",
+          "hanzi": "喂，你明天能去电影院吗？",
+          "pinyin": "wèi， nǐ míng tiān néng qù diàn yǐng yuàn ma？",
+          "en": "Hey, can you go to the cinema tomorrow?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "能。那个电影好看吗？",
+          "pinyin": "néng。 nà ge diàn yǐng hǎo kàn ma？",
+          "en": "Yes. Is that film good?"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "好看。我想看那个电影。",
+          "pinyin": "hǎo kàn。 wǒ xiǎng kàn nà ge diàn yǐng。",
+          "en": "It's good. I want to see it."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "好，明天见。",
+          "pinyin": "hǎo， míng tiān jiàn。",
+          "en": "Okay, see you tomorrow."
+        }
+      ],
+      "targetWords": [
+        "那个",
+        "能"
+      ],
+      "notes": null
+    },
+    {
+      "unitId": "hsk1-u011",
+      "title": "Which Country Are You From?",
+      "setting": "Two people meet and discover a shared connection to China.",
+      "turns": [
+        {
+          "speaker": "A",
+          "hanzi": "你好！你叫什么名字？",
+          "pinyin": "nǐ hǎo！ nǐ jiào shén me míng zi？",
+          "en": "Hi! What's your name?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "我叫小高。",
+          "pinyin": "wǒ jiào Xiǎo Gāo。",
+          "en": "I'm Xiao Gao."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "很高兴！你是哪国人？",
+          "pinyin": "hěn gāo xìng！ nǐ shì nǎ guó rén？",
+          "en": "Nice to meet you! Where are you from?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "我是中国人。",
+          "pinyin": "wǒ shì Zhōng guó rén。",
+          "en": "I'm Chinese."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "我有中国朋友。",
+          "pinyin": "wǒ yǒu Zhōng guó péng you。",
+          "en": "I have Chinese friends."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "好，我请你喝牛奶。",
+          "pinyin": "hǎo， wǒ qǐng nǐ hē niú nǎi。",
+          "en": "Great, let me get you some milk."
+        }
+      ],
+      "targetWords": [
+        "牛奶",
+        "朋友",
+        "请"
+      ],
+      "notes": null
+    },
+    {
+      "unitId": "hsk1-u012",
+      "title": "Tea After Work",
+      "setting": "A new colleague and the narrator share tea and compare work schedules.",
+      "turns": [
+        {
+          "speaker": "A",
+          "hanzi": "你好！认识你很高兴。",
+          "pinyin": "nǐ hǎo！ rèn shi nǐ hěn gāo xìng。",
+          "en": "Hi! Nice to meet you."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "认识你我也很高兴。",
+          "pinyin": "rèn shi nǐ wǒ yě hěn gāo xìng。",
+          "en": "Nice to meet you too."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "请喝茶。",
+          "pinyin": "qǐng hē chá。",
+          "en": "Have some tea."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "好，这茶真好。",
+          "pinyin": "hǎo， zhè chá zhēn hǎo。",
+          "en": "Okay, this tea is really good."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "你今天上班吗？",
+          "pinyin": "nǐ jīn tiān shàng bān ma？",
+          "en": "Are you working today?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "不上班。今天休息。",
+          "pinyin": "bú shàng bān。 jīn tiān xiū xi。",
+          "en": "No. I'm off today."
+        }
+      ],
+      "targetWords": [
+        "认识",
+        "上班"
+      ],
+      "notes": null
+    },
+    {
+      "unitId": "hsk1-u013",
+      "title": "Three Baozi and Water",
+      "setting": "A customer buys three steamed buns and is offered water.",
+      "turns": [
+        {
+          "speaker": "A",
+          "hanzi": "你好！包子多少钱？",
+          "pinyin": "nǐ hǎo！ bāo zi duō shao qián？",
+          "en": "Hi! How much are the baozi?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "三块一个。",
+          "pinyin": "sān kuài yí gè。",
+          "en": "Three yuan each."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "我买三个。",
+          "pinyin": "wǒ mǎi sān gè。",
+          "en": "I'll take three."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "好，你喝水吗？",
+          "pinyin": "hǎo， nǐ hē shuǐ ma？",
+          "en": "Okay, would you like water?"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "不喝，谢谢。",
+          "pinyin": "bù hē， xiè xie。",
+          "en": "No thanks."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "好，给你包子。",
+          "pinyin": "hǎo， gěi nǐ bāo zi。",
+          "en": "Okay, here are your baozi."
+        }
+      ],
+      "targetWords": [
+        "水"
+      ],
+      "notes": null
+    },
+    {
+      "unitId": "hsk1-u014",
+      "title": "The Supermarket Is Over There",
+      "setting": "A shopper asks the way to the supermarket and the bookshop.",
+      "turns": [
+        {
+          "speaker": "A",
+          "hanzi": "你好！请问，超市在哪里？",
+          "pinyin": "nǐ hǎo！ qǐng wèn， chāo shì zài nǎ lǐ？",
+          "en": "Hi! Excuse me, where is the supermarket?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "在那边。",
+          "pinyin": "zài nà biān。",
+          "en": "It's over there."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "那边有书店吗？",
+          "pinyin": "nà biān yǒu shū diàn ma？",
+          "en": "Is there a bookshop over there?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "有，书店在超市前边。",
+          "pinyin": "yǒu， shū diàn zài chāo shì qián bian。",
+          "en": "Yes, the bookshop is in front of the supermarket."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "太好了！谢谢。",
+          "pinyin": "tài hǎo le！ xiè xie。",
+          "en": "Great! Thanks."
+        }
+      ],
+      "targetWords": [
+        "太"
+      ],
+      "notes": null
+    },
+    {
+      "unitId": "hsk1-u015",
+      "title": "Where Shall We Go?",
+      "setting": "A phone call about tomorrow's outing; the cinema wins.",
+      "turns": [
+        {
+          "speaker": "A",
+          "hanzi": "喂，你明天去不去玩？",
+          "pinyin": "wèi， nǐ míng tiān qù bu qù wán？",
+          "en": "Hey, are you going out tomorrow?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "去！我想去外边玩。",
+          "pinyin": "qù！ wǒ xiǎng qù wài bian wán。",
+          "en": "Yes! I want to go out."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "好，我们去哪里？",
+          "pinyin": "hǎo， wǒ men qù nǎ lǐ？",
+          "en": "Great, where shall we go?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "去电影院，怎么样？",
+          "pinyin": "qù diàn yǐng yuàn， zěn me yàng？",
+          "en": "How about the cinema?"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "好，我喜欢看电影。",
+          "pinyin": "hǎo， wǒ xǐ huan kàn diàn yǐng。",
+          "en": "Okay, I like watching films."
+        }
+      ],
+      "targetWords": [
+        "玩",
+        "外边",
+        "喜欢"
+      ],
+      "notes": null
+    },
+    {
+      "unitId": "hsk1-u016",
+      "title": "The Primary School Teacher",
+      "setting": "A first meeting turns to jobs and the local primary school.",
+      "turns": [
+        {
+          "speaker": "A",
+          "hanzi": "你好！你叫什么名字？",
+          "pinyin": "nǐ hǎo！ nǐ jiào shén me míng zi？",
+          "en": "Hi! What's your name?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "我叫小高。",
+          "pinyin": "wǒ jiào Xiǎo Gāo。",
+          "en": "I'm Xiao Gao."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "现在你上班吗？",
+          "pinyin": "xiàn zài nǐ shàng bān ma？",
+          "en": "Are you at work now?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "上班。我在小学上班。",
+          "pinyin": "shàng bān。 wǒ zài xiǎo xué shàng bān。",
+          "en": "Yes. I work at a primary school."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "我妹妹也在小学。",
+          "pinyin": "wǒ mèi mei yě zài xiǎo xué。",
+          "en": "My little sister is at a primary school too."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "真好！",
+          "pinyin": "zhēn hǎo！",
+          "en": "That's nice!"
+        }
+      ],
+      "targetWords": [
+        "小学",
+        "现在"
+      ],
+      "notes": null
+    },
+    {
+      "unitId": "hsk1-u017",
+      "title": "The New Colleague",
+      "setting": "A new colleague is welcomed with tea at the tea house.",
+      "turns": [
+        {
+          "speaker": "A",
+          "hanzi": "你好！你是新来的吗？",
+          "pinyin": "nǐ hǎo！ nǐ shì xīn lái de ma？",
+          "en": "Hi! Are you new here?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "是。我星期一来上班。",
+          "pinyin": "shì。 wǒ xīng qī yī lái shàng bān。",
+          "en": "Yes. I started work on Monday."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "你喜欢喝茶吗？",
+          "pinyin": "nǐ xǐ huan hē chá ma？",
+          "en": "Do you like tea?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "喜欢。我也喜欢中国茶。",
+          "pinyin": "xǐ huan。 wǒ yě xǐ huan Zhōng guó chá。",
+          "en": "Yes. I like Chinese tea too."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "好，请喝茶。",
+          "pinyin": "hǎo， qǐng hē chá。",
+          "en": "Great, have some tea."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "谢谢！",
+          "pinyin": "xiè xie！",
+          "en": "Thanks!"
+        }
+      ],
+      "targetWords": [
+        "新",
+        "星期"
+      ],
+      "notes": null
+    },
+    {
+      "unitId": "hsk1-u018",
+      "title": "Buns, Water, Ten Yuan",
+      "setting": "A breakfast order with a drink, paid in yuan.",
+      "turns": [
+        {
+          "speaker": "A",
+          "hanzi": "你好！有包子吗？",
+          "pinyin": "nǐ hǎo！ yǒu bāo zi ma？",
+          "en": "Hi! Do you have baozi?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "有。你要几个？",
+          "pinyin": "yǒu。 nǐ yào jǐ gè？",
+          "en": "Yes. How many do you want?"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "三个。再要一杯水。",
+          "pinyin": "sān gè。 zài yào yì bēi shuǐ。",
+          "en": "Three. And a cup of water."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "好，十元。",
+          "pinyin": "hǎo， shí yuán。",
+          "en": "Okay, ten yuan."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "好，给你钱。",
+          "pinyin": "hǎo， gěi nǐ qián。",
+          "en": "Here you go."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "谢谢！",
+          "pinyin": "xiè xie！",
+          "en": "Thanks!"
+        }
+      ],
+      "targetWords": [
+        "再",
+        "元"
+      ],
+      "notes": null
+    },
+    {
+      "unitId": "hsk1-u019",
+      "title": "Looking for the Hospital",
+      "setting": "A shopper asks where the hospital is and confirms the direction.",
+      "turns": [
+        {
+          "speaker": "A",
+          "hanzi": "你好！请问，医院在哪里？",
+          "pinyin": "nǐ hǎo！ qǐng wèn， yī yuàn zài nǎ lǐ？",
+          "en": "Hi! Excuse me, where is the hospital?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "在这边。你找医院？",
+          "pinyin": "zài zhè biān。 nǐ zhǎo yī yuàn？",
+          "en": "This way. Are you looking for the hospital?"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "是，我找医院。",
+          "pinyin": "shì， wǒ zhǎo yī yuàn。",
+          "en": "Yes, I'm looking for the hospital."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "医院在前边。",
+          "pinyin": "yī yuàn zài qián bian。",
+          "en": "The hospital is ahead."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "好，谢谢你！",
+          "pinyin": "hǎo， xiè xie nǐ！",
+          "en": "Okay, thank you!"
+        }
+      ],
+      "targetWords": [
+        "找",
+        "这边"
+      ],
+      "notes": null
+    },
+    {
+      "unitId": "hsk1-u020",
+      "title": "Cooking, Then the Bookshop",
+      "setting": "A phone call: one friend is cooking, and they plan a bookshop trip tomorrow.",
+      "turns": [
+        {
+          "speaker": "A",
+          "hanzi": "喂，你正在做什么？",
+          "pinyin": "wèi， nǐ zhèng zài zuò shén me？",
+          "en": "Hey, what are you doing?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "我正在做饭。",
+          "pinyin": "wǒ zhèng zài zuò fàn。",
+          "en": "I'm cooking."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "明天你有时间吗？",
+          "pinyin": "míng tiān nǐ yǒu shí jiān ma？",
+          "en": "Do you have time tomorrow?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "有。我想去书店。",
+          "pinyin": "yǒu。 wǒ xiǎng qù shū diàn。",
+          "en": "Yes. I want to go to the bookshop."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "好，我也去。",
+          "pinyin": "hǎo， wǒ yě qù。",
+          "en": "Great, I'll come too."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "好，明天见。",
+          "pinyin": "hǎo， míng tiān jiàn。",
+          "en": "Okay, see you tomorrow."
+        }
+      ],
+      "targetWords": [
+        "正在",
+        "做饭"
+      ],
+      "notes": null
+    }
+  ]
+}

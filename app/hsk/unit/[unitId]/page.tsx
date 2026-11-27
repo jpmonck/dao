@@ -1,0 +1,223 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+
+import { AudioLessonPlayer } from "@/components/audio/AudioLessonPlayer";
+import { WordChip } from "@/components/hsk/WordChip";
+import { BAND_LABELS, type HskBand } from "@/content/schema";
+import {
+  getGrammarForUnit,
+  getLessonScript,
+  getUnit,
+  getWordsForUnit,
+} from "@/lib/content/load";
+
+export const dynamic = "force-static";
+
+const numberFormat = new Intl.NumberFormat("en-US");
+
+function bandSlug(band: number): string {
+  return band === 7 ? "7-9" : String(band);
+}
+
+export default async function HskUnitPage({
+  params,
+}: {
+  params: Promise<{ unitId: string }>;
+}) {
+  const { unitId } = await params;
+
+  const unit = getUnit(unitId);
+  if (!unit) notFound();
+
+  const lesson = getLessonScript(unitId);
+  if (!lesson) notFound();
+
+  const { script } = lesson;
+  const words = getWordsForUnit(unitId);
+  const grammar = getGrammarForUnit(unitId);
+  const bandLabel = BAND_LABELS[unit.band as HskBand];
+
+  return (
+    <main className="min-h-screen bg-background text-foreground">
+      <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
+        <nav aria-label="Breadcrumb">
+          <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
+            <li>
+              <Link
+                href="/hsk"
+                className="rounded-sm underline-offset-4 hover:underline hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              >
+                HSK spine
+              </Link>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li>
+              <Link
+                href={`/hsk/${bandSlug(unit.band)}`}
+                className="rounded-sm underline-offset-4 hover:underline hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              >
+                {bandLabel}
+              </Link>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" className="font-medium text-foreground">
+              Unit {unit.index}
+            </li>
+          </ol>
+        </nav>
+
+        <header className="mt-6 space-y-2">
+          <p className="text-xs font-semibold uppercase tracking-wide text-primary">
+            {bandLabel} / Unit {unit.index}
+          </p>
+          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+            {script.title}
+          </h1>
+          <p className="text-sm text-muted-foreground">
+            <span lang="zh-CN">{unit.subtitle}</span>
+          </p>
+          <p className="text-base leading-relaxed text-foreground/80">
+            {script.scenario}
+          </p>
+
+          <dl className="grid grid-cols-2 gap-2 pt-2 sm:grid-cols-3">
+            <div className="rounded-lg border border-border bg-card p-3">
+              <dt className="text-xs text-muted-foreground">Minutes</dt>
+              <dd className="mt-1 text-lg font-semibold tabular-nums">
+                {unit.targetMinutes}
+              </dd>
+            </div>
+            <div className="rounded-lg border border-border bg-card p-3">
+              <dt className="text-xs text-muted-foreground">Words</dt>
+              <dd className="mt-1 text-lg font-semibold tabular-nums">
+                {numberFormat.format(words.length)}
+              </dd>
+            </div>
+            <div className="rounded-lg border border-border bg-card p-3">
+              <dt className="text-xs text-muted-foreground">Grammar points</dt>
+              <dd className="mt-1 text-lg font-semibold tabular-nums">
+                {numberFormat.format(grammar.length)}
+              </dd>
+            </div>
+          </dl>
+        </header>
+
+        <section
+          aria-labelledby="audio-lesson-heading"
+          className="mt-8 border-t border-border pt-8"
+        >
+          <h2 id="audio-lesson-heading" className="sr-only">
+            Audio lesson
+          </h2>
+          <AudioLessonPlayer script={script} />
+        </section>
+
+        <section
+          aria-labelledby="words-heading"
+          className="mt-10 border-t border-border pt-8"
+        >
+          <h2 id="words-heading" className="text-xl font-semibold">
+            Words
+          </h2>
+          <p className="mt-1 text-sm text-muted-foreground">
+            {numberFormat.format(words.length)} words in {bandLabel} unit{" "}
+            {unit.index}.
+          </p>
+
+          {words.length > 0 ? (
+            <ul
+              aria-label={`Words in ${unit.title}`}
+              className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2"
+            >
+              {words.map((word) => (
+                <li key={word.id} className="min-w-0">
+                  <WordChip
+                    hanzi={word.hanzi}
+                    pinyin={word.pinyin}
+                    gloss={word.meanings[0] ?? ""}
+                    tones={word.tones}
+                  />
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="mt-4 text-sm text-muted-foreground">
+              No words have been recorded for this unit yet.
+            </p>
+          )}
+        </section>
+
+        <section
+          aria-labelledby="grammar-heading"
+          className="mt-10 border-t border-border pt-8"
+        >
+          <h2 id="grammar-heading" className="text-xl font-semibold">
+            Grammar
+          </h2>
+          <p className="mt-1 text-sm text-muted-foreground">
+            {numberFormat.format(grammar.length)} grammar points for this unit.
+          </p>
+
+          {grammar.length > 0 ? (
+            <ul className="mt-4 space-y-3">
+              {grammar.map((point) => {
+                const example = point.examples[0] ?? null;
+                return (
+                  <li
+                    key={point.id}
+                    className="rounded-lg border border-border bg-card p-4"
+                  >
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <h3 className="text-base font-semibold">{point.title}</h3>
+                      <span className="text-xs text-muted-foreground">
+                        {point.categoryEnglish}
+                      </span>
+                    </div>
+
+                    <p className="mt-2 text-sm leading-relaxed">
+                      <span className="font-medium text-muted-foreground">
+                        Pattern:{" "}
+                      </span>
+                      <span lang="zh-CN">{point.pattern ?? "Not listed"}</span>
+                    </p>
+
+                    {example ? (
+                      <p className="mt-1.5 text-sm leading-relaxed">
+                        <span className="font-medium text-muted-foreground">
+                          Example:{" "}
+                        </span>
+                        <span lang="zh-CN">{example.zh}</span>
+                        {example.en ? (
+                          <span className="text-muted-foreground">
+                            {" "}
+                            ({example.en})
+                          </span>
+                        ) : null}
+                      </p>
+                    ) : null}
+                  </li>
+                );
+              })}
+            </ul>
+          ) : (
+            <p className="mt-4 text-sm text-muted-foreground">
+              No grammar points have been recorded for this unit yet.
+            </p>
+          )}
+        </section>
+
+        <nav
+          aria-label="Unit links"
+          className="mt-10 border-t border-border pt-6"
+        >
+          <Link
+            href={`/hsk/${bandSlug(unit.band)}`}
+            className="text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          >
+            Back to {bandLabel} units
+          </Link>
+        </nav>
+      </div>
+    </main>
+  );
+}
