@@ -40,55 +40,79 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // TODO: Implement SpeechSuper API call
-    // const response = await fetch('https://api.speechsuper.com/v1/pronunciation', {
-    //   method: 'POST',
-    //   headers: {
-    //     'Authorization': `Bearer ${process.env.SPEECHSUPER_API_KEY}`,
-    //     'Content-Type': 'application/json',
-    //   },
-    //   body: JSON.stringify({
-    //     audio: audioData,
-    //     reference_text: referenceText,
-    //     language: 'zh-CN',
-    //     analysis_type: analysisType,
-    //     features: ['tone', 'initial_sound', 'onset_sound']
-    //   })
-    // });
-    // const result = await response.json();
+    // Check for pronunciation provider API key
+    if (!process.env.AZURE_SPEECH_KEY && !process.env.SPEECHSUPER_API_KEY) {
+      return NextResponse.json(
+        { error: "No pronunciation provider configured. Please set AZURE_SPEECH_KEY or SPEECHSUPER_API_KEY" },
+        { status: 400 }
+      );
+    }
 
-    // Placeholder analysis result
-    const placeholderResult = {
-      overallScore: 78,
-      pronunciationScore: 80,
-      toneAccuracy: 75,
-      fluencyScore: 80,
-      detailedFeedback: [
-        {
-          character: "你",
-          pinyin: "nǐ",
-          toneScore: 85,
-          pronunciationScore: 90,
-          feedback: "Good pronunciation, tone slightly flat",
-        },
-        {
-          character: "好",
-          pinyin: "hǎo",
-          toneScore: 70,
-          pronunciationScore: 75,
-          feedback: "Third tone needs more dip at the beginning",
-        },
-      ],
-      suggestions: [
-        "Practice the third tone (ǎ) with more emphasis on the low-rising pattern",
-        "Your Beijing accent is developing well - keep practicing 儿化音 (erhua)",
-      ],
-    };
+    // Determine provider (prefer Azure, fallback to SpeechSuper)
+    const provider = process.env.AZURE_SPEECH_KEY ? 'azure' : 'speechsuper';
 
-    return NextResponse.json({
-      success: true,
-      data: placeholderResult,
-    });
+    try {
+      const { analyzePronunciation } = await import("@/lib/pronunciation");
+      
+      // Convert base64 audio data to buffer
+      let audioBuffer: ArrayBuffer;
+      if (typeof audioData === 'string') {
+        // Assume it's base64
+        audioBuffer = Buffer.from(audioData, 'base64').buffer;
+      } else {
+        audioBuffer = audioData as ArrayBuffer;
+      }
+
+      const result = await analyzePronunciation(
+        audioBuffer,
+        referenceText,
+        {
+          provider,
+          language: 'zh-CN',
+        }
+      );
+
+      // Store pronunciation results in user_progress if lesson_id is provided
+      // (This would be passed in the request body in a real implementation)
+
+      return NextResponse.json({
+        success: true,
+        data: result,
+      });
+    } catch (error) {
+      console.error("[Pronunciation Analyze] Error:", error);
+      
+      // Return placeholder if API fails (for development)
+      if (process.env.NODE_ENV === 'development') {
+        console.warn("[Pronunciation Analyze] Using placeholder data due to error");
+        return NextResponse.json({
+          success: true,
+          data: {
+            overallScore: 78,
+            pronunciationScore: 80,
+            toneAccuracy: 75,
+            fluencyScore: 80,
+            detailedFeedback: [
+              {
+                character: "你",
+                pinyin: "nǐ",
+                toneScore: 85,
+                pronunciationScore: 90,
+                feedback: "Good pronunciation, tone slightly flat",
+              },
+            ],
+            suggestions: [
+              "Configure pronunciation provider API key for accurate analysis",
+            ],
+          },
+        });
+      }
+
+      return NextResponse.json(
+        { error: error instanceof Error ? error.message : "Failed to analyze pronunciation" },
+        { status: 500 }
+      );
+    }
 
   } catch (error) {
     console.error("[v0] Pronunciation analysis error:", error);

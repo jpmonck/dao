@@ -1,15 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from "@/lib/supabase/server";
+import { createChatAgent } from "@/lib/mastra/chat-agent";
 
 /**
  * AI Chat Endpoint
  * 
- * This endpoint will handle conversational AI using DeepSeek-chat via Mastra agents.
- * 
- * TODO: Install Mastra package and configure:
- * 1. npm install @mastra/core (or equivalent)
- * 2. Set up DEEPSEEK_API_KEY environment variable
- * 3. Configure Mastra agent with DeepSeek provider
+ * Handles conversational AI using DeepSeek-chat via Mastra agents.
  * 
  * Expected request body:
  * {
@@ -44,38 +40,60 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // TODO: Implement Mastra agent call here
-    // Example pseudocode:
-    // const agent = new MastraAgent({
-    //   model: "deepseek-chat",
-    //   apiKey: process.env.DEEPSEEK_API_KEY,
-    //   systemPrompt: `You are a Mandarin Chinese tutor specializing in Beijing accent.
-    //                   User level: ${context.userLevel}
-    //                   Speaking style: ${context.speakingStyle}
-    //                   Always respond in Mandarin with pinyin annotations.`
-    // });
-    // const response = await agent.chat(message, context.conversationHistory);
+    // Validate context
+    const userLevel = context?.userLevel || 'beginner';
+    const speakingStyle = context?.speakingStyle || 'casual';
+    const conversationHistory = context?.conversationHistory || [];
 
-    // Placeholder response
-    const placeholderResponse = {
-      message: "你好！我是你的中文老师。(Nǐ hǎo! Wǒ shì nǐ de zhōngwén lǎoshī.)",
-      translation: "Hello! I am your Chinese teacher.",
-      audioKey: null, // Will be generated via ElevenLabs
-      feedback: {
-        suggestions: ["Try using more natural Beijing expressions"],
-        corrections: [],
-      },
-    };
+    // Check for API key
+    if (!process.env.DEEPSEEK_API_KEY) {
+      console.warn('[AI Chat] DEEPSEEK_API_KEY not configured, using placeholder');
+      return NextResponse.json({
+        success: true,
+        data: {
+          message: "你好！我是你的中文老师。(Nǐ hǎo! Wǒ shì nǐ de zhōngwén lǎoshī.)",
+          translation: "Hello! I am your Chinese teacher.",
+          audioKey: null,
+          feedback: {
+            suggestions: ["Configure DEEPSEEK_API_KEY to enable AI responses"],
+            corrections: [],
+          },
+        },
+      });
+    }
+
+    // Create chat agent
+    const agent = createChatAgent({
+      userLevel: userLevel as 'beginner' | 'intermediate' | 'advanced',
+      speakingStyle: speakingStyle as 'formal' | 'casual' | 'auntie' | 'uncle' | 'teen' | 'business',
+    });
+
+    // Format conversation history
+    const history = conversationHistory.map((msg: any) => ({
+      role: msg.role === 'user' ? 'user' : 'assistant',
+      content: msg.content || msg.message,
+    }));
+
+    // Get AI response
+    const response = await agent.chat(message, history);
 
     return NextResponse.json({
       success: true,
-      data: placeholderResponse,
+      data: {
+        message: response.text,
+        translation: response.metadata?.translation,
+        audioKey: null, // Will be generated via TTS endpoint
+        feedback: response.metadata?.feedback || {
+          suggestions: [],
+          corrections: [],
+        },
+      },
     });
 
   } catch (error) {
-    console.error("[v0] AI Chat error:", error);
+    console.error("[AI Chat] Error:", error);
     return NextResponse.json(
-      { error: "Internal server error" },
+      { error: error instanceof Error ? error.message : "Internal server error" },
       { status: 500 }
     );
   }
