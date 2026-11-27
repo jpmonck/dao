@@ -3,11 +3,13 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 import { exampleCoverage } from "@/lib/drills/grammar";
+import { listeningCoverage } from "@/lib/drills/listening";
 import { buildMinimalPairIndex, getMinimalPairStats } from "@/lib/drills/minimal-pairs";
 
 export const metadata: Metadata = {
   title: "Drills · Dao",
-  description: "Short, targeted practice: tone minimal pairs and HSK grammar exercises.",
+  description:
+    "Short, targeted practice: tone minimal pairs, listening, and HSK grammar exercises.",
 };
 
 const BANDS = [1, 2, 3, 4, 5, 6, 7] as const;
@@ -26,6 +28,8 @@ export default function DrillsPage() {
   const tone = getMinimalPairStats(buildMinimalPairIndex());
   const grammar = BANDS.map((band) => exampleCoverage(band));
   const grammarTotal = grammar.reduce((total, coverage) => total + coverage.usableExamples, 0);
+  const listening = BANDS.map((band) => listeningCoverage(band));
+  const listeningLines = listening.reduce((total, coverage) => total + coverage.lines, 0);
 
   return (
     <main className="mx-auto max-w-4xl px-4 py-10">
@@ -35,7 +39,7 @@ export default function DrillsPage() {
         generated example.
       </p>
 
-      <div className="mt-8 grid gap-4 sm:grid-cols-2">
+      <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <section className="rounded-xl border p-5 dark:border-slate-800">
           <h2 className="text-base font-semibold">Tone pairs</h2>
           <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
@@ -70,6 +74,24 @@ export default function DrillsPage() {
             className="mt-4 inline-flex items-center gap-1 rounded-lg bg-blue-600 px-3 py-1.5 text-sm font-medium text-white transition-colors hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
           >
             Start grammar drills
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
+        </section>
+
+        <section className="rounded-xl border p-5 dark:border-slate-800">
+          <h2 className="text-base font-semibold">Listening</h2>
+          <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
+            Hear a line from an authored dialogue and choose what it meant, or read the
+            meaning and choose the Chinese. Connected speech, not word lists.
+          </p>
+          <p className="mt-3 text-xs text-gray-500 dark:text-gray-400">
+            {listeningLines} authored dialogue lines across {listening.length} bands.
+          </p>
+          <Link
+            href="/drills/listening"
+            className="mt-4 inline-flex items-center gap-1 rounded-lg bg-blue-600 px-3 py-1.5 text-sm font-medium text-white transition-colors hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+          >
+            Start listening drills
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </Link>
         </section>

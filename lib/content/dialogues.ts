@@ -8,8 +8,9 @@ import path from "node:path";
  * a dialogue is from that unit or earlier within the same or a lower band. That
  * makes them usable as comprehensible input rather than decoration.
  *
- * Only HSK 1 and 2 are authored so far. Units without a dialogue fall back to
- * official grammar example sentences in the lesson builder.
+ * All 175 units have an authored dialogue. Units are still allowed to have
+ * none, and the lesson builder falls back to official grammar examples when
+ * that happens.
  */
 
 export interface DialogueTurn {
@@ -28,7 +29,7 @@ export interface Dialogue {
   notes: string | null;
 }
 
-interface DialoguePack {
+export interface DialoguePack {
   band: number;
   dialogues: Dialogue[];
 }
@@ -69,6 +70,35 @@ export function hasDialogue(unitId: string): boolean {
 
 export function dialogueCount(): number {
   return loadAll().size;
+}
+
+let packCache: DialoguePack[] | null = null;
+
+/**
+ * Every dialogue with the band it was authored for, in file order. Used by
+ * drills that need the whole corpus (listening builds distractors from other
+ * units in the same band), not by the unit view.
+ */
+export function getDialoguePacks(): ReadonlyArray<DialoguePack> {
+  if (packCache) return packCache;
+  const packs: DialoguePack[] = [];
+  if (fs.existsSync(DIR)) {
+    for (const file of fs.readdirSync(DIR).sort()) {
+      if (!file.endsWith(".json")) continue;
+      try {
+        const pack = JSON.parse(
+          fs.readFileSync(path.join(DIR, file), "utf8"),
+        ) as DialoguePack;
+        if (Array.isArray(pack?.dialogues)) {
+          packs.push({ band: Number(pack.band), dialogues: pack.dialogues });
+        }
+      } catch {
+        // Same policy as loadAll: one broken pack never breaks the app.
+      }
+    }
+  }
+  packCache = packs;
+  return packCache;
 }
 
 /** Input shape the lesson builder consumes. */

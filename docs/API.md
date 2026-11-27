@@ -610,6 +610,50 @@ malformed `grammar`, an unknown point, or a point from another band. `404` when
 the band has no usable examples, or the requested points cannot build an item.
 Cached for an hour (`s-maxage=3600`).
 
+## GET /api/drills/listening
+
+Listening comprehension items from the authored dialogue corpus. Two
+directions: hear a line and choose its meaning, or read the meaning and choose
+the Chinese line.
+
+Query:
+
+| Param | Type | Default | Notes |
+|---|---|---|---|
+| `band` | integer 1–7 | required | Band whose dialogue lines supply prompts. |
+| `count` | integer 1–30 | `8` | Items requested; may be fewer if the band cannot fill the set. |
+| `seed` | integer | `1` | Deterministic selection and option order. |
+| `kind` | `audio` or `meaning` | `audio` | Direction of the drill. |
+
+```json
+{
+  "items": [
+    {
+      "id": "ls-audio-3-1-0",
+      "kind": "audio",
+      "band": 3,
+      "unitId": "hsk3-u004",
+      "speaker": "A",
+      "hanzi": "那你先休息一下吧。",
+      "pinyin": "nà nǐ xiān xiū xi yī xià ba.",
+      "en": "Then take a rest first.",
+      "options": ["Then take a rest first.", "I have already finished it.", "He is not here today."],
+      "answerIndex": 0
+    }
+  ],
+  "coverage": { "band": 3, "lines": 182, "maxItems": 182 }
+}
+```
+
+Prompts and distractors are all authored dialogue lines from the same band;
+nothing is generated. Distractors prefer similar length, so option length is
+not a clue, and each item carries three or four options. `coverage.lines` is
+the honest ceiling for the band.
+
+Errors: `400` for a missing or non-integer `band`, out-of-range `count`, bad
+`seed`, or an unknown `kind`. `404` when the band has fewer than three usable
+dialogue lines. Cached for an hour at the edge.
+
 ## GET /api/placement
 
 Seeded HSK placement items. `band` is the learner's best guess; the ladder
@@ -668,5 +712,6 @@ or `count`, or a non-integer `seed`, is a `400`.
 - **Review seeding is fixed.** A learner with no `hsk_item_progress` rows is seeded with the first 12 words of HSK 1 unit 1; there is no placement-based seed in this API.
 - **Lesson completion is inferred.** `PATCH` maps expectation results to FSRS ratings (first-try correct = Good, recovered = Hard, never correct = Again); Easy is never inferred. It refuses to re-sync a session already marked `progressSyncedAt`.
 - **Placement does not rewrite progress.** Placement items are graded on the client and `/api/placement` is anonymous; nothing writes a band or seeds review cards. A placed learner still starts with the fixed review seed until the result is persisted by a caller.
+- **Listening drills depend on authored dialogues.** Every prompt is a line from `content/dialogues`; if a band has fewer than three usable lines the route returns `404` rather than reusing lines from another band.
 - **Drills never invent Chinese.** Every prompt, answer, distractor and ordering tile is a slice of an official example (or, for word tiles, a corpus word the learner has met). A band that cannot support a kind returns fewer items: `coverage.capable` is the honest ceiling, not a promise.
 - **Content payloads must stay server-side.** Do not import `lib/content/load.ts`, `lib/content/db.ts` or `lib/audio/tts.ts` into client components. Fetch these routes or render on the server; ship only the data a view needs.

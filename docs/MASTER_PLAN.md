@@ -407,6 +407,7 @@ Shipped, all typechecked, 116 tests green:
 - **Daily planner.** `composePlan` turns due reviews, tone weaknesses, next unit and a time budget into a small plan with reasons; `/api/plan` is the public version.
 - **Tone drills (HVPT).** 960 minimal-pair buckets / 2,396 items: 330 single-tone and 630 two-syllable sequence buckets. Seeded trials with instant contour feedback; two-syllable labels use surface tones (3–3 sandhi applied).
 - **Grammar drills.** Cloze, ordering and translation built only from official examples; ordering falls back to vocabulary tiles for single-clause beginner sentences.
+- **Listening drills.** Two directions over the authored dialogue corpus (hear → meaning, meaning → Chinese), with same-band, length-matched distractors. 1,151 lines of real connected speech as comprehensible input.
 - **Two-voice dialogue reader** with speed control; **tutor sessions** with scripted pedagogic registers, local attempt memory, and end-of-session diagnostics.
 - **Browser pitch studio.** Web Audio + autocorrelation F0, semitone normalization, DTW against tone templates, geometric coach explanations. No server tokens required.
 - **Placement test.** Seeded ladder with same/adjacent-band distractors; ≥70% to place, stop at <50%; returns the first unit per band.
