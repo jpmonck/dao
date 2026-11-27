@@ -44,8 +44,8 @@ per-tone accuracy, drill totals and recent answers — without an account.
 
 **Planning.** A rule-based planner turns due reviews, tone weaknesses, the next
 unit and your available minutes into a small plan where every block says why it
-is there. `/plan` renders it without an account, reading placement, local drill evidence
-and the browser's FSRS due count. Signed-in learners get account-backed due
+is there. `/plan` renders it without an account, reading placement, completed units,
+local drill evidence and the browser's FSRS due count. Signed-in learners get account-backed due
 counts and cross-device sync instead.
 
 ## Quick start
@@ -75,7 +75,7 @@ pnpm content:dialogues
 
 ```bash
 pnpm typecheck          # tsc --noEmit
-pnpm test               # 146 node:test cases
+pnpm test               # 150 node:test cases
 pnpm content:verify     # spine integrity, pinyin/tone gates, provenance
 pnpm content:dialogues  # zero unintroduced words, A/B parity, syllable counts
 pnpm build              # production build

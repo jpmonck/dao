@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 
 import type { HskBand } from "@/content/schema";
 import { readPracticeLog, weakTones } from "@/lib/drills/local-log";
+import { readCompletedUnits } from "@/lib/hsk/local-progress";
 import { readStoredPlacement } from "@/lib/placement/local";
 import { composePlan } from "@/lib/planner/compose";
 import { PlanList } from "@/components/planner/PlanList";
@@ -23,6 +24,8 @@ export interface TodayPlanProps {
   defaultBand: HskBand;
   /** First unfinished unit per band, computed on the server. */
   nextUnitByBand: Record<number, TodayPlanUnit | null>;
+  /** Full unit order per band, so locally completed units can be skipped. */
+  unitsByBand?: Record<number, TodayPlanUnit[]>;
 }
 
 /**
@@ -38,28 +41,36 @@ export function TodayPlan({
   completedUnitCount,
   defaultBand,
   nextUnitByBand,
+  unitsByBand,
 }: TodayPlanProps) {
   const [band, setBand] = useState<HskBand>(defaultBand);
   const [weak, setWeak] = useState<Array<1 | 2 | 3 | 4>>([]);
+  const [completed, setCompleted] = useState<string[]>([]);
 
   useEffect(() => {
     const placement = readStoredPlacement();
     if (placement) setBand(placement.band);
     setWeak(weakTones(readPracticeLog()));
+    setCompleted(readCompletedUnits());
   }, []);
+
+  const nextUnit = useMemo(() => {
+    if (!unitsByBand) return nextUnitByBand[band] ?? null;
+    return (unitsByBand[band] ?? []).find((unit) => !completed.includes(unit.id)) ?? null;
+  }, [band, completed, nextUnitByBand, unitsByBand]);
 
   const plan = useMemo(
     () =>
       composePlan({
         now: new Date(),
         band,
-        nextUnit: nextUnitByBand[band] ?? null,
+        nextUnit,
         dueCount,
         minutesAvailable,
-        completedUnitCount,
+        completedUnitCount: Math.max(completedUnitCount, completed.length),
         weakTones: weak,
       }),
-    [band, completedUnitCount, dueCount, minutesAvailable, nextUnitByBand, weak],
+    [band, completed, completedUnitCount, dueCount, minutesAvailable, nextUnit, weak],
   );
 
   return <PlanList plan={plan} />;

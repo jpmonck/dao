@@ -15,16 +15,16 @@ export const metadata: Metadata = {
 
 export default function PlanPage() {
   const nextUnitByBand: Record<number, TodayPlanUnit | null> = {};
+  const unitsByBand: Record<number, TodayPlanUnit[]> = {};
   for (const band of HSK_BANDS) {
-    const unit = getUnits(band)[0];
-    nextUnitByBand[band] = unit
-      ? {
-          id: unit.id,
-          title: unit.title,
-          targetMinutes: unit.targetMinutes,
-          band: unit.band as HskBand,
-        }
-      : null;
+    const units = getUnits(band).map((unit) => ({
+      id: unit.id,
+      title: unit.title,
+      targetMinutes: unit.targetMinutes,
+      band: unit.band as HskBand,
+    }));
+    unitsByBand[band] = units;
+    nextUnitByBand[band] = units[0] ?? null;
   }
 
   return (
@@ -52,6 +52,7 @@ export default function PlanPage() {
             completedUnitCount={0}
             defaultBand={1}
             nextUnitByBand={nextUnitByBand}
+            unitsByBand={unitsByBand}
           />
         </section>
 

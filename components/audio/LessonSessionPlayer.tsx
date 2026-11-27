@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import type { LessonScript } from "@/lib/audio/types";
+import { markUnitComplete } from "@/lib/hsk/local-progress";
 import { AudioLessonPlayer, type LessonPlayerEvent } from "./AudioLessonPlayer";
 
 type SaveState = "idle" | "saving" | "saved" | "unavailable" | "error";
@@ -86,6 +87,8 @@ export function LessonSessionPlayer({ script }: { script: LessonScript }) {
         void ensureSession();
       }
       if (event.type === "complete") {
+        // Completion is useful even when telemetry is unavailable.
+        markUnitComplete(script.unitId);
         void flush(true);
         return;
       }

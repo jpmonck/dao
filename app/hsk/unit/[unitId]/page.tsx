@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 
 import { LessonSessionPlayer } from "@/components/audio/LessonSessionPlayer";
 import { DialogueReader } from "@/components/hsk/DialogueReader";
+import { UnitCompleteButton } from "@/components/hsk/UnitCompleteButton";
 import { WordChip } from "@/components/hsk/WordChip";
 import { BAND_LABELS, type HskBand } from "@/content/schema";
 import {
@@ -90,6 +91,9 @@ export default async function HskUnitPage({
           <p className="text-base leading-relaxed text-foreground/80">
             {script.scenario}
           </p>
+          <div className="pt-1">
+            <UnitCompleteButton unitId={unit.id} />
+          </div>
 
           <dl className="grid grid-cols-2 gap-2 pt-2 sm:grid-cols-3">
             <div className="rounded-lg border border-border bg-card p-3">

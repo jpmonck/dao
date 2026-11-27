@@ -13,6 +13,7 @@ import {
   type PracticeKind,
 } from "@/lib/drills/local-log";
 import { toneName } from "@/lib/drills/minimal-pairs";
+import { readCompletedUnits } from "@/lib/hsk/local-progress";
 import { readStoredPlacement, type StoredPlacement } from "@/lib/placement/local";
 import {
   dueLocalReviewCards,
@@ -59,11 +60,13 @@ export function LocalProgress() {
   const [log, setLog] = useState<PracticeAttempt[] | null>(null);
   const [placement, setPlacement] = useState<StoredPlacement | null>(null);
   const [reviewCards, setReviewCards] = useState<LocalReviewCard[]>([]);
+  const [completedUnits, setCompletedUnits] = useState<string[]>([]);
 
   useEffect(() => {
     setLog(readPracticeLog());
     setPlacement(readStoredPlacement());
     setReviewCards(readLocalReviewCards());
+    setCompletedUnits(readCompletedUnits());
   }, []);
 
   if (log === null) {
@@ -149,6 +152,22 @@ export function LocalProgress() {
               </p>
             </div>
           )}
+        </section>
+
+        <section aria-labelledby="units-heading" className="mt-6 rounded-xl border border-border p-5">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 id="units-heading" className="text-base font-semibold">
+              Units
+            </h2>
+            <Link href="/hsk" className="text-sm font-medium text-primary underline underline-offset-4">
+              Browse the spine
+            </Link>
+          </div>
+          <p className="mt-1 text-sm text-muted-foreground">
+            {completedUnits.length === 0
+              ? "No units marked complete in this browser yet. Opening a unit and finishing its lesson records it here."
+              : `${completedUnits.length} ${completedUnits.length === 1 ? "unit" : "units"} marked complete in this browser. The daily plan skips them.`}
+          </p>
         </section>
 
         <section aria-labelledby="review-heading" className="mt-6 rounded-xl border border-border p-5">
