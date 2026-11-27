@@ -16,6 +16,8 @@ import {
   UserCircle,
   Trophy,
   Sparkles,
+  AudioLines,
+  Dumbbell,
   GraduationCap,
   RefreshCw,
   Users,
@@ -66,6 +68,16 @@ const navigationItems = [
     key: "nav.converse",
     href: "/conversation",
     icon: MessageCircle,
+  },
+  {
+    key: "nav.drills",
+    href: "/drills",
+    icon: Dumbbell,
+  },
+  {
+    key: "nav.pronounce",
+    href: "/pronounce",
+    icon: AudioLines,
   },
   {
     key: "nav.vocabulary",

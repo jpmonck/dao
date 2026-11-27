@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import type { HskBand } from "@/content/schema";
 import { getUnitSummaries } from "@/lib/content/load";
 import { composePlan } from "@/lib/planner/compose";
@@ -73,6 +75,33 @@ export function TodayPanel({
           Sign in and apply the spine migration to see review debt here.
         </p>
       ) : null}
+
+      <nav aria-label="Practice shortcuts" className="flex flex-wrap gap-2 pt-1">
+        <Link
+          href="/pronounce"
+          className="rounded-lg border px-3 py-1.5 text-sm font-medium transition-colors hover:bg-gray-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:border-slate-700 dark:hover:bg-slate-800"
+        >
+          Practise tones
+        </Link>
+        <Link
+          href="/drills"
+          className="rounded-lg border px-3 py-1.5 text-sm font-medium transition-colors hover:bg-gray-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:border-slate-700 dark:hover:bg-slate-800"
+        >
+          Drills
+        </Link>
+        <Link
+          href="/placement"
+          className="rounded-lg border px-3 py-1.5 text-sm font-medium transition-colors hover:bg-gray-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:border-slate-700 dark:hover:bg-slate-800"
+        >
+          Check my level
+        </Link>
+        <Link
+          href="/tutors"
+          className="rounded-lg border px-3 py-1.5 text-sm font-medium transition-colors hover:bg-gray-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:border-slate-700 dark:hover:bg-slate-800"
+        >
+          Book a tutor
+        </Link>
+      </nav>
     </section>
   );
 }
