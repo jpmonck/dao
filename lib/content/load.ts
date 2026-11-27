@@ -116,6 +116,12 @@ export function getWordsByIds(ids: string[]): Word[] {
   return ids.map((id) => wordsById.get(id)).filter((w): w is Word => Boolean(w));
 }
 
+/** All words in a band, in syllabus order. */
+export function getWords(band?: HskBand): Word[] {
+  const words = load().words;
+  return band ? words.filter((word) => word.band === band) : words;
+}
+
 export function getWordsForUnit(unitId: string): Word[] {
   return load().wordsByUnit.get(unitId) ?? [];
 }

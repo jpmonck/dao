@@ -151,13 +151,21 @@ function pad(n: number, width: number): string {
  * to the end (and dropped when a real sense exists), because a learner meeting
  * 那 in unit 10 needs "that", not a family name.
  */
-const LOW_PRIORITY_SENSE = /^(surname|family name|variant of|old variant of|used in|abbr\. for|see also|also written)/i;
+const LOW_PRIORITY_SENSE =
+  /^(surname|family name|variant of|old variant of|used in|abbr\. for|see also|also written|literary|archaic|classical|\(literary\)|\(archaic\)|\(classical\))/i;
+
+/**
+ * Glosses that are true but not what a learner needs first: dynasty names and
+ * administrative regions. 周 is the dynasty in one dictionary entry and "week"
+ * in another, and a beginner meets the second one first.
+ */
+const PROPER_NOUN_SENSE = /\b(Dynasty|Province|County|Prefecture|Autonomous Region)\b/;
 
 function rankMeanings(meanings: string[]): string[] {
   const cleaned = meanings.map((m) => m.trim()).filter(Boolean);
   if (cleaned.length <= 1) return cleaned;
-  const good = cleaned.filter((m) => !LOW_PRIORITY_SENSE.test(m));
-  const rest = cleaned.filter((m) => LOW_PRIORITY_SENSE.test(m));
+  const good = cleaned.filter((m) => !LOW_PRIORITY_SENSE.test(m) && !PROPER_NOUN_SENSE.test(m));
+  const rest = cleaned.filter((m) => LOW_PRIORITY_SENSE.test(m) || PROPER_NOUN_SENSE.test(m));
   // Keep at most one demoted sense, and only when nothing better exists.
   return good.length > 0 ? good : rest.slice(0, 1);
 }
@@ -169,11 +177,18 @@ function rankMeanings(meanings: string[]): string[] {
  * the surname reading usually comes first (那 -> "surname Na" before "that").
  * Matching on numeric pinyin is the only reliable way to get the right sense.
  */
+interface WordForm {
+  traditional?: string;
+  transcriptions?: { numeric?: string };
+  meanings?: string[];
+}
+
 function pickForm(
   meta: CompleteEntry | undefined,
   pinyin: string,
-): { transcriptions?: { numeric?: string }; meanings?: string[] } | undefined {
-  const forms = meta?.forms;
+  hanzi: string,
+): WordForm | undefined {
+  const forms = meta?.forms as WordForm[] | undefined;
   if (!forms || forms.length === 0) return undefined;
 
   const target = pinyin ? toNumeric(pinyin).toLowerCase() : "";
@@ -181,13 +196,40 @@ function pickForm(
     ? forms.filter((f) => (f.transcriptions?.numeric ?? "").toLowerCase() === target)
     : [];
 
-  const pool = matching.length > 0 ? matching : forms;
-  // Prefer a reading with real content over a surname-only reading, then keep
-  // the dictionary's own order rather than the longest gloss list.
+  const pool: WordForm[] = matching.length > 0 ? matching : forms;
+  // Prefer a reading with real content over a surname-only reading.
   const usable = pool.filter((f) =>
     rankMeanings(f.meanings ?? []).some((m) => !LOW_PRIORITY_SENSE.test(m)),
   );
-  return (usable.length > 0 ? usable : pool)[0];
+  const candidates = usable.length > 0 ? usable : pool;
+
+  // When several traditional forms collapsed into one simplified character,
+  // the source order is not a frequency order (后 lists "empress" before
+  // "behind"). Choosing between them needs sense-frequency data we do not
+  // have, so the first usable reading is kept and the word is flagged for
+  // review; the high-frequency offenders are curated in word-overrides.json.
+  return candidates[0];
+}
+
+/**
+ * Every usable reading that shares the syllabus reading.
+ *
+ * Simplification merged several traditional characters into one, so 周 covers
+ * 周 "circuit" and 週 "week", and 干 covers 乾 and 幹. The source picks one; we
+ * keep all of them so no sense is silently lost, and flag the word for review
+ * because the ordering between them is a judgement call, not a fact.
+ */
+function formsFor(meta: CompleteEntry | undefined, pinyin: string): WordForm[] {
+  const forms = meta?.forms as WordForm[] | undefined;
+  if (!forms || forms.length === 0) return [];
+  const target = pinyin ? toNumeric(pinyin).toLowerCase() : "";
+  const matching = target
+    ? forms.filter((f) => (f.transcriptions?.numeric ?? "").toLowerCase() === target)
+    : [];
+  const pool: WordForm[] = matching.length > 0 ? matching : forms;
+  return pool.filter((f) =>
+    rankMeanings(f.meanings ?? []).some((m) => !LOW_PRIORITY_SENSE.test(m)),
+  );
 }
 
 
@@ -259,9 +301,22 @@ const cedictByWord = new Map<string, CedictEntry>();
       .filter(Boolean)
       .slice(0, 4);
     if (meanings.length === 0) continue;
-    const entry = { meanings, numeric };
     const key = `${simplified}|${numeric}`;
-    if (!cedictByKey.has(key)) cedictByKey.set(key, entry);
+    // Several traditional forms can share one simplified form and reading
+    // (周 for both 周 and 週). Merging keeps "week" next to "Zhou Dynasty"
+    // so the ranking can put the useful sense first.
+    const existing = cedictByKey.get(key);
+    let entry: CedictEntry;
+    if (existing) {
+      const merged = [...existing.meanings];
+      for (const meaning of meanings) {
+        if (!merged.includes(meaning)) merged.push(meaning);
+      }
+      entry = { meanings: merged.slice(0, 12), numeric };
+    } else {
+      entry = { meanings, numeric };
+    }
+    cedictByKey.set(key, entry);
     if (!cedictByWord.has(simplified)) cedictByWord.set(simplified, entry);
   }
 }
@@ -342,9 +397,19 @@ vocabRows.forEach((row, index) => {
   const analysed = analyseWord(hanzi, rawPinyin);
   const pinyin = analysed.display;
   const meta = completeByWord.get(hanzi);
-  const form = pickForm(meta, pinyin);
+  const form = pickForm(meta, pinyin, hanzi);
+  const sharedForms = formsFor(meta, pinyin);
   let meanings = rankMeanings(form?.meanings?.filter(Boolean) ?? []);
   let glossary = meta ? "complete-hsk-vocabulary" : "";
+  // Append the senses of every other reading that shares this one, in source
+  // order, so a learner is never shown a partial picture of the word.
+  for (const other of sharedForms) {
+    if (other === form) continue;
+    for (const meaning of rankMeanings(other.meanings?.filter(Boolean) ?? [])) {
+      if (!meanings.includes(meaning)) meanings.push(meaning);
+    }
+  }
+  const mergedSenses = sharedForms.length > 1;
 
   if (meanings.length === 0) {
     const numericKey = pinyin ? toNumeric(pinyin) : "";
@@ -360,13 +425,20 @@ vocabRows.forEach((row, index) => {
     .filter(Boolean);
 
   const override = wordOverrides[hanzi];
-  if (override && typeof override === "object" && Array.isArray(override.meanings)) {
-    meanings = override.meanings;
+  const overrideMeanings =
+    override && typeof override === "object" && Array.isArray(override.meanings)
+      ? override.meanings
+      : null;
+  const curated = overrideMeanings !== null;
+  if (overrideMeanings) {
+    meanings = overrideMeanings;
     glossary = "manual-override";
   }
 
   const reviewFlags: string[] = [];
   if (meanings.length === 0) reviewFlags.push("missing-english");
+  // A curated gloss resolves the ambiguity, so it leaves the review queue.
+  if (mergedSenses && !curated) reviewFlags.push("gloss-variant");
   if (!pinyin) reviewFlags.push("missing-pinyin");
   if (analysed.repaired) repairedPinyin += 1;
   if (levels.length === 0) reviewFlags.push("missing-level");

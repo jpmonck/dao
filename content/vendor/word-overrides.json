@@ -1,11 +1,194 @@
 {
   "_comment": "Manual gloss fixes for syllabus words the open dictionaries miss. Keys are hanzi; values are ordered senses, most useful first. Every entry here should also be removed from the review queue once verified.",
   "精彩纷呈": {
-    "meanings": ["brilliant; dazzling; a feast of highlights"],
+    "meanings": [
+      "brilliant; dazzling; a feast of highlights"
+    ],
     "note": "Four-character idiom. CC-CEDICT has no entry under this exact form."
   },
   "口哨儿": {
-    "meanings": ["whistle"],
+    "meanings": [
+      "whistle"
+    ],
     "note": "Colloquial erhua form of 口哨; the 儿化 is part of the spoken word."
+  },
+  "周": {
+    "meanings": [
+      "week",
+      "weekly",
+      "to make a circuit"
+    ],
+    "note": "HSK 2 uses 周 for 'week'. The dictionaries list the classical 'circuit' sense first because 週 (week) is a merged traditional form."
+  },
+  "干": {
+    "meanings": [
+      "to do",
+      "to work",
+      "to manage"
+    ],
+    "note": "HSK 3 gàn is the verb 'to do'. The dictionaries lead with 幹 'tree trunk'."
+  },
+  "后": {
+    "meanings": [
+      "back",
+      "behind",
+      "after",
+      "afterwards",
+      "later"
+    ],
+    "note": "HSK 3 后 is the spatial/temporal 'behind, after'. The dictionaries lead with 后 'empress'."
+  },
+  "台": {
+    "meanings": [
+      "desk; table; counter",
+      "platform",
+      "stage",
+      "classifier for machines and vehicles"
+    ],
+    "note": "HSK 3 台 is a surface or stand. 'Taiwan (abbr.)' is a place name, not the taught sense."
+  },
+  "只": {
+    "meanings": [
+      "classifier for birds and certain animals",
+      "classifier for one of a pair"
+    ],
+    "note": "HSK 1 zhī is the classifier. The dictionaries lead with a rare grain sense."
+  },
+  "中": {
+    "meanings": [
+      "middle; center",
+      "in; among",
+      "medium",
+      "China"
+    ],
+    "note": "HSK 3 中 is 'middle, in'. 'China' is one sense, not the primary one."
+  },
+  "才": {
+    "meanings": [
+      "just now",
+      "only then",
+      "ability; talent"
+    ],
+    "note": "HSK 2 才 is the adverb. The dictionaries lead with the noun 'ability'."
+  },
+  "比": {
+    "meanings": [
+      "to compare",
+      "than",
+      "to compete"
+    ],
+    "note": "HSK 2 比 is 'compare, than'. 'Belgium' is a transliteration, not the taught sense."
+  },
+  "美": {
+    "meanings": [
+      "beautiful",
+      "pretty",
+      "good"
+    ],
+    "note": "HSK 3 美 is 'beautiful'. The dictionaries lead with the abbreviation for the Americas."
+  },
+  "当": {
+    "meanings": [
+      "to be",
+      "to act as",
+      "to serve as"
+    ],
+    "note": "HSK 4 dāng is 'to act as'. The dictionaries lead with 噹, the bell onomatopoeia."
+  },
+  "于": {
+    "meanings": [
+      "in; at; on",
+      "to",
+      "from",
+      "than"
+    ],
+    "note": "HSK 4 于 is the preposition. The dictionaries lead with an archaic verb sense."
+  },
+  "回": {
+    "meanings": [
+      "to return",
+      "to go back",
+      "to reply",
+      "classifier for times"
+    ],
+    "note": "HSK 1 回 is 'return'. The dictionaries lead with 'to circle'."
+  },
+  "吧": {
+    "meanings": [
+      "modal particle: suggestion, agreement, or softened command"
+    ],
+    "note": "HSK 1 吧 is the sentence particle. The dictionaries lead with the loanword 'bar'."
+  },
+  "大学": {
+    "meanings": [
+      "university",
+      "college"
+    ],
+    "note": "HSK 1 大学 is the modern school. 'The Great Learning' is a classical text."
+  },
+  "里": {
+    "meanings": [
+      "interior",
+      "inside",
+      "in"
+    ],
+    "note": "HSK 1 里 is 'inside'. The dictionaries lead with 'lining'."
+  },
+  "吗": {
+    "meanings": [
+      "question particle for yes-no questions"
+    ],
+    "note": "HSK 1 吗 is the question particle."
+  },
+  "便宜": {
+    "meanings": [
+      "cheap",
+      "inexpensive",
+      "a bargain"
+    ],
+    "note": "HSK 2 便宜 is 'cheap'. 'Convenient' is 方便, a different word."
+  },
+  "元": {
+    "meanings": [
+      "yuan (currency unit)",
+      "first",
+      "original"
+    ],
+    "note": "HSK 1 元 is the currency unit. The dynasty sense is not taught."
+  },
+  "着": {
+    "meanings": [
+      "aspect particle: a continuing state or ongoing action"
+    ],
+    "note": "HSK 2 zhe is the aspect particle."
+  },
+  "得": {
+    "meanings": [
+      "structural particle linking a verb to its degree complement"
+    ],
+    "note": "HSK 2 de is the complement particle."
+  },
+  "考": {
+    "meanings": [
+      "to test",
+      "to take an exam",
+      "to examine"
+    ],
+    "note": "HSK 2 考 is 'examine'. The dictionaries lead with an archaic 'to beat'."
+  },
+  "药": {
+    "meanings": [
+      "medicine",
+      "drug"
+    ],
+    "note": "HSK 2 药 is 'medicine'. The iris-leaf sense is botanical."
+  },
+  "喂": {
+    "meanings": [
+      "hello (on the phone)",
+      "hey",
+      "to feed"
+    ],
+    "note": "HSK 1 喂 is the phone greeting."
   }
 }

@@ -1,1 +1,221 @@
 id,hanzi,pinyin,band,flags
+w00030,的,de,1,gloss-variant
+w00078,和,hé,1,gloss-variant
+w00108,了,le,1,gloss-variant
+w00133,哪里,nǎ lǐ,1,gloss-variant
+w00139,那里,nà lǐ,1,gloss-variant
+w00144,呢,ne,1,gloss-variant
+w00146,你,nǐ,1,gloss-variant
+w00149,年,nián,1,gloss-variant
+w00162,千,qiān,1,gloss-variant
+w00199,岁,suì,1,gloss-variant
+w00214,玩,wán,1,gloss-variant
+w00301,啊,a,2,gloss-variant
+w00332,地,de,2,gloss-variant
+w00357,花,huā,2,gloss-variant
+w00358,花,huā,2,gloss-variant
+w00383,裤子,kù zǐ,2,gloss-variant
+w00403,面,miàn,2,gloss-variant
+w00418,起来,qǐ lái,2,gloss-variant
+w00459,下面,xià miàn,2,gloss-variant
+w00477,游,yóu,2,gloss-variant
+w00553,尝,cháng,3,gloss-variant
+w00598,东北,dōng běi,3,gloss-variant
+w00599,东方,dōng fāng,3,gloss-variant
+w00642,刚才,gāng cái,3,gloss-variant
+w00651,刮,guā,3,gloss-variant
+w00695,加,jiā,3,gloss-variant
+w00757,了解,liǎo jiě,3,gloss-variant
+w00787,女人,nǚ rén,3,gloss-variant
+w00820,伞,sǎn,3,gloss-variant
+w00864,腿,tuǐ,3,gloss-variant
+w00880,西,xī,3,gloss-variant
+w00881,西北,xī běi,3,gloss-variant
+w00894,向,xiàng,3,gloss-variant
+w00959,越,yuè,3,gloss-variant
+w00970,照,zhào,3,gloss-variant
+w00990,子,zi,3,gloss-variant
+w01033,表,biǎo,4,gloss-variant
+w01039,并,bìng,4,gloss-variant
+w01077,成功,chéng gōng,4,gloss-variant
+w01105,粗,cū,4,gloss-variant
+w01131,大夫,dài fu,4,gloss-variant
+w01187,法,fǎ,4,gloss-variant
+w01290,好处,hǎo chù,4,gloss-variant
+w01345,假,jiǎ,4,gloss-variant
+w01430,克,kè,4,gloss-variant
+w01445,困,kùn,4,gloss-variant
+w01471,凉,liáng,4,gloss-variant
+w01496,满,mǎn,4,gloss-variant
+w01534,嗯,ǹg,4,gloss-variant
+w01564,期,qī,4,gloss-variant
+w01691,树林,shù lín,4,gloss-variant
+w01712,孙子,sūn zi,4,gloss-variant
+w01754,土,tǔ,4,gloss-variant
+w01794,鲜,xiān,4,gloss-variant
+w01796,咸,xián,4,gloss-variant
+w01889,友好,yǒu hǎo,4,gloss-variant
+w01935,证,zhèng,4,gloss-variant
+w01975,准,zhǔn,4,gloss-variant
+w02009,暗,àn,5,gloss-variant
+w02023,保,bǎo,5,gloss-variant
+w02158,冲,chōng,5,gloss-variant
+w02168,丑,chǒu,5,gloss-variant
+w02232,大众,dà zhòng,5,gloss-variant
+w02317,发布,fā bù,5,gloss-variant
+w02495,划,huá,5,gloss-variant
+w02515,伙,huǒ,5,gloss-variant
+w02685,老板,lǎo bǎn,5,gloss-variant
+w02740,录,lù,5,gloss-variant
+w02767,面,miàn,5,gloss-variant
+w02828,匹,pǐ,5,gloss-variant
+w02852,齐,qí,5,gloss-variant
+w02859,签,qiān,5,gloss-variant
+w02912,绕,rào,5,gloss-variant
+w03013,时代,shí dài,5,gloss-variant
+w03156,团,tuán,5,gloss-variant
+w03178,网络,wǎng luò,5,gloss-variant
+w03233,闲,xián,5,gloss-variant
+w03239,现代,xiàn dài,5,gloss-variant
+w03325,延长,yán cháng,5,gloss-variant
+w03417,雨水,yǔ shuǐ,5,gloss-variant
+w03430,原,yuán,5,gloss-variant
+w03434,愿,yuàn,5,gloss-variant
+w03502,直,zhí,5,gloss-variant
+w03571,资源,zī yuán,5,gloss-variant
+w03648,逼,bī,6,gloss-variant
+w03688,布,bù,6,gloss-variant
+w03725,长寿,cháng shòu,6,gloss-variant
+w03882,得了,dé le,6,gloss-variant
+w03904,吊,diào,6,gloss-variant
+w03927,端,duān,6,gloss-variant
+w03971,方言,fāng yán,6,gloss-variant
+w04011,富裕,fù yù,6,gloss-variant
+w04085,拐,guǎi,6,gloss-variant
+w04139,和平,hé píng,6,gloss-variant
+w04159,互助,hù zhù,6,gloss-variant
+w04187,汇,huì,6,gloss-variant
+w04188,汇报,huì bào,6,gloss-variant
+w04207,机制,jī zhì,6,gloss-variant
+w04264,将军,jiāng jūn,6,gloss-variant
+w04283,结实,jiē shi,6,gloss-variant
+w04322,井,jǐng,6,gloss-variant
+w04341,局,jú,6,gloss-variant
+w04342,局,jú,6,gloss-variant
+w04353,卷,juǎn,6,gloss-variant
+w04397,扣,kòu,6,gloss-variant
+w04412,啦,la,6,gloss-variant
+w04415,赖,lài,6,gloss-variant
+w04445,联想,lián xiǎng,6,gloss-variant
+w04473,率,lǜ,6,gloss-variant
+w04486,嘛,ma,6,gloss-variant
+w04502,密,mì,6,gloss-variant
+w04513,面子,miàn zi,6,gloss-variant
+w04640,枪,qiāng,6,gloss-variant
+w04656,清,qīng,6,gloss-variant
+w04724,塞,sāi,6,gloss-variant
+w04765,神,shén,6,gloss-variant
+w04779,狮子,shī zi,6,gloss-variant
+w04842,松,sōng,6,gloss-variant
+w04857,台风,tái fēng,6,gloss-variant
+w04903,通道,tōng dào,6,gloss-variant
+w04965,望,wàng,6,gloss-variant
+w05070,新兴,xīn xīng,6,gloss-variant
+w05124,痒,yǎng,6,gloss-variant
+w05131,野,yě,6,gloss-variant
+w05247,赞同,zàn tóng,6,gloss-variant
+w05254,扎,zhā,6,gloss-variant
+w05275,折,zhé,6,gloss-variant
+w05314,制,zhì,6,gloss-variant
+w05333,众所周知,zhòng suǒ zhōu zhī,6,gloss-variant
+w05414,安定,ān dìng,7,gloss-variant
+w05417,安宁,ān níng,7,gloss-variant
+w05449,罢了,bà le,7,gloss-variant
+w05556,奔驰,bēn chí,7,gloss-variant
+w05605,编制,biān zhì,7,gloss-variant
+w05765,裁缝,cái feng,7,gloss-variant
+w05768,采,cǎi,7,gloss-variant
+w05837,铲,chǎn,7,gloss-variant
+w05845,长征,cháng zhēng,7,gloss-variant
+w05866,扯,chě,7,gloss-variant
+w05912,痴呆,chī dāi,7,gloss-variant
+w06049,蠢,chǔn,7,gloss-variant
+w06135,大陆,dà lù,7,gloss-variant
+w06179,淡水,dàn shuǐ,7,gloss-variant
+w06191,荡漾,dàng yàng,7,gloss-variant
+w06294,雕,diāo,7,gloss-variant
+w06457,法制,fǎ zhì,7,gloss-variant
+w06460,帆,fān,7,gloss-variant
+w06510,仿,fǎng,7,gloss-variant
+w06536,废,fèi,7,gloss-variant
+w06571,分量,fèn liàng,7,gloss-variant
+w06579,丰满,fēng mǎn,7,gloss-variant
+w06619,凤凰,fèng huáng,7,gloss-variant
+w06660,复合,fù hé,7,gloss-variant
+w06662,复苏,fù sū,7,gloss-variant
+w06663,复兴,fù xīng,7,gloss-variant
+w06705,港,gǎng,7,gloss-variant
+w06717,高明,gāo míng,7,gloss-variant
+w06913,光泽,guāng zé,7,gloss-variant
+w06936,国徽,guó huī,7,gloss-variant
+w06970,海湾,hǎi wān,7,gloss-variant
+w07030,和,hé,7,gloss-variant
+w07040,核,hé,7,gloss-variant
+w07108,糊,hú,7,gloss-variant
+w07192,毁,huǐ,7,gloss-variant
+w07196,汇集,huì jí,7,gloss-variant
+w07262,吉利,jí lì,7,gloss-variant
+w07868,来宾,lái bīn,7,gloss-variant
+w07921,冷战,lěng zhàn,7,gloss-variant
+w08119,麻,má,7,gloss-variant
+w08120,麻,má,7,gloss-variant
+w08126,马后炮,mǎ hòu pào,7,gloss-variant
+w08165,美德,měi dé,7,gloss-variant
+w08179,蒙,mēng,7,gloss-variant
+w08218,苗,miáo,7,gloss-variant
+w08269,末日,mò rì,7,gloss-variant
+w08286,牡丹,mǔ dān,7,gloss-variant
+w08302,幕,mù,7,gloss-variant
+w08333,内地,nèi dì,7,gloss-variant
+w08347,拟,nǐ,7,gloss-variant
+w08463,片子,piān zi,7,gloss-variant
+w08498,平和,píng hé,7,gloss-variant
+w08518,颇,pō,7,gloss-variant
+w08540,凄凉,qī liáng,7,gloss-variant
+w08563,启蒙,qǐ méng,7,gloss-variant
+w08616,签,qiān,7,gloss-variant
+w08713,清新,qīng xīn,7,gloss-variant
+w09331,太平,tài píng,7,gloss-variant
+w09341,坛,tán,7,gloss-variant
+w09404,剃,tì,7,gloss-variant
+w09417,天桥,tiān qiáo,7,gloss-variant
+w09494,头条,tóu tiáo,7,gloss-variant
+w09547,托,tuō,7,gloss-variant
+w09594,挽,wǎn,7,gloss-variant
+w09626,威信,wēi xìn,7,gloss-variant
+w09670,温泉,wēn quán,7,gloss-variant
+w09783,席,xí,7,gloss-variant
+w09906,小康,xiǎo kāng,7,gloss-variant
+w09973,兴隆,xīng lóng,7,gloss-variant
+w10001,凶,xiōng,7,gloss-variant
+w10002,凶残,xiōng cán,7,gloss-variant
+w10003,凶恶,xiōng’è,7,gloss-variant
+w10032,须,xū,7,gloss-variant
+w10092,熏,xūn,7,gloss-variant
+w10225,一目了然,yí mù liǎo rán,7,gloss-variant
+w10371,悠闲,yōu xián,7,gloss-variant
+w10432,愈,yù,7,gloss-variant
+w10501,暂,zàn,7,gloss-variant
+w10503,赞不绝口,zàn bù jué kǒu,7,gloss-variant
+w10535,闸,zhá,7,gloss-variant
+w10540,榨,zhà,7,gloss-variant
+w10546,沾,zhān,7,gloss-variant
+w10567,张扬,zhāng yáng,7,gloss-variant
+w10629,振兴,zhèn xīng,7,gloss-variant
+w10647,征,zhēng,7,gloss-variant
+w10738,致,zhì,7,gloss-variant
+w10755,中庸,zhōng yōng,7,gloss-variant
+w10769,钟,zhōng,7,gloss-variant
+w10814,注,zhù,7,gloss-variant
+w10827,筑,zhù,7,gloss-variant
+w10860,壮,zhuàng,7,gloss-variant
