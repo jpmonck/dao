@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import type { ClozeExercise, Exercise, OrderExercise, TranslateExercise } from "@/lib/drills/grammar";
+import { recordPracticeAttempt } from "@/lib/drills/local-log";
 import { cn } from "@/lib/utils";
 
 export interface GrammarDrillProps {
@@ -126,6 +127,12 @@ export function GrammarDrill({ exercises }: GrammarDrillProps) {
       const given = normalize(response);
       const correct = given.length > 0 && given === normalize(exercise.answer);
       setResult({ correct, empty: given.length === 0 });
+      recordPracticeAttempt({
+        at: new Date().toISOString(),
+        kind: "grammar",
+        band: exercise.band,
+        correct,
+      });
       setAttempts((previous) => [
         ...previous,
         {
