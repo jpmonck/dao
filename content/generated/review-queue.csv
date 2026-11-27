@@ -1,6 +1,5 @@
 id,hanzi,pinyin,band,flags
 w00030,的,de,1,gloss-variant
-w00078,和,hé,1,gloss-variant
 w00108,了,le,1,gloss-variant
 w00133,哪里,nǎ lǐ,1,gloss-variant
 w00139,那里,nà lǐ,1,gloss-variant
@@ -8,7 +7,6 @@ w00144,呢,ne,1,gloss-variant
 w00146,你,nǐ,1,gloss-variant
 w00149,年,nián,1,gloss-variant
 w00162,千,qiān,1,gloss-variant
-w00199,岁,suì,1,gloss-variant
 w00214,玩,wán,1,gloss-variant
 w00301,啊,a,2,gloss-variant
 w00332,地,de,2,gloss-variant
@@ -159,7 +157,6 @@ w06717,高明,gāo míng,7,gloss-variant
 w06913,光泽,guāng zé,7,gloss-variant
 w06936,国徽,guó huī,7,gloss-variant
 w06970,海湾,hǎi wān,7,gloss-variant
-w07030,和,hé,7,gloss-variant
 w07040,核,hé,7,gloss-variant
 w07108,糊,hú,7,gloss-variant
 w07192,毁,huǐ,7,gloss-variant

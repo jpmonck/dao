@@ -6,6 +6,8 @@ import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import {
   LayoutDashboard,
+  Sun,
+  Menu,
   BookOpen,
   MessageCircle,
   Library,
@@ -40,9 +42,9 @@ import { TextWithPinyinUnderneath } from "@/components/i18n/TextWithPinyin";
 
 const navigationItems = [
   {
-    key: "nav.dashboard",
-    href: "/dashboard",
-    icon: LayoutDashboard,
+    key: "nav.today",
+    href: "/plan",
+    icon: Sun,
   },
   {
     key: "nav.curriculum",
@@ -170,7 +172,7 @@ export function MainNav() {
     <nav className="sticky top-0 z-50 w-full border-b bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/60 dark:bg-slate-900/95 dark:border-slate-800">
       <div className="container mx-auto flex h-16 items-center justify-between px-4">
         {/* Logo */}
-        <Link href="/dashboard" className="flex items-center space-x-2">
+        <Link href="/" className="flex items-center space-x-2">
           <motion.div
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -181,15 +183,15 @@ export function MainNav() {
             </div>
             <div className="hidden sm:block">
               <div className="text-lg font-bold bg-gradient-to-r from-gray-900 to-gray-600 bg-clip-text text-transparent dark:from-gray-100 dark:to-gray-300">
-                汉字大师
+                Dao
               </div>
-              <div className="text-xs text-gray-500 dark:text-gray-400">Mandarin Master</div>
+              <div className="text-xs text-gray-500 dark:text-gray-400">华语指导</div>
             </div>
           </motion.div>
         </Link>
 
         {/* Navigation Items */}
-        <div className="hidden md:flex items-center space-x-1">
+        <div className="hidden xl:flex items-center space-x-1">
           {navigationItems.map((item) => {
             const isActive = pathname === item.href || pathname?.startsWith(item.href + "/");
             const label = t(item.key);
@@ -199,7 +201,7 @@ export function MainNav() {
                   whileHover={{ y: -2 }}
                   whileTap={{ y: 0 }}
                   className={cn(
-                    "flex items-center space-x-2 px-4 py-2 rounded-lg transition-colors",
+                    "flex items-center space-x-2 px-2.5 py-2 rounded-lg transition-colors",
                     isActive
                       ? "bg-blue-50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300"
                       : "text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-slate-800 hover:text-gray-900 dark:hover:text-gray-100"
@@ -220,7 +222,28 @@ export function MainNav() {
         </div>
 
         {/* User Profile & Menu */}
-        <div className="flex items-center space-x-4">
+        <div className="flex items-center space-x-2 sm:space-x-4">
+          {/* Compact navigation for widths where the full bar does not fit. */}
+          <div className="xl:hidden">
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" size="icon" aria-label="Open navigation">
+                  <Menu className="h-5 w-5" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-56">
+                {navigationItems.map((item) => (
+                  <Link key={item.href} href={item.href}>
+                    <DropdownMenuItem className="cursor-pointer">
+                      <item.icon className="mr-2 h-4 w-4" />
+                      <span>{t(item.key)}</span>
+                    </DropdownMenuItem>
+                  </Link>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
+
           {/* Language Selector */}
           <LanguageSelector />
           

@@ -366,6 +366,13 @@ function analyseWord(hanzi: string, pinyin: string): {
  */
 interface WordOverride {
   meanings: string[];
+  /**
+   * Optional reading fix. The syllabus has a handful of entries whose neutral
+   * tone was flattened to a full tone (东西 as dōng xī rather than dōng xi).
+   * When present this replaces the analysed reading, not just the gloss.
+   */
+  pinyin?: string;
+  tones?: Array<0 | 1 | 2 | 3 | 4>;
   note?: string;
 }
 
@@ -394,7 +401,17 @@ vocabRows.forEach((row, index) => {
   const levels = parseLevels(row.Level);
   const band = toBand(levels[0] ?? 1);
   const rawPinyin = (row.Pinyin || "").replace(/[-–—]/g, " ").replace(/\s+/g, " ").trim();
-  const analysed = analyseWord(hanzi, rawPinyin);
+  // Sense-specific overrides win over whole-word ones so homographs can be
+  // fixed independently (本 as a classifier is not 本 as "originally").
+  const override = wordOverrides[`${hanzi}|${sense}`] ?? wordOverrides[hanzi];
+  let analysed = analyseWord(hanzi, rawPinyin);
+  if (override && typeof override === "object" && override.pinyin) {
+    const overrideTones = override.tones ?? toneSequence(override.pinyin);
+    const hanCharacters = Array.from(hanzi).filter((c) => /[\u4e00-\u9fff]/.test(c));
+    if (overrideTones.length === hanCharacters.length) {
+      analysed = { display: override.pinyin, tones: overrideTones, repaired: false };
+    }
+  }
   const pinyin = analysed.display;
   const meta = completeByWord.get(hanzi);
   const form = pickForm(meta, pinyin, hanzi);
@@ -424,7 +441,6 @@ vocabRows.forEach((row, index) => {
     .map((p) => p.trim())
     .filter(Boolean);
 
-  const override = wordOverrides[hanzi];
   const overrideMeanings =
     override && typeof override === "object" && Array.isArray(override.meanings)
       ? override.meanings

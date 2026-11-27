@@ -190,5 +190,260 @@
       "to feed"
     ],
     "note": "HSK 1 喂 is the phone greeting."
+  },
+  "东西": {
+    "pinyin": "dōng xi",
+    "tones": [
+      1,
+      0
+    ],
+    "meanings": [
+      "thing",
+      "stuff"
+    ],
+    "note": "HSK 1 teaches the neutral-tone noun dōngxi. The syllabus flattens 西 to a full first tone; CC-CEDICT lists dōngxi as \"thing; stuff\"."
+  },
+  "多少": {
+    "pinyin": "duō shao",
+    "tones": [
+      1,
+      0
+    ],
+    "meanings": [
+      "how many?; how much?",
+      "more or less; somewhat"
+    ],
+    "note": "The question pronoun is neutral-tone duōshao. The full-tone duōshǎo reading means \"more or less\" and is listed second."
+  },
+  "包子": {
+    "pinyin": "bāo zi",
+    "tones": [
+      1,
+      0
+    ],
+    "meanings": [
+      "baozi; steamed stuffed bun"
+    ],
+    "note": "Neutral-tone second syllable; CC-CEDICT gives bao1 zi5."
+  },
+  "店": {
+    "meanings": [
+      "shop; store",
+      "inn; old-style hotel"
+    ],
+    "note": "HSK 1 uses 店 as a shop (商店, 饭店), not the classical inn sense CC-CEDICT lists first."
+  },
+  "第": {
+    "meanings": [
+      "prefix for ordinal numbers: 第一 = first, 第二 = second"
+    ],
+    "note": "The dictionary gloss embeds an example that confuses the sense; state the function directly."
+  },
+  "本|1": {
+    "meanings": [
+      "classifier for books, periodicals, files, etc.",
+      "root; origin",
+      "one's own; this"
+    ],
+    "note": "HSK 1 本 is the classifier (一本书). Sense-specific so the HSK 5 adverb sense is untouched."
+  },
+  "钱": {
+    "meanings": [
+      "money",
+      "coin"
+    ],
+    "note": "HSK 1 uses 钱 for money; CC-CEDICT lists the older coin sense first."
+  },
+  "请": {
+    "meanings": [
+      "please (do something)",
+      "to invite",
+      "to ask; to request"
+    ],
+    "note": "The classroom and polite-request sense is the HSK 1 one."
+  },
+  "热": {
+    "meanings": [
+      "hot (of weather, food, etc.)",
+      "to heat up"
+    ],
+    "note": "HSK 1 热 is the adjective. The dictionary leads with the verb."
+  },
+  "日": {
+    "meanings": [
+      "day",
+      "day of the month",
+      "sun"
+    ],
+    "note": "HSK 1 uses 日 for days and dates, not the astronomical sun."
+  },
+  "太": {
+    "meanings": [
+      "too; excessively",
+      "very"
+    ],
+    "note": "HSK 1 太 is the degree adverb 太…了."
+  },
+  "同学": {
+    "meanings": [
+      "classmate",
+      "fellow student"
+    ],
+    "note": "HSK 1 uses the noun, not the literal verb phrase."
+  },
+  "晚": {
+    "meanings": [
+      "late",
+      "evening; night"
+    ],
+    "note": "The adjective \"late\" is the taught sense in 晚安/迟到 contexts; evening is kept second."
+  },
+  "先生": {
+    "meanings": [
+      "Mr.; sir",
+      "husband",
+      "teacher"
+    ],
+    "note": "HSK 1 uses 先生 as a polite title; the dictionary leads with \"teacher\"."
+  },
+  "再": {
+    "meanings": [
+      "again; once more",
+      "then; only then"
+    ],
+    "note": "The HSK 1 adverb is \"again\"; the other senses are kept for later bands."
+  },
+  "在": {
+    "meanings": [
+      "at; in; on (a place)",
+      "to be present",
+      "(progressive aspect)"
+    ],
+    "note": "HSK 1 teaches 在 as a location verb/preposition. \"To be alive\" is a dictionary-first sense, not the taught one."
+  },
+  "字": {
+    "meanings": [
+      "character; written word",
+      "letter; symbol"
+    ],
+    "note": "HSK 1 字 means a Chinese character."
+  },
+  "月": {
+    "meanings": [
+      "month",
+      "moon"
+    ],
+    "note": "HSK 1 uses 月 in dates; the moon sense is secondary."
+  },
+  "想": {
+    "meanings": [
+      "to want (to do something)",
+      "to think; to think of",
+      "to miss"
+    ],
+    "note": "HSK 1 想 is primarily \"want\"; thinking and missing are kept."
+  },
+  "和": {
+    "meanings": [
+      "and; together with",
+      "with"
+    ],
+    "note": "The HSK conjunction sense, without the Taiwan pronunciation note."
+  },
+  "给": {
+    "meanings": [
+      "to give",
+      "for; to (beneficiary)"
+    ],
+    "note": "The dictionary entry begins with the preposition \"to\"; the verb is the HSK 1 sense."
+  },
+  "很": {
+    "meanings": [
+      "very; quite"
+    ],
+    "note": "The dictionary gloss \"adverb of degree\" describes the class, not the meaning."
+  },
+  "号": {
+    "meanings": [
+      "number",
+      "day of the month",
+      "size"
+    ],
+    "note": "HSK 1 uses 号 for numbers and dates."
+  },
+  "几": {
+    "meanings": [
+      "how many?",
+      "several; a few"
+    ],
+    "note": "HSK 1 几 asks \"how many\"; it also means \"a few\"."
+  },
+  "课": {
+    "meanings": [
+      "class; lesson",
+      "course; subject"
+    ],
+    "note": "HSK 1 uses 课 for a class or lesson."
+  },
+  "块": {
+    "meanings": [
+      "yuan (colloquial unit of money)",
+      "piece; chunk; lump"
+    ],
+    "note": "HSK 1 uses 块 for money (三块钱); the physical-piece sense is second."
+  },
+  "哪": {
+    "meanings": [
+      "which",
+      "where"
+    ],
+    "note": "HSK 1 哪 is the question word, not \"how\"."
+  },
+  "面条儿": {
+    "meanings": [
+      "noodles"
+    ],
+    "note": "Gloss the word itself instead of describing the erhua process."
+  },
+  "好玩儿": {
+    "meanings": [
+      "fun; interesting; amusing"
+    ],
+    "note": "Gloss the word itself instead of describing the erhua process."
+  },
+  "天": {
+    "meanings": [
+      "day",
+      "sky"
+    ],
+    "note": "HSK 1 uses 天 for days and dates."
+  },
+  "上": {
+    "meanings": [
+      "up; above; on",
+      "to go up; to attend"
+    ],
+    "note": "Keep the everyday spatial sense first; the dictionary leads with a bound-form label."
+  },
+  "下": {
+    "meanings": [
+      "down; below",
+      "next; later"
+    ],
+    "note": "Everyday spatial sense first."
+  },
+  "少": {
+    "meanings": [
+      "few; little",
+      "to lack"
+    ],
+    "note": "HSK 1 少 is the quantity adjective."
+  },
+  "岁": {
+    "meanings": [
+      "years old (classifier for age)",
+      "year (of age)"
+    ],
+    "note": "Say what the classifier does in plain English."
   }
 }

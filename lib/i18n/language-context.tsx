@@ -17,6 +17,7 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 const translations: Record<Language, Record<string, string>> = {
   en: {
     // Navigation
+    'nav.today': 'Today',
     'nav.dashboard': 'Dashboard',
     'nav.learn': 'Learn',
     'nav.curriculum': 'Curriculum',
@@ -111,6 +112,7 @@ const translations: Record<Language, Record<string, string>> = {
   },
   zh: {
     // Navigation
+    'nav.today': '今日',
     'nav.dashboard': '仪表板',
     'nav.learn': '学习',
     'nav.curriculum': '课程',
@@ -205,6 +207,7 @@ const translations: Record<Language, Record<string, string>> = {
   },
   'zh-pinyin': {
     // Same as zh, but will be rendered with pinyin
+    'nav.today': '今日',
     'nav.dashboard': '仪表板',
     'nav.learn': '学习',
     'nav.curriculum': '课程',
