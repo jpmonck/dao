@@ -2,9 +2,8 @@ import Link from "next/link";
 
 import type { HskBand } from "@/content/schema";
 import { getUnitSummaries } from "@/lib/content/load";
-import { composePlan } from "@/lib/planner/compose";
 import { LevelChip } from "@/components/placement/LevelChip";
-import { PlanList } from "@/components/planner/PlanList";
+import { TodayPlan, type TodayPlanUnit } from "@/components/planner/TodayPlan";
 
 interface TodayPanelProps {
   /** Units the learner has finished, from hsk_lesson_sessions if available. */
@@ -33,29 +32,25 @@ export function TodayPanel({
   const done = new Set(completedUnitIds);
   const summaries = getUnitSummaries();
 
-  const nextUnit =
-    summaries.find((unit) => unit.band === startBand && !done.has(unit.id)) ??
-    summaries.find((unit) => !done.has(unit.id)) ??
-    null;
+  // The client can upgrade the band from a placement result, so it needs the
+  // first unfinished unit for every band, not only this render's band.
+  const nextUnitByBand: Record<number, TodayPlanUnit | null> = {};
+  for (const band of [1, 2, 3, 4, 5, 6, 7]) {
+    const unit = summaries.find(
+      (candidate) => candidate.band === band && !done.has(candidate.id),
+    );
+    nextUnitByBand[band] = unit
+      ? {
+          id: unit.id,
+          title: unit.title,
+          targetMinutes: unit.targetMinutes,
+          band: unit.band as HskBand,
+        }
+      : null;
+  }
 
   const totalUnits = summaries.length;
   const completedCount = summaries.filter((unit) => done.has(unit.id)).length;
-
-  const plan = composePlan({
-    now: new Date(),
-    band: startBand,
-    nextUnit: nextUnit
-      ? {
-          id: nextUnit.id,
-          title: nextUnit.title,
-          targetMinutes: nextUnit.targetMinutes,
-          band: nextUnit.band as HskBand,
-        }
-      : null,
-    dueCount: dueCount ?? 0,
-    minutesAvailable,
-    completedUnitCount: completedCount,
-  });
 
   return (
     <section aria-labelledby="today-heading" className="space-y-4">
@@ -69,7 +64,13 @@ export function TodayPanel({
         </p>
       </div>
 
-      <PlanList plan={plan} />
+      <TodayPlan
+        dueCount={dueCount ?? 0}
+        minutesAvailable={minutesAvailable}
+        completedUnitCount={completedCount}
+        defaultBand={startBand}
+        nextUnitByBand={nextUnitByBand}
+      />
 
       {dueCount === null ? (
         <p className="text-xs text-gray-500 dark:text-gray-400">
