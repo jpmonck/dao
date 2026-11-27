@@ -10,6 +10,7 @@ import {
   type PlacementResponse,
   type PlacementTest as PlacementTestData,
 } from "@/lib/placement/test";
+import { saveStoredPlacement, toStoredPlacement } from "@/lib/placement/local";
 import { cn } from "@/lib/utils";
 
 export interface PlacementTestProps {
@@ -71,6 +72,14 @@ export function PlacementTest({ test, band, count = test.maxItems }: PlacementTe
     if (phase !== "report") return;
     reportRef.current?.focus();
   }, [phase]);
+
+  // Keep the result in this browser so the dashboard can offer "continue at
+  // your level" without an account. Skipped tests (nothing answered) are not a
+  // placement and must not overwrite a real one.
+  useEffect(() => {
+    if (phase !== "report" || result.answered === 0) return;
+    saveStoredPlacement(toStoredPlacement(result));
+  }, [phase, result]);
 
   const chooseOption = useCallback(
     (index: number) => {

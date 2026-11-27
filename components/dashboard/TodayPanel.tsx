@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { HskBand } from "@/content/schema";
 import { getUnitSummaries } from "@/lib/content/load";
 import { composePlan } from "@/lib/planner/compose";
+import { LevelChip } from "@/components/placement/LevelChip";
 import { PlanList } from "@/components/planner/PlanList";
 
 interface TodayPanelProps {
@@ -89,12 +90,7 @@ export function TodayPanel({
         >
           Drills
         </Link>
-        <Link
-          href="/placement"
-          className="rounded-lg border px-3 py-1.5 text-sm font-medium transition-colors hover:bg-gray-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:border-slate-700 dark:hover:bg-slate-800"
-        >
-          Check my level
-        </Link>
+        <LevelChip />
         <Link
           href="/tutors"
           className="rounded-lg border px-3 py-1.5 text-sm font-medium transition-colors hover:bg-gray-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:border-slate-700 dark:hover:bg-slate-800"
