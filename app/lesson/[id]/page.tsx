@@ -1,8 +1,7 @@
 import { redirect } from 'next/navigation';
 import { createClient } from "@/lib/supabase/server";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import Link from "next/link";
-import { ArrowLeft } from 'lucide-react';
+import { MainNav } from "@/components/layout/main-nav";
 import { LessonContent } from "@/components/lesson-content";
 
 export default async function LessonPage({
@@ -49,22 +48,7 @@ export default async function LessonPage({
 
   return (
     <div className="min-h-screen bg-slate-50">
-      {/* Navigation */}
-      <nav className="border-b bg-white">
-        <div className="container mx-auto flex h-16 items-center justify-between px-4">
-          <Link
-            href="/dashboard"
-            className="flex items-center gap-2 text-slate-600 hover:text-slate-900"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            Back to Dashboard
-          </Link>
-          <div className="flex items-center gap-2">
-            <div className="text-2xl font-bold text-slate-900">道</div>
-          </div>
-        </div>
-      </nav>
-
+      <MainNav />
       <div className="container mx-auto max-w-4xl px-4 py-8">
         {/* Lesson Header */}
         <div className="mb-8">
