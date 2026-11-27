@@ -14,6 +14,12 @@ import {
 } from "@/lib/drills/local-log";
 import { toneName } from "@/lib/drills/minimal-pairs";
 import { readStoredPlacement, type StoredPlacement } from "@/lib/placement/local";
+import {
+  dueLocalReviewCards,
+  nextLocalReviewDue,
+  readLocalReviewCards,
+  type LocalReviewCard,
+} from "@/lib/review/local";
 import { bandLabel } from "@/lib/placement/test";
 
 const KIND_LABEL: Record<PracticeKind, string> = {
@@ -38,6 +44,13 @@ function percent(part: number, whole: number): number {
   return whole > 0 ? Math.round((part / whole) * 100) : 0;
 }
 
+function dueLabel(date: Date | null): string {
+  if (!date) return "—";
+  const days = (date.getTime() - Date.now()) / (24 * 60 * 60 * 1000);
+  if (days <= 0) return "now";
+  return days < 1 ? `${Math.max(1, Math.round(days * 24))} hr` : `${Math.round(days)} days`;
+}
+
 /**
  * Account-free progress. Everything here is evidence the learner produced in
  * this browser; nothing is inferred, synced, or padded with a fake streak.
@@ -45,10 +58,12 @@ function percent(part: number, whole: number): number {
 export function LocalProgress() {
   const [log, setLog] = useState<PracticeAttempt[] | null>(null);
   const [placement, setPlacement] = useState<StoredPlacement | null>(null);
+  const [reviewCards, setReviewCards] = useState<LocalReviewCard[]>([]);
 
   useEffect(() => {
     setLog(readPracticeLog());
     setPlacement(readStoredPlacement());
+    setReviewCards(readLocalReviewCards());
   }, []);
 
   if (log === null) {
@@ -134,6 +149,22 @@ export function LocalProgress() {
               </p>
             </div>
           )}
+        </section>
+
+        <section aria-labelledby="review-heading" className="mt-6 rounded-xl border border-border p-5">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 id="review-heading" className="text-base font-semibold">
+              Spaced review
+            </h2>
+            <Link href="/review" className="text-sm font-medium text-primary underline underline-offset-4">
+              {reviewCards.length === 0 ? "Start a queue" : "Open review"}
+            </Link>
+          </div>
+          <p className="mt-1 text-sm text-muted-foreground">
+            {reviewCards.length === 0
+              ? "No FSRS cards in this browser yet. The queue is seeded from your placed band and never leaves this device."
+              : `${dueLocalReviewCards(reviewCards).length} due now · ${reviewCards.length} cards in this browser · next due in ${dueLabel(nextLocalReviewDue(reviewCards))}.`}
+          </p>
         </section>
 
         {log.length === 0 ? (

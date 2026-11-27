@@ -1,0 +1,242 @@
+/**
+ * Account-free spaced review.
+ *
+ * FSRS is pure, so it can run entirely in the browser. Cards and a small word
+ * snapshot live in local storage; nothing here talks to the server. The
+ * snapshot is intentional: a review should not need a network round-trip to
+ * show the word, and a deleted or blocked API must not strand the queue.
+ */
+
+import {
+  createEmptyCard,
+  schedule,
+  type CardState,
+  type FsrsCard,
+  type Rating,
+} from "@/lib/spaced-repetition/fsrs";
+
+export const LOCAL_REVIEW_KEY = "dao.review.v1";
+const MAX_CARDS = 2000;
+
+export interface ReviewWordSeed {
+  id: string;
+  hanzi: string;
+  pinyin: string;
+  gloss: string;
+  band: number;
+  unitId: string;
+}
+
+export interface LocalReviewCard {
+  wordId: string;
+  hanzi: string;
+  pinyin: string;
+  gloss: string;
+  band: number;
+  unitId: string;
+  card: FsrsCard;
+}
+
+interface StoredCard {
+  wordId: string;
+  hanzi: string;
+  pinyin: string;
+  gloss: string;
+  band: number;
+  unitId: string;
+  due: string;
+  stability: number;
+  difficulty: number;
+  elapsedDays: number;
+  scheduledDays: number;
+  reps: number;
+  lapses: number;
+  state: CardState;
+  lastReview: string | null;
+}
+
+const CARD_STATES: readonly CardState[] = ["new", "learning", "review", "relearning"];
+
+function storageOf(explicit?: Storage): Storage | null {
+  if (explicit) return explicit;
+  if (typeof window === "undefined") return null;
+  try {
+    return window.localStorage;
+  } catch {
+    return null;
+  }
+}
+
+function finite(value: unknown, fallback = 0): number {
+  return typeof value === "number" && Number.isFinite(value) ? value : fallback;
+}
+
+function iso(value: unknown): string | null {
+  return typeof value === "string" && !Number.isNaN(Date.parse(value)) ? value : null;
+}
+
+function serialize(card: LocalReviewCard): StoredCard {
+  return {
+    wordId: card.wordId,
+    hanzi: card.hanzi,
+    pinyin: card.pinyin,
+    gloss: card.gloss,
+    band: card.band,
+    unitId: card.unitId,
+    due: card.card.due.toISOString(),
+    stability: card.card.stability,
+    difficulty: card.card.difficulty,
+    elapsedDays: card.card.elapsedDays,
+    scheduledDays: card.card.scheduledDays,
+    reps: card.card.reps,
+    lapses: card.card.lapses,
+    state: card.card.state,
+    lastReview: card.card.lastReview ? card.card.lastReview.toISOString() : null,
+  };
+}
+
+function parseCard(value: unknown): LocalReviewCard | null {
+  if (typeof value !== "object" || value === null) return null;
+  const record = value as Record<string, unknown>;
+  if (typeof record.wordId !== "string" || record.wordId.length === 0) return null;
+  if (typeof record.hanzi !== "string" || record.hanzi.length === 0) return null;
+  if (typeof record.pinyin !== "string") return null;
+  if (typeof record.gloss !== "string") return null;
+  if (typeof record.band !== "number" || !Number.isInteger(record.band) || record.band < 1 || record.band > 7) {
+    return null;
+  }
+  if (typeof record.unitId !== "string") return null;
+  const due = iso(record.due);
+  const lastReview = record.lastReview === null ? null : iso(record.lastReview);
+  if (!due || (record.lastReview !== null && !lastReview)) return null;
+  const state = CARD_STATES.includes(record.state as CardState)
+    ? (record.state as CardState)
+    : "new";
+
+  return {
+    wordId: record.wordId,
+    hanzi: record.hanzi,
+    pinyin: record.pinyin,
+    gloss: record.gloss,
+    band: record.band,
+    unitId: record.unitId,
+    card: {
+      due: new Date(due),
+      stability: Math.max(0, finite(record.stability)),
+      difficulty: Math.max(0, finite(record.difficulty)),
+      elapsedDays: Math.max(0, Math.round(finite(record.elapsedDays))),
+      scheduledDays: Math.max(0, Math.round(finite(record.scheduledDays))),
+      reps: Math.max(0, Math.round(finite(record.reps))),
+      lapses: Math.max(0, Math.round(finite(record.lapses))),
+      state,
+      lastReview: lastReview ? new Date(lastReview) : null,
+    },
+  };
+}
+
+export function parseLocalReviewCards(raw: string | null): LocalReviewCard[] {
+  if (!raw) return [];
+  let value: unknown;
+  try {
+    value = JSON.parse(raw);
+  } catch {
+    return [];
+  }
+  if (!Array.isArray(value)) return [];
+  return value
+    .map(parseCard)
+    .filter((card): card is LocalReviewCard => card !== null)
+    .slice(-MAX_CARDS);
+}
+
+export function readLocalReviewCards(storage?: Storage): LocalReviewCard[] {
+  const store = storageOf(storage);
+  if (!store) return [];
+  try {
+    return parseLocalReviewCards(store.getItem(LOCAL_REVIEW_KEY));
+  } catch {
+    return [];
+  }
+}
+
+export function writeLocalReviewCards(cards: ReadonlyArray<LocalReviewCard>, storage?: Storage): void {
+  const store = storageOf(storage);
+  if (!store) return;
+  try {
+    store.setItem(LOCAL_REVIEW_KEY, JSON.stringify(cards.slice(-MAX_CARDS).map(serialize)));
+  } catch {
+    // Blocked storage must not break the session.
+  }
+}
+
+export function clearLocalReviewCards(storage?: Storage): void {
+  const store = storageOf(storage);
+  if (!store) return;
+  try {
+    store.removeItem(LOCAL_REVIEW_KEY);
+  } catch {
+    // Ignore.
+  }
+}
+
+/** Cards whose due date has arrived, oldest due first. */
+export function dueLocalReviewCards(
+  cards: ReadonlyArray<LocalReviewCard>,
+  now: Date = new Date(),
+): LocalReviewCard[] {
+  return cards
+    .filter((card) => card.card.due.getTime() <= now.getTime())
+    .sort((a, b) => a.card.due.getTime() - b.card.due.getTime());
+}
+
+export function nextLocalReviewDue(cards: ReadonlyArray<LocalReviewCard>): Date | null {
+  const times = cards.map((card) => card.card.due.getTime());
+  return times.length > 0 ? new Date(Math.min(...times)) : null;
+}
+
+/** Create new cards for words not already in the collection, due immediately. */
+export function seedLocalReviewCards(
+  words: ReadonlyArray<ReviewWordSeed>,
+  existing: ReadonlyArray<LocalReviewCard>,
+  now: Date = new Date(),
+): LocalReviewCard[] {
+  const known = new Set(existing.map((card) => card.wordId));
+  const additions = words
+    .filter((word) => !known.has(word.id))
+    .map((word) => ({
+      wordId: word.id,
+      hanzi: word.hanzi,
+      pinyin: word.pinyin,
+      gloss: word.gloss,
+      band: word.band,
+      unitId: word.unitId,
+      card: createEmptyCard(now),
+    }));
+  return [...existing, ...additions].slice(-MAX_CARDS);
+}
+
+/** Grade one card, creating it first if it was never seeded. */
+export function gradeLocalReviewCard(
+  cards: ReadonlyArray<LocalReviewCard>,
+  wordId: string,
+  rating: Rating,
+  now: Date = new Date(),
+): LocalReviewCard[] {
+  const index = cards.findIndex((card) => card.wordId === wordId);
+  if (index === -1) return [...cards];
+  const target = cards[index];
+  const next = schedule(target.card, rating, now);
+  const updated: LocalReviewCard = { ...target, card: next.card };
+  return cards.map((card, position) => (position === index ? updated : card));
+}
+
+/** Human-facing interval, e.g. "10 min", "3 days". */
+export function formatInterval(days: number): string {
+  if (!Number.isFinite(days) || days <= 0) return "<1 min";
+  const minutes = days * 24 * 60;
+  if (minutes < 60) return `${Math.max(1, Math.round(minutes))} min`;
+  const hours = minutes / 60;
+  if (hours < 24) return `${Math.round(hours)} hr`;
+  const wholeDays = Math.round(days);
+  return `${wholeDays} ${wholeDays === 1 ? "day" : "days"}`;
+}

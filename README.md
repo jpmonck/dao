@@ -44,9 +44,9 @@ per-tone accuracy, drill totals and recent answers — without an account.
 
 **Planning.** A rule-based planner turns due reviews, tone weaknesses, the next
 unit and your available minutes into a small plan where every block says why it
-is there. `/plan` renders it without an account, reading placement and drill
-evidence from this browser; the dashboard adds real due-review counts for
-signed-in learners.
+is there. `/plan` renders it without an account, reading placement, local drill evidence
+and the browser's FSRS due count. Signed-in learners get account-backed due
+counts and cross-device sync instead.
 
 ## Quick start
 
@@ -56,10 +56,11 @@ cp .env.example .env.local   # fill in Supabase; Azure is optional
 pnpm dev
 ```
 
-No account is needed to use `/hsk`, `/plan`, `/drills`, `/pronounce`,
-`/placement`, `/vocabulary` or `/progress`. The dashboard and account-backed spaced review use
-Supabase; without it `/dashboard` asks you to sign in, `/review` explains what is
-unavailable, and the public content keeps working.
+No account is needed to use `/hsk`, `/plan`, `/review`, `/drills`, `/pronounce`,
+`/placement`, `/vocabulary` or `/progress`. Review runs FSRS in this browser and
+seeds its queue from your placement band; signing in adds cross-device sync. The
+dashboard still uses Supabase, so without it `/dashboard` asks you to sign in
+while the public content keeps working.
 
 Content is already generated into `content/generated/`. To rebuild it from the
 vendor sources:
@@ -74,7 +75,7 @@ pnpm content:dialogues
 
 ```bash
 pnpm typecheck          # tsc --noEmit
-pnpm test               # 139 node:test cases
+pnpm test               # 146 node:test cases
 pnpm content:verify     # spine integrity, pinyin/tone gates, provenance
 pnpm content:dialogues  # zero unintroduced words, A/B parity, syllable counts
 pnpm build              # production build

@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { TodayPlan, type TodayPlanProps } from "@/components/planner/TodayPlan";
+import { dueLocalReviewCards, readLocalReviewCards } from "@/lib/review/local";
 
 const BUDGETS = [10, 25, 45, 60] as const;
 
@@ -12,6 +13,11 @@ const BUDGETS = [10, 25, 45, 60] as const;
  */
 export function GuestPlan(props: Omit<TodayPlanProps, "minutesAvailable">) {
   const [minutes, setMinutes] = useState<number>(25);
+  const [dueCount, setDueCount] = useState(0);
+
+  useEffect(() => {
+    setDueCount(dueLocalReviewCards(readLocalReviewCards()).length);
+  }, []);
 
   return (
     <div>
@@ -39,7 +45,7 @@ export function GuestPlan(props: Omit<TodayPlanProps, "minutesAvailable">) {
       </fieldset>
 
       <div className="mt-5">
-        <TodayPlan {...props} minutesAvailable={minutes} />
+        <TodayPlan {...props} minutesAvailable={minutes} dueCount={dueCount} />
       </div>
     </div>
   );

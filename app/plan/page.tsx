@@ -57,8 +57,12 @@ export default function PlanPage() {
 
         <section className="mt-8 rounded-xl border border-dashed border-border p-4 text-sm text-muted-foreground">
           <p>
-            No review block appears here because spaced-review scheduling needs an
-            account. Everything else — the next lesson, tone repair and speaking —
+            Review is FSRS-scheduled in this browser, so due cards appear here
+            once you have started a queue.{" "}
+            <Link href="/review" className="font-medium text-primary underline underline-offset-4">
+              Open review
+            </Link>
+            . Everything — review, the next lesson, tone repair and speaking —
             works from local evidence.{" "}
             <Link href="/placement" className="font-medium text-primary underline underline-offset-4">
               Take the placement ladder

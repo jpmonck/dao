@@ -1,6 +1,8 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import { MainNav } from "@/components/layout/main-nav";
+import { LocalReviewSession } from "@/components/review/LocalReviewSession";
 import { ReviewSession } from "@/components/review/ReviewSession";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import {
@@ -72,74 +74,47 @@ function seedRowsFor(userId: string, now: Date) {
   );
 }
 
+function BrowserReview({ configured }: { configured: boolean }) {
+  return (
+    <Shell>
+      <Card>
+        <CardHeader>
+          <h2 className="text-lg font-semibold">Review in this browser</h2>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <p className="text-sm leading-relaxed text-muted-foreground">
+            A real FSRS queue, scheduled and stored on this device. It starts
+            from your placement band. No account, no server call.
+          </p>
+          <LocalReviewSession />
+          <p className="border-t border-border pt-3 text-xs leading-relaxed text-muted-foreground">
+            {configured ? (
+              <>
+                An account adds sync across devices and a shared due count.{" "}
+                <Link href="/auth/login?next=/review" className="font-medium text-primary underline underline-offset-4">
+                  Sign in
+                </Link>
+                .
+              </>
+            ) : (
+              "Account sync is not configured in this deployment, so browser review is the only queue."
+            )}
+          </p>
+        </CardContent>
+      </Card>
+    </Shell>
+  );
+}
+
 export default async function ReviewPage() {
   if (!supabaseConfigured()) {
-    return (
-      <Shell>
-        <Card>
-          <CardHeader>
-            <h2 className="text-lg font-semibold">Scheduled review is not available here yet</h2>
-          </CardHeader>
-          <CardContent className="space-y-3 text-sm leading-relaxed">
-            <p>
-              Spaced review keeps its schedule in an account, and this deployment
-              does not have that database connected. Nothing is lost: the
-              account-free drills below still record evidence in this browser
-              and feed the daily plan.
-            </p>
-            <div className="flex flex-wrap gap-2 pt-1">
-              <Link href="/drills/tone" className="rounded-lg bg-primary px-3 py-1.5 font-medium text-primary-foreground">
-                Tone drill
-              </Link>
-              <Link href="/drills/grammar" className="rounded-lg border border-border px-3 py-1.5 font-medium">
-                Sentence building
-              </Link>
-              <Link href="/drills/listening" className="rounded-lg border border-border px-3 py-1.5 font-medium">
-                Listening
-              </Link>
-              <Link href="/placement" className="rounded-lg border border-border px-3 py-1.5 font-medium">
-                Placement
-              </Link>
-            </div>
-          </CardContent>
-        </Card>
-      </Shell>
-    );
+    return <BrowserReview configured={false} />;
   }
 
   const supabase = await createClient();
   const { data: auth } = await supabase.auth.getUser();
   if (!auth?.user) {
-    return (
-      <Shell>
-        <Card>
-          <CardHeader>
-            <h2 className="text-lg font-semibold">Review keeps its schedule in an account</h2>
-          </CardHeader>
-          <CardContent className="space-y-3 text-sm leading-relaxed">
-            <p>
-              Spaced review needs a place to store due dates, so it asks you to
-              sign in. Your placement and drill evidence stay in this browser
-              either way.
-            </p>
-            <div className="flex flex-wrap gap-2 pt-1">
-              <Link
-                href="/auth/login?next=/review"
-                className="rounded-lg bg-primary px-3 py-1.5 font-medium text-primary-foreground"
-              >
-                Sign in
-              </Link>
-              <Link href="/drills" className="rounded-lg border border-border px-3 py-1.5 font-medium">
-                Practice without an account
-              </Link>
-              <Link href="/plan" className="rounded-lg border border-border px-3 py-1.5 font-medium">
-                Today&apos;s plan
-              </Link>
-            </div>
-          </CardContent>
-        </Card>
-      </Shell>
-    );
+    return <BrowserReview configured />;
   }
   const userId = auth.user.id;
 
@@ -218,14 +193,15 @@ export default async function ReviewPage() {
 function Shell({ children }: { children: ReactNode }) {
   return (
     <main className="min-h-screen bg-background text-foreground">
+      <MainNav />
       <div className="mx-auto w-full max-w-2xl px-4 py-8 sm:px-6 sm:py-12">
         <header className="mb-6 space-y-2">
           <nav aria-label="Breadcrumb">
             <Link
-              href="/dashboard"
+              href="/"
               className="rounded-sm text-sm text-muted-foreground underline-offset-4 hover:underline hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
-              Dashboard
+              Home
             </Link>
           </nav>
           <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
