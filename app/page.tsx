@@ -1,177 +1,274 @@
 import Link from "next/link";
+import {
+  AudioLines,
+  BookOpen,
+  Compass,
+  Headphones,
+  ListChecks,
+  Mic,
+  Route,
+  Users,
+} from "lucide-react";
+
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { MessageSquare, Mic, TrendingUp, Users } from 'lucide-react';
+
+const STATS = [
+  { value: "175", label: "units, HSK 1 through 7–9" },
+  { value: "10,940", label: "corpus words with pinyin, tone and gloss" },
+  { value: "593", label: "official grammar points, drilled from real examples" },
+  { value: "1,151", label: "authored dialogue turns, all vocabulary-constrained" },
+];
+
+const TRY = [
+  {
+    href: "/drills/tone",
+    icon: AudioLines,
+    title: "Tone pairs",
+    body: "Hear one syllable, pick the tone. Then two syllables, where sandhi bites: 老师 against 老实.",
+    cta: "Train your ear",
+  },
+  {
+    href: "/drills/listening",
+    icon: Headphones,
+    title: "Listening",
+    body: "Lines from real dialogues, spoken once. Choose what they meant; slow it down if you need to.",
+    cta: "Listen now",
+  },
+  {
+    href: "/pronounce",
+    icon: Mic,
+    title: "Pitch studio",
+    body: "Speak into the microphone and see your pitch curve against the target contour, with a coach's note.",
+    cta: "Record a word",
+  },
+  {
+    href: "/placement",
+    icon: Compass,
+    title: "Placement",
+    body: "A seeded ladder across the bands. Answer honestly and it tells you where to start, with evidence.",
+    cta: "Find my level",
+  },
+];
+
+const STEPS = [
+  {
+    href: "/placement",
+    icon: Compass,
+    title: "1. Place",
+    body: "A short ladder test estimates your band. No account needed; the result stays in your browser.",
+  },
+  {
+    href: "/hsk",
+    icon: BookOpen,
+    title: "2. Learn",
+    body: "Each unit teaches new words in a scripted listen-and-respond lesson, then reads a dialogue that uses only vocabulary you have met.",
+  },
+  {
+    href: "/drills",
+    icon: ListChecks,
+    title: "3. Drill",
+    body: "Tone minimal pairs, grammar from the official examples, and listening comprehension. Evidence feeds your next plan.",
+  },
+  {
+    href: "/tutors",
+    icon: Users,
+    title: "4. Speak",
+    body: "Shadow a dialogue, take a role in it, or sit a scripted session with a tutor who has a register and a memory of your attempts.",
+  },
+];
 
 export default function LandingPage() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-50 to-slate-100">
-      {/* Navigation */}
       <nav className="border-b bg-white/80 backdrop-blur-sm">
-        <div className="container mx-auto flex h-16 items-center justify-between px-4">
-          <div className="flex items-center gap-2">
+        <div className="container mx-auto flex h-16 flex-wrap items-center justify-between gap-3 px-4">
+          <Link href="/" className="flex items-center gap-2" aria-label="Dao home">
             <div className="text-2xl font-bold text-slate-900">道</div>
             <div className="text-sm text-slate-600">Dao</div>
-          </div>
-          <div className="flex items-center gap-4">
+          </Link>
+          <div className="flex items-center gap-2 sm:gap-4">
+            <Link href="/hsk" className="hidden text-sm text-slate-600 hover:text-slate-900 sm:inline">
+              HSK path
+            </Link>
+            <Link href="/drills" className="hidden text-sm text-slate-600 hover:text-slate-900 sm:inline">
+              Drills
+            </Link>
+            <Link href="/tutors" className="hidden text-sm text-slate-600 hover:text-slate-900 sm:inline">
+              Tutors
+            </Link>
             <Link href="/auth/login">
               <Button variant="ghost">Login</Button>
             </Link>
-            <Link href="/auth/sign-up">
-              <Button>Start Learning</Button>
+            <Link href="/placement">
+              <Button>Check my level</Button>
             </Link>
           </div>
         </div>
       </nav>
 
-      {/* Hero Section */}
-      <section className="container mx-auto px-4 py-24 text-center">
-        <h1 className="mb-6 text-balance text-5xl font-bold tracking-tight text-slate-900 md:text-6xl">
-          Master Beijing Mandarin
+      <section className="container mx-auto px-4 py-20 text-center sm:py-24">
+        <p className="mx-auto mb-5 inline-flex rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-blue-700">
+          HSK 1 → HSK 7–9, built end to end
+        </p>
+        <h1 className="mb-6 text-balance text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl md:text-6xl">
+          Learn Mandarin the way
           <br />
-          <span className="text-blue-600">Like a Native Speaker</span>
+          <span className="text-blue-600">ears and mouths actually learn</span>
         </h1>
         <p className="mx-auto mb-8 max-w-2xl text-pretty text-lg text-slate-600">
-          Learn authentic Mandarin with AI-powered conversations, real-time
-          pronunciation feedback, and adaptive lessons tailored to your progress.
-          From formal business Chinese to casual street talk.
+          Tone contrasts before vocabulary lists. Dialogue you can shadow before
+          grammar tables. A daily plan that says why each block is there. Every
+          word, example and line traced to the official HSK corpus.
         </p>
         <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
-          <Link href="/auth/sign-up">
+          <Link href="/hsk/1">
             <Button size="lg" className="w-full sm:w-auto">
-              Begin Your Journey
+              Start HSK 1 free
             </Button>
           </Link>
-          <Link href="#features">
+          <Link href="/drills/tone">
             <Button size="lg" variant="outline" className="w-full sm:w-auto">
-              Learn More
+              Try a tone drill
             </Button>
           </Link>
         </div>
+        <p className="mt-4 text-sm text-slate-500">
+          No account needed to drill, place, or record your pitch.
+        </p>
       </section>
 
-      {/* Features Section */}
-      <section id="features" className="container mx-auto px-4 py-16">
-        <h2 className="mb-12 text-center text-3xl font-bold text-slate-900">
-          Why Choose Dao?
-        </h2>
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-          <Card className="border-slate-200">
-            <CardContent className="pt-6">
-              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-blue-100">
-                <MessageSquare className="h-6 w-6 text-blue-600" />
-              </div>
-              <h3 className="mb-2 text-xl font-semibold text-slate-900">
-                Real Conversations
-              </h3>
-              <p className="text-slate-600">
-                Practice speaking with AI tutors that adapt to your level and
-                provide instant feedback on your pronunciation and tone.
-              </p>
-            </CardContent>
-          </Card>
-
-          <Card className="border-slate-200">
-            <CardContent className="pt-6">
-              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-green-100">
-                <Mic className="h-6 w-6 text-green-600" />
-              </div>
-              <h3 className="mb-2 text-xl font-semibold text-slate-900">
-                Authentic Accents
-              </h3>
-              <p className="text-slate-600">
-                Learn with pristine Beijing pronunciation. Get detailed analysis
-                on your tones, rhythm, and accent accuracy.
-              </p>
-            </CardContent>
-          </Card>
-
-          <Card className="border-slate-200">
-            <CardContent className="pt-6">
-              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-purple-100">
-                <Users className="h-6 w-6 text-purple-600" />
-              </div>
-              <h3 className="mb-2 text-xl font-semibold text-slate-900">
-                Multiple Speaking Styles
-              </h3>
-              <p className="text-slate-600">
-                Master formal business Chinese, casual conversations, local slang,
-                and everything in between - just like real Chinese speakers.
-              </p>
-            </CardContent>
-          </Card>
-
-          <Card className="border-slate-200">
-            <CardContent className="pt-6">
-              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-orange-100">
-                <TrendingUp className="h-6 w-6 text-orange-600" />
-              </div>
-              <h3 className="mb-2 text-xl font-semibold text-slate-900">
-                Adaptive Learning
-              </h3>
-              <p className="text-slate-600">
-                AI continuously assesses your progress and adjusts difficulty,
-                ensuring you're always challenged but never overwhelmed.
-              </p>
-            </CardContent>
-          </Card>
-        </div>
-      </section>
-
-      {/* Speaking Styles Section */}
-      <section className="container mx-auto px-4 py-16">
-        <h2 className="mb-12 text-center text-3xl font-bold text-slate-900">
-          Learn How Real People Speak
-        </h2>
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {[
-            {
-              style: "Formal Business",
-              description: "Professional meetings and official contexts",
-            },
-            { style: "Casual Friends", description: "Everyday conversations" },
-            { style: "Auntie/Uncle", description: "Warm, familiar local speech" },
-            { style: "Teen Slang", description: "How young people really talk" },
-            {
-              style: "Academic",
-              description: "University and educational settings",
-            },
-            { style: "Market Talk", description: "Shopping and bargaining" },
-          ].map((item) => (
-            <Card key={item.style} className="border-slate-200 bg-white">
-              <CardContent className="pt-6">
-                <h3 className="mb-2 font-semibold text-slate-900">
-                  {item.style}
-                </h3>
-                <p className="text-sm text-slate-600">{item.description}</p>
+      <section className="container mx-auto px-4 pb-8">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {TRY.map((item) => (
+            <Card key={item.href} className="border-slate-200">
+              <CardContent className="flex h-full flex-col pt-6">
+                <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-lg bg-blue-100">
+                  <item.icon className="h-5 w-5 text-blue-700" aria-hidden="true" />
+                </div>
+                <h3 className="mb-2 text-lg font-semibold text-slate-900">{item.title}</h3>
+                <p className="mb-4 flex-1 text-sm text-slate-600">{item.body}</p>
+                <Link href={item.href} className="text-sm font-medium text-blue-700 hover:underline">
+                  {item.cta} →
+                </Link>
               </CardContent>
             </Card>
           ))}
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="container mx-auto px-4 py-16 text-center">
-        <div className="mx-auto max-w-2xl rounded-2xl bg-gradient-to-r from-blue-600 to-blue-700 p-12 text-white">
-          <h2 className="mb-4 text-3xl font-bold">
-            Ready to Sound Like a Local?
-          </h2>
-          <p className="mb-8 text-blue-100">
-            Join thousands learning authentic Mandarin with Dao's AI-powered
-            platform.
-          </p>
-          <Link href="/auth/sign-up">
-            <Button size="lg" variant="secondary">
-              Start Free Today
-            </Button>
-          </Link>
+      <section className="container mx-auto px-4 py-16">
+        <h2 className="mb-10 text-center text-3xl font-bold text-slate-900">
+          What is actually inside
+        </h2>
+        <dl className="mx-auto grid max-w-5xl gap-6 text-center sm:grid-cols-2 lg:grid-cols-4">
+          {STATS.map((stat) => (
+            <div key={stat.label} className="rounded-xl border border-slate-200 bg-white p-6">
+              <dt className="sr-only">{stat.label}</dt>
+              <dd>
+                <span className="block text-3xl font-bold tabular-nums text-slate-900">
+                  {stat.value}
+                </span>
+                <span className="mt-1 block text-sm text-slate-600">{stat.label}</span>
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <p className="mx-auto mt-6 max-w-2xl text-center text-sm text-slate-500">
+          Words, characters and grammar come from the official HSK lists and a
+          dictionary corpus. Nothing in a lesson is a generated sentence: the
+          dialogue is authored under each unit&apos;s vocabulary, and the
+          grammar drills quote the official examples verbatim.
+        </p>
+      </section>
+
+      <section className="container mx-auto px-4 py-12">
+        <h2 className="mb-10 text-center text-3xl font-bold text-slate-900">
+          A path, not a feed
+        </h2>
+        <ol className="mx-auto grid max-w-5xl gap-6 sm:grid-cols-2">
+          {STEPS.map((step) => (
+            <li key={step.title}>
+              <Link href={step.href} className="group block h-full">
+                <Card className="h-full border-slate-200 transition-colors group-hover:border-blue-300">
+                  <CardContent className="flex gap-4 pt-6">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-slate-100">
+                      <step.icon className="h-5 w-5 text-slate-700" aria-hidden="true" />
+                    </div>
+                    <div>
+                      <h3 className="mb-1 font-semibold text-slate-900">{step.title}</h3>
+                      <p className="text-sm text-slate-600">{step.body}</p>
+                    </div>
+                  </CardContent>
+                </Card>
+              </Link>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="container mx-auto px-4 py-8">
+        <div className="mx-auto max-w-3xl rounded-xl border border-slate-200 bg-white p-6">
+          <div className="flex items-start gap-3">
+            <Route className="mt-0.5 h-5 w-5 shrink-0 text-slate-500" aria-hidden="true" />
+            <div>
+              <h2 className="font-semibold text-slate-900">What we will not claim</h2>
+              <p className="mt-1 text-sm text-slate-600">
+                Automatic pitch scoring is a screening signal, not a verdict: it
+                compares your contour with a template and explains the geometry,
+                but it is not a human rating of your accent. Placement is
+                evidence from a short test, not a certificate. The HSK band names
+                describe the vocabulary and grammar a unit uses; they are not an
+                official score.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Footer */}
+      <section className="container mx-auto px-4 py-16 text-center">
+        <div className="mx-auto max-w-2xl rounded-2xl bg-gradient-to-r from-blue-600 to-blue-700 p-10 text-white sm:p-12">
+          <h2 className="mb-4 text-3xl font-bold">Start where you actually are</h2>
+          <p className="mb-8 text-blue-100">
+            Take the placement ladder, then open the unit it points at. You can
+            always go back; the plan will follow you.
+          </p>
+          <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <Link href="/placement">
+              <Button size="lg" variant="secondary" className="w-full sm:w-auto">
+                Check my level
+              </Button>
+            </Link>
+            <Link href="/auth/sign-up">
+              <Button
+                size="lg"
+                variant="outline"
+                className="w-full border-white/60 bg-transparent text-white hover:bg-white/10 sm:w-auto"
+              >
+                Create an account
+              </Button>
+            </Link>
+          </div>
+        </div>
+      </section>
+
       <footer className="border-t bg-white">
-        <div className="container mx-auto px-4 py-8 text-center text-sm text-slate-600">
-          <p>© 2025 Dao - 华语指导. Master Mandarin, the authentic way.</p>
+        <div className="container mx-auto flex flex-wrap items-center justify-between gap-2 px-4 py-8 text-sm text-slate-600">
+          <p>© 2026 Dao · 华语指导</p>
+          <div className="flex flex-wrap gap-4">
+            <Link href="/hsk" className="hover:text-slate-900">
+              HSK spine
+            </Link>
+            <Link href="/drills" className="hover:text-slate-900">
+              Drills
+            </Link>
+            <Link href="/pronounce" className="hover:text-slate-900">
+              Speaking
+            </Link>
+            <Link href="/placement" className="hover:text-slate-900">
+              Placement
+            </Link>
+          </div>
         </div>
       </footer>
     </div>
