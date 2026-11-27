@@ -13,6 +13,11 @@ CREATE TABLE IF NOT EXISTS public.profiles (
 
 ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS "profiles_select_own" ON public.profiles;
+DROP POLICY IF EXISTS "profiles_insert_own" ON public.profiles;
+DROP POLICY IF EXISTS "profiles_update_own" ON public.profiles;
+DROP POLICY IF EXISTS "profiles_delete_own" ON public.profiles;
+
 CREATE POLICY "profiles_select_own" ON public.profiles FOR SELECT USING (auth.uid() = id);
 CREATE POLICY "profiles_insert_own" ON public.profiles FOR INSERT WITH CHECK (auth.uid() = id);
 CREATE POLICY "profiles_update_own" ON public.profiles FOR UPDATE USING (auth.uid() = id);
@@ -34,6 +39,7 @@ CREATE TABLE IF NOT EXISTS public.lessons (
 
 -- Lessons are public for all authenticated users
 ALTER TABLE public.lessons ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "lessons_select_authenticated" ON public.lessons;
 CREATE POLICY "lessons_select_authenticated" ON public.lessons FOR SELECT USING (auth.uid() IS NOT NULL);
 
 -- Create user progress table
@@ -54,6 +60,11 @@ CREATE TABLE IF NOT EXISTS public.user_progress (
 );
 
 ALTER TABLE public.user_progress ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "user_progress_select_own" ON public.user_progress;
+DROP POLICY IF EXISTS "user_progress_insert_own" ON public.user_progress;
+DROP POLICY IF EXISTS "user_progress_update_own" ON public.user_progress;
+DROP POLICY IF EXISTS "user_progress_delete_own" ON public.user_progress;
+
 CREATE POLICY "user_progress_select_own" ON public.user_progress FOR SELECT USING (auth.uid() = user_id);
 CREATE POLICY "user_progress_insert_own" ON public.user_progress FOR INSERT WITH CHECK (auth.uid() = user_id);
 CREATE POLICY "user_progress_update_own" ON public.user_progress FOR UPDATE USING (auth.uid() = user_id);
@@ -72,6 +83,11 @@ CREATE TABLE IF NOT EXISTS public.conversation_sessions (
 );
 
 ALTER TABLE public.conversation_sessions ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "conversation_sessions_select_own" ON public.conversation_sessions;
+DROP POLICY IF EXISTS "conversation_sessions_insert_own" ON public.conversation_sessions;
+DROP POLICY IF EXISTS "conversation_sessions_update_own" ON public.conversation_sessions;
+DROP POLICY IF EXISTS "conversation_sessions_delete_own" ON public.conversation_sessions;
+
 CREATE POLICY "conversation_sessions_select_own" ON public.conversation_sessions FOR SELECT USING (auth.uid() = user_id);
 CREATE POLICY "conversation_sessions_insert_own" ON public.conversation_sessions FOR INSERT WITH CHECK (auth.uid() = user_id);
 CREATE POLICY "conversation_sessions_update_own" ON public.conversation_sessions FOR UPDATE USING (auth.uid() = user_id);

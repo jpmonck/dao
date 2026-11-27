@@ -1,0 +1,1509 @@
+{
+  "band": 6,
+  "dialogues": [
+    {
+      "unitId": "hsk6-u001",
+      "title": "Nobody Else Is Suitable",
+      "setting": "A board member praises a manager's handling of a case, then lets him work out what is being asked.",
+      "turns": [
+        {
+          "speaker": "A",
+          "hanzi": "这个案例你处理得很好，大家都看见了。",
+          "pinyin": "zhè ge àn lì nǐ chǔ lǐ de hěn hǎo， dà jiā dōu kàn jiàn le。",
+          "en": "You handled this case well. Everyone saw it."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "谢谢。您的意思我明白，可我不想扮演那个角色。",
+          "pinyin": "xiè xie。 nín de yì si wǒ míng bai， kě wǒ bù xiǎng bàn yǎn nà ge jué sè。",
+          "en": "Thank you. I understand what you mean, but I don't want to play that role."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "我没有逼你。只是希望你别太被动。",
+          "pinyin": "wǒ méi yǒu bī nǐ。 zhǐ shì xī wàng nǐ bié tài bèi dòng。",
+          "en": "I'm not forcing you. I just hope you won't be too passive."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "您没有逼我。您只是说，除了我没人合适。",
+          "pinyin": "nín méi yǒu bī wǒ。 nín zhǐ shì shuō， chú le wǒ méi rén hé shì。",
+          "en": "You didn't force me. You only said that apart from me, no one fits."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "你比我想得清楚。这个位置先空着，你想好了再说。",
+          "pinyin": "nǐ bǐ wǒ xiǎng de qīng chu。 zhè ge wèi zhi xiān kōng zhe， nǐ xiǎng hǎo le zài shuō。",
+          "en": "You see it more clearly than I do. The position stays empty for now; tell me when you've decided."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "好。不过下次您可以直接说，我不怕听。",
+          "pinyin": "hǎo。 bú guò xià cì nín kě yǐ zhí jiē shuō， wǒ bú pà tīng。",
+          "en": "Fine. But next time you can say it directly. I'm not afraid to hear it."
+        }
+      ],
+      "targetWords": [
+        "案例",
+        "扮演",
+        "被动",
+        "逼"
+      ],
+      "notes": "The board member never actually asks him to take the role. '别太被动' is pressure dressed as concern, and '除了我没人合适' is B saying out loud what A would not."
+    },
+    {
+      "unitId": "hsk6-u002",
+      "title": "The Meal He Came Home For",
+      "setting": "A son comes home for dinner and tells his father he has resigned. The father keeps guessing at reasons.",
+      "turns": [
+        {
+          "speaker": "A",
+          "hanzi": "我不猜了。你今天回来，不是只为了吃饭。",
+          "pinyin": "wǒ bù cāi le。 nǐ jīn tiān huí lái， bú shì zhǐ wèi le chī fàn。",
+          "en": "I'll stop guessing. You didn't come back today just to eat."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "我辞职了。想先在家待几个月。",
+          "pinyin": "wǒ cí zhí le。 xiǎng xiān zài jiā dāi jǐ ge yuè。",
+          "en": "I resigned. I want to stay at home for a few months first."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "你的才华不该这样浪费。是不是有人在背后嘲笑你？",
+          "pinyin": "nǐ de cái huá bù gāi zhè yàng làng fèi。 shì bú shì yǒu rén zài bèi hòu cháo xiào nǐ？",
+          "en": "Your talent shouldn't be wasted like this. Is someone mocking you behind your back?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "没有。是我自己的猜测太多，把小事想大了。",
+          "pinyin": "méi yǒu。 shì wǒ zì jǐ de cāi cè tài duō， bǎ xiǎo shì xiǎng dà le。",
+          "en": "No. It's my own speculation running wild; I made small things big."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "饭桌上不说这些。母亲听了会睡不着。",
+          "pinyin": "fàn zhuō shang bù shuō zhè xiē。 mǔ qīn tīng le huì shuì bù zháo。",
+          "en": "Not at the dinner table. Your mother won't sleep if she hears this."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "我知道。所以我在等一个合适的场合。",
+          "pinyin": "wǒ zhī dào。 suǒ yǐ wǒ zài děng yí gè hé shì de chǎng hé。",
+          "en": "I know. That's why I'm waiting for a suitable occasion."
+        }
+      ],
+      "targetWords": [
+        "才华",
+        "嘲笑",
+        "猜测",
+        "场合"
+      ],
+      "notes": "The father jumps to 'someone is mocking you' because he was once mocked himself. He is not asking about his son's life; he is reliving his own."
+    },
+    {
+      "unitId": "hsk6-u003",
+      "title": "The Ticket He Cancelled",
+      "setting": "A man tells his wife he has cancelled the family trip, blaming work. She keeps asking.",
+      "turns": [
+        {
+          "speaker": "A",
+          "hanzi": "机票我已经撤销了。这个月走不了。",
+          "pinyin": "jī piào wǒ yǐ jīng chè xiāo le。 zhè ge yuè zǒu bù liǎo。",
+          "en": "I've cancelled the tickets. We can't go this month."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "你答应过孩子。承诺不是随便说说的。",
+          "pinyin": "nǐ dā ying guo hái zi。 chéng nuò bú shì suí biàn shuō shuo de。",
+          "en": "You promised the child. A promise isn't something you say casually."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "我知道。可公司那边有冲突，我走不开。",
+          "pinyin": "wǒ zhī dào。 kě gōng sī nà biān yǒu chōng tū， wǒ zǒu bù kāi。",
+          "en": "I know. But there's a conflict at work; I can't get away."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "你每次都这样说。这个家在你心里很轻。",
+          "pinyin": "nǐ měi cì dōu zhè yàng shuō。 zhè ge jiā zài nǐ xīn li hěn qīng。",
+          "en": "You say that every time. This family sits lightly in your heart."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "不轻。我只是不想让你跟着担心。",
+          "pinyin": "bù qīng。 wǒ zhǐ shì bù xiǎng ràng nǐ gēn zhe dān xīn。",
+          "en": "It isn't light. I just didn't want you worrying along with me."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "那我问你：是没时间，还是没钱？",
+          "pinyin": "nà wǒ wèn nǐ： shì méi shí jiān， hái shì méi qián？",
+          "en": "Then let me ask you: no time, or no money?"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "是钱。这个月很沉重，我不想承认。",
+          "pinyin": "shì qián。 zhè ge yuè hěn chén zhòng， wǒ bù xiǎng chéng rèn。",
+          "en": "Money. This month has been heavy, and I didn't want to admit it."
+        }
+      ],
+      "targetWords": [
+        "撤销",
+        "承诺",
+        "冲突",
+        "沉重"
+      ],
+      "notes": "He says 'conflict at work' when the conflict is between his pride and the bank balance. The cancelled ticket is about shame, not scheduling."
+    },
+    {
+      "unitId": "hsk6-u004",
+      "title": "The Advice She Gave",
+      "setting": "Two friends talk about one of their marriages. The one giving advice is the one who cannot leave.",
+      "turns": [
+        {
+          "speaker": "A",
+          "hanzi": "你又替他解释。你以前不是这样的人。",
+          "pinyin": "nǐ yòu tì tā jiě shì。 nǐ yǐ qián bú shì zhè yàng de rén。",
+          "en": "You're making excuses for him again. You didn't used to be like this."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "我不是解释。我只是不想当面吵。",
+          "pinyin": "wǒ bú shì jiě shì。 wǒ zhǐ shì bù xiǎng dāng miàn chǎo。",
+          "en": "I'm not excusing him. I just don't want to fight to his face."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "你劝我走的时候，说得很有力。",
+          "pinyin": "nǐ quàn wǒ zǒu de shí hou， shuō de hěn yǒu lì。",
+          "en": "When you urged me to leave, you sounded very forceful."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "因为你比我坚强。我太脆弱了。",
+          "pinyin": "yīn wèi nǐ bǐ wǒ jiān qiáng。 wǒ tài cuì ruò le。",
+          "en": "Because you're stronger than I am. I'm too fragile."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "这不是坚强。这是我付不起那个代价。",
+          "pinyin": "zhè bú shì jiān qiáng。 zhè shì wǒ fù bù qǐ nà ge dài jià。",
+          "en": "It isn't strength. It's that I can't afford the price."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "你担忧什么？孩子，还是房子？",
+          "pinyin": "nǐ dān yōu shén me？ hái zi， hái shì fáng zi？",
+          "en": "What are you afraid of? The child, or the flat?"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "我担忧的是，再过五年，我还是不敢走。",
+          "pinyin": "wǒ dān yōu de shì， zài guò wǔ nián， wǒ hái shì bù gǎn zǒu。",
+          "en": "What I'm afraid of is that in five years I still won't dare to leave."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "我说这些，其实是在说自己。",
+          "pinyin": "wǒ shuō zhè xiē， qí shí shì zài shuō zì jǐ。",
+          "en": "Everything I've been saying — I've really been talking about myself."
+        }
+      ],
+      "targetWords": [
+        "当面",
+        "脆弱",
+        "代价",
+        "担忧"
+      ],
+      "notes": "A urges B to leave, then admits she is the one who cannot. B's last line is the apology neither of them makes directly."
+    },
+    {
+      "unitId": "hsk6-u005",
+      "title": "A Definition of Motivation",
+      "setting": "A performance review. The manager says the problem is 'motivation'; the employee has a different definition.",
+      "turns": [
+        {
+          "speaker": "A",
+          "hanzi": "我不是要说你的能力，是你的动机。",
+          "pinyin": "wǒ bú shì yào shuō nǐ de néng lì， shì nǐ de dòng jī。",
+          "en": "I'm not talking about your ability. I'm talking about your motivation."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "那您先给动机一个定义。",
+          "pinyin": "nà nín xiān gěi dòng jī yí gè dìng yì。",
+          "en": "Then give me a definition of motivation first."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "愿意多做一点，不等别人安排。",
+          "pinyin": "yuàn yì duō zuò yì diǎn， bù děng bié rén ān pái。",
+          "en": "Being willing to do a little more without waiting to be told."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "我多做的那部分，是不是多余的？",
+          "pinyin": "wǒ duō zuò de nà bù fen， shì bú shì duō yú de？",
+          "en": "The extra part I do — is it unnecessary?"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "没有人说是多余。只是团队短缺人手，你得顶上。",
+          "pinyin": "méi yǒu rén shuō shì duō yú。 zhǐ shì tuán duì duǎn quē rén shǒu， nǐ děi dǐng shang。",
+          "en": "No one says it's unnecessary. It's just that the team is short-handed, so you have to cover."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "顶上也行。不过我希望这句话写进我的工资里。",
+          "pinyin": "dǐng shang yě xíng。 bú guò wǒ xī wàng zhè jù huà xiě jìn wǒ de gōng zī li。",
+          "en": "I'll cover. But I'd like that sentence written into my salary."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "你说得直接，我喜欢。下个月谈。",
+          "pinyin": "nǐ shuō de zhí jiē， wǒ xǐ huan。 xià ge yuè tán。",
+          "en": "You're direct. I like that. We'll talk next month."
+        }
+      ],
+      "targetWords": [
+        "动机",
+        "定义",
+        "多余",
+        "短缺"
+      ],
+      "notes": "'Motivation' turns out to be a word for unpaid extra work. The manager's praise is a way of not answering the salary question."
+    },
+    {
+      "unitId": "hsk6-u006",
+      "title": "The Ten Minutes of Silence",
+      "setting": "After a presentation, a senior colleague gives feedback. The presenter hears something else.",
+      "turns": [
+        {
+          "speaker": "A",
+          "hanzi": "你的报告很好，我只提一点反馈。",
+          "pinyin": "nǐ de bào gào hěn hǎo， wǒ zhǐ tí yì diǎn fǎn kuì。",
+          "en": "Your report was good. I'll just offer one piece of feedback."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "您不用客气。是不是我讲得很差？",
+          "pinyin": "nín bú yòng kè qi。 shì bú shì wǒ jiǎng de hěn chà？",
+          "en": "Don't be polite. Was I that bad?"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "不是差。是你一直在解释，没有停下来听。",
+          "pinyin": "bú shì chà。 shì nǐ yì zhí zài jiě shì， méi yǒu tíng xià lái tīng。",
+          "en": "Not bad. You kept explaining and never stopped to listen."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "我怕安静。安静的时候，别人会想很多负面的东西。",
+          "pinyin": "wǒ pà ān jìng。 ān jìng de shí hou， bié rén huì xiǎng hěn duō fù miàn de dōng xi。",
+          "en": "I'm afraid of silence. In silence people think all sorts of negative things."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "那段安静，让大家很尴尬。",
+          "pinyin": "nà duàn ān jìng， ràng dà jiā hěn gān gà。",
+          "en": "That silence made everyone uncomfortable."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "我回去反思一下。是不是我这个人有问题？",
+          "pinyin": "wǒ huí qù fǎn sī yí xià。 shì bú shì wǒ zhè ge rén yǒu wèn tí？",
+          "en": "I'll go home and reflect. Is there something wrong with me as a person?"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "我批评的是那十分钟，不是你。氛围冷下来了。",
+          "pinyin": "wǒ pī píng de shì nà shí fēn zhōng， bú shì nǐ。 fēn wéi lěng xià lái le。",
+          "en": "What I criticised was those ten minutes, not you as a person. The mood went cold."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "好。下次我少说，多听。",
+          "pinyin": "hǎo。 xià cì wǒ shǎo shuō， duō tīng。",
+          "en": "All right. Next time I'll say less and listen more."
+        }
+      ],
+      "targetWords": [
+        "反馈",
+        "负面",
+        "尴尬",
+        "反思",
+        "氛围"
+      ],
+      "notes": "B asks 'is there something wrong with me' twice, and A answers the technical question both times. The feedback is accurate and useless: B is asking to be reassured, not assessed."
+    },
+    {
+      "unitId": "hsk6-u007",
+      "title": "The Rule He Wanted",
+      "setting": "A management meeting. One manager proposes stricter rules; the other notices who benefits.",
+      "turns": [
+        {
+          "speaker": "A",
+          "hanzi": "我建议把规则重新写一遍。",
+          "pinyin": "wǒ jiàn yì bǎ guī zé chóng xīn xiě yí biàn。",
+          "en": "I suggest we rewrite the rules."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "你不信任他，所以才要规范。",
+          "pinyin": "nǐ bú xìn rèn tā， suǒ yǐ cái yào guī fàn。",
+          "en": "You don't trust him. That's why you want rules."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "不是。我只是希望一切公开。",
+          "pinyin": "bú shì。 wǒ zhǐ shì xī wàng yí qiè gōng kāi。",
+          "en": "No. I just want everything out in the open."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "公开以后，第一个被看见的是你去年那笔钱。",
+          "pinyin": "gōng kāi yǐ hòu， dì yī ge bèi kàn jiàn de shì nǐ qù nián nà bǐ qián。",
+          "en": "Once it's open, the first thing people will see is your accounts from last year."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "那笔钱没有问题。你这样想，我很失望。",
+          "pinyin": "nà bǐ qián méi yǒu wèn tí。 nǐ zhè yàng xiǎng， wǒ hěn shī wàng。",
+          "en": "There's nothing wrong with that account. I'm disappointed you'd think so."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "我这样想，是因为你从不让我看。",
+          "pinyin": "wǒ zhè yàng xiǎng， shì yīn wèi nǐ cóng bù ràng wǒ kàn。",
+          "en": "I think so because you've never let me see it."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "好，明天开始全部公开。公正比关系重要。",
+          "pinyin": "hǎo， míng tiān kāi shǐ quán bù gōng kāi。 gōng zhèng bǐ guān xì zhòng yào。",
+          "en": "Fine. From tomorrow everything is open. Fairness matters more than connections."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "这句话，你早该在没人怀疑的时候说。",
+          "pinyin": "zhè jù huà， nǐ zǎo gāi zài méi rén huái yí de shí hou shuō。",
+          "en": "You should have said that while no one was doubting you."
+        }
+      ],
+      "targetWords": [
+        "规范",
+        "公开",
+        "公正"
+      ],
+      "notes": "A asks for transparency in order to bury one account. B never accuses him of anything — which is why A's 'tomorrow everything is open' reads as a confession."
+    },
+    {
+      "unitId": "hsk6-u008",
+      "title": "Half of Five Years",
+      "setting": "A frightened patient asks a doctor about a statistic he read online.",
+      "turns": [
+        {
+          "speaker": "A",
+          "hanzi": "医生，网上说这种病一半人活不过五年。",
+          "pinyin": "yī shēng， wǎng shang shuō zhè zhǒng bìng yí bàn rén huó bú guò wǔ nián。",
+          "en": "Doctor, it says online that half the people with this illness don't live five years."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "那句话的含义，你可能理解错了。",
+          "pinyin": "nà jù huà de hán yì， nǐ kě néng lǐ jiě cuò le。",
+          "en": "You may have misunderstood what that sentence means."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "一半还少吗？我孩子才八岁。",
+          "pinyin": "yí bàn hái shǎo ma？ wǒ hái zi cái bā suì。",
+          "en": "Is half a small number? My child is only eight."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "那一半里，大多数是八十岁以上的人。",
+          "pinyin": "nà yí bàn li， dà duō shù shì bā shí suì yǐ shàng de rén。",
+          "en": "Most of that half are people over eighty."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "您的意思是，我还年轻，不用怕？",
+          "pinyin": "nín de yì si shì， wǒ hái nián qīng， bú yòng pà？",
+          "en": "You mean I'm still young, so I needn't be afraid?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "我不能说不用怕。你该看的是机会，不是最坏的结果。",
+          "pinyin": "wǒ bù néng shuō bú yòng pà。 nǐ gāi kàn de shì jī huì， bú shì zuì huài de jié guǒ。",
+          "en": "I can't tell you not to be afraid. You should be looking at the odds, not the worst outcome."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "那我该怎么衡量？我只会看数字。",
+          "pinyin": "nà wǒ gāi zěn me héng liáng？ wǒ zhǐ huì kàn shù zì。",
+          "en": "Then how should I weigh it? All I know is numbers."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "先看治疗以后的日子。数字是核心，日子才是全部。",
+          "pinyin": "xiān kàn zhì liáo yǐ hòu de rì zi。 shù zì shì hé xīn， rì zi cái shì quán bù。",
+          "en": "Look at the days after treatment. Numbers are the core; the days are the whole."
+        }
+      ],
+      "targetWords": [
+        "含义",
+        "衡量",
+        "核心"
+      ],
+      "notes": "The doctor repeatedly refuses to say 'you'll be fine'. That refusal is the honest answer, and the patient hears it as one."
+    },
+    {
+      "unitId": "hsk6-u009",
+      "title": "The Sofa",
+      "setting": "A couple argue about whether to buy an expensive sofa. Neither is talking about the sofa.",
+      "turns": [
+        {
+          "speaker": "A",
+          "hanzi": "这个沙发太贵了。我们真的需要它吗？",
+          "pinyin": "zhè ge shā fā tài guì le。 wǒ men zhēn de xū yào tā ma？",
+          "en": "This sofa is too expensive. Do we really need it?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "你说贵，可你上个月刚换了车。",
+          "pinyin": "nǐ shuō guì， kě nǐ shàng ge yuè gāng huàn le chē。",
+          "en": "You say expensive, but you just changed the car last month."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "那是为了工作。沙发不能赚钱。",
+          "pinyin": "nà shì wèi le gōng zuò。 shā fā bù néng zhuàn qián。",
+          "en": "That was for work. A sofa can't earn money."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "假设我明天不上班，这个家还坐得下去吗？",
+          "pinyin": "jiǎ shè wǒ míng tiān bú shàng bān， zhè ge jiā hái zuò de xià qù ma？",
+          "en": "Suppose I stopped working tomorrow — would there still be room to sit in this home?"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "你不必说得这么艰难。我又没说不买。",
+          "pinyin": "nǐ bú bì shuō de zhè me jiān nán。 wǒ yòu méi shuō bù mǎi。",
+          "en": "You don't have to make it sound so hard. I didn't say we couldn't buy it."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "我不是在说沙发。我在算这五年我得到了什么回报。",
+          "pinyin": "wǒ bú shì zài shuō shā fā。 wǒ zài suàn zhè wǔ nián wǒ dé dào le shén me huí bào。",
+          "en": "I'm not talking about the sofa. I'm adding up what these five years have paid me."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "婚姻不是买卖。你别这样算。",
+          "pinyin": "hūn yīn bú shì mǎi mài。 nǐ bié zhè yàng suàn。",
+          "en": "A marriage isn't a transaction. Don't count it that way."
+        }
+      ],
+      "targetWords": [
+        "假设",
+        "艰难",
+        "回报",
+        "婚姻"
+      ],
+      "notes": "The sofa is a proxy for five years of unpaid work. 'You just changed the car' is the real opening, and A's 'it earns money' is exactly the logic B is attacking."
+    },
+    {
+      "unitId": "hsk6-u010",
+      "title": "Slow Down, Says the Night Owl",
+      "setting": "A parent tells a child to work less. The child points out who taught him not to.",
+      "turns": [
+        {
+          "speaker": "A",
+          "hanzi": "你最近睡得很晚。进度可以慢一点。",
+          "pinyin": "nǐ zuì jìn shuì de hěn wǎn。 jìn dù kě yǐ màn yì diǎn。",
+          "en": "You've been sleeping very late. The schedule can afford to be slower."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "您说慢，可您自己每天看到半夜。",
+          "pinyin": "nín shuō màn， kě nín zì jǐ měi tiān kàn dào bàn yè。",
+          "en": "You say slow, but you yourself read until midnight every day."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "我跟你不一样。我的时间不多了。",
+          "pinyin": "wǒ gēn nǐ bù yí yàng。 wǒ de shí jiān bù duō le。",
+          "en": "I'm different from you. I don't have much time left."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "所以您把焦虑都放在我身上。",
+          "pinyin": "suǒ yǐ nín bǎ jiāo lǜ dōu fàng zài wǒ shēn shang。",
+          "en": "So you put all your anxiety on me."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "我只是不想你重复我的教训。",
+          "pinyin": "wǒ zhǐ shì bù xiǎng nǐ chóng fù wǒ de jiào xùn。",
+          "en": "I just don't want you to repeat my mistakes."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "您的教训是您的。我的节奏不该由您定。",
+          "pinyin": "nín de jiào xùn shì nín de。 wǒ de jié zòu bù gāi yóu nín dìng。",
+          "en": "Your lessons are yours. My pace shouldn't be set by you."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "你说得对。我有点惊讶，你比我看得清楚。",
+          "pinyin": "nǐ shuō de duì。 wǒ yǒu diǎn jīng yà， nǐ bǐ wǒ kàn de qīng chu。",
+          "en": "You're right. I'm a little surprised — you see it more clearly than I do."
+        }
+      ],
+      "targetWords": [
+        "进度",
+        "焦虑",
+        "教训",
+        "节奏",
+        "惊讶"
+      ],
+      "notes": "The parent's advice is a description of his own fear. 'I don't have much time left' is the only honest line, and it is about him, not the child's career."
+    },
+    {
+      "unitId": "hsk6-u011",
+      "title": "The Silence in the Meeting",
+      "setting": "After a meeting where a junior colleague was publicly wrong, his manager explains why he said nothing.",
+      "turns": [
+        {
+          "speaker": "A",
+          "hanzi": "会上我没有纠正你，是怕你难受。",
+          "pinyin": "huì shang wǒ méi yǒu jiū zhèng nǐ， shì pà nǐ nán shòu。",
+          "en": "I didn't correct you in the meeting because I was afraid it would hurt."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "您没有纠正，可您的沉默比纠正更重。",
+          "pinyin": "nín méi yǒu jiū zhèng， kě nín de chén mò bǐ jiū zhèng gèng zhòng。",
+          "en": "You didn't correct me, but your silence weighed more than a correction."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "我是在想这个局面怎么收拾。",
+          "pinyin": "wǒ shì zài xiǎng zhè ge jú miàn zěn me shōu shi。",
+          "en": "I was thinking about how to clean up the situation."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "收拾的办法，就是把我的举动说成一次失误。",
+          "pinyin": "shōu shi de bàn fǎ， jiù shì bǎ wǒ de jǔ dòng shuō chéng yí cì shī wù。",
+          "en": "The way to clean it up is to call what I did a mistake."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "这是决策，不是失误。你别把自己看得太小。",
+          "pinyin": "zhè shì jué cè。 bú shì shī wù。 nǐ bié bǎ zì jǐ kàn de tài xiǎo。",
+          "en": "That was a decision, not a mistake. Don't see yourself as too small."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "我知道我的局限。您也该看看自己的恐惧。",
+          "pinyin": "wǒ zhī dào wǒ de jú xiàn。 nín yě gāi kàn kan zì jǐ de kǒng jù。",
+          "en": "I can see my limitations clearly. You should look at your own fear."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "你说下去。",
+          "pinyin": "nǐ shuō xià qù。",
+          "en": "Go on."
+        }
+      ],
+      "targetWords": [
+        "纠正",
+        "局面",
+        "举动",
+        "决策",
+        "局限"
+      ],
+      "notes": "A's silence was not kindness: he was protecting himself. B's 'go on' is reversed — the junior gives the order, and the manager accepts it."
+    },
+    {
+      "unitId": "hsk6-u012",
+      "title": "I'm Glad You Decided",
+      "setting": "A father responds to his daughter's career choice with praise that is not praise.",
+      "turns": [
+        {
+          "speaker": "A",
+          "hanzi": "你能自己决定，我很高兴。",
+          "pinyin": "nǐ néng zì jǐ jué dìng， wǒ hěn gāo xìng。",
+          "en": "I'm glad you can decide for yourself."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "您没有高兴。您只是没有反对。",
+          "pinyin": "nín méi yǒu gāo xìng。 nín zhǐ shì méi yǒu fǎn duì。",
+          "en": "You're not glad. You just didn't object."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "我夸奖你了。你还想要什么？",
+          "pinyin": "wǒ kuā jiǎng nǐ le。 nǐ hái xiǎng yào shén me？",
+          "en": "I praised you. What more do you want?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "我想要您说清楚，我的立场哪里不对。",
+          "pinyin": "wǒ xiǎng yào nín shuō qīng chu， wǒ de lì chǎng nǎ lǐ bú duì。",
+          "en": "I want you to say plainly where my position is wrong."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "你的理念太新。新得让我有点担心。",
+          "pinyin": "nǐ de lǐ niàn tài xīn。 xīn de ràng wǒ yǒu diǎn dān xīn。",
+          "en": "Your ideas are too new. So new that they worry me a little."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "您担心的是我，还是别人的看法？",
+          "pinyin": "nín dān xīn de shì wǒ， hái shì bié rén de kàn fǎ？",
+          "en": "Is it me you're worried about, or other people's opinion?"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "老实说，两方面都有。你的计划有一个漏洞。",
+          "pinyin": "lǎo shi shuō， liǎng fāng miàn dōu yǒu。 nǐ de jì huà yǒu yí gè lòu dòng。",
+          "en": "Honestly, both. And your plan has a hole in it."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "那就说漏洞。别再用夸奖。",
+          "pinyin": "nà jiù shuō lòu dòng。 bié zài yòng kuā jiǎng。",
+          "en": "Then talk about the hole. Stop using praise."
+        }
+      ],
+      "targetWords": [
+        "夸奖",
+        "立场",
+        "理念",
+        "漏洞",
+        "老实"
+      ],
+      "notes": "The father's praise is grief in a good suit. He only speaks honestly when his daughter demands it, and even then he says 'both' rather than the real proportion."
+    },
+    {
+      "unitId": "hsk6-u013",
+      "title": "The Money She Lent",
+      "setting": "One friend borrowed money from another. Both have been polite about it for a month.",
+      "turns": [
+        {
+          "speaker": "A",
+          "hanzi": "那笔钱我下个月还，你别着急。",
+          "pinyin": "nà bǐ qián wǒ xià ge yuè huán， nǐ bié zháo jí。",
+          "en": "I'll pay that money back next month. Don't worry."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "我没有着急。我只是不想为了面子装大方。",
+          "pinyin": "wǒ méi yǒu zháo jí。 wǒ zhǐ shì bù xiǎng wèi le miàn zi zhuāng dà fāng。",
+          "en": "I'm not worried. I just don't want to pretend to be generous for the sake of face."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "明明是你先借给我的。现在倒像我的错。",
+          "pinyin": "míng míng shì nǐ xiān jiè gěi wǒ de。 xiàn zài dào xiàng wǒ de cuò。",
+          "en": "You were the one who lent it to me. Now it sounds like my fault."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "我上个月很勉强才拿出那笔钱。",
+          "pinyin": "wǒ shàng ge yuè hěn miǎn qiǎng cái ná chū nà bǐ qián。",
+          "en": "I could only just manage to produce that money last month."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "你怎么不早说？我可以少借一点。",
+          "pinyin": "nǐ zěn me bù zǎo shuō？ wǒ kě yǐ shǎo jiè yì diǎn。",
+          "en": "Why didn't you say so? I could have borrowed less."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "早说，你会觉得我看不起你。",
+          "pinyin": "zǎo shuō， nǐ huì jué de wǒ kàn bù qǐ nǐ。",
+          "en": "If I'd said it earlier, you'd have thought I looked down on you."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "我确实会。所以我们都错在猜。",
+          "pinyin": "wǒ què shí huì。 suǒ yǐ wǒ men dōu cuò zài cāi。",
+          "en": "I probably would have. So we were both wrong to guess."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "钱可以慢慢还，有些东西不好弥补。",
+          "pinyin": "qián kě yǐ màn màn huán， yǒu xiē dōng xi bù hǎo mí bǔ。",
+          "en": "The money can be repaid slowly. Some things are harder to mend."
+        }
+      ],
+      "targetWords": [
+        "面子",
+        "明明",
+        "勉强",
+        "弥补"
+      ],
+      "notes": "'Don't worry' is a request, not reassurance. B's generosity was already a strain; A's line 'you lent it to me first' is technically true and entirely beside the point."
+    },
+    {
+      "unitId": "hsk6-u014",
+      "title": "Two Weeks Left",
+      "setting": "A thesis supervisor and a student discuss a draft that is long, thorough and empty.",
+      "turns": [
+        {
+          "speaker": "A",
+          "hanzi": "这篇东西读起来很全面，其实很片面。",
+          "pinyin": "zhè piān dōng xi dú qǐ lái hěn quán miàn， qí shí hěn piàn miàn。",
+          "en": "This reads as thorough, but it's actually one-sided."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "我查了很多材料，内涵并不少。",
+          "pinyin": "wǒ chá le hěn duō cái liào， nèi hán bìng bù shǎo。",
+          "en": "I checked a lot of sources. There's no lack of substance."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "材料多，不等于有想法。期限还有两周。",
+          "pinyin": "cái liào duō， bù děng yú yǒu xiǎng fǎ。 qī xiàn hái yǒu liǎng zhōu。",
+          "en": "Lots of sources doesn't mean there's an idea. You have two weeks left."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "我知道您期望很高。可我很疲劳。",
+          "pinyin": "wǒ zhī dào nín qī wàng hěn gāo。 kě wǒ hěn pí láo。",
+          "en": "I know you expect a lot. But I'm exhausted."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "疲劳不是理由。我当年比你更迫切，也没停。",
+          "pinyin": "pí láo bú shì lǐ yóu。 wǒ dāng nián bǐ nǐ gèng pò qiè， yě méi tíng。",
+          "en": "Exhaustion isn't a reason. I was more desperate than you when I was young, and I didn't stop."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "您那时候，有人佩服您吗？",
+          "pinyin": "nín nà shí hou， yǒu rén pèi fú nín ma？",
+          "en": "Back then, did anyone admire you?"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "很少。所以我现在才这么急。",
+          "pinyin": "hěn shǎo。 suǒ yǐ wǒ xiàn zài cái zhè me jí。",
+          "en": "Very few. That's why I'm in such a hurry now."
+        }
+      ],
+      "targetWords": [
+        "片面",
+        "内涵",
+        "期限",
+        "迫切",
+        "佩服"
+      ],
+      "notes": "The supervisor's urgency is an old wound, not a standard. The student's question about admiration is the only one A answers truthfully."
+    },
+    {
+      "unitId": "hsk6-u015",
+      "title": "The Most Useful Sentence",
+      "setting": "A young colleague asks her mentor for the best advice he ever gave her.",
+      "turns": [
+        {
+          "speaker": "A",
+          "hanzi": "你有潜力，但前提是听我的。",
+          "pinyin": "nǐ yǒu qián lì， dàn qián tí shì tīng wǒ de。",
+          "en": "You have potential, but the premise is that you listen to me."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "我听了三年。您给过我最有用的一句是什么？",
+          "pinyin": "wǒ tīng le sān nián。 nín gěi guo wǒ zuì yǒu yòng de yí jù shì shén me？",
+          "en": "I've listened for three years. What's the most useful sentence you've given me?"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "谦虚。你最大的缺陷是不够谦虚。",
+          "pinyin": "qiān xū。 nǐ zuì dà de quē xiàn shì bù gòu qiān xū。",
+          "en": "Humility. Your greatest flaw is that you're not humble enough."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "我一直很谦虚。所以我才一直听。",
+          "pinyin": "wǒ yì zhí hěn qiān xū。 suǒ yǐ wǒ cái yì zhí tīng。",
+          "en": "I've always been humble. That's exactly why I kept listening."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "那是顺从，不是谦虚。",
+          "pinyin": "nà shì shùn cóng， bú shì qiān xū。",
+          "en": "That's obedience, not humility."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "您这句话，给了我一个启发。",
+          "pinyin": "nín zhè jù huà， gěi le wǒ yí gè qǐ fā。",
+          "en": "That sentence has given me an idea."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "说。",
+          "pinyin": "shuō。",
+          "en": "Say it."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "您需要的是一个听话的人，不是一个清晰的人。",
+          "pinyin": "nín xū yào de shì yí gè tīng huà de rén， bú shì yí gè qīng xī de rén。",
+          "en": "What you need is someone obedient, not someone clear-sighted."
+        }
+      ],
+      "targetWords": [
+        "潜力",
+        "前提",
+        "谦虚",
+        "缺陷",
+        "启发"
+      ],
+      "notes": "The mentor calls obedience 'humility' and calls independence a 'flaw'. B's final line uses his own vocabulary against him, politely."
+    },
+    {
+      "unitId": "hsk6-u016",
+      "title": "The Arrangement",
+      "setting": "A manager tells a subordinate about a transfer. The subordinate asks whether it is fair.",
+      "turns": [
+        {
+          "speaker": "A",
+          "hanzi": "这个安排，我不需要你认同，只需要你配合。",
+          "pinyin": "zhè ge ān pái， wǒ bù xū yào nǐ rèn tóng， zhǐ xū yào nǐ pèi hé。",
+          "en": "This arrangement doesn't need your agreement, only your cooperation."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "上级的意思我早猜到了。是谁提的？",
+          "pinyin": "shàng jí de yì si wǒ zǎo cāi dào le。 shì shuí tí de？",
+          "en": "I guessed the higher-ups' intention long ago. Who proposed it?"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "谁提的不重要。你在那个位置，弱点太明显。",
+          "pinyin": "shuí tí de bú zhòng yào。 nǐ zài nà ge wèi zhi， ruò diǎn tài míng xiǎn。",
+          "en": "Who proposed it doesn't matter. In that position your weak point is too visible."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "我的弱点是不会忍受。这一点您说得对。",
+          "pinyin": "wǒ de ruò diǎn shì bú huì rěn shòu。 zhè yì diǎn nín shuō de duì。",
+          "en": "My weak point is that I can't endure things. On that, you're right."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "我认可你的能力，但人事的设想，要远一点。",
+          "pinyin": "wǒ rèn kě nǐ de néng lì， dàn rén shì de shè xiǎng， yào yuǎn yì diǎn。",
+          "en": "I acknowledge your ability, but when it comes to personnel, you need to think further ahead."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "设想得远，是不是就该学会闭嘴？",
+          "pinyin": "shè xiǎng de yuǎn， shì bú shì jiù gāi xué huì bì zuǐ？",
+          "en": "Thinking further ahead — does that mean learning to keep my mouth shut?"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "你总是这样，把话说得让人没法接。",
+          "pinyin": "nǐ zǒng shì zhè yàng， bǎ huà shuō de ràng rén méi fǎ jiē。",
+          "en": "You always do this — you phrase things so no one can answer."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "我只是想听您说一句：这个安排，公平吗？",
+          "pinyin": "wǒ zhǐ shì xiǎng tīng nín shuō yí jù： zhè ge ān pái， gōng píng ma？",
+          "en": "I just want to hear you say one thing: is this arrangement fair?"
+        }
+      ],
+      "targetWords": [
+        "认同",
+        "上级",
+        "弱点",
+        "忍受",
+        "设想"
+      ],
+      "notes": "'I acknowledge your ability' is the sentence people use before removing someone. A never answers the fairness question, and B asks it as the last line precisely because he knows he won't."
+    },
+    {
+      "unitId": "hsk6-u017",
+      "title": "Another Hospital",
+      "setting": "Two siblings discuss their mother's illness. One keeps looking for a better hospital.",
+      "turns": [
+        {
+          "speaker": "A",
+          "hanzi": "母亲的病，医生已经说得很清楚了。",
+          "pinyin": "mǔ qīn de bìng， yī shēng yǐ jīng shuō de hěn qīng chu le。",
+          "en": "The doctor has already been very clear about Mum's illness."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "我想再找一家医院试试。",
+          "pinyin": "wǒ xiǎng zài zhǎo yì jiā yī yuàn shì shi。",
+          "en": "I want to try one more hospital."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "我跟你说实话。换医院，是我们在骗自己。",
+          "pinyin": "wǒ gēn nǐ shuō shí huà。 huàn yī yuàn， shì wǒ men zài piàn zì jǐ。",
+          "en": "Let me tell you the truth. Changing hospitals is us lying to ourselves."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "那实质的问题是什么？你直接说。",
+          "pinyin": "nà shí zhì de wèn tí shì shén me？ nǐ zhí jiē shuō。",
+          "en": "Then what's the substantial problem? Say it directly."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "她要的是有人陪，不是更多的药。",
+          "pinyin": "tā yào de shì yǒu rén péi， bú shì gèng duō de yào。",
+          "en": "What she wants is someone to sit with her, not more medicine."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "我一直在试图安排最好的治疗。",
+          "pinyin": "wǒ yì zhí zài shì tú ān pái zuì hǎo de zhì liáo。",
+          "en": "I've been trying to arrange the best possible treatment."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "最首要的，是今晚谁留下。",
+          "pinyin": "zuì shǒu yào de， shì jīn wǎn shuí liú xià。",
+          "en": "The first thing that matters is who stays tonight."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "我留。这些年，我陪她的时光太少。",
+          "pinyin": "wǒ liú。 zhè xiē nián， wǒ péi tā de shí guāng tài shǎo。",
+          "en": "I'll stay. These years I've spent too little time with her."
+        }
+      ],
+      "targetWords": [
+        "实话",
+        "实质",
+        "试图",
+        "首要",
+        "时光"
+      ],
+      "notes": "B's search for another hospital is grief with a task attached. A does not comfort him; she redirects him to tonight, which is the only thing still available."
+    },
+    {
+      "unitId": "hsk6-u018",
+      "title": "Let's Forget It",
+      "setting": "The last hour of a contract negotiation. One side has been 'flexible' for three weeks.",
+      "turns": [
+        {
+          "speaker": "A",
+          "hanzi": "合同可以再谈，但价格的弹性要有。",
+          "pinyin": "hé tong kě yǐ zài tán， dàn jià gé de tán xìng yào yǒu。",
+          "en": "The contract can be discussed again, but the price needs some flexibility."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "弹性这个词，我听了很多次。",
+          "pinyin": "tán xìng zhè ge cí， wǒ tīng le hěn duō cì。",
+          "en": "I've heard the word 'flexibility' many times."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "我们不是在谈判，我是在帮你。",
+          "pinyin": "wǒ men bú shì zài tán pàn， wǒ shì zài bāng nǐ。",
+          "en": "We're not negotiating. I'm helping you."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "帮我的人，不会特意等到最后一小时。",
+          "pinyin": "bāng wǒ de rén， bú huì tè yì děng dào zuì hòu yì xiǎo shí。",
+          "en": "Someone helping me wouldn't deliberately wait until the last hour."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "我没有。是您一直在改条件。",
+          "pinyin": "wǒ méi yǒu。 shì nín yì zhí zài gǎi tiáo jiàn。",
+          "en": "I didn't. You're the one who kept changing the terms."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "算了。这个合同我不签了。",
+          "pinyin": "suàn le。 zhè ge hé tong wǒ bù qiān le。",
+          "en": "Forget it. I'm not signing this contract."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "您这样走了，我很难踏实。",
+          "pinyin": "nín zhè yàng zǒu le， wǒ hěn nán tà shí。",
+          "en": "If you walk out like this, I won't feel at ease."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "踏实不是签出来的。你回去吧。",
+          "pinyin": "tà shí bú shì qiān chū lái de。 nǐ huí qù ba。",
+          "en": "Peace of mind isn't produced by a signature. Go home."
+        }
+      ],
+      "targetWords": [
+        "弹性",
+        "谈判",
+        "特意",
+        "算了",
+        "踏实"
+      ],
+      "notes": "'I'm helping you' is leverage. B's 'forget it' is not a negotiating tactic; it is the moment he decides he has been treated as a child."
+    },
+    {
+      "unitId": "hsk6-u019",
+      "title": "Two Days of Air Conditioning",
+      "setting": "A hotel guest complains about a broken air conditioner. The manager knows more than he says.",
+      "turns": [
+        {
+          "speaker": "A",
+          "hanzi": "我要投诉。房间的空调坏了，你们拖了两天。",
+          "pinyin": "wǒ yào tóu sù。 fáng jiān de kōng tiáo huài le， nǐ men tuō le liǎng tiān。",
+          "en": "I want to file a complaint. The room's air conditioning is broken and you've dragged it out for two days."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "我查一下。可能是那层楼在修。",
+          "pinyin": "wǒ chá yí xià。 kě néng shì nà céng lóu zài xiū。",
+          "en": "Let me check. It may be that that floor is under repair."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "您不是查，您是在拖。透明一点，告诉我什么时候修好。",
+          "pinyin": "nín bú shì chá， nín shì zài tuō。 tòu míng yì diǎn， gào su wǒ shén me shí hou xiū hǎo。",
+          "en": "You're not checking, you're stalling. Be transparent: tell me when it will be fixed."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "说实话，那层楼的维修款还没有批。",
+          "pinyin": "shuō shí huà， nà céng lóu de wéi xiū kuǎn hái méi yǒu pī。",
+          "en": "To be honest, the repair budget for that floor hasn't been approved."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "所以您一开始就知道，只是没有透露。",
+          "pinyin": "suǒ yǐ nín yì kāi shǐ jiù zhī dào， zhǐ shì méi yǒu tòu lù。",
+          "en": "So you knew from the start, and simply didn't disclose it."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "我怕您更生气。这样想，确实为难了您。",
+          "pinyin": "wǒ pà nín gèng shēng qì。 zhè yàng xiǎng， què shí wéi nán le nín。",
+          "en": "I was afraid you'd be angrier. Thinking that way did put you in a difficult position."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "我不生气。我推测，你们最近有危机。",
+          "pinyin": "wǒ bù shēng qì。 wǒ tuī cè， nǐ men zuì jìn yǒu wēi jī。",
+          "en": "I'm not angry. I'd guess you've had a crisis recently."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "是。所以我更该早说，而不是让您等。",
+          "pinyin": "shì。 suǒ yǐ wǒ gèng gāi zǎo shuō， ér bú shì ràng nín děng。",
+          "en": "Yes. Which is exactly why I should have spoken earlier instead of letting you wait."
+        }
+      ],
+      "targetWords": [
+        "投诉",
+        "透明",
+        "透露",
+        "推测",
+        "为难"
+      ],
+      "notes": "The manager's politeness is a way of not saying 'we have no money'. The guest's calm guess is more damaging than the complaint, because it is correct."
+    },
+    {
+      "unitId": "hsk6-u020",
+      "title": "Too Expensive, Too Cheap",
+      "setting": "A couple discuss a trip. One wants the train; the other hears an accusation.",
+      "turns": [
+        {
+          "speaker": "A",
+          "hanzi": "机票太贵，我们坐火车吧。",
+          "pinyin": "jī piào tài guì， wǒ men zuò huǒ chē ba。",
+          "en": "The flights are too expensive. Let's take the train."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "你现在越来越小气了。",
+          "pinyin": "nǐ xiàn zài yuè lái yuè xiǎo qì le。",
+          "en": "You're getting more and more stingy."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "我不是小气。我只是想把钱留给孩子。",
+          "pinyin": "wǒ bú shì xiǎo qì。 wǒ zhǐ shì xiǎng bǎ qián liú gěi hái zi。",
+          "en": "I'm not stingy. I just want to keep the money for the child."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "这话很好听。可你嫌我买的花太贵。",
+          "pinyin": "zhè huà hěn hǎo tīng。 kě nǐ xián wǒ mǎi de huā tài guì。",
+          "en": "That sounds nice. But you begrudge the flowers I buy as too expensive."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "花两天就谢了。我确实觉得不值。",
+          "pinyin": "huā liǎng tiān jiù xiè le。 wǒ què shí jué de bù zhí。",
+          "en": "Flowers wilt in two days. I really don't think they're worth it."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "我未必需要花。我需要你别用钱衡量每件事。",
+          "pinyin": "wǒ wèi bì xū yào huā。 wǒ xū yào nǐ bié yòng qián héng liáng měi jiàn shì。",
+          "en": "I don't necessarily need flowers. I need you not to weigh everything in money."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "你误解了。我怕的是有一天连火车都坐不起。",
+          "pinyin": "nǐ wù jiě le。 wǒ pà de shì yǒu yì tiān lián huǒ chē dōu zuò bù qǐ。",
+          "en": "You've misunderstood. What I fear is the day we can't even afford the train."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "那你就说怕。别说得像我太温柔，不懂事。",
+          "pinyin": "nà nǐ jiù shuō pà。 bié shuō de xiàng wǒ tài wēn róu， bù dǒng shì。",
+          "en": "Then say you're afraid. Don't make it sound as if I'm too soft and don't understand how things work."
+        }
+      ],
+      "targetWords": [
+        "小气",
+        "嫌",
+        "未必",
+        "误解",
+        "温柔"
+      ],
+      "notes": "The flowers are a test, not a purchase. A's fear is real but it is being paid for out of B's dignity, which is what B finally names."
+    },
+    {
+      "unitId": "hsk6-u021",
+      "title": "The Salary Is Good",
+      "setting": "A father congratulates his son on a well-paid job in another city.",
+      "turns": [
+        {
+          "speaker": "A",
+          "hanzi": "你的薪水不错，我为你高兴。",
+          "pinyin": "nǐ de xīn shuǐ bú cuò， wǒ wèi nǐ gāo xìng。",
+          "en": "Your salary is good. I'm happy for you."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "您脸上的笑容，看着有点累。",
+          "pinyin": "nín liǎn shang de xiào róng， kàn zhe yǒu diǎn lèi。",
+          "en": "The smile on your face looks a little tired."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "我高兴，只是心疼。没想到你会去那么远。",
+          "pinyin": "wǒ gāo xìng， zhǐ shì xīn téng。 méi xiǎng dào nǐ huì qù nà me yuǎn。",
+          "en": "I am happy — it just hurts. I didn't think you'd go that far."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "我心底一直有个心愿：让您看看我选的路。",
+          "pinyin": "wǒ xīn dǐ yì zhí yǒu ge xīn yuàn： ràng nín kàn kan wǒ xuǎn de lù。",
+          "en": "I've always had one wish at the bottom of my heart: for you to see the road I chose."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "我看了。我信赖你的眼光，从来都信赖。",
+          "pinyin": "wǒ kàn le。 wǒ xìn lài nǐ de yǎn guāng， cóng lái dōu xìn lài。",
+          "en": "I've seen it. I trust your judgment. I always have."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "那您为什么一直那么严厉？",
+          "pinyin": "nà nín wèi shén me yì zhí nà me yán lì？",
+          "en": "Then why have you always been so stern?"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "怕你走得太轻松，就忘了为什么走。",
+          "pinyin": "pà nǐ zǒu de tài qīng sōng， jiù wàng le wèi shén me zǒu。",
+          "en": "I was afraid that if it came too easily, you'd forget why you went."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "我不会忘。可您也不必替我记着。",
+          "pinyin": "wǒ bú huì wàng。 kě nín yě bú bì tì wǒ jì zhe。",
+          "en": "I won't forget. But you don't have to remember it for me."
+        }
+      ],
+      "targetWords": [
+        "薪水",
+        "笑容",
+        "心疼",
+        "信赖",
+        "严厉"
+      ],
+      "notes": "The father's sternness was a way of keeping his son close. 'I trust your judgment' is the first sentence in years that gives the son nothing to fight."
+    },
+    {
+      "unitId": "hsk6-u022",
+      "title": "One Person Is Fine",
+      "setting": "A daughter wants her mother to move in with her. The mother keeps describing how well she manages alone.",
+      "turns": [
+        {
+          "speaker": "A",
+          "hanzi": "母亲，您一个人住，我实在不放心。",
+          "pinyin": "mǔ qīn， nín yí gè rén zhù， wǒ shí zài bú fàng xīn。",
+          "en": "Mum, I really can't feel easy about you living alone."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "我一向自己住。父亲走了以后，更习惯了。",
+          "pinyin": "wǒ yí xiàng zì jǐ zhù。 fù qīn zǒu le yǐ hòu， gèng xí guàn le。",
+          "en": "I've always lived on my own. Since your father left, I'm even more used to it."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "您依旧每天去公园？腿还疼吗？",
+          "pinyin": "nín yī jiù měi tiān qù gōng yuán？ tuǐ hái téng ma？",
+          "en": "You still go to the park every day? Does your leg still hurt?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "疼，但不算异常。人老了，哪里都疼。",
+          "pinyin": "téng， dàn bú suàn yì cháng。 rén lǎo le， nǎ lǐ dōu téng。",
+          "en": "It hurts, but it's not unusual. When you're old, everything hurts."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "我疑惑的是，您从来不说疼。",
+          "pinyin": "wǒ yí huò de shì， nín cóng lái bù shuō téng。",
+          "en": "What puzzles me is that you never say it hurts."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "说了，你就更依赖我，走不远了。",
+          "pinyin": "shuō le， nǐ jiù gèng yī lài wǒ， zǒu bù yuǎn le。",
+          "en": "If I said it, you'd depend on me more and never get far."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "我依赖您一辈子，也没什么不好。",
+          "pinyin": "wǒ yī lài nín yí bèi zi， yě méi shén me bù hǎo。",
+          "en": "Depending on you my whole life wouldn't be so bad."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "不好。你有你的日子。我的隐私，你也别全知道。",
+          "pinyin": "bù hǎo。 nǐ yǒu nǐ de rì zi。 wǒ de yǐn sī， nǐ yě bié quán zhī dào。",
+          "en": "It would. You have your own life. And you don't need to know everything private about mine."
+        }
+      ],
+      "targetWords": [
+        "一向",
+        "依旧",
+        "异常",
+        "依赖",
+        "隐私"
+      ],
+      "notes": "'I'm used to being alone' is an invitation that has been refused so often it sounds like a preference. 'Privacy' is the mother's word for keeping her daughter from seeing the decline."
+    },
+    {
+      "unitId": "hsk6-u023",
+      "title": "I Expected This",
+      "setting": "A couple after a failed investment. One says he knew; the other asks why he never said.",
+      "turns": [
+        {
+          "speaker": "A",
+          "hanzi": "这件事的结果，我早有预料。",
+          "pinyin": "zhè jiàn shì de jié guǒ， wǒ zǎo yǒu yù liào。",
+          "en": "I expected this outcome."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "你预料到了，却一次也没提醒我。",
+          "pinyin": "nǐ yù liào dào le， què yí cì yě méi tí xǐng wǒ。",
+          "en": "You expected it, and yet you never warned me once."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "你没在听。我在意的，是我们存的那笔钱。",
+          "pinyin": "nǐ méi zài tīng。 wǒ zài yì de， shì wǒ men cún de nà bǐ qián。",
+          "en": "You weren't listening. What I cared about was the money we'd saved."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "我原本以为，你至少会站在我这边。",
+          "pinyin": "wǒ yuán běn yǐ wéi， nǐ zhì shǎo huì zhàn zài wǒ zhè biān。",
+          "en": "I originally thought you'd at least stand on my side."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "站你这边，我们就都完了。",
+          "pinyin": "zhàn nǐ zhè biān， wǒ men jiù dōu wán le。",
+          "en": "If I'd stood on your side, we'd both have been finished."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "你早该说这句。说了，我就不会签。",
+          "pinyin": "nǐ zǎo gāi shuō zhè jù。 shuō le， wǒ jiù bú huì qiān。",
+          "en": "You should have said that earlier. If you had, I wouldn't have signed."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "我说了，你会觉得我不支持你的欲望。",
+          "pinyin": "wǒ shuō le， nǐ huì jué de wǒ bù zhī chí nǐ de yù wàng。",
+          "en": "If I'd said it, you'd have felt I didn't support your ambitions."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "所以你就用沉默约束我，再用预料证明自己对。",
+          "pinyin": "suǒ yǐ nǐ jiù yòng chén mò yuē shù wǒ， zài yòng yù liào zhèng míng zì jǐ duì。",
+          "en": "So you used silence to restrain me, then used 'I expected it' to prove you were right."
+        }
+      ],
+      "targetWords": [
+        "预料",
+        "在意",
+        "原本",
+        "欲望",
+        "约束"
+      ],
+      "notes": "'You weren't listening' is true and also a defence. His silence let him be right later, which is the only way he could win."
+    },
+    {
+      "unitId": "hsk6-u024",
+      "title": "Who Holds This House Up",
+      "setting": "A quarrel that starts with money and turns into a question about whose career was sacrificed.",
+      "turns": [
+        {
+          "speaker": "A",
+          "hanzi": "这个家靠我一个人支撑，你看见了吗？",
+          "pinyin": "zhè ge jiā kào wǒ yí gè rén zhī chēng， nǐ kàn jiàn le ma？",
+          "en": "This household rests on me alone. Do you see that?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "你的意思是，我没有尽职责。",
+          "pinyin": "nǐ de yì si shì， wǒ méi yǒu jìn zhí zé。",
+          "en": "You mean I haven't done my duty."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "我不是指责你。我只是想让你知道，我也累。",
+          "pinyin": "wǒ bú shì zhǐ zé nǐ。 wǒ zhǐ shì xiǎng ràng nǐ zhī dào， wǒ yě lèi。",
+          "en": "I'm not accusing you. I just want you to know that I'm tired too."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "那你为什么每次争吵，都从钱开始？",
+          "pinyin": "nà nǐ wèi shén me měi cì zhēng chǎo， dōu cóng qián kāi shǐ？",
+          "en": "Then why does every quarrel start with money?"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "因为钱可以算，别的算不清。",
+          "pinyin": "yīn wèi qián kě yǐ suàn， bié de suàn bù qīng。",
+          "en": "Because money can be counted. Other things can't."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "真相是，你后悔当年让我去工作。",
+          "pinyin": "zhēn xiàng shì， nǐ hòu huǐ dāng nián ràng wǒ qù gōng zuò。",
+          "en": "The truth is, you regret letting me go to work back then."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "我没有后悔。我质疑的是，我们有没有别的办法。",
+          "pinyin": "wǒ méi yǒu hòu huǐ。 wǒ zhì yí de shì， wǒ men yǒu méi yǒu bié de bàn fǎ。",
+          "en": "I don't regret it. What I question is whether we had another way."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "有些事一旦证实，就回不去了。你确定要问？",
+          "pinyin": "yǒu xiē shì yí dàn zhèng shí， jiù huí bù qù le。 nǐ què dìng yào wèn？",
+          "en": "Some things, once confirmed, can't be taken back. Are you sure you want to ask?"
+        }
+      ],
+      "targetWords": [
+        "支撑",
+        "职责",
+        "指责",
+        "争吵",
+        "真相"
+      ],
+      "notes": "The quarrel about money is a quarrel about who gave up what. A's 'I'm not accusing you' is an accusation; B's last question is the only real warning in the scene."
+    },
+    {
+      "unitId": "hsk6-u025",
+      "title": "Focus on the Product",
+      "setting": "An investor tells a founder to concentrate on the product. The founder hears who is really in charge.",
+      "turns": [
+        {
+          "speaker": "A",
+          "hanzi": "你现在最该做的，是专注产品。",
+          "pinyin": "nǐ xiàn zài zuì gāi zuò de， shì zhuān zhù chǎn pǐn。",
+          "en": "What you should be doing now is focusing on the product."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "产品一直是我在主导。您想换人？",
+          "pinyin": "chǎn pǐn yì zhí shì wǒ zài zhǔ dǎo。 nín xiǎng huàn rén？",
+          "en": "I've always been the one leading the product. Do you want to replace me?"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "我没说要换人。出钱的人，我得听。",
+          "pinyin": "wǒ méi shuō yào huàn rén。 chū qián de rén， wǒ děi tīng。",
+          "en": "I didn't say I want to replace you. I have to listen to the people paying."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "您主张专注产品，可出钱的人要的是回报。",
+          "pinyin": "nín zhǔ zhāng zhuān zhù chǎn pǐn， kě chū qián de rén yào de shì huí bào。",
+          "en": "You urge me to focus on the product, but the people paying want a return."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "我们的资本撑不了两年。你要学会自律，也要学会低头。",
+          "pinyin": "wǒ men de zī běn chēng bù liǎo liǎng nián。 nǐ yào xué huì zì lǜ， yě yào xué huì dī tóu。",
+          "en": "Our capital won't last two years. You need to learn self-discipline, and to bow your head."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "低头可以。但追究起来，去年那笔钱是您签的。",
+          "pinyin": "dī tóu kě yǐ。 dàn zhuī jiū qǐ lái， qù nián nà bǐ qián shì nín qiān de。",
+          "en": "I can bow my head. But if we start tracing it, that payment last year was signed by you."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "你总算说出来了。",
+          "pinyin": "nǐ zǒng suàn shuō chū lái le。",
+          "en": "You've finally said it."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "我一直想说。只是以前没有资本。",
+          "pinyin": "wǒ yì zhí xiǎng shuō。 zhǐ shì yǐ qián méi yǒu zī běn。",
+          "en": "I've always wanted to. I just didn't have the capital before."
+        }
+      ],
+      "targetWords": [
+        "专注",
+        "主导",
+        "主张",
+        "资本",
+        "追究"
+      ],
+      "notes": "A's advice to 'focus on the product' is a move to take the product away. B's answer shows the real currency in the room: not the product, but who signed what."
+    }
+  ]
+}

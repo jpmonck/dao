@@ -1,0 +1,175 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+
+import { exampleCoverage } from "@/lib/drills/grammar";
+import { WeaknessSummary } from "@/components/drills/WeaknessSummary";
+import { listeningCoverage } from "@/lib/drills/listening";
+import { buildMinimalPairIndex, getMinimalPairStats } from "@/lib/drills/minimal-pairs";
+
+export const metadata: Metadata = {
+  title: "Drills · Dao",
+  description:
+    "Short, targeted practice: tone minimal pairs, listening, and HSK grammar exercises.",
+};
+
+const BANDS = [1, 2, 3, 4, 5, 6, 7] as const;
+
+function bandLabel(band: number) {
+  return band === 7 ? "HSK 7-9" : `HSK ${band}`;
+}
+
+/**
+ * Drill hub.
+ *
+ * Both drills are generated from the official corpus, so the counts on this
+ * page are measured, not promised.
+ */
+export default function DrillsPage() {
+  const tone = getMinimalPairStats(buildMinimalPairIndex());
+  const grammar = BANDS.map((band) => exampleCoverage(band));
+  const grammarTotal = grammar.reduce((total, coverage) => total + coverage.usableExamples, 0);
+  const listening = BANDS.map((band) => listeningCoverage(band));
+  const listeningLines = listening.reduce((total, coverage) => total + coverage.lines, 0);
+
+  return (
+    <main className="mx-auto max-w-4xl px-4 py-10">
+      <h1 className="text-2xl font-semibold">Drills</h1>
+      <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
+        Short sets you can finish in a few minutes. Every prompt comes from the HSK corpus, not from a
+        generated example.
+      </p>
+      <p className="mt-3 text-sm">
+        Not sure which one to open?{" "}
+        <Link href="/plan" className="font-medium text-blue-700 underline underline-offset-4 dark:text-blue-400">
+          Let today&apos;s plan choose
+        </Link>{" "}
+        — it reads your placement and this browser&apos;s drill evidence.
+      </p>
+
+      <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <section className="rounded-xl border p-5 dark:border-slate-800">
+          <h2 className="text-base font-semibold">Tone pairs</h2>
+          <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
+            Same syllable, different tone: wǎn against wán. Then the same idea across two syllables, where
+            sequences and sandhi actually bite. High-variability training, one contrast at a time.
+          </p>
+          <p className="mt-3 text-xs text-gray-500 dark:text-gray-400">
+            {tone.bySyllables["1"]?.buckets ?? 0} single-tone and{" "}
+            {tone.bySyllables["2"]?.buckets ?? 0} two-syllable contrasts across {tone.itemCount}{" "}
+            characters and words.
+          </p>
+          <Link
+            href="/drills/tone"
+            className="mt-4 inline-flex items-center gap-1 rounded-lg bg-blue-600 px-3 py-1.5 text-sm font-medium text-white transition-colors hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+          >
+            Start tone drills
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
+        </section>
+
+        <section className="rounded-xl border p-5 dark:border-slate-800">
+          <h2 className="text-base font-semibold">Grammar</h2>
+          <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
+            Fill the blank, reorder the clause, or translate the sentence. Built only from the official
+            example sentences for each point.
+          </p>
+          <p className="mt-3 text-xs text-gray-500 dark:text-gray-400">
+            {grammarTotal} usable official examples across {grammar.length} bands.
+          </p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <Link
+              href="/drills/grammar"
+              className="inline-flex items-center gap-1 rounded-lg bg-blue-600 px-3 py-1.5 text-sm font-medium text-white transition-colors hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+            >
+              Start grammar drills
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+            <Link
+              href="/grammar"
+              className="inline-flex items-center rounded-lg border px-3 py-1.5 text-sm font-medium dark:border-slate-700"
+            >
+              Browse the grammar reference
+            </Link>
+          </div>
+        </section>
+
+        <section className="rounded-xl border p-5 dark:border-slate-800">
+          <h2 className="text-base font-semibold">Listening</h2>
+          <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
+            Hear a line from an authored dialogue and choose what it meant, or read the
+            meaning and choose the Chinese. Connected speech, not word lists.
+          </p>
+          <p className="mt-3 text-xs text-gray-500 dark:text-gray-400">
+            {listeningLines} authored dialogue lines across {listening.length} bands.
+          </p>
+          <Link
+            href="/drills/listening"
+            className="mt-4 inline-flex items-center gap-1 rounded-lg bg-blue-600 px-3 py-1.5 text-sm font-medium text-white transition-colors hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+          >
+            Start listening drills
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
+        </section>
+      </div>
+
+      <WeaknessSummary />
+
+      <h2 className="mt-10 text-sm font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">
+        Coverage by band
+      </h2>
+      <div className="mt-3 overflow-x-auto">
+        <table className="w-full text-left text-sm">
+          <thead className="border-b text-xs uppercase tracking-wide text-gray-500 dark:border-slate-800 dark:text-gray-400">
+            <tr>
+              <th scope="col" className="py-2 pr-4 font-medium">
+                Band
+              </th>
+              <th scope="col" className="py-2 pr-4 font-medium">
+                Points
+              </th>
+              <th scope="col" className="py-2 pr-4 font-medium">
+                Usable examples
+              </th>
+              <th scope="col" className="py-2 pr-4 font-medium">
+                Cloze
+              </th>
+              <th scope="col" className="py-2 pr-4 font-medium">
+                Order
+              </th>
+              <th scope="col" className="py-2 font-medium">
+                Translate
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {grammar.map((coverage) => (
+              <tr key={coverage.band} className="border-b last:border-0 dark:border-slate-800">
+                <th scope="row" className="py-2 pr-4 font-medium">
+                  <Link className="underline-offset-4 hover:underline" href={`/drills/grammar?band=${coverage.band}`}>
+                    {bandLabel(coverage.band)}
+                  </Link>
+                </th>
+                <td className="py-2 pr-4 tabular-nums text-gray-600 dark:text-gray-400">
+                  {coverage.grammarPoints}
+                </td>
+                <td className="py-2 pr-4 tabular-nums text-gray-600 dark:text-gray-400">
+                  {coverage.usableExamples}
+                </td>
+                <td className="py-2 pr-4 tabular-nums text-gray-600 dark:text-gray-400">
+                  {coverage.capable.cloze}
+                </td>
+                <td className="py-2 pr-4 tabular-nums text-gray-600 dark:text-gray-400">
+                  {coverage.capable.order}
+                </td>
+                <td className="py-2 tabular-nums text-gray-600 dark:text-gray-400">
+                  {coverage.capable.translate}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </main>
+  );
+}

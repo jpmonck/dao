@@ -51,50 +51,78 @@ export async function POST(req: NextRequest) {
       .eq("id", user.id)
       .single();
 
-    // TODO: Implement DeepSeek-reasoner analysis
-    // const reasoner = new MastraAgent({
-    //   model: "deepseek-reasoner",
-    //   apiKey: process.env.DEEPSEEK_REASONER_API_KEY,
-    //   systemPrompt: `Analyze this Mandarin learner's progress and provide insights.`
-    // });
-    // const analysis = await reasoner.analyze({
-    //   progressData,
-    //   profile,
-    //   analysisType
-    // });
+    // Check for API key
+    if (!process.env.DEEPSEEK_API_KEY && !process.env.DEEPSEEK_REASONER_API_KEY) {
+      console.warn('[AI Analyze] DEEPSEEK_API_KEY not configured, using placeholder');
+      return NextResponse.json({
+        success: true,
+        data: {
+          overallProgress: {
+            level: profile?.current_level || "beginner",
+            completionRate: progressData?.length || 0,
+            strengths: ["Consistent practice", "Good tone recognition"],
+            weaknesses: ["Needs more conversation practice", "Formal style needs work"],
+          },
+          recommendations: [
+            {
+              type: "lesson",
+              title: "Business Mandarin Fundamentals",
+              reason: "To improve formal speaking skills",
+              priority: "high",
+            },
+          ],
+          nextSteps: [
+            "Configure DEEPSEEK_API_KEY to enable AI-powered analysis",
+          ],
+        },
+      });
+    }
 
-    // Placeholder analysis
-    const placeholderAnalysis = {
-      overallProgress: {
-        level: profile?.current_level || "beginner",
-        completionRate: progressData?.length || 0,
-        strengths: ["Consistent practice", "Good tone recognition"],
-        weaknesses: ["Needs more conversation practice", "Formal style needs work"],
-      },
-      recommendations: [
-        {
-          type: "lesson",
-          title: "Business Mandarin Fundamentals",
-          reason: "To improve formal speaking skills",
-          priority: "high",
-        },
-        {
-          type: "practice",
-          title: "Daily Conversation Practice",
-          reason: "Increase real-time speaking confidence",
-          priority: "medium",
-        },
-      ],
-      nextSteps: [
-        "Complete 2 more formal style lessons",
-        "Practice pronunciation for 15 minutes daily",
-        "Review tone patterns in completed lessons",
-      ],
-    };
+    // Get recent conversation sessions
+    const { data: recentSessions } = await supabase
+      .from("conversation_sessions")
+      .select("*")
+      .eq("user_id", user.id)
+      .order("created_at", { ascending: false })
+      .limit(10);
+
+    // Create reasoning agent
+    const { createReasoningAgent } = await import("@/lib/mastra/reasoning-agent");
+    const reasoner = createReasoningAgent();
+
+    // Perform analysis
+    const analysis = await reasoner.analyze({
+      profile,
+      progressData: progressData || [],
+      recentSessions: recentSessions || [],
+    }, analysisType);
+
+    // Parse and format response
+    let formattedAnalysis;
+    if (typeof analysis === 'string') {
+      // If response is a string, try to parse it
+      try {
+        formattedAnalysis = JSON.parse(analysis);
+      } catch {
+        // Fallback to structured format
+        formattedAnalysis = {
+          overallProgress: {
+            level: profile?.current_level || "beginner",
+            completionRate: progressData?.length || 0,
+            strengths: [],
+            weaknesses: [],
+          },
+          recommendations: [],
+          nextSteps: [analysis],
+        };
+      }
+    } else {
+      formattedAnalysis = analysis;
+    }
 
     return NextResponse.json({
       success: true,
-      data: placeholderAnalysis,
+      data: formattedAnalysis,
     });
 
   } catch (error) {

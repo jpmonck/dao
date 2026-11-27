@@ -1,0 +1,855 @@
+/**
+ * Lesson script builder.
+ *
+ * Turns a unit from the HSK spine into a deterministic, time-addressed audio
+ * lesson. Design follows the evidence summarised in docs/research:
+ *
+ *  - Within a lesson, recall is spaced on an expanding schedule (5s / 25s / 2m)
+ *    because that is what keeps a 15-minute session productive.
+ *  - Across days, scheduling is the job of FSRS, not the script. The script
+ *    never claims to be the long-term memory mechanism.
+ *  - Tone work is perceptual first (identification with multiple exemplars),
+ *    then productive. High-variability training needs more than one voice, so
+ *    the script alternates narrator/tutor/learner roles deliberately.
+ *  - New material is presented in short chunks, then rebuilt backwards, then
+ *    used in a response gap. Production is never demanded before perception.
+ *
+ * Everything here is pure: same unit in, same script out.
+ */
+
+import type { CharacterEntry, GrammarPoint, HskBand, Unit, Word } from "@/content/schema";
+import type { DialogueInput } from "@/lib/content/dialogues";
+import { applyToneSandhi, primaryTone, splitSyllables, tonePairKey, toneSequence } from "@/lib/content/pinyin";
+import {
+  TONE_TEMPLATES,
+  type AudioSegment,
+  type AudioSegmentInput,
+  type LessonScript,
+  type LessonSection,
+  type LessonSectionId,
+  type LessonTarget,
+  type ToneChoice,
+} from "@/lib/audio/types";
+
+export interface LessonSources {
+  unit: Unit;
+  words: Word[];
+  grammar: GrammarPoint[];
+  characters: CharacterEntry[];
+  /** Examples from earlier bands, used for warm-up review. */
+  reviewGrammar?: GrammarPoint[];
+  /** Words from earlier units of the same band, used for cross-day review. */
+  reviewWords?: Word[];
+  /** Authored mini-dialogue for this unit, when one exists. */
+  dialogue?: DialogueInput | null;
+}
+
+// ---------------------------------------------------------------------------
+// Timing
+// ---------------------------------------------------------------------------
+
+const TONE_LABELS: Record<0 | 1 | 2 | 3 | 4, string> = {
+  0: "neutral",
+  1: "first tone",
+  2: "second tone",
+  3: "third tone",
+  4: "fourth tone",
+};
+
+const TONE_CN: Record<0 | 1 | 2 | 3 | 4, string> = {
+  0: "轻声",
+  1: "一声",
+  2: "二声",
+  3: "三声",
+  4: "四声",
+};
+
+function toneChoices(tones: Array<0 | 1 | 2 | 3 | 4>): ToneChoice[] {
+  const present = new Set(tones);
+  const out: ToneChoice[] = [];
+  for (const tone of [1, 2, 3, 4, 0] as const) {
+    if (present.has(tone)) {
+      out.push({ id: `t${tone}`, label: `${TONE_CN[tone]} · ${TONE_LABELS[tone]}`, tone });
+    }
+  }
+  return out;
+}
+
+/** Rough speech duration. Mandarin is ~5.5 characters/second at natural pace. */
+function speechMs(text: string, rate = 1): number {
+  const chars = Array.from(text).length;
+  const base = /^[\u4e00-\u9fff]/.test(text) ? chars * 210 : chars * 62;
+  return Math.max(700, Math.round(base / rate));
+}
+
+class Timeline {
+  private segments: AudioSegment[] = [];
+  private clock = 0;
+  private section: LessonSectionId = "warmup";
+  private readonly sections: LessonSection[] = [];
+  private sectionStart = 0;
+  private readonly idPrefix: string;
+
+  constructor(idPrefix: string) {
+    this.idPrefix = idPrefix;
+  }
+
+  begin(section: LessonSectionId): this {
+    this.closeSection();
+    this.section = section;
+    this.sectionStart = this.clock;
+    return this;
+  }
+
+  private closeSection() {
+    if (this.sectionStart < this.clock) {
+      this.sections.push({
+        id: this.section,
+        label: SECTION_LABEL[this.section],
+        startMs: this.sectionStart,
+        endMs: this.clock,
+      });
+    }
+  }
+
+  add(seg: AudioSegmentInput): this {
+    const speech = seg.speak?.text ?? "";
+    const speechDuration = speech ? speechMs(speech, seg.speak?.rate ?? 1) : 0;
+
+    // A response gap must not start until the prompt has finished being spoken.
+    // Without this the learner loses 1-2 seconds of every gap to the question.
+    const expect = seg.expect
+      ? { ...seg.expect, leadMs: seg.expect.leadMs ?? speechDuration }
+      : undefined;
+
+    const responseWindow = expect ? (expect.leadMs ?? 0) + expect.responseMs : 0;
+    const duration = seg.durationMs ?? Math.max(responseWindow, speechDuration, 600);
+
+    const full: AudioSegment = {
+      ...seg,
+      expect,
+      id: `${this.idPrefix}-${this.segments.length}`,
+      section: this.section,
+      atMs: this.clock,
+      durationMs: duration,
+      speaker: seg.speaker ?? "narrator",
+    };
+    this.segments.push(full);
+    this.clock += duration;
+    return this;
+  }
+
+  /** Explicit silence. */
+  wait(ms: number, kind: AudioSegmentInput["kind"] = "beat"): this {
+    return this.add({ kind, durationMs: ms, speaker: "narrator" });
+  }
+
+  finish(body: Omit<LessonScript, "segments" | "sections" | "totalMs">): LessonScript {
+    this.closeSection();
+    return {
+      ...body,
+      totalMs: this.clock,
+      sections: this.sections,
+      segments: this.segments,
+    };
+  }
+}
+
+const SECTION_LABEL: Record<LessonSectionId, string> = {
+  warmup: "Warm up",
+  ear: "Ear",
+  mouth: "Mouth",
+  tone: "Tone pairs",
+  chunk: "Chunks",
+  exchange: "Exchange",
+  recall: "Recall",
+  close: "Close",
+};
+
+// ---------------------------------------------------------------------------
+// Text helpers
+// ---------------------------------------------------------------------------
+
+function glossOf(word: Word): string {
+  return word.meanings[0] ?? "";
+}
+
+function cleanGloss(gloss: string): string {
+  return gloss.replace(/^to\s+/i, "").replace(/\s*\(.*?\)\s*$/, "").trim();
+}
+
+/**
+ * Rebuild a sentence backwards: the last chunk is taught first, then extended
+ * leftwards. Pimsleur's backwards build-up targets prosody and final particles,
+ * which is where learners most often lose the tone contour.
+ */
+function backwardChunks(sentence: string, maxChunks = 3): string[] {
+  const chars = Array.from(sentence);
+  if (chars.length <= 5) return [sentence];
+  const chunks = Math.min(maxChunks, Math.max(2, Math.round(chars.length / 6)));
+  const size = Math.ceil(chars.length / chunks);
+  const parts: string[] = [];
+  for (let i = chars.length; i > 0; i -= size) {
+    parts.push(chars.slice(Math.max(0, i - size), i).join(""));
+  }
+  return parts; // rightmost first
+}
+
+function sentenceToneHint(sentence: string): string {
+  const chars = Array.from(sentence).filter((c) => /[\u4e00-\u9fff]/.test(c));
+  return chars.slice(0, 6).join("");
+}
+
+// ---------------------------------------------------------------------------
+// Builder
+// ---------------------------------------------------------------------------
+
+/**
+ * Word budget per band. Teaching a word properly (model, immediate production,
+ * two retests at expanding gaps) costs roughly 30 seconds, so the budget is
+ * derived from the target length rather than from the raw unit size.
+ */
+const TEACH_BUDGET: Record<HskBand, number> = {
+  1: 20,
+  2: 22,
+  3: 30,
+  4: 38,
+  5: 45,
+  6: 52,
+  7: 62,
+};
+
+export function buildLessonScript(sources: LessonSources): LessonScript {
+  const { unit, words, grammar } = sources;
+  const band = unit.band as HskBand;
+  const targets: LessonTarget[] = words.map((w) => ({
+    wordId: w.id,
+    hanzi: w.hanzi,
+    pinyin: w.pinyin,
+    gloss: glossOf(w),
+    tone: primaryTone(w.pinyin),
+  }));
+
+  const t = new Timeline(unit.id);
+
+  // ---- Warm up ------------------------------------------------------------
+  t.begin("warmup");
+  t.add({
+    kind: "scene",
+    speaker: "narrator",
+    speak: {
+      text: `Unit ${unit.index}. ${unit.scenario}.`,
+      lang: "en",
+      role: "narrator",
+    },
+    display: { kind: "scene", scene: unit.scenario, hanzi: unit.subtitle, gloss: unit.canDo[0] },
+    durationMs: 5200,
+  });
+  t.add({
+    kind: "narrate",
+    speaker: "narrator",
+    speak: {
+      text: `By the end you will recognise ${words.length} new words and handle this situation without translating in your head. No writing yet. Just listen and answer out loud.`,
+      lang: "en",
+    },
+    durationMs: 9000,
+  });
+
+  // Review: one sentence from an earlier band, if available.
+  const reviewSentence = firstExample(sources.reviewGrammar);
+  if (reviewSentence) {
+    t.add({
+      kind: "recall",
+      speaker: "tutor",
+      speak: { text: reviewSentence.zh, lang: "zh", rate: 0.9 },
+      display: { kind: "sentence", hanzi: reviewSentence.zh, gloss: reviewSentence.en ?? undefined },
+      audioKey: `s:${reviewSentence.zh}`,
+      prompt: "You have heard this before. Say it with me.",
+    });
+    t.wait(2400);
+    t.add({
+      kind: "summary",
+      speaker: "narrator",
+      speak: { text: "Good. Now the new material.", lang: "en" },
+      durationMs: 2400,
+    });
+  }
+
+  // Review: words from earlier units. Retrieval, not recognition: English in,
+  // Mandarin out. This is the block that makes short units worth returning to.
+  const reviewWords = (sources.reviewWords ?? []).slice(0, 6);
+  if (reviewWords.length > 0) {
+    t.add({
+      kind: "narrate",
+      speak: {
+        text: `Before the new words, ${reviewWords.length} from the last few days. If you have to think, that is fine.`,
+        lang: "en",
+      },
+      durationMs: 5400,
+    });
+    for (const word of reviewWords) {
+      t.add({
+        kind: "recall",
+        speaker: "narrator",
+        prompt: cleanGloss(glossOf(word)),
+        speak: { text: cleanGloss(glossOf(word)), lang: "en" },
+        display: { kind: "none" },
+        expect: { responseMs: 3600, answer: word.hanzi, pinyin: word.pinyin, gloss: glossOf(word) },
+      });
+      t.add({
+        kind: "reveal",
+        speaker: "tutor",
+        speak: { text: word.hanzi, lang: "zh", rate: 0.95 },
+        display: { kind: "word", hanzi: word.hanzi, pinyin: word.pinyin, gloss: glossOf(word) },
+        audioKey: word.audioKey,
+        durationMs: 1900,
+      });
+    }
+  }
+
+  // ---- Ear: tone identification ------------------------------------------
+  t.begin("ear");
+  const earWords = pickEvenly(words, Math.min(4, words.length));
+  t.add({
+    kind: "narrate",
+    speak: {
+      text: "First, your ears. You will hear one word. Decide which tone you heard. Do not guess from the meaning, listen to the pitch.",
+      lang: "en",
+    },
+    durationMs: 7200,
+  });
+
+  for (const word of earWords) {
+    const tone = primaryTone(word.pinyin);
+    t.add({
+      kind: "toneTrial",
+      speaker: "tutor",
+      speak: { text: word.hanzi, lang: "zh", rate: 0.85 },
+      display: {
+        kind: "tone",
+        character: word.hanzi,
+        tone,
+        showAnswer: false,
+        hint: "Which tone?",
+      },
+      expect: {
+        responseMs: 4200,
+        answer: word.pinyin,
+        pinyin: word.pinyin,
+        gloss: glossOf(word),
+        tone,
+        choices: toneChoices([1, 2, 3, 4, 0]),
+      },
+      audioKey: word.audioKey,
+    });
+    t.add({
+      kind: "reveal",
+      speaker: "narrator",
+      speak: { text: `${TONE_LABELS[tone]}.`, lang: "en" },
+      display: {
+        kind: "word",
+        hanzi: word.hanzi,
+        pinyin: word.pinyin,
+        gloss: glossOf(word),
+        tone,
+        showAnswer: true,
+      },
+      toneTemplate: TONE_TEMPLATES[tone],
+      durationMs: 3400,
+    });
+    t.add({
+      kind: "repeat",
+      speaker: "tutor",
+      speak: { text: word.hanzi, lang: "zh", rate: 0.8 },
+      audioKey: word.audioKey,
+      prompt: "Now say it. Match the pitch curve.",
+      durationMs: 3000,
+    });
+  }
+
+  // ---- Mouth: backward build-up ------------------------------------------
+  t.begin("mouth");
+  const buildSentence = chooseSentence(grammar);
+  t.add({
+    kind: "narrate",
+    speak: {
+      text: "Now your mouth. We build the sentence from the end, the way you actually produce it under pressure.",
+      lang: "en",
+    },
+    durationMs: 6600,
+  });
+
+  if (buildSentence) {
+    const chunks = backwardChunks(buildSentence.zh);
+    let assembled = "";
+    chunks.forEach((chunk, index) => {
+      assembled = chunk + assembled;
+      t.add({
+        kind: index === 0 ? "model" : "chunk",
+        speaker: "tutor",
+        speak: { text: chunk, lang: "zh", rate: 0.78 },
+        display: {
+          kind: "sentence",
+          hanzi: assembled,
+          pinyin: undefined,
+          gloss: index === 0 ? buildSentence.en ?? undefined : undefined,
+        },
+        audioKey: `s:${chunk}`,
+        prompt: index === 0 ? "Listen, then repeat." : "Add the front. Say the whole line.",
+      });
+      t.wait(2600);
+    });
+    t.add({
+      kind: "summary",
+      speaker: "narrator",
+      speak: {
+        text: buildSentence.en ? `That means: ${buildSentence.en}.` : "That is the whole line.",
+        lang: "en",
+      },
+      display: { kind: "sentence", hanzi: buildSentence.zh, gloss: buildSentence.en ?? undefined },
+      durationMs: 4800,
+    });
+  } else {
+    const word = words[0];
+    if (word) {
+      t.add({
+        kind: "model",
+        speaker: "tutor",
+        speak: { text: word.hanzi, lang: "zh", rate: 0.72 },
+        display: { kind: "word", hanzi: word.hanzi, pinyin: word.pinyin, gloss: glossOf(word) },
+        audioKey: word.audioKey,
+        prompt: "Say it slowly, then at speed.",
+      });
+      t.wait(3000);
+    }
+  }
+
+  // ---- Tone pairs --------------------------------------------------------
+  t.begin("tone");
+  const pairWords = pickTonePairs(words, 3);
+  t.add({
+    kind: "narrate",
+    speak: {
+      text: "Tone pairs. Most tone mistakes happen at the join between two syllables, not inside one.",
+      lang: "en",
+    },
+    durationMs: 6200,
+  });
+
+  for (const word of pairWords) {
+    const tones = toneSequence(word.pinyin);
+    const sandhi = applyToneSandhi(tones);
+    const changed = sandhi.some((tone, i) => tone !== tones[i]);
+    t.add({
+      kind: "contrast",
+      speaker: "tutor",
+      speak: { text: word.hanzi, lang: "zh", rate: 0.7 },
+      display: {
+        kind: "word",
+        hanzi: word.hanzi,
+        pinyin: word.pinyin,
+        gloss: glossOf(word),
+        hint: `tone pair ${tonePairKey(word.pinyin)}`,
+      },
+      toneTemplate: TONE_TEMPLATES[primaryTone(word.pinyin)],
+      audioKey: word.audioKey,
+      prompt: changed
+        ? `Note: written ${tones.join("-")}, spoken ${sandhi.join("-")} because of third-tone sandhi.`
+        : "Copy the contour exactly, including the drop.",
+    });
+    t.wait(3200);
+  }
+
+  // ---- Chunks: vocabulary with expanding recall --------------------------
+  t.begin("chunk");
+  const budget = TEACH_BUDGET[band] ?? 20;
+  const ordered = pickTeachOrder(words);
+  const coreWords = ordered.slice(0, Math.min(budget, ordered.length));
+  t.add({
+    kind: "narrate",
+    speak: {
+      text: `${coreWords.length} words to keep. I will come back to each one at longer gaps, so expect to forget one or two. That is the point.`,
+      lang: "en",
+    },
+    durationMs: 6000,
+  });
+
+  // Expanding-gap queue: each word is re-tested 1, 3 and 7 items later, which
+  // in a 15-minute lesson lands near 25 seconds, 2 minutes and 4 minutes.
+  const RETEST_GAPS = [1, 3, 7];
+  const tested = new Map<number, number>(); // word index -> number of retests done
+
+  coreWords.forEach((word, index) => {
+    // Teach
+    t.add({
+      kind: "model",
+      speaker: "tutor",
+      speak: { text: word.hanzi, lang: "zh", rate: 0.85 },
+      display: { kind: "word", hanzi: word.hanzi, pinyin: word.pinyin, gloss: glossOf(word), tone: primaryTone(word.pinyin) },
+      audioKey: word.audioKey,
+      prompt: "Listen and repeat.",
+    });
+    t.wait(2400);
+
+    // Immediate production
+    t.add({
+      kind: "prompt",
+      speaker: "narrator",
+      prompt: `Say: ${cleanGloss(glossOf(word))}`,
+      speak: { text: `Say: ${cleanGloss(glossOf(word))}`, lang: "en" },
+      expect: { responseMs: 4200, answer: word.hanzi, pinyin: word.pinyin, gloss: glossOf(word) },
+      display: { kind: "none" },
+    });
+    t.add({
+      kind: "repeat",
+      speaker: "tutor",
+      speak: { text: word.hanzi, lang: "zh", rate: 0.9 },
+      audioKey: word.audioKey,
+      durationMs: 2000,
+    });
+
+    // Retest anything now due
+    for (const gap of RETEST_GAPS) {
+      const targetIndex = index - gap;
+      if (targetIndex < 0) continue;
+      const done = tested.get(targetIndex) ?? 0;
+      if (done >= RETEST_GAPS.indexOf(gap) + 1) continue;
+      const target = coreWords[targetIndex];
+      if (!target) continue;
+      tested.set(targetIndex, done + 1);
+      t.add({
+        kind: "recall",
+        speaker: "narrator",
+        prompt: `Earlier: ${cleanGloss(glossOf(target))}`,
+        speak: { text: `Again: ${cleanGloss(glossOf(target))}`, lang: "en" },
+        expect: { responseMs: 3600, answer: target.hanzi, pinyin: target.pinyin, gloss: glossOf(target) },
+        display: { kind: "none" },
+      });
+    }
+  });
+
+  // Final pass over anything never retested.
+  coreWords.forEach((word, index) => {
+    if ((tested.get(index) ?? 0) > 0) return;
+    t.add({
+      kind: "recall",
+      speaker: "narrator",
+      prompt: `Once more: ${cleanGloss(glossOf(word))}`,
+      speak: { text: `Once more: ${cleanGloss(glossOf(word))}`, lang: "en" },
+      expect: { responseMs: 3600, answer: word.hanzi, pinyin: word.pinyin, gloss: glossOf(word) },
+      display: { kind: "none" },
+    });
+  });
+
+  // ---- Exchange ----------------------------------------------------------
+  t.begin("exchange");
+
+  // Shadowing: full sentences at natural speed. Perception of connected speech
+  // is a separate skill from word recognition, so it gets its own block.
+  const shadowSentences = grammar
+    .flatMap((g) => g.examples)
+    .filter((e) => e.zh && Array.from(e.zh).length >= 4)
+    .slice(0, 4);
+
+  if (shadowSentences.length > 0) {
+    t.add({
+      kind: "narrate",
+      speak: {
+        text: "Connected speech. Do not pause the audio. Speak along a half-beat behind me, even if you are wrong.",
+        lang: "en",
+      },
+      durationMs: 6800,
+    });
+    for (const sentence of shadowSentences) {
+      t.add({
+        kind: "model",
+        speaker: "tutor",
+        speak: { text: sentence.zh, lang: "zh", rate: 1 },
+        display: { kind: "sentence", hanzi: sentence.zh, gloss: sentence.en ?? undefined, hint: "Shadow at speed" },
+        audioKey: `s:${sentence.zh}`,
+        prompt: "Shadow.",
+      });
+      t.wait(2600);
+      t.add({
+        kind: "repeat",
+        speaker: "tutor",
+        speak: { text: sentence.zh, lang: "zh", rate: 0.85 },
+        audioKey: `s:${sentence.zh}`,
+        prompt: "Again, slower. Then once more at speed on your own.",
+      });
+      t.wait(3400);
+    }
+  }
+
+  const exchange = buildExchange(words, grammar, sources.dialogue);
+  t.add({
+    kind: "narrate",
+    speak: {
+      text: "Real exchange. I ask, you answer. Long answers are fine. Silence is fine. Do not switch to English.",
+      lang: "en",
+    },
+    durationMs: 7000,
+  });
+  for (const turn of exchange) {
+    t.add({
+      kind: "exchange",
+      speaker: turn.speaker === "you" ? "learner" : "tutor",
+      speak: turn.speaker === "you" ? undefined : { text: turn.zh, lang: "zh", rate: 0.92 },
+      display: { kind: "sentence", hanzi: turn.speaker === "you" ? undefined : turn.zh, gloss: turn.speaker === "you" ? undefined : turn.en ?? undefined },
+      audioKey: turn.speaker === "you" ? undefined : `s:${turn.zh}`,
+      prompt: turn.speaker === "you" ? turn.prompt : undefined,
+      expect: turn.speaker === "you" ? { responseMs: turn.ms, answer: turn.model, gloss: turn.en ?? undefined } : undefined,
+    });
+    if (turn.speaker === "tutor") t.wait(1800);
+  }
+
+  // ---- Recall ------------------------------------------------------------
+  t.begin("recall");
+  const recallWords = pickEvenly(words, Math.min(5, words.length));
+  t.add({
+    kind: "narrate",
+    speak: { text: "No prompts in Chinese now. English in, Mandarin out.", lang: "en" },
+    durationMs: 4400,
+  });
+  for (const word of recallWords) {
+    t.add({
+      kind: "recall",
+      speaker: "narrator",
+      prompt: cleanGloss(glossOf(word)),
+      speak: { text: cleanGloss(glossOf(word)), lang: "en" },
+      display: { kind: "none" },
+      expect: { responseMs: 4000, answer: word.hanzi, pinyin: word.pinyin, gloss: glossOf(word) },
+    });
+    t.add({
+      kind: "reveal",
+      speaker: "tutor",
+      speak: { text: word.hanzi, lang: "zh", rate: 0.9 },
+      display: { kind: "word", hanzi: word.hanzi, pinyin: word.pinyin, gloss: glossOf(word) },
+      audioKey: word.audioKey,
+      durationMs: 2200,
+    });
+  }
+
+  // ---- Close -------------------------------------------------------------
+  t.begin("close");
+  t.add({
+    kind: "summary",
+    speaker: "narrator",
+    speak: {
+      text: `That is unit ${unit.index}. ${words.length} words, ${grammar.length || "no new"} grammar pattern${grammar.length === 1 ? "" : "s"}. These now go into your review queue on a schedule, so nothing here depends on you remembering today.`,
+      lang: "en",
+    },
+    display: {
+      kind: "summary",
+      hanzi: unit.title,
+      gloss: `${words.length} words · ${grammar.length} grammar · ${unit.targetMinutes} min`,
+    },
+    durationMs: 11000,
+  });
+
+  const script = t.finish({
+    id: `lesson-${unit.id}`,
+    unitId: unit.id,
+    band,
+    title: unit.title,
+    subtitle: unit.subtitle,
+    scenario: unit.scenario,
+    goal: unit.canDo[0] ?? "Handle the scenario",
+    canDo: unit.canDo,
+    targets,
+    grammar: grammar.map((g) => ({
+      id: g.id,
+      title: g.title,
+      pattern: g.pattern,
+      example: g.examples[0]?.zh ?? null,
+    })),
+  });
+
+  return script;
+}
+
+// ---------------------------------------------------------------------------
+// Selection helpers (deterministic, no RNG)
+// ---------------------------------------------------------------------------
+
+function pickEvenly<T>(items: T[], count: number): T[] {
+  if (items.length <= count) return [...items];
+  const step = items.length / count;
+  const out: T[] = [];
+  for (let i = 0; i < count; i += 1) out.push(items[Math.floor(i * step)]);
+  return out;
+}
+
+function pickCoreWords(words: Word[], count: number): Word[] {
+  // Prefer words whose gloss is short enough to prompt in English.
+  const usable = words.filter((w) => glossOf(w).length > 0 && cleanGloss(glossOf(w)).length <= 28);
+  return pickEvenly(usable.length >= count ? usable : words, Math.min(count, words.length));
+}
+
+/**
+ * Teaching order: frequent, short, and concrete words first. Frequency data is
+ * sparse for the newest syllabus entries, so unknown frequency sorts last.
+ */
+function pickTeachOrder(words: Word[]): Word[] {
+  return [...words].sort((a, b) => {
+    const fa = a.frequency ?? Number.MAX_SAFE_INTEGER;
+    const fb = b.frequency ?? Number.MAX_SAFE_INTEGER;
+    if (fa !== fb) return fa - fb;
+    return a.hanzi.length - b.hanzi.length;
+  });
+}
+
+function pickTonePairs(words: Word[], count: number): Word[] {
+  const pairs = words.filter((w) => w.tones.length >= 2);
+  return pickEvenly(pairs.length > 0 ? pairs : words, Math.min(count, (pairs.length > 0 ? pairs : words).length));
+}
+
+function chooseSentence(grammar: GrammarPoint[]): { zh: string; en: string | null } | null {
+  for (const point of grammar) {
+    const example = point.examples.find((e) => e.zh && Array.from(e.zh).length >= 4);
+    if (example) return example;
+  }
+  return null;
+}
+
+function firstExample(grammar?: GrammarPoint[]): { zh: string; en: string | null } | null {
+  if (!grammar) return null;
+  for (const point of grammar) {
+    const example = point.examples.find((e) => e.zh);
+    if (example) return example;
+  }
+  return null;
+}
+
+interface ExchangeTurn {
+  speaker: "tutor" | "you";
+  zh: string;
+  en: string | null;
+  prompt?: string;
+  model?: string;
+  ms: number;
+}
+
+/**
+ * Build a short exchange.
+ *
+ * Preference order:
+ *  1. An authored dialogue for the unit (vocabulary-constrained, verified).
+ *  2. Official grammar example sentences, used as tutor lines with word-level
+ *     production as the learner's lines.
+ *
+ * Chinese is never invented here. Whatever we do not have authored, we take
+ * from the official syllabus.
+ */
+function buildExchange(
+  words: Word[],
+  grammar: GrammarPoint[],
+  dialogue?: DialogueInput | null,
+): ExchangeTurn[] {
+  if (dialogue && dialogue.turns.length > 0) {
+    const turns: ExchangeTurn[] = [];
+    for (const turn of dialogue.turns) {
+      if (turn.speaker === "B") {
+        // The learner takes B's side. The model answer is what B actually said,
+        // so the reveal is a real, verified line rather than a guess.
+        turns.push({
+          speaker: "you",
+          zh: "",
+          en: turn.en,
+          prompt: `Your turn. ${turn.en}`,
+          model: turn.hanzi,
+          ms: Math.max(4000, Array.from(turn.hanzi).length * 900),
+        });
+        turns.push({
+          speaker: "tutor",
+          zh: turn.hanzi,
+          en: turn.en,
+          ms: 0,
+        });
+      } else {
+        turns.push({ speaker: "tutor", zh: turn.hanzi, en: turn.en, ms: 0 });
+      }
+    }
+    return turns;
+  }
+
+  const questions: { zh: string; en: string | null }[] = [];
+  for (const point of grammar) {
+    for (const example of point.examples) {
+      if (example.zh && example.zh.includes("？")) questions.push(example);
+    }
+  }
+
+  const turns: ExchangeTurn[] = [];
+  const question = questions[0];
+  if (question) {
+    turns.push({
+      speaker: "tutor",
+      zh: question.zh,
+      en: question.en,
+      ms: 0,
+    });
+  }
+
+  const answerWord = words[Math.floor(words.length / 2)] ?? words[0];
+  if (answerWord) {
+    turns.push({
+      speaker: "you",
+      zh: "",
+      en: glossOf(answerWord),
+      prompt: `Answer using ${answerWord.hanzi}.`,
+      model: answerWord.hanzi,
+      ms: 6000,
+    });
+  }
+
+  if (questions[1]) {
+    turns.push({ speaker: "tutor", zh: questions[1].zh, en: questions[1].en, ms: 0 });
+    const last = words[words.length - 1];
+    if (last) {
+      turns.push({
+        speaker: "you",
+        zh: "",
+        en: glossOf(last),
+        prompt: `Answer, and add ${last.hanzi} if it fits.`,
+        model: last.hanzi,
+        ms: 7000,
+      });
+    }
+  }
+
+  if (turns.length === 0) {
+    for (const word of words.slice(0, 2)) {
+      turns.push({
+        speaker: "you",
+        zh: "",
+        en: glossOf(word),
+        prompt: `Say ${word.hanzi} as if you meant it.`,
+        model: word.hanzi,
+        ms: 4000,
+      });
+    }
+  }
+
+  return turns;
+}
+
+/** Total characters in a script, for audio cost estimation. */
+export function scriptCharacterCount(script: LessonScript): number {
+  let total = 0;
+  for (const segment of script.segments) {
+    if (segment.speak?.text) total += Array.from(segment.speak.text).length;
+  }
+  return total;
+}
+
+/** Unique audio keys, for the pre-generation job. */
+export function scriptAudioKeys(script: LessonScript): string[] {
+  const keys = new Set<string>();
+  for (const segment of script.segments) {
+    if (segment.audioKey && segment.speak?.text) keys.add(segment.audioKey);
+  }
+  return Array.from(keys).sort();
+}
+
+export { splitSyllables };

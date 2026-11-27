@@ -1,0 +1,41 @@
+# dependencies
+node_modules
+.pnp
+.pnp.*
+
+# next.js
+.next
+out
+build
+next-env.d.ts
+
+# env
+.env
+.env.*
+!.env.example
+
+# typescript
+*.tsbuildinfo
+
+# misc
+.DS_Store
+*.pem
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+.vercel
+coverage
+playwright-report
+test-results
+
+# editor
+.idea
+.vscode/*
+!.vscode/extensions.json
+
+# generated audio (regenerate with `pnpm audio:generate`)
+public/audio
+
+# content packs are committed on purpose; the vendor dumps are large but are
+# the offline source of truth for `pnpm content:build`

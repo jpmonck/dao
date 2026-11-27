@@ -18,6 +18,7 @@ interface Message {
   content: string;
   translation?: string;
   timestamp: Date;
+  audioUrl?: string; // For TTS playback
 }
 
 declare global {
@@ -176,10 +177,50 @@ export function ConversationInterface({ userId, userLevel }: ConversationInterfa
           timestamp: new Date(),
         };
         setMessages(prev => [...prev, assistantMessage]);
+
+        // Generate audio for the AI response
+        try {
+          const audioResponse = await fetch("/api/voice/generate", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              text: data.data.message.split('(')[0].trim(), // Remove pinyin annotations
+              speakingStyle,
+            }),
+          });
+
+          const audioData = await audioResponse.json();
+          if (audioData.success && audioData.data.audioUrl) {
+            // Store audio URL in message (we'll add this to the Message interface)
+            assistantMessage.audioUrl = audioData.data.audioUrl;
+            setMessages(prev => {
+              const updated = [...prev];
+              updated[updated.length - 1] = { ...updated[updated.length - 1], audioUrl: audioData.data.audioUrl };
+              return updated;
+            });
+          }
+        } catch (audioError) {
+          console.warn("[Conversation] Could not generate audio:", audioError);
+          // Don't fail the whole conversation if audio fails
+        }
+      } else {
+        // Show error to user
+        const errorMessage: Message = {
+          role: "assistant",
+          content: `Sorry, I encountered an error: ${data.error || 'Unknown error'}. Please try again.`,
+          timestamp: new Date(),
+        };
+        setMessages(prev => [...prev, errorMessage]);
       }
 
     } catch (error) {
-      console.error("[v0] Error processing transcript:", error);
+      console.error("[Conversation] Error processing transcript:", error);
+      const errorMessage: Message = {
+        role: "assistant",
+        content: "Sorry, I'm having trouble connecting. Please check your connection and try again.",
+        timestamp: new Date(),
+      };
+      setMessages(prev => [...prev, errorMessage]);
     } finally {
       setIsProcessing(false);
     }
@@ -287,8 +328,22 @@ export function ConversationInterface({ userId, userLevel }: ConversationInterfa
                     {message.translation && (
                       <div className="text-sm opacity-75">{message.translation}</div>
                     )}
-                    <div className="mt-2 text-xs opacity-60">
-                      {message.timestamp.toLocaleTimeString()}
+                    <div className="mt-2 flex items-center justify-between">
+                      <div className="text-xs opacity-60">
+                        {message.timestamp.toLocaleTimeString()}
+                      </div>
+                      {message.role === "assistant" && message.audioUrl && (
+                        <button
+                          onClick={() => {
+                            const audio = new Audio(message.audioUrl);
+                            audio.play().catch(console.error);
+                          }}
+                          className="ml-2 rounded-full p-1.5 hover:bg-slate-200 dark:hover:bg-slate-700"
+                          title="Play audio"
+                        >
+                          <Volume2 className="h-4 w-4" />
+                        </button>
+                      )}
                     </div>
                   </div>
                 </div>

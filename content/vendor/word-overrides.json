@@ -1,0 +1,1749 @@
+{
+  "_comment": "Manual gloss fixes for syllabus words the open dictionaries miss. Keys are hanzi; values are ordered senses, most useful first. Every entry here should also be removed from the review queue once verified.",
+  "精彩纷呈": {
+    "meanings": [
+      "brilliant; dazzling; a feast of highlights"
+    ],
+    "note": "Four-character idiom. CC-CEDICT has no entry under this exact form."
+  },
+  "口哨儿": {
+    "meanings": [
+      "whistle"
+    ],
+    "note": "Colloquial erhua form of 口哨; the 儿化 is part of the spoken word."
+  },
+  "周": {
+    "meanings": [
+      "week",
+      "weekly",
+      "to make a circuit"
+    ],
+    "note": "HSK 2 uses 周 for 'week'. The dictionaries list the classical 'circuit' sense first because 週 (week) is a merged traditional form."
+  },
+  "干": {
+    "meanings": [
+      "to do",
+      "to work",
+      "to manage"
+    ],
+    "note": "HSK 3 gàn is the verb 'to do'. The dictionaries lead with 幹 'tree trunk'."
+  },
+  "后": {
+    "meanings": [
+      "back",
+      "behind",
+      "after",
+      "afterwards",
+      "later"
+    ],
+    "note": "HSK 3 后 is the spatial/temporal 'behind, after'. The dictionaries lead with 后 'empress'."
+  },
+  "台": {
+    "meanings": [
+      "desk; table; counter",
+      "platform",
+      "stage",
+      "classifier for machines and vehicles"
+    ],
+    "note": "HSK 3 台 is a surface or stand. 'Taiwan (abbr.)' is a place name, not the taught sense."
+  },
+  "只": {
+    "meanings": [
+      "classifier for certain animals"
+    ],
+    "note": "Keep the HSK 1 classifier reading clear."
+  },
+  "中": {
+    "meanings": [
+      "middle; center",
+      "in; among",
+      "medium",
+      "China"
+    ],
+    "note": "HSK 3 中 is 'middle, in'. 'China' is one sense, not the primary one."
+  },
+  "才": {
+    "meanings": [
+      "just now",
+      "only then",
+      "ability; talent"
+    ],
+    "note": "HSK 2 才 is the adverb. The dictionaries lead with the noun 'ability'."
+  },
+  "比": {
+    "meanings": [
+      "to compare",
+      "than",
+      "to compete"
+    ],
+    "note": "HSK 2 比 is 'compare, than'. 'Belgium' is a transliteration, not the taught sense."
+  },
+  "美": {
+    "meanings": [
+      "beautiful",
+      "pretty",
+      "good"
+    ],
+    "note": "HSK 3 美 is 'beautiful'. The dictionaries lead with the abbreviation for the Americas."
+  },
+  "当": {
+    "meanings": [
+      "to be",
+      "to act as",
+      "to serve as"
+    ],
+    "note": "HSK 4 dāng is 'to act as'. The dictionaries lead with 噹, the bell onomatopoeia."
+  },
+  "于": {
+    "meanings": [
+      "in; at; on",
+      "to",
+      "from",
+      "than"
+    ],
+    "note": "HSK 4 于 is the preposition. The dictionaries lead with an archaic verb sense."
+  },
+  "回": {
+    "meanings": [
+      "to return",
+      "to go back",
+      "to reply",
+      "classifier for times"
+    ],
+    "note": "HSK 1 回 is 'return'. The dictionaries lead with 'to circle'."
+  },
+  "吧": {
+    "meanings": [
+      "modal particle: suggestion, agreement, or softened command"
+    ],
+    "note": "HSK 1 吧 is the sentence particle. The dictionaries lead with the loanword 'bar'."
+  },
+  "大学": {
+    "meanings": [
+      "university",
+      "college"
+    ],
+    "note": "HSK 1 大学 is the modern school. 'The Great Learning' is a classical text."
+  },
+  "里": {
+    "meanings": [
+      "interior",
+      "inside",
+      "in"
+    ],
+    "note": "HSK 1 里 is 'inside'. The dictionaries lead with 'lining'."
+  },
+  "吗": {
+    "meanings": [
+      "question particle for yes-no questions"
+    ],
+    "note": "HSK 1 吗 is the question particle."
+  },
+  "便宜": {
+    "meanings": [
+      "cheap",
+      "inexpensive",
+      "a bargain"
+    ],
+    "note": "HSK 2 便宜 is 'cheap'. 'Convenient' is 方便, a different word."
+  },
+  "元": {
+    "meanings": [
+      "yuan (currency unit)",
+      "first",
+      "original"
+    ],
+    "note": "HSK 1 元 is the currency unit. The dynasty sense is not taught."
+  },
+  "着": {
+    "meanings": [
+      "aspect particle: a continuing state or ongoing action"
+    ],
+    "note": "HSK 2 zhe is the aspect particle."
+  },
+  "得": {
+    "meanings": [
+      "structural particle linking a verb to its degree complement"
+    ],
+    "note": "HSK 2 de is the complement particle."
+  },
+  "考": {
+    "meanings": [
+      "to test",
+      "to take an exam",
+      "to examine"
+    ],
+    "note": "HSK 2 考 is 'examine'. The dictionaries lead with an archaic 'to beat'."
+  },
+  "药": {
+    "meanings": [
+      "medicine",
+      "drug"
+    ],
+    "note": "HSK 2 药 is 'medicine'. The iris-leaf sense is botanical."
+  },
+  "喂": {
+    "meanings": [
+      "hello (on the phone)",
+      "hey",
+      "to feed"
+    ],
+    "note": "HSK 1 喂 is the phone greeting."
+  },
+  "东西": {
+    "pinyin": "dōng xi",
+    "tones": [
+      1,
+      0
+    ],
+    "meanings": [
+      "thing",
+      "stuff"
+    ],
+    "note": "HSK 1 teaches the neutral-tone noun dōngxi. The syllabus flattens 西 to a full first tone; CC-CEDICT lists dōngxi as \"thing; stuff\"."
+  },
+  "多少": {
+    "pinyin": "duō shao",
+    "tones": [
+      1,
+      0
+    ],
+    "meanings": [
+      "how many?; how much?",
+      "more or less; somewhat"
+    ],
+    "note": "The question pronoun is neutral-tone duōshao. The full-tone duōshǎo reading means \"more or less\" and is listed second."
+  },
+  "包子": {
+    "pinyin": "bāo zi",
+    "tones": [
+      1,
+      0
+    ],
+    "meanings": [
+      "baozi; steamed stuffed bun"
+    ],
+    "note": "Neutral-tone second syllable; CC-CEDICT gives bao1 zi5."
+  },
+  "店": {
+    "meanings": [
+      "shop; store",
+      "inn; old-style hotel"
+    ],
+    "note": "HSK 1 uses 店 as a shop (商店, 饭店), not the classical inn sense CC-CEDICT lists first."
+  },
+  "第": {
+    "meanings": [
+      "prefix for ordinal numbers: 第一 = first, 第二 = second"
+    ],
+    "note": "The dictionary gloss embeds an example that confuses the sense; state the function directly."
+  },
+  "本|1": {
+    "meanings": [
+      "classifier for books, periodicals, files, etc.",
+      "root; origin",
+      "one's own; this"
+    ],
+    "note": "HSK 1 本 is the classifier (一本书). Sense-specific so the HSK 5 adverb sense is untouched."
+  },
+  "钱": {
+    "meanings": [
+      "money",
+      "coin"
+    ],
+    "note": "HSK 1 uses 钱 for money; CC-CEDICT lists the older coin sense first."
+  },
+  "请": {
+    "meanings": [
+      "please (do something)",
+      "to invite",
+      "to ask; to request"
+    ],
+    "note": "The classroom and polite-request sense is the HSK 1 one."
+  },
+  "热": {
+    "meanings": [
+      "hot (of weather, food, etc.)",
+      "to heat up"
+    ],
+    "note": "HSK 1 热 is the adjective. The dictionary leads with the verb."
+  },
+  "日": {
+    "meanings": [
+      "day",
+      "day of the month",
+      "sun"
+    ],
+    "note": "HSK 1 uses 日 for days and dates, not the astronomical sun."
+  },
+  "太": {
+    "meanings": [
+      "too; excessively",
+      "very"
+    ],
+    "note": "HSK 1 太 is the degree adverb 太…了."
+  },
+  "同学": {
+    "meanings": [
+      "classmate",
+      "fellow student"
+    ],
+    "note": "HSK 1 uses the noun, not the literal verb phrase."
+  },
+  "晚": {
+    "meanings": [
+      "late",
+      "evening; night"
+    ],
+    "note": "The adjective \"late\" is the taught sense in 晚安/迟到 contexts; evening is kept second."
+  },
+  "先生": {
+    "meanings": [
+      "Mr.; sir",
+      "husband",
+      "teacher"
+    ],
+    "note": "HSK 1 uses 先生 as a polite title; the dictionary leads with \"teacher\"."
+  },
+  "再": {
+    "meanings": [
+      "again; once more",
+      "then; only then"
+    ],
+    "note": "The HSK 1 adverb is \"again\"; the other senses are kept for later bands."
+  },
+  "在": {
+    "meanings": [
+      "at; in; on (a place)",
+      "to be present",
+      "(progressive aspect)"
+    ],
+    "note": "HSK 1 teaches 在 as a location verb/preposition. \"To be alive\" is a dictionary-first sense, not the taught one."
+  },
+  "字": {
+    "meanings": [
+      "character; written word",
+      "letter; symbol"
+    ],
+    "note": "HSK 1 字 means a Chinese character."
+  },
+  "月": {
+    "meanings": [
+      "month",
+      "moon"
+    ],
+    "note": "HSK 1 uses 月 in dates; the moon sense is secondary."
+  },
+  "想": {
+    "meanings": [
+      "to want (to do something)",
+      "to think; to think of",
+      "to miss"
+    ],
+    "note": "HSK 1 想 is primarily \"want\"; thinking and missing are kept."
+  },
+  "和": {
+    "meanings": [
+      "and; together with",
+      "with"
+    ],
+    "note": "The HSK conjunction sense, without the Taiwan pronunciation note."
+  },
+  "给": {
+    "meanings": [
+      "to give",
+      "for; to (beneficiary)"
+    ],
+    "note": "The dictionary entry begins with the preposition \"to\"; the verb is the HSK 1 sense."
+  },
+  "很": {
+    "meanings": [
+      "very; quite"
+    ],
+    "note": "The dictionary gloss \"adverb of degree\" describes the class, not the meaning."
+  },
+  "号": {
+    "meanings": [
+      "number",
+      "day of the month",
+      "size"
+    ],
+    "note": "HSK 1 uses 号 for numbers and dates."
+  },
+  "几": {
+    "meanings": [
+      "how many?",
+      "several; a few"
+    ],
+    "note": "HSK 1 几 asks \"how many\"; it also means \"a few\"."
+  },
+  "课": {
+    "meanings": [
+      "class; lesson",
+      "course; subject"
+    ],
+    "note": "HSK 1 uses 课 for a class or lesson."
+  },
+  "块": {
+    "meanings": [
+      "yuan (colloquial unit of money)",
+      "piece; chunk; lump"
+    ],
+    "note": "HSK 1 uses 块 for money (三块钱); the physical-piece sense is second."
+  },
+  "哪": {
+    "meanings": [
+      "which",
+      "where"
+    ],
+    "note": "HSK 1 哪 is the question word, not \"how\"."
+  },
+  "面条儿": {
+    "meanings": [
+      "noodles"
+    ],
+    "note": "Gloss the word itself instead of describing the erhua process."
+  },
+  "好玩儿": {
+    "meanings": [
+      "fun; interesting; amusing"
+    ],
+    "note": "Gloss the word itself instead of describing the erhua process."
+  },
+  "天": {
+    "meanings": [
+      "day",
+      "sky"
+    ],
+    "note": "HSK 1 uses 天 for days and dates."
+  },
+  "上": {
+    "meanings": [
+      "up; above; on",
+      "to go up; to attend"
+    ],
+    "note": "Keep the everyday spatial sense first; the dictionary leads with a bound-form label."
+  },
+  "下": {
+    "meanings": [
+      "down; below",
+      "next; later"
+    ],
+    "note": "Everyday spatial sense first."
+  },
+  "少": {
+    "meanings": [
+      "few; little",
+      "to lack"
+    ],
+    "note": "HSK 1 少 is the quantity adjective."
+  },
+  "岁": {
+    "meanings": [
+      "years old"
+    ],
+    "note": "The raw entry calls 岁 a classifier for age."
+  },
+  "叫": {
+    "meanings": [
+      "to be called",
+      "to call",
+      "to shout"
+    ],
+    "note": "HSK 1 叫 is introducing yourself (我叫…), not shouting."
+  },
+  "那": {
+    "meanings": [
+      "that",
+      "those"
+    ],
+    "note": "The specifier label and the [nèi] note are dictionary metadata."
+  },
+  "一点儿": {
+    "meanings": [
+      "a little",
+      "a bit"
+    ],
+    "note": "The dictionary entry only says 'erhua variant of 一点'."
+  },
+  "一下": {
+    "meanings": [
+      "a bit",
+      "briefly",
+      "(after a verb) once"
+    ],
+    "note": "The raw sense is a grammatical essay; HSK 1 uses 一下 to soften a request."
+  },
+  "爸爸": {
+    "meanings": [
+      "father",
+      "dad"
+    ],
+    "note": "Drop the (coll.) label; 爸爸 is the ordinary word."
+  },
+  "超市": {
+    "meanings": [
+      "supermarket"
+    ],
+    "note": "Drop the abbreviation note."
+  },
+  "个": {
+    "meanings": [
+      "general classifier"
+    ],
+    "note": "The raw entry explains the classifier; the learner needs its name."
+  },
+  "些": {
+    "meanings": [
+      "some",
+      "a few"
+    ],
+    "note": "The raw entry is a grammatical definition."
+  },
+  "本": {
+    "meanings": [
+      "classifier for books and similar items",
+      "root",
+      "origin"
+    ],
+    "note": "HSK 1 uses 本 as a book classifier."
+  },
+  "他": {
+    "meanings": [
+      "he",
+      "him"
+    ],
+    "note": "The raw entry adds a long note about gender; the pronoun itself is the point."
+  },
+  "啊": {
+    "meanings": [
+      "ah!",
+      "oh!",
+      "modal particle (surprise, agreement, or softening)"
+    ],
+    "note": "HSK 2 啊 is usually a sentence-final particle, not only an interjection."
+  },
+  "地": {
+    "meanings": [
+      "adverbial particle: links a modifier to its verb"
+    ],
+    "note": "'-ly' is a shorthand that hides the grammar."
+  },
+  "花|1": {
+    "meanings": [
+      "to spend (money or time)"
+    ],
+    "note": "The syllabus lists 花 twice; the 动 sense is 'spend'."
+  },
+  "花|2": {
+    "meanings": [
+      "flower",
+      "blossom"
+    ],
+    "note": "The 名 sense is the plant."
+  },
+  "男孩儿": {
+    "meanings": [
+      "boy"
+    ],
+    "note": "The raw entry only says 'erhua variant of 男孩'."
+  },
+  "女孩儿": {
+    "meanings": [
+      "girl"
+    ],
+    "note": "The raw entry only says 'erhua variant of 女孩'."
+  },
+  "小孩儿": {
+    "meanings": [
+      "child"
+    ],
+    "note": "The raw entry only says 'erhua variant of 小孩'."
+  },
+  "姓": {
+    "meanings": [
+      "to be surnamed",
+      "surname"
+    ],
+    "note": "The raw entry only gives the verb."
+  },
+  "爷爷": {
+    "meanings": [
+      "grandfather (father's father)",
+      "grandpa"
+    ],
+    "note": "Drop the (coll.) label."
+  },
+  "裤子": {
+    "meanings": [
+      "trousers",
+      "pants"
+    ],
+    "note": "Add the common American word."
+  },
+  "面": {
+    "meanings": [
+      "face",
+      "surface",
+      "side"
+    ],
+    "note": "Keep the three HSK senses together."
+  },
+  "起来": {
+    "meanings": [
+      "to get up",
+      "to rise",
+      "(after a verb) to start to"
+    ],
+    "note": "HSK 2 uses the complement 起来 as well as the verb."
+  },
+  "下面": {
+    "meanings": [
+      "below",
+      "under",
+      "next"
+    ],
+    "note": "Add the positional senses used in HSK 2."
+  },
+  "游": {
+    "meanings": [
+      "to swim",
+      "to tour"
+    ],
+    "note": "The dictionary leads with 'to walk'; HSK 2 is 游泳."
+  },
+  "尝": {
+    "meanings": [
+      "to taste",
+      "to try (food)"
+    ],
+    "note": "Drop the variant-of note."
+  },
+  "东北": {
+    "meanings": [
+      "northeast"
+    ],
+    "note": "HSK 3 is the compass direction, not the region name."
+  },
+  "东方": {
+    "meanings": [
+      "east",
+      "the East"
+    ],
+    "note": "Keep the direction before the cultural label."
+  },
+  "刚才": {
+    "meanings": [
+      "just now",
+      "a moment ago"
+    ],
+    "note": "Drop the variant-of note."
+  },
+  "刮": {
+    "meanings": [
+      "to blow (of wind)",
+      "to scrape",
+      "to shave"
+    ],
+    "note": "HSK 3 刮风 is 'the wind blows'."
+  },
+  "加": {
+    "meanings": [
+      "to add",
+      "plus"
+    ],
+    "note": "The dictionary led with 'Canada (abbr.)'."
+  },
+  "了解": {
+    "meanings": [
+      "to understand",
+      "to find out"
+    ],
+    "note": "Keep both HSK 3 senses."
+  },
+  "女人": {
+    "meanings": [
+      "woman",
+      "wife"
+    ],
+    "note": "The dictionary led with 'wife'."
+  },
+  "伞": {
+    "meanings": [
+      "umbrella"
+    ],
+    "note": "Drop the parasol and damask-silk senses."
+  },
+  "腿": {
+    "meanings": [
+      "leg"
+    ],
+    "note": "Drop 'hip bone'."
+  },
+  "西": {
+    "meanings": [
+      "west",
+      "the West"
+    ],
+    "note": "The direction comes first."
+  },
+  "西北": {
+    "meanings": [
+      "northwest"
+    ],
+    "note": "HSK 3 is the compass direction, not the full region list."
+  },
+  "向": {
+    "meanings": [
+      "towards",
+      "to face",
+      "direction"
+    ],
+    "note": "Keep the preposition and verb."
+  },
+  "越": {
+    "meanings": [
+      "to exceed",
+      "more and more (越…越…)"
+    ],
+    "note": "The raw entry is a historical definition."
+  },
+  "照": {
+    "meanings": [
+      "to shine",
+      "to illuminate",
+      "according to",
+      "to photograph"
+    ],
+    "note": "HSK 3 uses 照 in several everyday senses."
+  },
+  "子": {
+    "meanings": [
+      "child",
+      "seed",
+      "noun suffix"
+    ],
+    "note": "HSK 3 uses 子 as a suffix as well as a noun."
+  },
+  "故事": {
+    "meanings": [
+      "story",
+      "tale"
+    ],
+    "note": "The dictionary led with the classical 'old practice' sense."
+  },
+  "老人": {
+    "meanings": [
+      "old person",
+      "the elderly"
+    ],
+    "note": "Rephrase the dictionary definition."
+  },
+  "初中": {
+    "meanings": [
+      "junior high school"
+    ],
+    "note": "Drop the abbreviation note."
+  },
+  "聊天儿": {
+    "meanings": [
+      "to chat"
+    ],
+    "note": "The raw entry only says 'erhua variant of 聊天'."
+  },
+  "相机": {
+    "meanings": [
+      "camera"
+    ],
+    "note": "Drop the abbreviation note."
+  },
+  "寒冷": {
+    "meanings": [
+      "cold",
+      "frigid"
+    ],
+    "note": "Remove the '(climate)' restriction."
+  },
+  "大巴": {
+    "meanings": [
+      "coach bus",
+      "large bus"
+    ],
+    "note": "Drop the (coll.) label."
+  },
+  "干活儿": {
+    "meanings": [
+      "to work",
+      "to do manual labour"
+    ],
+    "note": "The raw entry only says 'erhua variant of 干活'."
+  },
+  "高考": {
+    "meanings": [
+      "college entrance exam"
+    ],
+    "note": "Drop the long official-name expansion."
+  },
+  "交警": {
+    "meanings": [
+      "traffic police"
+    ],
+    "note": "Repair the truncated abbreviation."
+  },
+  "接着": {
+    "meanings": [
+      "then",
+      "to continue",
+      "to catch"
+    ],
+    "note": "HSK 4 uses 接着 as 'then/continue', not 'catch and hold on'."
+  },
+  "方言": {
+    "meanings": [
+      "dialect"
+    ],
+    "note": "The dictionary led with the title of an ancient dictionary."
+  },
+  "女儿": {
+    "meanings": [
+      "daughter"
+    ],
+    "note": "Normalise the curly apostrophe in nǚ'ér.",
+    "pinyin": "nǚ ér",
+    "tones": [
+      3,
+      2
+    ]
+  },
+  "差点儿": {
+    "meanings": [
+      "almost",
+      "nearly"
+    ],
+    "note": "The raw entry only says 'erhua variant of 差点'."
+  },
+  "安检": {
+    "meanings": [
+      "security check"
+    ],
+    "note": "Drop the abbreviation note."
+  },
+  "担任": {
+    "meanings": [
+      "to hold (a position)",
+      "to serve as"
+    ],
+    "note": "Remove the government-office restriction."
+  },
+  "电商": {
+    "meanings": [
+      "e-commerce"
+    ],
+    "note": "Drop the untranslated abbreviation."
+  },
+  "更新": {
+    "meanings": [
+      "to update",
+      "to renew"
+    ],
+    "note": "The raw entry is an idiom-like definition."
+  },
+  "贵姓": {
+    "meanings": [
+      "your surname? (polite)"
+    ],
+    "note": "The raw entry is a full question; keep it usable as a gloss."
+  },
+  "纪录": {
+    "meanings": [
+      "record"
+    ],
+    "note": "Drop the Taiwan/variant essay."
+  },
+  "家电": {
+    "meanings": [
+      "household appliance"
+    ],
+    "note": "The raw entry is a full phrase."
+  },
+  "家务": {
+    "meanings": [
+      "housework"
+    ],
+    "note": "The raw entry says 'household duties'."
+  },
+  "保管": {
+    "meanings": [
+      "to keep in safekeeping",
+      "certainly"
+    ],
+    "note": "Keep both HSK 5 senses."
+  },
+  "炒股": {
+    "meanings": [
+      "to trade stocks"
+    ],
+    "note": "Drop the (coll.) label."
+  },
+  "成千上万": {
+    "meanings": [
+      "thousands upon thousands",
+      "countless"
+    ],
+    "note": "Simplify the literary gloss."
+  },
+  "持有": {
+    "meanings": [
+      "to hold",
+      "to possess"
+    ],
+    "note": "Remove the passport/views restriction."
+  },
+  "大伙儿": {
+    "meanings": [
+      "everyone"
+    ],
+    "note": "The raw entry only says 'erhua variant of 大伙'."
+  },
+  "兼职": {
+    "meanings": [
+      "part-time job",
+      "to hold a concurrent post"
+    ],
+    "note": "Lead with the everyday noun."
+  },
+  "巴不得": {
+    "meanings": [
+      "to be eager for",
+      "to wish"
+    ],
+    "note": "Drop the (coll.) label."
+  },
+  "成天": {
+    "meanings": [
+      "all day long"
+    ],
+    "note": "Drop the (coll.) label."
+  },
+  "崇尚": {
+    "meanings": [
+      "to uphold",
+      "to value",
+      "to advocate"
+    ],
+    "note": "Repair the typo in the raw gloss."
+  },
+  "瞅": {
+    "meanings": [
+      "to look at"
+    ],
+    "note": "Drop the dialect label."
+  },
+  "纯朴": {
+    "meanings": [
+      "honest",
+      "simple",
+      "unsophisticated"
+    ],
+    "note": "Drop the variant-of note."
+  },
+  "辞典": {
+    "meanings": [
+      "dictionary"
+    ],
+    "note": "Drop the variant-of note."
+  },
+  "打盹儿": {
+    "meanings": [
+      "to doze",
+      "to nap"
+    ],
+    "note": "The raw entry only says 'erhua variant of 打盹'."
+  },
+  "逮": {
+    "meanings": [
+      "to catch",
+      "to seize"
+    ],
+    "note": "Drop the (coll.) label."
+  },
+  "大夫": {
+    "meanings": [
+      "doctor",
+      "physician"
+    ],
+    "note": "HSK 4 is the medical sense; the imperial-official sense is historical."
+  },
+  "法": {
+    "meanings": [
+      "law",
+      "method",
+      "way"
+    ],
+    "note": "The dictionary led with France."
+  },
+  "好处": {
+    "meanings": [
+      "benefit",
+      "advantage"
+    ],
+    "note": "The dictionary led with a separate phrase sense."
+  },
+  "克": {
+    "meanings": [
+      "gram",
+      "to overcome",
+      "to be able to"
+    ],
+    "note": "HSK 4 uses 克 as a unit and as 'overcome'."
+  },
+  "表": {
+    "meanings": [
+      "form",
+      "table",
+      "watch",
+      "to show"
+    ],
+    "note": "Order the everyday noun senses before 'exterior surface'."
+  },
+  "并": {
+    "meanings": [
+      "and",
+      "also",
+      "furthermore"
+    ],
+    "note": "Keep the conjunction first; the verb 'merge' follows."
+  },
+  "粗": {
+    "meanings": [
+      "coarse",
+      "rough",
+      "thick"
+    ],
+    "note": "Keep the three HSK 4 adjective senses."
+  },
+  "困": {
+    "meanings": [
+      "sleepy",
+      "to trap",
+      "stranded"
+    ],
+    "note": "HSK 4 困 is primarily 'sleepy'."
+  },
+  "假": {
+    "meanings": [
+      "fake",
+      "false",
+      "artificial"
+    ],
+    "note": "Keep the HSK 4 adjective sense."
+  },
+  "期": {
+    "meanings": [
+      "period",
+      "term",
+      "phase"
+    ],
+    "note": "Add the everyday 'term' sense."
+  },
+  "鲜": {
+    "meanings": [
+      "fresh",
+      "bright (in colour)",
+      "delicious"
+    ],
+    "note": "Keep the food and colour senses."
+  },
+  "咸": {
+    "meanings": [
+      "salty"
+    ],
+    "note": "The dictionary led with the classical 'all' sense."
+  },
+  "证": {
+    "meanings": [
+      "certificate",
+      "proof",
+      "to prove"
+    ],
+    "note": "The dictionary led with 'to admonish'."
+  },
+  "准": {
+    "meanings": [
+      "accurate",
+      "standard",
+      "to allow"
+    ],
+    "note": "HSK 4 准 is 'accurate' before 'allow'."
+  },
+  "保": {
+    "meanings": [
+      "to protect",
+      "to guarantee",
+      "to keep"
+    ],
+    "note": "The dictionary led with Bulgaria."
+  },
+  "冲": {
+    "meanings": [
+      "to rush",
+      "to dash",
+      "to rinse"
+    ],
+    "note": "Keep the everyday motion senses."
+  },
+  "丑": {
+    "meanings": [
+      "ugly",
+      "clown"
+    ],
+    "note": "HSK 5 丑 is 'ugly'."
+  },
+  "伙": {
+    "meanings": [
+      "companion",
+      "partner",
+      "group"
+    ],
+    "note": "The dictionary led with a truncated abbreviation."
+  },
+  "老板": {
+    "meanings": [
+      "boss",
+      "owner"
+    ],
+    "note": "The dictionary led with a cookware brand."
+  },
+  "录": {
+    "meanings": [
+      "to record",
+      "to copy"
+    ],
+    "note": "HSK 5 录 is 'record', not 'carve wood'."
+  },
+  "齐": {
+    "meanings": [
+      "neat",
+      "even",
+      "together",
+      "to arrange"
+    ],
+    "note": "The dictionary led with historical state names."
+  },
+  "闲": {
+    "meanings": [
+      "idle",
+      "free time",
+      "leisure"
+    ],
+    "note": "The dictionary led with 'enclosure'."
+  },
+  "雨水": {
+    "meanings": [
+      "rainwater",
+      "rainfall"
+    ],
+    "note": "The solar-term name is secondary."
+  },
+  "愿": {
+    "meanings": [
+      "to wish",
+      "to be willing",
+      "willing"
+    ],
+    "note": "The dictionary led with 'honest'."
+  },
+  "将军": {
+    "meanings": [
+      "general",
+      "to checkmate"
+    ],
+    "note": "The dictionary led with a place-name note."
+  },
+  "结实": {
+    "meanings": [
+      "sturdy",
+      "durable",
+      "strong"
+    ],
+    "note": "HSK 6 jiē shi is 'sturdy', not 'bear fruit'."
+  },
+  "井": {
+    "meanings": [
+      "well"
+    ],
+    "note": "The constellation name is irrelevant here."
+  },
+  "局": {
+    "meanings": [
+      "bureau",
+      "office",
+      "situation"
+    ],
+    "note": "HSK 6 局 is an office or situation."
+  },
+  "啦": {
+    "meanings": [
+      "modal particle (excitement, urging, or obviousness)",
+      "sound of singing"
+    ],
+    "note": "Lead with the particle."
+  },
+  "嘛": {
+    "meanings": [
+      "modal particle (obviousness or urging)"
+    ],
+    "note": "Drop the Taiwan slang reading."
+  },
+  "密": {
+    "meanings": [
+      "secret",
+      "dense",
+      "close"
+    ],
+    "note": "The dictionary led with an ancient state."
+  },
+  "面子": {
+    "meanings": [
+      "face",
+      "reputation",
+      "outer surface"
+    ],
+    "note": "HSK 6 面子 is social face."
+  },
+  "塞": {
+    "meanings": [
+      "to stuff",
+      "to squeeze in",
+      "stopper"
+    ],
+    "note": "The dictionary led with Serbia."
+  },
+  "台风": {
+    "meanings": [
+      "typhoon"
+    ],
+    "note": "The 'stage presence' sense is a different word in practice."
+  },
+  "望": {
+    "meanings": [
+      "to hope",
+      "to look at",
+      "full moon"
+    ],
+    "note": "Lead with the verb."
+  },
+  "野": {
+    "meanings": [
+      "wild",
+      "field",
+      "rude"
+    ],
+    "note": "Drop the erroneous-variant note."
+  },
+  "布": {
+    "meanings": [
+      "cloth",
+      "to announce",
+      "to spread"
+    ],
+    "note": "HSK 6 布 is cloth first."
+  },
+  "编制": {
+    "meanings": [
+      "to compile",
+      "to weave",
+      "establishment",
+      "staffing"
+    ],
+    "note": "Keep the planning and staffing senses."
+  },
+  "裁缝": {
+    "meanings": [
+      "tailor"
+    ],
+    "note": "The noun is the HSK word; the verb definition is secondary."
+  },
+  "痴呆": {
+    "meanings": [
+      "dementia",
+      "foolish",
+      "imbecility"
+    ],
+    "note": "Use the modern medical sense first."
+  },
+  "分量": {
+    "meanings": [
+      "weight",
+      "importance"
+    ],
+    "note": "The vector-component sense is technical."
+  },
+  "复合": {
+    "meanings": [
+      "compound",
+      "composite",
+      "to recombine"
+    ],
+    "note": "The reconciliation sense is narrow."
+  },
+  "复苏": {
+    "meanings": [
+      "to recover",
+      "to revive",
+      "recovery"
+    ],
+    "note": "Keep health and economic recovery."
+  },
+  "港": {
+    "meanings": [
+      "port",
+      "harbour",
+      "Hong Kong"
+    ],
+    "note": "The abbreviation label is not a gloss."
+  },
+  "海湾": {
+    "meanings": [
+      "bay",
+      "gulf"
+    ],
+    "note": "Drop the Persian Gulf restriction."
+  },
+  "核": {
+    "meanings": [
+      "nuclear",
+      "core",
+      "pit"
+    ],
+    "note": "HSK 7-9 核 is 'nuclear/core' before fruit pit."
+  },
+  "糊": {
+    "meanings": [
+      "paste",
+      "to stick",
+      "muddled"
+    ],
+    "note": "Keep the concrete senses."
+  },
+  "麻": {
+    "meanings": [
+      "hemp",
+      "numb",
+      "flax"
+    ],
+    "note": "Keep the plant and numbness senses."
+  },
+  "美德": {
+    "meanings": [
+      "virtue",
+      "moral excellence"
+    ],
+    "note": "The dictionary read it as USA + Germany."
+  },
+  "蒙": {
+    "meanings": [
+      "to deceive",
+      "to guess",
+      "to cover"
+    ],
+    "note": "Keep the everyday senses."
+  },
+  "末日": {
+    "meanings": [
+      "doomsday",
+      "end",
+      "last day"
+    ],
+    "note": "The Christian-eschatology label is too narrow."
+  },
+  "拟": {
+    "meanings": [
+      "to draft",
+      "to plan",
+      "to imitate"
+    ],
+    "note": "The dictionary led with 'doubtful'."
+  },
+  "颇": {
+    "meanings": [
+      "quite",
+      "rather",
+      "considerably"
+    ],
+    "note": "Drop the Taiwan pronunciation note."
+  },
+  "启蒙": {
+    "meanings": [
+      "to enlighten",
+      "to initiate",
+      "enlightenment"
+    ],
+    "note": "Broaden beyond children."
+  },
+  "太平": {
+    "meanings": [
+      "peace and tranquillity",
+      "peaceful"
+    ],
+    "note": "The dictionary only gave 'place name'."
+  },
+  "坛": {
+    "meanings": [
+      "altar",
+      "forum",
+      "earthen jar"
+    ],
+    "note": "Keep the three common senses."
+  },
+  "托": {
+    "meanings": [
+      "to entrust",
+      "to support",
+      "pretext"
+    ],
+    "note": "The noun 'prop' is secondary."
+  },
+  "挽": {
+    "meanings": [
+      "to pull",
+      "to roll up (sleeves)",
+      "to lament"
+    ],
+    "note": "Keep the everyday senses."
+  },
+  "席": {
+    "meanings": [
+      "seat",
+      "banquet",
+      "mat"
+    ],
+    "note": "HSK 7-9 席 is a seat or banquet."
+  },
+  "小康": {
+    "meanings": [
+      "comfortably off",
+      "moderately prosperous"
+    ],
+    "note": "Simplify the Confucian essay."
+  },
+  "凶": {
+    "meanings": [
+      "fierce",
+      "ominous",
+      "terrible"
+    ],
+    "note": "Keep the adjective senses."
+  },
+  "熏": {
+    "meanings": [
+      "to smoke",
+      "to fumigate",
+      "to cure (meat)"
+    ],
+    "note": "Keep the food-preservation sense."
+  },
+  "愈": {
+    "meanings": [
+      "to heal",
+      "more",
+      "the more (愈…愈…)"
+    ],
+    "note": "Keep the verb and the comparative."
+  },
+  "闸": {
+    "meanings": [
+      "sluice gate",
+      "brake",
+      "switch"
+    ],
+    "note": "The HSK word covers gate and brake."
+  },
+  "榨": {
+    "meanings": [
+      "to squeeze",
+      "to extract",
+      "to press"
+    ],
+    "note": "Keep the juice/oil senses."
+  },
+  "沾": {
+    "meanings": [
+      "to touch",
+      "to be stained",
+      "to moisten"
+    ],
+    "note": "Add the common contact sense."
+  },
+  "征": {
+    "meanings": [
+      "to levy",
+      "expedition",
+      "evidence",
+      "journey"
+    ],
+    "note": "Keep the administrative and journey senses."
+  },
+  "致": {
+    "meanings": [
+      "to cause",
+      "to send (greetings)",
+      "fine",
+      "delicate"
+    ],
+    "note": "Lead with the verb; the bound-form label is grammar jargon."
+  },
+  "中庸": {
+    "meanings": [
+      "the golden mean",
+      "moderation"
+    ],
+    "note": "The book title is one sense, not the meaning."
+  },
+  "钟": {
+    "meanings": [
+      "clock",
+      "bell",
+      "cup"
+    ],
+    "note": "The dictionary led with 'handleless cup'."
+  },
+  "注": {
+    "meanings": [
+      "to inject",
+      "to pour",
+      "note",
+      "annotation"
+    ],
+    "note": "Keep the verb and the annotation sense."
+  },
+  "筑": {
+    "meanings": [
+      "to build"
+    ],
+    "note": "The Guiyang abbreviation is irrelevant."
+  },
+  "马后炮": {
+    "meanings": [
+      "hindsight",
+      "belated advice",
+      "lit. firing after the horse"
+    ],
+    "note": "The literal gloss alone does not explain the idiom."
+  },
+  "大": {
+    "meanings": [
+      "big",
+      "large",
+      "old (of age)",
+      "great"
+    ],
+    "note": "Remove the dialect 'father/uncle' readings that follow the adjective."
+  },
+  "的": {
+    "meanings": [
+      "possessive particle",
+      "of",
+      "nominalising particle"
+    ],
+    "note": "Drop the unrelated 'taxi' abbreviation."
+  },
+  "二": {
+    "meanings": [
+      "two",
+      "second"
+    ],
+    "note": "Drop the Beijing-dialect insult."
+  },
+  "了": {
+    "meanings": [
+      "completed action marker",
+      "change-of-state particle",
+      "to finish"
+    ],
+    "note": "Drop the variant-of-瞭 readings and keep the two HSK functions."
+  },
+  "猫": {
+    "meanings": [
+      "cat"
+    ],
+    "note": "Drop the dialect verb 'to hide'."
+  },
+  "水": {
+    "meanings": [
+      "water",
+      "river",
+      "liquid"
+    ],
+    "note": "Drop the laundry classifier."
+  },
+  "听": {
+    "meanings": [
+      "to listen",
+      "to hear",
+      "to obey"
+    ],
+    "note": "Drop the can classifier."
+  },
+  "错": {
+    "meanings": [
+      "wrong",
+      "mistake",
+      "to miss"
+    ],
+    "note": "Drop the metal-inlay sense."
+  },
+  "画": {
+    "meanings": [
+      "to draw",
+      "picture",
+      "stroke"
+    ],
+    "note": "Drop the variant-of-划 note."
+  },
+  "鸟": {
+    "meanings": [
+      "bird"
+    ],
+    "note": "Drop the dialect 'pay attention' sense."
+  },
+  "拿": {
+    "meanings": [
+      "to take",
+      "to hold",
+      "to seize"
+    ],
+    "note": "Drop the 把-usage note."
+  },
+  "卡": {
+    "meanings": [
+      "card",
+      "to be stuck",
+      "to check"
+    ],
+    "note": "Drop the calorie abbreviation."
+  },
+  "老": {
+    "meanings": [
+      "old",
+      "experienced",
+      "always"
+    ],
+    "note": "Drop the surname-prefix essay."
+  },
+  "牛": {
+    "meanings": [
+      "cow",
+      "ox",
+      "beef",
+      "awesome (colloquial)"
+    ],
+    "note": "Drop the newton abbreviation."
+  },
+  "起": {
+    "meanings": [
+      "to rise",
+      "to get up",
+      "to start",
+      "from"
+    ],
+    "note": "Keep the verb and preposition; drop the rare classifiers."
+  },
+  "挺": {
+    "meanings": [
+      "quite",
+      "very",
+      "to straighten"
+    ],
+    "note": "Drop the machine-gun classifier."
+  },
+  "一块儿": {
+    "meanings": [
+      "together",
+      "a piece"
+    ],
+    "note": "The raw entry only says 'erhua variant of 一块'."
+  },
+  "咱们": {
+    "meanings": [
+      "we",
+      "us (inclusive)"
+    ],
+    "note": "Drop the dialect readings."
+  },
+  "只有": {
+    "meanings": [
+      "only if",
+      "only when"
+    ],
+    "note": "Replace the long grammar note with the pattern's meaning."
+  },
+  "总": {
+    "meanings": [
+      "always",
+      "total",
+      "chief"
+    ],
+    "note": "Drop the abbreviation note."
+  },
+  "感冒": {
+    "meanings": [
+      "to catch a cold",
+      "cold"
+    ],
+    "note": "Drop the unrelated colloquial sense."
+  },
+  "海": {
+    "meanings": [
+      "sea",
+      "ocean"
+    ],
+    "note": "Drop the dialect 'numerous' sense."
+  },
+  "脚": {
+    "meanings": [
+      "foot",
+      "base"
+    ],
+    "note": "Drop the kick classifier."
+  },
+  "门": {
+    "meanings": [
+      "door",
+      "gate",
+      "classifier for courses and subjects"
+    ],
+    "note": "Drop the large-gun classifier."
+  },
+  "位": {
+    "meanings": [
+      "position",
+      "seat",
+      "classifier for people (polite)"
+    ],
+    "note": "Drop the binary-bit classifier."
+  },
+  "发": {
+    "meanings": [
+      "to send",
+      "to issue",
+      "to happen"
+    ],
+    "note": "Drop the gunshot classifier."
+  },
+  "记": {
+    "meanings": [
+      "to remember",
+      "to record"
+    ],
+    "note": "Drop the blow classifier."
+  },
+  "刻": {
+    "meanings": [
+      "quarter (of an hour)",
+      "to carve",
+      "to engrave"
+    ],
+    "note": "Keep the time and carving senses."
+  }
+}

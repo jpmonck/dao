@@ -1,30 +1,147 @@
-# Mandarin learning app
+# Dao · 道
 
-*Automatically synced with your [v0.app](https://v0.app) deployments*
+A Mandarin learning app that goes from the first tone to HSK 7–9. Not a chat
+wrapper: the content, the drills and the plan are all built on one corpus, and
+every Chinese prompt comes from that corpus rather than from a language model.
 
-[![Deployed on Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-black?style=for-the-badge&logo=vercel)](https://vercel.com/imaginetech/v0-mandarin-learning-app)
-[![Built with v0](https://img.shields.io/badge/Built%20with-v0.app-black?style=for-the-badge)](https://v0.app/chat/hUCnLIxHZ0N)
+## What is shipped
 
-## Overview
+**Content.** 175 units across HSK 1, 2, 3, 4, 5, 6 and 7–9, with 10,940 words
+(pinyin, tone numbers, English senses, frequency, character breakdown), 3,088
+characters and 593 official grammar points with their example sentences.
 
-This repository will stay in sync with your deployed chats on [v0.app](https://v0.app).
-Any changes you make to your deployed app will be automatically pushed to this repository from [v0.app](https://v0.app).
+**Lessons.** A scripted, Pimsleur-shaped lesson per unit: listen, respond into a
+pause, recall at graduated intervals. Review scheduling is FSRS. Each unit also
+has a two-voice dialogue written under that unit's cumulative vocabulary, so it
+is comprehensible input rather than decoration.
 
-## Deployment
+**Drills.**
 
-Your project is live at:
+- Tone minimal pairs (HVPT): 960 buckets / 2,396 items. One-syllable contrasts
+  (wǎn vs wán) and two-syllable tone sequences (老师 vs 老实), with 3–3 sandhi
+  applied to the labels so they match what is spoken.
+- Grammar: cloze, sentence ordering (clause or word tiles), and translation,
+  all quoting official example sentences. Distractors are official spans from
+  the same band.
+- Listening: hear a real dialogue line and choose its meaning, or read the
+  meaning and choose the Chinese. Same-band, length-matched distractors.
+- Placement: a seeded ladder from HSK 1 up to two bands above the learner's
+  guess; a band is only recommended with ≥70% demonstrated accuracy.
 
-**[https://vercel.com/imaginetech/v0-mandarin-learning-app](https://vercel.com/imaginetech/v0-mandarin-learning-app)**
+**Speaking.**
 
-## Build your app
+- Two-voice dialogue reader with speed control, shadowing (line hidden while you
+  repeat it) and role-play (take A or B; your lines are cued with a pause).
+- Scripted tutor sessions with distinct registers, scaffolding and a memory of
+  your attempts in this browser.
+- Browser pitch studio: microphone → F0 contour → semitone normalization → DTW
+  against tone templates, with a coach that names the geometric defect.
 
-Continue building your app on:
+**Browsing.** Every one of the 10,940 words is browsable by band at
+`/vocabulary`, with search across hanzi, marked pinyin, numeric pinyin and
+English, and every word has a page with character breakdown, an official
+example and links into the drills. All 593 grammar points are browsable at
+`/grammar` with search across Chinese and English, the official pattern and
+every example sentence; each point links to the units that teach it.
+`/progress` shows the evidence this browser has collected — placement, per-tone
+accuracy, drill and review totals, completed units and recent answers — without
+an account.
 
-**[https://v0.app/chat/hUCnLIxHZ0N](https://v0.app/chat/hUCnLIxHZ0N)**
+**Planning.** A rule-based planner turns due reviews, tone weaknesses, the next
+unit and your available minutes into a small plan where every block says why it
+is there. `/plan` renders it without an account, reading placement, completed units,
+local drill evidence and the browser's FSRS due count. Signed-in learners get account-backed due
+counts and cross-device sync instead.
 
-## How It Works
+## Quick start
 
-1. Create and modify your project using [v0.app](https://v0.app)
-2. Deploy your chats from the v0 interface
-3. Changes are automatically pushed to this repository
-4. Vercel deploys the latest version from this repository
+```bash
+pnpm install
+cp .env.example .env.local   # fill in Supabase; Azure is optional
+pnpm dev
+```
+
+No account is needed to use `/hsk`, `/plan`, `/review`, `/drills`, `/pronounce`,
+`/placement`, `/vocabulary`, `/grammar` or `/progress`. Review runs FSRS in this browser and
+seeds its queue from your placement band; signing in adds cross-device sync. The
+dashboard still uses Supabase, so without it `/dashboard` asks you to sign in
+while the public content keeps working.
+
+Content is already generated into `content/generated/`. To rebuild it from the
+vendor sources:
+
+```bash
+pnpm content:build
+pnpm content:verify
+pnpm content:dialogues
+```
+
+## Verification
+
+```bash
+pnpm typecheck          # tsc --noEmit
+pnpm test               # 165 node:test cases
+pnpm content:verify     # spine integrity, pinyin/tone gates, provenance
+pnpm content:dialogues  # zero unintroduced words, A/B parity, syllable counts
+pnpm build              # production build
+```
+
+`pnpm verify` runs all of the above in order. Tests cover the pure engines:
+FSRS, the planner, tone-pair generation, grammar exercise generation and
+grading, listening generation, the local evidence log, tutor sessions, tone
+scoring, the pronunciation coach, placement, and content verification.
+
+## Layout
+
+```
+app/                 Next.js App Router routes
+  api/               public content + drill + review + pronunciation routes
+  hsk/               spine browser and unit pages (lesson, dialogue)
+  grammar/           public grammar reference, all 593 official points
+  drills/            tone, grammar, listening
+  pronounce/         pitch studio
+  tutors/            tutor catalogue and scripted sessions
+  placement/         placement test
+components/          UI; client components import types only, never node:fs
+content/
+  vendor/            HSK lists, grammar, CEDICT-derived data (provenance kept)
+  generated/         compiled pack the app reads
+  dialogues/         authored dialogues, one file per band
+lib/
+  content/           loaders and the dialogue reader's data model
+  grammar/           display-only title normalisation for official points
+  drills/            pure drill engines (server) + browser-safe halves
+  planner/           rule-based daily plan
+  tutors/            session composer, grading, local memory
+  pronunciation/     pitch math, DTW, coach
+  placement/         ladder test and local result store
+scripts/             content build/verify, audio budget, DB sync
+docs/                API contracts, master plan, guides
+  research/          what the SLA evidence says, and what it does not
+```
+
+The design rationale behind the lesson format, drill design and spacing is in
+[`docs/research/SLA_FOUNDATIONS.md`](docs/research/SLA_FOUNDATIONS.md): named
+studies, effect sizes, the 28 design implications we actually follow, and the
+claims we refuse to make.
+
+## Audio
+
+Narration is generated from the lesson scripts rather than recorded per request.
+`pnpm audio:report` reports the budget without network access: 9,722 clips,
+about 62 minutes of runtime, 47,371 unique characters — roughly $0.76 one-time
+at $16/1M characters. The app currently speaks through the browser's installed
+Mandarin voice when no pre-generated audio is present.
+
+## Honest limits
+
+- Automatic pitch scoring is a screening signal, not a human accent rating.
+  Thresholds are provisional and have not been calibrated against raters.
+- Placement writes nothing to the account and does not seed review cards; the
+  result lives in this browser.
+- Listening and tone drills use the browser's speech synthesis. With no Mandarin
+  voice installed, audio drills say so and stay text-only.
+- HSK band names describe the vocabulary and grammar a unit uses. They are not
+  an official HSK score.
+- Some grammar explanations are marked `auto-drafted` and have not been
+  reviewed by a teacher; the UI says so on every such item.

@@ -32,11 +32,6 @@ export default function LoginPage() {
       const { error } = await supabase.auth.signInWithPassword({
         email,
         password,
-        options: {
-          emailRedirectTo:
-            process.env.NEXT_PUBLIC_DEV_SUPABASE_REDIRECT_URL ||
-            `${window.location.origin}/dashboard`,
-        },
       });
       if (error) throw error;
       router.push("/dashboard");
@@ -102,6 +97,13 @@ export default function LoginPage() {
             </form>
           </CardContent>
         </Card>
+        <p className="mt-4 text-center text-sm leading-relaxed text-slate-600">
+          Or{" "}
+          <Link href="/plan" className="text-blue-600 underline underline-offset-4">
+            continue without an account
+          </Link>
+          . The drills and daily plan keep their evidence in this browser.
+        </p>
       </div>
     </div>
   );

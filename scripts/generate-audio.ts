@@ -1,0 +1,493 @@
+#!/usr/bin/env node
+/**
+ * Static audio pre-generation.
+ *
+ *   pnpm audio:generate [--band N] [--unit hsk1-u001] [--limit N]
+ *                       [--dry-run] [--concurrency 4] [--force]
+ *
+ * The lesson builder is the source of truth: this script only reads
+ * `getLessonScript(unitId)`, collects segments that carry both `speak.text`
+ * and an `audioKey`, and writes one file per unique (lang, text) pair to
+ * `public/audio/<lang>/<sha1>.mp3`.
+ *
+ * Generation is one-time and content-addressed, so re-running is cheap and
+ * idempotent. The manifest at `content/generated/audio-manifest.json` maps
+ * every lesson `audioKey` back to its file so the runtime never has to guess.
+ */
+
+import fs from "node:fs";
+import path from "node:path";
+
+import type { HskBand } from "@/content/schema";
+import { HSK_BANDS } from "@/content/schema";
+import { getLessonScript, getUnits } from "@/lib/content/load";
+import {
+  COST_PER_MILLION_CHARS,
+  estimateCostUsd,
+  pickProvider,
+  slugFor,
+  voiceFor,
+  type TtsProvider,
+  type VoiceRole,
+} from "@/lib/audio/tts";
+import type { LessonScript } from "@/lib/audio/types";
+
+const ROOT = process.cwd();
+const AUDIO_DIR = path.join(ROOT, "public", "audio");
+const MANIFEST_PATH = path.join(ROOT, "content", "generated", "audio-manifest.json");
+const MAX_ATTEMPTS = 3;
+const PROGRESS_EVERY = 25;
+
+type Lang = "zh" | "en";
+
+interface Options {
+  band?: HskBand;
+  unit?: string;
+  limit?: number;
+  dryRun: boolean;
+  concurrency: number;
+  force: boolean;
+  help: boolean;
+}
+
+interface PlanItem {
+  /** `zh/<sha1>.mp3` — also the object-storage key. */
+  slug: string;
+  lang: Lang;
+  text: string;
+  voice: string;
+  rate?: number;
+  /** Every lesson key that resolves to this file. */
+  audioKeys: Set<string>;
+}
+
+interface ManifestEntry {
+  lang: Lang;
+  text: string;
+  file: string;
+  bytes: number;
+  voice: string;
+}
+
+interface AudioManifest {
+  generatedAt: string;
+  provider: string;
+  entries: Record<string, ManifestEntry>;
+}
+
+// ---------------------------------------------------------------------------
+// CLI
+// ---------------------------------------------------------------------------
+
+const HELP = `Static audio pre-generation
+
+Usage:
+  pnpm audio:generate [options]
+
+Options:
+  --band N            Only units in one HSK band (1-7)
+  --unit ID           Only one unit, e.g. hsk1-u001
+  --limit N           Cap the number of unique audio files to process
+  --dry-run           Report files/characters/cost; no network, no writes
+  --concurrency N     Parallel synthesis jobs (default 4)
+  --force             Re-synthesise files that already exist
+  -h, --help          Show this help
+
+Environment:
+  AZURE_SPEECH_KEY + AZURE_SPEECH_REGION  (preferred)
+  ELEVENLABS_API_KEY                      (fallback; optional ELEVENLABS_VOICE_ID)
+`;
+
+function parseInteger(flag: string, raw: string): number {
+  const value = Number(raw);
+  if (!Number.isInteger(value) || value <= 0) {
+    throw new Error(`${flag} must be a positive integer, got "${raw}".`);
+  }
+  return value;
+}
+
+function parseArgs(argv: string[]): Options {
+  const options: Options = {
+    dryRun: false,
+    concurrency: 4,
+    force: false,
+    help: false,
+  };
+
+  const args = [...argv];
+
+  while (args.length > 0) {
+    const token = args.shift()!;
+    const eq = token.indexOf("=");
+    const flag = eq === -1 ? token : token.slice(0, eq);
+    const inline = eq === -1 ? undefined : token.slice(eq + 1);
+
+    const takeValue = (): string => {
+      if (inline !== undefined) return inline;
+      const next = args.shift();
+      if (next === undefined) throw new Error(`${flag} requires a value.`);
+      return next;
+    };
+
+    switch (flag) {
+      case "--band": {
+        const raw = takeValue();
+        const band = Number(raw);
+        if (!(HSK_BANDS as readonly number[]).includes(band)) {
+          throw new Error(`--band must be one of ${HSK_BANDS.join(", ")}, got "${raw}".`);
+        }
+        options.band = band as HskBand;
+        break;
+      }
+      case "--unit":
+        options.unit = takeValue();
+        break;
+      case "--limit":
+        options.limit = parseInteger("--limit", takeValue());
+        break;
+      case "--concurrency":
+        options.concurrency = parseInteger("--concurrency", takeValue());
+        break;
+      case "--dry-run":
+        options.dryRun = true;
+        break;
+      case "--force":
+        options.force = true;
+        break;
+      case "-h":
+      case "--help":
+        options.help = true;
+        break;
+      default:
+        throw new Error(`Unknown option "${token}". Use --help for usage.`);
+    }
+  }
+
+  return options;
+}
+
+/** Best-effort: scripts do not get Next's automatic .env loading. */
+function loadDotEnv(): void {
+  for (const name of [".env.local", ".env"]) {
+    const file = path.join(ROOT, name);
+    if (!fs.existsSync(file)) continue;
+    try {
+      process.loadEnvFile(file);
+      return;
+    } catch {
+      // Older Node or a malformed file: fall back to the ambient environment.
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Planning
+// ---------------------------------------------------------------------------
+
+function collectItems(scripts: LessonScript[]): PlanItem[] {
+  const bySlug = new Map<string, PlanItem>();
+
+  for (const script of scripts) {
+    for (const segment of script.segments) {
+      const speak = segment.speak;
+      if (!speak?.text || !segment.audioKey) continue;
+
+      const lang: Lang = speak.lang ?? "zh";
+      const slug = slugFor(speak.text, lang);
+      const existing = bySlug.get(slug);
+
+      if (existing) {
+        existing.audioKeys.add(segment.audioKey);
+        continue;
+      }
+
+      const role: VoiceRole = speak.role ?? segment.speaker;
+      bySlug.set(slug, {
+        slug,
+        lang,
+        text: speak.text,
+        voice: voiceFor(role, lang),
+        rate: speak.rate,
+        audioKeys: new Set([segment.audioKey]),
+      });
+    }
+  }
+
+  return Array.from(bySlug.values());
+}
+
+function absolutePathFor(slug: string): string {
+  return path.join(AUDIO_DIR, slug);
+}
+
+function urlPathFor(slug: string): string {
+  return `/audio/${slug}`;
+}
+
+function characterCount(items: PlanItem[]): number {
+  let total = 0;
+  for (const item of items) total += Array.from(item.text).length;
+  return total;
+}
+
+// ---------------------------------------------------------------------------
+// Manifest
+// ---------------------------------------------------------------------------
+
+function readManifest(): AudioManifest {
+  try {
+    const raw = JSON.parse(fs.readFileSync(MANIFEST_PATH, "utf8")) as Partial<AudioManifest>;
+    if (raw && typeof raw === "object" && raw.entries && typeof raw.entries === "object") {
+      return {
+        generatedAt: typeof raw.generatedAt === "string" ? raw.generatedAt : "",
+        provider: typeof raw.provider === "string" ? raw.provider : "unknown",
+        entries: raw.entries,
+      };
+    }
+  } catch {
+    // Missing or corrupt manifest: start from an empty one, never clobber data
+    // we cannot read (we simply cannot merge it).
+  }
+  return { generatedAt: "", provider: "unknown", entries: {} };
+}
+
+function writeManifest(manifest: AudioManifest): void {
+  fs.mkdirSync(path.dirname(MANIFEST_PATH), { recursive: true });
+  fs.writeFileSync(MANIFEST_PATH, `${JSON.stringify(manifest, null, 2)}\n`, "utf8");
+}
+
+// ---------------------------------------------------------------------------
+// Generation
+// ---------------------------------------------------------------------------
+
+function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function errorMessage(error: unknown): string {
+  return error instanceof Error ? error.message : String(error);
+}
+
+async function synthesizeWithRetry(
+  provider: TtsProvider,
+  item: PlanItem,
+): Promise<Uint8Array> {
+  let lastError: unknown;
+
+  for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt += 1) {
+    try {
+      const result = await provider.synthesize({
+        text: item.text,
+        lang: item.lang,
+        voice: item.voice,
+        rate: item.rate,
+        format: "mp3",
+      });
+      return result.audio;
+    } catch (error) {
+      lastError = error;
+      if (attempt < MAX_ATTEMPTS) {
+        // 500ms, 1s — small enough for a rate-limit hiccup, short enough to
+        // keep a 1,000-file job moving.
+        await sleep(500 * 2 ** (attempt - 1));
+      }
+    }
+  }
+
+  throw lastError;
+}
+
+async function runPool<T>(
+  items: readonly T[],
+  concurrency: number,
+  worker: (item: T) => Promise<void>,
+): Promise<void> {
+  if (items.length === 0) return;
+  let cursor = 0;
+  const width = Math.max(1, Math.min(concurrency, items.length));
+
+  const runners = Array.from({ length: width }, async () => {
+    while (true) {
+      const index = cursor;
+      cursor += 1;
+      if (index >= items.length) return;
+      await worker(items[index]);
+    }
+  });
+
+  await Promise.all(runners);
+}
+
+function formatSeconds(ms: number): string {
+  return `${(ms / 1000).toFixed(1)}s`;
+}
+
+function formatMoney(value: number): string {
+  return `$${value.toFixed(4)}`;
+}
+
+function formatNumber(value: number): string {
+  return value.toLocaleString("en-US");
+}
+
+// ---------------------------------------------------------------------------
+// Main
+// ---------------------------------------------------------------------------
+
+async function main(): Promise<void> {
+  loadDotEnv();
+
+  const options = parseArgs(process.argv.slice(2));
+
+  if (options.help) {
+    console.log(HELP);
+    return;
+  }
+
+  let units = getUnits(options.band);
+  if (options.unit) units = units.filter((unit) => unit.id === options.unit);
+
+  if (units.length === 0) {
+    const scope = options.unit
+      ? `unit "${options.unit}"${options.band ? ` in band ${options.band}` : ""}`
+      : options.band
+        ? `band ${options.band}`
+        : "the spine";
+    console.error(`No units found for ${scope}.`);
+    process.exitCode = 1;
+    return;
+  }
+
+  const scripts: LessonScript[] = [];
+  for (const unit of units) {
+    const built = getLessonScript(unit.id);
+    if (built) scripts.push(built.script);
+  }
+
+  let items = collectItems(scripts);
+  const allCount = items.length;
+  if (options.limit !== undefined) items = items.slice(0, options.limit);
+
+  console.log("Audio pre-generation");
+  console.log(`  units:           ${units.length}/${getUnits(options.band).length}`);
+  if (options.unit) console.log(`  unit filter:     ${options.unit}`);
+  console.log(
+    `  unique files:    ${formatNumber(items.length)}` +
+      (options.limit !== undefined ? ` (of ${formatNumber(allCount)}, --limit ${options.limit})` : ""),
+  );
+
+  if (items.length === 0) {
+    console.log("  nothing to do: no segments with both speak.text and audioKey.");
+    return;
+  }
+
+  const totalChars = characterCount(items);
+  const estimatedCost = estimateCostUsd(totalChars);
+  const missing = items.filter((item) => options.force || !fs.existsSync(absolutePathFor(item.slug)));
+
+  console.log(`  missing files:   ${formatNumber(missing.length)}`);
+  console.log(`  characters:      ${formatNumber(totalChars)} (unique)`);
+  console.log(
+    `  estimated cost:  ${formatMoney(estimatedCost)} at $${COST_PER_MILLION_CHARS}/1M characters`,
+  );
+
+  const provider = pickProvider();
+  const configured = provider.name !== "none";
+  console.log(`  provider:        ${configured ? provider.name : "none (not configured)"}`);
+
+  if (options.dryRun) {
+    console.log("");
+    console.log("Dry run: nothing was written and no API calls were made.");
+    if (!configured) {
+      console.log(
+        "No TTS provider configured. Set AZURE_SPEECH_KEY + AZURE_SPEECH_REGION " +
+          "(preferred) or ELEVENLABS_API_KEY, then run without --dry-run.",
+      );
+    }
+    return;
+  }
+
+  if (!configured && missing.length > 0) {
+    console.error("");
+    console.error(
+      `No TTS provider configured but ${formatNumber(missing.length)} file(s) need synthesis.`,
+    );
+    console.error(
+      "Set AZURE_SPEECH_KEY + AZURE_SPEECH_REGION (preferred) or ELEVENLABS_API_KEY.",
+    );
+    console.error("To inspect the job without keys: pnpm audio:generate --dry-run");
+    process.exitCode = 1;
+    return;
+  }
+
+  const manifest = readManifest();
+  const started = Date.now();
+  let processed = 0;
+  let generated = 0;
+  let skipped = 0;
+  let failed = 0;
+
+  const recordProgress = (): void => {
+    if (processed % PROGRESS_EVERY !== 0) return;
+    console.log(
+      `  [${processed}/${items.length}] generated ${generated} · skipped ${skipped} · ` +
+        `failed ${failed} · ${formatSeconds(Date.now() - started)}`,
+    );
+  };
+
+  await runPool(items, options.concurrency, async (item) => {
+    const file = absolutePathFor(item.slug);
+    const exists = fs.existsSync(file);
+
+    try {
+      if (exists && !options.force) {
+        skipped += 1;
+      } else {
+        const audio = await synthesizeWithRetry(provider, item);
+        fs.mkdirSync(path.dirname(file), { recursive: true });
+        fs.writeFileSync(file, audio);
+        generated += 1;
+      }
+
+      const bytes = fs.statSync(file).size;
+      for (const audioKey of item.audioKeys) {
+        manifest.entries[audioKey] = {
+          lang: item.lang,
+          text: item.text,
+          file: urlPathFor(item.slug),
+          bytes,
+          voice: item.voice,
+        };
+      }
+    } catch (error) {
+      failed += 1;
+      console.error(`  FAILED ${item.slug} (${item.lang}): ${errorMessage(error)}`);
+      console.error(`         text: ${JSON.stringify(item.text.slice(0, 80))}`);
+    } finally {
+      processed += 1;
+      recordProgress();
+    }
+  });
+
+  manifest.generatedAt = new Date().toISOString();
+  manifest.provider = configured ? provider.name : manifest.provider;
+  writeManifest(manifest);
+
+  const manifestEntries = Object.keys(manifest.entries).length;
+  console.log("");
+  console.log(
+    `Done in ${formatSeconds(Date.now() - started)}: ` +
+      `generated ${generated}, skipped ${skipped}, failed ${failed}.`,
+  );
+  console.log(
+    `Manifest: ${path.relative(ROOT, MANIFEST_PATH)} ` +
+      `(${formatNumber(manifestEntries)} entries, provider ${manifest.provider})`,
+  );
+
+  if (failed > 0) process.exitCode = 1;
+}
+
+main().catch((error: unknown) => {
+  console.error(`audio:generate failed: ${errorMessage(error)}`);
+  process.exitCode = 1;
+});

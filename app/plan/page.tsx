@@ -1,0 +1,89 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+
+import { MainNav } from "@/components/layout/main-nav";
+import { GuestPlan } from "@/components/planner/GuestPlan";
+import type { TodayPlanUnit } from "@/components/planner/TodayPlan";
+import { HSK_BANDS, type HskBand } from "@/content/schema";
+import { getUnits } from "@/lib/content/load";
+
+export const metadata: Metadata = {
+  title: "Today | Dao",
+  description:
+    "A short daily plan built from your placement and practice evidence, with no account.",
+};
+
+export default function PlanPage() {
+  const nextUnitByBand: Record<number, TodayPlanUnit | null> = {};
+  const unitsByBand: Record<number, TodayPlanUnit[]> = {};
+  for (const band of HSK_BANDS) {
+    const units = getUnits(band).map((unit) => ({
+      id: unit.id,
+      title: unit.title,
+      targetMinutes: unit.targetMinutes,
+      band: unit.band as HskBand,
+    }));
+    unitsByBand[band] = units;
+    nextUnitByBand[band] = units[0] ?? null;
+  }
+
+  return (
+    <main className="min-h-screen bg-background text-foreground">
+      <MainNav />
+      <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
+        <header className="max-w-2xl space-y-2">
+          <p className="text-xs font-semibold uppercase tracking-wide text-primary">
+            Account-free
+          </p>
+          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Today</h1>
+          <p className="text-base leading-relaxed text-muted-foreground">
+            This plan reads your placement result and practice evidence from this
+            browser. It never asks for an account, and every block says why it is
+            there.
+          </p>
+        </header>
+
+        <section aria-labelledby="plan-heading" className="mt-8">
+          <h2 id="plan-heading" className="sr-only">
+            Today&apos;s plan
+          </h2>
+          <GuestPlan
+            dueCount={0}
+            completedUnitCount={0}
+            defaultBand={1}
+            nextUnitByBand={nextUnitByBand}
+            unitsByBand={unitsByBand}
+          />
+        </section>
+
+        <section className="mt-8 rounded-xl border border-dashed border-border p-4 text-sm text-muted-foreground">
+          <p>
+            Review is FSRS-scheduled in this browser, so due cards appear here
+            once you have started a queue.{" "}
+            <Link href="/review" className="font-medium text-primary underline underline-offset-4">
+              Open review
+            </Link>
+            . Everything — review, the next lesson, tone repair and speaking —
+            works from local evidence.{" "}
+            <Link href="/placement" className="font-medium text-primary underline underline-offset-4">
+              Take the placement ladder
+            </Link>{" "}
+            to aim the lesson at the right band.
+          </p>
+        </section>
+
+        <nav aria-label="Related pages" className="mt-6 flex flex-wrap gap-2 text-sm">
+          <Link href="/hsk" className="rounded-lg border border-border px-3 py-1.5 font-medium hover:bg-secondary">
+            Browse the spine
+          </Link>
+          <Link href="/drills" className="rounded-lg border border-border px-3 py-1.5 font-medium hover:bg-secondary">
+            All drills
+          </Link>
+          <Link href="/progress" className="rounded-lg border border-border px-3 py-1.5 font-medium hover:bg-secondary">
+            Your evidence
+          </Link>
+        </nav>
+      </div>
+    </main>
+  );
+}

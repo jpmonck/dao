@@ -1,0 +1,938 @@
+{
+  "band": 2,
+  "dialogues": [
+    {
+      "unitId": "hsk2-u001",
+      "title": "Rice or Baozi?",
+      "setting": "Two colleagues order a simple lunch at a small noodle restaurant.",
+      "turns": [
+        {
+          "speaker": "A",
+          "hanzi": "你好！你吃什么？",
+          "pinyin": "nǐ hǎo！ nǐ chī shén me？",
+          "en": "Hi! What are you having?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "我吃包子，你呢？",
+          "pinyin": "wǒ chī bāo zi， nǐ ne？",
+          "en": "Baozi. You?"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "我吃米饭。",
+          "pinyin": "wǒ chī mǐ fàn。",
+          "en": "I'll have rice."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "好。你喝茶吗？",
+          "pinyin": "hǎo。 nǐ hē chá ma？",
+          "en": "Okay. Tea?"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "不喝。请给我一杯水。",
+          "pinyin": "bù hē。 qǐng gěi wǒ yì bēi shuǐ。",
+          "en": "No. Some water, please."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "好，我帮你。",
+          "pinyin": "hǎo， wǒ bāng nǐ。",
+          "en": "Sure, I'll get it."
+        }
+      ],
+      "targetWords": [
+        "帮"
+      ],
+      "notes": "面 is not taught yet, so the order stays with 包子 and 米饭."
+    },
+    {
+      "unitId": "hsk2-u002",
+      "title": "Taxi to the Station",
+      "setting": "A passenger takes a taxi to the station and makes small talk.",
+      "turns": [
+        {
+          "speaker": "A",
+          "hanzi": "你好！请去车站。",
+          "pinyin": "nǐ hǎo！ qǐng qù chē zhàn。",
+          "en": "Hi! To the station, please."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "好。今天车站人多。",
+          "pinyin": "hǎo。 jīn tiān chē zhàn rén duō。",
+          "en": "Okay. The station is busy today."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "没关系。我不忙。",
+          "pinyin": "méi guān xi。 wǒ bù máng。",
+          "en": "That's fine. I'm not in a hurry."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "好，我们走吧。",
+          "pinyin": "hǎo， wǒ men zǒu ba。",
+          "en": "Okay, off we go."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "谢谢！",
+          "pinyin": "xiè xie！",
+          "en": "Thanks!"
+        }
+      ],
+      "targetWords": [
+        "车站"
+      ],
+      "notes": null
+    },
+    {
+      "unitId": "hsk2-u003",
+      "title": "Too Long, Two Hundred",
+      "setting": "A shopper bargains over a jacket that is the right size but too long.",
+      "turns": [
+        {
+          "speaker": "A",
+          "hanzi": "这件衣服多少钱？",
+          "pinyin": "zhè jiàn yī fu duō shao qián？",
+          "en": "How much is this jacket?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "三百块。",
+          "pinyin": "sān bǎi kuài。",
+          "en": "Three hundred."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "这件好，但太长。",
+          "pinyin": "zhè jiàn hǎo， dàn tài cháng。",
+          "en": "It's nice, but too long."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "那，两百块。",
+          "pinyin": "nà， liǎng bǎi kuài。",
+          "en": "Then two hundred."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "好，我买这件。",
+          "pinyin": "hǎo， wǒ mǎi zhè jiàn。",
+          "en": "Okay, I'll take it."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "好。",
+          "pinyin": "hǎo。",
+          "en": "Done."
+        }
+      ],
+      "targetWords": [
+        "但"
+      ],
+      "notes": "但 is the new connector; the price drops without any new vocabulary."
+    },
+    {
+      "unitId": "hsk2-u004",
+      "title": "Dinner at a Friend's Home",
+      "setting": "A visit to a friend's flat, where the friend's mother is cooking.",
+      "turns": [
+        {
+          "speaker": "A",
+          "hanzi": "你家真大！",
+          "pinyin": "nǐ jiā zhēn dà！",
+          "en": "Your home is really big!"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "谢谢！请坐。",
+          "pinyin": "xiè xie！ qǐng zuò。",
+          "en": "Thanks! Have a seat."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "你妈妈在家吗？",
+          "pinyin": "nǐ mā ma zài jiā ma？",
+          "en": "Is your mum home?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "在。她正在做饭。",
+          "pinyin": "zài。 tā zhèng zài zuò fàn。",
+          "en": "Yes. She's cooking."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "太好了！我最喜欢中国菜。",
+          "pinyin": "tài hǎo le！ wǒ zuì xǐ huan Zhōng guó cài。",
+          "en": "Great! I love Chinese food."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "好，我们等她。",
+          "pinyin": "hǎo， wǒ men děng tā。",
+          "en": "Okay, let's wait for her."
+        }
+      ],
+      "targetWords": [
+        "等"
+      ],
+      "notes": null
+    },
+    {
+      "unitId": "hsk2-u005",
+      "title": "Two Tickets to Beijing",
+      "setting": "A traveller buys two tickets to Beijing at the station counter.",
+      "turns": [
+        {
+          "speaker": "A",
+          "hanzi": "你好！我要去北京。",
+          "pinyin": "nǐ hǎo！ wǒ yào qù Běi jīng。",
+          "en": "Hi! I'm going to Beijing."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "好。你什么时候去？",
+          "pinyin": "hǎo。 nǐ shén me shí hou qù？",
+          "en": "Okay. When are you going?"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "明天上午。我跟我朋友一起去。",
+          "pinyin": "míng tiān shàng wǔ。 wǒ gēn wǒ péng you yì qǐ qù。",
+          "en": "Tomorrow morning. I'm going with a friend."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "好，两张，两百块。",
+          "pinyin": "hǎo， liǎng zhāng， liǎng bǎi kuài。",
+          "en": "Okay, two tickets, two hundred."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "好，给你钱。",
+          "pinyin": "hǎo， gěi nǐ qián。",
+          "en": "Here you go."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "谢谢！",
+          "pinyin": "xiè xie！",
+          "en": "Thanks!"
+        }
+      ],
+      "targetWords": [
+        "跟"
+      ],
+      "notes": "票 is not in this unit yet; the counter says 两张, and 跟 joins the two travellers."
+    },
+    {
+      "unitId": "hsk2-u006",
+      "title": "Black Tea or Milk?",
+      "setting": "A simple lunch order where the drink choice uses 还是.",
+      "turns": [
+        {
+          "speaker": "A",
+          "hanzi": "你好！你吃什么？",
+          "pinyin": "nǐ hǎo！ nǐ chī shén me？",
+          "en": "Hi! What are you having?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "我吃米饭。你呢？",
+          "pinyin": "wǒ chī mǐ fàn。 nǐ ne？",
+          "en": "Rice. You?"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "我吃包子。你喝红茶还是牛奶？",
+          "pinyin": "wǒ chī bāo zi。 nǐ hē hóng chá hái shi niú nǎi？",
+          "en": "Baozi. Black tea or milk?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "红茶。",
+          "pinyin": "hóng chá。",
+          "en": "Black tea."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "好，我也喝红茶。",
+          "pinyin": "hǎo， wǒ yě hē hóng chá。",
+          "en": "Okay, I'll have black tea too."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "好，咱们进去坐。",
+          "pinyin": "hǎo， zán men jìn qù zuò。",
+          "en": "Okay, let's go in and sit."
+        }
+      ],
+      "targetWords": [
+        "还是",
+        "红茶"
+      ],
+      "notes": null
+    },
+    {
+      "unitId": "hsk2-u007",
+      "title": "Taxi to the Airport",
+      "setting": "A passenger takes a taxi to the airport and checks the flight time.",
+      "turns": [
+        {
+          "speaker": "A",
+          "hanzi": "你好！请去机场。",
+          "pinyin": "nǐ hǎo！ qǐng qù jī chǎng。",
+          "en": "Hi! To the airport, please."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "好。你几点的飞机？",
+          "pinyin": "hǎo。 nǐ jǐ diǎn de fēi jī？",
+          "en": "Okay. What time is your flight?"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "十点。",
+          "pinyin": "shí diǎn。",
+          "en": "Ten."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "好，我们走吧。",
+          "pinyin": "hǎo， wǒ men zǒu ba。",
+          "en": "Okay, let's go."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "谢谢！",
+          "pinyin": "xiè xie！",
+          "en": "Thanks!"
+        }
+      ],
+      "targetWords": [
+        "机场"
+      ],
+      "notes": null
+    },
+    {
+      "unitId": "hsk2-u008",
+      "title": "Two Hundred Is Two Hundred",
+      "setting": "A shopper bargains down a jacket to two hundred yuan.",
+      "turns": [
+        {
+          "speaker": "A",
+          "hanzi": "这件衣服多少钱？",
+          "pinyin": "zhè jiàn yī fu duō shao qián？",
+          "en": "How much is this jacket?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "三百块。",
+          "pinyin": "sān bǎi kuài。",
+          "en": "Three hundred."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "太贵了！两百块吧。",
+          "pinyin": "tài guì le！ liǎng bǎi kuài ba。",
+          "en": "Too expensive! Two hundred?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "好，两百块就两百块。",
+          "pinyin": "hǎo， liǎng bǎi kuài jiù liǎng bǎi kuài。",
+          "en": "Fine, two hundred it is."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "好，我买这件。",
+          "pinyin": "hǎo， wǒ mǎi zhè jiàn。",
+          "en": "Okay, I'll take it."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "好，谢谢！",
+          "pinyin": "hǎo， xiè xie！",
+          "en": "Great, thanks!"
+        }
+      ],
+      "targetWords": [
+        "就"
+      ],
+      "notes": "The repeated 就 is the natural 'fine, two hundred then' in bargaining."
+    },
+    {
+      "unitId": "hsk2-u009",
+      "title": "Third Floor",
+      "setting": "A visit to a friend's third-floor flat; the host offers a seat.",
+      "turns": [
+        {
+          "speaker": "A",
+          "hanzi": "你家在几楼？",
+          "pinyin": "nǐ jiā zài jǐ lóu？",
+          "en": "Which floor are you on?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "三楼。",
+          "pinyin": "sān lóu。",
+          "en": "Third floor."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "好。你累不累？",
+          "pinyin": "hǎo。 nǐ lèi bu lèi？",
+          "en": "Okay. Are you tired?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "不累。快请坐。",
+          "pinyin": "bú lèi。 kuài qǐng zuò。",
+          "en": "Not tired. Please sit."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "谢谢。你们真快乐！",
+          "pinyin": "xiè xie。 nǐ men zhēn kuài lè！",
+          "en": "Thanks. You all seem so happy!"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "谢谢！请喝茶。",
+          "pinyin": "xiè xie！ qǐng hē chá。",
+          "en": "Thanks! Have some tea."
+        }
+      ],
+      "targetWords": [
+        "楼",
+        "快乐"
+      ],
+      "notes": null
+    },
+    {
+      "unitId": "hsk2-u010",
+      "title": "One Ticket to Beijing",
+      "setting": "A traveller buys a ticket for a tomorrow-morning trip to Beijing.",
+      "turns": [
+        {
+          "speaker": "A",
+          "hanzi": "你好！我买一张去北京的票。",
+          "pinyin": "nǐ hǎo！ wǒ mǎi yì zhāng qù Běi jīng de piào。",
+          "en": "Hi! One ticket to Beijing, please."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "好。你什么时候去？",
+          "pinyin": "hǎo。 nǐ shén me shí hou qù？",
+          "en": "Okay. When are you going?"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "明天上午，去旅游。",
+          "pinyin": "míng tiān shàng wǔ， qù lǚ yóu。",
+          "en": "Tomorrow morning, for a trip."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "好，两百块。",
+          "pinyin": "hǎo， liǎng bǎi kuài。",
+          "en": "Okay, two hundred."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "好，谢谢你！",
+          "pinyin": "hǎo， xiè xie nǐ！",
+          "en": "Okay, thank you!"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "不客气！",
+          "pinyin": "bú kè qi！",
+          "en": "You're welcome!"
+        }
+      ],
+      "targetWords": [
+        "旅游"
+      ],
+      "notes": null
+    },
+    {
+      "unitId": "hsk2-u011",
+      "title": "Noodles and Milk Tea",
+      "setting": "A customer orders noodles and chooses milk tea over tea.",
+      "turns": [
+        {
+          "speaker": "A",
+          "hanzi": "你好！我要吃面。",
+          "pinyin": "nǐ hǎo！ wǒ yào chī miàn。",
+          "en": "Hi! I'd like noodles."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "好。你喝茶还是奶茶？",
+          "pinyin": "hǎo。 nǐ hē chá hái shi nǎi chá？",
+          "en": "Okay. Tea or milk tea?"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "奶茶。",
+          "pinyin": "nǎi chá。",
+          "en": "Milk tea."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "好。你还要什么？",
+          "pinyin": "hǎo。 nǐ hái yào shén me？",
+          "en": "Okay. Anything else?"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "不要了。",
+          "pinyin": "bú yào le。",
+          "en": "That's all."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "好。",
+          "pinyin": "hǎo。",
+          "en": "Okay."
+        }
+      ],
+      "targetWords": [
+        "面",
+        "奶茶"
+      ],
+      "notes": null
+    },
+    {
+      "unitId": "hsk2-u012",
+      "title": "Clear Weather, Cars Ahead",
+      "setting": "A taxi ride across town in clear weather.",
+      "turns": [
+        {
+          "speaker": "A",
+          "hanzi": "你好！去机场。",
+          "pinyin": "nǐ hǎo！ qù jī chǎng。",
+          "en": "Hi! To the airport."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "好。今天天晴。",
+          "pinyin": "hǎo。 jīn tiān tiān qíng。",
+          "en": "Okay. It's clear today."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "是，前面有车。",
+          "pinyin": "shì， qián miàn yǒu chē。",
+          "en": "Yes, there's a car ahead."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "好，我从旁边走。",
+          "pinyin": "hǎo， wǒ cóng páng biān zǒu。",
+          "en": "Okay, I'll go around the side."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "好，谢谢！",
+          "pinyin": "hǎo， xiè xie！",
+          "en": "Okay, thanks!"
+        }
+      ],
+      "targetWords": [
+        "晴",
+        "旁边"
+      ],
+      "notes": null
+    },
+    {
+      "unitId": "hsk2-u013",
+      "title": "The Big Shopping Mall",
+      "setting": "A shopper admires the mall and bargains over a jacket.",
+      "turns": [
+        {
+          "speaker": "A",
+          "hanzi": "这个商场真大！",
+          "pinyin": "zhè ge shāng chǎng zhēn dà！",
+          "en": "This mall is really big!"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "是。这件衣服好看吗？",
+          "pinyin": "shì。 zhè jiàn yī fu hǎo kàn ma？",
+          "en": "Yes. Is this jacket nice?"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "好看！多少钱？",
+          "pinyin": "hǎo kàn！ duō shao qián？",
+          "en": "Yes! How much?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "三百块。",
+          "pinyin": "sān bǎi kuài。",
+          "en": "Three hundred."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "太贵了！两百块吧。",
+          "pinyin": "tài guì le！ liǎng bǎi kuài ba。",
+          "en": "Too expensive! Two hundred?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "好，两百块。",
+          "pinyin": "hǎo， liǎng bǎi kuài。",
+          "en": "Okay, two hundred."
+        }
+      ],
+      "targetWords": [
+        "商场"
+      ],
+      "notes": null
+    },
+    {
+      "unitId": "hsk2-u014",
+      "title": "A Comfortable Home",
+      "setting": "A visit to a friend's home; the guest notices a watch and asks about the mother.",
+      "turns": [
+        {
+          "speaker": "A",
+          "hanzi": "你家真舒服！",
+          "pinyin": "nǐ jiā zhēn shū fu！",
+          "en": "Your home is really comfortable!"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "谢谢！请坐。",
+          "pinyin": "xiè xie！ qǐng zuò。",
+          "en": "Thanks! Have a seat."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "你的手表真好看。",
+          "pinyin": "nǐ de shǒu biǎo zhēn hǎo kàn。",
+          "en": "Your watch is really nice."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "谢谢！我妈妈送我的。",
+          "pinyin": "xiè xie！ wǒ mā ma sòng wǒ de。",
+          "en": "Thanks! My mum gave it to me."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "你妈妈在家吗？",
+          "pinyin": "nǐ mā ma zài jiā ma？",
+          "en": "Is your mum home?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "在，她在做饭。",
+          "pinyin": "zài， tā zài zuò fàn。",
+          "en": "Yes, she's cooking."
+        }
+      ],
+      "targetWords": [
+        "舒服",
+        "手表",
+        "送"
+      ],
+      "notes": null
+    },
+    {
+      "unitId": "hsk2-u015",
+      "title": "Tickets and the Internet",
+      "setting": "A traveller buys a ticket at the station and is told about buying online.",
+      "turns": [
+        {
+          "speaker": "A",
+          "hanzi": "你好！我买去北京的票。",
+          "pinyin": "nǐ hǎo！ wǒ mǎi qù Běi jīng de piào。",
+          "en": "Hi! A ticket to Beijing."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "好。你什么时候去？",
+          "pinyin": "hǎo。 nǐ shén me shí hou qù？",
+          "en": "Okay. When are you going?"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "明天上午。",
+          "pinyin": "míng tiān shàng wǔ。",
+          "en": "Tomorrow morning."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "好，两百块。",
+          "pinyin": "hǎo， liǎng bǎi kuài。",
+          "en": "Okay, two hundred."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "好，谢谢你！",
+          "pinyin": "hǎo， xiè xie nǐ！",
+          "en": "Okay, thank you!"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "不客气，也可以在网上买。",
+          "pinyin": "bú kè qi， yě kě yǐ zài wǎng shang mǎi。",
+          "en": "You're welcome. You can also buy online."
+        }
+      ],
+      "targetWords": [
+        "网上"
+      ],
+      "notes": null
+    },
+    {
+      "unitId": "hsk2-u016",
+      "title": "Noodles and the Washroom",
+      "setting": "A customer orders noodles and asks where the washroom is.",
+      "turns": [
+        {
+          "speaker": "A",
+          "hanzi": "你好！我要吃面。",
+          "pinyin": "nǐ hǎo！ wǒ yào chī miàn。",
+          "en": "Hi! I'd like noodles."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "好。请坐。",
+          "pinyin": "hǎo。 qǐng zuò。",
+          "en": "Okay. Please sit."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "洗手间在哪里？",
+          "pinyin": "xǐ shǒu jiān zài nǎ lǐ？",
+          "en": "Where's the washroom?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "在下面。",
+          "pinyin": "zài xià miàn。",
+          "en": "Downstairs."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "谢谢！",
+          "pinyin": "xiè xie！",
+          "en": "Thanks!"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "不客气。",
+          "pinyin": "bú kè qi。",
+          "en": "You're welcome."
+        }
+      ],
+      "targetWords": [
+        "洗手间",
+        "下面"
+      ],
+      "notes": null
+    },
+    {
+      "unitId": "hsk2-u017",
+      "title": "To the Pharmacy",
+      "setting": "A taxi passenger goes to a pharmacy to buy medicine for a grandfather.",
+      "turns": [
+        {
+          "speaker": "A",
+          "hanzi": "你好！去药店。",
+          "pinyin": "nǐ hǎo！ qù yào diàn。",
+          "en": "Hi! To the pharmacy."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "好。哪个药店？",
+          "pinyin": "hǎo。 nǎ ge yào diàn？",
+          "en": "Okay. Which pharmacy?"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "前面那个药店。",
+          "pinyin": "qián miàn nà ge yào diàn。",
+          "en": "The one ahead."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "好。你买药？",
+          "pinyin": "hǎo。 nǐ mǎi yào？",
+          "en": "Okay. Buying medicine?"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "是，给我爷爷买药。",
+          "pinyin": "shì， gěi wǒ yé ye mǎi yào。",
+          "en": "Yes, for my grandfather."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "好，快到了。",
+          "pinyin": "hǎo， kuài dào le。",
+          "en": "Okay, almost there."
+        }
+      ],
+      "targetWords": [
+        "药店",
+        "爷爷"
+      ],
+      "notes": null
+    },
+    {
+      "unitId": "hsk2-u018",
+      "title": "Already Very Cheap",
+      "setting": "A shopper bargains and the seller insists two hundred is already low.",
+      "turns": [
+        {
+          "speaker": "A",
+          "hanzi": "这件衣服多少钱？",
+          "pinyin": "zhè jiàn yī fu duō shao qián？",
+          "en": "How much is this jacket?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "三百块。",
+          "pinyin": "sān bǎi kuài。",
+          "en": "Three hundred."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "太贵了！两百块吧。",
+          "pinyin": "tài guì le！ liǎng bǎi kuài ba。",
+          "en": "Too expensive! Two hundred?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "好，两百块已经很少了。",
+          "pinyin": "hǎo， liǎng bǎi kuài yǐ jīng hěn shǎo le。",
+          "en": "Fine, two hundred is already very little."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "好，我买这件。",
+          "pinyin": "hǎo， wǒ mǎi zhè jiàn。",
+          "en": "Okay, I'll take it."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "好，谢谢！",
+          "pinyin": "hǎo， xiè xie！",
+          "en": "Great, thanks!"
+        }
+      ],
+      "targetWords": [
+        "已经"
+      ],
+      "notes": null
+    },
+    {
+      "unitId": "hsk2-u019",
+      "title": "A Long Way Home",
+      "setting": "A visit to a friend's home; the guest asks about the husband and dinner.",
+      "turns": [
+        {
+          "speaker": "A",
+          "hanzi": "你家真远！",
+          "pinyin": "nǐ jiā zhēn yuǎn！",
+          "en": "Your home is really far!"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "是。请进。",
+          "pinyin": "shì。 qǐng jìn。",
+          "en": "Yes. Come in."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "你丈夫在家吗？",
+          "pinyin": "nǐ zhàng fu zài jiā ma？",
+          "en": "Is your husband home?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "在。他正在做饭。",
+          "pinyin": "zài。 tā zhèng zài zuò fàn。",
+          "en": "Yes. He's cooking."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "太好了！我最喜欢鱼。",
+          "pinyin": "tài hǎo le！ wǒ zuì xǐ huan yú。",
+          "en": "Great! I love fish."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "好，请坐。",
+          "pinyin": "hǎo， qǐng zuò。",
+          "en": "Okay, have a seat."
+        }
+      ],
+      "targetWords": [
+        "远",
+        "丈夫",
+        "鱼"
+      ],
+      "notes": null
+    },
+    {
+      "unitId": "hsk2-u020",
+      "title": "Next Monday, One Ticket",
+      "setting": "A traveller buys one ticket to Beijing for next Monday.",
+      "turns": [
+        {
+          "speaker": "A",
+          "hanzi": "你好！我要买去北京的票。",
+          "pinyin": "nǐ hǎo！ wǒ yào mǎi qù Běi jīng de piào。",
+          "en": "Hi! I'd like a ticket to Beijing."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "好。你什么时候走？",
+          "pinyin": "hǎo。 nǐ shén me shí hou zǒu？",
+          "en": "Okay. When are you leaving?"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "下周一，一张。",
+          "pinyin": "xià zhōu yī， yì zhāng。",
+          "en": "Next Monday, one ticket."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "好，两百块。",
+          "pinyin": "hǎo， liǎng bǎi kuài。",
+          "en": "Okay, two hundred."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "好，给你钱。",
+          "pinyin": "hǎo， gěi nǐ qián。",
+          "en": "Here you go."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "好，这是你的票。",
+          "pinyin": "hǎo， zhè shì nǐ de piào。",
+          "en": "Okay, here's your ticket."
+        }
+      ],
+      "targetWords": [
+        "周",
+        "走"
+      ],
+      "notes": null
+    }
+  ]
+}
