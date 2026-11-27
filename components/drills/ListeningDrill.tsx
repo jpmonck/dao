@@ -59,12 +59,14 @@ export function ListeningDrill({
   const [seed, setSeed] = useState(initialSeed);
   const [mode, setMode] = useState<ListeningKind>(kind);
   const [announcement, setAnnouncement] = useState("");
+  const [rate, setRate] = useState(0.9);
   const [voiceState, setVoiceState] = useState<VoiceState>("pending");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const voiceRef = useRef<SpeechSynthesisVoice | null>(null);
   const voiceStateRef = useRef<VoiceState>("pending");
+  const rateRef = useRef(0.9);
   const mountedRef = useRef(true);
 
   const current = currentItems[itemIndex] ?? null;
@@ -72,6 +74,10 @@ export function ListeningDrill({
   const answered = chosenIndex !== null;
   const correctCount = results.filter(Boolean).length;
   const isCorrect = current && answered ? gradeListening(current, chosenIndex) : false;
+
+  useEffect(() => {
+    rateRef.current = rate;
+  }, [rate]);
 
   useEffect(() => {
     setCurrentItems(items);
@@ -125,7 +131,7 @@ export function ListeningDrill({
     synth.cancel();
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = "zh-CN";
-    utterance.rate = 0.92;
+    utterance.rate = rateRef.current;
     if (voiceRef.current) utterance.voice = voiceRef.current;
     synth.speak(utterance);
   }, []);
@@ -378,9 +384,33 @@ export function ListeningDrill({
             <p className="mt-2 text-sm text-muted-foreground">
               One line from a real dialogue. Choose what it means.
             </p>
-            <button type="button" onClick={replay} className={cn(PRIMARY, "mt-3")}>
-              Play line
-            </button>
+            <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
+              <button type="button" onClick={replay} className={PRIMARY}>
+                Play line
+              </button>
+              <div className="flex items-center gap-1" role="group" aria-label="Playback speed">
+                {[0.7, 0.85, 1].map((value) => (
+                  <button
+                    key={value}
+                    type="button"
+                    onClick={() => {
+                      setRate(value);
+                      rateRef.current = value;
+                      speak(current.hanzi);
+                    }}
+                    aria-pressed={rate === value}
+                    className={cn(
+                      "rounded-md border px-2 py-1 text-xs font-medium tabular-nums transition-colors",
+                      rate === value
+                        ? "border-primary bg-primary text-primary-foreground"
+                        : "border-border hover:bg-secondary",
+                    )}
+                  >
+                    {value}×
+                  </button>
+                ))}
+              </div>
+            </div>
             <p className="mt-2 text-xs text-muted-foreground">
               Space replays. Keys 1 to 4 choose. Enter continues.
             </p>

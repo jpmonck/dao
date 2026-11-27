@@ -45,6 +45,12 @@ export function DialogueReader({ dialogue }: { dialogue: DialogueData }) {
   const [gap, setGap] = useState(1);
   const [awaitingIndex, setAwaitingIndex] = useState<number | null>(null);
   const [revealed, setRevealed] = useState<ReadonlySet<number>>(new Set());
+  /**
+   * Role-play: the learner takes one speaker. Their lines are not voiced; they
+   * get a pause to say them while the other speaker is still spoken, which is
+   * the closest thing to a scene partner without a microphone.
+   */
+  const [role, setRole] = useState<"none" | "A" | "B">("none");
 
   const voicesRef = useRef<{ A: SpeechSynthesisVoice | null; B: SpeechSynthesisVoice | null }>({
     A: null,
@@ -58,6 +64,7 @@ export function DialogueReader({ dialogue }: { dialogue: DialogueData }) {
   const indexRef = useRef<number | null>(null);
   const shadowRef = useRef(false);
   const gapRef = useRef(1);
+  const roleRef = useRef<"none" | "A" | "B">("none");
 
   useEffect(() => {
     speedRef.current = speed;
@@ -70,6 +77,10 @@ export function DialogueReader({ dialogue }: { dialogue: DialogueData }) {
   useEffect(() => {
     gapRef.current = gap;
   }, [gap]);
+
+  useEffect(() => {
+    roleRef.current = role;
+  }, [role]);
 
   useEffect(() => {
     if (typeof window === "undefined" || !("speechSynthesis" in window)) {
@@ -138,6 +149,25 @@ export function DialogueReader({ dialogue }: { dialogue: DialogueData }) {
       const synth = window.speechSynthesis;
       synth.cancel();
 
+      // A learner's own line is a cue, not audio: hold the floor for them.
+      if (roleRef.current !== "none" && turn.speaker === roleRef.current) {
+        indexRef.current = index;
+        setActiveIndex(index);
+        setAwaitingIndex(index);
+        const hold = 900 + Math.min(6000, [...turn.hanzi].length * 300 * gapRef.current);
+        timerRef.current = window.setTimeout(() => {
+          setAwaitingIndex(null);
+          if (!playingRef.current) return;
+          const next = index + 1;
+          if (next >= dialogue.turns.length) {
+            stop();
+            return;
+          }
+          speakTurn(next);
+        }, hold);
+        return;
+      }
+
       indexRef.current = index;
       setActiveIndex(index);
 
@@ -150,6 +180,14 @@ export function DialogueReader({ dialogue }: { dialogue: DialogueData }) {
       utterance.onend = () => {
         if (!playingRef.current) return;
         const next = index + 1;
+
+        if (roleRef.current !== "none" && dialogue.turns[next]?.speaker === roleRef.current) {
+          // The other speaker just finished; hand the floor over after a beat.
+          timerRef.current = window.setTimeout(() => {
+            if (playingRef.current) speakTurn(next);
+          }, 280);
+          return;
+        }
 
         if (shadowRef.current) {
           // Give the learner time to say the line themselves: roughly the
@@ -304,6 +342,7 @@ export function DialogueReader({ dialogue }: { dialogue: DialogueData }) {
           onClick={() => {
             stop();
             setShadow((value) => !value);
+            setRole("none");
           }}
           aria-pressed={shadow}
           disabled={!supported}
@@ -314,6 +353,30 @@ export function DialogueReader({ dialogue }: { dialogue: DialogueData }) {
         >
           Shadow
         </button>
+
+        <div className="flex items-center gap-1.5" role="group" aria-label="Role play">
+          {(["none", "A", "B"] as const).map((value) => (
+            <button
+              key={value}
+              type="button"
+              onClick={() => {
+                stop();
+                setShadow(false);
+                setRole(value);
+              }}
+              aria-pressed={role === value}
+              disabled={!supported}
+              className={cn(
+                "rounded-md border px-2.5 py-1 text-xs font-medium transition-colors disabled:opacity-50",
+                role === value
+                  ? "border-primary bg-primary text-primary-foreground"
+                  : "border-border hover:bg-accent",
+              )}
+            >
+              {value === "none" ? "Both voices" : `I'm ${value}`}
+            </button>
+          ))}
+        </div>
 
         <button
           type="button"
@@ -400,6 +463,15 @@ export function DialogueReader({ dialogue }: { dialogue: DialogueData }) {
         </p>
       ) : null}
 
+      {role !== "none" ? (
+        <p className="rounded-lg border border-border bg-muted/40 px-3 py-2 text-sm text-muted-foreground">
+          Playing as {role}: your{" "}
+          {dialogue.turns.filter((turn) => turn.speaker === role).length} lines are not voiced. You
+          get a pause to say each one out loud; the other speaker is still voiced, so the scene keeps
+          its rhythm.
+        </p>
+      ) : null}
+
       {!supported ? (
         <p className="rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:border-amber-900/60 dark:bg-amber-950/40 dark:text-amber-200">
           This browser cannot speak. Install a Mandarin system voice to hear the scene; the text still
@@ -453,7 +525,7 @@ export function DialogueReader({ dialogue }: { dialogue: DialogueData }) {
                 )}
                 {isAwaiting ? (
                   <span className="mt-1 inline-flex items-center rounded-full bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary">
-                    Repeat now
+                    {role !== "none" && turn.speaker === role ? "Say your line" : "Repeat now"}
                   </span>
                 ) : null}
                 <span className="sr-only">{speakers.get(turn.speaker)}</span>
@@ -486,7 +558,7 @@ export function DialogueReader({ dialogue }: { dialogue: DialogueData }) {
 
       <p aria-live="polite" className="sr-only">
         {awaitingIndex !== null
-          ? `Your turn: repeat line ${awaitingIndex + 1}.`
+          ? `Your turn: line ${awaitingIndex + 1}.`
           : playing && activeIndex !== null
             ? `Line ${activeIndex + 1} of ${dialogue.turns.length}.`
             : ""}
