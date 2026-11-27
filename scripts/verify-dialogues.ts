@@ -267,8 +267,8 @@ for (const unit of expectedUnits) {
   // Turn and length budgets scale with band: a band 1 greeting and a band 7
   // negotiation are not the same shape.
   const minTurns = 4;
-  const maxTurns = unit.band <= 2 ? 6 : 7;
-  const maxHanzi = unit.band <= 2 ? 70 : 90;
+  const maxTurns = unit.band <= 2 ? 6 : unit.band <= 4 ? 7 : 8;
+  const maxHanzi = unit.band <= 2 ? 70 : unit.band <= 4 ? 90 : unit.band <= 5 ? 110 : 130;
 
   if (dialogue.turns.length < minTurns || dialogue.turns.length > maxTurns) {
     failures.push(

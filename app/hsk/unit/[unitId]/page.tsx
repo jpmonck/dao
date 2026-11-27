@@ -2,9 +2,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { LessonSessionPlayer } from "@/components/audio/LessonSessionPlayer";
+import { DialogueReader } from "@/components/hsk/DialogueReader";
 import { WordChip } from "@/components/hsk/WordChip";
 import { BAND_LABELS, type HskBand } from "@/content/schema";
 import {
+  getDialogue,
   getGrammarForUnit,
   getLessonScript,
   getUnit,
@@ -33,6 +35,7 @@ export default async function HskUnitPage({
   if (!lesson) notFound();
 
   const { script } = lesson;
+  const dialogue = getDialogue(unitId);
   const words = getWordsForUnit(unitId);
   const grammar = getGrammarForUnit(unitId);
   const bandLabel = BAND_LABELS[unit.band as HskBand];
@@ -111,6 +114,12 @@ export default async function HskUnitPage({
           </h2>
           <LessonSessionPlayer script={script} />
         </section>
+
+        {dialogue ? (
+          <div className="mt-10 border-t border-border pt-8">
+            <DialogueReader dialogue={dialogue} />
+          </div>
+        ) : null}
 
         <section
           aria-labelledby="words-heading"

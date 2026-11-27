@@ -524,13 +524,36 @@ const grammar: GrammarPoint[] = grammarRows.map((row, index) => {
     .map((line) => line.trim())
     .filter(Boolean);
 
-  const examples = rawExamples.map((zh, i) => ({
+  const sameSentence = (a: string, b: string) =>
+    normalizeForMatch(a) === normalizeForMatch(b);
+
+  const examples: GrammarPoint["examples"] = rawExamples.map((zh, i) => ({
     zh,
     en:
       i !== 0
         ? null
-        : (en?.exampleChinese === zh ? en.exampleEnglish : null) ?? drafted?.example_en ?? null,
+        : en?.exampleChinese && sameSentence(en.exampleChinese, zh)
+          ? en.exampleEnglish
+          : (drafted?.example_en ?? null),
+    source: "syllabus" as const,
   }));
+
+  /**
+   * The official English glossary pairs each point with its own example
+   * sentence, and that sentence is usually *not* the one printed in the
+   * grammar list (only 3 of 428 overlap). Dropping it threw away hundreds of
+   * officially translated sentences, so it is kept as an extra example.
+   */
+  if (en?.exampleChinese && en.exampleEnglish) {
+    const already = rawExamples.some((zh) => sameSentence(zh, en.exampleChinese!));
+    if (!already) {
+      examples.push({
+        zh: en.exampleChinese,
+        en: en.exampleEnglish,
+        source: "glossary",
+      });
+    }
+  }
 
   const sources: string[] = ["ofou/hsk"];
   if (en) sources.push("grammar-en");

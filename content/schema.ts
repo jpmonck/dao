@@ -134,7 +134,20 @@ export const GrammarPointSchema = z.object({
   explanation: z.string().nullable(),
   /** Where the English came from. `auto-drafted` means it needs review. */
   explanationSource: z.enum(["official-en", "auto-drafted", "none"]).default("none"),
-  examples: z.array(z.object({ zh: z.string(), en: z.string().nullable() })).min(1),
+  examples: z
+    .array(
+      z.object({
+        zh: z.string(),
+        en: z.string().nullable(),
+        /**
+         * `syllabus` = the example printed in the official grammar list.
+         * `glossary` = the example printed in the official English glossary.
+         * Both are official; they are just different sentences.
+         */
+        source: z.enum(["syllabus", "glossary"]).optional(),
+      }),
+    )
+    .min(1),
   audioKey: z.string(),
   sources: z.array(z.string()).default([]),
 });

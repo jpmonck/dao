@@ -13,6 +13,9 @@ import type {
 } from "@/content/schema";
 import { buildLessonScript, scriptAudioKeys, scriptCharacterCount } from "@/lib/audio/build-lesson";
 import { getDialogue } from "@/lib/content/dialogues";
+
+export { getDialogue, hasDialogue, dialogueCount } from "@/lib/content/dialogues";
+export type { Dialogue, DialogueTurn } from "@/lib/content/dialogues";
 import type { LessonScript } from "@/lib/audio/types";
 
 /**

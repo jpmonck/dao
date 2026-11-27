@@ -1,0 +1,123 @@
+import Link from "next/link";
+
+import { TonePairDrill } from "@/components/drills/TonePairDrill";
+import {
+  buildMinimalPairIndex,
+  getMinimalPairStats,
+  pickTrials,
+} from "@/lib/drills/minimal-pairs";
+
+const TRIAL_COUNT = 10;
+const BANDS = [1, 2, 3, 4, 5, 6, 7] as const;
+
+const BAND_LABELS: Record<number, string> = {
+  1: "HSK 1",
+  2: "HSK 2",
+  3: "HSK 3",
+  4: "HSK 4",
+  5: "HSK 5",
+  6: "HSK 6",
+  7: "HSK 7-9",
+};
+
+function parseBand(raw: string | undefined): number {
+  if (!raw) return 1;
+  const value = Number(raw);
+  return Number.isInteger(value) && value >= 1 && value <= 7 ? value : 1;
+}
+
+export default async function ToneDrillPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ band?: string }>;
+}) {
+  const { band: bandParam } = await searchParams;
+  const band = parseBand(bandParam);
+
+  const index = buildMinimalPairIndex();
+  const seed = band * 7919 + 1;
+  const trials = pickTrials({ index, count: TRIAL_COUNT, bands: [band], seed });
+  const stats = getMinimalPairStats(index);
+  const bandStats = stats.byBand[String(band)];
+
+  return (
+    <main className="min-h-screen bg-background text-foreground">
+      <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
+        <nav aria-label="Breadcrumb">
+          <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
+            <li>
+              <Link
+                href="/hsk"
+                className="rounded-sm underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              >
+                HSK spine
+              </Link>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" className="font-medium text-foreground">
+              Tone pairs
+            </li>
+          </ol>
+        </nav>
+
+        <header className="mt-6 max-w-2xl space-y-2">
+          <p className="text-xs font-semibold uppercase tracking-wide text-primary">
+            Ear training
+          </p>
+          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+            Tone minimal pairs
+          </h1>
+          <p className="text-base leading-relaxed text-muted-foreground">
+            Hear one syllable, then choose the character you heard. Every option
+            uses the same sounds and differs only in tone, so the answer is in
+            the pitch contour, not the spelling.
+          </p>
+        </header>
+
+        <nav aria-label="Choose a band" className="mt-6">
+          <ul className="flex flex-wrap gap-2">
+            {BANDS.map((entry) => {
+              const active = entry === band;
+              return (
+                <li key={entry}>
+                  <Link
+                    href={`/drills/tone?band=${entry}`}
+                    aria-current={active ? "page" : undefined}
+                    className={
+                      active
+                        ? "inline-flex rounded-md border border-primary bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                        : "inline-flex rounded-md border border-border bg-card px-3 py-1.5 text-sm font-medium text-muted-foreground hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                    }
+                  >
+                    {BAND_LABELS[entry]}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+
+        <p className="mt-3 text-xs text-muted-foreground">
+          {stats.bucketCount} minimal-pair buckets in the corpus,{" "}
+          {bandStats?.buckets ?? 0} playable in {BAND_LABELS[band]}, and{" "}
+          {bandStats?.items ?? 0} source items in this band.
+          {bandStats && bandStats.buckets < 10
+            ? " This band is thin; fewer than ten contrasts can be drawn from it."
+            : null}
+        </p>
+
+        <section aria-labelledby="drill-heading" className="mt-8">
+          <h2 id="drill-heading" className="sr-only">
+            Tone pair drill
+          </h2>
+          <TonePairDrill
+            trials={trials}
+            band={band}
+            count={TRIAL_COUNT}
+            initialSeed={seed}
+          />
+        </section>
+      </div>
+    </main>
+  );
+}

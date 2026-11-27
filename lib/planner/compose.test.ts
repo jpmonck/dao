@@ -1,0 +1,123 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+
+import { composePlan, requiredMinutes, sortByPriority, type PlanInput } from "./compose";
+
+const NOW = new Date("2026-11-27T09:00:00.000Z");
+
+function base(overrides: Partial<PlanInput> = {}): PlanInput {
+  return {
+    now: NOW,
+    band: 1,
+    nextUnit: { id: "hsk1-u001", title: "First words 1", targetMinutes: 10, band: 1 },
+    dueCount: 0,
+    minutesAvailable: 20,
+    completedUnitCount: 0,
+    sessionsToday: 0,
+    ...overrides,
+  };
+}
+
+test("an empty backlog goes straight to the next lesson", () => {
+  const plan = composePlan(base());
+  assert.equal(plan.blocks[0]?.kind, "lesson");
+  assert.equal(plan.blocks[0]?.href, "/hsk/unit/hsk1-u001");
+  assert.equal(plan.warning, null);
+});
+
+test("due cards come before new material", () => {
+  const plan = composePlan(base({ dueCount: 30, minutesAvailable: 30 }));
+  assert.equal(plan.blocks[0]?.kind, "review");
+  assert.equal(plan.blocks[0]?.required, true);
+  assert.ok(plan.blocks.some((b) => b.kind === "lesson"));
+});
+
+test("review time is capped so a backlog cannot eat the whole session", () => {
+  const plan = composePlan(base({ dueCount: 400, minutesAvailable: 30 }));
+  const review = plan.blocks.find((b) => b.kind === "review");
+  assert.ok(review, "review block should exist");
+  assert.ok(review.minutes <= 30 * 0.55 + 1, `review took ${review.minutes} of 30 minutes`);
+});
+
+test("a large backlog produces an explicit warning rather than silent truncation", () => {
+  const plan = composePlan(base({ dueCount: 400, minutesAvailable: 10 }));
+  const review = plan.blocks.find((b) => b.kind === "review");
+  assert.match(review?.reason ?? "", /stay queued/);
+  assert.ok(plan.warning === null || typeof plan.warning === "string");
+});
+
+test("a short budget truncates the lesson instead of dropping it", () => {
+  const plan = composePlan(base({ minutesAvailable: 8, nextUnit: { id: "hsk3-u001", title: "X", targetMinutes: 20, band: 3 } }));
+  const lesson = plan.blocks.find((b) => b.kind === "lesson");
+  assert.ok(lesson, "lesson should survive a small budget");
+  assert.match(lesson.reason, /partial session/);
+});
+
+test("a weak tone adds a targeted drill", () => {
+  const plan = composePlan(base({ minutesAvailable: 30, weakTones: [3, 4] }));
+  const drill = plan.blocks.find((b) => b.kind === "drill");
+  assert.ok(drill);
+  assert.match(drill.title, /third tone/);
+});
+
+test("speaking is only added when there is spare time", () => {
+  const tight = composePlan(base({ minutesAvailable: 12 }));
+  const roomy = composePlan(base({ minutesAvailable: 45 }));
+  assert.equal(tight.blocks.some((b) => b.kind === "tutor"), false);
+  assert.equal(roomy.blocks.some((b) => b.kind === "tutor"), true);
+});
+
+test("total never wildly exceeds the budget the learner stated", () => {
+  for (const minutes of [5, 10, 15, 20, 30, 45, 60, 120]) {
+    const plan = composePlan(base({ minutesAvailable: minutes, dueCount: 50, weakTones: [2] }));
+    assert.ok(
+      plan.totalMinutes <= minutes + 10,
+      `budget ${minutes} produced ${plan.totalMinutes}`,
+    );
+  }
+});
+
+test("the budget is clamped to a sane range", () => {
+  assert.equal(composePlan(base({ minutesAvailable: 0 })).budgetMinutes, 5);
+  assert.equal(composePlan(base({ minutesAvailable: 9999 })).budgetMinutes, 120);
+});
+
+test("no next unit still yields a useful plan", () => {
+  const plan = composePlan(base({ nextUnit: null, dueCount: 12, minutesAvailable: 20 }));
+  assert.equal(plan.blocks[0]?.kind, "review");
+  assert.ok(plan.totalMinutes > 0);
+});
+
+test("an entirely empty state is honest instead of inventing work", () => {
+  const plan = composePlan(base({ nextUnit: null, dueCount: 0, minutesAvailable: 20 }));
+  assert.equal(plan.blocks.length, 0);
+  assert.match(plan.summary, /Nothing to do today/);
+});
+
+test("requiredMinutes counts only the blocks that cost retention", () => {
+  const plan = composePlan(base({ dueCount: 40, minutesAvailable: 30 }));
+  const required = requiredMinutes(plan);
+  assert.ok(required > 0);
+  assert.ok(required <= plan.totalMinutes);
+});
+
+test("sortByPriority is stable in priority order and does not mutate input", () => {
+  const plan = composePlan(base({ dueCount: 20, minutesAvailable: 45, weakTones: [4] }));
+  const copy = plan.blocks.map((b) => b.id);
+  const sorted = sortByPriority(plan.blocks);
+  assert.deepEqual(plan.blocks.map((b) => b.id), copy);
+  assert.equal(sorted[0]?.kind, "review");
+});
+
+test("the plan is deterministic for identical input", () => {
+  const input = base({ dueCount: 17, minutesAvailable: 33, weakTones: [1] });
+  assert.deepEqual(composePlan(input), composePlan(input));
+});
+
+test("every block has a reason and a non-zero duration", () => {
+  const plan = composePlan(base({ dueCount: 25, minutesAvailable: 60, weakTones: [3] }));
+  for (const block of plan.blocks) {
+    assert.ok(block.reason.length > 10, `block ${block.id} has no useful reason`);
+    assert.ok(block.minutes > 0, `block ${block.id} has zero minutes`);
+  }
+});
