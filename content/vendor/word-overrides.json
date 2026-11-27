@@ -1,0 +1,11 @@
+{
+  "_comment": "Manual gloss fixes for syllabus words the open dictionaries miss. Keys are hanzi; values are ordered senses, most useful first. Every entry here should also be removed from the review queue once verified.",
+  "精彩纷呈": {
+    "meanings": ["brilliant; dazzling; a feast of highlights"],
+    "note": "Four-character idiom. CC-CEDICT has no entry under this exact form."
+  },
+  "口哨儿": {
+    "meanings": ["whistle"],
+    "note": "Colloquial erhua form of 口哨; the 儿化 is part of the spoken word."
+  }
+}

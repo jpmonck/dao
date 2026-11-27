@@ -324,6 +324,21 @@ export function validateSpine(packs: SpinePacks): ValidationReport {
     );
   }
 
+  // A gloss that leads with "surname X" means the wrong reading was selected.
+  // It is technically true and useless to a learner, so treat it as a defect.
+  // 姓氏 ("family name") is a real noun and must not be caught here.
+  const surnameLed = words.filter(
+    (word) =>
+      Array.isArray(word.meanings) &&
+      word.meanings.length > 0 &&
+      /^surname\s+\S/i.test(String(word.meanings[0] ?? "")),
+  );
+  if (surnameLed.length > 0) {
+    warnings.push(
+      `${surnameLed.length} word(s) lead with a surname reading instead of a usable sense (ids: ${listIds(surnameLed)})`,
+    );
+  }
+
   // 12. Mixed ü/v spellings are a data inconsistency, not a tone problem.
   const umlautWords = words.filter(
     (word) => typeof word.pinyin === "string" && UMLAUT.test(word.pinyin),

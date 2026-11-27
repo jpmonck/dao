@@ -139,7 +139,22 @@ function CountdownRing({
   );
 }
 
-export function AudioLessonPlayer({ script }: { script: LessonScript }) {
+export interface LessonPlayerEvent {
+  type: "start" | "segment" | "answer" | "abandon" | "complete";
+  at: number;
+  segmentId?: string;
+  correct?: boolean;
+  section?: LessonSectionId;
+}
+
+export function AudioLessonPlayer({
+  script,
+  onEvent,
+}: {
+  script: LessonScript;
+  /** Optional telemetry sink. Called at most a few times per minute. */
+  onEvent?: (event: LessonPlayerEvent) => void;
+}) {
   const segments = script.segments;
   const startMs = segments[0]?.atMs ?? 0;
 
@@ -166,6 +181,9 @@ export function AudioLessonPlayer({ script }: { script: LessonScript }) {
 
   const clockRef = useRef({ wall: now(), elapsed: startMs });
   const lastPublishRef = useRef(0);
+  const completedRef = useRef(false);
+  const reportedSectionRef = useRef<LessonSectionId | null>(null);
+  const startedRef = useRef(false);
   const lastSpokenRef = useRef<string | null>(null);
   const advanceTimerRef = useRef<number | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -380,6 +398,10 @@ export function AudioLessonPlayer({ script }: { script: LessonScript }) {
     setChoiceResult(null);
     setActivation((value) => value + 1);
     setPlaying(true);
+    if (!startedRef.current) {
+      startedRef.current = true;
+      onEvent?.({ type: "start", at: Date.now() });
+    }
   }, [
     cancelSpeech,
     clearAdvanceTimer,
@@ -427,6 +449,13 @@ export function AudioLessonPlayer({ script }: { script: LessonScript }) {
 
       const correct = choiceIsCorrect(choice, spec);
       setChoiceResult({ index: activeIndex, choiceId: choice.id, correct });
+      onEvent?.({
+        type: "answer",
+        at: Date.now(),
+        segmentId: segment.id,
+        correct,
+        section: segment.section,
+      });
       speak(correct ? "对" : "再试一次", 1);
 
       if (!correct) return;
@@ -558,6 +587,10 @@ export function AudioLessonPlayer({ script }: { script: LessonScript }) {
             clockRef.current = { wall: time, elapsed: endMs };
             setElapsedMs(endMs);
             setPlaying(false);
+            if (!completedRef.current) {
+              completedRef.current = true;
+              onEvent?.({ type: "complete", at: Date.now() });
+            }
             return;
           }
         }
@@ -577,7 +610,25 @@ export function AudioLessonPlayer({ script }: { script: LessonScript }) {
       cancelled = true;
       cancelAnimationFrame(frame);
     };
-  }, [cancelSpeech, endMs, playing, segments, stopAudio]);
+  }, [cancelSpeech, endMs, onEvent, playing, segments, stopAudio]);
+
+  // Report each section once so the server can see where a learner dropped off.
+  useEffect(() => {
+    const segment = segments[activeIndex];
+    if (!segment) return;
+    if (reportedSectionRef.current === segment.section) return;
+    reportedSectionRef.current = segment.section;
+    onEvent?.({ type: "segment", at: Date.now(), segmentId: segment.id, section: segment.section });
+  }, [activeIndex, onEvent, segments]);
+
+  // A learner who leaves mid-lesson is the most informative signal we get.
+  useEffect(() => {
+    return () => {
+      if (startedRef.current && !completedRef.current) {
+        onEvent?.({ type: "abandon", at: Date.now() });
+      }
+    };
+  }, [onEvent]);
 
   useEffect(() => {
     if (!playing) return;

@@ -29,7 +29,9 @@ import {
   type Unit,
   type Word,
 } from "../content/schema";
-import { primaryTone, toneSequence, toNumeric } from "../lib/content/pinyin";
+import { pinyin as hanziPinyin } from "pinyin-pro";
+
+import { splitSyllables, toneSequence, toNumeric } from "../lib/content/pinyin";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const VENDOR = path.join(ROOT, "content", "vendor");
@@ -141,6 +143,54 @@ function pad(n: number, width: number): string {
   return String(n).padStart(width, "0");
 }
 
+/**
+ * Order English senses so the useful one comes first.
+ *
+ * The source dictionaries list "surname Na" before "that" for 那, which is
+ * technically true and pedagogically useless. Surname/name readings are demoted
+ * to the end (and dropped when a real sense exists), because a learner meeting
+ * 那 in unit 10 needs "that", not a family name.
+ */
+const LOW_PRIORITY_SENSE = /^(surname|family name|variant of|old variant of|used in|abbr\. for|see also|also written)/i;
+
+function rankMeanings(meanings: string[]): string[] {
+  const cleaned = meanings.map((m) => m.trim()).filter(Boolean);
+  if (cleaned.length <= 1) return cleaned;
+  const good = cleaned.filter((m) => !LOW_PRIORITY_SENSE.test(m));
+  const rest = cleaned.filter((m) => LOW_PRIORITY_SENSE.test(m));
+  // Keep at most one demoted sense, and only when nothing better exists.
+  return good.length > 0 ? good : rest.slice(0, 1);
+}
+
+/**
+ * Pick the reading that matches the syllabus.
+ *
+ * A single hanzi often has several readings, each with its own meanings, and
+ * the surname reading usually comes first (那 -> "surname Na" before "that").
+ * Matching on numeric pinyin is the only reliable way to get the right sense.
+ */
+function pickForm(
+  meta: CompleteEntry | undefined,
+  pinyin: string,
+): { transcriptions?: { numeric?: string }; meanings?: string[] } | undefined {
+  const forms = meta?.forms;
+  if (!forms || forms.length === 0) return undefined;
+
+  const target = pinyin ? toNumeric(pinyin).toLowerCase() : "";
+  const matching = target
+    ? forms.filter((f) => (f.transcriptions?.numeric ?? "").toLowerCase() === target)
+    : [];
+
+  const pool = matching.length > 0 ? matching : forms;
+  // Prefer a reading with real content over a surname-only reading, then keep
+  // the dictionary's own order rather than the longest gloss list.
+  const usable = pool.filter((f) =>
+    rankMeanings(f.meanings ?? []).some((m) => !LOW_PRIORITY_SENSE.test(m)),
+  );
+  return (usable.length > 0 ? usable : pool)[0];
+}
+
+
 function normalizeForMatch(text: string): string {
   return text
     .replace(/[“”"'’‘\s（）()、,，。.：:；;／/\-—…·]/g, "")
@@ -220,8 +270,59 @@ const cedictByWord = new Map<string, CedictEntry>();
 // Words
 // ---------------------------------------------------------------------------
 
+/**
+ * Resolve display pinyin and per-character tones.
+ *
+ * Many syllabus entries are written without syllable spaces (那邊 -> "nàbiān"),
+ * which makes syllable counting impossible. When the token count disagrees with
+ * the character count we fall back to per-character pinyin, which gives one
+ * tone per hanzi. The syllabus spelling is preserved whenever it is usable.
+ */
+function analyseWord(hanzi: string, pinyin: string): {
+  display: string;
+  tones: Array<0 | 1 | 2 | 3 | 4>;
+  repaired: boolean;
+} {
+  const chars = Array.from(hanzi).filter((c) => /[\u4e00-\u9fff]/.test(c));
+  const syllables = splitSyllables(pinyin);
+  const direct = pinyin ? toneSequence(pinyin) : [];
+
+  if (pinyin && chars.length > 0 && syllables.length === chars.length && direct.length === chars.length) {
+    return { display: pinyin, tones: direct, repaired: false };
+  }
+
+  const numeric = hanziPinyin(hanzi, { type: "array", toneType: "num" }) as string[];
+  const symbolic = hanziPinyin(hanzi, { type: "array", toneType: "symbol" }) as string[];
+  if (numeric.length !== chars.length) {
+    return { display: pinyin, tones: direct, repaired: false };
+  }
+
+  const tones = numeric.map((syllable) => {
+    const match = syllable.match(/(\d)$/);
+    return match ? (parseInt(match[1], 10) as 0 | 1 | 2 | 3 | 4) : 0;
+  });
+
+  return { display: symbolic.join(" "), tones, repaired: true };
+}
+
+/**
+ * Manual gloss fixes for words the open dictionaries miss entirely. Small on
+ * purpose: anything that can be sourced should be sourced.
+ */
+interface WordOverride {
+  meanings: string[];
+  note?: string;
+}
+
+const overridePath = path.join(VENDOR, "word-overrides.json");
+const wordOverrides: Record<string, WordOverride | string> = fs.existsSync(overridePath)
+  ? (JSON.parse(fs.readFileSync(overridePath, "utf8")) as Record<string, WordOverride | string>)
+  : {};
+
+
 const words: Word[] = [];
 const seenWords = new Set<string>();
+let repairedPinyin = 0;
 
 vocabRows.forEach((row, index) => {
   const raw = row.Word;
@@ -237,17 +338,19 @@ vocabRows.forEach((row, index) => {
 
   const levels = parseLevels(row.Level);
   const band = toBand(levels[0] ?? 1);
-  const pinyin = (row.Pinyin || "").replace(/[-–—]/g, " ").replace(/\s+/g, " ").trim();
+  const rawPinyin = (row.Pinyin || "").replace(/[-–—]/g, " ").replace(/\s+/g, " ").trim();
+  const analysed = analyseWord(hanzi, rawPinyin);
+  const pinyin = analysed.display;
   const meta = completeByWord.get(hanzi);
-  const form = meta?.forms?.[0];
-  let meanings = form?.meanings?.filter(Boolean) ?? [];
+  const form = pickForm(meta, pinyin);
+  let meanings = rankMeanings(form?.meanings?.filter(Boolean) ?? []);
   let glossary = meta ? "complete-hsk-vocabulary" : "";
 
   if (meanings.length === 0) {
     const numericKey = pinyin ? toNumeric(pinyin) : "";
     const cedict = cedictByKey.get(`${hanzi}|${numericKey}`) ?? cedictByWord.get(hanzi);
     if (cedict) {
-      meanings = cedict.meanings;
+      meanings = rankMeanings(cedict.meanings);
       glossary = "cc-cedict";
     }
   }
@@ -256,9 +359,16 @@ vocabRows.forEach((row, index) => {
     .map((p) => p.trim())
     .filter(Boolean);
 
+  const override = wordOverrides[hanzi];
+  if (override && typeof override === "object" && Array.isArray(override.meanings)) {
+    meanings = override.meanings;
+    glossary = "manual-override";
+  }
+
   const reviewFlags: string[] = [];
   if (meanings.length === 0) reviewFlags.push("missing-english");
   if (!pinyin) reviewFlags.push("missing-pinyin");
+  if (analysed.repaired) repairedPinyin += 1;
   if (levels.length === 0) reviewFlags.push("missing-level");
 
   const firstChar = Array.from(hanzi).find((c) => /[\u4e00-\u9fff]/.test(c)) ?? "";
@@ -271,7 +381,7 @@ vocabRows.forEach((row, index) => {
     sense,
     pinyin,
     pinyinNumeric: pinyin ? toNumeric(pinyin) : "",
-    tones: pinyin ? toneSequence(pinyin) : [],
+    tones: analysed.tones,
     band,
     bands: levels,
     pos: pos.length > 0 ? pos : (meta?.pos ?? []),
@@ -333,7 +443,6 @@ for (const [hanzi, band] of charBandById) {
 }
 characters.sort((a, b) => a.band - b.band || a.hanzi.localeCompare(b.hanzi));
 
-/** Unihan kRSUnicode stores Kangxi radical numbers; NFKC maps them to hanzi. */
 function kangxiToHanzi(radicalNumber: number): string | null {
   if (!Number.isFinite(radicalNumber) || radicalNumber < 1 || radicalNumber > 214) return null;
   return String.fromCodePoint(0x2f00 + radicalNumber - 1).normalize("NFKC");
@@ -702,4 +811,5 @@ fs.writeFileSync(path.join(OUT, "review-queue.csv"), `${reviewCsv}\n`);
 
 console.log(`\nSyllabus: ${syllabusLabel}`);
 console.log(`Units:    ${units.length} (${HSK_BANDS.map((b) => `L${b}:${bandUnitCounters.get(b)}`).join(" ")})`);
-console.log(`Flagged:  ${words.filter((w) => w.reviewFlags.length > 0).length} words need review\n`);
+console.log(`Flagged:  ${words.filter((w) => w.reviewFlags.length > 0).length} words need review`);
+console.log(`Pinyin:   ${repairedPinyin} words re-syllabified from the syllabus spelling\n`);

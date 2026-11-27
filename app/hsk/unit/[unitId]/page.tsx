@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { AudioLessonPlayer } from "@/components/audio/AudioLessonPlayer";
+import { LessonSessionPlayer } from "@/components/audio/LessonSessionPlayer";
 import { WordChip } from "@/components/hsk/WordChip";
 import { BAND_LABELS, type HskBand } from "@/content/schema";
 import {
@@ -109,7 +109,7 @@ export default async function HskUnitPage({
           <h2 id="audio-lesson-heading" className="sr-only">
             Audio lesson
           </h2>
-          <AudioLessonPlayer script={script} />
+          <LessonSessionPlayer script={script} />
         </section>
 
         <section
