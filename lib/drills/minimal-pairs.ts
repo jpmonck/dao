@@ -4,12 +4,17 @@
  * The corpus gives us characters and words, not a ready-made set of tone
  * contrasts. This module derives them:
  *
- *   1. Keep single-syllable items with a lexical tone 1-4. (Neutral tone is a
- *      duration/reduction contrast, not a four-way pitch contrast, and the
- *      drill asks the learner to pick a full tone.)
+ *   1. Keep one- and two-syllable items whose tones are all 1-4. (Neutral tone
+ *      is a duration/reduction contrast, not a pitch contrast, and the drill
+ *      asks the learner to pick a full tone pattern.)
  *   2. Strip the tone from the pinyin (`plainPinyin`) and group by that key.
  *   3. Keep one representative per tone in each group. A group with fewer than
  *      two tones cannot form a trial and is dropped.
+ *
+ * Two-syllable items train tone *sequences*, which is where learners actually
+ * fail: 3-3 sandhi is applied first so the label matches what a speaker says
+ * (可以 is labelled 2-3, not 3-3), and items are bucketed by syllable count as
+ * well as plain pinyin so 西安 (xi'an) never competes with 先 (xian).
  *
  * The result is data, not a lesson: `pickTrials` chooses what to ask, and the
  * seeded PRNG makes a request reproducible. There is no `Math.random`, no
@@ -34,11 +39,19 @@ export type ToneSequence = DrillTone[];
 
 export interface TonePairItem {
   hanzi: string;
-  /** Tone-marked pinyin, e.g. "mǎ". */
+  /** Tone-marked pinyin, e.g. "mǎ" or "lǎo shī". */
   pinyin: string;
-  /** Tone-stripped pinyin used as the bucket key, e.g. "ma". */
+  /** Tone-stripped pinyin, e.g. "ma" or "laoshi". */
   plain: string;
-  /** Lexical tone sequence. For this drill it is a single tone. */
+  /**
+   * Bucket id: `plain` for one syllable, `plain|2` for two. The separator keeps
+   * one-syllable and two-syllable homographs apart.
+   */
+  key: string;
+  /**
+   * The tone pattern the learner has to identify, one entry per syllable.
+   * Surface tones: third-tone sandhi is already applied.
+   */
   tones: ToneSequence;
   /** Lowest HSK band where the item is introduced. */
   band: number;
@@ -69,6 +82,8 @@ export interface PickTrialsOptions {
   bands?: ReadonlyArray<number>;
   /** Integer seed. The same seed always produces the same trials. */
   seed: number;
+  /** Restrict to one- or two-syllable items. Omit for both. */
+  syllables?: 1 | 2;
   /**
    * Only build four-option trials that contain all of tones 1, 2, 3 and 4.
    * Buckets that cannot supply all four are skipped.
@@ -89,6 +104,8 @@ export interface MinimalPairStats {
   itemCount: number;
   /** Per band: how many playable buckets and source items it contains. */
   byBand: Record<string, { buckets: number; items: number }>;
+  /** Per syllable count: how many playable buckets and source items. */
+  bySyllables: Record<string, { buckets: number; items: number }>;
 }
 
 const ALL_BANDS: ReadonlyArray<number> = [1, 2, 3, 4, 5, 6, 7];
@@ -138,9 +155,29 @@ function cleanGloss(gloss: string | null | undefined): string {
   return (gloss ?? "").trim();
 }
 
+/** Third-tone sandhi: 3+3 is spoken 2+3. Only the first syllable changes. */
+function applySandhi(tones: ToneSequence): ToneSequence {
+  const out = [...tones];
+  if (out.length >= 2 && out[0] === 3 && out[1] === 3) out[0] = 2;
+  return out;
+}
+
+/** Bucket id. One syllable keeps the bare pinyin; longer words are tagged. */
+function bucketKey(plain: string, syllables: number): string {
+  return syllables <= 1 ? plain : `${plain}|${syllables}`;
+}
+
+function compareTones(a: ReadonlyArray<number>, b: ReadonlyArray<number>): number {
+  const length = Math.min(a.length, b.length);
+  for (let i = 0; i < length; i += 1) {
+    if (a[i] !== b[i]) return a[i] - b[i];
+  }
+  return a.length - b.length;
+}
+
 /**
  * Normalise one corpus/raw item. Returns null for anything that cannot be a
- * single-tone minimal-pair member (multi-syllable, neutral tone, bad pinyin).
+ * minimal-pair member (more than two syllables, neutral tone, bad pinyin).
  */
 function makeItem(
   hanzi: string,
@@ -153,12 +190,13 @@ function makeItem(
   if (!cleanHanzi || !cleanPinyin) return null;
 
   const syllables = splitSyllables(cleanPinyin);
-  if (syllables.length !== 1) return null;
+  if (syllables.length < 1 || syllables.length > 2) return null;
 
-  const tones = toneSequence(cleanPinyin);
-  if (tones.length !== 1) return null;
-  const tone = tones[0];
-  if (tone < 1 || tone > 4) return null;
+  const lexical = toneSequence(cleanPinyin);
+  if (lexical.length !== syllables.length) return null;
+  if (lexical.some((tone) => tone < 1 || tone > 4)) return null;
+
+  const tones = applySandhi(lexical as ToneSequence);
 
   const plain = plainPinyin(cleanPinyin);
   if (!plain || !/^[a-z]+$/.test(plain)) return null;
@@ -167,7 +205,8 @@ function makeItem(
     hanzi: cleanHanzi,
     pinyin: cleanPinyin,
     plain,
-    tones: [tone],
+    key: bucketKey(plain, syllables.length),
+    tones,
     band: Number.isFinite(band) ? Math.trunc(band) : 1,
     gloss: cleanGloss(gloss),
   };
@@ -211,7 +250,7 @@ function buildIndexFromItems(
   const byToneSignature = new Map<string, TonePairItem>();
 
   for (const item of normaliseItems(items)) {
-    const signature = `${item.plain}|${item.tones.join("-")}`;
+    const signature = `${item.key}~${item.tones.join("-")}`;
     const current = byToneSignature.get(signature);
     if (!current || isBetterRepresentative(item, current)) {
       byToneSignature.set(signature, item);
@@ -220,15 +259,15 @@ function buildIndexFromItems(
 
   const index = new Map<string, TonePairItem[]>();
   for (const item of byToneSignature.values()) {
-    const bucket = index.get(item.plain);
+    const bucket = index.get(item.key);
     if (bucket) bucket.push(item);
-    else index.set(item.plain, [item]);
+    else index.set(item.key, [item]);
   }
 
-  for (const [plain, bucket] of index) {
+  for (const [key, bucket] of index) {
     bucket.sort(
       (a, b) =>
-        a.tones[0] - b.tones[0] ||
+        compareTones(a.tones, b.tones) ||
         a.band - b.band ||
         a.hanzi.localeCompare(b.hanzi, "zh"),
     );
@@ -244,10 +283,10 @@ function buildIndexFromItems(
     });
 
     if (deduped.length < 2) {
-      index.delete(plain);
+      index.delete(key);
       continue;
     }
-    index.set(plain, deduped);
+    index.set(key, deduped);
   }
 
   return index;
@@ -308,11 +347,11 @@ function loadCorpusItems(): TonePairItem[] {
     if (item) raw.push(item);
   }
 
-  // Single-character words are the "single content word" candidates: they
-  // supply a gloss and a word-level band for characters the character pack
-  // introduces without one.
+  // Words supply a gloss and a word-level band for characters the character
+  // pack introduces without one, plus every two-syllable item: tone sequences
+  // are where sandhi and sequence memory actually live.
   for (const word of words) {
-    if (word.hanzi.length !== 1) continue;
+    if (word.hanzi.length < 1 || word.hanzi.length > 2) continue;
     const item = makeItem(
       word.hanzi,
       word.pinyin,
@@ -356,6 +395,9 @@ interface BucketCandidate {
 }
 
 function bucketHasAllFourTones(items: ReadonlyArray<TonePairItem>): boolean {
+  // Only meaningful for single syllables; a two-syllable "all four" check would
+  // silently compare first tones and mislabel the drill.
+  if (items.some((item) => item.tones.length !== 1)) return false;
   const tones = new Set(items.map((item) => item.tones[0]));
   return tones.has(1) && tones.has(2) && tones.has(3) && tones.has(4);
 }
@@ -385,6 +427,9 @@ function buildTrials(
   for (const [, bucket] of bucketEntries) {
     const items = bucket
       .filter((item) => !allowedBands || allowedBands.has(item.band))
+      .filter(
+        (item) => options.syllables === undefined || item.tones.length === options.syllables,
+      )
       .slice();
 
     if (items.length < 2) continue;
@@ -411,7 +456,7 @@ function buildTrials(
     if (trials.length >= requested) break;
 
     const { items, prompt } = candidate;
-    const promptKey = `${prompt.plain}|${prompt.tones.join("-")}|${prompt.hanzi}`;
+    const promptKey = `${prompt.key}~${prompt.tones.join("-")}~${prompt.hanzi}`;
     if (usedPrompts.has(promptKey)) continue;
 
     const seenHanzi = new Set<string>([prompt.hanzi]);
@@ -483,6 +528,7 @@ export function pickContrastPairs(
       count,
       bands: ALL_BANDS,
       seed,
+      syllables: 1,
     },
     2,
   );
@@ -543,6 +589,32 @@ export function describeConfusion(tones: ReadonlyArray<number>): string {
   return "These tones differ mainly in pitch height and direction; listen to the contour, not the spelling.";
 }
 
+/** "3–3", "2–4": a compact label for a tone pattern. */
+export function formatTonePattern(tones: ReadonlyArray<number>): string {
+  return tones.map((tone) => (tone >= 1 && tone <= 4 ? String(tone) : "?")).join("–");
+}
+
+/**
+ * A precise note for a wrong tone *sequence*: name the first syllable that
+ * differed instead of describing both patterns loosely.
+ */
+export function describeSequenceMiss(
+  expected: ReadonlyArray<number>,
+  chosen: ReadonlyArray<number>,
+): string {
+  if (expected.length < 2 || expected.length !== chosen.length) {
+    return describeConfusion([...expected, ...chosen]);
+  }
+  for (let i = 0; i < expected.length; i += 1) {
+    if (expected[i] === chosen[i]) continue;
+    const position = i === 0 ? "first" : i === 1 ? "second" : `syllable ${i + 1}`;
+    return `The ${position} syllable was ${toneName(expected[i])}, not ${toneName(
+      chosen[i],
+    )}; the rest of the pattern matched.`;
+  }
+  return "The tones matched; the characters differ.";
+}
+
 /** Counts used by the API. Buckets are already the playable, de-duplicated set. */
 export function getMinimalPairStats(
   index: Map<string, TonePairItem[]>,
@@ -565,9 +637,22 @@ export function getMinimalPairStats(
     byBand[String(band)] = { buckets: playable, items };
   }
 
+  const bySyllables: Record<string, { buckets: number; items: number }> = {};
+  for (const syllables of [1, 2]) {
+    let playable = 0;
+    let items = 0;
+    for (const bucket of buckets) {
+      if (bucket.some((item) => item.tones.length !== syllables)) continue;
+      items += bucket.length;
+      playable += 1;
+    }
+    bySyllables[String(syllables)] = { buckets: playable, items };
+  }
+
   return {
     bucketCount: buckets.length,
     itemCount,
     byBand,
+    bySyllables,
   };
 }

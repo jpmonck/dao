@@ -39,11 +39,13 @@ export default function DrillsPage() {
         <section className="rounded-xl border p-5 dark:border-slate-800">
           <h2 className="text-base font-semibold">Tone pairs</h2>
           <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
-            Same syllable, different tone: wǎn against wán. High-variability training, one contrast at a
-            time.
+            Same syllable, different tone: wǎn against wán. Then the same idea across two syllables, where
+            sequences and sandhi actually bite. High-variability training, one contrast at a time.
           </p>
           <p className="mt-3 text-xs text-gray-500 dark:text-gray-400">
-            {tone.bucketCount} playable contrasts across {tone.itemCount} characters and words.
+            {tone.bySyllables["1"]?.buckets ?? 0} single-tone and{" "}
+            {tone.bySyllables["2"]?.buckets ?? 0} two-syllable contrasts across {tone.itemCount}{" "}
+            characters and words.
           </p>
           <Link
             href="/drills/tone"

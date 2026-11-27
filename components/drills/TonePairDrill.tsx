@@ -5,6 +5,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ToneContour } from "@/components/audio/ToneContour";
 import {
   describeConfusion,
+  describeSequenceMiss,
+  formatTonePattern,
   scoreAnswer,
   toneName,
   type TonePairTrial,
@@ -12,6 +14,7 @@ import {
 import { cn } from "@/lib/utils";
 
 type VoiceState = "pending" | "ready" | "missing";
+type ContrastSize = 1 | 2;
 
 export interface TonePairDrillProps {
   trials: TonePairTrial[];
@@ -19,11 +22,13 @@ export interface TonePairDrillProps {
   band?: number;
   count?: number;
   initialSeed?: number;
+  /** One-syllable tone contrasts (default) or two-syllable sequences. */
+  syllables?: ContrastSize;
 }
 
 interface TrialResult {
   id: string;
-  tone: number;
+  tones: number[];
   correct: boolean;
 }
 
@@ -34,11 +39,57 @@ function percent(correct: number, total: number): number {
   return Math.round((correct / total) * 100);
 }
 
+/** ToneContour only accepts validated tone slots. */
+function toneSlot(tone: number): 1 | 2 | 3 | 4 {
+  return tone === 1 || tone === 2 || tone === 3 || tone === 4 ? tone : 4;
+}
+
+/** "third tone" for one syllable, "2–3" for a pattern. */
+function patternLabel(tones: readonly number[]): string {
+  return tones.length <= 1 ? toneName(tones[0] ?? 0) : formatTonePattern(tones);
+}
+
+function describeMiss(expected: readonly number[], chosen: readonly number[]): string {
+  if (expected.length > 1) return describeSequenceMiss(expected, chosen);
+  return describeConfusion([chosen[0] ?? 0, expected[0] ?? 0]);
+}
+
+function TonePattern({ tones, active, height }: { tones: number[]; active?: boolean; height: number }) {
+  return (
+    <div className="flex gap-2">
+      {tones.map((tone, index) => (
+        <div key={index} className="min-w-0 flex-1">
+          <p className="text-xs text-muted-foreground">
+            {index === 0 ? "first" : "second"} · {toneName(tone)}
+          </p>
+          <ToneContour
+            tone={toneSlot(tone)}
+            label={index === 0 ? "syllable 1" : "syllable 2"}
+            active={active}
+            height={height}
+          />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/**
+ * Tone minimal-pair drill.
+ *
+ * One-syllable trials train the four-way pitch contrast. Two-syllable trials
+ * train tone sequences, where sandhi and sequence memory live; those labels are
+ * surface tones (3-3 is shown as 2-3) because that is what the audio says.
+ *
+ * HVPT needs more than one talker, so every installed Mandarin voice is
+ * rotated across trials at slightly different rates.
+ */
 export function TonePairDrill({
   trials,
   band,
   count = 10,
   initialSeed = 1,
+  syllables = 1,
 }: TonePairDrillProps) {
   const [currentTrials, setCurrentTrials] = useState<TonePairTrial[]>(trials);
   const [trialIndex, setTrialIndex] = useState(0);
@@ -46,6 +97,7 @@ export function TonePairDrill({
   const [results, setResults] = useState<TrialResult[]>([]);
   const [phase, setPhase] = useState<"drill" | "summary">("drill");
   const [seed, setSeed] = useState(initialSeed);
+  const [mode, setMode] = useState<ContrastSize>(syllables);
   const [announcement, setAnnouncement] = useState("");
   const [voiceState, setVoiceState] = useState<VoiceState>("pending");
   const [loading, setLoading] = useState(false);
@@ -60,10 +112,11 @@ export function TonePairDrill({
   const total = currentTrials.length;
   const answered = chosenIndex !== null;
   const score = current && answered ? scoreAnswer(current, chosenIndex) : null;
-  const promptTone = current?.prompt.tones[0] ?? 0;
-  const chosenTone = score?.chosen?.tones[0] ?? 0;
-  const expectedTone = score?.expected?.tones[0] ?? promptTone;
+  const promptTones = current?.prompt.tones ?? [];
+  const expectedTones = score?.expected?.tones ?? promptTones;
+  const chosenTones = score?.chosen?.tones ?? [];
   const correctCount = results.filter((result) => result.correct).length;
+  const isSequence = (current?.prompt.tones.length ?? mode) > 1;
 
   // A new server render (for example, a band link) replaces the set.
   useEffect(() => {
@@ -72,10 +125,11 @@ export function TonePairDrill({
     setChosenIndex(null);
     setResults([]);
     setSeed(initialSeed);
+    setMode(syllables);
     setPhase("drill");
     setAnnouncement("");
     setError(null);
-  }, [initialSeed, trials]);
+  }, [initialSeed, syllables, trials]);
 
   useEffect(() => {
     mountedRef.current = true;
@@ -152,28 +206,30 @@ export function TonePairDrill({
       if (!current || chosenIndex !== null) return;
 
       const result = scoreAnswer(current, index);
-      const tone = current.prompt.tones[0] ?? 0;
+      const tones = [...current.prompt.tones];
       setChosenIndex(index);
       setResults((previous) => [
         ...previous,
-        { id: current.id, tone, correct: result.correct },
+        { id: current.id, tones, correct: result.correct },
       ]);
 
-      const pickedTone = result.chosen?.tones[0] ?? tone;
-      const rightTone = result.expected?.tones[0] ?? tone;
+      const picked = result.chosen?.tones ?? tones;
+      const expected = result.expected?.tones ?? tones;
 
       if (result.correct) {
         setAnnouncement(
-          `Correct. ${current.prompt.hanzi}, ${current.prompt.pinyin}, ${toneName(rightTone)}. Press Enter to continue.`,
+          `Correct. ${current.prompt.hanzi}, ${current.prompt.pinyin}, ${patternLabel(
+            expected,
+          )}. Press Enter to continue.`,
         );
       } else {
         setAnnouncement(
-          `Not quite. You chose ${toneName(pickedTone)}. The prompt was ${toneName(
-            rightTone,
-          )}, ${current.prompt.hanzi}, ${current.prompt.pinyin}. ${describeConfusion([
-            pickedTone,
-            rightTone,
-          ])} Press Enter to continue.`,
+          `Not quite. You chose ${patternLabel(picked)}. The prompt was ${patternLabel(
+            expected,
+          )}, ${current.prompt.hanzi}, ${current.prompt.pinyin}. ${describeMiss(
+            expected,
+            picked,
+          )} Press Enter to continue.`,
         );
       }
     },
@@ -185,7 +241,7 @@ export function TonePairDrill({
 
     if (trialIndex >= currentTrials.length - 1) {
       setPhase("summary");
-      setAnnouncement("Drill complete. Your per-tone accuracy is below.");
+      setAnnouncement("Drill complete. Your accuracy by tone pattern is below.");
       return;
     }
 
@@ -257,58 +313,101 @@ export function TonePairDrill({
     return () => window.removeEventListener("keydown", handler);
   }, []);
 
-  const drillAgain = useCallback(async () => {
-    const nextSeed = seed + 1;
-    setLoading(true);
-    setError(null);
+  const loadTrials = useCallback(
+    async (nextSeed: number, nextMode: ContrastSize) => {
+      setLoading(true);
+      setError(null);
 
-    try {
-      const params = new URLSearchParams({
-        count: String(count),
-        seed: String(nextSeed),
-      });
-      if (band !== undefined) params.set("band", String(band));
+      try {
+        const params = new URLSearchParams({
+          count: String(count),
+          seed: String(nextSeed),
+          syllables: String(nextMode),
+        });
+        if (band !== undefined) params.set("band", String(band));
 
-      const response = await fetch(`/api/drills/tone?${params.toString()}`, {
-        cache: "no-store",
-      });
-      if (!response.ok) {
-        throw new Error(`Could not load a new drill (HTTP ${response.status}).`);
+        const response = await fetch(`/api/drills/tone?${params.toString()}`, {
+          cache: "no-store",
+        });
+        if (!response.ok) {
+          throw new Error(`Could not load a new drill (HTTP ${response.status}).`);
+        }
+
+        const payload = (await response.json()) as { trials?: TonePairTrial[] };
+        if (!Array.isArray(payload.trials)) {
+          throw new Error("The drill response was malformed.");
+        }
+        if (!mountedRef.current) return;
+
+        setSeed(nextSeed);
+        setMode(nextMode);
+        setCurrentTrials(payload.trials);
+        setTrialIndex(0);
+        setChosenIndex(null);
+        setResults([]);
+        setPhase("drill");
+        setAnnouncement("");
+      } catch (caught) {
+        if (!mountedRef.current) return;
+        setError(
+          caught instanceof Error ? caught.message : "Could not load a new drill.",
+        );
+      } finally {
+        if (mountedRef.current) setLoading(false);
       }
+    },
+    [band, count],
+  );
 
-      const payload = (await response.json()) as { trials?: TonePairTrial[] };
-      if (!Array.isArray(payload.trials)) {
-        throw new Error("The drill response was malformed.");
-      }
-      if (!mountedRef.current) return;
+  const drillAgain = useCallback(() => {
+    void loadTrials(seed + 1, mode);
+  }, [loadTrials, mode, seed]);
 
-      setSeed(nextSeed);
-      setCurrentTrials(payload.trials);
-      setTrialIndex(0);
-      setChosenIndex(null);
-      setResults([]);
-      setPhase("drill");
-      setAnnouncement("");
-    } catch (caught) {
-      if (!mountedRef.current) return;
-      setError(
-        caught instanceof Error ? caught.message : "Could not load a new drill.",
-      );
-    } finally {
-      if (mountedRef.current) setLoading(false);
-    }
-  }, [band, count, seed]);
+  const changeMode = useCallback(
+    (next: ContrastSize) => {
+      if (next === mode || loading) return;
+      void loadTrials(seed + 1, next);
+    },
+    [loadTrials, loading, mode, seed],
+  );
 
-  const toneRows = useMemo(() => {
-    const byTone = new Map<number, { correct: number; total: number }>();
+  const summaryRows = useMemo(() => {
+    const groups = new Map<string, { label: string; correct: number; total: number }>();
     for (const result of results) {
-      const row = byTone.get(result.tone) ?? { correct: 0, total: 0 };
+      const key = result.tones.join("-");
+      const row = groups.get(key) ?? {
+        label: patternLabel(result.tones),
+        correct: 0,
+        total: 0,
+      };
       row.total += 1;
       if (result.correct) row.correct += 1;
-      byTone.set(result.tone, row);
+      groups.set(key, row);
     }
-    return [...byTone.entries()].sort((a, b) => a[0] - b[0]);
+    return [...groups.entries()].sort((a, b) => a[1].label.localeCompare(b[1].label));
   }, [results]);
+
+  const modeToggle = (
+    <div className="flex items-center gap-1.5" role="group" aria-label="Contrast size">
+      {([1, 2] as const).map((value) => (
+        <button
+          key={value}
+          type="button"
+          onClick={() => changeMode(value)}
+          aria-pressed={mode === value}
+          disabled={loading}
+          className={cn(
+            "rounded-md border px-2.5 py-1 text-xs font-medium transition-colors disabled:opacity-60",
+            mode === value
+              ? "border-primary bg-primary text-primary-foreground"
+              : "border-border hover:bg-secondary",
+          )}
+        >
+          {value === 1 ? "One syllable" : "Two syllables"}
+        </button>
+      ))}
+    </div>
+  );
 
   if (!current && phase !== "summary") {
     return (
@@ -321,15 +420,20 @@ export function TonePairDrill({
             No tone pairs are available for this band yet.
           </p>
           <p className="mt-1 text-sm text-muted-foreground">
-            The corpus has fewer than two tones for every syllable in the
-            selected band. Try another band.
+            {mode === 1
+              ? "The corpus has fewer than two tones for every syllable in the selected band."
+              : "The corpus has fewer than two tone patterns for the two-syllable words in the selected band."}{" "}
+            Try another band or another contrast size.
           </p>
-          <a
-            href="/drills/tone?band=1"
-            className="mt-3 inline-flex rounded-md border border-border bg-background px-3 py-2 text-sm font-medium hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-          >
-            Try HSK 1
-          </a>
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            {modeToggle}
+            <a
+              href="/drills/tone?band=1"
+              className="inline-flex rounded-md border border-border bg-background px-3 py-2 text-sm font-medium hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            >
+              Try HSK 1
+            </a>
+          </div>
         </div>
         {error ? (
           <p role="alert" className="text-sm text-destructive">
@@ -355,16 +459,17 @@ export function TonePairDrill({
             Drill complete
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            {correctCount} of {results.length} correct ({overall}%).
+            {correctCount} of {results.length} correct ({overall}%).{" "}
+            {mode === 1 ? "One-syllable contrasts." : "Two-syllable tone sequences."}
           </p>
 
           <ul className="mt-4 divide-y divide-border">
-            {toneRows.map(([tone, row]) => (
+            {summaryRows.map(([key, row]) => (
               <li
-                key={tone}
+                key={key}
                 className="flex flex-wrap items-center justify-between gap-2 py-2 text-sm"
               >
-                <span className="font-medium capitalize">{toneName(tone)}</span>
+                <span className="font-medium capitalize">{row.label}</span>
                 <span className="tabular-nums text-muted-foreground">
                   {row.correct} / {row.total} ({percent(row.correct, row.total)}%)
                 </span>
@@ -372,16 +477,19 @@ export function TonePairDrill({
             ))}
           </ul>
 
-          <button
-            type="button"
-            onClick={() => void drillAgain()}
-            disabled={loading}
-            className="mt-5 inline-flex rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-          >
-            {loading ? "Loading new drill..." : "Drill again"}
-          </button>
+          <div className="mt-5 flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={drillAgain}
+              disabled={loading}
+              className="inline-flex rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            >
+              {loading ? "Loading new drill..." : "Drill again"}
+            </button>
+            {modeToggle}
+          </div>
           <p className="mt-2 text-xs text-muted-foreground">
-            A new seed reshuffles the trials.
+            A new seed reshuffles the trials; switching contrast size also draws a new set.
           </p>
         </section>
 
@@ -413,8 +521,9 @@ export function TonePairDrill({
         <span className="font-medium tabular-nums">
           Trial {trialIndex + 1} of {total}
         </span>
-        <span className="tabular-nums text-muted-foreground">
-          {correctCount} correct
+        <span className="flex flex-wrap items-center gap-2">
+          {modeToggle}
+          <span className="tabular-nums text-muted-foreground">{correctCount} correct</span>
         </span>
       </div>
 
@@ -437,7 +546,9 @@ export function TonePairDrill({
         className="rounded-lg border border-border bg-card p-5 text-center"
       >
         <p className="text-sm text-muted-foreground">
-          Listen, then choose the character you heard.
+          {isSequence
+            ? "Listen, then choose the word whose tone pattern you heard."
+            : "Listen, then choose the character you heard."}
         </p>
         <button
           type="button"
@@ -453,14 +564,13 @@ export function TonePairDrill({
 
       <div
         role="group"
-        aria-label="Choose the character you heard"
+        aria-label={isSequence ? "Choose the word you heard" : "Choose the character you heard"}
         className="grid grid-cols-2 gap-2 sm:grid-cols-4"
       >
         {current.options.map((option, index) => {
           const isCorrectOption = index === current.correctIndex;
           const isWrongChoice =
             answered && index === chosenIndex && !isCorrectOption;
-          const tone = option.tones[0] ?? 0;
 
           return (
             <button
@@ -469,8 +579,8 @@ export function TonePairDrill({
               onClick={() => choose(index)}
               disabled={answered}
               aria-pressed={chosenIndex === index}
-              aria-label={`Option ${index + 1}: ${option.hanzi}, ${toneName(
-                tone,
+              aria-label={`Option ${index + 1}: ${option.hanzi}, ${patternLabel(
+                option.tones,
               )}${answered ? `, ${option.pinyin}` : ""}`}
               className={cn(
                 "flex min-h-[6rem] flex-col items-center justify-center rounded-lg border px-2 py-3 text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
@@ -491,7 +601,7 @@ export function TonePairDrill({
               </span>
               {answered ? (
                 <span className="mt-2 block text-xs text-muted-foreground">
-                  {option.pinyin} · {toneName(tone)}
+                  {option.pinyin} · {patternLabel(option.tones)}
                 </span>
               ) : (
                 <span className="mt-2 block text-xs tabular-nums text-muted-foreground">
@@ -531,7 +641,7 @@ export function TonePairDrill({
                 </span>{" "}
                 <span>{current.prompt.pinyin}</span>{" "}
                 <span className="text-muted-foreground">
-                  · {toneName(expectedTone)}
+                  · {patternLabel(expectedTones)}
                 </span>
               </p>
               {current.prompt.gloss ? (
@@ -540,11 +650,10 @@ export function TonePairDrill({
                 </p>
               ) : null}
               <div className="mt-3 max-w-md">
-                <ToneContour
-                  tone={expectedTone}
-                  label={current.prompt.pinyin}
+                <TonePattern
+                  tones={expectedTones}
+                  height={expectedTones.length > 1 ? 88 : 96}
                   active
-                  height={96}
                 />
               </div>
             </>
@@ -552,14 +661,14 @@ export function TonePairDrill({
             <>
               <p className="mt-1 text-sm">
                 You chose{" "}
-                <span className="font-medium">{toneName(chosenTone)}</span>{" "}
+                <span className="font-medium">{patternLabel(chosenTones)}</span>{" "}
                 {score.chosen ? (
                   <span lang="zh-CN" className="text-lg font-semibold">
                     {score.chosen.hanzi}
                   </span>
                 ) : null}
                 . The prompt was{" "}
-                <span className="font-medium">{toneName(expectedTone)}</span>{" "}
+                <span className="font-medium">{patternLabel(expectedTones)}</span>{" "}
                 <span lang="zh-CN" className="text-lg font-semibold">
                   {current.prompt.hanzi}
                 </span>{" "}
@@ -570,26 +679,15 @@ export function TonePairDrill({
                   {current.prompt.gloss}
                 </p>
               ) : null}
-              <p className="mt-2 text-sm">
-                {describeConfusion([chosenTone, expectedTone])}
-              </p>
-              <div className="mt-3 grid gap-3 sm:grid-cols-2">
+              <p className="mt-2 text-sm">{describeMiss(expectedTones, chosenTones)}</p>
+              <div className="mt-3 grid gap-4 sm:grid-cols-2">
                 <div>
                   <p className="text-xs text-muted-foreground">Your pick</p>
-                  <ToneContour
-                    tone={chosenTone}
-                    label={score.chosen?.pinyin}
-                    height={88}
-                  />
+                  <TonePattern tones={chosenTones} height={80} />
                 </div>
                 <div>
                   <p className="text-xs text-muted-foreground">Prompt</p>
-                  <ToneContour
-                    tone={expectedTone}
-                    label={current.prompt.pinyin}
-                    active
-                    height={88}
-                  />
+                  <TonePattern tones={expectedTones} height={80} active />
                 </div>
               </div>
             </>
@@ -601,7 +699,9 @@ export function TonePairDrill({
         </section>
       ) : (
         <p className="text-sm text-muted-foreground">
-          Choose the character whose tone matches the audio.
+          {isSequence
+            ? "Choose the word whose tone pattern matches the audio."
+            : "Choose the character whose tone matches the audio."}
         </p>
       )}
 

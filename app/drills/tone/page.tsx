@@ -26,19 +26,31 @@ function parseBand(raw: string | undefined): number {
   return Number.isInteger(value) && value >= 1 && value <= 7 ? value : 1;
 }
 
+function parseSyllables(raw: string | undefined): 1 | 2 {
+  return raw === "2" ? 2 : 1;
+}
+
 export default async function ToneDrillPage({
   searchParams,
 }: {
-  searchParams: Promise<{ band?: string }>;
+  searchParams: Promise<{ band?: string; syllables?: string }>;
 }) {
-  const { band: bandParam } = await searchParams;
+  const { band: bandParam, syllables: syllablesParam } = await searchParams;
   const band = parseBand(bandParam);
+  const syllables = parseSyllables(syllablesParam);
 
   const index = buildMinimalPairIndex();
-  const seed = band * 7919 + 1;
-  const trials = pickTrials({ index, count: TRIAL_COUNT, bands: [band], seed });
+  const seed = band * 7919 + 1 + (syllables === 2 ? 104_729 : 0);
+  const trials = pickTrials({
+    index,
+    count: TRIAL_COUNT,
+    bands: [band],
+    seed,
+    syllables,
+  });
   const stats = getMinimalPairStats(index);
   const bandStats = stats.byBand[String(band)];
+  const sizeStats = stats.bySyllables[String(syllables)];
 
   return (
     <main className="min-h-screen bg-background text-foreground">
@@ -68,9 +80,9 @@ export default async function ToneDrillPage({
             Tone minimal pairs
           </h1>
           <p className="text-base leading-relaxed text-muted-foreground">
-            Hear one syllable, then choose the character you heard. Every option
-            uses the same sounds and differs only in tone, so the answer is in
-            the pitch contour, not the spelling.
+            {syllables === 1
+              ? "Hear one syllable, then choose the character you heard. Every option uses the same sounds and differs only in tone, so the answer is in the pitch contour, not the spelling."
+              : "Hear a two-syllable word, then choose the word whose tone pattern you heard. Sandhi is applied: 3–3 is spoken and labelled 2–3, so the label matches the audio."}
           </p>
         </header>
 
@@ -81,7 +93,7 @@ export default async function ToneDrillPage({
               return (
                 <li key={entry}>
                   <Link
-                    href={`/drills/tone?band=${entry}`}
+                    href={`/drills/tone?band=${entry}&syllables=${syllables}`}
                     aria-current={active ? "page" : undefined}
                     className={
                       active
@@ -97,9 +109,30 @@ export default async function ToneDrillPage({
           </ul>
         </nav>
 
+        <nav aria-label="Contrast size" className="mt-3">
+          <ul className="flex flex-wrap gap-2 text-sm">
+            {([1, 2] as const).map((size) => (
+              <li key={size}>
+                <Link
+                  href={`/drills/tone?band=${band}&syllables=${size}`}
+                  aria-current={size === syllables ? "page" : undefined}
+                  className={
+                    size === syllables
+                      ? "inline-flex rounded-md border border-primary bg-primary px-3 py-1.5 font-medium text-primary-foreground"
+                      : "inline-flex rounded-md border border-border bg-card px-3 py-1.5 font-medium text-muted-foreground hover:bg-secondary hover:text-foreground"
+                  }
+                >
+                  {size === 1 ? "One syllable" : "Two syllables"}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
         <p className="mt-3 text-xs text-muted-foreground">
-          {stats.bucketCount} minimal-pair buckets in the corpus,{" "}
-          {bandStats?.buckets ?? 0} playable in {BAND_LABELS[band]}, and{" "}
+          {sizeStats?.buckets ?? 0} playable{" "}
+          {syllables === 1 ? "single-tone" : "two-syllable"} buckets in the whole
+          corpus, {bandStats?.buckets ?? 0} playable in {BAND_LABELS[band]}, and{" "}
           {bandStats?.items ?? 0} source items in this band.
           {bandStats && bandStats.buckets < 10
             ? " This band is thin; fewer than ten contrasts can be drawn from it."
@@ -115,6 +148,7 @@ export default async function ToneDrillPage({
             band={band}
             count={TRIAL_COUNT}
             initialSeed={seed}
+            syllables={syllables}
           />
         </section>
       </div>

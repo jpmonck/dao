@@ -9,10 +9,12 @@ import {
 /**
  * Tone minimal-pair trials.
  *
- * GET /api/drills/tone?count=10&seed=123&band=1
+ * GET /api/drills/tone?count=10&seed=123&band=1&syllables=2
  *
  * Public corpus data, no user state. The payload is cacheable at the edge for
- * an hour; `seed` makes a specific set reproducible.
+ * an hour; `seed` makes a specific set reproducible. `syllables=2` switches
+ * from single-tone contrasts to tone-sequence contrasts (with third-tone
+ * sandhi applied to the labels).
  */
 export const runtime = "nodejs";
 export const revalidate = 3600;
@@ -68,6 +70,15 @@ export function GET(request: NextRequest): NextResponse {
     seed = parsed;
   }
 
+  let syllables: 1 | 2 | undefined;
+  if (params.has("syllables")) {
+    const parsed = parseInteger(params.get("syllables") ?? "", 1, 2);
+    if (parsed === null) {
+      return badRequest("syllables must be 1 or 2");
+    }
+    syllables = parsed as 1 | 2;
+  }
+
   const bandRaw = params.get("band");
   let bands: number[] | undefined;
   if (bandRaw !== null) {
@@ -79,7 +90,7 @@ export function GET(request: NextRequest): NextResponse {
   }
 
   const index = buildMinimalPairIndex();
-  const trials = pickTrials({ index, count, seed, bands });
+  const trials = pickTrials({ index, count, seed, bands, syllables });
   const stats = getMinimalPairStats(index);
 
   return NextResponse.json(

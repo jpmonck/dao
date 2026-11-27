@@ -487,8 +487,13 @@ Query:
 | `count` | integer 1–40 | `10` | Number of trials. |
 | `seed` | integer | `1` | Same seed → same set. |
 | `band` | integer 1–7 | all bands | Restrict items to one band. |
+| `syllables` | `1` or `2` | all | `2` draws tone-*sequence* contrasts from two-syllable words. |
 
-Each trial groups same-syllable items that differ only in tone:
+Each trial groups items with the same syllable structure that differ only in
+their tone pattern. With `syllables=2` the labels are surface tones: 3–3 sandhi
+is already applied, so 可以 is labelled 2–3 because that is what is spoken.
+Bucket keys are `plain` for one syllable and `plain|2` for two, so 西安
+(`xian|2`) never competes with 先 (`xian`).
 
 ```json
 {
@@ -497,25 +502,31 @@ Each trial groups same-syllable items that differ only in tone:
       "id": "mp-1-0-qi-3",
       "prompt": { "hanzi": "起", "pinyin": "qǐ", "tones": [3], "gloss": "to rise" },
       "options": [
-        { "hanzi": "起", "pinyin": "qǐ", "plain": "qi", "tones": [3], "band": 1, "gloss": "to rise" },
-        { "hanzi": "气", "pinyin": "qì", "plain": "qi", "tones": [4], "band": 1, "gloss": "gas; air" },
-        { "hanzi": "七", "pinyin": "qī", "plain": "qi", "tones": [1], "band": 1, "gloss": "seven" }
+        { "hanzi": "起", "pinyin": "qǐ", "plain": "qi", "key": "qi", "tones": [3], "band": 1, "gloss": "to rise" },
+        { "hanzi": "气", "pinyin": "qì", "plain": "qi", "key": "qi", "tones": [4], "band": 1, "gloss": "gas; air" },
+        { "hanzi": "七", "pinyin": "qī", "plain": "qi", "key": "qi", "tones": [1], "band": 1, "gloss": "seven" }
       ],
       "correctIndex": 0,
       "contrast": "same-syllable"
     }
   ],
   "stats": {
-    "bucketCount": 330,
-    "itemCount": 1008,
-    "byBand": { "1": { "buckets": 39, "items": 196 }, "2": { "buckets": 8, "items": 83 } }
+    "bucketCount": 960,
+    "itemCount": 2396,
+    "byBand": { "1": { "buckets": 42, "items": 220 }, "2": { "buckets": 8, "items": 102 } },
+    "bySyllables": {
+      "1": { "buckets": 330, "items": 1008 },
+      "2": { "buckets": 630, "items": 1388 }
+    }
   }
 }
 ```
 
-Trials carry 2–4 options; graders read `correctIndex`. Cached for an hour at
-the edge (`s-maxage=3600`, `stale-while-revalidate=86400`). A non-integer or
-out-of-range `count`, `seed` or `band` is a `400`; it is never silently clamped.
+Trials carry 2–4 options; graders read `correctIndex`. A trial's `tones` array
+has one entry per syllable, and `formatTonePattern` renders it as `2–3` for the
+UI. Cached for an hour at the edge (`s-maxage=3600`,
+`stale-while-revalidate=86400`). A non-integer or out-of-range `count`, `seed`,
+`band` or `syllables` is a `400`; it is never silently clamped.
 
 ## GET /api/drills/grammar
 

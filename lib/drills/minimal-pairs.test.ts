@@ -12,7 +12,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { plainPinyin, toneSequence } from "../content/pinyin";
+import { plainPinyin, splitSyllables, toneSequence } from "../content/pinyin";
 import {
   buildMinimalPairIndex,
   describeConfusion,
@@ -25,16 +25,23 @@ import {
   type TonePairTrial,
 } from "./minimal-pairs";
 
+function plainSyllables(pinyin: string): number {
+  return splitSyllables(pinyin).length;
+}
+
 function item(
   hanzi: string,
   pinyin: string,
   band: number,
   gloss = "",
 ): TonePairItem {
+  const plain = plainPinyin(pinyin);
+  const syllables = plainSyllables(pinyin);
   return {
     hanzi,
     pinyin,
-    plain: plainPinyin(pinyin),
+    plain,
+    key: syllables <= 1 ? plain : `${plain}|${syllables}`,
     tones: toneSequence(pinyin),
     band,
     gloss,
@@ -58,20 +65,28 @@ test("buildMinimalPairIndex is non-empty and every bucket is a real tone contras
 
   assert.ok(index.size > 0, "the real corpus must produce at least one bucket");
 
-  for (const [plain, bucket] of index) {
-    assert.ok(bucket.length >= 2, `${plain} must have at least two options`);
+  for (const [key, bucket] of index) {
+    assert.ok(bucket.length >= 2, `${key} must have at least two options`);
+
+    const syllables = bucket[0].tones.length;
+    assert.ok(syllables === 1 || syllables === 2, `${key} has an unsupported length`);
 
     for (const entry of bucket) {
-      assert.equal(entry.plain, plain, `${entry.hanzi} must use the bucket key`);
+      assert.equal(entry.key, key, `${entry.hanzi} must use the bucket key`);
+      assert.equal(
+        entry.plain,
+        key.split("|")[0],
+        `${entry.hanzi} plain pinyin must match the bucket`,
+      );
       assert.equal(
         plainPinyin(entry.pinyin),
-        plain,
-        `${entry.hanzi} pinyin must strip to ${plain}`,
+        entry.plain,
+        `${entry.hanzi} pinyin must strip to ${entry.plain}`,
       );
-      assert.ok(entry.tones.length >= 1);
+      assert.equal(entry.tones.length, syllables, `${key} mixes syllable counts`);
       assert.ok(
         entry.tones.every((tone) => tone >= 1 && tone <= 4),
-        `${entry.hanzi} must be a lexical tone 1-4`,
+        `${entry.hanzi} must be a full tone 1-4 in every syllable`,
       );
     }
 
@@ -79,12 +94,54 @@ test("buildMinimalPairIndex is non-empty and every bucket is a real tone contras
     assert.equal(
       new Set(toneSignatures).size,
       toneSignatures.length,
-      `${plain} must hold at most one entry per tone`,
+      `${key} must hold at most one entry per tone pattern`,
     );
     assert.ok(
       new Set(toneSignatures).size >= 2,
-      `${plain} must actually contrast tones`,
+      `${key} must actually contrast tones`,
     );
+  }
+});
+
+test("two-syllable items are labelled with surface tones, not dictionary tones", () => {
+  const index = buildMinimalPairIndex();
+
+  const items = [...index.values()].flat().filter((entry) => entry.tones.length === 2);
+  assert.ok(items.length >= 100, "the corpus should supply real two-syllable contrasts");
+
+  for (const entry of items) {
+    // A dictionary 3-3 is spoken 2-3; the drill must label what the learner
+    // hears or every answer is unfair.
+    const dictionary = toneSequence(entry.pinyin);
+    if (dictionary[0] === 3 && dictionary[1] === 3) {
+      assert.deepEqual(entry.tones, [2, 3], `${entry.hanzi} kept lexical 3-3`);
+    } else {
+      assert.deepEqual(entry.tones, dictionary, `${entry.hanzi} changed without sandhi`);
+    }
+  }
+
+  const keyed = index.get("keyi|2");
+  if (keyed) {
+    const keyi = keyed.find((entry) => entry.hanzi === "可以");
+    if (keyi) assert.deepEqual(keyi.tones, [2, 3], "可以 is spoken 2-3");
+  }
+});
+
+test("pickTrials can be restricted to one or two syllable contrasts", () => {
+  const index = buildMinimalPairIndex();
+
+  const single = pickTrials({ index, count: 10, seed: 5, syllables: 1 });
+  const double = pickTrials({ index, count: 10, seed: 5, syllables: 2 });
+
+  assert.ok(single.length > 0);
+  assert.ok(double.length > 0);
+  for (const trial of single) {
+    assert.equal(trial.prompt.tones.length, 1);
+    assert.ok(trial.options.every((option) => option.tones.length === 1));
+  }
+  for (const trial of double) {
+    assert.equal(trial.prompt.tones.length, 2);
+    assert.ok(trial.options.every((option) => option.tones.length === 2));
   }
 });
 

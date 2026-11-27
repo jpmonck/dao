@@ -405,7 +405,7 @@ Shipped, all typechecked, 116 tests green:
 - **Pimsleur-shaped lesson engine.** Scripted listen → prompt → pause → respond lessons with FSRS review integration and per-unit audio budgets.
 - **Audio plan.** 9,722 distinct clips, 62 minutes of runtime narration, 47,371 unique characters. One-time synthesis at $16/1M characters ≈ **$0.76** for the entire spine (`scripts/audio-report.ts`).
 - **Daily planner.** `composePlan` turns due reviews, tone weaknesses, next unit and a time budget into a small plan with reasons; `/api/plan` is the public version.
-- **Tone drills (HVPT).** 330 minimal-pair buckets / 1,008 items; seeded trials with instant contour feedback.
+- **Tone drills (HVPT).** 960 minimal-pair buckets / 2,396 items: 330 single-tone and 630 two-syllable sequence buckets. Seeded trials with instant contour feedback; two-syllable labels use surface tones (3–3 sandhi applied).
 - **Grammar drills.** Cloze, ordering and translation built only from official examples; ordering falls back to vocabulary tiles for single-clause beginner sentences.
 - **Two-voice dialogue reader** with speed control; **tutor sessions** with scripted pedagogic registers, local attempt memory, and end-of-session diagnostics.
 - **Browser pitch studio.** Web Audio + autocorrelation F0, semitone normalization, DTW against tone templates, geometric coach explanations. No server tokens required.
@@ -417,4 +417,5 @@ Deliberately deferred:
 - Persisting a placement result into profile/progress and seeding review cards from it.
 - Calibrating DTW thresholds (`MATCH_DISTANCE = 0.8`, `CLOSE_DISTANCE = 1.6`) against human ratings.
 - Pre-generating the audio pack; the budget is known, the spend is not yet made.
+
 
