@@ -114,6 +114,28 @@ export function LocalReviewSession() {
     [current],
   );
 
+  useEffect(() => {
+    function onKey(event: KeyboardEvent) {
+      const target = event.target as HTMLElement | null;
+      if (target && ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName)) return;
+      if (!current) return;
+      if (!revealed) {
+        if (event.code === "Space" || event.key === "Enter") {
+          event.preventDefault();
+          setRevealed(true);
+        }
+        return;
+      }
+      const rating = Number(event.key);
+      if (rating >= 1 && rating <= 4) {
+        event.preventDefault();
+        grade(rating as Rating);
+      }
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
+
   function grade(rating: Rating) {
     if (!current || !cards) return;
     const updated = gradeLocalReviewCard(cards, current.wordId, rating, new Date());
@@ -257,6 +279,7 @@ export function LocalReviewSession() {
       ) : null}
 
       <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
+        {revealed ? "Press 1–4 to rate. " : "Press Space to reveal. "}
         FSRS scheduling runs in this browser. Sign in if you want the queue to
         follow you to another device.
       </p>
