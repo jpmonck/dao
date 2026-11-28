@@ -264,7 +264,38 @@ the scaled clock; a failure needs 2 of 10 or worse, which is inside the noise a
 What it does not test: ten questions sample a passage rather than summarise it,
 and one passage is a sitting, not a level. The record says both.
 
-The other twenty-six milestones are self-reported until a purpose-built check
+**Extended 2026-11-29: `grammar.complements`, fail-only, and a shared drill.**
+The milestone asks for fifteen sentences rewritten with the right result,
+directional or potential complement, and a narrated sequence using directionals.
+The drill (`/drills/complements`) does the first half and says it does not do the
+second, so it can rule the milestone out and never clear it — the same rule as
+把/被, for the same reason.
+
+Three design points did the work:
+
+* **The English gloss is part of the item.** 我看完那本书 and 我看好那本书 are both
+  grammatical; only a gloss that pins "to the end" versus "properly, ready" makes
+  the question answerable at all. Without it the drill would ask for a
+  preference, not a complement.
+* **Bank balance is a test, not a hope.** Five items per class, asserted, because
+  a bank that drifted to eight result items and three potential ones would be
+  measuring a third of a milestone named after three things.
+* **The distractors are the errors, not shuffles.** A bare verb with no outcome,
+  the wrong complement (完 for 好), 得/不 in the wrong slot (我不看懂), 来/去 from
+  the wrong side, and 得 written as 的. Each is labelled after answering, so a
+  miss names the misconception instead of only scoring it.
+
+The bank is authored rather than corpus-sourced, and the page says so: the
+syllabus ships no complement transformation set, and inventing provenance would
+be worse than admitting the authorship.
+
+Both grammar transformation drills now share `TransformationDrill`, a shell that
+takes a variant, a point id and a failure-label map. Duplicating the component
+would have meant two copies of the keyboard order, the saved-count read-back and
+the failure badges drifting apart — and the next transformation drill (着/了,
+degree complements) then costs a bank rather than a component.
+
+The other twenty-five milestones are self-reported until a purpose-built check
 exists. That is deliberate: inventing a number for "can hold an argument" would
 make the graph look alive while teaching the learner that its verdicts mean
 nothing.

@@ -11,6 +11,7 @@ import { decomposeCoverage, readCoverage } from "@/lib/drills/script";
 import { vocabCorpusSize, vocabCoverage } from "@/lib/drills/vocab";
 import { buildMinimalPairIndex, getMinimalPairStats } from "@/lib/drills/minimal-pairs";
 import { readingReadiness } from "@/lib/reading/passages";
+import { complementKindCounts } from "@/lib/drills/complements";
 
 export const metadata: Metadata = {
   title: "Drills · Dao",
@@ -38,6 +39,7 @@ export default function DrillsPage() {
   const listening = BANDS.map((band) => listeningCoverage(band));
   const listeningLines = listening.reduce((total, coverage) => total + coverage.lines, 0);
   const reading = readingReadiness();
+  const complements = complementKindCounts();
   const dictationLines = BANDS.map((band) => dictationCoverage(band).lines).reduce(
     (total, lines) => total + lines,
     0,
@@ -208,6 +210,26 @@ export default function DrillsPage() {
             className="mt-4 inline-flex items-center gap-1 rounded-lg bg-blue-600 px-3 py-1.5 text-sm font-medium text-white transition-colors hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
           >
             Estimate your vocabulary
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
+        </section>
+
+        <section className="rounded-xl border p-5 dark:border-slate-800">
+          <h2 className="text-base font-semibold">Complements</h2>
+          <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
+            Fifteen sentences rewritten with the right complement: what happened as a result, which
+            way it went, or whether it could be done at all. Each distractor is a different way
+            complements fail, so a wrong answer names the misconception rather than just scoring it.
+          </p>
+          <p className="mt-3 text-xs text-gray-500 dark:text-gray-400">
+            {complements.result} result · {complements.direction} direction · {complements.potential}{" "}
+            potential. Choosing a rewrite can rule the milestone out; it cannot clear it.
+          </p>
+          <Link
+            href="/drills/complements"
+            className="mt-4 inline-flex items-center gap-1 rounded-lg bg-blue-600 px-3 py-1.5 text-sm font-medium text-white transition-colors hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+          >
+            Practise complements
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </Link>
         </section>

@@ -832,6 +832,60 @@ function readingRun(options: {
 const readingEvidence = (log: PracticeAttempt[]) =>
   measureMilestones(log).filter((entry) => entry.milestoneId === "reading.sentences");
 
+function complementRun(total: number, right: number): PracticeAttempt[] {
+  return Array.from({ length: total }, (_, index) => ({
+    at: "2026-11-29T09:00:00.000Z",
+    kind: "grammar" as const,
+    band: 4,
+    correct: index < right,
+    point: "complement.rewrite",
+    exerciseId: `comp.${String(index + 1).padStart(2, "0")}`,
+  }));
+}
+
+const complementEvidence = (log: PracticeAttempt[]) =>
+  measureMilestones(log).filter((entry) => entry.milestoneId === "grammar.complements");
+
+describe("complement evidence", () => {
+  it("never passes grammar.complements on a four-way choice", () => {
+    assert.deepEqual(
+      complementEvidence(complementRun(15, 15)).map((entry) => entry.status),
+      [],
+      "choosing a rewrite is not producing one, and narration is not tested",
+    );
+  });
+
+  it("rules it out when the choices are near chance", () => {
+    const found = complementEvidence(complementRun(15, 6))[0];
+    assert.ok(found, "expected grammar.complements evidence");
+    assert.equal(found!.status, "failed");
+    assert.equal(found!.source, "grammar-drill");
+    assert.match(found!.measurement, /6 of 15 complement rewrites/);
+    assert.match(found!.measurement, /never a pass/);
+  });
+
+  it("leaves a near-miss unjudged rather than failed", () => {
+    assert.deepEqual(complementEvidence(complementRun(15, 10)), []);
+  });
+
+  it("needs the whole bank before judging", () => {
+    // Six of nine wrong is not the milestone's fifteen sentences.
+    assert.deepEqual(complementEvidence(complementRun(9, 2)), []);
+  });
+
+  it("does not confuse the complement point with the 把/被 point", () => {
+    const log: PracticeAttempt[] = Array.from({ length: 15 }, (_, index) => ({
+      at: "2026-11-29T09:00:00.000Z",
+      kind: "grammar" as const,
+      band: 4,
+      correct: false,
+      point: "bei.transform",
+      exerciseId: `comp.${index}`,
+    }));
+    assert.deepEqual(complementEvidence(log), []);
+  });
+});
+
 describe("timed reading evidence", () => {
   it("passes when the passage was read inside the clock and understood", () => {
     const found = readingEvidence(readingRun({ correct: 9, elapsedMs: 150_000 }))[0];

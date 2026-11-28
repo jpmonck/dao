@@ -349,6 +349,22 @@ const BEI_POINT = "bei.transform";
 const BEI_ITEMS = 15;
 const BEI_FAIL = 0.55;
 
+/**
+ * grammar.complements asks for fifteen sentences rewritten with the right
+ * result, directional or potential complement, *and* a narrated sequence using
+ * directionals.
+ *
+ * The drill asks the first half as a choice between four rewrites and does not
+ * attempt the second at all, so it fails and never passes — the same rule as
+ * 把/被, for the same reason: recognising a rewrite is not rewriting one, and
+ * nothing here observes a narration. One grammatical option in four puts the
+ * guess floor at 25%, so a rate near it across the whole bank is a genuine
+ * falsification rather than a bad day.
+ */
+const COMPLEMENTS_POINT = "complement.rewrite";
+const COMPLEMENTS_ITEMS = 15;
+const COMPLEMENTS_FAIL = 0.55;
+
 function accuracy(attempts: ReadonlyArray<PracticeAttempt>): {
   correct: number;
   total: number;
@@ -765,6 +781,20 @@ export function measureMilestones(
       measurement: `${bei.correct} of ${bei.items} 把/被 transformation items, picking one grammatical rendering from four with a different failure behind each distractor (${percent(
         bei.rate,
       )}%). That is closer to guessing than to knowing where the marker and the endpoint go, so the construction is not available yet. Choosing a rendering is not converting a sentence, and the milestone's explain-when-preferred half is shown rather than asked; this records the failure and not a pass.`,
+    });
+  }
+
+  // --- grammar.complements: ruled out by near-chance rewrite choices ---------
+  const complements = grammar.find((row) => row.point === COMPLEMENTS_POINT);
+  if (complements && complements.items >= COMPLEMENTS_ITEMS && complements.rate < COMPLEMENTS_FAIL) {
+    records.push({
+      milestoneId: "grammar.complements",
+      status: "failed",
+      at,
+      source: "grammar-drill",
+      measurement: `${complements.correct} of ${complements.items} complement rewrites, picking one of four renderings where each distractor carries a different failure — a bare verb with no outcome, the wrong complement, 得/不 in the wrong slot, 来/去 from the wrong side, or 得 written as 的 (${percent(
+        complements.rate,
+      )}%). That is closer to guessing than to choosing, so the complement system is not available yet. Choosing a rewrite is not producing one, and the milestone's narrate-with-directionals half is not tested anywhere; this records the failure and never a pass.`,
     });
   }
 
