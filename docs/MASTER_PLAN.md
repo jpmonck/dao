@@ -199,10 +199,25 @@ the test:
   writes, so every entry was silently dropped — coverage read 0/655 until the
   normalisation was fixed and covered by a test.
 
-Bands 4–9 remain: 8,038 clips, ~50 MB, needing an object-storage decision
-before they ship. `pnpm audio:verify` fails if the manifest names a file that is
-not on disk, so generating them locally without shipping them is a deliberate
-red build, not an accident.
+Bands 4–9 remain: 8,038 clips, ~50 MB. They are going to Vercel Blob rather
+than the repository, because content-addressed binaries mean every future voice
+change would add another 50 MB to git history permanently.
+
+The machinery is in place and tested, waiting on one environment variable:
+- the manifest gains an optional `base` (a bare https origin, validated);
+- the runtime prefixes it when resolving a clip, so there is no second
+  configuration source and a stale env var cannot point at the wrong store;
+- `pnpm audio:upload` uploads idempotently (the path is the content hash), writes
+  `base` only after every file lands, and refuses to run if a key the lessons
+  need has no file on disk;
+- `audio:verify` checks 5 sampled URLs when a base is set, and every file on
+  disk when it is not;
+- in development, a clip that exists locally is preferred over the remote one,
+  so working offline still plays the lesson.
+
+Add `BLOB_READ_WRITE_TOKEN` to `.env.local`, then: `pnpm audio:generate --band 4`
+… `--band 7`, `pnpm audio:upload`, commit the manifest. The committed HSK 1–3
+mp3s become redundant at that point and can be removed in a follow-up.
 
 ---
 

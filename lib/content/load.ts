@@ -13,7 +13,7 @@ import type {
   Word,
 } from "@/content/schema";
 import { buildLessonScript, scriptAudioKeys, scriptCharacterCount } from "@/lib/audio/build-lesson";
-import { audioForKeys } from "@/lib/audio/manifest";
+import { audioForKeys, audioIndex } from "@/lib/audio/manifest";
 import { getDialogue } from "@/lib/content/dialogues";
 
 export { getDialogue, hasDialogue, dialogueCount } from "@/lib/content/dialogues";
@@ -221,7 +221,9 @@ export function getLessonScript(unitId: string): BuiltLesson | null {
   const audioKeys = scriptAudioKeys(script);
   // Attach only the clips that actually exist. A checkout without generated
   // audio keeps `audio` undefined and the player stays on browser speech.
-  const audio = audioForKeys(audioKeys);
+  const audio = audioForKeys(audioKeys, audioIndex(), {
+    preferLocal: process.env.NODE_ENV !== "production",
+  });
   if (audio) script.audio = audio;
 
   return {

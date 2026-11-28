@@ -1,7 +1,14 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { audioForKeys, parseAudioManifest, safeAudioUrl } from "./manifest";
+import {
+  audioForKeys,
+  parseAudioManifest,
+  resolveAudioUrl,
+  safeAudioUrl,
+  safeBase,
+  type AudioIndex,
+} from "./manifest";
 
 describe("safeAudioUrl", () => {
   it("accepts both shapes a manifest can carry", () => {
@@ -26,26 +33,51 @@ describe("safeAudioUrl", () => {
   });
 });
 
+describe("safeBase", () => {
+  it("accepts an https origin and normalises a trailing slash", () => {
+    assert.equal(
+      safeBase("https://x.public.blob.vercel-storage.com/"),
+      "https://x.public.blob.vercel-storage.com",
+    );
+    assert.equal(
+      safeBase("https://x.public.blob.vercel-storage.com"),
+      "https://x.public.blob.vercel-storage.com",
+    );
+  });
+
+  it("rejects anything that is not a bare https origin", () => {
+    assert.equal(safeBase("http://x.example"), "");
+    assert.equal(safeBase("https://x.example/audio"), "");
+    assert.equal(safeBase("https://x.example?x=1"), "");
+    assert.equal(safeBase("//x.example"), "");
+    assert.equal(safeBase("javascript:alert(1)"), "");
+    assert.equal(safeBase(12), "");
+    assert.equal(safeBase(""), "");
+  });
+});
+
 describe("parseAudioManifest", () => {
-  it("maps audio keys to urls", () => {
-    const manifest = parseAudioManifest(
+  it("maps audio keys to urls and carries the base", () => {
+    const index = parseAudioManifest(
       JSON.stringify({
         generatedAt: "2026-11-28T00:00:00.000Z",
         provider: "azure",
+        base: "https://store.public.blob.vercel-storage.com",
         entries: {
           "zh:你好": { lang: "zh", text: "你好", file: "zh/aaaa.mp3", bytes: 10, voice: "v" },
           "en:hello": { lang: "en", text: "hello", file: "en/bbbb.mp3", bytes: 11, voice: "v" },
         },
       }),
     );
-    assert.deepEqual(manifest, {
+    assert.equal(index.base, "https://store.public.blob.vercel-storage.com");
+    assert.deepEqual(index.entries, {
       "zh:你好": "/audio/zh/aaaa.mp3",
       "en:hello": "/audio/en/bbbb.mp3",
     });
   });
 
   it("drops unsafe entries and keeps the rest", () => {
-    const manifest = parseAudioManifest(
+    const index = parseAudioManifest(
       JSON.stringify({
         entries: {
           good: { file: "zh/ok.mp3" },
@@ -56,30 +88,49 @@ describe("parseAudioManifest", () => {
         },
       }),
     );
-    assert.deepEqual(manifest, { good: "/audio/zh/ok.mp3" });
+    assert.deepEqual(index.entries, { good: "/audio/zh/ok.mp3" });
+    assert.equal(index.base, "");
   });
 
   it("never throws on a corrupt or absent manifest", () => {
-    assert.deepEqual(parseAudioManifest(null), {});
-    assert.deepEqual(parseAudioManifest("{not json"), {});
-    assert.deepEqual(parseAudioManifest('{"entries":[]}'), {});
-    assert.deepEqual(parseAudioManifest('{"entries":null}'), {});
+    assert.deepEqual(parseAudioManifest(null), { base: "", entries: {} });
+    assert.deepEqual(parseAudioManifest("{not json"), { base: "", entries: {} });
+    assert.deepEqual(parseAudioManifest('{"entries":[]}'), { base: "", entries: {} });
+    assert.deepEqual(parseAudioManifest('{"entries":null}'), { base: "", entries: {} });
+    assert.deepEqual(parseAudioManifest("null"), { base: "", entries: {} });
+  });
+});
+
+describe("resolveAudioUrl", () => {
+  it("prefixes a remote base and leaves same-origin paths alone", () => {
+    assert.equal(
+      resolveAudioUrl("/audio/zh/a.mp3", "https://store.example.com"),
+      "https://store.example.com/audio/zh/a.mp3",
+    );
+    assert.equal(resolveAudioUrl("/audio/zh/a.mp3", ""), "/audio/zh/a.mp3");
   });
 });
 
 describe("audioForKeys", () => {
-  const manifest = {
-    a: "/audio/zh/a.mp3",
-    b: "/audio/zh/b.mp3",
+  const local: AudioIndex = {
+    base: "",
+    entries: { a: "/audio/zh/a.mp3", b: "/audio/zh/b.mp3" },
   };
+  const remote: AudioIndex = { ...local, base: "https://store.example.com" };
 
   it("returns only the clips the lesson needs", () => {
-    assert.deepEqual(audioForKeys(["a", "missing"], manifest), { a: "/audio/zh/a.mp3" });
+    assert.deepEqual(audioForKeys(["a", "missing"], local), { a: "/audio/zh/a.mp3" });
+  });
+
+  it("resolves to the configured origin when the clips live in storage", () => {
+    assert.deepEqual(audioForKeys(["a"], remote), {
+      a: "https://store.example.com/audio/zh/a.mp3",
+    });
   });
 
   it("returns undefined when nothing is generated, so the player falls back", () => {
-    assert.equal(audioForKeys(["missing"], manifest), undefined);
-    assert.equal(audioForKeys([], manifest), undefined);
-    assert.equal(audioForKeys(["a"], {}), undefined);
+    assert.equal(audioForKeys(["missing"], local), undefined);
+    assert.equal(audioForKeys([], local), undefined);
+    assert.equal(audioForKeys(["a"], { base: "", entries: {} }), undefined);
   });
 });

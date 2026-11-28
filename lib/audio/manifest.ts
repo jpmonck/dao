@@ -2,16 +2,17 @@
  * Runtime audio manifest.
  *
  * `scripts/generate-audio.ts` writes one file per unique utterance and records
- * the mapping in `content/generated/audio-manifest.json`. Until this module
- * existed, nothing read that file: the generator was honest about producing
- * clips and the player never learned they were there. This closes the seam.
+ * the mapping in `content/generated/audio-manifest.json`. `scripts/upload-audio.ts`
+ * moves those files to object storage and records the public base URL in the
+ * same manifest, so the runtime needs no extra configuration and the manifest
+ * stays the single source of truth.
  *
  * The manifest is optional. A checkout with no generated audio is a valid
  * state, and the player falls back to browser speech; that fallback is why the
- * app works at all today, so a missing manifest must never throw.
+ * app works at all today, so a missing or malformed manifest must never throw.
  *
- * Server-only: reads from disk. The resulting map is plain strings and travels
- * to the client inside the lesson script.
+ * Server-only: reads from disk. The result is plain strings and travels to the
+ * client inside the lesson script.
  */
 
 import fs from "node:fs";
@@ -20,20 +21,24 @@ import path from "node:path";
 const GENERATED = path.join(process.cwd(), "content", "generated");
 const MANIFEST_FILE = "audio-manifest.json";
 
-interface RawManifest {
-  entries?: unknown;
+export interface AudioIndex {
+  /** Public origin for the clips, no trailing slash. Empty means same-origin. */
+  base: string;
+  /** audioKey -> `/audio/<lang>/<sha1>.mp3` */
+  entries: Record<string, string>;
 }
 
-let cache: Record<string, string> | null = null;
+const EMPTY: AudioIndex = { base: "", entries: {} };
+
+let cache: AudioIndex | null = null;
 
 /**
- * Normalise a manifest path to a URL the player can use.
+ * Normalise a manifest path to a path under `/audio`.
  *
  * The generator writes `/audio/zh/<sha1>.mp3`; older or hand-made manifests may
- * use the relative form `zh/<sha1>.mp3`. Both are accepted and normalised.
- * Anything else — a traversal, an absolute URL, a non-mp3, another host — is
- * rejected: this string ends up in an `<audio src>`, so a bad manifest must not
- * become a redirect.
+ * use `zh/<sha1>.mp3`. Both are accepted. Anything else — a traversal, an
+ * absolute URL, a non-mp3, another host — is rejected: this string ends up in
+ * an `<audio src>`, so a bad manifest must not become a redirect.
  */
 export function safeAudioUrl(file: unknown): string | null {
   if (typeof file !== "string" || file.length === 0 || file.length > 200) return null;
@@ -41,6 +46,26 @@ export function safeAudioUrl(file: unknown): string | null {
   if (relative.startsWith("/") || relative.includes("..")) return null;
   if (!/^(zh|en)\/[A-Za-z0-9._-]+\.mp3$/.test(relative)) return null;
   return `/audio/${relative}`;
+}
+
+/**
+ * The manifest's `base` is written by the upload script after a successful
+ * upload. Only https origins are accepted; an http or relative value would
+ * either break on an https page or silently reintroduce same-origin paths.
+ */
+export function safeBase(base: unknown): string {
+  if (typeof base !== "string" || base.length === 0) return "";
+  if (base.length > 300) return "";
+  let url: URL;
+  try {
+    url = new URL(base);
+  } catch {
+    return "";
+  }
+  if (url.protocol !== "https:") return "";
+  if (url.pathname !== "/" && url.pathname !== "") return "";
+  if (url.search || url.hash) return "";
+  return url.origin;
 }
 
 function parseEntries(raw: unknown): Record<string, string> {
@@ -56,41 +81,73 @@ function parseEntries(raw: unknown): Record<string, string> {
 }
 
 /** Parse manifest JSON. Exported for the tests; never throws. */
-export function parseAudioManifest(text: string | null): Record<string, string> {
-  if (!text) return {};
-  let raw: RawManifest;
+export function parseAudioManifest(text: string | null): AudioIndex {
+  if (!text) return EMPTY;
+  let raw: unknown;
   try {
-    raw = JSON.parse(text) as RawManifest;
+    raw = JSON.parse(text);
   } catch {
-    return {};
+    return EMPTY;
   }
-  return parseEntries(raw?.entries);
+  if (!raw || typeof raw !== "object") return EMPTY;
+  const record = raw as { entries?: unknown; base?: unknown };
+  return {
+    base: safeBase(record.base),
+    entries: parseEntries(record.entries),
+  };
 }
 
-/** audioKey -> `/audio/<lang>/<sha1>.mp3`, memoised per process. */
-export function audioManifest(): Record<string, string> {
+/** The manifest for this process, memoised. */
+export function audioIndex(): AudioIndex {
   if (cache) return cache;
   try {
     cache = parseAudioManifest(fs.readFileSync(path.join(GENERATED, MANIFEST_FILE), "utf8"));
   } catch {
     // No generated audio yet, or an unreadable pack: fall back silently.
-    cache = {};
+    cache = EMPTY;
   }
   return cache;
 }
 
+/** Absolute URL for one clip. Same-origin paths are returned unchanged. */
+export function resolveAudioUrl(pathname: string, base: string): string {
+  return base ? `${base}${pathname}` : pathname;
+}
+
+/** True when the clip is present in this checkout's `public/audio`. */
+export function localClipExists(pathname: string): boolean {
+  try {
+    return fs.statSync(path.join(process.cwd(), "public", pathname.replace(/^\//, ""))).isFile();
+  } catch {
+    return false;
+  }
+}
+
+export interface AudioResolveOptions {
+  /**
+   * Development only: prefer a clip that is on disk over the storage base, so
+   * working offline does not turn every lesson into a network request. A
+   * production build always uses `base` when one is recorded.
+   */
+  preferLocal?: boolean;
+}
+
 /**
- * The subset of the manifest a single lesson needs. Limiting this to the keys
- * the lesson actually uses keeps the payload from growing with coverage.
+ * The subset of the manifest a single lesson needs, resolved to playable URLs.
+ * Limiting this to the keys the lesson uses keeps the payload from growing with
+ * coverage.
  */
 export function audioForKeys(
   keys: ReadonlyArray<string>,
-  manifest: Record<string, string> = audioManifest(),
+  index: AudioIndex = audioIndex(),
+  options: AudioResolveOptions = {},
 ): Record<string, string> | undefined {
   const out: Record<string, string> = {};
   for (const key of keys) {
-    const url = manifest[key];
-    if (url) out[key] = url;
+    const pathname = index.entries[key];
+    if (!pathname) continue;
+    const useLocal = options.preferLocal && localClipExists(pathname);
+    out[key] = useLocal ? pathname : resolveAudioUrl(pathname, index.base);
   }
   return Object.keys(out).length > 0 ? out : undefined;
 }
