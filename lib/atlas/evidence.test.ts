@@ -243,6 +243,42 @@ describe("measured signals", () => {
     assert.equal(listening!.source, "listening-drill");
   });
 
+  it("measures listening on recorded dialogue, not on the browser's voice", () => {
+    // A synthesised clip is whatever Mandarin voice the operating system ships,
+    // so the same learner can pass on one laptop and fail on another. Once
+    // enough recorded lines exist, only those decide the milestone.
+    const records = measureMilestones([
+      ...Array.from({ length: 20 }, (_, index) => ({
+        ...attempt("listening", false),
+        audio: "synth" as const,
+      })),
+      ...Array.from({ length: 20 }, (_, index) => ({
+        ...attempt("listening", index < 18),
+        audio: "recorded" as const,
+      })),
+    ]);
+    const listening = records.find((entry) => entry.milestoneId === "listening.slow");
+    assert.ok(listening);
+    assert.equal(listening!.status, "passed");
+    assert.match(listening!.measurement, /recorded dialogue/);
+    assert.doesNotMatch(listening!.measurement, /synthesis/);
+  });
+
+  it("says so when the only listening evidence came from synthesis", () => {
+    const records = measureMilestones(
+      Array.from({ length: 20 }, (_, index) => ({
+        ...attempt("listening", index < 18),
+        audio: "synth" as const,
+      })),
+    );
+    const listening = records.find((entry) => entry.milestoneId === "listening.slow");
+    assert.ok(listening);
+    assert.equal(listening!.status, "passed");
+    // The pass stands -- the learner did answer 18 of 20 -- but the record must
+    // not read as if they had done it on the course's own recordings.
+    assert.match(listening!.measurement, /synthesis/);
+  });
+
   it("does not invent evidence for milestones it cannot test", () => {
     const records = measureMilestones(toneRun(200, 200));
     for (const entry of records) {

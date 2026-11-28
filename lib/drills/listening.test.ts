@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
 import test from "node:test";
 
 import {
@@ -9,6 +11,7 @@ import {
   listeningCoverage,
   type ListeningKind,
 } from "./listening";
+import { dialogueEntryForTurn } from "@/lib/audio/dialogue-audio";
 import { getDialoguePacks } from "../content/dialogues";
 import type { HskBand } from "@/content/schema";
 
@@ -88,6 +91,38 @@ test("the audio direction renders hanzi and the meaning direction renders Englis
   assert.equal(audio.options[audio.answerIndex], audio.en);
   assert.equal(meaning.kind, "meaning");
   assert.equal(meaning.options[meaning.answerIndex], meaning.hanzi);
+});
+
+test("every listening item carries the recorded line, not just its text", () => {
+  // The drill used to read every line with the browser's synthesiser, which
+  // meant the learner heard their operating system rather than the course. The
+  // audio is now resolved from the rendered corpus, so an item without a clip
+  // is a regression rather than a fallback: the manifests and the MP3s ship in
+  // the same commit as this generator.
+  for (const band of [1, 2, 3, 4, 5, 6, 7] as HskBand[]) {
+    const items = generateListening({ band, count: 8, seed: band * 97 + 1, kind: "audio" });
+    assert.ok(items.length > 0, `band ${band} generated nothing`);
+    for (const item of items) {
+      assert.ok(item.audio, `band ${band}: item ${item.hanzi} has no audio`);
+      assert.match(item.audio ?? "", /^\/audio\/dialogue\/[0-9a-f]{40}\.mp3$/);
+      const onDisk = path.join(process.cwd(), "public", item.audio ?? "");
+      assert.ok(fs.existsSync(onDisk), `missing clip ${onDisk}`);
+      assert.ok(item.talker, `band ${band}: item ${item.hanzi} has no talker`);
+    }
+  }
+});
+
+test("the recorded clip is the line that was actually rendered", () => {
+  // The manifest is keyed by `unitId#turnIndex`, so a wrong turn index would
+  // hand the learner a different sentence from the one being asked about --
+  // wrong audio is worse than no audio, because it is unanswerable.
+  const items = generateListening({ band: 3, count: 8, seed: 5, kind: "audio" });
+  for (const item of items) {
+    const entry = dialogueEntryForTurn(item.unitId, item.turnIndex);
+    assert.ok(entry, `no manifest entry for ${item.unitId}`);
+    assert.equal(entry.text, item.hanzi, `clip text does not match ${item.hanzi}`);
+    assert.equal(entry.file, item.audio);
+  }
 });
 
 test("the same seed is stable and a different seed moves the set", () => {

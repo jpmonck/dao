@@ -26,6 +26,15 @@ export type PracticeKind =
 
 export type ExerciseMode = "cloze" | "order" | "translate";
 
+/**
+ * Where a listening clip came from.
+ *
+ * `recorded` is the course's rendered dialogue; `synth` is the browser's own
+ * speech synthesis, which is a fallback rather than the product. The two are
+ * kept apart because they are different tests — see `audio` on the attempt.
+ */
+export type AudioSource = "recorded" | "synth";
+
 export interface PracticeAttempt {
   /** ISO timestamp. */
   at: string;
@@ -60,6 +69,16 @@ export interface PracticeAttempt {
    * "right" without a rank cannot be scaled across it.
    */
   rank?: number;
+  /**
+   * For listening: whether the clip was the course's recorded voice or the
+   * browser's synthesiser.
+   *
+   * These are not the same test. A recorded line is the audio the course has
+   * authored; a synthesised one is whatever Mandarin voice the operating system
+   * happens to ship, and its accuracy differs by machine. Mixing them silently
+   * would make a pass depend on which laptop the learner sat at.
+   */
+  audio?: AudioSource;
 }
 
 function isKind(value: unknown): value is PracticeKind {
@@ -81,6 +100,10 @@ function isBand(value: unknown): value is number {
 
 function isMode(value: unknown): value is ExerciseMode {
   return value === "cloze" || value === "order" || value === "translate";
+}
+
+function isAudioSource(value: unknown): value is AudioSource {
+  return value === "recorded" || value === "synth";
 }
 
 /** Ids and point ids are short and printable; anything else is dropped. */
@@ -128,6 +151,7 @@ function parseAttempt(value: unknown): PracticeAttempt | null {
   const exerciseId = shortId(record.exerciseId);
   if (exerciseId) attempt.exerciseId = exerciseId;
   if (isMode(record.mode)) attempt.mode = record.mode;
+  if (isAudioSource(record.audio)) attempt.audio = record.audio;
 
   const characters = wholeCount(record.characters, 1, 200);
   const charactersCorrect = wholeCount(record.charactersCorrect, 0, 200);

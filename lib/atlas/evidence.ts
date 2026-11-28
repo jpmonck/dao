@@ -386,15 +386,31 @@ export function measureMilestones(
     }
   }
 
-  const listening = accuracy(attempts.filter((attempt) => attempt.kind === "listening"));
+  // --- listening.slow: comprehension of recorded dialogue ------------------
+  //
+  // The milestone asks for comprehension of the course's own speech at a slow
+  // speed. A clip read by the browser's synthesiser is not that: the voice is
+  // whatever the operating system ships, and it differs per machine. Those
+  // attempts are counted separately and only borrowed when there are too few
+  // recorded ones to say anything — and then the record says so.
+  const listeningAll = attempts.filter((attempt) => attempt.kind === "listening");
+  const listeningRecorded = listeningAll.filter((attempt) => attempt.audio === "recorded");
+  const listeningSynth = listeningAll.filter((attempt) => attempt.audio === "synth");
+  const useRecorded = listeningRecorded.length >= LISTENING_SLOW.minAttempts;
+  const listening = accuracy(useRecorded ? listeningRecorded : listeningAll);
   if (listening.total >= LISTENING_SLOW.minAttempts) {
+    const source = useRecorded
+      ? `${listeningRecorded.length} items of the course's recorded dialogue`
+      : listeningSynth.length === listeningAll.length
+        ? `${listeningAll.length} items read by browser speech synthesis, because no recorded clip was present`
+        : `${listeningAll.length} items, only ${listeningRecorded.length} of them recorded`;
     if (listening.rate >= LISTENING_SLOW.pass) {
       records.push({
         milestoneId: "listening.slow",
         status: "passed",
         at,
         source: "listening-drill",
-        measurement: `${percent(listening.rate)}% over ${listening.total} items from the authored dialogue corpus.`,
+        measurement: `${percent(listening.rate)}% correct over ${source}.`,
       });
     } else if (listening.rate < LISTENING_SLOW.fail) {
       records.push({
@@ -402,7 +418,7 @@ export function measureMilestones(
         status: "failed",
         at,
         source: "listening-drill",
-        measurement: `${percent(listening.rate)}% over ${listening.total} listening items. Speed is not the problem yet.`,
+        measurement: `${percent(listening.rate)}% correct over ${source}. Speed is not the problem yet.`,
       });
     }
   }

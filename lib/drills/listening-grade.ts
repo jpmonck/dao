@@ -16,9 +16,22 @@ export interface ListeningItem {
   unitId: string;
   /** Which speaker says the line, so the UI can pick a voice. */
   speaker: "A" | "B";
+  /** Position of the line in its dialogue; the key to its recorded clip. */
+  turnIndex: number;
   hanzi: string;
   pinyin: string;
   en: string;
+  /**
+   * The recorded line, when the corpus has been rendered.
+   *
+   * Same-origin path, e.g. `/audio/dialogue/<sha1>.mp3`. Absent means the drill
+   * falls back to browser speech synthesis, which is measurably worse: the
+   * learner hears their operating system rather than the course. The attempt is
+   * logged with which of the two it used, so evidence never quietly mixes them.
+   */
+  audio?: string;
+  /** Azure voice name behind `audio`, for the "who is speaking" line. */
+  talker?: string;
   /** Three or four options; exactly one is at `answerIndex`. */
   options: string[];
   answerIndex: number;

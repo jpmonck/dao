@@ -19,6 +19,11 @@
 import type { HskBand } from "@/content/schema";
 
 import { getDialoguePacks } from "@/lib/content/dialogues";
+import {
+  dialogueEntryForTurn,
+  dialogueTalkerForVoice,
+  resolveDialogueTurnAudio,
+} from "@/lib/audio/dialogue-audio";
 
 import {
   gradeListening,
@@ -75,6 +80,14 @@ interface Line {
   hanzi: string;
   pinyin: string;
   en: string;
+  /**
+   * Position in its dialogue.
+   *
+   * Kept so the rendered audio can be found again: the manifest is keyed by
+   * `unitId#turnIndex`, not by text, because the same line spoken by two
+   * different speakers is two different clips.
+   */
+  turnIndex: number;
 }
 
 let lineCache: Map<HskBand, Line[]> | null = null;
@@ -91,7 +104,7 @@ function linesByBand(): Map<HskBand, Line[]> {
     const seen = new Set(list.map((line) => `${line.hanzi}\u0000${line.en}`));
 
     for (const dialogue of pack.dialogues) {
-      for (const turn of dialogue.turns ?? []) {
+      for (const [turnIndex, turn] of (dialogue.turns ?? []).entries()) {
         const hanzi = (turn.hanzi ?? "").trim();
         const en = (turn.en ?? "").trim();
         if (!hanzi || !en) continue;
@@ -106,6 +119,7 @@ function linesByBand(): Map<HskBand, Line[]> {
           hanzi,
           pinyin: (turn.pinyin ?? "").trim(),
           en,
+          turnIndex,
         });
       }
     }
@@ -202,9 +216,11 @@ export function generateListening(options: GenerateListeningOptions): ListeningI
       band: options.band,
       unitId: line.unitId,
       speaker: line.speaker,
+      turnIndex: line.turnIndex,
       hanzi: line.hanzi,
       pinyin: line.pinyin,
       en: line.en,
+      ...audioFor(line),
       options: optionText,
       answerIndex: optionText.indexOf(answer),
     });
@@ -212,6 +228,26 @@ export function generateListening(options: GenerateListeningOptions): ListeningI
   }
 
   return items;
+}
+
+/**
+ * The recorded line, when one exists.
+ *
+ * Absent is a valid state: a checkout without generated audio still drills,
+ * using browser speech. The caller records which happened, because a pass on
+ * the operating system's voice is weaker evidence than a pass on the course's.
+ */
+function audioFor(line: Line): { audio?: string; talker?: string } {
+  const file = resolveDialogueTurnAudio(line.unitId, line.turnIndex);
+  if (!file) return {};
+  const entry = dialogueEntryForTurn(line.unitId, line.turnIndex);
+  const talker = entry ? dialogueTalkerForVoice(entry.voice) : null;
+  return talker ? { audio: file, talker: talker.label } : { audio: file };
+}
+
+/** How many rendered lines a band has, for UI copy that must not overclaim. */
+export function recordedCoverage(band: HskBand): number {
+  return (linesByBand().get(band) ?? []).filter((line) => audioFor(line).audio).length;
 }
 
 /** How much material a band can support, for honest UI copy. */

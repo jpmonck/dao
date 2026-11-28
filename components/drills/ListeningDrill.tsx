@@ -67,17 +67,27 @@ export function ListeningDrill({
   const voiceRef = useRef<SpeechSynthesisVoice | null>(null);
   const voiceStateRef = useRef<VoiceState>("pending");
   const rateRef = useRef(0.9);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
   const mountedRef = useRef(true);
 
   const current = currentItems[itemIndex] ?? null;
   const total = currentItems.length;
   const answered = chosenIndex !== null;
   const correctCount = results.filter(Boolean).length;
+  const recordedCount = currentItems.filter((item) => item.audio).length;
   const isCorrect = current && answered ? gradeListening(current, chosenIndex) : false;
 
   useEffect(() => {
     rateRef.current = rate;
+    if (audioRef.current) audioRef.current.playbackRate = rate;
   }, [rate]);
+
+  // A clip outliving its question would play over the next one.
+  useEffect(() => {
+    return () => {
+      audioRef.current?.pause();
+    };
+  }, []);
 
   useEffect(() => {
     setCurrentItems(items);
@@ -123,7 +133,8 @@ export function ListeningDrill({
     };
   }, []);
 
-  const speak = useCallback((text: string) => {
+  /** Browser synthesis for arbitrary text: option previews, and the fallback. */
+  const sayViaSynth = useCallback((text: string) => {
     if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
     if (typeof SpeechSynthesisUtterance === "undefined") return;
     if (voiceStateRef.current === "missing") return;
@@ -136,9 +147,29 @@ export function ListeningDrill({
     synth.speak(utterance);
   }, []);
 
+  const speak = useCallback((item: ListeningItem) => {
+    // The recorded line first. Browser synthesis is a fallback for a checkout
+    // without generated audio, not the product: it plays whatever Mandarin
+    // voice the operating system has, so two learners doing the same set are
+    // not doing the same test.
+    if (item.audio) {
+      if (typeof window === "undefined") return;
+      audioRef.current?.pause();
+      const element = new Audio(item.audio);
+      element.playbackRate = rateRef.current;
+      audioRef.current = element;
+      void element.play().catch(() => {
+        // Autoplay refusal is not an error the learner can act on; the replay
+        // button is right there.
+      });
+      return;
+    }
+    sayViaSynth(item.hanzi);
+  }, [sayViaSynth]);
+
   const replay = useCallback(() => {
     if (!current) return;
-    if (current.kind === "audio") speak(current.hanzi);
+    if (current.kind === "audio") speak(current);
   }, [current, speak]);
 
   // Play the line as it appears. Answering never re-triggers audio.
@@ -146,7 +177,7 @@ export function ListeningDrill({
   useEffect(() => {
     if (phase !== "drill" || !current) return;
     if (current.kind !== "audio") return;
-    speak(current.hanzi);
+    speak(current);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentId, phase]);
 
@@ -159,6 +190,12 @@ export function ListeningDrill({
         kind: "listening",
         band,
         correct,
+        // Only the audio direction has a clip. Logging the source keeps a pass
+        // on the operating system's voice from being read as a pass on the
+        // course's recordings.
+        ...(current.kind === "audio"
+          ? { audio: (current.audio ? "recorded" : "synth") as "recorded" | "synth" }
+          : {}),
       });
       setChosenIndex(index);
       setResults((previous) => [...previous, correct]);
@@ -344,12 +381,25 @@ export function ListeningDrill({
         {announcement}
       </div>
 
-      {voiceState === "missing" && mode === "audio" ? (
+      {voiceState === "missing" && mode === "audio" && !recordedCount ? (
         <p role="status" className="text-xs text-amber-700 dark:text-amber-400">
           No Mandarin voice is installed. Install one to hear the line, or switch to
           meaning → Chinese, which needs no audio.
         </p>
       ) : null}
+
+      {recordedCount > 0 ? (
+        <p className="text-xs text-muted-foreground">
+          These lines are the course&apos;s own recordings, not the voice built into
+          your browser.
+        </p>
+      ) : (
+        <p role="status" className="text-xs text-amber-700 dark:text-amber-400">
+          The recorded dialogue audio is not present in this build, so lines are read
+          by browser speech synthesis instead. That is a fallback, and it is logged
+          as one.
+        </p>
+      )}
 
       <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
         <span className="font-medium tabular-nums">
@@ -396,7 +446,7 @@ export function ListeningDrill({
                     onClick={() => {
                       setRate(value);
                       rateRef.current = value;
-                      speak(current.hanzi);
+                      speak(current);
                     }}
                     aria-pressed={rate === value}
                     className={cn(
@@ -448,7 +498,7 @@ export function ListeningDrill({
               {current.kind === "meaning" ? (
                 <button
                   type="button"
-                  onClick={() => speak(option)}
+                  onClick={() => sayViaSynth(option)}
                   aria-label={`Play option ${index + 1}`}
                   className="inline-flex w-11 shrink-0 items-center justify-center rounded-lg border border-border bg-background text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                 >
@@ -480,7 +530,7 @@ export function ListeningDrill({
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <button
               type="button"
-              onClick={() => speak(current.hanzi)}
+              onClick={() => speak(current)}
               className={BUTTON}
               aria-label="Hear the line again"
             >
