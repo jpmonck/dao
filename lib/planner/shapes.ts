@@ -224,6 +224,14 @@ export interface ShapedDayInput {
 const MAX_STRETCH = 55;
 /** Shorter than this is a rounding artefact, not a task worth scheduling. */
 const MIN_BLOCK = 5;
+/**
+ * Cap on new lesson time in a single day. Units in the spine target 10–25
+ * minutes, and consuming several of them back to back does not work: the spine
+ * runs out, and new material is the part of a day that saturates first. Anything
+ * a heavy shape allocates beyond this becomes input, which is where the real
+ * gain lives at volume.
+ */
+const MAX_LESSON_MINUTES = 30;
 const BREAK_MINUTES = 10;
 const REVIEW_SECONDS_PER_CARD = 11;
 
@@ -272,8 +280,9 @@ export function composeShapedDay(shape: StudyShape, input: ShapedDayInput = {}):
     Math.round(Math.min(backlogMinutes, shape.minutesPerDay * (shape.split.review + 0.1))),
   );
 
-  // If there is no lesson left, its minutes go to input; the spine is finite.
-  const lessonMinutes = hasLesson ? allocation.lesson : 0;
+  // New material saturates. Cap it and hand the surplus to input, which is the
+  // only part of a long day that scales.
+  const lessonMinutes = hasLesson ? Math.min(allocation.lesson, MAX_LESSON_MINUTES) : 0;
 
   // Keep the day the size the learner asked for. Whatever review does not use is
   // handed to input, and any extra review needed comes out of input — otherwise
@@ -281,7 +290,7 @@ export function composeShapedDay(shape: StudyShape, input: ShapedDayInput = {}):
   const inputMinutes = Math.max(
     0,
     allocation.input +
-      (hasLesson ? 0 : allocation.lesson) +
+      (hasLesson ? allocation.lesson - lessonMinutes : allocation.lesson) +
       allocation.review -
       reviewMinutes,
   );
@@ -299,6 +308,14 @@ export function composeShapedDay(shape: StudyShape, input: ShapedDayInput = {}):
     Array.from({ length: sittingCount }, () => []);
 
   for (const entry of queued) {
+    // A lesson is not divisible. Four sittings of "First words 1" is not a day;
+    // it is the same day repeated. Reviews and input are interchangeable, so
+    // they split; a lesson does not.
+    if (entry.kind === "lesson") {
+      sittingBuckets[0].push(entry);
+      continue;
+    }
+
     // Leave small buckets whole; splitting a four-minute bucket four ways just
     // produces four useless blocks.
     if (entry.minutes < MIN_BLOCK * sittingCount) {

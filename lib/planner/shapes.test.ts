@@ -221,6 +221,32 @@ describe("composing a day", () => {
     assert.ok(composeShapedDay(getShape("intensive")).caution, "intensive needs a caution");
   });
 
+  it("never schedules the same lesson more than once", () => {
+    for (const shape of STUDY_SHAPES) {
+      const day = composeShapedDay(shape, {
+        dueCount: 20,
+        hasLesson: true,
+        nextUnit: { id: "hsk1-u001", title: "First words 1" },
+      });
+      const lessons = day.blocks.filter((block) => block.kind === "lesson");
+      assert.ok(lessons.length <= 1, `${shape.id} scheduled ${lessons.length} lessons in one day`);
+    }
+  });
+
+  it("keeps a full-time day's lesson in a single sitting", () => {
+    const day = composeShapedDay(getShape("sabbatical"), {
+      dueCount: 100,
+      hasLesson: true,
+      nextUnit: { id: "hsk1-u001", title: "First words 1" },
+    });
+    const lessonIndex = day.blocks.findIndex((block) => block.kind === "lesson");
+    const sit1End = day.blocks.findIndex(
+      (block, index) => index > 0 && block.minutes === 10 && block.kind === "break",
+    );
+    assert.ok(lessonIndex >= 0);
+    assert.ok(lessonIndex < sit1End, "the lesson belongs in the first sitting, not spread across all four");
+  });
+
   it("explains itself on every block", () => {
     const day = composeShapedDay(getShape("steady"), { dueCount: 40 });
     for (const block of day.blocks) {
