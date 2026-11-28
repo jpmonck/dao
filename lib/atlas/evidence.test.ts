@@ -832,6 +832,56 @@ function readingRun(options: {
 const readingEvidence = (log: PracticeAttempt[]) =>
   measureMilestones(log).filter((entry) => entry.milestoneId === "reading.sentences");
 
+function bulletinRun(id: string, correct: number): PracticeAttempt[] {
+  return Array.from({ length: 6 }, (_, index) => ({
+    at: "2026-11-29T09:00:00.000Z",
+    kind: "listening" as const,
+    band: 4,
+    correct: index < correct,
+    point: "news.listen",
+    exerciseId: `${id}.q.${index + 1}`,
+  }));
+}
+
+const bulletinEvidence = (log: PracticeAttempt[]) =>
+  measureMilestones(log).filter((entry) => entry.milestoneId === "listening.news");
+
+describe("news bulletin evidence", () => {
+  it("passes listening.news at five of six", () => {
+    const found = bulletinEvidence(bulletinRun("bc-01", 5))[0];
+    assert.ok(found, "expected listening.news evidence");
+    assert.equal(found!.status, "passed");
+    assert.equal(found!.source, "listening-drill");
+    assert.match(found!.measurement, /5 of 6 questions/);
+    assert.match(found!.measurement, /synthesised voice/);
+  });
+
+  it("fails at two of six and leaves three or four unjudged", () => {
+    assert.equal(bulletinEvidence(bulletinRun("bc-01", 2))[0]?.status, "failed");
+    assert.deepEqual(bulletinEvidence(bulletinRun("bc-01", 3)), []);
+    assert.deepEqual(bulletinEvidence(bulletinRun("bc-01", 4)), []);
+  });
+
+  it("needs all six questions before judging", () => {
+    assert.deepEqual(bulletinEvidence(bulletinRun("bc-01", 1).slice(0, 4)), []);
+  });
+
+  it("keeps the first answer to each question", () => {
+    const second = bulletinRun("bc-01", 6).map((row) => ({
+      ...row,
+      at: "2026-11-29T10:00:00.000Z",
+    }));
+    const found = bulletinEvidence([...bulletinRun("bc-01", 1), ...second])[0];
+    assert.ok(found);
+    assert.equal(found!.status, "failed");
+  });
+
+  it("judges each bulletin separately", () => {
+    const found = bulletinEvidence([...bulletinRun("bc-01", 6), ...bulletinRun("bc-02", 1)]);
+    assert.deepEqual(found.map((entry) => entry.status).sort(), ["failed", "passed"]);
+  });
+});
+
 function sandhiRun(exact: number, total = 12): PracticeAttempt[] {
   return Array.from({ length: total }, (_, index) => ({
     at: "2026-11-29T09:00:00.000Z",

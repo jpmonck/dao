@@ -41,6 +41,19 @@ const SOURCE = path.join(ROOT, "content", "listening", "sandhi.json");
 const OUT_DIR = path.join(ROOT, "public", "audio", "sandhi");
 const MANIFEST = path.join(ROOT, "content", "generated", "sandhi-audio.json");
 
+/**
+ * The news bulletins use the same script with a different source and voice role.
+ * `pnpm audio:news` passes `--kind news`; everything else is identical, because
+ * the two pipelines differ only in which file they read and where they write.
+ */
+const KIND = process.argv.includes("--kind")
+  ? process.argv[process.argv.indexOf("--kind") + 1]
+  : "sandhi";
+const NEWS = KIND === "news";
+const NEWS_SOURCE = path.join(ROOT, "content", "listening", "news-broadcast.json");
+const NEWS_OUT_DIR = path.join(ROOT, "public", "audio", "news");
+const NEWS_MANIFEST = path.join(ROOT, "content", "generated", "news-audio.json");
+
 interface Phrase {
   id: string;
   hanzi: string;
@@ -63,24 +76,32 @@ const dryRun = args.has("--dry-run");
 const force = args.has("--force");
 
 function readPhrases(): Phrase[] {
-  const parsed = JSON.parse(fs.readFileSync(SOURCE, "utf8")) as { phrases?: Phrase[] };
-  if (!Array.isArray(parsed.phrases)) throw new Error("sandhi.json has no phrases");
-  return parsed.phrases;
+  const file = NEWS ? NEWS_SOURCE : SOURCE;
+  const key = NEWS ? "broadcasts" : "phrases";
+  const parsed = JSON.parse(fs.readFileSync(file, "utf8")) as Record<string, unknown>;
+  const rows = parsed[key];
+  if (!Array.isArray(rows)) throw new Error(`${file} has no ${key}`);
+  return rows as Phrase[];
 }
 
 async function main() {
   const phrases = readPhrases();
   const provider = pickProvider();
-  const voice = voiceFor("tutor", "zh");
+  const voice = voiceFor(NEWS ? "narrator" : "tutor", "zh");
   const rate = 1;
+  const outDir = NEWS ? NEWS_OUT_DIR : OUT_DIR;
+  const manifest = NEWS ? NEWS_MANIFEST : MANIFEST;
+  const folder = NEWS ? "news" : "sandhi";
 
-  console.log(`${phrases.length} phrases · provider ${provider.name} · voice ${voice} · rate ${rate}`);
+  console.log(
+    `${phrases.length} ${NEWS ? "broadcasts" : "phrases"} · provider ${provider.name} · voice ${voice} · rate ${rate}`,
+  );
 
-  fs.mkdirSync(OUT_DIR, { recursive: true });
+  fs.mkdirSync(outDir, { recursive: true });
 
   const entries: ManifestEntry[] = [];
   for (const phrase of phrases) {
-    const file = `sandhi/${phrase.id}.mp3`;
+    const file = `${folder}/${phrase.id}.mp3`;
     const target = path.join(ROOT, "public", "audio", file);
     const exists = fs.existsSync(target) && fs.statSync(target).size > 0;
 
@@ -124,7 +145,7 @@ async function main() {
   if (dryRun) return;
 
   fs.writeFileSync(
-    MANIFEST,
+    manifest,
     `${JSON.stringify(
       {
         generatedAt: new Date().toISOString(),
@@ -137,7 +158,7 @@ async function main() {
       2,
     )}\n`,
   );
-  console.log(`manifest: ${path.relative(ROOT, MANIFEST)} (${entries.length} entries)`);
+  console.log(`manifest: ${path.relative(ROOT, manifest)} (${entries.length} entries)`);
 }
 
 main().catch((error) => {

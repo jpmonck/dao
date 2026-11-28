@@ -215,6 +215,26 @@ export default function DrillsPage() {
         </section>
 
         <section className="rounded-xl border p-5 dark:border-slate-800">
+          <h2 className="text-base font-semibold">News bulletin</h2>
+          <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
+            A two-minute bulletin read straight through at natural speed, then six questions. No
+            transcript while you listen, and the questions are in English so this stays a listening
+            test rather than a reading one.
+          </p>
+          <p className="mt-3 text-xs text-gray-500 dark:text-gray-400">
+            Milestone listening.news: five of six is recorded as met, two or fewer as failed. The
+            voice is synthesised, so a pass is about following fast news content, not live radio.
+          </p>
+          <Link
+            href="/drills/news-listening"
+            className="mt-4 inline-flex items-center gap-1 rounded-lg bg-blue-600 px-3 py-1.5 text-sm font-medium text-white transition-colors hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+          >
+            Listen to a bulletin
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
+        </section>
+
+        <section className="rounded-xl border p-5 dark:border-slate-800">
           <h2 className="text-base font-semibold">Connected-speech tones</h2>
           <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
             Twelve eight-syllable phrases at natural speed. Hear one and pick the tone sequence you

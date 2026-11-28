@@ -372,6 +372,21 @@ const COMPLEMENTS_ITEMS = 15;
 const COMPLEMENTS_FAIL = 0.55;
 
 /**
+ * listening.news asks for six questions on an unseen two-minute broadcast, no
+ * transcript.
+ *
+ * Unlike most of the listening page, this one can pass: the bulletin is audio
+ * only until the questions are answered, the questions are in English, and six
+ * four-option items put the guess floor far below five of six. It is not live
+ * radio — the voice is synthesised and the script is written — so the record says
+ * what was actually heard.
+ */
+const NEWS_LISTEN_POINT = "news.listen";
+const NEWS_LISTEN_TOTAL = 6;
+const NEWS_LISTEN_PASSED = 5;
+const NEWS_LISTEN_FAILED = 2;
+
+/**
  * sound.connected-speech asks you to transcribe the tones of an unseen
  * eight-syllable phrase at natural speed, 75%+ correct.
  *
@@ -818,6 +833,42 @@ export function measureMilestones(
         bei.rate,
       )}%). That is closer to guessing than to knowing where the marker and the endpoint go, so the construction is not available yet. Choosing a rendering is not converting a sentence, and the milestone's explain-when-preferred half is shown rather than asked; this records the failure and not a pass.`,
     });
+  }
+
+  // --- listening.news: six questions on an unseen bulletin -------------------
+  {
+    const bulletin = new Map<string, Map<string, boolean>>();
+    for (const attempt of attempts) {
+      if (attempt.kind !== "listening" || attempt.point !== NEWS_LISTEN_POINT) continue;
+      const exerciseId = attempt.exerciseId;
+      if (!exerciseId) continue;
+      const match = /^([a-z]+-\d+)\.q\.(\d+)$/.exec(exerciseId);
+      if (!match) continue;
+      const held = bulletin.get(match[1]!) ?? new Map<string, boolean>();
+      if (!held.has(exerciseId)) held.set(exerciseId, attempt.correct);
+      bulletin.set(match[1]!, held);
+    }
+    for (const [bulletinId, answers] of bulletin) {
+      if (answers.size < NEWS_LISTEN_TOTAL) continue;
+      const correct = [...answers.values()].filter(Boolean).length;
+      if (correct >= NEWS_LISTEN_PASSED) {
+        records.push({
+          milestoneId: "listening.news",
+          status: "passed",
+          at,
+          source: "listening-drill",
+          measurement: `${correct} of ${NEWS_LISTEN_TOTAL} questions right on an unseen two-minute bulletin (${bulletinId}) heard once through with no transcript, questions in English and four options each. The bulletin is authored for the drill and read by a synthesised voice, so this is evidence about following fast news content, not about live radio with accents and background noise.`,
+        });
+      } else if (correct <= NEWS_LISTEN_FAILED) {
+        records.push({
+          milestoneId: "listening.news",
+          status: "failed",
+          at,
+          source: "listening-drill",
+          measurement: `${correct} of ${NEWS_LISTEN_TOTAL} questions right on an unseen two-minute bulletin (${bulletinId}) with no transcript. The questions name facts stated outright, so this is not a matter of missing nuance — the bulletin was not followed.`,
+        });
+      }
+    }
   }
 
   // --- sound.connected-speech: ruled out by tone mistranscription ------------
