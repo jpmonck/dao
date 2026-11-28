@@ -832,6 +832,41 @@ function readingRun(options: {
 const readingEvidence = (log: PracticeAttempt[]) =>
   measureMilestones(log).filter((entry) => entry.milestoneId === "reading.sentences");
 
+function essayRun(id: string, correct: number): PracticeAttempt[] {
+  return Array.from({ length: 10 }, (_, index) => ({
+    at: "2026-11-29T09:00:00.000Z",
+    kind: "reading" as const,
+    band: 4,
+    correct: index < correct,
+    point: "classical.recognise",
+    exerciseId: `${id}.q.${index + 1}`,
+  }));
+}
+
+const essayEvidence = (log: PracticeAttempt[]) =>
+  measureMilestones(log).filter((entry) => entry.milestoneId === "grammar.formal");
+
+describe("classical register evidence", () => {
+  it("passes grammar.formal at nine of ten", () => {
+    const found = essayEvidence(essayRun("gf-01", 9))[0];
+    assert.ok(found, "expected grammar.formal evidence");
+    assert.equal(found!.status, "passed");
+    assert.match(found!.measurement, /9 of 10 classical constructions/);
+    assert.match(found!.measurement, /Writing classical prose was not tested/);
+  });
+
+  it("fails at six and leaves seven or eight unjudged", () => {
+    assert.equal(essayEvidence(essayRun("gf-01", 6))[0]?.status, "failed");
+    assert.deepEqual(essayEvidence(essayRun("gf-01", 7)), []);
+    assert.deepEqual(essayEvidence(essayRun("gf-01", 8)), []);
+  });
+
+  it("does not take a report sitting as an essay sitting", () => {
+    const report = essayRun("gf-01", 10).map((row) => ({ ...row, point: "report.comprehend" }));
+    assert.deepEqual(essayEvidence(report), []);
+  });
+});
+
 function fastRun(id: string, offsets: number[]): PracticeAttempt[] {
   const truth = [20, 20, 18, 19, 18, 18];
   return truth.map((syllables, index) => ({

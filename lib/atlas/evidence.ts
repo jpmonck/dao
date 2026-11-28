@@ -28,6 +28,12 @@ import {
   readingSittingTooFast,
 } from "@/lib/reading/passage-shared";
 import {
+  ESSAY_FAIL,
+  ESSAY_PASS,
+  ESSAY_POINT,
+  ESSAY_QUESTIONS,
+} from "@/lib/reading/essays-shared";
+import {
   FAST_FAIL_RATIO,
   FAST_PASS_RATIO,
   FAST_POINT,
@@ -978,6 +984,42 @@ export function measureMilestones(
           at,
           source: "listening-drill",
           measurement: `Syllable counts on ${FAST_SEGMENTS} segments of natural-speed speech (${clipId}, ${truth} syllables in all) summed to ${error} out, ${rounded}% — past the milestone's 30% floor. That is not a slow reader's error but a listener estimating from the length of the clip; the boundaries were not heard.`,
+        });
+      }
+    }
+  }
+
+  // --- grammar.formal: classical patterns read inside a modern essay --------
+  {
+    const essays = new Map<string, Map<string, boolean>>();
+    for (const attempt of attempts) {
+      if (attempt.kind !== "reading" || attempt.point !== ESSAY_POINT) continue;
+      const exerciseId = attempt.exerciseId;
+      if (!exerciseId) continue;
+      const match = /^([a-z]+-\d+)\.q\.(\d+)$/.exec(exerciseId);
+      if (!match) continue;
+      const held = essays.get(match[1]!) ?? new Map<string, boolean>();
+      if (!held.has(exerciseId)) held.set(exerciseId, attempt.correct);
+      essays.set(match[1]!, held);
+    }
+    for (const [essayId, answers] of essays) {
+      if (answers.size < ESSAY_QUESTIONS) continue;
+      const correct = [...answers.values()].filter(Boolean).length;
+      if (correct >= ESSAY_PASS) {
+        records.push({
+          milestoneId: "grammar.formal",
+          status: "passed",
+          at,
+          source: "reading-drill",
+          measurement: `${correct} of ${ESSAY_QUESTIONS} classical constructions in a modern essay (${essayId}) annotated correctly with the essay off the screen. Every wrong option was the modern reading of the character, so ${correct} answers means those patterns were read as 文言 rather than as their modern homographs. Writing classical prose was not tested.`,
+        });
+      } else if (correct <= ESSAY_FAIL) {
+        records.push({
+          milestoneId: "grammar.formal",
+          status: "failed",
+          at,
+          source: "reading-drill",
+          measurement: `${correct} of ${ESSAY_QUESTIONS} classical constructions in a modern essay (${essayId}) annotated correctly. The wrong options were the modern readings — 未尝 as 'never', 但 as 'but', 至于 as 'up to' — so this is the milestone's own failure: the formal patterns were read as modern characters.`,
         });
       }
     }

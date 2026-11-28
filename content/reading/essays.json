@@ -1,0 +1,153 @@
+{
+  "essays": [
+    {
+      "id": "gf-01",
+      "title": "桥的年纪",
+      "summary": "A newspaper column about a stone bridge the city wanted to demolish, quoting the classical patterns that letter-writers and columnists still use.",
+      "hanzi": "这座石桥修于光绪年间，至今一百四十余年。桥头的碑上刻着一句话：桥存则市兴，桥废则市衰。老人讲，从前船工撑船过桥，未尝不抬头看一眼那块碑。\n\n前年市里打算拆桥拓宽马路，理由是车流太大。街坊们不同意。有人问：一座旧桥，何以值得这样争？一位退休的中学老师说，桥不只是石头，它是这条街的记忆。是以他把四十年来在桥上拍的照片贴满了居委会的墙。\n\n然则拆与不拆，总得有个说法。开会那天，来了七八十人，莫不带着自己写的意见。有人说，桥拆了可以再建；也有人说，再建的就不是这座桥了。争论到半夜，主任说，先别动，等专家来看。\n\n修桥的时候，街坊们轮流去看工。有个姓李的老太太说，她小时候在这桥上卖过花，如今她的孙子也在桥上卖花。她说完，大家都不说话了。\n\n专家来了三天，量了桥拱，翻了县志，最后写了一份报告。报告里有一句话：此桥保存尚好，修缮之费不过新建之半。这句话后来被人反复引用，谓之「半价保桥」。\n\n如今桥还在，栏杆换成了新的，石阶还是旧的。夏天傍晚，桥头照样有人卖西瓜，孩子照样在桥上来回跑。所谓「桥存则市兴」，说的或许就是这个意思。至于那句「桥废则市衰」，但愿永远用不上。",
+      "en": "This stone bridge was built in the Guangxu reign and is now more than a hundred and forty years old. A line is carved on the stele at its head: while the bridge stands the market thrives, and when the bridge falls the market declines. The old people say that in the old days the boatmen poling under the bridge never once failed to look up at that stele.\n\nThe year before last the city planned to demolish the bridge and widen the road, on the grounds that the traffic was too heavy. The neighbours would not agree. Someone asked: an old bridge, on what grounds is it worth this fight? A retired middle-school teacher said the bridge is not only stone, it is this street's memory. So he plastered the wall of the residents' committee with the photographs he had taken on the bridge over forty years.\n\nIf so, then demolish or not, there has to be a decision. On the day of the meeting seventy or eighty people came, and every one of them without exception brought written comments. Some said a demolished bridge can be built again; others said what is built again would not be this bridge. They argued until midnight, and the director said: leave it for now, wait for the experts.\n\nWhile the bridge was being repaired the neighbours took turns going to watch the work. An old woman surnamed Li said she had sold flowers on this bridge as a child, and that now her grandson sold flowers on it too. When she finished, nobody said anything.\n\nThe experts came for three days, measured the arch, went through the county gazetteer, and finally wrote a report. One line in it said: this bridge is still in reasonably good condition, and the cost of repair is no more than half the cost of building new. That line was quoted again and again afterwards, and people called it \"half price, bridge kept\".\n\nToday the bridge is still there: the railings are new, the stone steps are old. On summer evenings there are still people selling watermelon at its head, and children still run back and forth across it. \"While the bridge stands the market thrives\" — that is probably what it means. As for \"when the bridge falls the market declines\", I hope it never has to be used."
+    }
+  ],
+  "constructions": [
+    {
+      "id": "gf-01-c1",
+      "prompt": "In 「船工撑船过桥，未尝不抬头看一眼那块碑」, what does 未尝不 mean?",
+      "quote": "未尝不",
+      "options": [
+        "Never looked up — 未尝 negates it",
+        "Sometimes looked up, sometimes did not",
+        "Never failed to look up — a double negative meaning always",
+        "Was not allowed to look up"
+      ],
+      "answer": 2,
+      "because": "未尝不抬头",
+      "note": "文言 double negatives are emphatic affirmatives: 未尝不 = 没有不 = always. Reading 未尝 as a plain negative reverses the sentence."
+    },
+    {
+      "id": "gf-01-c2",
+      "prompt": "In 「一座旧桥，何以值得这样争？」, what does 何以 mean?",
+      "quote": "何以",
+      "options": [
+        "By what means / on what grounds — a rhetorical 'why'",
+        "In order to",
+        "Because of",
+        "In the past"
+      ],
+      "answer": 0,
+      "because": "何以值得这样争",
+      "note": "何以 is 以何 inverted: a question word fronted before its preposition. Modern equivalents are 凭什么 or 为什么, not 因为."
+    },
+    {
+      "id": "gf-01-c3",
+      "prompt": "In 「是以他把照片贴满了居委会的墙」, what does 是以 mean?",
+      "quote": "是以",
+      "options": [
+        "Although",
+        "Therefore / for this reason",
+        "Moreover",
+        "He thought that"
+      ],
+      "answer": 1,
+      "because": "是以他把四十年来",
+      "note": "是以 is 以是: 'by this'. It is a formal 所以 and points back to the previous sentence, not forward."
+    },
+    {
+      "id": "gf-01-c4",
+      "prompt": "In 「然则拆与不拆，总得有个说法」, what does 然则 mean?",
+      "quote": "然则",
+      "options": [
+        "Even so, that is not right",
+        "Otherwise",
+        "In that case it is forbidden",
+        "If that is so, then…"
+      ],
+      "answer": 3,
+      "because": "然则拆与不拆",
+      "note": "然则 = 既然这样，那么. It concedes the previous point and turns to the consequence; it is not a contradiction."
+    },
+    {
+      "id": "gf-01-c5",
+      "prompt": "In 「来了七八十人，莫不带着自己写的意见」, what does 莫不 mean?",
+      "quote": "莫不",
+      "options": [
+        "Nobody brought any",
+        "Most of them brought some",
+        "All without exception brought some",
+        "They were told not to bring any"
+      ],
+      "answer": 2,
+      "because": "莫不带着自己写的意见",
+      "note": "莫不 = 没有不: every single one. Like 未尝不, it is a double negative used for emphasis, and the trap is reading 莫 as a plain 'none'."
+    },
+    {
+      "id": "gf-01-c6",
+      "prompt": "In 「此桥保存尚好，修缮之费不过新建之半」, what does 尚 mean?",
+      "quote": "尚",
+      "options": [
+        "Still / reasonably — the bridge is in fairly good condition",
+        "Not yet",
+        "Only just",
+        "Extremely"
+      ],
+      "answer": 0,
+      "because": "保存尚好",
+      "note": "尚 before an adjective is 'still' or 'fairly', a mild positive. 尚未 would be 'not yet'; 尚 alone is not a negation."
+    },
+    {
+      "id": "gf-01-c7",
+      "prompt": "In 「这句话后来被人反复引用，谓之『半价保桥』」, what does 谓之 mean?",
+      "quote": "谓之",
+      "options": [
+        "They denied it",
+        "They wrote it down",
+        "They objected to it",
+        "They called it — 谓 is 'to call', 之 is the thing called"
+      ],
+      "answer": 3,
+      "because": "谓之「半价保桥」",
+      "note": "谓之 = 称它为. The 之 is an object pronoun, not a possessive: the phrase is the name given, not the owner."
+    },
+    {
+      "id": "gf-01-c8",
+      "prompt": "In 「所谓『桥存则市兴』，说的或许就是这个意思」, what does 所谓 mean?",
+      "quote": "所谓",
+      "options": [
+        "What is needed",
+        "What is called / the so-called",
+        "Whatever is said about it",
+        "So to speak, but falsely"
+      ],
+      "answer": 1,
+      "because": "所谓「桥存则市兴」",
+      "note": "所谓 introduces a name or a quotation and is neutral. The English 'so-called' often sneers; 所谓 does not have to."
+    },
+    {
+      "id": "gf-01-c9",
+      "prompt": "In 「至于那句『桥废则市衰』，但愿永远用不上」, what does 至于 do?",
+      "quote": "至于",
+      "options": [
+        "It marks a consequence: so that…",
+        "It marks a limit: up to…",
+        "It marks a new topic: as for that line…",
+        "It marks a concession: even if…"
+      ],
+      "answer": 2,
+      "because": "至于那句",
+      "note": "至于 turns to the next item in a list of topics. The 'up to' reading of 至 is a different construction (至于 + place or number)."
+    },
+    {
+      "id": "gf-01-c10",
+      "prompt": "In 「但愿永远用不上」, what does 但 mean?",
+      "quote": "但愿",
+      "options": [
+        "Only — 但愿 is 'if only / I hope'",
+        "But — it contrasts with the previous sentence",
+        "However much",
+        "Merely possible"
+      ],
+      "answer": 0,
+      "because": "但愿永远用不上",
+      "note": "但 as 'only' survives in 但愿 and 不但. Reading it as the modern conjunction 'but' turns a wish into a contrast, which is the most common misreading of this pattern."
+    }
+  ]
+}
