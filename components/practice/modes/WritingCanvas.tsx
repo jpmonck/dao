@@ -1,178 +1,349 @@
 'use client';
 
-import { useState, useRef, useEffect } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
+
+import { GRID, countInk, maskFromStrokes, type InkMask, type Point } from '@/lib/writing/mask';
+import { describeWriting, scoreWriting, type WritingScore } from '@/lib/writing/score';
+
+/**
+ * Writing drill: recall the character, write it, then be told what is wrong.
+ *
+ * This replaces a check that marked anything correct as long as one pixel had
+ * been drawn, with the character shown underneath to trace. Now the character is
+ * hidden while writing, and the attempt is compared to its shape by
+ * `lib/writing/score.ts`. What it grades is form — not stroke order, not stroke
+ * count, not direction. It says so in the UI, because a learner who is told
+ * "your strokes went the wrong way" by a shape matcher has been lied to.
+ *
+ * The reference shape is rendered from the system CJK font, so the shape being
+ * compared against is whatever this browser draws. That is acceptable for a
+ * coarse form check; if no CJK font renders, the glyph comes out empty and the
+ * attempt is refused rather than scored against nothing.
+ */
+
+const CANVAS_SIZE = 400;
+
+const CJK_STACK =
+  '"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", serif';
 
 interface WritingCanvasProps {
   onAnswer: (isCorrect: boolean) => void;
-  radical?: any;
+  radical?: { radical?: string; meaning?: string; pinyin?: string } | null;
+}
+
+type Phase = 'writing' | 'scored' | 'unscored';
+
+/** Rasterise the character into the comparison grid using the browser's font. */
+function renderCharacterMask(character: string): { mask: InkMask; cells: number } {
+  const resolution = 128;
+  const canvas = document.createElement('canvas');
+  canvas.width = resolution;
+  canvas.height = resolution;
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  const empty = { mask: maskFromStrokes([], GRID), cells: 0 };
+  if (!ctx) return empty;
+
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, resolution, resolution);
+  ctx.fillStyle = '#000000';
+  ctx.font = `92px ${CJK_STACK}`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(character, resolution / 2, resolution / 2);
+
+  const { data } = ctx.getImageData(0, 0, resolution, resolution);
+  const cell = resolution / GRID;
+  const mask: InkMask = { size: GRID, data: new Uint8Array(GRID * GRID) };
+  for (let gy = 0; gy < GRID; gy += 1) {
+    for (let gx = 0; gx < GRID; gx += 1) {
+      // A cell is inked when any pixel under it is darker than half.
+      let inked = false;
+      for (let y = Math.floor(gy * cell); y < Math.floor((gy + 1) * cell) && !inked; y += 1) {
+        for (let x = Math.floor(gx * cell); x < Math.floor((gx + 1) * cell); x += 1) {
+          const index = (y * resolution + x) * 4;
+          if ((data[index] ?? 255) < 128) {
+            inked = true;
+            break;
+          }
+        }
+      }
+      if (inked) mask.data[gy * GRID + gx] = 1;
+    }
+  }
+  return { mask, cells: countInk(mask) };
+}
+
+/** Draw a mask as small squares, for the "what was judged" strip. */
+function MaskPreview({ mask, className }: { mask: InkMask; className: string }) {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const cells = 64;
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    const ctx = canvas?.getContext('2d');
+    if (!canvas || !ctx) return;
+    ctx.clearRect(0, 0, cells, cells);
+    ctx.fillStyle = '#3b82f6';
+    const unit = cells / mask.size;
+    for (let y = 0; y < mask.size; y += 1) {
+      for (let x = 0; x < mask.size; x += 1) {
+        if (!mask.data[y * mask.size + x]) continue;
+        ctx.fillRect(x * unit, y * unit, unit, unit);
+      }
+    }
+  }, [mask]);
+
+  return <canvas ref={canvasRef} width={cells} height={cells} className={className} aria-hidden />;
 }
 
 export function WritingCanvas({ onAnswer, radical }: WritingCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [isDrawing, setIsDrawing] = useState(false);
-  const [hasDrawn, setHasDrawn] = useState(false);
-  const [feedback, setFeedback] = useState<'correct' | 'incorrect' | null>(null);
+  const strokesRef = useRef<Point[][]>([]);
+  const drawingRef = useRef(false);
+
+  const [hasInk, setHasInk] = useState(false);
+  const [phase, setPhase] = useState<Phase>('writing');
+  const [result, setResult] = useState<WritingScore | null>(null);
+  const [unscored, setUnscored] = useState<string | null>(null);
+  const [referenceVisible, setReferenceVisible] = useState(false);
+
+  const character = radical?.radical ?? '';
+
+  const reference = useMemo(() => {
+    if (!character || typeof document === 'undefined') return null;
+    return renderCharacterMask(character);
+  }, [character]);
+
+  const clearCanvas = useCallback(() => {
+    const canvas = canvasRef.current;
+    const ctx = canvas?.getContext('2d');
+    if (!canvas || !ctx) return;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    strokesRef.current = [];
+  }, []);
+
+  const reset = useCallback(() => {
+    clearCanvas();
+    setHasInk(false);
+    setPhase('writing');
+    setResult(null);
+    setUnscored(null);
+    setReferenceVisible(false);
+  }, [clearCanvas]);
 
   useEffect(() => {
-    // Reset canvas when radical changes
-    if (canvasRef.current) {
-      const ctx = canvasRef.current.getContext('2d');
-      if (ctx) {
-        ctx.clearRect(0, 0, canvasRef.current.width, canvasRef.current.height);
-        setHasDrawn(false);
-      }
+    reset();
+  }, [character, reset]);
+
+  const toCanvas = (event: React.PointerEvent<HTMLCanvasElement>): Point => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    return {
+      x: ((event.clientX - rect.left) / rect.width) * CANVAS_SIZE,
+      y: ((event.clientY - rect.top) / rect.height) * CANVAS_SIZE,
+    };
+  };
+
+  const startDrawing = (event: React.PointerEvent<HTMLCanvasElement>) => {
+    const ctx = canvasRef.current?.getContext('2d');
+    if (!ctx) return;
+    try {
+      event.currentTarget.setPointerCapture(event.pointerId);
+    } catch {
+      // Capture is an optimisation for losing the pointer outside the canvas;
+      // a browser that refuses it still draws fine without it.
     }
-  }, [radical]);
+    const point = toCanvas(event);
+    strokesRef.current.push([point]);
+    drawingRef.current = true;
+    ctx.strokeStyle = '#3b82f6';
+    ctx.lineWidth = 12;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.moveTo(point.x, point.y);
+    ctx.lineTo(point.x + 0.01, point.y);
+    ctx.stroke();
+    setHasInk(true);
+  };
+
+  const continueDrawing = (event: React.PointerEvent<HTMLCanvasElement>) => {
+    if (!drawingRef.current) return;
+    const ctx = canvasRef.current?.getContext('2d');
+    const stroke = strokesRef.current[strokesRef.current.length - 1];
+    if (!ctx || !stroke) return;
+    const point = toCanvas(event);
+    const previous = stroke[stroke.length - 1]!;
+    stroke.push(point);
+    ctx.beginPath();
+    ctx.moveTo(previous.x, previous.y);
+    ctx.lineTo(point.x, point.y);
+    ctx.stroke();
+  };
+
+  const stopDrawing = () => {
+    drawingRef.current = false;
+  };
+
+  const check = () => {
+    const strokes = strokesRef.current.filter((stroke) => stroke.length > 0);
+    if (strokes.length === 0) return;
+
+    if (!reference || reference.cells < 8) {
+      // A missing CJK font renders nothing, or tofu. Refusing is the only
+      // honest answer: scoring against an empty shape would fail every learner.
+      setPhase('unscored');
+      setUnscored(
+        'This browser could not draw the character, so the attempt was not scored. It is a font problem, not a problem with your writing.',
+      );
+      return;
+    }
+
+    const scale = GRID / CANVAS_SIZE;
+    const drawn = maskFromStrokes(
+      strokes.map((stroke) => stroke.map((point) => ({ x: point.x * scale, y: point.y * scale }))),
+      GRID,
+    );
+    const scored = scoreWriting(reference.mask, drawn);
+    setResult(scored);
+    setPhase('scored');
+    // An attempt made with the character showing is tracing, not recall, so it
+    // is shown but not counted. Silent about it otherwise: the learner still
+    // gets the shape feedback, which is the point of revealing.
+    if (!referenceVisible) onAnswer(scored.verdict === 'match');
+  };
 
   if (!radical) {
     return (
-      <div className="flex items-center justify-center h-full text-gray-500">
-        Select a radical to practice writing
+      <div className="flex h-full items-center justify-center text-gray-500">
+        Select a character to practise writing
       </div>
     );
   }
 
-  const startDrawing = (e: React.MouseEvent<HTMLCanvasElement>) => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    const rect = canvas.getBoundingClientRect();
-    ctx.beginPath();
-    ctx.moveTo(e.clientX - rect.left, e.clientY - rect.top);
-    setIsDrawing(true);
-  };
-
-  const draw = (e: React.MouseEvent<HTMLCanvasElement>) => {
-    if (!isDrawing) return;
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    ctx.strokeStyle = '#3b82f6';
-    ctx.lineWidth = 4;
-    ctx.lineCap = 'round';
-    ctx.lineJoin = 'round';
-
-    const rect = canvas.getBoundingClientRect();
-    ctx.lineTo(e.clientX - rect.left, e.clientY - rect.top);
-    ctx.stroke();
-    setHasDrawn(true);
-  };
-
-  const stopDrawing = () => {
-    setIsDrawing(false);
-  };
-
-  const clearCanvas = () => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-  };
+  const showReference = referenceVisible || phase === 'scored';
 
   return (
-    <div className="flex flex-col items-center justify-center h-full space-y-6">
+    <div className="flex h-full flex-col items-center justify-center space-y-5">
       <div className="text-center">
-        <h3 className="text-2xl font-bold mb-2 text-gray-800 dark:text-gray-200">
-          Practice Writing
-        </h3>
-        <div className="text-4xl font-serif text-gray-900 dark:text-gray-100 mb-2">
-          {radical.radical}
-        </div>
-        <div className="text-sm text-gray-600 dark:text-gray-400 mb-1">
-          {radical.meaning}
-        </div>
-        {radical.pinyin && (
-          <div className="text-xs text-gray-500 dark:text-gray-500 mb-4">
-            {radical.pinyin}
-          </div>
-        )}
+        <h3 className="mb-1 text-2xl font-bold text-gray-800 dark:text-gray-200">Write the character</h3>
         <div className="text-sm text-gray-600 dark:text-gray-400">
-          Trace the radical on the canvas below
+          {radical.meaning}
+          {radical.pinyin ? ` · ${radical.pinyin}` : ''}
         </div>
+        <p className="mt-2 text-xs text-gray-500 dark:text-gray-500">
+          From memory. The character is checked against its shape, not stroke order.
+        </p>
       </div>
 
       <div className="relative">
         <canvas
           ref={canvasRef}
-          width={400}
-          height={400}
-          onMouseDown={startDrawing}
-          onMouseMove={draw}
-          onMouseUp={stopDrawing}
-          onMouseLeave={stopDrawing}
-          className="border-2 border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-slate-900 cursor-crosshair"
-          style={{ touchAction: 'none' }}
+          width={CANVAS_SIZE}
+          height={CANVAS_SIZE}
+          onPointerDown={startDrawing}
+          onPointerMove={continueDrawing}
+          onPointerUp={stopDrawing}
+          onPointerCancel={stopDrawing}
+          className="touch-none rounded-lg border-2 border-gray-300 bg-white dark:border-gray-600 dark:bg-slate-900"
+          aria-label="Writing canvas"
         />
-        {/* Reference character overlay (semi-transparent) */}
-        <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-          <div className="text-9xl font-serif text-gray-200 dark:text-gray-700 opacity-30">
-            {radical.radical}
+        {showReference && character && (
+          <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+            <span
+              className="select-none font-serif text-[16rem] leading-none text-gray-300 opacity-25 dark:text-gray-500"
+              style={{ fontFamily: CJK_STACK }}
+            >
+              {character}
+            </span>
           </div>
-        </div>
+        )}
       </div>
 
-      <div className="flex space-x-4">
+      <div className="flex flex-wrap items-center justify-center gap-3">
         <button
-          onClick={() => {
-            clearCanvas();
-            setHasDrawn(false);
-          }}
-          className="px-6 py-2 bg-gray-500 hover:bg-gray-600 text-white rounded-lg"
+          onClick={reset}
+          className="rounded-lg bg-gray-500 px-6 py-2 text-white hover:bg-gray-600 dark:bg-slate-600 dark:hover:bg-slate-500"
         >
           Clear
         </button>
         <button
-          onClick={() => {
-            if (!hasDrawn) return;
-            
-            // Simple check - in production, use stroke order recognition
-            // For now, always mark as correct if something was drawn
-            const isCorrect = hasDrawn;
-            setFeedback(isCorrect ? 'correct' : 'incorrect');
-            onAnswer(isCorrect);
-            
-            setTimeout(() => {
-              clearCanvas();
-              setHasDrawn(false);
-              setFeedback(null);
-            }, 2000);
-          }}
-          disabled={!hasDrawn}
-          className={`
-            px-6 py-2 rounded-lg transition-all font-semibold
-            ${hasDrawn
-              ? 'bg-green-500 hover:bg-green-600 text-white'
-              : 'bg-gray-300 dark:bg-gray-700 text-gray-500 cursor-not-allowed'
-            }
-          `}
+          onClick={() => setReferenceVisible(true)}
+          disabled={phase !== 'writing'}
+          className="rounded-lg border border-gray-300 px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 disabled:opacity-40 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-slate-700"
+        >
+          Show me
+        </button>
+        <button
+          onClick={check}
+          disabled={!hasInk || phase !== 'writing'}
+          className={`rounded-lg px-6 py-2 font-semibold transition-all ${
+            hasInk && phase === 'writing'
+              ? 'bg-green-500 text-white hover:bg-green-600'
+              : 'cursor-not-allowed bg-gray-300 text-gray-500 dark:bg-gray-700'
+          }`}
         >
           Check
         </button>
-        
-        {/* Feedback */}
-        {feedback && (
-          <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            className={`text-center font-bold text-lg ${
-              feedback === 'correct' 
-                ? 'text-green-600 dark:text-green-400' 
-                : 'text-red-600 dark:text-red-400'
-            }`}
-          >
-            {feedback === 'correct' ? '✓ Good job! Keep practicing!' : '✗ Try again!'}
-          </motion.div>
-        )}
       </div>
+
+      {phase === 'unscored' && unscored && (
+        <p className="max-w-md text-center text-sm text-amber-700 dark:text-amber-400">{unscored}</p>
+      )}
+
+      {phase === 'scored' && result && (
+        <motion.div
+          initial={{ opacity: 0, y: -8 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="w-full max-w-md rounded-xl border border-gray-200 p-4 dark:border-gray-700"
+        >
+          <div className="flex items-baseline justify-between">
+            <span
+              className={`font-bold ${
+                result.verdict === 'match'
+                  ? 'text-green-600 dark:text-green-400'
+                  : result.verdict === 'close'
+                    ? 'text-amber-600 dark:text-amber-400'
+                    : 'text-red-600 dark:text-red-400'
+              }`}
+            >
+              {result.verdict === 'match' ? 'That is the character' : result.verdict === 'close' ? 'Nearly' : 'Not yet'}
+            </span>
+            <span className="text-xs text-gray-500 dark:text-gray-400">
+              {result.score}/100 · form only
+            </span>
+          </div>
+          <p className="mt-1 text-sm text-gray-700 dark:text-gray-300">{describeWriting(result)}</p>
+          {referenceVisible && (
+            <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
+              The character was showing, so this attempt was not counted.
+            </p>
+          )}
+          {result.reasons.length > 0 && (
+            <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-gray-600 dark:text-gray-400">
+              {result.reasons.map((reason) => (
+                <li key={reason}>{reason}</li>
+              ))}
+            </ul>
+          )}
+          <div className="mt-3 flex items-center gap-4">
+            <figure className="text-center">
+              <MaskPreview mask={reference!.mask} className="h-16 w-16 rounded border border-gray-200 dark:border-gray-600" />
+              <figcaption className="mt-1 text-[10px] text-gray-500">the character</figcaption>
+            </figure>
+            <figure className="text-center">
+              <MaskPreview mask={result.ink} className="h-16 w-16 rounded border border-gray-200 dark:border-gray-600" />
+              <figcaption className="mt-1 text-[10px] text-gray-500">your writing</figcaption>
+            </figure>
+          </div>
+          <button
+            onClick={reset}
+            className="mt-3 rounded-lg bg-blue-500 px-4 py-2 text-sm font-medium text-white hover:bg-blue-600"
+          >
+            Write it again from memory
+          </button>
+        </motion.div>
+      )}
     </div>
   );
 }
-
