@@ -259,6 +259,27 @@ export function readPracticeLog(storage?: Storage): PracticeAttempt[] {
 }
 
 /** Append one attempt, keeping the newest `MAX_ENTRIES`. */
+/**
+ * Say so when a field is dropped instead of dropping it quietly.
+ *
+ * `parseAttempt` is deliberately forgiving: a drill in development should not be
+ * able to break the log. But a dropped `exerciseId` means the evidence rules can
+ * never see the row, so the drill reads as broken in the worst way — fifty answers,
+ * no measurement, no error. A console warning in development turns that into a
+ * line of red text at the moment it happens.
+ */
+function warnDroppedFields(attempt: PracticeAttempt, clean: PracticeAttempt): void {
+  if (process.env.NODE_ENV === "production") return;
+  for (const field of ["point", "exerciseId"] as const) {
+    const raw = attempt[field];
+    if (typeof raw === "string" && raw.length > 0 && clean[field] === undefined) {
+      console.warn(
+        `[practice log] dropped ${field} ${JSON.stringify(raw)} — ids may only contain letters, digits, '.', ':', '_' or '-', up to 48 characters`,
+      );
+    }
+  }
+}
+
 export function recordPracticeAttempt(
   attempt: PracticeAttempt,
   storage?: Storage,
@@ -266,6 +287,7 @@ export function recordPracticeAttempt(
   const store = storageOf(storage);
   const clean = parseAttempt(attempt);
   if (!store || !clean) return readPracticeLog(storage);
+  warnDroppedFields(attempt, clean);
   const next = [...readPracticeLog(storage), clean].slice(-MAX_ENTRIES);
   try {
     store.setItem(PRACTICE_LOG_KEY, JSON.stringify(next));

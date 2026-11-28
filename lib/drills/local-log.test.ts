@@ -328,3 +328,41 @@ test("states how many more words would halve the interval", () => {
   // An already-met target needs nothing.
   assert.equal(vocabItemsForHalfWidth(4000, 0.8, 5000), 0);
 });
+
+test("an unstorable id is dropped, and says so", () => {
+  // The failure this guards against: a drill keyed on `cy-01#1` stores fifty rows
+  // with no exerciseId, the evidence rules see nothing, and no page reports a
+  // problem. Quiet in production, loud in development.
+  const storage = new MemoryStorage();
+  const warnings: string[] = [];
+  const original = console.warn;
+  console.warn = (message?: unknown) => {
+    warnings.push(String(message));
+  };
+  try {
+    recordPracticeAttempt(attempt({ point: "chengyu.recognise", exerciseId: "cy-01#1" }), storage);
+  } finally {
+    console.warn = original;
+  }
+
+  const [stored] = readPracticeLog(storage);
+  assert.equal(stored?.exerciseId, undefined);
+  assert.equal(warnings.length, 1);
+  assert.match(warnings[0]!, /dropped exerciseId "cy-01#1"/);
+});
+
+test("a storable id is kept without a warning", () => {
+  const storage = new MemoryStorage();
+  const warnings: string[] = [];
+  const original = console.warn;
+  console.warn = (message?: unknown) => {
+    warnings.push(String(message));
+  };
+  try {
+    recordPracticeAttempt(attempt({ point: "chengyu.recognise", exerciseId: "cy-01.1" }), storage);
+  } finally {
+    console.warn = original;
+  }
+  assert.equal(readPracticeLog(storage)[0]?.exerciseId, "cy-01.1");
+  assert.deepEqual(warnings, []);
+});
