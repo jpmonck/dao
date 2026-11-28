@@ -426,13 +426,14 @@ export function scriptProgress(
 // ---------------------------------------------------------------------------
 
 /**
- * The lexicon thresholds the corpus can speak to.
+ * The lexicon thresholds the order can speak to.
  *
- * 20,000 is deliberately absent. The word list carries frequency for 10,101
- * words, and a size test cannot sample a range it has never counted; claiming
- * `lexicon.20000` from this data would be arithmetic on a guess.
+ * All five, as of the subtitle-derived order: it places 22,000 words, so a
+ * 20,000-word test has four slices of headroom rather than two empty ones. The
+ * level was left out while the order stopped at 10,068, because sampling past
+ * the end of a list is arithmetic on a guess.
  */
-export const VOCAB_LEVELS = [500, 1500, 4000, 9000] as const;
+export const VOCAB_LEVELS = [500, 1500, 4000, 9000, 20000] as const;
 export type VocabLevel = (typeof VOCAB_LEVELS)[number];
 
 /** Five equal slices of the level's rank range. */
@@ -459,8 +460,16 @@ export function safeVocabLevel(value: number): VocabLevel {
   return isVocabLevel(value) ? value : 1500;
 }
 
+/**
+ * The point id an attempt is filed under.
+ *
+ * Versioned because the order changed: ranks from the syllabus list and ranks
+ * from the subtitle corpus are different rulers, and an estimate that mixed them
+ * would slice answers taken from one scale as if they came from the other. Old
+ * attempts stay in the log; they simply stop counting.
+ */
 export function vocabPoint(level: number): string {
-  return `vocab.${safeVocabLevel(level)}`;
+  return `vocab.v2.${safeVocabLevel(level)}`;
 }
 
 /** The rank ranges of one level: five equal slices from 1 to the threshold. */
@@ -471,10 +480,9 @@ export function vocabSlices(level: number): Array<{ from: number; to: number }> 
 /**
  * The same five slices for any top rank, unclamped.
  *
- * Needed to ask whether a level could be tested at all: `vocabSlices(20000)`
- * would answer for 1,500, since 20,000 is not a level the estimator accepts, and
- * a feasibility check that silently measures a different range is worse than no
- * check.
+ * Needed to ask whether a level could be tested at all: `vocabSlices` clamps an
+ * unaccepted level to 1,500, and a feasibility check that silently measures a
+ * different range than the one it was asked about is worse than no check.
  */
 export function vocabSlicesFor(top: number): Array<{ from: number; to: number }> {
   const width = Math.floor(top / VOCAB_SLICES);

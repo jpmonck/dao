@@ -28,6 +28,7 @@ const LEVEL_BAR: Record<VocabLevel, string> = {
   1500: "sustain a three-minute conversation",
   4000: "95% coverage of a graded news article",
   9000: "98% coverage of a long-form essay",
+  20000: "identify each allusion's source text in a classical essay",
 };
 
 function VocabStanding({ estimate, level }: { estimate: VocabEstimate | null; level: VocabLevel }) {

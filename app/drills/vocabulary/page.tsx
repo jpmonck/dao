@@ -9,15 +9,14 @@ import {
   safeVocabLevel,
   vocabCorpusSize,
   vocabCoverage,
-  vocabFeasibility,
-  vocabUnranked,
+  vocabOrderSource,
   type VocabLevel,
 } from "@/lib/drills/vocab";
 
 export const metadata: Metadata = {
   title: "Vocabulary · Dao",
   description:
-    "Estimate how many of the first 500, 1,500, 4,000 and 9,000 words you recognise, sampled by frequency and reported with its error.",
+    "Estimate how many of the first 500, 1,500, 4,000, 9,000 and 20,000 words you recognise, sampled by frequency and reported with its error.",
 };
 
 function parseLevel(raw: string | undefined): VocabLevel {
@@ -50,23 +49,19 @@ export default async function VocabularyPage({
 
   const coverage = vocabCoverage(level);
   const corpus = vocabCorpusSize();
-  // Computed, not asserted in prose: if a longer word list ever lands, this
-  // sentence changes to the truth on its own.
-  const twenty = vocabFeasibility(20_000);
-  const emptyTop = twenty.slices.filter((slice) => slice.words === 0).length;
-  const unranked = vocabUnranked();
-  const unrankedSample = unranked
-    .slice(0, 3)
-    .map((word) => word.hanzi)
-    .join("、");
+  const source = vocabOrderSource();
   const items = generateVocab({ level, seed });
   const first = coverage.slices[0]?.words ?? 0;
   const last = coverage.slices[coverage.slices.length - 1]?.words ?? 0;
-  const coverageNote = `${coverage.pool.toLocaleString("en")} of the first ${level.toLocaleString(
+  const sliceText =
+    first === last
+      ? first.toLocaleString("en")
+      : `${first.toLocaleString("en")}–${last.toLocaleString("en")}`;
+  const coverageNote = `Every one of the first ${level.toLocaleString(
     "en",
-  )} words can be asked: the rest are function words with no matchable sense, or senses the dictionaries only give as a cross-reference. Each of the five slices holds ${first.toLocaleString(
+  )} words in the order has a dictionary sense, so all ${coverage.pool.toLocaleString(
     "en",
-  )}–${last.toLocaleString("en")} askable words, and every set takes four from each, so a set spans the whole range rather than the easiest end of it.`;
+  )} can be asked. Each of the five slices holds ${sliceText} words, and every set takes four from each, so a set spans the whole range rather than the easiest end of it.`;
 
   const tab = (active: boolean) =>
     active
@@ -96,7 +91,7 @@ export default async function VocabularyPage({
           <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Vocabulary</h1>
           <p className="text-base leading-relaxed text-muted-foreground">
             Word counts are the easiest claim to make and the hardest to check: nobody can be shown
-            nine thousand words, and a list you tick yourself measures confidence. This samples the
+            twenty thousand words, and a list you tick yourself measures confidence. This samples the
             frequency order instead — four words from each fifth of the range — and scales the
             answers up, with the error stated. A quarter of the guesses land right on four options,
             so the numbers here are corrected for that.
@@ -147,12 +142,19 @@ export default async function VocabularyPage({
             still not put it in a sentence, and no multiple-choice test can see that difference. Only{" "}
             <span className="font-medium text-foreground">lexicon.500</span> is stated as a
             recognition percentage, so it is the only one this can record; the rest it can only rule
-            out. The 20,000-word milestone is not tested at all: the frequency order holds{" "}
-            {corpus.toLocaleString("en")} words, so a 20,000-word test would spend{" "}
-            {emptyTop === 1 ? "one of its five slices" : `${emptyTop} of its five slices`} past the end
-            of the list, asking nothing. {unranked.length} taught words have no rank in the source at
-            all ({unrankedSample} and others), so they are reported here rather than quietly counted
-            as the rarest words in the language.
+            out.
+          </p>
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+            The order itself comes from a 50,000-entry subtitle corpus, not from the syllabus:{" "}
+            {source ? source.source : "the frequency feed has not been built in this checkout"}
+            {source ? `, ${source.licence}` : ""}. {corpus.toLocaleString("en")} words survive that
+            feed, which is why 20,000 can be measured at all — the syllabus list stopped at just over
+            ten thousand. Two honest consequences: subtitles are dialogue, so spoken vocabulary is
+            over-weighted against written; and{" "}
+            {source ? source.stats.droppedWithoutGloss.toLocaleString("en") : "several thousand"}{" "}
+            Chinese tokens in the source are phrases no dictionary glosses (这是, 我要), so they are
+            dropped before ranking rather than asked with invented meanings. Answers recorded before
+            the order changed are not counted: the ranks would be from a different ruler.
           </p>
           <nav aria-label="Related" className="mt-3 flex flex-wrap gap-2">
             <Link

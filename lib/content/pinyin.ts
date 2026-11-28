@@ -97,6 +97,68 @@ export function toNumeric(pinyin: string): string {
   return splitSyllables(pinyin).map((s) => analyzeSyllable(s).numeric).join(" ");
 }
 
+const MARKED_VOWELS: Record<string, readonly string[]> = {
+  a: ["ā", "á", "ǎ", "à"],
+  e: ["ē", "é", "ě", "è"],
+  i: ["ī", "í", "ǐ", "ì"],
+  o: ["ō", "ó", "ǒ", "ò"],
+  u: ["ū", "ú", "ǔ", "ù"],
+  ü: ["ǖ", "ǘ", "ǚ", "ǜ"],
+};
+
+/**
+ * Numeric pinyin back to tone marks: `nu3 li4` -> `nǔ lì`.
+ *
+ * Needed for vocabulary built from CC-CEDICT, whose `[pinyin]` field is numeric.
+ * The placement rules are the standard ones, in order: a vowel `a` or `e` takes
+ * the mark wherever it falls, `ou` marks the `o`, and otherwise the mark goes on
+ * the last vowel — which is what puts it on the `u` of `iu` and the `i` of `ui`
+ * without a table of every final.
+ *
+ * Neutral tone (5, or a syllable with no digit) is left unmarked, and `v` or
+ * `u:` becomes `ü`, which is how CEDICT writes it.
+ */
+export function numericToMarked(numeric: string): string {
+  return numeric
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean)
+    .map(markSyllable)
+    .join(" ");
+}
+
+function markSyllable(syllable: string): string {
+  const parsed = /^(.*?)([1-5])$/.exec(syllable);
+  const body = (parsed ? parsed[1]! : syllable)
+    .replace(/u:/gi, "ü")
+    .replace(/v/gi, "ü");
+  const tone = parsed ? Number(parsed[2]) : 0;
+  if (tone === 0 || tone === 5) return body;
+
+  const lower = body.toLowerCase();
+  let at = lower.indexOf("a");
+  if (at < 0) at = lower.indexOf("e");
+  if (at < 0) at = lower.indexOf("o");
+  if (at < 0) {
+    for (let index = lower.length - 1; index >= 0; index -= 1) {
+      if ("iuü".includes(lower[index]!)) {
+        at = index;
+        break;
+      }
+    }
+  }
+  if (at < 0) return body;
+
+  const vowel = lower[at] as keyof typeof MARKED_VOWELS;
+  const table = MARKED_VOWELS[vowel];
+  if (!table) return body;
+  const marked = table[tone - 1];
+  if (!marked) return body;
+  // Proper nouns arrive capitalised (Ā lā bó yǔ); keep the capital.
+  const replacement = body[at] === body[at]!.toUpperCase() ? marked.toUpperCase() : marked;
+  return body.slice(0, at) + replacement + body.slice(at + 1);
+}
+
 export function toneSequence(pinyin: string): Array<0 | 1 | 2 | 3 | 4> {
   return splitSyllables(pinyin).map((s) => analyzeSyllable(s).tone);
 }

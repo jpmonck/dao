@@ -35,6 +35,7 @@ import {
   VOCAB_PASS,
   scriptProgress,
   type PracticeAttempt,
+  type VocabLevel,
 } from "@/lib/drills/local-log";
 
 export const ATLAS_EVIDENCE_KEY = "dao.atlas.evidence.v1";
@@ -274,6 +275,21 @@ const TONES_TALKERS_FAIL = 0.45;
 const TONES_TALKERS_ITEMS = 24;
 const TONES_TALKERS_VOICES = 6;
 const LISTENING_SLOW: Threshold = { pass: 0.8, fail: 0.55, minAttempts: 20 };
+
+/**
+ * What each lexicon milestone actually asks for, in its own words.
+ *
+ * A failure record that ended "the milestone's own bar is not a word count" was
+ * true of four levels and vague about all four. Naming the bar makes the record
+ * say what is still missing rather than only what the sample was.
+ */
+const LEXICON_BAR: Record<VocabLevel, string> = {
+  500: "recognising 90% of the five hundred in reading",
+  1500: "sustaining a three-minute conversation",
+  4000: "95% coverage of a graded news article, plus twenty collocations used correctly",
+  9000: "98% coverage of a long-form essay, plus sixty chengyu recognised in context",
+  20000: "tracing an essay's classical allusions to their source texts",
+};
 /** Grammar items are harder to guess than a two-way tone choice, so 20 items is enough. */
 const GRAMMAR_ITEMS = 20;
 
@@ -677,12 +693,13 @@ export function measureMilestones(
     }
   }
 
-  // --- lexicon.1500 / 4000 / 9000: ruled out, never confirmed ---------------
+  // --- lexicon.1500 / 4000 / 9000 / 20000: ruled out, never confirmed --------
   //
-  // Their bars are a conversation, a coverage figure and a long-form essay. A
+  // None of their bars is a word count: a three-minute conversation, coverage of
+  // a news article, sixty chengyu in context, an essay's allusions sourced. A
   // recognition test cannot see any of that, so it records a failure only when
-  // the estimate cannot even reach the count — that is a real falsification,
-  // and it is the diagnosis worth having.
+  // the estimate cannot even reach the count — that is a real falsification, and
+  // it is the diagnosis worth having.
   //
   // The list comes from `VOCAB_LEVELS` rather than a literal so that a level
   // the corpus gains the words for cannot be left unmeasured by an oversight —
@@ -700,7 +717,9 @@ export function measureMilestones(
         "en",
       )}, which puts the estimate at about ${Math.round(estimate.known)} words (${Math.round(
         estimate.low,
-      )}–${Math.round(estimate.high)}, 95%). That cannot reach ${level.toLocaleString("en")}, so the milestone is out of reach whatever else is true. Recognition is what was measured; the milestone's own bar is not a word count.`,
+      )}–${Math.round(estimate.high)}, 95%). That cannot reach ${level.toLocaleString("en")}, so the milestone is out of reach whatever else is true. Recognition is what was measured; the milestone's own bar is ${
+        LEXICON_BAR[level]
+      }.`,
     });
   }
 

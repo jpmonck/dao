@@ -700,9 +700,31 @@ describe("vocabulary size as milestone evidence", () => {
     assert.deepEqual(lexiconIds(vocabRun(1500, 8, 40)), []);
   });
 
-  it("never measures the twenty-thousand-word milestone", () => {
+  it("keeps the twenty-thousand-word milestone out of a 9,000-word run", () => {
+    // The 9,000 test samples ranks 1-9,000 and files them under its own point;
+    // the 20,000 estimate reads a different point and cannot borrow them.
     const ids = lexiconIds(vocabRun(9000, 8, 40));
     assert.equal(ids.filter((id) => id.startsWith("lexicon.20000")).length, 0);
+  });
+
+  it("rules out 20,000 when the sample cannot reach it, and never confirms it", () => {
+    // A learner who gets most of the first slice of the 20,000-word test and
+    // little of the rest cannot be at 20,000. The record has to say what the
+    // milestone actually asks for — sourcing an essay's allusions — because
+    // recognition never confirms it.
+    const found = measureMilestones(vocabRun(20000, 8, 4)).find(
+      (entry) => entry.milestoneId === "lexicon.20000",
+    );
+    assert.ok(found, "expected a 20,000 failure");
+    assert.equal(found!.status, "failed");
+    assert.match(found!.measurement, /allusions/);
+    assert.deepEqual(
+      measureMilestones(vocabRun(20000, 8, 40)).filter((entry) =>
+        entry.milestoneId.startsWith("lexicon."),
+      ),
+      [],
+      "a perfect sample is not a confirmed 20,000 words",
+    );
   });
 });
 

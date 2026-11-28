@@ -1,17 +1,17 @@
 /**
  * Vocabulary size items.
  *
- * The lexicon milestones are counts of words — 500, 1,500, 4,000, 9,000 — so
- * the only honest test is an estimate. Nobody can be shown nine thousand words,
- * and a checklist you mark yourself measures confidence, not vocabulary. What
- * can be done is what vocabulary tests have always done: sample by frequency,
- * ask for the sense, and scale up with the error stated.
+ * The lexicon milestones are counts of words — 500, 1,500, 4,000, 9,000,
+ * 20,000 — so the only honest test is an estimate. Nobody can be shown twenty
+ * thousand words, and a checklist you mark yourself measures confidence, not
+ * vocabulary. What can be done is what vocabulary tests have always done: sample
+ * by frequency, ask for the sense, and scale up with the error stated.
  *
  * Four decisions worth writing down, because each is a place this could quietly
  * inflate the number:
  *
- * 1. Sampling is stratified by frequency. A uniform draw from 9,000 ranked
- *    words is 90% rare words and estimates nothing about the words a learner
+ * 1. Sampling is stratified by frequency. A uniform draw from 20,000 ranked
+ *    words is 95% rare words and estimates nothing about the words a learner
  *    actually meets; five slices of equal rank width, four items each, does.
  * 2. Distractors come from the same slice. A sense borrowed from far-rarer
  *    words is not a distractor, it is a clue, and it raises the score.
@@ -20,10 +20,13 @@
  * 4. Items walk their slice rather than sampling it. Seed 1 and seed 2 test
  *    disjoint blocks, so a second set adds evidence instead of repeating it.
  *
- * Server-side only: it reads the word list from disk. The estimate that turns
- * answers into words-known lives in `local-log.ts`, which the browser imports.
+ * Server-side only: it reads the generated frequency order from disk. The
+ * estimate that turns answers into words-known lives in `local-log.ts`, which
+ * the browser imports.
  */
-import { getWords } from "@/lib/content/load";
+import fs from "node:fs";
+import path from "node:path";
+
 import {
   VOCAB_ITEMS_PER_SLICE,
   VOCAB_LEVELS,
@@ -84,81 +87,132 @@ interface VocabCandidate {
  *
  * CC-CEDICT cross-reference entries ("see 主") and erhua notes ("erhua variant
  * of 玩意") are pointers, not meanings; used as an option they are unanswerable.
+ * The feed applies the same rule, so this is a belt-and-braces check on a
+ * generated file rather than the only guard.
  */
 const NOT_A_MEANING = /^(see |variant of|used in|same as|also written|old variant|erhua)\b/i;
 
 /**
- * The source's "no rank" marker.
+ * The order the test samples, read from `content/generated/vocab-order.json`.
  *
- * 33 entries in the HSK list carry this instead of a corpus frequency, and they
- * are not the rarest words in the language — 面条儿, 公交车 and 男孩儿 are among
- * them. Sorting by the field alone would file them at the far end of the order,
- * which is the one place they are certainly not.
+ * It used to be derived from the word spine: the syllabus's own frequency field,
+ * sorted. That field stops at 10,068 words, so a 20,000-word test had two fifths
+ * with nothing in them. The order is now built from a 50,000-entry subtitle
+ * corpus (`scripts/build-vocab-order.ts`), which is twenty-two thousand words
+ * deep and records its source, licence and hash beside the ranks.
+ *
+ * A missing file is a valid state — a checkout before the feed has run — and
+ * yields an empty pool rather than an error. `generateVocab` then returns no
+ * items and the page says so.
  */
-const UNRANKED_FREQUENCY = 1_000_000;
-
-function isRanked(word: { frequency?: number | null }): boolean {
-  const value = word.frequency;
-  return typeof value === "number" && value > 0 && value < UNRANKED_FREQUENCY;
+export interface VocabOrderStats {
+  rawLines: number;
+  cjkTokens: number;
+  foldedTraditional: number;
+  uniqueWords: number;
+  kept: number;
+  droppedWithoutGloss: number;
+  droppedUnreadable: number;
+  /** Folded onto characters outside U+4E00–U+9FFF, which the test does not ask. */
+  droppedOutsideRange: number;
+  sharedGlosses: number;
 }
 
-let poolCache: VocabCandidate[] | null = null;
+export interface VocabOrderSource {
+  source: string;
+  url: string;
+  licence: string;
+  sha256: string;
+  stats: VocabOrderStats;
+}
 
-export function vocabPool(): VocabCandidate[] {
-  if (poolCache) return poolCache;
+interface OrderFile {
+  source?: unknown;
+  url?: unknown;
+  licence?: unknown;
+  sha256?: unknown;
+  stats?: unknown;
+  entries?: unknown;
+}
 
-  const ranked = getWords()
-    .filter(isRanked)
-    .sort(
-      (a, b) =>
-        (a.frequency ?? 0) - (b.frequency ?? 0) ||
-        a.id.localeCompare(b.id, "en"),
-    );
+let orderCache: { pool: VocabCandidate[]; source: VocabOrderSource | null } | null = null;
 
-  // Rank over *every* ranked word, before any filtering: "the first 500 words"
-  // has to mean the first 500, not the first 500 that happen to be askable.
-  const seen = new Set<string>();
+function readOrder(): { pool: VocabCandidate[]; source: VocabOrderSource | null } {
+  if (orderCache) return orderCache;
+
+  let parsed: OrderFile | null = null;
+  try {
+    parsed = JSON.parse(
+      fs.readFileSync(path.join(process.cwd(), "content", "generated", "vocab-order.json"), "utf8"),
+    ) as OrderFile;
+  } catch {
+    parsed = null;
+  }
+  if (!parsed || !Array.isArray(parsed.entries)) {
+    orderCache = { pool: [], source: null };
+    return orderCache;
+  }
+
   const pool: VocabCandidate[] = [];
-  ranked.forEach((word, index) => {
-    const rank = index + 1;
-    // One sense per spelling. 之 is listed twice at ranks 136 and 137; asking
-    // both is asking the same word twice.
-    if (seen.has(word.hanzi)) return;
-    const raw = word.meanings[0] ?? "";
-    if (!raw.trim() || NOT_A_MEANING.test(raw.trim())) return;
-    const gloss = shortGloss(raw);
-    if (!gloss) return;
-    seen.add(word.hanzi);
+  const seen = new Set<string>();
+  const entries = parsed.entries as Array<Record<string, unknown>>;
+
+  for (const entry of entries) {
+    const hanzi = entry.hanzi;
+    const gloss = entry.gloss;
+    const rank = entry.rank;
+    if (typeof hanzi !== "string" || typeof gloss !== "string") continue;
+    if (typeof rank !== "number" || !Number.isInteger(rank) || rank < 1) continue;
+    if (!gloss.trim() || NOT_A_MEANING.test(gloss.trim())) continue;
+    // One sense per spelling: asking 之 twice is asking one word twice.
+    if (seen.has(hanzi)) continue;
+    seen.add(hanzi);
     pool.push({
-      wordId: word.id,
-      hanzi: word.hanzi,
-      pinyin: word.pinyin,
-      band: word.band,
+      wordId: `freq.${hanzi}`,
+      hanzi,
+      pinyin: typeof entry.pinyin === "string" ? entry.pinyin : "",
+      band: typeof entry.band === "number" ? Math.min(7, Math.max(1, entry.band)) : 7,
       rank,
       gloss,
     });
-  });
+  }
 
-  poolCache = pool;
-  return pool;
+  const stats = parsed.stats as VocabOrderStats | undefined;
+  const source: VocabOrderSource | null =
+    typeof parsed.source === "string" && stats && typeof stats.kept === "number"
+      ? {
+          source: parsed.source,
+          url: typeof parsed.url === "string" ? parsed.url : "",
+          licence: typeof parsed.licence === "string" ? parsed.licence : "",
+          sha256: typeof parsed.sha256 === "string" ? parsed.sha256 : "",
+          stats,
+        }
+      : null;
+
+  orderCache = { pool, source };
+  return orderCache;
 }
 
-/** How many words carry a usable frequency rank at all. */
-export function vocabCorpusSize(): number {
-  return getWords().filter(isRanked).length;
+export function vocabPool(): VocabCandidate[] {
+  return readOrder().pool;
 }
 
 /**
- * Words the list knows but cannot place in the frequency order.
+ * Where the order came from, and what was dropped making it.
  *
- * Reported rather than hidden: they are taught vocabulary, so a learner may
- * notice they are never asked, and the reason is a gap in the source data
- * rather than a decision about what to test.
+ * The page quotes this rather than a hand-written number: the corpus is a
+ * subtitle list, so it over-weights spoken language, and it arrives tokenised
+ * from films — 10,008 Chinese tokens in it are phrases no dictionary glosses and
+ * are dropped before ranking. A reader who wants to check what was measured can
+ * compare these with the provenance file.
  */
-export function vocabUnranked(): Array<{ hanzi: string; band: number }> {
-  return getWords()
-    .filter((word) => typeof word.frequency === "number" && word.frequency >= UNRANKED_FREQUENCY)
-    .map((word) => ({ hanzi: word.hanzi, band: word.band }));
+export function vocabOrderSource(): VocabOrderSource | null {
+  return readOrder().source;
+}
+
+/** How many words the order actually places. */
+export function vocabCorpusSize(): number {
+  return vocabPool().length;
 }
 
 function pickGlosses(
@@ -277,11 +331,11 @@ export interface VocabCoverage {
  * either nothing — and the slice's contribution is a fifth of the estimate — or
  * the same four words twice, which is not evidence.
  *
- * This is what makes `lexicon.20000` unimplementable today: the list is the HSK
- * vocabulary in frequency order, 10,068 words long, so a 20,000-word test has
- * two slices with nothing in them. The check is executable rather than a comment
- * so that a longer list turns the level on instead of leaving a stale denial in
- * the UI.
+ * This is the check that made `lexicon.20000` visibly unimplementable while the
+ * order was the syllabus list and stopped at 10,068 words: two slices of that
+ * test had nothing in them. It is executable rather than a comment so that a
+ * longer list turns the level on by itself — and so that a shorter one turns it
+ * off instead of asking four words and a fifth of nothing.
  */
 export interface VocabSliceCoverage {
   from: number;

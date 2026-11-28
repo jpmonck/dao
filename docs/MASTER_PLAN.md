@@ -174,29 +174,46 @@ perfect answers from one talker is a different claim. The single-voice
 labelled a proxy.
 
 The vocabulary size test measures `lexicon.500` on its stated recognition half
-and can only *rule out* 1,500, 4,000 and 9,000: the estimator corrects for a 25%
+and can only *rule out* the four above it: the estimator corrects for a 25%
 guessing floor and widens with an Agresti–Coull interval, and a milestone is
-never confirmed by an upper bound that cannot reach it. `lexicon.20000` is
-refused outright — the frequency order holds 10,068 words, so two of the five
-slices of a 20,000-word test are past the end of the list and would ask nothing.
+never confirmed by an upper bound that cannot reach it.
 
-**That refusal is now executable, 2026-11-29.** `vocabFeasibility(level)` reports
-askable words per slice, and a level is feasible when every slice can supply two
-disjoint sets of four. Today 500/1,500/4,000/9,000 hold 92–1,799 words per slice
-and 20,000 holds 0 in its top two, so `shortfall` is 16 and the page's sentence is
-derived from it rather than written by hand. A test asserts every level in
-`VOCAB_LEVELS` is feasible and that 20,000 is not; when a 20k list lands that
-test fails, which is the reminder to offer the level rather than to leave a stale
-denial on the page.
+**The order changed on 2026-11-29, and 20,000 became measurable with it.** The
+test used to sample the syllabus word list, which ends at 10,068 ranked words, so
+a 20,000-word test had two of its five slices past the end of the list. The order
+is now built from a 50,000-entry subtitle corpus (FrequencyWords, MIT) by
+`scripts/build-vocab-order.ts`: Chinese tokens only, traditional folded onto
+simplified through CC-CEDICT, kept only where a sense exists, rare-glyph results
+dropped. 22,000 words survive, which is 4,000 of headroom above the largest
+milestone.
 
-The check also turned up a source-data bug. The HSK list marks 33 entries with a
-frequency of exactly 1,000,000, which is not a rank: 面条儿, 公交车 and 男孩儿 are
-among them. Sorted on the number alone they landed at the far end of the order —
-ranked with the vocabulary of a literary essay, which is the one place they are
-certainly not — and were counted in the "10,101 ranked words" the page quoted.
-They are now excluded from the order and reported by `vocabUnranked()`; the
-count is 10,068. Levels up to 9,000 are unaffected, since the unranked words sat
-past rank 10,068 either way.
+Three things follow, and all three are stated in the drill rather than filed
+away:
+
+* The population is general frequency, not the syllabus. `lexicon.500` now means
+  "the 500 most frequent words", which is what the milestone says, rather than
+  "the first 500 the course happens to teach".
+* Subtitles are dialogue, so spoken vocabulary is over-weighted against written.
+  This is the same trade-off SUBTLEX-CH makes; its licence is research-only, and
+  the MIT list is what can be vendored. `scripts/build-vocab-order.ts` records the
+  source, licence and SHA-256 in the generated file, and a test asserts they are
+  there.
+* Answers recorded under the old order no longer count. `vocabPoint` is versioned
+  (`vocab.v2.500`), because ranks from two different corpora are two different
+  rulers and an estimate that mixed them would slice answers from one scale as if
+  they came from the other.
+
+Of 42,894 Chinese tokens in the source, 10,012 are phrases no dictionary glosses
+(这是, 我要) and are dropped before ranking rather than asked with invented
+meanings. `vocabFeasibility(level)` still runs on every level — a level is
+feasible when each slice can supply two disjoint sets of four — so a shorter list
+turns a level off instead of quietly asking a fifth of nothing.
+
+An earlier version of this note recorded a source-data bug in the HSK list: 33
+entries carry a frequency of exactly 1,000,000, which is not a rank (面条儿,
+公交车, 男孩儿 among them), and sorting on the number alone filed them with a
+literary essay's vocabulary. That list is no longer what the test samples, but the
+lesson stands: a sentinel is not a measurement.
 
 `grammar.bei` and `speaking.survival` can only fail. Choosing among four
 renderings of a 把/被 sentence is not converting one, and reading lines to a
@@ -204,7 +221,7 @@ recogniser is not an eight-minute roleplay — but near-chance choices on fiftee
 items, or half of twelve distinct lines coming back as the wrong sentence, is a
 real falsification.
 
-The other thirty-three milestones are self-reported until a purpose-built check
+The other twenty-seven milestones are self-reported until a purpose-built check
 exists. That is deliberate: inventing a number for "can hold an argument" would
 make the graph look alive while teaching the learner that its verdicts mean
 nothing.

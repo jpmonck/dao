@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { getWords } from "@/lib/content/load";
 import { VOCAB_LEVELS, VOCAB_SLICES } from "@/lib/drills/local-log";
 import {
   VOCAB_CANDIDATE_LEVELS,
@@ -11,9 +10,9 @@ import {
   vocabCorpusSize,
   vocabFeasibility,
   vocabLevelReport,
+  vocabOrderSource,
   vocabPool,
   vocabSlices,
-  vocabUnranked,
 } from "./vocab";
 
 describe("vocabulary size items", () => {
@@ -37,7 +36,7 @@ describe("vocabulary size items", () => {
   });
 
   it("offers twenty words, four from each slice of the level", () => {
-    for (const level of [500, 1500, 4000, 9000] as const) {
+    for (const level of VOCAB_LEVELS) {
       const items = generateVocab({ level, seed: 1 });
       assert.equal(items.length, VOCAB_ITEMS_PER_SET, `level ${level}`);
       const perSlice = new Array(VOCAB_SLICES).fill(0) as number[];
@@ -47,7 +46,7 @@ describe("vocabulary size items", () => {
   });
 
   it("never asks a word above the level being tested", () => {
-    for (const level of [500, 1500, 4000, 9000] as const) {
+    for (const level of VOCAB_LEVELS) {
       const slices = vocabSlices(level);
       for (const item of generateVocab({ level, seed: 3 })) {
         const range = slices[item.slice]!;
@@ -116,39 +115,52 @@ describe("vocabulary size items", () => {
     }
   });
 
-  it("reports a corpus smaller than the largest milestone stack", () => {
-    // The 20,000-word milestone is deliberately not testable: this is the
-    // number that says so, and the page quotes it.
-    assert.ok(vocabCorpusSize() > 9_000);
-    assert.ok(vocabCorpusSize() < 20_000);
+  it("is deep enough for the largest milestone", () => {
+    // The order used to stop at 10,068 — the syllabus list — which is why
+    // lexicon.20000 was refused. It now comes from a 50,000-word corpus.
+    assert.ok(vocabCorpusSize() >= 20_000, `order stops at ${vocabCorpusSize()}`);
   });
 
-  it("keeps the words with no corpus rank out of the order", () => {
-    // 1,000,000 in the HSK list means "unranked", not "rarest". 面条儿 and
-    // 公交车 carry it; sorting on the number alone would file them with a
-    // literary essay's vocabulary and count them as words that can be asked.
-    const unranked = vocabUnranked();
-    assert.ok(unranked.length > 0);
-
+  it("writes pinyin with tone marks, not digits", () => {
+    // The order comes from CC-CEDICT, whose pinyin field is numeric; a drill
+    // that showed `nu3 li4` would be teaching the ASCII spelling of a word.
     const pool = vocabPool();
-    const unrankedHanzi = new Set(unranked.map((word) => word.hanzi));
-    const placed = pool.filter((row) => unrankedHanzi.has(row.hanzi));
-    assert.deepEqual(placed.map((row) => row.hanzi), [], "an unranked word was placed in the order");
-
-    // Every word that carries a frequency value is either ranked or reported:
-    // nothing is dropped silently.
-    const carried = getWords().filter(
-      (word) => typeof word.frequency === "number" && word.frequency > 0,
-    ).length;
-    assert.equal(
-      vocabCorpusSize() + unranked.length,
-      carried,
-      "ranked + unranked should account for every word with a frequency value",
+    const numeric = pool.filter((row) => /\d/.test(row.pinyin));
+    assert.deepEqual(
+      numeric.slice(0, 5).map((row) => `${row.hanzi} ${row.pinyin}`),
+      [],
+      "numeric pinyin leaked into the order",
     );
+    const marked = pool.filter((row) => /[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü]/.test(row.pinyin));
+    assert.ok(marked.length > pool.length / 2, `only ${marked.length} of ${pool.length} carry a tone mark`);
+    // Neutral tone stays bare, as it should.
+    assert.equal(pool.find((row) => row.hanzi === "的")?.pinyin, "de");
+  });
 
-    // And the order really does stop where the count says it does.
-    const deepest = pool.reduce((high, row) => Math.max(high, row.rank), 0);
-    assert.ok(deepest <= vocabCorpusSize(), `rank ${deepest} exceeds the order`);
+  it("ranks every word once, in ascending order, with a gloss", () => {
+    const pool = vocabPool();
+    const ranks = new Set<number>();
+    let previous = 0;
+    for (const row of pool) {
+      assert.ok(row.rank > previous, `${row.hanzi} at ${row.rank} after ${previous}`);
+      previous = row.rank;
+      assert.equal(ranks.has(row.rank), false, `rank ${row.rank} used twice`);
+      ranks.add(row.rank);
+      assert.ok(row.gloss.trim().length > 0, `${row.hanzi} has an empty gloss`);
+      assert.match(row.hanzi, /^[\u4e00-\u9fff]+$/, `${row.hanzi} is not Chinese`);
+    }
+    assert.equal(ranks.size, pool.length);
+  });
+
+  it("records where the order came from", () => {
+    // A number that says "you know 12,000 words" is only checkable if the list
+    // it was measured against can be identified later.
+    const source = vocabOrderSource();
+    assert.ok(source, "the order has no provenance");
+    assert.match(source!.licence, /MIT/i);
+    assert.match(source!.sha256, /^[0-9a-f]{64}$/);
+    assert.equal(source!.stats.kept, vocabCorpusSize());
+    assert.ok(source!.stats.droppedWithoutGloss > 0, "phrases should be dropped, not invented");
   });
 
   it("offers only levels the corpus can fill", () => {
@@ -168,43 +180,32 @@ describe("vocabulary size items", () => {
     }
   });
 
-  it("says why 20,000 cannot be tested yet, in numbers", () => {
-    // When a 20k list lands, this test fails, and the failure is the reminder to
-    // add 20000 to VOCAB_LEVELS and to the evidence loop rather than to leave a
-    // stale denial on the page.
+  it("can test 20,000 with headroom rather than one word spare", () => {
+    // Two disjoint sets of forty items is eight per slice; at 20,000 the slices
+    // are 4,000 ranks wide, so the order needs to run past 20,000 or the top
+    // slice is the only place the sample can come from.
     const feasibility = vocabFeasibility(20_000);
-    assert.equal(feasibility.feasible, false);
-    assert.ok(feasibility.shortfall > 0);
+    assert.equal(feasibility.feasible, true);
+    assert.equal(feasibility.shortfall, 0);
     assert.ok(
-      feasibility.orderEndsAt < 20_000,
-      `the order reaches ${feasibility.orderEndsAt}, so 20,000 should be offered`,
+      feasibility.orderEndsAt > 20_000,
+      `the order stops at ${feasibility.orderEndsAt}, so 20,000 is not samplable`,
     );
-
-    const empty = feasibility.slices.filter((slice) => slice.words === 0);
-    assert.ok(empty.length > 0, "expected at least one slice past the end of the list");
-    // Slices past the end sit at the top of the range, not scattered through it.
-    assert.equal(empty[empty.length - 1]!.to, 20_000);
+    assert.ok(feasibility.minPerSlice >= feasibility.requiredPerSlice);
+    assert.equal(feasibility.slices[feasibility.slices.length - 1]!.to, 20_000);
   });
 
-  it("reports every milestone level, testable or not", () => {
+  it("offers every level the milestones name, and nothing else", () => {
     const report = vocabLevelReport();
     assert.deepEqual(
       report.map((row) => row.level),
       [...VOCAB_CANDIDATE_LEVELS],
     );
-    for (const level of VOCAB_LEVELS) {
-      assert.ok(
-        report.find((row) => row.level === level)?.feasible,
-        `level ${level} missing or infeasible`,
-      );
-    }
-    // Nothing is excluded for a reason the data does not show: a level that is
-    // not offered has to be one the corpus cannot fill.
+    // Both directions: an offered level must be samplable, and a samplable
+    // level must not be left out of the drill.
     for (const row of report) {
       const offered = (VOCAB_LEVELS as readonly number[]).includes(row.level);
-      if (!offered) {
-        assert.equal(row.feasible, false, `level ${row.level} is feasible but not offered`);
-      }
+      assert.equal(offered, row.feasible, `level ${row.level}: offered=${offered} feasible=${row.feasible}`);
     }
   });
 });
