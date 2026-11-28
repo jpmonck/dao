@@ -163,6 +163,10 @@ $0.76 at $16/1M characters).
   It is not a human accent rating and it is not yet good enough to grade an
   attempt — treat a red verdict as a prompt to listen again, not as a fact.
   The number is a CI ratchet: it can only go up.
+  The limit is the material: a single isolated syllable carries only 3–6
+  semitones of pitch movement, while the lesson audio in `public/audio/zh`
+  spans 8–24. Tone scoring is calibrated on, and currently only applies to,
+  the one case that has the least to measure.
 - Placement writes nothing to the account and does not seed review cards; the
   result lives in this browser.
 - The session runner watches recorded work rather than asking: a graded review

@@ -267,29 +267,56 @@ separating the templates at all.
    within 1 Hz per frame, and steady tones exactly. It also locks onto the
    second harmonic of male TTS output, which is harmless: a uniform octave
    shift is invisible to a median-referenced contour.
-2. The audio does carry the tones, but single-syllable prompts are dominated by
-   declarative declination. An independent harmonic-product-spectrum estimate
-   puts the T4 clip's fall at ~15 semitones and the T2 clip's rise at ~9, while
-   the tracker-visible contour is compressed into 3–6 semitones near the
-   syllable edges. Eliciting the syllable inside a carrier phrase recovers more
-   of the excursion; single characters are poor calibration material.
+2. **The calibration material is the problem, and it is specific to isolated
+   syllables.** Measured on the shipped lesson audio in `public/audio/zh`,
+   sentences span 8–24 semitones of pitch movement. The 60 single-character
+   golden clips span 3–6. The templates were drawn for sentence-scale contours;
+   the golden set was built from the one audio type that has none of them. A
+   lone character is read by both Azure and the macOS voices in a slow, flat,
+   citation style — the clips are 1.7 s long for one syllable, which is the
+   tell.
 3. T3 fails because its shape (dip ~3 st, recover ~4 st) is the closest of the
    four to a plain falling declination, and it is the shortest and most
    creak-prone tone. It is the first thing to break when the margin is near zero.
    Its dip also sits right at the octave-repair threshold: setting that
    threshold to 8 semitones instead of 12 clips legitimate T3 dips and costs
    13 points of T3 recall, which is why the repair is anchored at exactly one
-   octave. A data-derived classifier over range-normalised contours
-   (leave-one-out nearest centroid) reaches only 53% and gets T3 0/15, so the
-   ceiling is in the representation, not in the thresholds.
+   octave.
 
-The conclusion is uncomfortable and worth stating plainly: **a DTW
-nearest-template comparison over a 20-point medians-referenced contour cannot
-separate four Mandarin tones at 85% on this material.** The next change is to
-the scorer's representation (normalise excursion before comparing, or classify
-on fitted slope/curvature features with a fitted decision boundary), not to the
-thresholds — thresholds cannot manufacture margin that the features do not
-have.
+**What the representation work ruled out.** Each of these was measured against
+the same 60 items, so none of them is a hunch:
+
+| Representation | Agreement |
+|---|---|
+| 20-point median-referenced contour, DTW vs templates (shipped) | 65.0% |
+| Leave-one-out nearest centroid over range-normalised contours | 53.3% (T3 0/15) |
+| Chao 3-digit letters, referenced to the syllable's own range | 50.0% |
+| Chao 3-digit letters, referenced to the whole utterance | 40.0% |
+| Carrier clips (syllable repeated), same scorer | 60.0% (T3 6.7%) |
+
+Two findings from that table matter beyond the numbers. First, referencing the
+contour to the utterance rather than to the syllable *loses* information here,
+because a T3 sits low in the speaker's range and a T4 starts high — centring
+each syllable on its own median deletes the one cue that separates them in
+citation form. Second, the carrier clips made T3 *worse*, from 33% to 6.7%: the
+first of two third tones undergoes **T3 sandhi** and is spoken as a rising T2.
+A carrier is not a free fix; it has to avoid the sandhi contexts it creates.
+
+Verifying the carrier hypothesis also produced the useful control: in the
+four-item list 「妈 麻 马 骂」 the same voice produces textbook contours — T1
+flat, T2 rising ten semitones, T3 dipping eight, T4 falling twelve. The TTS is
+capable; a single-character prompt is what it flattens.
+
+**Conclusion.** A single isolated syllable does not carry enough measurable pitch
+movement for any representation to separate four tones at 85%, and four
+independent pitch estimators (autocorrelation, YIN, harmonic product spectrum,
+spectral peak) disagree about individual single-syllable clips. This is a
+material limit, not a modelling one — so the fix is not a cleverer classifier
+over the same clips. Tone scoring should calibrate and operate **on words and
+phrases in context**, where the shipped audio already shows 8–24 semitones of
+movement and where a learner's own recording has the same richness. Scoring one
+citation syllable in isolation is the case the app currently ships and cannot
+support.
 
 **Still required:** the human tier. A synthetic-only set calibrates one voice
 reading canonical tones; it cannot tell you whether a learner's attempt was
