@@ -355,6 +355,249 @@ export function getCharacter(hanzi: string): CharacterEntry | null {
   return load().characters.find((c) => c.hanzi === hanzi) ?? null;
 }
 
+// ---------------------------------------------------------------------------
+// Character graph and index (scripts/build-character-graph.ts)
+//
+// These live outside the main cache on purpose. The character data is ~1.8 MB,
+// and only the character browser needs it; loading it for every route would tax
+// pages that never look at a character.
+// ---------------------------------------------------------------------------
+
+export type CharacterCue = "exact" | "syllable" | "initial" | "final" | "none";
+export type ComponentRole = "semantic" | "phonetic" | "both" | "other";
+
+export interface GraphComponent {
+  char: string;
+  pinyin: string | null;
+  gloss: string | null;
+  role: ComponentRole;
+}
+
+export interface CharacterGraphEntry {
+  ids: string;
+  components: GraphComponent[];
+  phonetic: { char: string; cue: CharacterCue } | null;
+  family: string[];
+  gloss: string[];
+}
+
+/** Compact index row, in the field order written by the build script. */
+export interface CharacterIndexRow {
+  hanzi: string;
+  pinyin: string | null;
+  strokes: number | null;
+  radical: string | null;
+  frequencyRank: number | null;
+  wordCount: number;
+  band: HskBand | null;
+  components: string[];
+  phonetic: string | null;
+  cue: CharacterCue | null;
+  gloss: string;
+  /** Tone-free pinyin, so "qing" finds 清 qīng. Derived at load, never shipped. */
+  pinyinBare: string;
+}
+
+/**
+ * "qīng" -> "qing". Learners type pinyin without tone marks, and NFD plus a
+ * combining-mark strip handles every tone and the ü diaeresis in one step.
+ */
+export function tonelessPinyin(value: string | null): string {
+  if (!value) return "";
+  return value
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/ü/g, "u")
+    .replace(/\s+/g, "")
+    .toLowerCase();
+}
+
+let characterCache: {
+  graph: Record<string, CharacterGraphEntry>;
+  rows: CharacterIndexRow[];
+  byChar: Map<string, CharacterIndexRow>;
+} | null = null;
+
+type RawIndex = {
+  fields: string[];
+  counts: { characters: number; ranked: number; withStrokes: number };
+  rows: Array<Array<string | number | null>>;
+};
+
+function loadCharacters() {
+  if (characterCache) return characterCache;
+  const graph = readJson<{ entries: Record<string, CharacterGraphEntry> }>("character-graph.json");
+  const index = readJson<RawIndex>("character-index.json");
+  const rows: CharacterIndexRow[] = index.rows.map((row) => {
+    const pinyin = row[1] === null ? null : String(row[1]);
+    return {
+      hanzi: String(row[0]),
+      pinyin,
+      strokes: typeof row[2] === "number" ? row[2] : null,
+      radical: row[3] === null ? null : String(row[3]),
+      frequencyRank: typeof row[4] === "number" ? row[4] : null,
+      wordCount: typeof row[5] === "number" ? row[5] : 0,
+      band: typeof row[6] === "number" ? (row[6] as HskBand) : null,
+      components: [...String(row[7] ?? "")],
+      phonetic: row[8] === null ? null : String(row[8]),
+      cue: row[9] === null ? null : (String(row[9]) as CharacterCue),
+      gloss: String(row[10] ?? ""),
+      pinyinBare: tonelessPinyin(pinyin),
+    };
+  });
+  const byChar = new Map(rows.map((row) => [row.hanzi, row]));
+  characterCache = { graph: graph.entries, rows, byChar };
+  return characterCache;
+}
+
+export function getCharacterGraph(hanzi: string): CharacterGraphEntry | null {
+  return loadCharacters().graph[hanzi] ?? null;
+}
+
+export function getCharacterRow(hanzi: string): CharacterIndexRow | null {
+  return loadCharacters().byChar.get(hanzi) ?? null;
+}
+
+export function getCharacterIndexStats() {
+  const { rows } = loadCharacters();
+  return {
+    characters: rows.length,
+    ranked: rows.filter((row) => row.frequencyRank !== null).length,
+    withStrokes: rows.filter((row) => row.strokes !== null).length,
+    withPhonetic: rows.filter((row) => row.phonetic !== null).length,
+  };
+}
+
+export interface CharacterFilter {
+  band?: HskBand;
+  radical?: string;
+  /** Restrict to characters with a usable sound cue. */
+  cue?: CharacterCue;
+  offset?: number;
+  limit?: number;
+}
+
+/** Frequency-ordered listing. Characters with no rank sort last. */
+export function listCharacters(filter: CharacterFilter = {}) {
+  const { rows } = loadCharacters();
+  const matched = rows.filter((row) => {
+    if (filter.band !== undefined && row.band !== filter.band) return false;
+    if (filter.radical !== undefined && row.radical !== filter.radical) return false;
+    if (filter.cue !== undefined && row.cue !== filter.cue) return false;
+    return true;
+  });
+  const offset = filter.offset ?? 0;
+  const limit = filter.limit ?? 120;
+  return { total: matched.length, rows: matched.slice(offset, offset + limit) };
+}
+
+/** Radicals present in the index, most common first. */
+export function listRadicals(): Array<{ radical: string; count: number }> {
+  const { rows } = loadCharacters();
+  const counts = new Map<string, number>();
+  for (const row of rows) {
+    if (!row.radical) continue;
+    counts.set(row.radical, (counts.get(row.radical) ?? 0) + 1);
+  }
+  return [...counts.entries()]
+    .map(([radical, count]) => ({ radical, count }))
+    .sort((a, b) => b.count - a.count || a.radical.localeCompare(b.radical));
+}
+
+/** Characters that share a phonetic component, ordered by frequency. */
+export function getPhoneticFamily(component: string, limit = 12): CharacterIndexRow[] {
+  const { rows } = loadCharacters();
+  return rows
+    .filter((row) => row.phonetic === component)
+    .sort(
+      (a, b) =>
+        (a.frequencyRank ?? Number.POSITIVE_INFINITY) -
+        (b.frequencyRank ?? Number.POSITIVE_INFINITY),
+    )
+    .slice(0, limit);
+}
+
+export interface CharacterHit {
+  hanzi: string;
+  pinyin: string | null;
+  gloss: string;
+  band: HskBand | null;
+  radical: string | null;
+  frequencyRank: number | null;
+  cue: CharacterCue | null;
+}
+
+/**
+ * Search over every character with a recorded meaning. Scored, not filtered, so
+ * an exact hanzi or exact pinyin always sorts first.
+ */
+export function searchCharacters(query: string, limit = 40): CharacterHit[] {
+  const q = query.trim();
+  if (q.length === 0) return [];
+  const lower = q.toLowerCase();
+  // Match how people type: no tone marks, and "v" for ü ("lv" for lǜ).
+  const bare = tonelessPinyin(lower).replace(/v/g, "u");
+  const { rows, byChar } = loadCharacters();
+
+  const hit = (row: CharacterIndexRow) => ({
+    hanzi: row.hanzi,
+    pinyin: row.pinyin,
+    gloss: row.gloss,
+    band: row.band,
+    radical: row.radical,
+    frequencyRank: row.frequencyRank,
+    cue: row.cue,
+  });
+
+  // An exact character is unambiguous; answer it directly.
+  const exact = byChar.get(bare);
+  if (exact) return [hit(exact), ...searchRows(rows, lower, bare, hit, limit - 1)];
+
+  return searchRows(rows, lower, bare, hit, limit);
+}
+
+function searchRows(
+  rows: CharacterIndexRow[],
+  lower: string,
+  bare: string,
+  hit: (row: CharacterIndexRow) => CharacterHit,
+  limit: number,
+) {
+  if (limit <= 0) return [];
+  const scored: Array<CharacterHit & { score: number }> = [];
+  for (const row of rows) {
+    const pinyinBare = row.pinyinBare;
+    const glossLower = row.gloss.toLowerCase();
+    let score = 0;
+    if (pinyinBare === bare) score = 90;
+    else if (pinyinBare.startsWith(bare)) score = 70;
+    else if (glossLower.startsWith(lower)) score = 60;
+    else if (glossLower.includes(lower)) score = 40;
+    else if ((row.radical ?? "") === bare) score = 80;
+    else if (row.components.some((part) => part === bare)) score = 50;
+    else continue;
+    scored.push({ ...hit(row), score });
+  }
+  scored.sort(
+    (a, b) =>
+      b.score - a.score ||
+      (a.frequencyRank ?? Number.POSITIVE_INFINITY) -
+        (b.frequencyRank ?? Number.POSITIVE_INFINITY),
+  );
+  return scored.slice(0, limit).map(({ score: _score, ...rest }) => rest);
+}
+
+/** Words in the spine that contain this character, most frequent first. */
+export function getWordsForCharacter(hanzi: string, limit = 24): Word[] {
+  return load()
+    .words.filter((word) => word.chars.includes(hanzi))
+    .sort(
+      (a, b) =>
+        (a.frequency ?? Number.POSITIVE_INFINITY) - (b.frequency ?? Number.POSITIVE_INFINITY),
+    )
+    .slice(0, limit);
+}
+
 /** Aggregate stats used by the browse page and the audio budget report. */
 export function getSpineStats() {
   const { manifest, units } = load();
