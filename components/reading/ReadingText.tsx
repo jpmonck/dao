@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 
+import { AddToDeck } from '@/components/reading/AddToDeck';
 import { COVERAGE_COPY, type ReadingTokenView, type ReadingView } from '@/lib/reading/shared';
 
 /**
@@ -170,6 +171,9 @@ export function ReadingText({ view, band }: { view: ReadingView; band: number })
           <p className="mt-1 text-xs text-muted-foreground">
             From HSK {band + 1} and above, in the order they appear.
           </p>
+          <div className="mt-3">
+            <AddToDeck entries={unknown} />
+          </div>
           <ul className="mt-3 grid gap-1.5 sm:grid-cols-2">
             {unknown.map((entry) => (
               <li key={entry.text} className="flex items-baseline gap-2 text-sm">

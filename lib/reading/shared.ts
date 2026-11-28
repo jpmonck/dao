@@ -52,6 +52,17 @@ export interface RankedText extends ReadingText {
   length: number;
 }
 
+export interface GlossaryEntry {
+  text: string;
+  pinyin?: string;
+  gloss?: string;
+  count: number;
+  /** The lexicon row, when the word is in the syllabus at all. */
+  wordId?: string;
+  band?: number;
+  unitId?: string;
+}
+
 export interface ReadingTokenView {
   text: string;
   /** `name` is a proper noun: shown, but not counted as vocabulary. */
@@ -70,7 +81,7 @@ export interface ReadingView {
   coverage: Coverage;
   turns: Array<{ speaker: 'A' | 'B'; pinyin: string; en: string; tokens: ReadingTokenView[] }>;
   /** Unknown words in the text, with the gloss the reader will need. */
-  glossary: Array<{ text: string; pinyin?: string; gloss?: string; count: number }>;
+  glossary: GlossaryEntry[];
 }
 
 export const READING_BANDS = [1, 2, 3, 4, 5, 6, 7] as const;

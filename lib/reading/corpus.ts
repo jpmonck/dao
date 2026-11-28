@@ -217,7 +217,19 @@ export function readText(id: string, band: number): ReadingView | null {
 
   const glossary = coverage.unknown.map((entry) => {
     const word = byHanzi.get(entry.text);
-    if (word) return { text: entry.text, pinyin: word.pinyin, gloss: word.meanings[0], count: entry.count };
+    if (word) {
+      return {
+        text: entry.text,
+        pinyin: word.pinyin,
+        gloss: word.meanings[0] ?? "",
+        count: entry.count,
+        wordId: word.id,
+        band: word.band,
+        unitId: word.unitId,
+      };
+    }
+    // A character the syllabus never lists as a word: shown for reference, but
+    // there is nothing to put in a review deck for it.
     const character = getCharacterRow(entry.text);
     return {
       text: entry.text,
