@@ -7,6 +7,8 @@ entry is written so it can be pasted straight into GitHub as an issue.
 
 ## Dark mode (light + dark theme)
 
+**Issue:** [#1](https://github.com/jpmonck/dao/issues/1)
+
 **Labels:** `area/ui`, `type/feature`, `size/m`
 
 **Why:** `next-themes` is already a dependency and `components/theme-provider.tsx`
