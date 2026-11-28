@@ -115,9 +115,23 @@ milestone.
 They compose: a shape fixes the daily volume, the atlas supplies the ordering and
 the failure edges.
 
-The planner currently walks the linear spine. The next step is for it to walk the
-trail: pick the next outstanding milestone, choose the activity that produces
-evidence for it, and surface the remediation edge when the evidence disagrees.
+`lib/planner/atlas-plan.ts` does that walking. It schedules retrieval first, then
+a repair if the learner reported a failure, then up to three milestones — capped
+at 35 minutes each so a long day does not become massed practice on one drill,
+and spread across domains so none starves. Every block carries the evidence that
+clears it. `/plan` renders it and is where the two planners sit side by side.
+
+Three rules the implementation enforces, each with a test:
+
+1. Nothing is scheduled before its prerequisites, including a repair. When the
+   diagnosed cause is several steps away, the day starts at the deepest reachable
+   step on the way back and names the chain, rather than dropping the repair.
+2. A failed milestone is never simply repeated. The schedule goes to its
+   remediation edge; if that is already cleared, the planner says the evidence is
+   probably stale rather than inventing a cause.
+3. "Perception first" is a claim, so the ranking honours it: with no sound
+   milestone in evidence, hearing outranks everything. The preference switches
+   off once one is cleared, so it is a floor and not a permanent bias.
 
 ## 6. What is modelled vs measured
 

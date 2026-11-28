@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { MainNav } from "@/components/layout/main-nav";
+import { AtlasDay } from "@/components/planner/AtlasDay";
 import { GuestPlan } from "@/components/planner/GuestPlan";
 import { ShapeDay } from "@/components/planner/ShapeDay";
 import type { TodayPlanUnit } from "@/components/planner/TodayPlan";
@@ -55,6 +56,21 @@ export default function PlanPage() {
             nextUnitByBand={nextUnitByBand}
             unitsByBand={unitsByBand}
           />
+        </section>
+
+        <section aria-labelledby="atlas-day-heading" className="mt-12">
+          <h2 id="atlas-day-heading" className="text-lg font-semibold">
+            Or let the graph decide
+          </h2>
+          <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+            The plan above walks the HSK spine. This one walks the atlas: pick a
+            trail, and it schedules the milestone that unblocks the most, in the
+            domain that is furthest behind. Tell it something failed and it
+            answers with the cause instead of more of the same.
+          </p>
+          <div className="mt-4 rounded-xl border border-border bg-card p-4">
+            <AtlasDay />
+          </div>
         </section>
 
         <section aria-labelledby="shape-heading" className="mt-10">
