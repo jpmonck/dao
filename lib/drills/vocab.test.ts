@@ -1,14 +1,19 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { VOCAB_SLICES } from "@/lib/drills/local-log";
+import { getWords } from "@/lib/content/load";
+import { VOCAB_LEVELS, VOCAB_SLICES } from "@/lib/drills/local-log";
 import {
+  VOCAB_CANDIDATE_LEVELS,
   VOCAB_ITEMS_PER_SET,
   generateVocab,
   vocabCoverage,
   vocabCorpusSize,
+  vocabFeasibility,
+  vocabLevelReport,
   vocabPool,
   vocabSlices,
+  vocabUnranked,
 } from "./vocab";
 
 describe("vocabulary size items", () => {
@@ -116,5 +121,90 @@ describe("vocabulary size items", () => {
     // number that says so, and the page quotes it.
     assert.ok(vocabCorpusSize() > 9_000);
     assert.ok(vocabCorpusSize() < 20_000);
+  });
+
+  it("keeps the words with no corpus rank out of the order", () => {
+    // 1,000,000 in the HSK list means "unranked", not "rarest". 面条儿 and
+    // 公交车 carry it; sorting on the number alone would file them with a
+    // literary essay's vocabulary and count them as words that can be asked.
+    const unranked = vocabUnranked();
+    assert.ok(unranked.length > 0);
+
+    const pool = vocabPool();
+    const unrankedHanzi = new Set(unranked.map((word) => word.hanzi));
+    const placed = pool.filter((row) => unrankedHanzi.has(row.hanzi));
+    assert.deepEqual(placed.map((row) => row.hanzi), [], "an unranked word was placed in the order");
+
+    // Every word that carries a frequency value is either ranked or reported:
+    // nothing is dropped silently.
+    const carried = getWords().filter(
+      (word) => typeof word.frequency === "number" && word.frequency > 0,
+    ).length;
+    assert.equal(
+      vocabCorpusSize() + unranked.length,
+      carried,
+      "ranked + unranked should account for every word with a frequency value",
+    );
+
+    // And the order really does stop where the count says it does.
+    const deepest = pool.reduce((high, row) => Math.max(high, row.rank), 0);
+    assert.ok(deepest <= vocabCorpusSize(), `rank ${deepest} exceeds the order`);
+  });
+
+  it("offers only levels the corpus can fill", () => {
+    // The constant and the data can drift: add a level the list cannot reach and
+    // the drill returns four items for three slices and an empty one for the
+    // rest, which reads as a test and measures nothing in that fifth.
+    for (const level of VOCAB_LEVELS) {
+      const feasibility = vocabFeasibility(level);
+      assert.ok(feasibility.feasible, `level ${level} is offered but not feasible`);
+      assert.equal(feasibility.shortfall, 0, `level ${level} shortfall`);
+      for (const slice of feasibility.slices) {
+        assert.ok(
+          slice.words >= feasibility.requiredPerSlice,
+          `level ${level} slice ${slice.from}-${slice.to} has ${slice.words}`,
+        );
+      }
+    }
+  });
+
+  it("says why 20,000 cannot be tested yet, in numbers", () => {
+    // When a 20k list lands, this test fails, and the failure is the reminder to
+    // add 20000 to VOCAB_LEVELS and to the evidence loop rather than to leave a
+    // stale denial on the page.
+    const feasibility = vocabFeasibility(20_000);
+    assert.equal(feasibility.feasible, false);
+    assert.ok(feasibility.shortfall > 0);
+    assert.ok(
+      feasibility.orderEndsAt < 20_000,
+      `the order reaches ${feasibility.orderEndsAt}, so 20,000 should be offered`,
+    );
+
+    const empty = feasibility.slices.filter((slice) => slice.words === 0);
+    assert.ok(empty.length > 0, "expected at least one slice past the end of the list");
+    // Slices past the end sit at the top of the range, not scattered through it.
+    assert.equal(empty[empty.length - 1]!.to, 20_000);
+  });
+
+  it("reports every milestone level, testable or not", () => {
+    const report = vocabLevelReport();
+    assert.deepEqual(
+      report.map((row) => row.level),
+      [...VOCAB_CANDIDATE_LEVELS],
+    );
+    for (const level of VOCAB_LEVELS) {
+      assert.ok(
+        report.find((row) => row.level === level)?.feasible,
+        `level ${level} missing or infeasible`,
+      );
+    }
+    // Nothing is excluded for a reason the data does not show: a level that is
+    // not offered has to be one the corpus cannot fill.
+    for (const row of report) {
+      const offered = (VOCAB_LEVELS as readonly number[]).includes(row.level);
+      if (!offered) {
+        assert.equal(row.feasible, false, `level ${row.level} is feasible but not offered`);
+      }
+    }
   });
 });

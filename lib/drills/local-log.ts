@@ -465,7 +465,18 @@ export function vocabPoint(level: number): string {
 
 /** The rank ranges of one level: five equal slices from 1 to the threshold. */
 export function vocabSlices(level: number): Array<{ from: number; to: number }> {
-  const top = safeVocabLevel(level);
+  return vocabSlicesFor(safeVocabLevel(level));
+}
+
+/**
+ * The same five slices for any top rank, unclamped.
+ *
+ * Needed to ask whether a level could be tested at all: `vocabSlices(20000)`
+ * would answer for 1,500, since 20,000 is not a level the estimator accepts, and
+ * a feasibility check that silently measures a different range is worse than no
+ * check.
+ */
+export function vocabSlicesFor(top: number): Array<{ from: number; to: number }> {
   const width = Math.floor(top / VOCAB_SLICES);
   return Array.from({ length: VOCAB_SLICES }, (_, index) => ({
     from: index * width + 1,

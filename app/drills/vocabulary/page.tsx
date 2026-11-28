@@ -9,6 +9,8 @@ import {
   safeVocabLevel,
   vocabCorpusSize,
   vocabCoverage,
+  vocabFeasibility,
+  vocabUnranked,
   type VocabLevel,
 } from "@/lib/drills/vocab";
 
@@ -48,6 +50,15 @@ export default async function VocabularyPage({
 
   const coverage = vocabCoverage(level);
   const corpus = vocabCorpusSize();
+  // Computed, not asserted in prose: if a longer word list ever lands, this
+  // sentence changes to the truth on its own.
+  const twenty = vocabFeasibility(20_000);
+  const emptyTop = twenty.slices.filter((slice) => slice.words === 0).length;
+  const unranked = vocabUnranked();
+  const unrankedSample = unranked
+    .slice(0, 3)
+    .map((word) => word.hanzi)
+    .join("、");
   const items = generateVocab({ level, seed });
   const first = coverage.slices[0]?.words ?? 0;
   const last = coverage.slices[coverage.slices.length - 1]?.words ?? 0;
@@ -136,9 +147,12 @@ export default async function VocabularyPage({
             still not put it in a sentence, and no multiple-choice test can see that difference. Only{" "}
             <span className="font-medium text-foreground">lexicon.500</span> is stated as a
             recognition percentage, so it is the only one this can record; the rest it can only rule
-            out. The 20,000-word milestone is not tested at all: the corpus carries frequency for{" "}
-            {corpus.toLocaleString("en")} words, and sampling past the end of a list is arithmetic on
-            a guess.
+            out. The 20,000-word milestone is not tested at all: the frequency order holds{" "}
+            {corpus.toLocaleString("en")} words, so a 20,000-word test would spend{" "}
+            {emptyTop === 1 ? "one of its five slices" : `${emptyTop} of its five slices`} past the end
+            of the list, asking nothing. {unranked.length} taught words have no rank in the source at
+            all ({unrankedSample} and others), so they are reported here rather than quietly counted
+            as the rarest words in the language.
           </p>
           <nav aria-label="Related" className="mt-3 flex flex-wrap gap-2">
             <Link

@@ -177,8 +177,26 @@ The vocabulary size test measures `lexicon.500` on its stated recognition half
 and can only *rule out* 1,500, 4,000 and 9,000: the estimator corrects for a 25%
 guessing floor and widens with an Agresti–Coull interval, and a milestone is
 never confirmed by an upper bound that cannot reach it. `lexicon.20000` is
-refused outright — the frequency corpus ranks 10,101 words, so the test would be
-inventing the top half of its own range.
+refused outright — the frequency order holds 10,068 words, so two of the five
+slices of a 20,000-word test are past the end of the list and would ask nothing.
+
+**That refusal is now executable, 2026-11-29.** `vocabFeasibility(level)` reports
+askable words per slice, and a level is feasible when every slice can supply two
+disjoint sets of four. Today 500/1,500/4,000/9,000 hold 92–1,799 words per slice
+and 20,000 holds 0 in its top two, so `shortfall` is 16 and the page's sentence is
+derived from it rather than written by hand. A test asserts every level in
+`VOCAB_LEVELS` is feasible and that 20,000 is not; when a 20k list lands that
+test fails, which is the reminder to offer the level rather than to leave a stale
+denial on the page.
+
+The check also turned up a source-data bug. The HSK list marks 33 entries with a
+frequency of exactly 1,000,000, which is not a rank: 面条儿, 公交车 and 男孩儿 are
+among them. Sorted on the number alone they landed at the far end of the order —
+ranked with the vocabulary of a literary essay, which is the one place they are
+certainly not — and were counted in the "10,101 ranked words" the page quoted.
+They are now excluded from the order and reported by `vocabUnranked()`; the
+count is 10,068. Levels up to 9,000 are unaffected, since the unranked words sat
+past rank 10,068 either way.
 
 `grammar.bei` and `speaking.survival` can only fail. Choosing among four
 renderings of a 把/被 sentence is not converting one, and reading lines to a

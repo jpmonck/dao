@@ -31,6 +31,7 @@ import {
   distinctProgress,
   vocabEstimate,
   VOCAB_FAIL,
+  VOCAB_LEVELS,
   VOCAB_PASS,
   scriptProgress,
   type PracticeAttempt,
@@ -682,7 +683,11 @@ export function measureMilestones(
   // recognition test cannot see any of that, so it records a failure only when
   // the estimate cannot even reach the count — that is a real falsification,
   // and it is the diagnosis worth having.
-  for (const level of [1500, 4000, 9000] as const) {
+  //
+  // The list comes from `VOCAB_LEVELS` rather than a literal so that a level
+  // the corpus gains the words for cannot be left unmeasured by an oversight —
+  // and so that one it loses cannot be measured by a silent clamp to 1,500.
+  for (const level of VOCAB_LEVELS.filter((entry) => entry !== 500)) {
     const estimate = vocabEstimate(attempts, level);
     if (!estimate.judged) continue;
     if (estimate.high >= level) continue;
