@@ -215,6 +215,25 @@ export default function DrillsPage() {
         </section>
 
         <section className="rounded-xl border p-5 dark:border-slate-800">
+          <h2 className="text-base font-semibold">Two people talking</h2>
+          <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
+            A three-and-a-half-minute conversation between two speakers at natural speed, nothing
+            repeated, no transcript, then ten questions on what was said.
+          </p>
+          <p className="mt-3 text-xs text-gray-500 dark:text-gray-400">
+            Milestone listening.dialogue: 80% of the points captured, so eight of ten. Six or seven is
+            not judged; five or fewer is recorded as failed.
+          </p>
+          <Link
+            href="/drills/podcast"
+            className="mt-4 inline-flex items-center gap-1 rounded-lg bg-blue-600 px-3 py-1.5 text-sm font-medium text-white transition-colors hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+          >
+            Follow a conversation
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
+        </section>
+
+        <section className="rounded-xl border p-5 dark:border-slate-800">
           <h2 className="text-base font-semibold">A page of prose</h2>
           <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
             Half a page of literary Chinese with no glossary, then 34 characters from its rare end

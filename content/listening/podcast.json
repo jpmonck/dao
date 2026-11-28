@@ -1,0 +1,271 @@
+{
+  "conversations": [
+    {
+      "id": "pc-01",
+      "title": "The move to Hangzhou",
+      "setting": "Two friends on the phone. One has just changed jobs and moved city, and the other is asking how it went. Nothing is stated twice, and nothing is written down.",
+      "speakers": {
+        "A": "male",
+        "B": "female"
+      },
+      "turns": [
+        {
+          "speaker": "A",
+          "hanzi": "你现在还在原来那家公司吗？我记得你说过想换工作。"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "换了，上个月刚办完手续。新公司在滨江，做电动车的电池管理系统。"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "那挺远的，从你原来住的地方过去要多久？"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "搬了。上上周末刚搬到公司附近，骑车十二分钟，下雨就坐地铁，两站。"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "房租会不会贵很多？"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "贵了八百，但省了每天两个小时的公交。这么一算，我觉得值。"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "有道理。你原来那套房子退掉了？"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "退掉了。房东人不错，押金全退了，就是退房那天打扫到晚上十点。"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "搬家最累的就是这个。新房子多大？"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "一室一厅，四十平左右，比原来小一点，但厨房是新的，抽油烟机特别好用。"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "一个人住够用了。楼里有电梯吗？"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "有，六楼。老小区刚装的，据说是去年业主凑钱加的。"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "新公司怎么样，同事好相处吗？"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "团队一共十四个人，一半是九零后。带我的师傅姓陈，四十出头，话不多，改代码特别快。"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "你适应得还行吗？"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "前两周有点慌，很多工具没用过。第三周开始顺手了，现在能独立做一个模块。"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "面试的时候问的技术问题难吗？"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "挺细的，问了我以前项目里电池过热怎么处理，我把当时的方案从头讲了一遍，聊了四十分钟。"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "那不错。年底是不是还要出差？"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "十一月去趟重庆，工厂在那边，要待五六天，看看生产线。"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "重庆的火锅你肯定喜欢。"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "我其实不太能吃辣，估计得点微辣，同事可能会笑我。"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "哈哈，那你就说胃不好。对了，你爸妈知道吗？"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "知道。我妈第一反应是问工资涨了多少，我说涨了两成，她说那你还不赶紧请我吃饭。"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "两成不少了。你爸呢？"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "我爸只问了一句，新公司稳不稳定，会不会两年就倒。我说这是行业里最大的那家，他才不说话了。"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "父母都这样。你打算在杭州长待吗？"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "至少三年吧。我想先把这一块做透，再考虑带团队。"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "三年以后说不定就不想回北京了。"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "有可能。杭州冬天没那么干，我嗓子舒服多了。过年我还是回北京的，腊月二十八的票已经买了，高铁五个小时。"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "现在确实方便。你还打算买车吗？"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "暂时不买了。公司有班车，周末骑车或者打车都行，停车位一个月要六百，太贵。"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "说到这个，你上次说的那个跑步的计划还在坚持吗？"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "坚持了，每周三次，沿着江边跑五公里。上周日还碰见一个老同学，也在那一带住。"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "真巧。十二月我可能去杭州出差，到时候找你。"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "好啊，提前告诉我，我请你吃饭，就当庆祝搬家。"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "What does the new company work on?",
+          "options": [
+            "Charging stations for electric cars",
+            "Software for car factories",
+            "Battery management systems for electric vehicles",
+            "Frames for electric bikes"
+          ],
+          "answer": 2,
+          "because": "做电动车的电池管理系统"
+        },
+        {
+          "prompt": "How long is the new commute by bike?",
+          "options": [
+            "Twelve minutes",
+            "Five minutes",
+            "Twenty minutes",
+            "Half an hour"
+          ],
+          "answer": 0,
+          "because": "骑车十二分钟"
+        },
+        {
+          "prompt": "What does the new flat cost compared with the old one?",
+          "options": [
+            "Six hundred more a month",
+            "Eight hundred more a month",
+            "The same",
+            "Eight hundred less a month"
+          ],
+          "answer": 1,
+          "because": "贵了八百"
+        },
+        {
+          "prompt": "What did the old landlord do?",
+          "options": [
+            "Kept half the deposit",
+            "Raised the rent",
+            "Asked for another month's notice",
+            "Returned the whole deposit"
+          ],
+          "answer": 3,
+          "because": "押金全退了"
+        },
+        {
+          "prompt": "How many people are on the new team?",
+          "options": [
+            "Four",
+            "Ten",
+            "Fourteen",
+            "Forty"
+          ],
+          "answer": 2,
+          "because": "团队一共十四个人"
+        },
+        {
+          "prompt": "What did the interview ask most about?",
+          "options": [
+            "How he dealt with an overheating battery on a past project",
+            "How he handles a team",
+            "Why he left his old job",
+            "How well he speaks English"
+          ],
+          "answer": 0,
+          "because": "问了我以前项目里电池过热怎么处理"
+        },
+        {
+          "prompt": "When is the work trip, and for how long?",
+          "options": [
+            "October, for two days",
+            "December, for a week",
+            "January, for three days",
+            "November, for five or six days"
+          ],
+          "answer": 3,
+          "because": "十一月去趟重庆"
+        },
+        {
+          "prompt": "How much did the pay rise?",
+          "options": [
+            "By a tenth",
+            "By a fifth",
+            "By a quarter",
+            "By a third"
+          ],
+          "answer": 1,
+          "because": "涨了两成"
+        },
+        {
+          "prompt": "What did her father want to know?",
+          "options": [
+            "Whether the salary was enough",
+            "Whether the flat was big enough",
+            "Whether the company is stable",
+            "Whether she had made friends"
+          ],
+          "answer": 2,
+          "because": "新公司稳不稳定"
+        },
+        {
+          "prompt": "What is the new flat like?",
+          "options": [
+            "One bedroom and a living room, about forty square metres, a new kitchen",
+            "Two bedrooms, ninety square metres, an old kitchen",
+            "A studio of sixty square metres with no lift",
+            "One bedroom on the ground floor with a garden"
+          ],
+          "answer": 0,
+          "because": "一室一厅，四十平左右"
+        }
+      ]
+    }
+  ]
+}

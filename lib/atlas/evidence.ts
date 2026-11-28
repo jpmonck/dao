@@ -28,6 +28,12 @@ import {
   readingSittingTooFast,
 } from "@/lib/reading/passage-shared";
 import {
+  PODCAST_FAIL,
+  PODCAST_PASS,
+  PODCAST_POINT,
+  PODCAST_QUESTIONS,
+} from "@/lib/listening/podcast-shared";
+import {
   PROSE_CHAR_FAIL,
   PROSE_CHAR_PASS,
   PROSE_CHAR_QUESTIONS,
@@ -842,6 +848,42 @@ export function measureMilestones(
         bei.rate,
       )}%). That is closer to guessing than to knowing where the marker and the endpoint go, so the construction is not available yet. Choosing a rendering is not converting a sentence, and the milestone's explain-when-preferred half is shown rather than asked; this records the failure and not a pass.`,
     });
+  }
+
+  // --- listening.dialogue: ten questions on a three-minute conversation -----
+  {
+    const conversations = new Map<string, Map<string, boolean>>();
+    for (const attempt of attempts) {
+      if (attempt.kind !== "listening" || attempt.point !== PODCAST_POINT) continue;
+      const exerciseId = attempt.exerciseId;
+      if (!exerciseId) continue;
+      const match = /^([a-z]+-\d+)\.q\.(\d+)$/.exec(exerciseId);
+      if (!match) continue;
+      const held = conversations.get(match[1]!) ?? new Map<string, boolean>();
+      if (!held.has(exerciseId)) held.set(exerciseId, attempt.correct);
+      conversations.set(match[1]!, held);
+    }
+    for (const [conversationId, answers] of conversations) {
+      if (answers.size < PODCAST_QUESTIONS) continue;
+      const correct = [...answers.values()].filter(Boolean).length;
+      if (correct >= PODCAST_PASS) {
+        records.push({
+          milestoneId: "listening.dialogue",
+          status: "passed",
+          at,
+          source: "listening-drill",
+          measurement: `${correct} of ${PODCAST_QUESTIONS} questions right on an unseen three-and-a-half-minute conversation between two speakers (${conversationId}) at natural speed, no transcript, questions in English with four options each. The conversation is scripted and read by two synthesised voices, so this is evidence about following fast two-person speech, not about live audio with crosstalk and background noise.`,
+        });
+      } else if (correct <= PODCAST_FAIL) {
+        records.push({
+          milestoneId: "listening.dialogue",
+          status: "failed",
+          at,
+          source: "listening-drill",
+          measurement: `${correct} of ${PODCAST_QUESTIONS} questions right on an unseen three-and-a-half-minute conversation (${conversationId}) with no transcript. The questions name facts stated outright in the recording, and with four options chance alone is two or three, so this is not a matter of missing nuance: the conversation was not followed.`,
+        });
+      }
+    }
   }
 
   // --- listening.news: six questions on an unseen bulletin -------------------

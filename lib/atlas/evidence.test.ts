@@ -832,6 +832,46 @@ function readingRun(options: {
 const readingEvidence = (log: PracticeAttempt[]) =>
   measureMilestones(log).filter((entry) => entry.milestoneId === "reading.sentences");
 
+function podcastRun(id: string, correct: number): PracticeAttempt[] {
+  return Array.from({ length: 10 }, (_, index) => ({
+    at: "2026-11-29T09:00:00.000Z",
+    kind: "listening" as const,
+    band: 5,
+    correct: index < correct,
+    point: "podcast.follow",
+    exerciseId: `${id}.q.${index + 1}`,
+  }));
+}
+
+const podcastEvidence = (log: PracticeAttempt[]) =>
+  measureMilestones(log).filter((entry) => entry.milestoneId === "listening.dialogue");
+
+describe("conversation evidence", () => {
+  it("passes listening.dialogue at eight of ten", () => {
+    const found = podcastEvidence(podcastRun("pc-01", 8))[0];
+    assert.ok(found, "expected listening.dialogue evidence");
+    assert.equal(found!.status, "passed");
+    assert.equal(found!.source, "listening-drill");
+    assert.match(found!.measurement, /8 of 10 questions/);
+    assert.match(found!.measurement, /synthesised voices/);
+  });
+
+  it("fails at five of ten and leaves six or seven unjudged", () => {
+    assert.equal(podcastEvidence(podcastRun("pc-01", 5))[0]?.status, "failed");
+    assert.deepEqual(podcastEvidence(podcastRun("pc-01", 6)), []);
+    assert.deepEqual(podcastEvidence(podcastRun("pc-01", 7)), []);
+  });
+
+  it("needs all ten answers before judging", () => {
+    assert.deepEqual(podcastEvidence(podcastRun("pc-01", 10).slice(0, 8)), []);
+  });
+
+  it("does not let a news bulletin count as a conversation", () => {
+    const news = podcastRun("pc-01", 10).map((row) => ({ ...row, point: "news.listen" }));
+    assert.deepEqual(podcastEvidence(news), []);
+  });
+});
+
 function proseRun(id: string, charCorrect: number, wordCorrect: number): PracticeAttempt[] {
   const rows: PracticeAttempt[] = [];
   for (let index = 0; index < 34; index += 1) {

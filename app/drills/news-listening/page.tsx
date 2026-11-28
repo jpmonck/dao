@@ -133,6 +133,10 @@ export default async function NewsListeningPage({
             . Playback time is never recorded: the atlas treats answers as evidence and listening
             time as nothing. Nothing is sent to a server.
           </p>
+          <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+            Like every drill here this is self-administered: the page arrives with the script and the
+            answer key in it, so both can be read in the page source. The record is what was clicked.
+          </p>
         </section>
       </div>
     </main>

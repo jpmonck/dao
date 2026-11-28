@@ -1,0 +1,20 @@
+{
+  "generatedAt": "2026-11-28T23:07:04.489Z",
+  "provider": "azure",
+  "rate": 1,
+  "gapSeconds": 0.45,
+  "entries": [
+    {
+      "id": "pc-01",
+      "title": "The move to Hangzhou",
+      "file": "podcast/pc-01.mp3",
+      "bytes": 1248188,
+      "seconds": 220.422,
+      "turns": 36,
+      "voices": {
+        "A": "zh-CN-YunxiNeural",
+        "B": "zh-CN-XiaoxiaoNeural"
+      }
+    }
+  ]
+}
