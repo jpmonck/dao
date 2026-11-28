@@ -352,7 +352,81 @@ understood. Record 50+ human utterances with consent before calling this done.
 
 **Exit gate:** a published agreement number in the README, a CI report that shows
 it moving, and no threshold change without the number attached. *The README
-number exists; it is 65.0%.*
+number exists; it is 65.0% citation and 12.8% words.*
+
+---
+
+### S3b — Pitch scoring v2
+
+**Why its own ship:** S3 built the instrument and the instrument convicted the
+model. The scorer cannot be repaired by tuning, and the repairs span the pitch
+representation, the alignment, and the calibration set. Squeezing that into S3
+would hide it inside a measurement task.
+
+**What is actually wrong**, in the order the evidence points at it:
+
+1. **Pitch level is deleted.** `scoreTone` centres every slice on its own median,
+   so a T3 that sits low in the speaker's range and a T4 that starts high become
+   the same falling shape. That is why citation T3 is 33% and why the *second*
+   syllable of a word is 23%: the final syllable's declination is read as the
+   tone. Any fix that keeps per-slice centring fails the same way.
+2. **There is no aligner.** Words are split by dividing duration by syllable
+   count, so a boundary can land mid-vowel. `scoreSequence` says so and nobody
+   measures the cost; S3's per-position numbers show it.
+3. **The templates are five hand-drawn points** scaled by a constant, compared
+   by DTW against contours whose measured range is 3–6 semitones for citation
+   and 8–24 for sentences. The templates were drawn for the second and calibrated
+   on the first.
+4. **The calibration set is one voice.** Synthetic items can prove the scorer
+   separates canonical shapes; they cannot say whether a learner was understood.
+
+**Design**
+
+- `speakerSpace(hz)` — map a contour into the Chao 1–5 space using the speaker's
+  own floor and ceiling, with an explicit bootstrap (first seconds of speech, or
+  a reference phrase) and a declared fallback. Level survives; shape is compared
+  within the same space.
+- `alignSyllables(samples, sampleRate, count)` — boundaries from energy valleys
+  between voicing runs, even division only as a last resort, returning
+  confidence so the UI can decline to score rather than guess.
+- `scoreWord(contour, tones)` — per-syllable distance in Chao space combining
+  level pattern and shape, with one fitted boundary for `match`/`close`/`wrong`.
+- Calibration: human recordings with recorded consent, plus the existing
+  synthetic tier as a regression control.
+
+**What has already been tried, and failed**, so the next attempt does not
+repeat it. Everything here was implemented against the 47 committed words:
+
+- **Even-duration slicing versus real alignment.** An energy-valley aligner was
+  written and measured: it placed sane, ordered boundaries on 107 of 107 clips,
+  then produced 10.6% word agreement against 12.8% for even slicing, and cut
+  position one from 63.2% to 36.2%. Better boundaries made the score worse,
+  which means the boundary is not the binding constraint.
+- **Declination removal.** Least-squares detrending of the whole word: 10.6%.
+- **Shared-level scaling** (no per-slice centring, normalised by the word's own
+  RMS): 6.4%, and position one fell to 29.8%.
+- **Chao digit letters**, referenced to the syllable (50%) and to the utterance
+  (40%) on citation items.
+- **Leave-one-out nearest centroid** over range-normalised contours: 53.3%,
+  with T3 at 0/15.
+
+The pattern across all of them is that no rearrangement of these contours
+recovers the tone, which points at the comparison itself: comparing a measured
+contour to a five-point hand-drawn ideal, in a space where one of the two
+dimensions (level) has been removed. S3b should begin by building the
+speaker-space model and measuring on it, not by adjusting the current scorer.
+
+**Exit gates** (all reported by `pnpm tone:eval`, all in CI)
+
+- Alignment: aligned slicing beats even slicing on word agreement. Boundary
+  sanity is not a gate — the aligner already clears that and scores worse.
+- Citation agreement ≥85% over ≥60 items.
+- Word sequence agreement ≥85% over ≥47 items.
+- False negatives — correct productions called `wrong` — under 10%.
+- The human tier exists, carries consent, and is reported separately.
+
+**Size:** M–L. **Depends on:** human recordings for the final gate; the first
+four gates can be built and measured immediately.
 
 ---
 
@@ -509,6 +583,7 @@ in the UI.
 | S1 | Evidence | M | S0 |
 | S2 | Audio | S | TTS key |
 | S3 | Trust in pronunciation | M | labelled recordings |
+| S3b | Pitch scoring v2 | M–L | S3, human recordings |
 | S4 | The daily product | L | S1 |
 | S5 | Speaking | L | S1, S4 |
 | S6 | Input | M | S1 |
