@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 
-import { recordPracticeAttempt } from '@/lib/drills/local-log';
 import { scorePaper, SECTION_REMEDY, type PaperScore } from '@/lib/exam/score';
 import type { Paper, PaperItem, SectionKind } from '@/lib/exam/paper';
 import { gradeDictation } from '@/lib/drills/dictation-grade';
@@ -135,14 +134,9 @@ export function PaperRunner({ paper }: { paper: Paper }) {
     }
     setResults(next);
     setPhase('done');
-    const score = scorePaper(paper, next);
-    recordPracticeAttempt({
-      at: new Date().toISOString(),
-      kind: 'listening',
-      band: paper.band,
-      correct: score.passed,
-      point: 'mock-paper',
-    });
+    // Deliberately not written to the practice log. A whole-paper pass is not a
+    // listening attempt, and feeding it to the planner's weakness table would
+    // corrupt the listening milestone with a boolean about everything at once.
   }, [paper, answers]);
 
   const score = useMemo(() => scorePaper(paper, results), [paper, results]);

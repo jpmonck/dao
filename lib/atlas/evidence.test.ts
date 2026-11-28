@@ -56,6 +56,23 @@ function toneRun(total: number, correct: number): PracticeAttempt[] {
   return Array.from({ length: total }, (_, index) => attempt("tone", index < correct));
 }
 
+function dictationRun(lines: number, characters: number, charactersCorrect: number): PracticeAttempt[] {
+  return Array.from({ length: lines }, () => ({
+    ...attempt("dictation", charactersCorrect === characters),
+    characters,
+    charactersCorrect,
+  }));
+}
+
+/** The milestones the app can measure from drill evidence today. */
+const MEASURABLE = [
+  "sound.tones-isolated",
+  "listening.slow",
+  "grammar.aspect",
+  "grammar.core",
+  "writing.type",
+] as const;
+
 const T0 = "2026-11-28T09:00:00.000Z";
 const T1 = "2026-11-28T10:00:00.000Z";
 
@@ -228,10 +245,51 @@ describe("measured signals", () => {
     const records = measureMilestones(toneRun(200, 200));
     for (const entry of records) {
       assert.ok(
-        ["sound.tones-isolated", "listening.slow"].includes(entry.milestoneId),
+        MEASURABLE.includes(entry.milestoneId as (typeof MEASURABLE)[number]),
         `${entry.milestoneId} is not measured by this app yet`,
       );
     }
+  });
+
+  it("measures characters written from dictation, not items", () => {
+    // 150 characters is the milestone's own number. Ten short perfect lines are
+    // not the same as ten long ones, so the count has to be characters.
+    const records = measureMilestones(dictationRun(10, 20, 19));
+    const writing = records.find((entry) => entry.milestoneId === "writing.type");
+    assert.ok(writing, "expected writing.type evidence");
+    assert.equal(writing!.status, "passed");
+    assert.equal(writing!.source, "dictation-drill");
+    assert.match(writing!.measurement, /190 of 200 characters/);
+  });
+
+  it("says nothing about writing below 150 characters of dictation", () => {
+    const records = measureMilestones(dictationRun(10, 14, 14));
+    assert.equal(records.find((entry) => entry.milestoneId === "writing.type"), undefined);
+  });
+
+  it("states that self-correction is not measured", () => {
+    const records = measureMilestones(dictationRun(10, 20, 18));
+    const writing = records.find((entry) => entry.milestoneId === "writing.type");
+    assert.ok(writing);
+    assert.match(writing!.measurement, /self-correction/i);
+  });
+
+  it("fails dictation only when most characters are wrong", () => {
+    const nearMiss = measureMilestones(dictationRun(10, 20, 14));
+    assert.equal(nearMiss.find((entry) => entry.milestoneId === "writing.type"), undefined);
+
+    const bad = measureMilestones(dictationRun(10, 20, 8));
+    const writing = bad.find((entry) => entry.milestoneId === "writing.type");
+    assert.equal(writing?.status, "failed");
+  });
+
+  it("does not count a dictation item without character counts", () => {
+    // Older log rows, or a drill that recorded only correctness, must not be
+    // silently treated as perfect.
+    const records = measureMilestones([
+      ...Array.from({ length: 40 }, () => attempt("dictation", true)),
+    ]);
+    assert.equal(records.find((entry) => entry.milestoneId === "writing.type"), undefined);
   });
 
   it("is deterministic for a given log", () => {

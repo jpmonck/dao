@@ -14,7 +14,7 @@ export const MIN_TONE_ATTEMPTS = 4;
 /** Below this miss rate, a tone is noise, not a weakness. */
 export const WEAK_TONE_MISS_RATE = 0.25;
 
-export type PracticeKind = "tone" | "listening" | "grammar" | "review" | "speaking";
+export type PracticeKind = "tone" | "listening" | "grammar" | "review" | "speaking" | "dictation";
 
 export type ExerciseMode = "cloze" | "order" | "translate";
 
@@ -36,6 +36,14 @@ export interface PracticeAttempt {
   /** For grammar drills: the exercise, so repeats can be told from new items. */
   exerciseId?: string;
   mode?: ExerciseMode;
+  /**
+   * For dictation: characters in the line, and how many were written correctly.
+   * A milestone about typing 150 characters needs character counts, not a
+   * boolean: three perfect short lines and one failed long line are different
+   * things and one bit cannot hold that.
+   */
+  characters?: number;
+  charactersCorrect?: number;
 }
 
 function isKind(value: unknown): value is PracticeKind {
@@ -44,7 +52,8 @@ function isKind(value: unknown): value is PracticeKind {
     value === "listening" ||
     value === "grammar" ||
     value === "review" ||
-    value === "speaking"
+    value === "speaking" ||
+    value === "dictation"
   );
 }
 
@@ -61,6 +70,13 @@ function shortId(value: unknown): string | null {
   if (typeof value !== "string") return null;
   if (value.length === 0 || value.length > 48) return null;
   return /^[\w.:-]+$/.test(value) ? value : null;
+}
+
+/** A small non-negative integer, or null when the value is not one. */
+function wholeCount(value: unknown, min: number, max: number): number | null {
+  if (typeof value !== "number" || !Number.isInteger(value)) return null;
+  if (value < min || value > max) return null;
+  return value;
 }
 
 function parseAttempt(value: unknown): PracticeAttempt | null {
@@ -91,6 +107,13 @@ function parseAttempt(value: unknown): PracticeAttempt | null {
   const exerciseId = shortId(record.exerciseId);
   if (exerciseId) attempt.exerciseId = exerciseId;
   if (isMode(record.mode)) attempt.mode = record.mode;
+
+  const characters = wholeCount(record.characters, 1, 200);
+  const charactersCorrect = wholeCount(record.charactersCorrect, 0, 200);
+  if (characters !== null && charactersCorrect !== null && charactersCorrect <= characters) {
+    attempt.characters = characters;
+    attempt.charactersCorrect = charactersCorrect;
+  }
 
   return attempt;
 }

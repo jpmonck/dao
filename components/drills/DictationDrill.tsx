@@ -117,11 +117,13 @@ export function DictationDrill({
     setSeen((previous) => [...previous, { exact: graded.exact, score: graded.score }]);
     recordPracticeAttempt({
       at: new Date().toISOString(),
-      kind: 'listening',
+      kind: 'dictation',
       band,
       correct: graded.exact,
       point: 'dictation',
       exerciseId: current.id,
+      characters: graded.total,
+      charactersCorrect: graded.correct,
     });
   }, [current, draft, phase, band]);
 

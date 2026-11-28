@@ -29,6 +29,7 @@ export type EvidenceSource =
   | "tone-drill"
   | "listening-drill"
   | "grammar-drill"
+  | "dictation-drill"
   | "review"
   | "lesson"
   | "tutor"
@@ -50,6 +51,7 @@ const SOURCES: readonly EvidenceSource[] = [
   "tone-drill",
   "listening-drill",
   "grammar-drill",
+  "dictation-drill",
   "review",
   "lesson",
   "tutor",
@@ -234,6 +236,15 @@ const LISTENING_SLOW: Threshold = { pass: 0.8, fail: 0.55, minAttempts: 20 };
 /** Grammar items are harder to guess than a two-way tone choice, so 20 items is enough. */
 const GRAMMAR_ITEMS = 20;
 
+/**
+ * writing.type asks for 150 characters typed from dictation. Character counts
+ * are the unit, not items: one long line is not the same as one short one, and
+ * a boolean per item would erase that.
+ */
+const DICTATION_CHARACTERS = 150;
+const DICTATION_PASS = 0.8;
+const DICTATION_FAIL = 0.5;
+
 function accuracy(attempts: ReadonlyArray<PracticeAttempt>): {
   correct: number;
   total: number;
@@ -390,6 +401,44 @@ export function measureMilestones(
         at,
         source: "grammar-drill",
         measurement: `${base} Word order is close to chance, so more vocabulary would not help yet.`,
+      });
+    }
+  }
+
+  // --- writing.type: characters written from dictation ----------------------
+  // The milestone asks for 150 characters typed from dictation and for the
+  // homophone errors to be corrected by hand. The first half is measurable; the
+  // second is not, and the record says which half it is.
+  let dictationCharacters = 0;
+  let dictationCorrect = 0;
+  let dictationItems = 0;
+  for (const attempt of attempts) {
+    if (attempt.kind !== "dictation") continue;
+    if (attempt.characters === undefined || attempt.charactersCorrect === undefined) continue;
+    dictationCharacters += attempt.characters;
+    dictationCorrect += attempt.charactersCorrect;
+    dictationItems += 1;
+  }
+
+  if (dictationCharacters >= DICTATION_CHARACTERS) {
+    const rate = dictationCorrect / dictationCharacters;
+    const base = `${dictationCorrect} of ${dictationCharacters} characters written correctly from dictation across ${dictationItems} lines.`;
+    const caveat = " Self-correction of your own homophone errors is not measured by this app.";
+    if (rate >= DICTATION_PASS) {
+      records.push({
+        milestoneId: "writing.type",
+        status: "passed",
+        at,
+        source: "dictation-drill",
+        measurement: `${base}${caveat}`,
+      });
+    } else if (rate < DICTATION_FAIL) {
+      records.push({
+        milestoneId: "writing.type",
+        status: "failed",
+        at,
+        source: "dictation-drill",
+        measurement: `${base} Most of what you hear is not arriving as characters yet, so the keyboard is not the bottleneck.${caveat}`,
       });
     }
   }
