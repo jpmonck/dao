@@ -294,10 +294,17 @@ mid-session, finishing every stage, and asserting a clean seven-day streak. A
 second test misses a day and proves the fallback bridges it and reports the
 bridge. 26 tests in that file; 376 in the suite.
 
-**Still open:** the runner cannot see what happened on the other side of "Open",
-so marking a stage done is self-reported and the UI says so. The honest fix is
-for each drill to report completion back — review already records attempts, so
-the session could infer "review done" from `dao.drills.log.v1` instead of asking.
+**Follow-up shipped 2026-11-28 — the runner watches instead of asking.**
+
+A stage is done when its own evidence appeared after the stage became current:
+`lastReview` on a graded card, the unit id in `dao.units.v1`, three answered
+drill items in `dao.practice.v1`, two graded tutor responses. The window is the
+session rather than the day, and a page view is never evidence — opening
+`/review` and leaving clears nothing. Completed stages carry a `source`, so the
+end card can print how many were confirmed by their own record and how many were
+taken on the learner's word. Immersion reports `observable: false` and says so,
+because no local record of watching something exists and pretending otherwise
+would undo the point of the change.
 
 ---
 

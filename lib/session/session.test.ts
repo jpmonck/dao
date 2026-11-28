@@ -16,6 +16,7 @@ import {
   shiftDate,
   startSession,
   streakOf,
+  verifiedCount,
   type SessionRecord,
 } from "@/lib/session/model";
 import { readState, saveCurrent, settle, writeState } from "@/lib/session/store";
@@ -394,6 +395,45 @@ describe("seven days", () => {
     const streak = streakOf(attendanceOf(state), localDate(day4));
     assert.equal(streak.days, 3, "two done days plus today");
     assert.equal(streak.repaired, 1, "the missed day is bridged, not hidden");
+  });
+});
+
+describe("provenance", () => {
+  it("separates stages confirmed by their own record from self-reports", () => {
+    const composed = composeSession({
+      spine: spineFor({ due: 10, minutes: 25 }),
+      atlas: atlasFor(),
+      minutesAvailable: 25,
+    });
+    let session = startSession({ stages: composed.stages, budgetMinutes: 25 });
+    session = advance(session, "done", new Date(), "evidence");
+    session = advance(session, "done", new Date(), "self");
+
+    const counts = verifiedCount(session);
+    assert.equal(counts.verified, 1);
+    assert.equal(counts.self, 1);
+  });
+
+  it("reads a record written before provenance existed as self-reported", () => {
+    const state = parseState(
+      JSON.stringify({
+        current: {
+          date: "2026-03-02",
+          startedAt: "2026-03-02T09:00:00.000Z",
+          finishedAt: "2026-03-02T09:10:00.000Z",
+          fallback: false,
+          budgetMinutes: 25,
+          stages: [
+            { id: "a", kind: "lesson", title: "A", reason: "r", minutes: 5, href: "/hsk/unit/hsk1-u001", required: false },
+          ],
+          completed: [{ id: "a", at: "2026-03-02T09:05:00.000Z", outcome: "done", minutes: 5 }],
+        },
+        history: [],
+      }),
+    );
+    assert.ok(state.current);
+    assert.equal(verifiedCount(state.current).self, 1);
+    assert.equal(verifiedCount(state.current).verified, 0);
   });
 });
 

@@ -160,9 +160,11 @@ $0.76 at $16/1M characters).
   Thresholds are provisional and have not been calibrated against raters.
 - Placement writes nothing to the account and does not seed review cards; the
   result lives in this browser.
-- The session runner cannot see what happened after you tap "Open", so marking a
-  stage done is self-reported. Review is the exception that will be inferred
-  from recorded attempts rather than asked about.
+- The session runner watches recorded work rather than asking: a graded review
+  card, a completed unit, answered drill items and graded tutor responses each
+  check their own stage off. Immersion has no local record, so that one is still
+  self-reported — and the end card says which stages were verified and which
+  were not.
 - Milestone evidence lives in this browser too. Four capabilities are measured
   from drill accuracy — tone perception, slow listening, aspect markers and basic
   word order; the rest are self-reported, and the UI says which.
