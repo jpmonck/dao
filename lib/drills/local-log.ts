@@ -21,7 +21,8 @@ export type PracticeKind =
   | "review"
   | "speaking"
   | "dictation"
-  | "script";
+  | "script"
+  | "vocab";
 
 export type ExerciseMode = "cloze" | "order" | "translate";
 
@@ -51,6 +52,14 @@ export interface PracticeAttempt {
    */
   characters?: number;
   charactersCorrect?: number;
+  /**
+   * For vocabulary: the word's position in the frequency order.
+   *
+   * The estimator turns answers into an estimate of how many words are known,
+   * which it cannot do from a boolean and a band: band 4 is 994 words wide, and
+   * "right" without a rank cannot be scaled across it.
+   */
+  rank?: number;
 }
 
 function isKind(value: unknown): value is PracticeKind {
@@ -61,7 +70,8 @@ function isKind(value: unknown): value is PracticeKind {
     value === "review" ||
     value === "speaking" ||
     value === "dictation" ||
-    value === "script"
+    value === "script" ||
+    value === "vocab"
   );
 }
 
@@ -125,6 +135,9 @@ function parseAttempt(value: unknown): PracticeAttempt | null {
     attempt.characters = characters;
     attempt.charactersCorrect = charactersCorrect;
   }
+
+  const rank = wholeCount(record.rank, 1, 40_000);
+  if (rank !== null) attempt.rank = rank;
 
   return attempt;
 }
@@ -340,4 +353,178 @@ export function scriptProgress(
     rate: characters > 0 ? correct / characters : 0,
     missing: Math.max(0, required - characters),
   };
+}
+
+// ---------------------------------------------------------------------------
+// Vocabulary size
+// ---------------------------------------------------------------------------
+
+/**
+ * The lexicon thresholds the corpus can speak to.
+ *
+ * 20,000 is deliberately absent. The word list carries frequency for 10,101
+ * words, and a size test cannot sample a range it has never counted; claiming
+ * `lexicon.20000` from this data would be arithmetic on a guess.
+ */
+export const VOCAB_LEVELS = [500, 1500, 4000, 9000] as const;
+export type VocabLevel = (typeof VOCAB_LEVELS)[number];
+
+/** Five equal slices of the level's rank range. */
+export const VOCAB_SLICES = 5;
+/** Distinct words needed at a level before the estimate means anything. */
+export const VOCAB_MIN_ITEMS = 40;
+/** Items per slice per set, matching `generateVocab`. */
+export const VOCAB_ITEMS_PER_SLICE = 4;
+/**
+ * Four options, one right. A learner who knows nothing still scores 25%, so the
+ * rate that enters the estimate is corrected for it: knowing 90% of the first
+ * 500 has to mean 90%, not "90% of a test a quarter of which guesses land".
+ */
+export const VOCAB_GUESS_FLOOR = 0.25;
+/** lexicon.500 asks for 90% recognised in reading; below 75% is a fail, not noise. */
+export const VOCAB_PASS = 0.9;
+export const VOCAB_FAIL = 0.75;
+
+export function isVocabLevel(value: number): value is VocabLevel {
+  return (VOCAB_LEVELS as readonly number[]).includes(value);
+}
+
+export function safeVocabLevel(value: number): VocabLevel {
+  return isVocabLevel(value) ? value : 1500;
+}
+
+export function vocabPoint(level: number): string {
+  return `vocab.${safeVocabLevel(level)}`;
+}
+
+/** The rank ranges of one level: five equal slices from 1 to the threshold. */
+export function vocabSlices(level: number): Array<{ from: number; to: number }> {
+  const top = safeVocabLevel(level);
+  const width = Math.floor(top / VOCAB_SLICES);
+  return Array.from({ length: VOCAB_SLICES }, (_, index) => ({
+    from: index * width + 1,
+    to: index === VOCAB_SLICES - 1 ? top : (index + 1) * width,
+  }));
+}
+
+export interface VocabSliceEstimate {
+  from: number;
+  to: number;
+  /** Words in the slice, by rank, whether tested or not. */
+  size: number;
+  /** Distinct words answered from this slice. */
+  items: number;
+  correct: number;
+  /** Guessing-corrected recognition rate for the slice. */
+  rate: number;
+}
+
+export interface VocabEstimate {
+  level: VocabLevel;
+  slices: VocabSliceEstimate[];
+  /** Distinct words answered across the level. */
+  items: number;
+  correct: number;
+  /** Raw proportion right, before correcting for guessing. */
+  raw: number;
+  /** Guessing-corrected proportion known. This is what the milestone reads. */
+  rate: number;
+  /** Estimated words recognised within the first `level`, and its 95% bounds. */
+  known: number;
+  low: number;
+  high: number;
+  /** Distinct words still needed before any judgment is made. */
+  missing: number;
+  /** Every slice has evidence and the item floor is met. */
+  judged: boolean;
+}
+
+/**
+ * Estimate the words known in the first `level` ranks.
+ *
+ * Per slice: the corrected rate times the slice's size. The interval is the sum
+ * of the slices' binomial variances, because they are independent samples — and
+ * it is wide, because forty items is a small test. The number is reported with
+ * its interval rather than as a fact, and only `lexicon.500` is decided by a
+ * point estimate, since that is the one milestone whose own bar is a percentage.
+ */
+export function vocabEstimate(
+  log: ReadonlyArray<PracticeAttempt>,
+  level: number,
+): VocabEstimate {
+  const safe = safeVocabLevel(level);
+  const ranges = vocabSlices(safe);
+
+  // Collapse repeats to the latest answer per word, as the character drills do.
+  const answers = new Map<string, { correct: boolean; rank: number }>();
+  for (const attempt of log) {
+    if (attempt.kind !== "vocab" || attempt.point !== vocabPoint(safe)) continue;
+    if (!attempt.exerciseId || typeof attempt.rank !== "number") continue;
+    answers.set(attempt.exerciseId, { correct: attempt.correct, rank: attempt.rank });
+  }
+
+  const slices: VocabSliceEstimate[] = ranges.map((range) => {
+    let items = 0;
+    let correct = 0;
+    for (const answer of answers.values()) {
+      if (answer.rank < range.from || answer.rank > range.to) continue;
+      items += 1;
+      if (answer.correct) correct += 1;
+    }
+    const raw = items > 0 ? correct / items : 0;
+    const rate = items > 0 ? Math.max(0, (raw - VOCAB_GUESS_FLOOR) / (1 - VOCAB_GUESS_FLOOR)) : 0;
+    return {
+      ...range,
+      size: range.to - range.from + 1,
+      items,
+      correct,
+      rate,
+    };
+  });
+
+  let items = 0;
+  let correct = 0;
+  let known = 0;
+  let variance = 0;
+  for (const slice of slices) {
+    items += slice.items;
+    correct += slice.correct;
+    known += slice.rate * slice.size;
+    if (slice.items === 0) continue;
+    // Agresti–Coull rather than the raw proportion: at eight out of eight the
+    // binomial variance is zero, and a zero-width interval would turn "I knew
+    // every word you showed me" into "I know every word in the slice". Adding
+    // half a guess and half a miss brings it back to an honest width without
+    // the pessimism of a Wilson bound on an eight-item sample.
+    const adjustedItems = slice.items + Z_SQUARED;
+    const adjusted = (slice.correct + Z_SQUARED / 2) / adjustedItems;
+    variance += (slice.size * slice.size * adjusted * (1 - adjusted)) / adjustedItems;
+  }
+
+  const margin = Z * Math.sqrt(variance);
+  const raw = items > 0 ? correct / items : 0;
+  const rate = corrected(raw);
+  const point = Math.min(known, safe);
+
+  return {
+    level: safe,
+    slices,
+    items,
+    correct,
+    raw,
+    rate,
+    known: point,
+    low: Math.max(0, Math.min(point - margin, point)),
+    high: Math.max(0, Math.min(point + margin, safe)),
+    missing: Math.max(0, VOCAB_MIN_ITEMS - items),
+    judged: items >= VOCAB_MIN_ITEMS && slices.every((slice) => slice.items > 0),
+  };
+}
+
+const Z = 1.96;
+const Z_SQUARED = Z * Z;
+
+/** Remove the share of a score that four options give away for free. */
+function corrected(proportion: number): number {
+  return Math.max(0, Math.min(1, (proportion - VOCAB_GUESS_FLOOR) / (1 - VOCAB_GUESS_FLOOR)));
 }

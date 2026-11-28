@@ -32,6 +32,7 @@ const KIND_LABEL: Record<PracticeKind, string> = {
   speaking: "Speaking",
   dictation: "Dictation",
   script: "Characters",
+  vocab: "Vocabulary",
 };
 
 /** Long enough for a break, short enough to read at a glance. */

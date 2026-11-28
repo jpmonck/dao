@@ -7,6 +7,7 @@ import { WeaknessSummary } from "@/components/drills/WeaknessSummary";
 import { listeningCoverage } from "@/lib/drills/listening";
 import { dictationCoverage } from "@/lib/drills/dictation";
 import { decomposeCoverage, readCoverage } from "@/lib/drills/script";
+import { vocabCorpusSize, vocabCoverage } from "@/lib/drills/vocab";
 import { buildMinimalPairIndex, getMinimalPairStats } from "@/lib/drills/minimal-pairs";
 
 export const metadata: Metadata = {
@@ -40,6 +41,9 @@ export default function DrillsPage() {
   // Every band at once: the hub states the size of the pool, not one band's share.
   const characterPool = BANDS.reduce((sum, entry) => sum + readCoverage(entry).pool, 0);
   const decompose = decomposeCoverage();
+  // The widest level states the pool; anything narrower is a subset of it.
+  const vocabTotal = vocabCoverage(9000).pool;
+  const vocabCorpus = vocabCorpusSize();
 
   return (
     <main className="mx-auto max-w-4xl px-4 py-10">
@@ -139,6 +143,26 @@ export default function DrillsPage() {
             className="mt-4 inline-flex items-center gap-1 rounded-lg bg-blue-600 px-3 py-1.5 text-sm font-medium text-white transition-colors hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
           >
             Start character drills
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
+        </section>
+
+        <section className="rounded-xl border p-5 dark:border-slate-800">
+          <h2 className="text-base font-semibold">Vocabulary size</h2>
+          <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
+            How many words you recognise, estimated from a sample across the frequency order rather
+            than claimed from a checklist. Four options per word, corrected for guessing, with the
+            error stated — because a word count is the easiest number to invent.
+          </p>
+          <p className="mt-3 text-xs text-gray-500 dark:text-gray-400">
+            {vocabTotal.toLocaleString("en")} words can be sampled, from {vocabCorpus.toLocaleString("en")}{" "}
+            with a frequency rank.
+          </p>
+          <Link
+            href="/drills/vocabulary"
+            className="mt-4 inline-flex items-center gap-1 rounded-lg bg-blue-600 px-3 py-1.5 text-sm font-medium text-white transition-colors hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+          >
+            Estimate your vocabulary
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </Link>
         </section>

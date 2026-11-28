@@ -193,7 +193,7 @@ function glossKey(gloss: string): string {
     .join(" ");
 }
 
-function competingGloss(a: string, b: string): boolean {
+export function competingGloss(a: string, b: string): boolean {
   const left = glossKey(a);
   const right = glossKey(b);
   if (!left || !right) {

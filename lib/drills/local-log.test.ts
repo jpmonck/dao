@@ -12,6 +12,10 @@ import {
   recordPracticeAttempt,
   scriptProgress,
   toneAccuracy,
+  vocabEstimate,
+  vocabPoint,
+  VOCAB_MIN_ITEMS,
+  VOCAB_PASS,
   weakTones,
   type PracticeAttempt,
 } from "./local-log";
@@ -185,4 +189,112 @@ test("character progress counts distinct characters, latest answer wins", () => 
 test("progress on nothing is zero, not a division by zero", () => {
   const empty = scriptProgress([], "char.read", CHAR_READ_ITEMS);
   assert.deepEqual(empty, { characters: 0, correct: 0, rate: 0, missing: CHAR_READ_ITEMS });
+});
+
+// ---------------------------------------------------------------------------
+// Vocabulary size
+// ---------------------------------------------------------------------------
+
+/**
+ * A log that answers `perSlice` words from each fifth of the level's range,
+ * the first `correct` of them right.
+ */
+function vocabRun(
+  level: number,
+  perSlice: number,
+  correct: number | ((index: number) => boolean),
+  point = vocabPoint(level),
+): PracticeAttempt[] {
+  const width = Math.floor(level / 5);
+  const log: PracticeAttempt[] = [];
+  let made = 0;
+  for (let slice = 0; slice < 5; slice += 1) {
+    for (let index = 0; index < perSlice; index += 1) {
+      const rank = slice * width + 1 + index;
+      log.push({
+        at: "2026-11-28T10:00:00.000Z",
+        kind: "vocab",
+        band: 1,
+        correct: typeof correct === "function" ? correct(made) : made < correct,
+        point,
+        exerciseId: `w${String(made).padStart(5, "0")}`,
+        rank,
+      });
+      made += 1;
+    }
+  }
+  return log;
+}
+
+test("a vocabulary estimate waits for forty words", () => {
+  const estimate = vocabEstimate(vocabRun(500, 7, 35), 500);
+  assert.equal(estimate.items, 35);
+  assert.equal(estimate.judged, false);
+  assert.equal(estimate.missing, VOCAB_MIN_ITEMS - 35);
+});
+
+test("answering every sampled word estimates the whole level", () => {
+  const estimate = vocabEstimate(vocabRun(500, 8, 40), 500);
+  assert.equal(estimate.judged, true);
+  assert.equal(estimate.rate, 1);
+  assert.equal(Math.round(estimate.known), 500);
+  assert.equal(estimate.missing, 0);
+});
+
+test("corrects the rate for guessing, so a raw 90% is not a known 90%", () => {
+  const estimate = vocabEstimate(vocabRun(500, 8, 36), 500);
+  assert.equal(estimate.raw, 0.9);
+  assert.ok(estimate.rate < VOCAB_PASS, `corrected rate ${estimate.rate}`);
+  assert.ok(Math.abs(estimate.rate - (0.9 - 0.25) / 0.75) < 1e-9);
+});
+
+test("a quarter-right score is ignorance, not a floor", () => {
+  // Two of eight right in every slice: exactly the guess floor, everywhere.
+  const estimate = vocabEstimate(vocabRun(1500, 8, (index) => index % 4 === 0), 1500);
+  assert.equal(estimate.raw, 0.25);
+  assert.equal(estimate.rate, 0);
+  assert.equal(estimate.known, 0);
+});
+
+test("counts a word once, at its latest answer", () => {
+  const repeated = Array.from({ length: 60 }, (_, index) => ({
+    at: "2026-11-28T10:00:00.000Z",
+    kind: "vocab" as const,
+    band: 1,
+    correct: true,
+    point: vocabPoint(500),
+    exerciseId: "w00001",
+    rank: 3 + (index % 4),
+  }));
+  const estimate = vocabEstimate(repeated, 500);
+  assert.equal(estimate.items, 1);
+  assert.equal(estimate.judged, false, "one word ground sixty times is one word");
+});
+
+test("keeps levels apart and ignores words with no rank", () => {
+  const log: PracticeAttempt[] = [
+    ...vocabRun(500, 8, 40),
+    ...vocabRun(1500, 8, 40, vocabPoint(1500)),
+    { at: "2026-11-28T10:00:00.000Z", kind: "vocab", band: 1, correct: false, point: vocabPoint(500), exerciseId: "w99999" },
+  ];
+  assert.equal(vocabEstimate(log, 500).items, 40);
+  assert.equal(vocabEstimate(log, 1500).items, 40);
+  // A word with no rank cannot be placed in the frequency order, so it is not
+  // evidence: counting it would be counting an answer with no position.
+  assert.equal(vocabEstimate(log, 500).correct, 40);
+});
+
+test("the interval widens as the sample thins", () => {
+  const thin = vocabEstimate(vocabRun(9000, 8, 40), 9000);
+  const wide = thin.high - thin.low;
+  assert.ok(wide > 0, "an interval of zero width would be a claim, not a sample");
+  assert.ok(thin.low <= thin.known && thin.known <= thin.high);
+});
+
+test("an empty log estimates nothing rather than zero words", () => {
+  const estimate = vocabEstimate([], 1500);
+  assert.equal(estimate.items, 0);
+  assert.equal(estimate.judged, false);
+  assert.equal(estimate.known, 0);
+  assert.equal(estimate.missing, VOCAB_MIN_ITEMS);
 });

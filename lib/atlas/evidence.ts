@@ -28,6 +28,9 @@ import {
   CHAR_DECOMPOSE_POINT,
   CHAR_READ_POINT,
   pointAccuracy,
+  vocabEstimate,
+  VOCAB_FAIL,
+  VOCAB_PASS,
   scriptProgress,
   type PracticeAttempt,
 } from "@/lib/drills/local-log";
@@ -41,6 +44,7 @@ export type EvidenceSource =
   | "grammar-drill"
   | "dictation-drill"
   | "character-drill"
+  | "vocabulary-drill"
   | "review"
   | "lesson"
   | "tutor"
@@ -64,6 +68,7 @@ const SOURCES: readonly EvidenceSource[] = [
   "grammar-drill",
   "dictation-drill",
   "character-drill",
+  "vocabulary-drill",
   "review",
   "lesson",
   "tutor",
@@ -516,6 +521,63 @@ export function measureMilestones(
         measurement: `${base} The parts are being read as a picture, not as parts, so more characters will not help yet.${caveat}`,
       });
     }
+  }
+
+  // --- lexicon.500: 90% of the first 500 words recognised in reading --------
+  //
+  // This is the one lexicon milestone whose own evidence is a recognition
+  // percentage, so it is the one a recognition test can record. The other half
+  // of its bar — producing forty of them unprompted — is not tested here and
+  // the measurement says so.
+  const words = vocabEstimate(attempts, 500);
+  if (words.judged) {
+    const base = `Recognised ${words.correct} of ${words.items} sampled words from the first 500 by their sense, ${Math.round(
+      words.raw * 100,
+    )}% raw and ${Math.round(words.rate * 100)}% after correcting for four-option guessing. Estimated ${Math.round(
+      words.known,
+    )} of 500 known (${Math.round(words.low)}–${Math.round(words.high)}, 95%).`;
+    const caveat =
+      " Forty words is a sample, not the list, and producing the words unprompted was not tested.";
+    if (words.rate >= VOCAB_PASS) {
+      records.push({
+        milestoneId: "lexicon.500",
+        status: "passed",
+        at,
+        source: "vocabulary-drill",
+        measurement: `${base}${caveat}`,
+      });
+    } else if (words.rate < VOCAB_FAIL) {
+      records.push({
+        milestoneId: "lexicon.500",
+        status: "failed",
+        at,
+        source: "vocabulary-drill",
+        measurement: `${base} The first five hundred are where the rest of the language is built, so this is the place to repeat rather than read wider.${caveat}`,
+      });
+    }
+  }
+
+  // --- lexicon.1500 / 4000 / 9000: ruled out, never confirmed ---------------
+  //
+  // Their bars are a conversation, a coverage figure and a long-form essay. A
+  // recognition test cannot see any of that, so it records a failure only when
+  // the estimate cannot even reach the count — that is a real falsification,
+  // and it is the diagnosis worth having.
+  for (const level of [1500, 4000, 9000] as const) {
+    const estimate = vocabEstimate(attempts, level);
+    if (!estimate.judged) continue;
+    if (estimate.high >= level) continue;
+    records.push({
+      milestoneId: `lexicon.${level}`,
+      status: "failed",
+      at,
+      source: "vocabulary-drill",
+      measurement: `Recognised ${estimate.correct} of ${estimate.items} sampled words from the first ${level.toLocaleString(
+        "en",
+      )}, which puts the estimate at about ${Math.round(estimate.known)} words (${Math.round(
+        estimate.low,
+      )}–${Math.round(estimate.high)}, 95%). That cannot reach ${level.toLocaleString("en")}, so the milestone is out of reach whatever else is true. Recognition is what was measured; the milestone's own bar is not a word count.`,
+    });
   }
 
   return records;

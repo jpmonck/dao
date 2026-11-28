@@ -1745,5 +1745,291 @@
       "to engrave"
     ],
     "note": "Keep the time and carving senses."
+  },
+  "被": {
+    "meanings": [
+      "passive marker, by",
+      "to be covered",
+      "quilt"
+    ],
+    "note": "HSK 被 is the passive marker. CC-CEDICT leads with 被子 'quilt', which teaches the noun and hides the grammar."
+  },
+  "把": {
+    "meanings": [
+      "disposal marker, to hold",
+      "handle"
+    ],
+    "note": "HSK 把 is the disposal construction. The dictionary leads with the verb 'to grasp'."
+  },
+  "让": {
+    "meanings": [
+      "to let",
+      "to make, to cause",
+      "to yield"
+    ],
+    "note": "HSK 让 is 'let, make'. The dictionary leads with 'to yield'."
+  },
+  "等": {
+    "meanings": [
+      "to wait",
+      "and so on",
+      "class, grade"
+    ],
+    "note": "HSK 等 is 'to wait'. CC-CEDICT leads with the noun 'class'."
+  },
+  "次": {
+    "meanings": [
+      "time, occurrence",
+      "next in order"
+    ],
+    "note": "HSK 次 is the occurrence classifier 三次. The dictionary leads with 'next in sequence'."
+  },
+  "时": {
+    "meanings": [
+      "time",
+      "hour",
+      "when"
+    ],
+    "note": "HSK 时 is 'time'. The dictionary leads with 'o'clock', which belongs to 点钟."
+  },
+  "跟": {
+    "meanings": [
+      "with",
+      "to follow",
+      "heel"
+    ],
+    "note": "HSK 跟 is the preposition 'with' and the verb 'to follow'. The dictionary leads with the noun 'heel'."
+  },
+  "所": {
+    "meanings": [
+      "that which",
+      "place",
+      "actually"
+    ],
+    "note": "HSK 所 is the nominaliser and the verb-object 'place'. 'Actually' is a marginal sense."
+  },
+  "一起": {
+    "meanings": [
+      "together",
+      "in the same place"
+    ],
+    "note": "HSK 一起 is 'together'. CC-CEDICT leads with 'in the same place'."
+  },
+  "带": {
+    "meanings": [
+      "to bring",
+      "belt",
+      "zone"
+    ],
+    "note": "HSK 带 is the verb 'to bring'. The dictionary leads with the noun 'belt'."
+  },
+  "别": {
+    "meanings": [
+      "don't",
+      "other",
+      "to separate"
+    ],
+    "note": "HSK 别 is the negative imperative. The dictionary leads with 'to leave', which is 离开."
+  },
+  "不过": {
+    "meanings": [
+      "but",
+      "however",
+      "no more than"
+    ],
+    "note": "HSK 不过 is the conjunction 'but'. CC-CEDICT leads with 'only'."
+  },
+  "告诉": {
+    "meanings": [
+      "to tell",
+      "to inform"
+    ],
+    "pinyin": "gào su",
+    "tones": [
+      4,
+      0
+    ],
+    "note": "HSK 告诉 is the everyday gào su 'to tell'. CC-CEDICT's gào sù entry is the legal 'to file a complaint', and it was the one being taught."
+  },
+  "地方": {
+    "meanings": [
+      "place",
+      "region",
+      "local"
+    ],
+    "note": "HSK 地方 is 'place'. The dictionary leads with the administrative 'region'."
+  },
+  "行": {
+    "meanings": [
+      "to be OK",
+      "to go",
+      "capable"
+    ],
+    "note": "HSK 行 is 'OK, that works'. The dictionary leads with the literary 'to walk'."
+  },
+  "条": {
+    "meanings": [
+      "classifier for long thin things",
+      "strip",
+      "item"
+    ],
+    "note": "HSK 条 is the classifier 一条. The dictionary leads with the noun 'strip'."
+  },
+  "场": {
+    "meanings": [
+      "classifier for events",
+      "field",
+      "place"
+    ],
+    "note": "HSK 场 is the event classifier 一场比赛. The dictionary leads with a definition rather than a gloss."
+  },
+  "进行": {
+    "meanings": [
+      "to carry out",
+      "to conduct",
+      "to advance"
+    ],
+    "note": "HSK 进行 is 'to carry out'. The dictionary leads with the literal 'to advance'."
+  },
+  "先": {
+    "meanings": [
+      "first",
+      "before",
+      "early"
+    ],
+    "note": "HSK 先 is 'first'. The dictionary leads with the adjective 'early'."
+  },
+  "或": {
+    "meanings": [
+      "or",
+      "perhaps"
+    ],
+    "note": "HSK 或 is the conjunction 'or'. The dictionary leads with 'maybe'."
+  },
+  "张": {
+    "meanings": [
+      "classifier for flat things",
+      "to open",
+      "surname"
+    ],
+    "note": "HSK 张 is the flat-thing classifier. The dictionary leads with the verb 'to open up'."
+  },
+  "进": {
+    "meanings": [
+      "to enter",
+      "to advance"
+    ],
+    "note": "HSK 进 is 'to enter'. The dictionary leads with 'to go forward'."
+  },
+  "由": {
+    "meanings": [
+      "from",
+      "by",
+      "to let"
+    ],
+    "note": "HSK 由 is 'from' and the agent marker. The dictionary leads with 'to follow'."
+  },
+  "作为": {
+    "meanings": [
+      "as",
+      "to act as",
+      "conduct"
+    ],
+    "note": "HSK 作为 is the preposition 'as'. The dictionary leads with the noun 'conduct'."
+  },
+  "刚": {
+    "meanings": [
+      "just now",
+      "just",
+      "firm"
+    ],
+    "note": "HSK 刚 is 'just now'. The dictionary leads with the adjective 'hard', which is 硬 in modern usage."
+  },
+  "方面": {
+    "meanings": [
+      "aspect",
+      "side",
+      "respect"
+    ],
+    "note": "HSK 方面 is 'aspect, side'. The dictionary leads with 'respect', which is 尊重."
+  },
+  "份": {
+    "meanings": [
+      "share",
+      "copy",
+      "portion"
+    ],
+    "note": "HSK 份 is 'share, copy'. CC-CEDICT leads with 'classifier for gifts'."
+  },
+  "双": {
+    "meanings": [
+      "pair",
+      "double",
+      "two"
+    ],
+    "note": "HSK 双 is the noun and classifier 'pair'. The dictionary leads with the numeral 'two'."
+  },
+  "首": {
+    "meanings": [
+      "classifier for songs and poems",
+      "first",
+      "head"
+    ],
+    "note": "HSK 首 is the song/poem classifier 一首歌. The dictionary leads with 'head', which is 头."
+  },
+  "正在": {
+    "meanings": [
+      "in the middle of",
+      "just at",
+      "right now"
+    ],
+    "note": "HSK 正在 marks ongoing action. 'Just at' is a literal translation that reads as a point in time."
+  },
+  "队": {
+    "meanings": [
+      "team",
+      "line, queue",
+      "squadron"
+    ],
+    "note": "HSK 队 is 'team'. The dictionary leads with the military 'squadron'."
+  },
+  "同": {
+    "meanings": [
+      "same",
+      "together",
+      "with"
+    ],
+    "note": "HSK 同 is 'same'. The dictionary leads with the preposition 'like'."
+  },
+  "道": {
+    "meanings": [
+      "way",
+      "to say",
+      "classifier for long things"
+    ],
+    "note": "HSK 道 is 'way' and the verb 'to say'. The dictionary leads with 'road', which is 道路."
+  },
+  "处": {
+    "meanings": [
+      "to deal with",
+      "place",
+      "to get along"
+    ],
+    "note": "HSK 处 chǔ is 'to deal with'. The dictionary leads with 'to reside', which is 居住."
+  },
+  "米": {
+    "meanings": [
+      "metre",
+      "rice"
+    ],
+    "note": "HSK 米 is the unit 'metre'. The dictionary leads with the grain."
+  },
+  "种": {
+    "meanings": [
+      "kind",
+      "seed",
+      "to plant"
+    ],
+    "note": "HSK 种 is 'kind, sort'. The dictionary leads with the noun 'seed'."
   }
 }

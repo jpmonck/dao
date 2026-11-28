@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import type { PracticeAttempt } from "@/lib/drills/local-log";
+import { vocabPoint, type PracticeAttempt } from "@/lib/drills/local-log";
 import { MILESTONES } from "./milestones";
 import { composeAtlasPlan } from "@/lib/planner/atlas-plan";
 import {
@@ -547,5 +547,78 @@ describe("character evidence", () => {
 
   it("keeps both character milestones off until they qualify", () => {
     assert.deepEqual(measureMilestones(readRun(20, 20)), []);
+  });
+});
+
+/** Five slices of a level, `perSlice` answered from each, the first `right` of them correct. */
+function vocabRun(level: number, perSlice: number, right: number): PracticeAttempt[] {
+  const width = Math.floor(level / 5);
+  const log: PracticeAttempt[] = [];
+  let made = 0;
+  for (let slice = 0; slice < 5; slice += 1) {
+    for (let index = 0; index < perSlice; index += 1) {
+      log.push({
+        at: "2026-11-28T09:00:00.000Z",
+        kind: "vocab",
+        band: 1,
+        correct: made < right,
+        point: vocabPoint(level),
+        exerciseId: `w${String(made).padStart(5, "0")}`,
+        rank: slice * width + 1 + index,
+      });
+      made += 1;
+    }
+  }
+  return log;
+}
+
+const lexiconIds = (log: PracticeAttempt[]) =>
+  measureMilestones(log)
+    .filter((entry) => entry.milestoneId.startsWith("lexicon."))
+    .map((entry) => `${entry.milestoneId}:${entry.status}`);
+
+describe("vocabulary size as milestone evidence", () => {
+  it("passes lexicon.500 on the recognition half of its own bar", () => {
+    const found = measureMilestones(vocabRun(500, 8, 38)).find(
+      (entry) => entry.milestoneId === "lexicon.500",
+    );
+    assert.ok(found, "expected lexicon.500 evidence");
+    assert.equal(found!.status, "passed");
+    assert.equal(found!.source, "vocabulary-drill");
+    assert.match(found!.measurement, /38 of 40/);
+    assert.match(found!.measurement, /correcting for four-option guessing/);
+    assert.match(found!.measurement, /unprompted was not tested/i);
+  });
+
+  it("will not pass a raw ninety percent once guessing is removed", () => {
+    // 36 of 40 is 90% raw, which is 87% knowledge with four options.
+    assert.deepEqual(lexiconIds(vocabRun(500, 8, 36)), []);
+  });
+
+  it("fails lexicon.500 when the first five hundred are mostly unmet", () => {
+    assert.deepEqual(lexiconIds(vocabRun(500, 8, 24)), ["lexicon.500:failed"]);
+  });
+
+  it("says nothing about a level before forty words are in", () => {
+    assert.deepEqual(lexiconIds(vocabRun(500, 7, 35)), []);
+  });
+
+  it("rules out a higher level without ever confirming one", () => {
+    // Someone who knows none of the sampled words cannot be at 1,500, 4,000 or
+    // 9,000 — but the test cannot confirm any of them, so only failures appear.
+    const ids = lexiconIds(vocabRun(1500, 8, 0));
+    assert.ok(ids.includes("lexicon.1500:failed"), ids.join(" "));
+    assert.equal(ids.filter((id) => id.endsWith(":passed")).length, 0);
+  });
+
+  it("leaves a plausible higher level unjudged rather than passed", () => {
+    // Every sampled word of the first 1,500 was recognised. That is not a
+    // three-minute conversation, so there is nothing to record.
+    assert.deepEqual(lexiconIds(vocabRun(1500, 8, 40)), []);
+  });
+
+  it("never measures the twenty-thousand-word milestone", () => {
+    const ids = lexiconIds(vocabRun(9000, 8, 40));
+    assert.equal(ids.filter((id) => id.startsWith("lexicon.20000")).length, 0);
   });
 });
