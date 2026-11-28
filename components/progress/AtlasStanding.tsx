@@ -3,7 +3,15 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 
-import { standingOf, readEvidence, type EvidenceRecord } from "@/lib/atlas/evidence";
+import {
+  measureMilestones,
+  recordEvidence,
+  resolveEvidence,
+  standingOf,
+  readEvidence,
+  type EvidenceRecord,
+} from "@/lib/atlas/evidence";
+import { readPracticeLog } from "@/lib/drills/local-log";
 import { DOMAIN_LABEL, TIER_DEFINITIONS, type Tier } from "@/lib/atlas/graph";
 import { MILESTONES } from "@/lib/atlas/milestones";
 import { frontierOf } from "@/lib/planner/atlas-plan";
@@ -20,7 +28,16 @@ export function AtlasStanding() {
   const [records, setRecords] = useState<EvidenceRecord[] | null>(null);
 
   useEffect(() => {
-    setRecords(readEvidence());
+    // Measure here as well as on Today and Plan, so the position shown is the
+    // position the practice log supports rather than whatever another page
+    // happened to write first. Only changes are appended, as everywhere else.
+    let stored = readEvidence();
+    const latestStatus = resolveEvidence(stored);
+    for (const proposal of measureMilestones(readPracticeLog())) {
+      if (latestStatus.get(proposal.milestoneId)?.status === proposal.status) continue;
+      stored = recordEvidence(proposal);
+    }
+    setRecords(stored);
   }, []);
 
   const standing = useMemo(() => standingOf(records ?? []), [records]);
@@ -35,6 +52,25 @@ export function AtlasStanding() {
       .sort((left, right) => left.tier - right.tier)
       .slice(0, 3);
   }, [standing]);
+
+  /**
+   * The sentences the records carry, newest first. A cleared capability should be
+   * able to show its working: "9 of 10 classical constructions" is evidence,
+   * "grammar.formal" on its own is a claim. Self-reports are in the same list and
+   * labelled as such, because hiding them would make the measured ones look like
+   * more of the set than they are.
+   */
+  const latest = useMemo(() => {
+    const resolved = resolveEvidence(records ?? []);
+    const titles = new Map(MILESTONES.map((milestone) => [milestone.id, milestone.title]));
+    return [...resolved.values()]
+      .sort((left, right) => Date.parse(right.at) - Date.parse(left.at))
+      .slice(0, 8)
+      .map((record) => ({
+        ...record,
+        title: titles.get(record.milestoneId) ?? record.milestoneId,
+      }));
+  }, [records]);
 
   const tiers = useMemo(
     () =>
@@ -101,6 +137,36 @@ export function AtlasStanding() {
                 <span className="text-xs text-muted-foreground">
                   {DOMAIN_LABEL[milestone.domain]} · tier {milestone.tier as Tier}
                 </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+
+      {latest.length > 0 ? (
+        <div className="mt-4">
+          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+            What was measured
+          </p>
+          <ul className="mt-1.5 space-y-2">
+            {latest.map((record) => (
+              <li key={`${record.milestoneId}-${record.at}`} className="border-l-2 border-border pl-2">
+                <p className="flex flex-wrap items-baseline gap-x-2 text-sm">
+                  <span className="font-medium">{record.title}</span>
+                  <span
+                    className={
+                      record.status === "passed"
+                        ? "text-xs font-medium text-emerald-700 dark:text-emerald-400"
+                        : "text-xs font-medium text-destructive"
+                    }
+                  >
+                    {record.status === "passed" ? "cleared" : "failed"}
+                  </span>
+                  <span className="text-xs text-muted-foreground">
+                    {record.source === "self" ? "your own report" : `measured · ${record.source}`}
+                  </span>
+                </p>
+                <p className="text-xs leading-relaxed text-muted-foreground">{record.measurement}</p>
               </li>
             ))}
           </ul>
