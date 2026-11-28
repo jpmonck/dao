@@ -30,6 +30,13 @@ import path from "node:path";
 
 import { mulberry32 } from "@/lib/drills/minimal-pairs";
 import {
+  MULTI_READING,
+  fourPinyin,
+  isHanzi,
+  readSpine,
+  shuffle,
+} from "@/lib/reading/pinyin";
+import {
   NEWS_CHAR_QUESTIONS,
   NEWS_MIN_CHARS,
   NEWS_WORD_QUESTIONS,
@@ -89,17 +96,6 @@ export interface NewsItem extends NewsSource {
  * slots and removes a class of unfair questions. The set is deliberately broad:
  * a character wrongly left out only makes the sample smaller.
  */
-const MULTI_READING = new Set(
-  (
-    "行长重中还得地都差干相数应种少好分觉空兴便假降强曲圈传藏曾大会为与只着过和乐看说给吧呢啊" +
-    "调朝倒当斗恶发方更广号几教结解尽卷难宁片任散扫色盛似宿弹挑系吓鲜血要载占折正转切量关" +
-    "了 的 作 大 会 卡 劲 参 差 圈 埋 处 夹 奔 妻 宁 屏 岗 帖 幢 扒 担 拆 拧 挡 挣 搁 撒 擂 笼 累" +
-    "缝 背 脏 膊 薄 蔫 薄 藏 血 行 观 角 论 识 说 责 贵 赞 趟 距 踏 蹲 轧 载 转 辟 逮 邮 重 钉 长"
-  )
-    .split("")
-    .filter((character) => character !== " "),
-);
-
 interface OrderEntry {
   hanzi: string;
   pinyin: string;
@@ -107,54 +103,7 @@ interface OrderEntry {
   rank: number;
 }
 
-/** The character spine: one pinyin per character, from the syllabus. */
-interface SpineEntry {
-  pinyin: string;
-  band: number;
-}
-
 let cache: { items: NewsItem[]; order: Map<string, OrderEntry> } | null = null;
-
-function isHanzi(character: string): boolean {
-  return /[\u4e00-\u9fff]/.test(character);
-}
-
-let spineCache: Map<string, SpineEntry> | null = null;
-
-/**
- * Character pinyin, from `content/generated/characters.json`.
- *
- * The frequency order was the obvious source and the wrong one: single-character
- * entries there carry corpus readings, so 个 came back as *gě* and 约 as *yāo*.
- * The character spine is the syllabus's own table and gives gè and yuē. It still
- * has one reading per character, which is why `MULTI_READING` above exists.
- */
-function readSpine(): Map<string, SpineEntry> {
-  if (spineCache) return spineCache;
-  const map = new Map<string, SpineEntry>();
-  try {
-    const parsed = JSON.parse(
-      fs.readFileSync(path.join(process.cwd(), "content", "generated", "characters.json"), "utf8"),
-    ) as unknown;
-    if (Array.isArray(parsed)) {
-      for (const raw of parsed as Array<Record<string, unknown>>) {
-        const hanzi = raw.hanzi;
-        const pinyin = raw.pinyin;
-        if (typeof hanzi !== "string" || typeof pinyin !== "string") continue;
-        if (!pinyin.trim()) continue;
-        map.set(hanzi, {
-          pinyin: pinyin.trim().toLowerCase(),
-          band: typeof raw.band === "number" ? raw.band : 7,
-        });
-      }
-    }
-  } catch {
-    // No spine on this checkout: no character questions, and `askableNewsItems`
-    // drops every item rather than asking a short sample.
-  }
-  spineCache = map;
-  return map;
-}
 
 function readOrder(): Map<string, OrderEntry> {
   const map = new Map<string, OrderEntry>();
@@ -219,17 +168,6 @@ export function countNewsCharacters(text: string): number {
   return count;
 }
 
-function shuffle<T>(items: readonly T[], random: () => number): T[] {
-  const out = [...items];
-  for (let index = out.length - 1; index > 0; index -= 1) {
-    const swap = Math.floor(random() * (index + 1));
-    const held = out[index]!;
-    out[index] = out[swap]!;
-    out[swap] = held;
-  }
-  return out;
-}
-
 /**
  * The compounds in a text, longest match first, left to right.
  *
@@ -280,24 +218,19 @@ function buildCharacters(text: string, random: () => number): NewsCharQuestion[]
     .map((character) => spine.get(character)!.pinyin)
     .filter((pinyin) => pinyin.length > 0);
 
-  return jittered.map((character, index) => {
+  return jittered.flatMap((character, index) => {
     const answer = spine.get(character)!.pinyin;
-    const options = [answer];
-    let guard = 0;
-    while (options.length < 4 && guard < 400 && pool.length > 0) {
-      guard += 1;
-      const candidate = pool[Math.floor(random() * pool.length)]!;
-      if (options.includes(candidate)) continue;
-      options.push(candidate);
-    }
-    const ordered = shuffle(options, random);
-    return {
-      id: `${index + 1}`,
-      char: character,
-      pinyin: answer,
-      options: ordered,
-      answerIndex: ordered.indexOf(answer),
-    };
+    const built = fourPinyin(answer, pool, random);
+    if (!built) return [];
+    return [
+      {
+        id: `${index + 1}`,
+        char: character,
+        pinyin: answer,
+        options: built.options,
+        answerIndex: built.answerIndex,
+      },
+    ];
   });
 }
 

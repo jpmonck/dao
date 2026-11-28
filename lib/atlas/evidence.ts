@@ -28,6 +28,15 @@ import {
   readingSittingTooFast,
 } from "@/lib/reading/passage-shared";
 import {
+  PROSE_CHAR_FAIL,
+  PROSE_CHAR_PASS,
+  PROSE_CHAR_QUESTIONS,
+  PROSE_POINT,
+  PROSE_WORD_FAIL,
+  PROSE_WORD_PASS,
+  PROSE_WORD_QUESTIONS,
+} from "@/lib/reading/prose-shared";
+import {
   NEWS_CHAR_QUESTIONS,
   NEWS_POINT,
   NEWS_WORD_QUESTIONS,
@@ -866,6 +875,51 @@ export function measureMilestones(
           at,
           source: "listening-drill",
           measurement: `${correct} of ${NEWS_LISTEN_TOTAL} questions right on an unseen two-minute bulletin (${bulletinId}) with no transcript. The questions name facts stated outright, so this is not a matter of missing nuance — the bulletin was not followed.`,
+        });
+      }
+    }
+  }
+
+  // --- script.char-3500: a page of prose read to 3% unknown ----------------
+  {
+    // Grouped by page: two pages are two tests of one claim, not one test with 68
+    // questions. Taking the first answer per exercise keeps a re-read from
+    // improving the score with answers already on screen.
+    const pages = new Map<string, { chars: Map<string, boolean>; words: Map<string, boolean> }>();
+    for (const attempt of attempts) {
+      if (attempt.kind !== "reading" || attempt.point !== PROSE_POINT) continue;
+      const exerciseId = attempt.exerciseId;
+      if (!exerciseId) continue;
+      const match = /^([a-z]+-\d+)\.([cw])\.(\d+)$/.exec(exerciseId);
+      if (!match) continue;
+      const page = pages.get(match[1]!) ?? { chars: new Map(), words: new Map() };
+      const held = match[2] === "c" ? page.chars : page.words;
+      const key = `${match[2]}.${match[3]}`;
+      if (!held.has(key)) held.set(key, attempt.correct);
+      pages.set(match[1]!, page);
+    }
+
+    for (const [pageId, page] of pages) {
+      if (page.chars.size < PROSE_CHAR_QUESTIONS || page.words.size < PROSE_WORD_QUESTIONS) continue;
+      const charCorrect = [...page.chars.values()].filter(Boolean).length;
+      const wordCorrect = [...page.words.values()].filter(Boolean).length;
+      const unknown = ((page.chars.size - charCorrect) / page.chars.size) * 19.7;
+
+      if (charCorrect >= PROSE_CHAR_PASS && wordCorrect >= PROSE_WORD_PASS) {
+        records.push({
+          milestoneId: "script.char-3500",
+          status: "passed",
+          at,
+          source: "reading-drill",
+          measurement: `${charCorrect} of ${page.chars.size} tail characters (band 6-7) pronounced and ${wordCorrect} of ${page.words.size} compounds glossed on an unseen page of literary prose (${pageId}). At that rate about ${unknown.toFixed(1)}% of the page's characters are unknown, inside the milestone's 3%. The page was written for the drill rather than taken from a published novel, and one page is one observation.`,
+        });
+      } else if (charCorrect <= PROSE_CHAR_FAIL || wordCorrect <= PROSE_WORD_FAIL) {
+        records.push({
+          milestoneId: "script.char-3500",
+          status: "failed",
+          at,
+          source: "reading-drill",
+          measurement: `${charCorrect} of ${page.chars.size} tail characters and ${wordCorrect} of ${page.words.size} compounds on an unseen page of literary prose (${pageId}). At that rate about ${unknown.toFixed(1)}% of the page's characters are unknown, past the milestone's 3%: the page was not read to the 3,500 standard, and the tail after 1,800 characters is where it shows.`,
         });
       }
     }

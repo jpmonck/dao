@@ -832,6 +832,74 @@ function readingRun(options: {
 const readingEvidence = (log: PracticeAttempt[]) =>
   measureMilestones(log).filter((entry) => entry.milestoneId === "reading.sentences");
 
+function proseRun(id: string, charCorrect: number, wordCorrect: number): PracticeAttempt[] {
+  const rows: PracticeAttempt[] = [];
+  for (let index = 0; index < 34; index += 1) {
+    rows.push({
+      at: "2026-11-29T09:00:00.000Z",
+      kind: "reading",
+      band: 7,
+      correct: index < charCorrect,
+      point: "prose.recognise",
+      exerciseId: `${id}.c.${index + 1}`,
+    });
+  }
+  for (let index = 0; index < 8; index += 1) {
+    rows.push({
+      at: "2026-11-29T09:00:00.000Z",
+      kind: "reading",
+      band: 4,
+      correct: index < wordCorrect,
+      point: "prose.recognise",
+      exerciseId: `${id}.w.${index + 1}`,
+    });
+  }
+  return rows;
+}
+
+const proseEvidence = (log: PracticeAttempt[]) =>
+  measureMilestones(log).filter((entry) => entry.milestoneId === "script.char-3500");
+
+describe("literary page evidence", () => {
+  it("passes char-3500 at thirty tail characters and seven words", () => {
+    const found = proseEvidence(proseRun("pr-01", 30, 7))[0];
+    assert.ok(found, "expected script.char-3500 evidence");
+    assert.equal(found!.status, "passed");
+    assert.equal(found!.source, "reading-drill");
+    assert.match(found!.measurement, /30 of 34 tail characters/);
+    assert.match(found!.measurement, /written for the drill/);
+  });
+
+  it("fails when the words are not understood, whatever the characters", () => {
+    assert.equal(proseEvidence(proseRun("pr-01", 34, 3))[0]?.status, "failed");
+  });
+
+  it("fails at twenty-eight characters and leaves twenty-nine", () => {
+    assert.equal(proseEvidence(proseRun("pr-01", 28, 8))[0]?.status, "failed");
+    assert.deepEqual(proseEvidence(proseRun("pr-01", 29, 8)), []);
+  });
+
+  it("needs both question sets complete before judging", () => {
+    const partial = proseRun("pr-01", 34, 8).slice(0, 40);
+    assert.deepEqual(proseEvidence(partial), []);
+  });
+
+  it("judges each page separately rather than pooling them", () => {
+    const found = proseEvidence([...proseRun("pr-01", 34, 8), ...proseRun("pr-02", 0, 0)]);
+    assert.deepEqual(found.map((entry) => entry.status).sort(), ["failed", "passed"]);
+  });
+
+  it("keeps the first answer to each question", () => {
+    const second = proseRun("pr-01", 34, 8).map((row) => ({
+      ...row,
+      at: "2026-11-29T10:00:00.000Z",
+    }));
+    const found = proseEvidence([...proseRun("pr-01", 10, 1), ...second])[0];
+    assert.ok(found);
+    assert.equal(found!.status, "failed");
+  });
+});
+
 function bulletinRun(id: string, correct: number): PracticeAttempt[] {
   return Array.from({ length: 6 }, (_, index) => ({
     at: "2026-11-29T09:00:00.000Z",
