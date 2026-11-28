@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 
 import { MILESTONES } from "./milestones";
@@ -72,6 +73,39 @@ describe("atlas data", () => {
     assert.ok(tier5.length >= 4, "tier 5 needs real content");
     const domains = new Set(tier5.map((milestone) => milestone.domain));
     assert.ok(domains.has("reading") && domains.has("culture"), "tier 5 must include classics");
+  });
+});
+
+describe("evidence coverage", () => {
+  it("emits evidence only for milestones that exist", () => {
+    // A rule keyed to a renamed milestone is dead code that reads as coverage.
+    // The lexicon rules are emitted from a loop, so they are checked as a family.
+    const source = readFileSync(new URL("./evidence.ts", import.meta.url), "utf8");
+    const literal = [...source.matchAll(/milestoneId: "([a-z0-9.\-]+)"/g)].map((match) => match[1]!);
+    const loose = [...source.matchAll(/milestoneId: `lexicon\.\$\{level\}`/g)];
+    for (const id of literal) {
+      assert.ok(ids.has(id), `evidence for unknown milestone ${id}`);
+    }
+    if (loose.length > 0) {
+      for (const level of [500, 1500, 4000, 9000, 20000]) {
+        assert.ok(ids.has(`lexicon.${level}`), `lexicon.${level} is not a milestone`);
+      }
+    }
+  });
+
+  it("covers a quarter of the graph but not all of it", () => {
+    // The doc says twenty-five of forty-two. Pinning both numbers means a rule
+    // that disappears, or a milestone that is added without a way to measure it,
+    // has to be a deliberate change rather than a silent one.
+    const source = readFileSync(new URL("./evidence.ts", import.meta.url), "utf8");
+    const literal = new Set(
+      [...source.matchAll(/milestoneId: "([a-z0-9.\-]+)"/g)].map((match) => match[1]!),
+    );
+    for (const level of [500, 1500, 4000, 9000, 20000]) {
+      if (source.includes("milestoneId: `lexicon.${level}`")) literal.add(`lexicon.${level}`);
+    }
+    assert.equal(MILESTONES.length, 42);
+    assert.equal(literal.size, 25, `evidence covers ${literal.size} milestones`);
   });
 });
 

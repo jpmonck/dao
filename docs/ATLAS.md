@@ -142,13 +142,31 @@ of the planner follow from that — passed milestones leave the remaining path,
 failed ones drive the repair block, dependants unlock only when their
 prerequisites are passed, and `/progress` reports tier position.
 
-Four milestones are measured today. Isolated tone perception (tone drill,
-explicitly a single-voice proxy) and slow listening comprehension (listening
-drill over the authored corpus) come from accuracy. Aspect markers (了/过/着 and
-the progressive forms) come from grammar items whose point is one of the eight
-under the syllabus category 动作的态; basic word order comes from band 1–2
-sentence-ordering items only, because cloze and translation do not isolate word
-order.
+Twenty-five of the forty-two milestones are measured today. The rest are the
+learner's own report, labelled as such, because a fabricated number would make the
+graph look alive while making its verdicts worthless.
+
+| Milestone | Recorded from | What the record says it cannot test |
+| --- | --- | --- |
+| `sound.tones-isolated` | tone drill accuracy | one voice |
+| `sound.tones-talkers` | tone trials across six voices | isolated syllables, not phrases |
+| `sound.connected-speech` | 12 phrase transcriptions, fail-only | production; TTS, not spontaneous speech |
+| `sound.fast-speech` | summed syllable-count error over six segments | shadowing; counting is not comprehension |
+| `listening.slow` | dialogue-line accuracy | authored corpus, single lines |
+| `listening.dialogue` | 10 questions on a 220-second two-voice conversation | scripted, clean audio, no crosstalk |
+| `listening.news` | 6 questions on a two-minute bulletin | synthesised voice, authored script |
+| `script.char-100` / `600` | character-pinyin items | recognition only |
+| `script.char-1800` | 20 characters + 10 glosses on a 150-character item | one text, sampled |
+| `script.char-3500` | 34 tail characters + 8 glosses on a 409-character page | pinyin, not meaning, for the characters |
+| `lexicon.*` | guessing-corrected estimate with a confidence interval | an estimate, with the interval shown |
+| `reading.sentences` | timed reading accuracy | 90% of the questions asked |
+| `reading.news` | 10 facts from a 400-character report | a summary was not written |
+| `grammar.core` | band 1–2 sentence-ordering items | arranging given pieces |
+| `grammar.aspect` | 了/过/着 items | recognition, not free production |
+| `grammar.bei` / `complements` | transformation items, fail-only | production of the structure |
+| `grammar.formal` | 10 classical patterns annotated in a modern essay | writing classical prose |
+| `writing.type` | dictation alignment | handwriting, stroke order |
+| `speaking.survival` | intelligibility-drill records | nothing beyond the drills' own lines |
 
 Two rules keep those numbers honest. Items are counted, not attempts: the same
 cloze answered five times is one item, so a milestone cannot be cleared by
@@ -157,9 +175,12 @@ states what it did not test — "recognition, not free production", "arranging
 given pieces" — rather than implying the milestone's full evidence text.
 
 A near miss writes nothing; a threshold is not evidence until it is decisive. The
-other thirty-eight milestones are the learner's own report, labelled as such,
-because a fabricated number would make the graph look alive while making its
-verdicts worthless.
+other seventeen are self-reported: handwriting and cursive (`script.write-300`,
+`script.cursive`), the long-form and literary reading milestones, unscripted and
+accented listening, the four speaking milestones that need a recorded voice, three
+of the four writing milestones, and the culture milestones from chengyu onwards. A
+fail-only rule could detect their absence, and for most of them nothing short of a
+human marker could confirm their presence.
 
 ## 6. What is modelled vs measured
 
