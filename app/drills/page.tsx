@@ -100,6 +100,25 @@ export default function DrillsPage() {
         </section>
 
         <section className="rounded-xl border p-5 dark:border-slate-800">
+          <h2 className="text-base font-semibold">Say it</h2>
+          <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
+            Read a line aloud and let the browser transcribe you. It tests intelligibility, not
+            tone accuracy, and says so — a recogniser that turns your sentence into the right
+            characters is roughly what a patient listener does.
+          </p>
+          <p className="mt-3 text-xs text-gray-500 dark:text-gray-400">
+            Chromium browsers only; the audio goes to the browser vendor to be transcribed.
+          </p>
+          <Link
+            href="/drills/speaking"
+            className="mt-4 inline-flex items-center gap-1 rounded-lg bg-blue-600 px-3 py-1.5 text-sm font-medium text-white transition-colors hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+          >
+            Start speaking drills
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
+        </section>
+
+        <section className="rounded-xl border p-5 dark:border-slate-800">
           <h2 className="text-base font-semibold">Dictation</h2>
           <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
             Hear a line, write it in characters, and find out which of two things went wrong:
