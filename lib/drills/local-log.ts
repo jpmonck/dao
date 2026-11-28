@@ -79,6 +79,14 @@ export interface PracticeAttempt {
    * would make a pass depend on which laptop the learner sat at.
    */
   audio?: AudioSource;
+  /**
+   * For tone trials: the voice that spoke the clip (a talker id).
+   *
+   * `sound.tones-talkers` requires six unfamiliar voices, so a pass on one voice
+   * over and over is not the same claim. Without the id the log can report 24
+   * trials and leave the number of voices asserted rather than counted.
+   */
+  talker?: string;
 }
 
 function isKind(value: unknown): value is PracticeKind {
@@ -152,6 +160,9 @@ function parseAttempt(value: unknown): PracticeAttempt | null {
   if (exerciseId) attempt.exerciseId = exerciseId;
   if (isMode(record.mode)) attempt.mode = record.mode;
   if (isAudioSource(record.audio)) attempt.audio = record.audio;
+  if (typeof record.talker === "string" && record.talker.length > 0 && record.talker.length <= 40) {
+    attempt.talker = record.talker;
+  }
 
   const characters = wholeCount(record.characters, 1, 200);
   const charactersCorrect = wholeCount(record.charactersCorrect, 0, 200);

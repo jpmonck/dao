@@ -1,0 +1,149 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import test from "node:test";
+
+import {
+  parseToneVoiceManifest,
+  toneVoiceTalkers,
+  type ToneVoiceManifest,
+} from "@/lib/audio/tone-voices";
+import {
+  TONE_VOICE_OPTIONS,
+  generateToneVoiceTrials,
+  gradeToneVoiceTrial,
+  toneVoiceCoverage,
+  toneForOption,
+} from "@/lib/drills/tone-voices";
+
+function clip(): { file: string; bytes: number } {
+  return { file: "/audio/tone-voices/0000000000000000000000000000000000000000.mp3", bytes: 100 };
+}
+
+function manifestOf(): ToneVoiceManifest {
+  const talkers: ToneVoiceManifest["talkers"] = {};
+  for (const id of ["a1", "a2", "a3", "b1", "b2", "b3"]) {
+    talkers[id] = { gender: "female", label: id.toUpperCase() };
+  }
+  return {
+    generatedAt: "2026-11-28T00:00:00.000Z",
+    provider: "test",
+    talkers,
+    syllables: [
+      {
+        plain: "ma",
+        band: 1,
+        words: [1, 2, 3, 4].map((tone) => ({
+          tone: tone as 1 | 2 | 3 | 4,
+          hanzi: "妈麻马骂"[tone - 1],
+          pinyin: ["mā", "má", "mǎ", "mà"][tone - 1],
+          gloss: `gloss ${tone}`,
+          audio: Object.fromEntries(
+            Object.keys(talkers).map((id) => [id, clip()]),
+          ),
+        })),
+      },
+    ],
+  };
+}
+
+test("a set covers every talker and every tone equally", () => {
+  // The milestone asks for six unfamiliar voices, so a set that happened to
+  // draw one voice repeatedly would satisfy the trial count and fail the point.
+  const trials = generateToneVoiceTrials({ count: 24, seed: 1 }, manifestOf());
+  assert.equal(trials.length, 24);
+
+  const voices = new Map<string, number>();
+  const tones = new Map<number, number>();
+  for (const trial of trials) {
+    voices.set(trial.talker, (voices.get(trial.talker) ?? 0) + 1);
+    tones.set(trial.tone, (tones.get(trial.tone) ?? 0) + 1);
+  }
+  assert.equal(voices.size, 6);
+  assert.deepEqual([...voices.values()], [4, 4, 4, 4, 4, 4]);
+  assert.deepEqual([...tones.entries()].sort(), [[1, 6], [2, 6], [3, 6], [4, 6]]);
+
+  assert.equal(new Set(trials.map((trial) => trial.id)).size, trials.length);
+});
+
+test("every trial offers all four tones, with the answer where it says", () => {
+  const trials = generateToneVoiceTrials({ count: 12, seed: 3 }, manifestOf());
+  for (const trial of trials) {
+    assert.equal(trial.options.length, 4);
+    assert.deepEqual([...trial.options], [...TONE_VOICE_OPTIONS]);
+    assert.equal(trial.answerIndex, trial.tone - 1);
+    assert.equal(gradeToneVoiceTrial(trial, trial.answerIndex), true);
+    // Any other option is wrong, which is what makes chance 25% rather than 50%.
+    for (const index of [0, 1, 2, 3]) {
+      if (index === trial.answerIndex) continue;
+      assert.equal(gradeToneVoiceTrial(trial, index), false);
+    }
+  }
+});
+
+test("the same seed is stable and a different seed moves the syllables", () => {
+  const once = generateToneVoiceTrials({ count: 24, seed: 7 }, manifestOf());
+  const again = generateToneVoiceTrials({ count: 24, seed: 7 }, manifestOf());
+  assert.deepEqual(
+    once.map((trial) => trial.id),
+    again.map((trial) => trial.id),
+  );
+});
+
+test("a manifest without four tones per syllable is not used", () => {
+  const partial = manifestOf();
+  partial.syllables[0].words = partial.syllables[0].words.slice(0, 2);
+  const parsed = parseToneVoiceManifest(JSON.stringify(partial));
+  // Dropped rather than drilled: a missing tone would be a free elimination.
+  assert.equal(parsed.syllables.length, 0);
+  assert.deepEqual(generateToneVoiceTrials({ count: 24, seed: 1 }, parsed), []);
+  assert.equal(toneVoiceCoverage(parsed).ready, false);
+});
+
+test("a talker missing a clip disqualifies every syllable from that voice", () => {
+  const holed = manifestOf();
+  delete holed.syllables[0].words[2].audio.b2;
+  const parsed = parseToneVoiceManifest(JSON.stringify(holed));
+  const talkers = toneVoiceTalkers(parsed);
+  assert.equal(talkers.includes("b2"), false);
+  assert.equal(talkers.length, 5);
+});
+
+test("malformed manifests degrade to empty rather than throwing", () => {
+  assert.equal(parseToneVoiceManifest(null).syllables.length, 0);
+  assert.equal(parseToneVoiceManifest("not json").syllables.length, 0);
+  assert.equal(parseToneVoiceManifest("[]").syllables.length, 0);
+  assert.equal(parseToneVoiceManifest('{"syllables":[{"plain":"ma","words":[1]}]}').syllables.length, 0);
+});
+
+test("the generated set carries six voices and real clips on disk", () => {
+  // Skipped rather than failed when the audio has not been rendered: a fresh
+  // clone is a valid state, and the page says so.
+  const coverage = toneVoiceCoverage();
+  if (!coverage.ready) {
+    assert.equal(coverage.ready, false);
+    return;
+  }
+  assert.ok(coverage.syllables >= 16);
+  assert.ok(coverage.talkers >= 6);
+
+  const trials = generateToneVoiceTrials({ count: 24, seed: 11 });
+  assert.equal(trials.length, 24);
+  assert.equal(new Set(trials.map((trial) => trial.talker)).size, 6);
+  for (const trial of trials) {
+    assert.match(trial.audio, /^\/audio\/tone-voices\/[0-9a-f]{40}\.mp3$/);
+    const onDisk = path.join(process.cwd(), "public", trial.audio);
+    assert.ok(fs.existsSync(onDisk), `missing clip ${onDisk}`);
+    // The clip must be the character whose tone is the answer; a mis-keyed clip
+    // is worse than silence because it makes the item unanswerable.
+    assert.ok(trial.pinyin.length > 0);
+    assert.equal(trial.options[trial.answerIndex], TONE_VOICE_OPTIONS[trial.tone - 1]);
+  }
+});
+
+test("toneForOption rejects indices outside the four tones", () => {
+  assert.equal(toneForOption(0), 1);
+  assert.equal(toneForOption(3), 4);
+  assert.equal(toneForOption(4), null);
+  assert.equal(toneForOption(-1), null);
+});

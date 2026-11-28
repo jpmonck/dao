@@ -41,6 +41,7 @@ const MAX_RECORDS = 500;
 
 export type EvidenceSource =
   | "tone-drill"
+  | "tone-voices-drill"
   | "listening-drill"
   | "grammar-drill"
   | "dictation-drill"
@@ -66,6 +67,7 @@ export interface EvidenceRecord {
 
 const SOURCES: readonly EvidenceSource[] = [
   "tone-drill",
+  "tone-voices-drill",
   "listening-drill",
   "grammar-drill",
   "dictation-drill",
@@ -252,6 +254,24 @@ interface Threshold {
 }
 
 const TONE_ISOLATED: Threshold = { pass: 0.8, fail: 0.55, minAttempts: 30 };
+
+/**
+ * sound.tones-talkers asks for 80%+ on *4-option* tone identification across at
+ * least six unfamiliar talkers. Both halves are checked.
+ *
+ * Four options puts chance at 25%, so 80% is a long way from guessing, and 45%
+ * is close enough to it to call the contrast unheard. The talker count is a
+ * separate gate: 24 perfect trials on one voice is a different claim from 24
+ * across six, and only the log can tell them apart.
+ *
+ * Twenty-four trials is the whole screen, not proof — it is four tones x six
+ * voices, which is the smallest set that can show every voice more than once.
+ */
+const TONES_TALKERS_POINT = "tones.talkers";
+const TONES_TALKERS_PASS = 0.8;
+const TONES_TALKERS_FAIL = 0.45;
+const TONES_TALKERS_ITEMS = 24;
+const TONES_TALKERS_VOICES = 6;
 const LISTENING_SLOW: Threshold = { pass: 0.8, fail: 0.55, minAttempts: 20 };
 /** Grammar items are harder to guess than a two-way tone choice, so 20 items is enough. */
 const GRAMMAR_ITEMS = 20;
@@ -339,13 +359,13 @@ export const ASPECT_POINT_IDS = new Set([
 /**
  * Milestones the app can measure today, with the caveat stated in the record.
  *
- * Nine, deliberately, and in two kinds.
+ * Ten, deliberately, and in two kinds.
  *
- * Seven can be passed: tone accuracy, slow listening comprehension, the two
- * grammar points, typing from dictation, and the two halves of character
- * literacy. Each tests one half of what its milestone claims and says which
- * half — tone runs on one browser voice, so it is a proxy for the multi-talker
- * test the milestone actually asks for.
+ * Eight can be passed: four-option tone identification across six recorded
+ * voices, slow listening comprehension, the two grammar points, typing from
+ * dictation, and the two halves of character literacy — plus the single-voice
+ * tone proxy, which is kept separate and labelled as a proxy so it can never be
+ * read as the six-talker claim.
  *
  * Two can only be failed. lexicon.500 is passed on its recognition half, since
  * that is what its evidence line asks for; the higher lexicon milestones are
@@ -365,7 +385,51 @@ export function measureMilestones(
   const records: EvidenceRecord[] = [];
   const at = now.toISOString();
 
-  const tone = accuracy(attempts.filter((attempt) => attempt.kind === "tone"));
+  // --- sound.tones-talkers: four options, six voices ------------------------
+  //
+  // Kept apart from the single-voice milestone below by point id: those trials
+  // come from a two-option contrast in one browser voice, so counting them here
+  // would let a proxy pass a milestone that explicitly asks for six talkers.
+  const talkerTrials = attempts.filter(
+    (attempt) => attempt.kind === "tone" && attempt.point === TONES_TALKERS_POINT,
+  );
+  const voices = new Set(
+    talkerTrials
+      .map((attempt) => attempt.talker)
+      .filter((talker): talker is string => typeof talker === "string" && talker.length > 0),
+  );
+  if (talkerTrials.length >= TONES_TALKERS_ITEMS && voices.size >= TONES_TALKERS_VOICES) {
+    const trialRate = accuracy(talkerTrials);
+    const base = `${trialRate.correct} of ${trialRate.total} four-option tone trials across ${voices.size} recorded voices`;
+    if (trialRate.rate >= TONES_TALKERS_PASS) {
+      records.push({
+        milestoneId: "sound.tones-talkers",
+        status: "passed",
+        at,
+        source: "tone-voices-drill",
+        measurement: `${base} (${percent(trialRate.rate)}%). One screening set; chance on four options is 25%.`,
+      });
+    } else if (trialRate.rate < TONES_TALKERS_FAIL) {
+      records.push({
+        milestoneId: "sound.tones-talkers",
+        status: "failed",
+        at,
+        source: "tone-voices-drill",
+        measurement: `${base} (${percent(trialRate.rate)}%). That is close to the 25% floor of a four-option guess, so the tones are not being heard across voices yet.`,
+      });
+    }
+  }
+
+  // --- sound.tones-isolated: one voice, two options -------------------------
+  //
+  // The single-voice proxy. Trials from the multi-talker drill are excluded so
+  // that this record keeps meaning what it says.
+  const tone = accuracy(
+    attempts.filter(
+      (attempt) =>
+        attempt.kind === "tone" && attempt.point !== TONES_TALKERS_POINT,
+    ),
+  );
   if (tone.total >= TONE_ISOLATED.minAttempts) {
     if (tone.rate >= TONE_ISOLATED.pass) {
       records.push({

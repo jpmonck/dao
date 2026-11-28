@@ -149,7 +149,7 @@ frontier. 21 new tests cover parsing, regression-after-pass, unknown ids, quota
 failure, the measured thresholds, and the loop closing (a pass moves the plan on;
 a failure produces a repair).
 
-**Extended 2026-11-28: four milestones are now measured, not two.**
+**Extended 2026-11-28: ten milestones are now measured, not two.**
 `sound.tones-isolated` (single-voice proxy, labelled) and `listening.slow` come
 from accuracy. Two more came from the grammar drill once it started recording
 *which* point and *which* item an answer came from: `grammar.aspect` (the eight
@@ -164,7 +164,29 @@ production", "arranging given pieces". A test asserts the eight aspect ids still
 carry the category 动作的态 in the content pack, so a rebuild that renumbers them
 fails loudly instead of measuring the wrong structures.
 
-The other thirty-eight milestones are self-reported until a purpose-built check
+**Extended again, 2026-11-28: five more, and three of them can only fail.**
+`sound.tones-talkers` is the real four-option test — one syllable, all four tones
+on offer, six recorded voices rotating so a 24-trial set shows each voice four
+times. Chance is 25%, so 80% means something and 45% means the contrast is
+unheard; a pass also requires six *distinct* voices in the log, because 24
+perfect answers from one talker is a different claim. The single-voice
+`sound.tones-isolated` stays, excluded from these trials by point id and still
+labelled a proxy.
+
+The vocabulary size test measures `lexicon.500` on its stated recognition half
+and can only *rule out* 1,500, 4,000 and 9,000: the estimator corrects for a 25%
+guessing floor and widens with an Agresti–Coull interval, and a milestone is
+never confirmed by an upper bound that cannot reach it. `lexicon.20000` is
+refused outright — the frequency corpus ranks 10,101 words, so the test would be
+inventing the top half of its own range.
+
+`grammar.bei` and `speaking.survival` can only fail. Choosing among four
+renderings of a 把/被 sentence is not converting one, and reading lines to a
+recogniser is not an eight-minute roleplay — but near-chance choices on fifteen
+items, or half of twelve distinct lines coming back as the wrong sentence, is a
+real falsification.
+
+The other thirty-three milestones are self-reported until a purpose-built check
 exists. That is deliberate: inventing a number for "can hold an argument" would
 make the graph look alive while teaching the learner that its verdicts mean
 nothing.
@@ -198,6 +220,20 @@ the subset each lesson needs. A missing manifest stays a valid state.
 Verified end to end with one synthetic clip: the loader attached 1 of 25 keys,
 `/hsk/unit/hsk1-u001` carried the `/audio/zh/…mp3` URL, and the file served 200.
 The artifact was then removed; `public/audio` is still 0 bytes.
+
+**Shipped 2026-11-28: 1,530 clips, $0.27.** Every turn of every authored
+dialogue is rendered in the voice of its speaker — 175 dialogues, 1,151 turns,
+1,146 unique MP3s across 12 zh-CN neural voices, deduplicated by (text, voice).
+The listening drill now resolves the clip for each item and plays it; browser
+synthesis survives only as a named fallback, and the attempt logs which of the
+two it used. Evidence counts recorded attempts once there are twenty of them and
+says plainly when it had to borrow synthesised ones, because a pass on the
+operating system's voice is not a pass on the course's recordings.
+
+The tone set is 384 clips ($0.006): sixteen syllables whose four tones are all
+taught, each in all four tones, every one in six voices. Four tones per syllable
+is what keeps the four options equally likely — a corpus that never speaks one
+of them would let a learner eliminate it without listening.
 
 **Generated 2026-11-28 with Azure.** Bands 1–3 are complete and committed:
 1,684 clips, 22 MB, 100% key coverage on all 60 lessons

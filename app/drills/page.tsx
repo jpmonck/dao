@@ -5,6 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { exampleCoverage } from "@/lib/drills/grammar";
 import { WeaknessSummary } from "@/components/drills/WeaknessSummary";
 import { listeningCoverage } from "@/lib/drills/listening";
+import { toneVoiceCoverage } from "@/lib/drills/tone-voices";
 import { dictationCoverage } from "@/lib/drills/dictation";
 import { decomposeCoverage, readCoverage } from "@/lib/drills/script";
 import { vocabCorpusSize, vocabCoverage } from "@/lib/drills/vocab";
@@ -31,6 +32,7 @@ function bandLabel(band: number) {
 export default function DrillsPage() {
   const tone = getMinimalPairStats(buildMinimalPairIndex());
   const grammar = BANDS.map((band) => exampleCoverage(band));
+  const toneVoices = toneVoiceCoverage();
   const grammarTotal = grammar.reduce((total, coverage) => total + coverage.usableExamples, 0);
   const listening = BANDS.map((band) => listeningCoverage(band));
   const listeningLines = listening.reduce((total, coverage) => total + coverage.lines, 0);
@@ -77,6 +79,27 @@ export default function DrillsPage() {
             className="mt-4 inline-flex items-center gap-1 rounded-lg bg-blue-600 px-3 py-1.5 text-sm font-medium text-white transition-colors hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
           >
             Start tone drills
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
+        </section>
+
+        <section className="rounded-xl border p-5 dark:border-slate-800">
+          <h2 className="text-base font-semibold">Tones across voices</h2>
+          <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
+            One syllable, four tones on offer, six recorded voices you have not met.
+            The milestone asks for 80% on exactly this; the tone-pair drill cannot
+            stand in for it, because two options leave a coin toss looking like skill.
+          </p>
+          <p className="mt-3 text-xs text-gray-500 dark:text-gray-400">
+            {toneVoices.ready
+              ? `${toneVoices.syllables} syllables x 4 tones across ${toneVoices.talkers} recorded voices.`
+              : "The recorded tone clips are not in this build."}
+          </p>
+          <Link
+            href="/drills/tones"
+            className="mt-4 inline-flex items-center gap-1 rounded-lg bg-blue-600 px-3 py-1.5 text-sm font-medium text-white transition-colors hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+          >
+            Start tone talkers
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </Link>
         </section>

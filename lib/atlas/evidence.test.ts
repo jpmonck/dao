@@ -243,6 +243,53 @@ describe("measured signals", () => {
     assert.equal(listening!.source, "listening-drill");
   });
 
+  it("passes six-talker tone identification only on four-option trials", () => {
+    // 24 trials = four tones x six recorded voices, at 21/24 (87.5%).
+    const attempts = Array.from({ length: 24 }, (_, index) => ({
+      ...attempt("tone", index < 21),
+      point: "tones.talkers",
+      talker: `voice-${index % 6}`,
+      tones: [(index % 4) + 1],
+    }));
+    const records = measureMilestones(attempts);
+    const talkers = records.find((entry) => entry.milestoneId === "sound.tones-talkers");
+    assert.ok(talkers, "expected sound.tones-talkers to be measured");
+    assert.equal(talkers!.status, "passed");
+    assert.equal(talkers!.source, "tone-voices-drill");
+    assert.match(talkers!.measurement, /6 recorded voices/);
+
+    // The single-voice milestone must not be fed by these trials: they are a
+    // different test, with a different guessing floor.
+    const isolated = records.find((entry) => entry.milestoneId === "sound.tones-isolated");
+    assert.equal(isolated, undefined);
+  });
+
+  it("will not pass six talkers on one voice repeated", () => {
+    const attempts = Array.from({ length: 24 }, () => ({
+      ...attempt("tone", true),
+      point: "tones.talkers",
+      talker: "voice-1",
+    }));
+    const records = measureMilestones(attempts);
+    assert.equal(
+      records.find((entry) => entry.milestoneId === "sound.tones-talkers"),
+      undefined,
+    );
+  });
+
+  it("fails six-talker tone identification near the four-option floor", () => {
+    const attempts = Array.from({ length: 24 }, (_, index) => ({
+      ...attempt("tone", index < 8),
+      point: "tones.talkers",
+      talker: `voice-${index % 6}`,
+    }));
+    const records = measureMilestones(attempts);
+    const talkers = records.find((entry) => entry.milestoneId === "sound.tones-talkers");
+    assert.ok(talkers);
+    assert.equal(talkers!.status, "failed");
+    assert.match(talkers!.measurement, /25%/);
+  });
+
   it("measures listening on recorded dialogue, not on the browser's voice", () => {
     // A synthesised clip is whatever Mandarin voice the operating system ships,
     // so the same learner can pass on one laptop and fail on another. Once
