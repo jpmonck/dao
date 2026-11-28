@@ -142,7 +142,7 @@ of the planner follow from that — passed milestones leave the remaining path,
 failed ones drive the repair block, dependants unlock only when their
 prerequisites are passed, and `/progress` reports tier position.
 
-Twenty-five of the forty-two milestones are measured today. The rest are the
+Twenty-six of the forty-two milestones are measured today. The rest are the
 learner's own report, labelled as such, because a fabricated number would make the
 graph look alive while making its verdicts worthless.
 
@@ -167,6 +167,7 @@ graph look alive while making its verdicts worthless.
 | `grammar.formal` | 10 classical patterns annotated in a modern essay | writing classical prose |
 | `writing.type` | dictation alignment | handwriting, stroke order |
 | `speaking.survival` | intelligibility-drill records | nothing beyond the drills' own lines |
+| `culture.chengyu-50` | fifty idioms placed in their sentences, fail-only | use, and where each idiom came from |
 
 Two rules keep those numbers honest. Items are counted, not attempts: the same
 cloze answered five times is one item, so a milestone cannot be cleared by

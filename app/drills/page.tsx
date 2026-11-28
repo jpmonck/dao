@@ -293,6 +293,27 @@ export default function DrillsPage() {
         </section>
 
         <section className="rounded-xl border p-5 dark:border-slate-800">
+          <h2 className="text-base font-semibold">Fifty idioms</h2>
+          <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
+            Fifty four-character idioms, each taken out of the sentence that needs it, with three more
+            idioms from the same meaning neighbourhood offered in its place. Answering shows the gloss
+            and the whole sentence.
+          </p>
+          <p className="mt-3 text-xs text-gray-500 dark:text-gray-400">
+            Milestone culture.chengyu-50: fail-only. Twenty or fewer of fifty is at chance and is
+            recorded as a failure; anything better writes nothing, because recognising an idiom is not
+            using it and the milestone is about use.
+          </p>
+          <Link
+            href="/drills/idioms"
+            className="mt-4 inline-flex items-center gap-1 rounded-lg bg-blue-600 px-3 py-1.5 text-sm font-medium text-white transition-colors hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+          >
+            Open the bank
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
+        </section>
+
+        <section className="rounded-xl border p-5 dark:border-slate-800">
           <h2 className="text-base font-semibold">A page of prose</h2>
           <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
             Half a page of literary Chinese with no glossary, then 34 characters from its rare end

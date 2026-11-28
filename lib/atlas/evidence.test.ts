@@ -867,6 +867,55 @@ describe("classical register evidence", () => {
   });
 });
 
+function idiomRun(correct: number, answered = 50): PracticeAttempt[] {
+  return Array.from({ length: answered }, (_, index) => ({
+    at: "2026-11-29T10:00:00.000Z",
+    kind: "reading" as const,
+    band: 2,
+    correct: index < correct,
+    point: "chengyu.recognise",
+    exerciseId: `cy-${String(index + 1).padStart(2, "0")}.1`,
+  }));
+}
+
+const idiomEvidence = (log: PracticeAttempt[]) =>
+  measureMilestones(log).filter((entry) => entry.milestoneId === "culture.chengyu-50");
+
+describe("chengyu bank evidence", () => {
+  it("fails at twenty of fifty, which is what guessing gives", () => {
+    const found = idiomEvidence(idiomRun(20))[0];
+    assert.ok(found, "expected culture.chengyu-50 evidence");
+    assert.equal(found!.status, "failed");
+    assert.match(found!.measurement, /20 of 50 four-character idioms/);
+    assert.match(found!.measurement, /guessing four options would produce/);
+    assert.match(found!.measurement, /was not tested and is not claimed/);
+  });
+
+  it("never passes, however many are placed", () => {
+    // A perfect sitting is not evidence that the idioms can be used, so it writes
+    // nothing at all: banking it as a pass would be the fabrication this rule exists
+    // to avoid.
+    assert.deepEqual(idiomEvidence(idiomRun(50)), []);
+    assert.deepEqual(idiomEvidence(idiomRun(21)), []);
+  });
+
+  it("counts distinct items, not attempts", () => {
+    // Ten items answered five times each: fifty rows, but ten items, and the rule
+    // only judges a sitting of fifty. Counting rows would fail a learner who did not
+    // sit the bank at all.
+    const repeated = idiomRun(0, 10).flatMap((row) => [row, row, row, row, row]);
+    assert.deepEqual(idiomEvidence(repeated), []);
+  });
+
+  it("keeps the first answer to an item, so a retry cannot lift a failure", () => {
+    // Fifty items all wrong, then fifty right on a second pass: the first answers
+    // are the sitting, and they are at chance.
+    const first = idiomRun(0);
+    const retry = first.map((row) => ({ ...row, correct: true }));
+    assert.equal(idiomEvidence([...first, ...retry])[0]?.status, "failed");
+  });
+});
+
 function fastRun(id: string, offsets: number[]): PracticeAttempt[] {
   const truth = [20, 20, 18, 19, 18, 18];
   return truth.map((syllables, index) => ({

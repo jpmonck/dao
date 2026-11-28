@@ -140,13 +140,22 @@ function isAudioSource(value: unknown): value is AudioSource {
 }
 
 /** Ids and point ids are short and printable; anything else is dropped. */
+/**
+ * Whether an id survives the round trip through storage. Exported because a drill
+ * that invents an id containing, say, `#` has it silently dropped on the way in and
+ * then measures nothing — a mistake that looks like a working drill and an empty
+ * evidence file.
+ */
+export function isStorableId(value: string): boolean {
+  return value.length > 0 && value.length <= 48 && /^[\p{L}\p{N}.:_-]+$/u.test(value);
+}
+
 function shortId(value: unknown): string | null {
   if (typeof value !== "string") return null;
-  if (value.length === 0 || value.length > 48) return null;
   // `\p{L}` rather than `\w` so a hanzi can be an exercise id: the character
   // drills key every answer by the character itself, which is what makes
   // "distinct characters tested" countable without a second table.
-  return /^[\p{L}\p{N}.:_-]+$/u.test(value) ? value : null;
+  return isStorableId(value) ? value : null;
 }
 
 /** A small non-negative integer, or null when the value is not one. */

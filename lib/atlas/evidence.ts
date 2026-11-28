@@ -34,6 +34,11 @@ import {
   ESSAY_QUESTIONS,
 } from "@/lib/reading/essays-shared";
 import {
+  IDIOM_FAIL,
+  IDIOM_ITEMS,
+  IDIOM_POINT,
+} from "@/lib/culture/idioms-shared";
+import {
   FAST_FAIL_RATIO,
   FAST_PASS_RATIO,
   FAST_POINT,
@@ -1020,6 +1025,33 @@ export function measureMilestones(
           at,
           source: "reading-drill",
           measurement: `${correct} of ${ESSAY_QUESTIONS} classical constructions in a modern essay (${essayId}) annotated correctly. The wrong options were the modern readings — 未尝 as 'never', 但 as 'but', 至于 as 'up to' — so this is the milestone's own failure: the formal patterns were read as modern characters.`,
+        });
+      }
+    }
+  }
+
+  // --- culture.chengyu-50: fifty idioms placed in their sentences -----------
+  {
+    // Fail-only, and deliberately so. Placing an idiom in a gap shows it was
+    // recognised; the milestone is about using it and knowing where it came from,
+    // neither of which a browser can see. So the only record this can produce is a
+    // failure, and a good sitting leaves the milestone exactly where it was.
+    const idioms = new Map<string, boolean>();
+    for (const attempt of attempts) {
+      if (attempt.kind !== "reading" || attempt.point !== IDIOM_POINT) continue;
+      const exerciseId = attempt.exerciseId;
+      if (!exerciseId) continue;
+      if (!idioms.has(exerciseId)) idioms.set(exerciseId, attempt.correct);
+    }
+    if (idioms.size >= IDIOM_ITEMS) {
+      const correct = [...idioms.values()].filter(Boolean).length;
+      if (correct <= IDIOM_FAIL) {
+        records.push({
+          milestoneId: "culture.chengyu-50",
+          status: "failed",
+          at,
+          source: "reading-drill",
+          measurement: `${correct} of ${IDIOM_ITEMS} four-character idioms placed in their sentences, at or below the ${IDIOM_FAIL} that guessing four options would produce. Every wrong option was a real idiom from the same meaning neighbourhood, so this is not a trick missed: the idioms were not recognised. Using them, and telling where they come from, was not tested and is not claimed.`,
         });
       }
     }
