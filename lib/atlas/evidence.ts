@@ -28,6 +28,7 @@ import {
   CHAR_DECOMPOSE_POINT,
   CHAR_READ_POINT,
   pointAccuracy,
+  distinctProgress,
   vocabEstimate,
   VOCAB_FAIL,
   VOCAB_PASS,
@@ -45,6 +46,7 @@ export type EvidenceSource =
   | "dictation-drill"
   | "character-drill"
   | "vocabulary-drill"
+  | "speaking-drill"
   | "review"
   | "lesson"
   | "tutor"
@@ -69,6 +71,7 @@ const SOURCES: readonly EvidenceSource[] = [
   "dictation-drill",
   "character-drill",
   "vocabulary-drill",
+  "speaking-drill",
   "review",
   "lesson",
   "tutor",
@@ -270,6 +273,19 @@ const CHAR_READ_FAIL = 0.6;
 /** Two four-option questions on a decomposition, so chance is nearer 25%. */
 const CHAR_DECOMPOSE_FAIL = 0.5;
 
+/**
+ * speaking.survival asks for an eight-minute roleplay with a stranger.
+ *
+ * The drill reads authored lines aloud and asks the browser's recogniser to
+ * transcribe them. That is not a conversation, so it can never pass this
+ * milestone — but twelve distinct lines, half of them coming back as the wrong
+ * sentence, is a real falsification: a stranger will not follow you, and the
+ * milestone is out of reach whatever else is true.
+ */
+const SPEAKING_POINT = "intelligibility";
+const SPEAKING_LINES = 12;
+const SPEAKING_FAIL = 0.5;
+
 function accuracy(attempts: ReadonlyArray<PracticeAttempt>): {
   correct: number;
   total: number;
@@ -308,12 +324,20 @@ export const ASPECT_POINT_IDS = new Set([
 /**
  * Milestones the app can measure today, with the caveat stated in the record.
  *
- * Seven, deliberately. Tone accuracy is a genuine measurement, but it runs on
- * one browser voice, so it is a proxy for the multi-talker test the milestone
- * actually asks for. Listening comprehension over the authored dialogue corpus
- * is a real measurement of slow, scripted audio. The two grammar milestones and
- * the three character milestones each test one half of what they claim, and say
- * which half.
+ * Nine, deliberately, and in two kinds.
+ *
+ * Seven can be passed: tone accuracy, slow listening comprehension, the two
+ * grammar points, typing from dictation, and the two halves of character
+ * literacy. Each tests one half of what its milestone claims and says which
+ * half — tone runs on one browser voice, so it is a proxy for the multi-talker
+ * test the milestone actually asks for.
+ *
+ * Two can only be failed. lexicon.500 is passed on its recognition half, since
+ * that is what its evidence line asks for; the higher lexicon milestones are
+ * ruled out when the estimate cannot reach the count, and never confirmed.
+ * speaking.survival is the same shape: reading lines aloud to a recogniser
+ * cannot show you can hold an eight-minute roleplay, but half the lines coming
+ * back as the wrong sentence does show you cannot yet.
  *
  * Everything else stays manual. Inventing a number for "can hold an argument" or
  * "can read a novel" would make the graph look alive while teaching the learner
@@ -577,6 +601,26 @@ export function measureMilestones(
       )}, which puts the estimate at about ${Math.round(estimate.known)} words (${Math.round(
         estimate.low,
       )}–${Math.round(estimate.high)}, 95%). That cannot reach ${level.toLocaleString("en")}, so the milestone is out of reach whatever else is true. Recognition is what was measured; the milestone's own bar is not a word count.`,
+    });
+  }
+
+  // --- speaking.survival: ruled out by unintelligible read-aloud --------------
+  //
+  // Never passed. The milestone's bar is an unscripted eight-minute roleplay,
+  // and reading a line aloud to a recogniser is not that; a pass here would be
+  // a claim about conversational ability that nothing measured. A failure is
+  // different: if half the lines a learner reads cannot even be transcribed,
+  // then being understood by a stranger is not available yet.
+  const spoken = distinctProgress(attempts, "speaking", SPEAKING_POINT, SPEAKING_LINES);
+  if (spoken.items >= SPEAKING_LINES && spoken.rate < SPEAKING_FAIL) {
+    records.push({
+      milestoneId: "speaking.survival",
+      status: "failed",
+      at,
+      source: "speaking-drill",
+      measurement: `${spoken.correct} of ${spoken.items} distinct lines read aloud were transcribed back as the right characters (${percent(
+        spoken.rate,
+      )}%). Half the line failing to land means a stranger will not follow, so an eight-minute unscripted exchange is out of reach for now. This measures read-aloud intelligibility, not spontaneous speech, and a silent attempt counts as unintelligible here — which understates you if the microphone was the problem.`,
     });
   }
 

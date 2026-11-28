@@ -622,3 +622,64 @@ describe("vocabulary size as milestone evidence", () => {
     assert.equal(ids.filter((id) => id.startsWith("lexicon.20000")).length, 0);
   });
 });
+
+/** Distinct speaking lines, `right` of them landed. */
+function speakingRun(total: number, right: number): PracticeAttempt[] {
+  return Array.from({ length: total }, (_, index) => ({
+    at: "2026-11-28T09:00:00.000Z",
+    kind: "speaking" as const,
+    band: 1,
+    correct: index < right,
+    point: "intelligibility",
+    exerciseId: `line-${index}`,
+  }));
+}
+
+describe("speaking evidence", () => {
+  it("never passes the survival milestone from read-aloud practice", () => {
+    const ids = measureMilestones(speakingRun(30, 30)).filter((entry) =>
+      entry.milestoneId.startsWith("speaking."),
+    );
+    assert.deepEqual(
+      ids.map((entry) => `${entry.milestoneId}:${entry.status}`),
+      [],
+      "reading lines aloud is not an eight-minute roleplay",
+    );
+  });
+
+  it("rules survival out when half the lines cannot be transcribed", () => {
+    const found = measureMilestones(speakingRun(12, 4)).find(
+      (entry) => entry.milestoneId === "speaking.survival",
+    );
+    assert.ok(found, "expected speaking.survival evidence");
+    assert.equal(found!.status, "failed");
+    assert.equal(found!.source, "speaking-drill");
+    assert.match(found!.measurement, /4 of 12 distinct lines/);
+    assert.match(found!.measurement, /not spontaneous speech/i);
+    assert.match(found!.measurement, /silent attempt counts as unintelligible/i);
+  });
+
+  it("leaves a borderline reader unjudged rather than failed", () => {
+    assert.deepEqual(
+      measureMilestones(speakingRun(12, 8)).filter((entry) =>
+        entry.milestoneId.startsWith("speaking."),
+      ),
+      [],
+    );
+  });
+
+  it("counts a line once, so re-reading one sentence is not twelve", () => {
+    const repeated = Array.from({ length: 20 }, () => ({
+      at: "2026-11-28T09:00:00.000Z",
+      kind: "speaking" as const,
+      band: 1,
+      correct: false,
+      point: "intelligibility",
+      exerciseId: "same-line",
+    }));
+    assert.deepEqual(
+      measureMilestones(repeated).filter((entry) => entry.milestoneId.startsWith("speaking.")),
+      [],
+    );
+  });
+});

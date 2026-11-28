@@ -317,6 +317,44 @@ export const CHAR_READ_PASS = 0.9;
 export const CHAR_DECOMPOSE_ITEMS = 20;
 export const CHAR_DECOMPOSE_PASS = 0.9;
 
+export interface ItemProgress {
+  /** Distinct items answered. */
+  items: number;
+  correct: number;
+  rate: number;
+  /** Distinct items still needed before the milestone can be judged. */
+  missing: number;
+}
+
+/**
+ * Progress at one point, over distinct items, for any drill kind.
+ *
+ * Distinctness is what stops a milestone being cleared by repetition: the same
+ * line answered five times says nothing, and the newest answer replaces the
+ * older one so learning between sessions counts while grinding does not.
+ */
+export function distinctProgress(
+  log: ReadonlyArray<PracticeAttempt>,
+  kind: PracticeKind,
+  point: string,
+  required: number,
+): ItemProgress {
+  const answers = new Map<string, boolean>();
+  for (const attempt of log) {
+    if (attempt.kind !== kind || attempt.point !== point) continue;
+    if (!attempt.exerciseId) continue;
+    answers.set(attempt.exerciseId, attempt.correct);
+  }
+  const correct = [...answers.values()].filter(Boolean).length;
+  const items = answers.size;
+  return {
+    items,
+    correct,
+    rate: items > 0 ? correct / items : 0,
+    missing: Math.max(0, required - items),
+  };
+}
+
 export interface ScriptProgress {
   /** Distinct characters answered. Repeats collapse; the latest answer wins. */
   characters: number;
@@ -339,19 +377,12 @@ export function scriptProgress(
   point: string,
   required: number,
 ): ScriptProgress {
-  const answers = new Map<string, boolean>();
-  for (const attempt of log) {
-    if (attempt.kind !== "script" || attempt.point !== point) continue;
-    if (!attempt.exerciseId) continue;
-    answers.set(attempt.exerciseId, attempt.correct);
-  }
-  const correct = [...answers.values()].filter(Boolean).length;
-  const characters = answers.size;
+  const progress = distinctProgress(log, "script", point, required);
   return {
-    characters,
-    correct,
-    rate: characters > 0 ? correct / characters : 0,
-    missing: Math.max(0, required - characters),
+    characters: progress.items,
+    correct: progress.correct,
+    rate: progress.rate,
+    missing: progress.missing,
   };
 }
 
