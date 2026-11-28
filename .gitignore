@@ -6,7 +6,10 @@ node_modules
 # next.js
 .next
 out
-build
+# Root-only. A bare `build` also matched `lib/build/`, which silently kept two
+# test files out of git — and `tsx --test` exits 0 when a listed file is
+# missing, so CI stayed green while never running them.
+/build
 next-env.d.ts
 
 # env

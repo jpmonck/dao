@@ -6,7 +6,7 @@ import { BookOpen, Sparkles, Award, TrendingUp, Play, CheckCircle } from 'lucide
 import { createClient } from '@/lib/supabase/client';
 import { useLanguage } from '@/lib/i18n/language-context';
 import { TextWithPinyinUnderneath } from '@/components/i18n/TextWithPinyin';
-import { pinyin } from 'pinyin-pro';
+import { loadPinyinReader } from '@/lib/i18n/pinyin-reader';
 
 interface Radical {
   id: string;
@@ -27,6 +27,31 @@ interface RadicalDetailViewProps {
   radical: Radical | null;
   onStartPractice?: (mode: string) => void;
   userLevel: number;
+}
+
+/**
+ * A radical's reading, generated on demand. `pinyin` is usually present in the
+ * data; this fallback exists for the entries that lack it, so the dictionary is
+ * fetched only when one of those is opened.
+ */
+function useGeneratedPinyin(source: string): string {
+  const [reading, setReading] = useState('');
+
+  useEffect(() => {
+    if (!source || !/^[\u4e00-\u9fa5]+$/.test(source)) {
+      setReading('');
+      return;
+    }
+    let cancelled = false;
+    void loadPinyinReader().then((reader) => {
+      if (!cancelled && reader) setReading(reader(source));
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [source]);
+
+  return reading;
 }
 
 export function RadicalDetailView({ radical, onStartPractice, userLevel }: RadicalDetailViewProps) {
@@ -138,16 +163,8 @@ export function RadicalDetailView({ radical, onStartPractice, userLevel }: Radic
     );
   }
 
-  const radicalPinyin = radical.pinyin || (() => {
-    try {
-      if (!radical.radical || typeof radical.radical !== 'string') {
-        return '';
-      }
-      return pinyin(radical.radical, { toneType: 'symbol' });
-    } catch {
-      return '';
-    }
-  })();
+  const generatedPinyin = useGeneratedPinyin(radical.pinyin ? '' : radical.radical);
+  const radicalPinyin = radical.pinyin || generatedPinyin;
 
   const isUnlocked = userLevel >= radical.unlocked_at_level;
 

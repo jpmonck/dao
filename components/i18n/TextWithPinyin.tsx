@@ -1,8 +1,54 @@
 'use client';
 
 import type { ReactNode } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+
 import { useLanguage } from '@/lib/i18n/language-context';
-import { pinyin } from 'pinyin-pro';
+import { loadPinyinReader, type PinyinReader } from '@/lib/i18n/pinyin-reader';
+
+const HAN = /[\u4e00-\u9fa5]/;
+
+/**
+ * The dictionary is fetched only when the reading mode is on, and once per
+ * session: `loadPinyinReader` shares the module promise, so a page full of
+ * these spans triggers one download, not one per span.
+ */
+function useReader(enabled: boolean): PinyinReader | null {
+  const [reader, setReader] = useState<PinyinReader | null>(null);
+
+  useEffect(() => {
+    if (!enabled) return;
+    let cancelled = false;
+    void loadPinyinReader().then((loaded) => {
+      if (!cancelled && loaded) setReader(() => loaded);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [enabled]);
+
+  return reader;
+}
+
+interface Segment {
+  char: string;
+  isChinese: boolean;
+  pinyin?: string;
+}
+
+function split(text: string, reader: PinyinReader | null): Segment[] {
+  const segments: Segment[] = [];
+  for (const char of Array.from(text)) {
+    if (!char) continue;
+    if (!HAN.test(char)) {
+      segments.push({ char, isChinese: false });
+      continue;
+    }
+    const reading = reader ? reader(char) : '';
+    segments.push(reading ? { char, isChinese: true, pinyin: reading } : { char, isChinese: true });
+  }
+  return segments;
+}
 
 interface TextWithPinyinProps {
   children: ReactNode;
@@ -11,41 +57,17 @@ interface TextWithPinyinProps {
 
 export function TextWithPinyin({ children, className = '' }: TextWithPinyinProps) {
   const { language } = useLanguage();
+  const wantsPinyin = language === 'zh-pinyin' && typeof children === 'string';
+  const reader = useReader(wantsPinyin);
 
-  if (language !== 'zh-pinyin' || typeof children !== 'string') {
+  const segments = useMemo(
+    () => (wantsPinyin ? split(children as string, reader) : []),
+    [wantsPinyin, children, reader],
+  );
+
+  if (!wantsPinyin) {
     return <span className={className}>{children}</span>;
   }
-
-  // Split text into Chinese characters and other characters
-  const chars = Array.from(children);
-  const segments: Array<{ char: string; isChinese: boolean; pinyin?: string }> = [];
-
-  chars.forEach((char) => {
-    if (!char || typeof char !== 'string') {
-      segments.push({ char: String(char || ''), isChinese: false });
-      return;
-    }
-    const isChinese = /[\u4e00-\u9fa5]/.test(char);
-    if (isChinese) {
-      try {
-        // Use 'tone' type to get string result, not object
-        const pinyinResult = pinyin(char, { toneType: 'symbol' });
-        // Handle both string and object results
-        const pinyinText = typeof pinyinResult === 'string' 
-          ? pinyinResult 
-          : (pinyinResult as any)?.pinyin || (pinyinResult as any)?.result || '';
-        if (pinyinText) {
-          segments.push({ char, isChinese: true, pinyin: pinyinText });
-        } else {
-          segments.push({ char, isChinese: true });
-        }
-      } catch {
-        segments.push({ char, isChinese: true });
-      }
-    } else {
-      segments.push({ char, isChinese: false });
-    }
-  });
 
   return (
     <span className={`inline-block ${className}`}>
@@ -69,41 +91,17 @@ export function TextWithPinyin({ children, className = '' }: TextWithPinyinProps
 // Component for rendering text with pinyin underneath (furigana-style)
 export function TextWithPinyinUnderneath({ children, className = '' }: TextWithPinyinProps) {
   const { language } = useLanguage();
+  const wantsPinyin = language === 'zh-pinyin' && typeof children === 'string';
+  const reader = useReader(wantsPinyin);
 
-  if (language !== 'zh-pinyin' || typeof children !== 'string') {
+  const segments = useMemo(
+    () => (wantsPinyin ? split(children as string, reader) : []),
+    [wantsPinyin, children, reader],
+  );
+
+  if (!wantsPinyin) {
     return <span className={className}>{children}</span>;
   }
-
-  // Split text into Chinese characters and other characters
-  const chars = Array.from(children);
-  const segments: Array<{ char: string; isChinese: boolean; pinyin?: string }> = [];
-
-  chars.forEach((char) => {
-    if (!char || typeof char !== 'string') {
-      segments.push({ char: String(char || ''), isChinese: false });
-      return;
-    }
-    const isChinese = /[\u4e00-\u9fa5]/.test(char);
-    if (isChinese) {
-      try {
-        // Use 'tone' type to get string result, not object
-        const pinyinResult = pinyin(char, { toneType: 'symbol' });
-        // Handle both string and object results
-        const pinyinText = typeof pinyinResult === 'string' 
-          ? pinyinResult 
-          : (pinyinResult as any)?.pinyin || (pinyinResult as any)?.result || '';
-        if (pinyinText) {
-          segments.push({ char, isChinese: true, pinyin: pinyinText });
-        } else {
-          segments.push({ char, isChinese: true });
-        }
-      } catch {
-        segments.push({ char, isChinese: true });
-      }
-    } else {
-      segments.push({ char, isChinese: false });
-    }
-  });
 
   return (
     <span className={`inline-flex flex-wrap items-baseline gap-x-0.5 ${className}`}>
@@ -118,9 +116,12 @@ export function TextWithPinyinUnderneath({ children, className = '' }: TextWithP
             </span>
           );
         }
-        return <span key={index} className="leading-none">{segment.char}</span>;
+        return (
+          <span key={index} className="leading-none">
+            {segment.char}
+          </span>
+        );
       })}
     </span>
   );
 }
-
