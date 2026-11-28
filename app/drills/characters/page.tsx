@@ -145,9 +145,9 @@ export default async function CharactersDrillPage({
               </ul>
             </section>
             <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-              {read.pool} characters at {BAND_LABELS[band]} and below have a reading and a sense to
-              test. Sets walk the frequency order, so five sets cover five different blocks rather
-              than redrawing the easiest characters.
+              {read.pool} characters at {BAND_LABELS[band]} are words on their own, so they have a
+              reading and a taught sense to test. Sets walk the frequency order, so five sets cover
+              five different blocks rather than redrawing the easiest characters.
             </p>
             <section aria-labelledby="drill-heading" className="mt-6">
               <h2 id="drill-heading" className="sr-only">

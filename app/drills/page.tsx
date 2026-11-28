@@ -38,7 +38,7 @@ export default function DrillsPage() {
     0,
   );
   // Every band at once: the hub states the size of the pool, not one band's share.
-  const characterPool = readCoverage(7).pool;
+  const characterPool = BANDS.reduce((sum, entry) => sum + readCoverage(entry).pool, 0);
   const decompose = decomposeCoverage();
 
   return (
@@ -130,8 +130,9 @@ export default function DrillsPage() {
             and composition are different skills and fail differently.
           </p>
           <p className="mt-3 text-xs text-gray-500 dark:text-gray-400">
-            {characterPool} characters to read; {decompose.pool} with a named meaning part to take
-            apart, {decompose.withSound} of them with a sound cue worth asking about.
+            {characterPool.toLocaleString("en")} characters to read; {decompose.pool.toLocaleString("en")}{" "}
+            with a named meaning part to take apart, {decompose.withSound.toLocaleString("en")} of
+            them with a sound cue worth asking about.
           </p>
           <Link
             href="/drills/characters"

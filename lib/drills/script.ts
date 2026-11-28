@@ -170,14 +170,15 @@ export function shortGloss(raw: string): string {
   text = text.replace(/\([^)]*\)/g, "");
   text = text.split(/[;；]/)[0] ?? "";
   text = text.replace(/^["'“”]+|["'“”]+$/g, "");
+  text = text.split(/[,，、]/)[0] ?? text;
   text = text.replace(/\s+/g, " ").trim();
-  text = text.replace(/[,，、]\s*$/, "");
+  text = text.replace(/[,，、:：]\s*$/, "");
   if (text.length > 34) {
     const cut = text.slice(0, 34);
     const space = cut.lastIndexOf(" ");
     text = `${(space > 12 ? cut.slice(0, space) : cut).trim()}…`;
   }
-  return text;
+  return text.trim();
 }
 
 /** Same-sounding senses are not distractors: they make the item unanswerable. */
@@ -324,7 +325,11 @@ function readPool(): ReadCandidate[] {
     if (row.band === null) continue;
     if (!row.pinyin) continue;
     if ([...row.hanzi].length !== 1) continue;
-    const gloss = taught.get(row.hanzi) ?? shortGloss(row.gloss);
+    // Only characters the course teaches as a word on their own. 么 is not a
+    // word, and glossing it "exclamatory final particle" tests the dictionary
+    // rather than the learner; 什么 is where 么 is actually met. This also
+    // means the sense shown is the sense the syllabus gives it.
+    const gloss = taught.get(row.hanzi);
     if (!gloss) continue;
     pool.push({
       hanzi: row.hanzi,
@@ -388,7 +393,10 @@ export function generateRead(options: GenerateReadOptions): ReadPrompt[] {
   const count = Math.min(MAX_READ_ITEMS, Math.max(1, Math.floor(options.count ?? MAX_READ_ITEMS)));
   const seed = Math.max(1, Math.floor(options.seed ?? 1));
 
-  const available = readPool().filter((row) => row.band <= band);
+  // A band means that band, not "everything below it": with a cap, every band's
+  // set started at the top of the frequency list and band 6 was testing 但 and
+  // 么. Walking one band's own pool is what makes the selector mean something.
+  const available = readPool().filter((row) => row.band === band);
   if (available.length === 0) return [];
 
   const span = Math.min(count, available.length);
@@ -414,14 +422,14 @@ export function generateRead(options: GenerateReadOptions): ReadPrompt[] {
 
 export interface ReadCoverage {
   band: HskBand;
-  /** Characters at or below this band that the test can draw from. */
+  /** Characters in this band that are also words on their own, so they can be asked. */
   pool: number;
   maxItems: number;
 }
 
 export function readCoverage(band: HskBand): ReadCoverage {
   const safe = isBand(band) ? band : 1;
-  const pool = readPool().filter((row) => row.band <= safe).length;
+  const pool = readPool().filter((row) => row.band === safe).length;
   return { band: safe, pool, maxItems: Math.min(MAX_READ_ITEMS, pool) };
 }
 

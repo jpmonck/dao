@@ -35,10 +35,19 @@ describe("reading items", () => {
     }
   });
 
-  it("asks for a character the band could actually have taught", () => {
+  it("asks for a character from the band that was chosen, not every band below it", () => {
     for (const item of generateRead({ band: 1, seed: 1 })) {
-      assert.ok(item.band <= 1, `${item.hanzi} is band ${item.band}`);
+      assert.equal(item.band, 1, `${item.hanzi} is band ${item.band}`);
     }
+    // A higher band must not hand back the top of the frequency list again,
+    // which is what a "band and below" pool did.
+    const high = generateRead({ band: 6, seed: 1 });
+    const low = generateRead({ band: 1, seed: 1 });
+    assert.equal(
+      high.filter((item) => low.some((other) => other.hanzi === item.hanzi)).length,
+      0,
+      "band 6 repeated band 1's characters",
+    );
   });
 
   it("always accepts the canonical reading, and the attested alternates", () => {
