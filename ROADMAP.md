@@ -1,3 +1,6 @@
+> **Superseded (2026-11-28).** This document describes the v0 app and is kept for
+> history only. The current plan is [`docs/MASTER_PLAN.md`](docs/MASTER_PLAN.md).
+
 # Dao (道) - Development Roadmap
 
 ## Vision

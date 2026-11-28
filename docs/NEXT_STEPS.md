@@ -1,3 +1,6 @@
+> **Superseded (2026-11-28).** Kept for history. The current plan is
+> [`MASTER_PLAN.md`](MASTER_PLAN.md).
+
 # Next Steps - Building on DeepSeek Setup
 
 Great! You have DeepSeek configured. Let's build on that and get everything working.

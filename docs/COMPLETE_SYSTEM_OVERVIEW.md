@@ -358,7 +358,7 @@ scripts/
 - `docs/INSTALLATION.md` - Installation guide
 - `docs/API_SETUP_WALKTHROUGH.md` - API setup
 - `docs/ENV_VARIABLES.md` - Environment variables
-- `docs/BUILD_PROGRESS.md` - Current progress
+- `docs/MASTER_PLAN.md` - The current plan (the only roadmap)
 
 ---
 

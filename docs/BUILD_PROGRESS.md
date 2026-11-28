@@ -1,3 +1,6 @@
+> **Superseded (2026-11-28).** Kept for history. The current plan is
+> [`MASTER_PLAN.md`](MASTER_PLAN.md).
+
 # Build Progress - Building on DeepSeek
 
 ## ✅ What's Been Completed

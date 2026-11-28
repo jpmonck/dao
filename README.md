@@ -120,6 +120,10 @@ docs/                API contracts, master plan, guides
   research/          what the SLA evidence says, and what it does not
 ```
 
+The plan — what ships next, in dependency order, with the exit gate for each ship —
+is [`docs/MASTER_PLAN.md`](docs/MASTER_PLAN.md). It is the only roadmap; the older
+`ROADMAP.md` and `docs/BUILD_PROGRESS.md` are marked superseded.
+
 The design rationale behind the lesson format, drill design and spacing is in
 [`docs/research/SLA_FOUNDATIONS.md`](docs/research/SLA_FOUNDATIONS.md): named
 studies, effect sizes, the 28 design implications we actually follow, and the
