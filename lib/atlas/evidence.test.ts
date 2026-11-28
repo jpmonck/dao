@@ -71,6 +71,8 @@ const MEASURABLE = [
   "grammar.aspect",
   "grammar.core",
   "writing.type",
+  "script.char-100",
+  "script.char-600",
 ] as const;
 
 const T0 = "2026-11-28T09:00:00.000Z";
@@ -454,5 +456,96 @@ describe("grammar evidence", () => {
     ];
     const ids = measureMilestones(log).map((entry) => entry.milestoneId).sort();
     assert.deepEqual(ids, ["grammar.aspect", "grammar.core"]);
+  });
+});
+
+describe("character evidence", () => {
+  const at = "2026-11-28T12:00:00.000Z";
+
+  /**
+   * Character ids in this test are synthetic: `measureMilestones` only needs
+   * distinct `exerciseId`s, and inventing hanzi would obscure what is being
+   * counted. The real drill uses the character itself as the id.
+   */
+  function scriptItem(point: string, exerciseId: string, correct: boolean, band = 1): PracticeAttempt {
+    return { at, kind: "script", band, correct, point, exerciseId };
+  }
+
+  function readRun(total: number, correct: number): PracticeAttempt[] {
+    return Array.from({ length: total }, (_, index) =>
+      scriptItem("char.read", `char-${index}`, index < correct),
+    );
+  }
+
+  function decomposeRun(total: number, correct: number): PracticeAttempt[] {
+    return Array.from({ length: total }, (_, index) =>
+      scriptItem("char.decompose", `part-${index}`, index < correct, 4),
+    );
+  }
+
+  it("says nothing before a hundred distinct characters are tested", () => {
+    const log = readRun(99, 99);
+    assert.equal(
+      measureMilestones(log).find((entry) => entry.milestoneId === "script.char-100"),
+      undefined,
+    );
+  });
+
+  it("passes the reading milestone at the stated bar, with its caveat", () => {
+    const found = measureMilestones(readRun(100, 93)).find(
+      (entry) => entry.milestoneId === "script.char-100",
+    );
+    assert.ok(found, "expected script.char-100 evidence");
+    assert.equal(found!.status, "passed");
+    assert.equal(found!.source, "character-drill");
+    assert.match(found!.measurement, /93 of 100/);
+    assert.match(found!.measurement, /not reading aloud/i);
+  });
+
+  it("counts a character once, at its latest answer", () => {
+    const repeated = Array.from({ length: 150 }, () => scriptItem("char.read", "同一", true));
+    assert.equal(
+      measureMilestones(repeated).find((entry) => entry.milestoneId === "script.char-100"),
+      undefined,
+      "grinding one character is not a hundred characters",
+    );
+  });
+
+  it("fails reading only when the characters are being met for the first time", () => {
+    const nearMiss = readRun(100, 70);
+    assert.equal(
+      measureMilestones(nearMiss).find((entry) => entry.milestoneId === "script.char-100"),
+      undefined,
+      "a near miss is not a failure",
+    );
+    const bad = readRun(100, 40);
+    assert.equal(
+      measureMilestones(bad).find((entry) => entry.milestoneId === "script.char-100")?.status,
+      "failed",
+    );
+  });
+
+  it("measures decomposition from twenty characters, meaning part only", () => {
+    const found = measureMilestones(decomposeRun(20, 19)).find(
+      (entry) => entry.milestoneId === "script.char-600",
+    );
+    assert.ok(found);
+    assert.equal(found!.status, "passed");
+    assert.match(found!.measurement, /19 of 20/);
+    assert.match(found!.measurement, /chosen from options rather than produced/i);
+  });
+
+  it("does not let a strong sound score stand in for the meaning part", () => {
+    const log = Array.from({ length: 20 }, (_, index) =>
+      scriptItem("char.phonetic", `part-${index}`, true, 4),
+    );
+    assert.equal(
+      measureMilestones(log).find((entry) => entry.milestoneId === "script.char-600"),
+      undefined,
+    );
+  });
+
+  it("keeps both character milestones off until they qualify", () => {
+    assert.deepEqual(measureMilestones(readRun(20, 20)), []);
   });
 });

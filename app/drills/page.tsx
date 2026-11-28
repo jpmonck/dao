@@ -6,6 +6,7 @@ import { exampleCoverage } from "@/lib/drills/grammar";
 import { WeaknessSummary } from "@/components/drills/WeaknessSummary";
 import { listeningCoverage } from "@/lib/drills/listening";
 import { dictationCoverage } from "@/lib/drills/dictation";
+import { decomposeCoverage, readCoverage } from "@/lib/drills/script";
 import { buildMinimalPairIndex, getMinimalPairStats } from "@/lib/drills/minimal-pairs";
 
 export const metadata: Metadata = {
@@ -36,6 +37,9 @@ export default function DrillsPage() {
     (total, lines) => total + lines,
     0,
   );
+  // Every band at once: the hub states the size of the pool, not one band's share.
+  const characterPool = readCoverage(7).pool;
+  const decompose = decomposeCoverage();
 
   return (
     <main className="mx-auto max-w-4xl px-4 py-10">
@@ -114,6 +118,26 @@ export default function DrillsPage() {
             className="mt-4 inline-flex items-center gap-1 rounded-lg bg-blue-600 px-3 py-1.5 text-sm font-medium text-white transition-colors hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
           >
             Start speaking drills
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
+        </section>
+
+        <section className="rounded-xl border p-5 dark:border-slate-800">
+          <h2 className="text-base font-semibold">Characters</h2>
+          <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
+            Read a character for its sound and its sense, or take one you have never seen apart
+            into the part that carries the meaning and the part that carries the sound. Recognition
+            and composition are different skills and fail differently.
+          </p>
+          <p className="mt-3 text-xs text-gray-500 dark:text-gray-400">
+            {characterPool} characters to read; {decompose.pool} with a named meaning part to take
+            apart, {decompose.withSound} of them with a sound cue worth asking about.
+          </p>
+          <Link
+            href="/drills/characters"
+            className="mt-4 inline-flex items-center gap-1 rounded-lg bg-blue-600 px-3 py-1.5 text-sm font-medium text-white transition-colors hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+          >
+            Start character drills
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </Link>
         </section>

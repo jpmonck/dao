@@ -2,12 +2,15 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import {
+  CHAR_DECOMPOSE_ITEMS,
+  CHAR_READ_ITEMS,
   clearPracticeLog,
   MIN_TONE_ATTEMPTS,
   parsePracticeLog,
   PRACTICE_LOG_KEY,
   readPracticeLog,
   recordPracticeAttempt,
+  scriptProgress,
   toneAccuracy,
   weakTones,
   type PracticeAttempt,
@@ -135,4 +138,51 @@ test("parsePracticeLog tolerates a missing or non-array payload", () => {
   assert.deepEqual(parsePracticeLog(""), []);
   assert.deepEqual(parsePracticeLog("{}"), []);
   assert.deepEqual(parsePracticeLog("null"), []);
+});
+
+test("a hanzi is a usable exercise id", () => {
+  const storage = new MemoryStorage();
+  const log = recordPracticeAttempt(
+    {
+      at: "2026-11-28T09:00:00.000Z",
+      kind: "script",
+      band: 1,
+      correct: true,
+      point: "char.read",
+      exerciseId: "的",
+    },
+    storage,
+  );
+  assert.equal(log.length, 1);
+  assert.equal(log[0].exerciseId, "的");
+});
+
+test("character progress counts distinct characters, latest answer wins", () => {
+  const at = (hour: number) => new Date(Date.UTC(2026, 0, 1, hour)).toISOString();
+  const log: PracticeAttempt[] = [
+    { at: at(0), kind: "script", band: 1, correct: false, point: "char.read", exerciseId: "是" },
+    { at: at(1), kind: "script", band: 1, correct: true, point: "char.read", exerciseId: "是" },
+    { at: at(2), kind: "script", band: 1, correct: true, point: "char.read", exerciseId: "的" },
+    // The same character answered again does not add a second row to the count.
+    { at: at(3), kind: "script", band: 1, correct: true, point: "char.read", exerciseId: "的" },
+    // A different point does not leak into this one.
+    { at: at(4), kind: "script", band: 1, correct: false, point: "char.decompose", exerciseId: "是" },
+    // Other drills are not character evidence.
+    { at: at(5), kind: "tone", band: 1, correct: false },
+  ];
+
+  const read = scriptProgress(log, "char.read", CHAR_READ_ITEMS);
+  assert.equal(read.characters, 2);
+  assert.equal(read.correct, 2);
+  assert.equal(read.rate, 1);
+  assert.equal(read.missing, CHAR_READ_ITEMS - 2);
+
+  const decompose = scriptProgress(log, "char.decompose", CHAR_DECOMPOSE_ITEMS);
+  assert.equal(decompose.characters, 1);
+  assert.equal(decompose.correct, 0);
+});
+
+test("progress on nothing is zero, not a division by zero", () => {
+  const empty = scriptProgress([], "char.read", CHAR_READ_ITEMS);
+  assert.deepEqual(empty, { characters: 0, correct: 0, rate: 0, missing: CHAR_READ_ITEMS });
 });

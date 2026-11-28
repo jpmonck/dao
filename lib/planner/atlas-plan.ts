@@ -70,8 +70,9 @@ export const ACTIVITIES: Record<Domain, Activity> = {
   },
   script: {
     title: "Character recognition",
-    href: "/characters",
-    doing: "Decompose characters into radical and phonetic parts, then self-test.",
+    href: "/drills/characters",
+    doing:
+      "Read characters for sound and sense, then take unseen ones apart into the part that carries the meaning and the part that carries the sound.",
     approximate: false,
   },
   lexicon: {

@@ -20,7 +20,17 @@
 
 import type { Milestone } from "./graph";
 import { MILESTONES } from "./milestones";
-import { pointAccuracy, type PracticeAttempt } from "@/lib/drills/local-log";
+import {
+  CHAR_DECOMPOSE_ITEMS,
+  CHAR_DECOMPOSE_PASS,
+  CHAR_READ_ITEMS,
+  CHAR_READ_PASS,
+  CHAR_DECOMPOSE_POINT,
+  CHAR_READ_POINT,
+  pointAccuracy,
+  scriptProgress,
+  type PracticeAttempt,
+} from "@/lib/drills/local-log";
 
 export const ATLAS_EVIDENCE_KEY = "dao.atlas.evidence.v1";
 const MAX_RECORDS = 500;
@@ -30,6 +40,7 @@ export type EvidenceSource =
   | "listening-drill"
   | "grammar-drill"
   | "dictation-drill"
+  | "character-drill"
   | "review"
   | "lesson"
   | "tutor"
@@ -52,6 +63,7 @@ const SOURCES: readonly EvidenceSource[] = [
   "listening-drill",
   "grammar-drill",
   "dictation-drill",
+  "character-drill",
   "review",
   "lesson",
   "tutor",
@@ -245,6 +257,14 @@ const DICTATION_CHARACTERS = 150;
 const DICTATION_PASS = 0.8;
 const DICTATION_FAIL = 0.5;
 
+/**
+ * Character recognition is a typed reading plus a four-option sense, so chance
+ * is around 10%: a rate below this is not "nearly there", it is guessing.
+ */
+const CHAR_READ_FAIL = 0.6;
+/** Two four-option questions on a decomposition, so chance is nearer 25%. */
+const CHAR_DECOMPOSE_FAIL = 0.5;
+
 function accuracy(attempts: ReadonlyArray<PracticeAttempt>): {
   correct: number;
   total: number;
@@ -283,10 +303,12 @@ export const ASPECT_POINT_IDS = new Set([
 /**
  * Milestones the app can measure today, with the caveat stated in the record.
  *
- * Only two, deliberately. Tone accuracy is a genuine measurement, but it runs on
+ * Seven, deliberately. Tone accuracy is a genuine measurement, but it runs on
  * one browser voice, so it is a proxy for the multi-talker test the milestone
- * actually asks for. Listening comprehension over the authored dialogue corpus is
- * a real measurement of slow, scripted audio.
+ * actually asks for. Listening comprehension over the authored dialogue corpus
+ * is a real measurement of slow, scripted audio. The two grammar milestones and
+ * the three character milestones each test one half of what they claim, and say
+ * which half.
  *
  * Everything else stays manual. Inventing a number for "can hold an argument" or
  * "can read a novel" would make the graph look alive while teaching the learner
@@ -439,6 +461,59 @@ export function measureMilestones(
         at,
         source: "dictation-drill",
         measurement: `${base} Most of what you hear is not arriving as characters yet, so the keyboard is not the bottleneck.${caveat}`,
+      });
+    }
+  }
+
+  // --- script.char-100: characters read with the right sound and a sense ----
+  // The milestone says "read aloud". This measures recognition: a typed reading
+  // and the right sense chosen from four. The record says which half it is,
+  // because a silent test cannot prove pronunciation and should not imply it.
+  const read = scriptProgress(attempts, CHAR_READ_POINT, CHAR_READ_ITEMS);
+  if (read.characters >= CHAR_READ_ITEMS) {
+    const base = `${read.correct} of ${read.characters} characters recognised — right pinyin and the right sense.`;
+    const caveat =
+      " Silent recognition from four sense options, not reading aloud: pronunciation is not tested here.";
+    if (read.rate >= CHAR_READ_PASS) {
+      records.push({
+        milestoneId: "script.char-100",
+        status: "passed",
+        at,
+        source: "character-drill",
+        measurement: `${base}${caveat}`,
+      });
+    } else if (read.rate < CHAR_READ_FAIL) {
+      records.push({
+        milestoneId: "script.char-100",
+        status: "failed",
+        at,
+        source: "character-drill",
+        measurement: `${base} Close to guessing, so the characters are being met for the first time rather than recognised.${caveat}`,
+      });
+    }
+  }
+
+  // --- script.char-600: unseen characters taken apart by component ----------
+  const decompose = scriptProgress(attempts, CHAR_DECOMPOSE_POINT, CHAR_DECOMPOSE_ITEMS);
+  if (decompose.characters >= CHAR_DECOMPOSE_ITEMS) {
+    const base = `${decompose.correct} of ${decompose.characters} characters had their meaning-bearing component identified from four.`;
+    const caveat =
+      " The component was chosen from options rather than produced, and the sound component was graded separately.";
+    if (decompose.rate >= CHAR_DECOMPOSE_PASS) {
+      records.push({
+        milestoneId: "script.char-600",
+        status: "passed",
+        at,
+        source: "character-drill",
+        measurement: `${base}${caveat}`,
+      });
+    } else if (decompose.rate < CHAR_DECOMPOSE_FAIL) {
+      records.push({
+        milestoneId: "script.char-600",
+        status: "failed",
+        at,
+        source: "character-drill",
+        measurement: `${base} The parts are being read as a picture, not as parts, so more characters will not help yet.${caveat}`,
       });
     }
   }

@@ -14,7 +14,14 @@ export const MIN_TONE_ATTEMPTS = 4;
 /** Below this miss rate, a tone is noise, not a weakness. */
 export const WEAK_TONE_MISS_RATE = 0.25;
 
-export type PracticeKind = "tone" | "listening" | "grammar" | "review" | "speaking" | "dictation";
+export type PracticeKind =
+  | "tone"
+  | "listening"
+  | "grammar"
+  | "review"
+  | "speaking"
+  | "dictation"
+  | "script";
 
 export type ExerciseMode = "cloze" | "order" | "translate";
 
@@ -53,7 +60,8 @@ function isKind(value: unknown): value is PracticeKind {
     value === "grammar" ||
     value === "review" ||
     value === "speaking" ||
-    value === "dictation"
+    value === "dictation" ||
+    value === "script"
   );
 }
 
@@ -69,7 +77,10 @@ function isMode(value: unknown): value is ExerciseMode {
 function shortId(value: unknown): string | null {
   if (typeof value !== "string") return null;
   if (value.length === 0 || value.length > 48) return null;
-  return /^[\w.:-]+$/.test(value) ? value : null;
+  // `\p{L}` rather than `\w` so a hanzi can be an exercise id: the character
+  // drills key every answer by the character itself, which is what makes
+  // "distinct characters tested" countable without a second table.
+  return /^[\p{L}\p{N}.:_-]+$/u.test(value) ? value : null;
 }
 
 /** A small non-negative integer, or null when the value is not one. */
@@ -266,4 +277,67 @@ export function pointAccuracy(log: ReadonlyArray<PracticeAttempt>): PointAccurac
       };
     })
     .sort((a, b) => b.items - a.items || a.point.localeCompare(b.point));
+}
+
+// ---------------------------------------------------------------------------
+// Character recognition
+// ---------------------------------------------------------------------------
+
+/**
+ * The three points the character drills record against.
+ *
+ * Keyed by the character itself (`exerciseId`), which is what makes "how many
+ * distinct characters have you read" a count rather than a claim.
+ */
+export const CHAR_READ_POINT = "char.read";
+export const CHAR_DECOMPOSE_POINT = "char.decompose";
+/** The sound half of a decomposition. No milestone reads it yet; it is the diagnosis. */
+export const CHAR_PHONETIC_POINT = "char.phonetic";
+
+/**
+ * script.char-100 asks for 100 characters at 90% with the right pinyin *and* a
+ * usable gloss. Those are the milestone's numbers, not ours.
+ */
+export const CHAR_READ_ITEMS = 100;
+export const CHAR_READ_PASS = 0.9;
+/** script.char-600 asks for 20 characters, 18 of them with the radical named. */
+export const CHAR_DECOMPOSE_ITEMS = 20;
+export const CHAR_DECOMPOSE_PASS = 0.9;
+
+export interface ScriptProgress {
+  /** Distinct characters answered. Repeats collapse; the latest answer wins. */
+  characters: number;
+  correct: number;
+  rate: number;
+  /** Distinct characters still needed before the milestone can be judged. */
+  missing: number;
+}
+
+/**
+ * Progress at one character point, over distinct characters.
+ *
+ * The newest answer for a character replaces the older one, for the same reason
+ * grammar does it: learning the character between sessions is the thing the
+ * milestone is about, and an old miss should not be a permanent stain. Within a
+ * session the drill does not re-record an item, so this is not a retry loophole.
+ */
+export function scriptProgress(
+  log: ReadonlyArray<PracticeAttempt>,
+  point: string,
+  required: number,
+): ScriptProgress {
+  const answers = new Map<string, boolean>();
+  for (const attempt of log) {
+    if (attempt.kind !== "script" || attempt.point !== point) continue;
+    if (!attempt.exerciseId) continue;
+    answers.set(attempt.exerciseId, attempt.correct);
+  }
+  const correct = [...answers.values()].filter(Boolean).length;
+  const characters = answers.size;
+  return {
+    characters,
+    correct,
+    rate: characters > 0 ? correct / characters : 0,
+    missing: Math.max(0, required - characters),
+  };
 }
