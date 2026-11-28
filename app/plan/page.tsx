@@ -126,6 +126,9 @@ export default function PlanPage() {
           <Link href="/drills" className="rounded-lg border border-border px-3 py-1.5 font-medium hover:bg-secondary">
             All drills
           </Link>
+          <Link href="/exam" className="rounded-lg border border-border px-3 py-1.5 font-medium hover:bg-secondary">
+            Sit a practice paper
+          </Link>
           <Link href="/progress" className="rounded-lg border border-border px-3 py-1.5 font-medium hover:bg-secondary">
             Your evidence
           </Link>
