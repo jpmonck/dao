@@ -21,14 +21,17 @@ import { readStoredPlacement } from "@/lib/placement/local";
 import { composeAtlasPlan } from "@/lib/planner/atlas-plan";
 import { composePlan } from "@/lib/planner/compose";
 import { composeFallback, composeSession, endCardOf } from "@/lib/session/compose";
+import { inferStage, watchRule } from "@/lib/session/inference";
 import {
   advance,
   attendanceOf,
   currentStage,
   localDate,
   progressOf,
+  sinceOf,
   startSession,
   streakOf,
+  verifiedCount,
   type SessionRecord,
   type StageOutcome,
 } from "@/lib/session/model";
@@ -151,6 +154,52 @@ export function TodaySession({ unitsByBand, defaultBand }: TodaySessionProps) {
   );
 
   const preview = useMemo(() => (ready && !session ? compose(budget) : null), [budget, compose, ready, session]);
+
+  const advancingRef = useRef<string | null>(null);
+
+  /**
+   * Watch the current stage for its own evidence.
+   *
+   * Every stage that matters records itself somewhere else in this browser, so
+   * the runner checks on focus rather than trusting a button. The check is
+   * cheap and idempotent; the ref stops two firing checks from advancing twice.
+   */
+  useEffect(() => {
+    if (!session || session.finishedAt) return;
+    const stage = currentStage(session);
+    if (!stage) return;
+
+    const since = sinceOf(session);
+    const key = `${stage.id}:${session.completed.length}`;
+    let cancelled = false;
+
+    const check = () => {
+      if (cancelled || advancingRef.current === key) return;
+      const result = inferStage(stage, { since });
+      if (!result.done) return;
+      advancingRef.current = key;
+      const next = advance(session, "done", new Date(), "evidence");
+      const settled = saveCurrent(readState(), next);
+      setSession(next);
+      setStreak(streakOf(attendanceOf(settled), localDate(new Date())));
+      setNote(`Checked off automatically — ${result.why}`);
+    };
+
+    check();
+    const timer = window.setInterval(check, 15000);
+    const onVisible = () => {
+      if (!document.hidden) check();
+    };
+    window.addEventListener("focus", check);
+    document.addEventListener("visibilitychange", onVisible);
+
+    return () => {
+      cancelled = true;
+      window.clearInterval(timer);
+      window.removeEventListener("focus", check);
+      document.removeEventListener("visibilitychange", onVisible);
+    };
+  }, [session]);
 
   function start(minutes: number, fallback = false) {
     const composed = fallback
@@ -341,7 +390,7 @@ export function TodaySession({ unitsByBand, defaultBand }: TodaySessionProps) {
                   onClick={() => complete("done")}
                   className="rounded-lg border border-emerald-600/60 px-3 py-2 text-sm font-medium hover:bg-emerald-600 hover:text-white"
                 >
-                  Done
+                  Mark done
                 </button>
                 <button
                   type="button"
@@ -352,8 +401,7 @@ export function TodaySession({ unitsByBand, defaultBand }: TodaySessionProps) {
                 </button>
               </div>
               <p className="mt-2 text-xs text-muted-foreground">
-                Opening the stage and marking it done are separate on purpose: the
-                app cannot see what you did over there, and it will not pretend to.
+                {watchRule(stage)}
               </p>
             </div>
 
@@ -478,6 +526,8 @@ function EndCard({
     (stage) => !session.completed.some((done) => done.id === stage.id),
   );
 
+  const provenance = verifiedCount(session);
+
   const card = endCardOf({
     done: progress.done,
     total: progress.total,
@@ -514,6 +564,14 @@ function EndCard({
             <dd className="mt-0.5 leading-relaxed">{card.tomorrow}</dd>
           </div>
         </dl>
+        <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+          {provenance.verified > 0
+            ? `${provenance.verified} stage${provenance.verified === 1 ? "" : "s"} confirmed by their own record`
+            : "No stage left its own record today"}
+          {provenance.self > 0
+            ? `, ${provenance.self} marked by you. A self-reported stage is not evidence, and this is where that shows.`
+            : "."}
+        </p>
         <div className="mt-4 flex flex-wrap gap-2">
           <button
             type="button"

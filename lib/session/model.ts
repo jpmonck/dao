@@ -32,6 +32,16 @@ export type StageKind = "review" | "lesson" | "drill" | "tutor" | "immersion" | 
 
 export type StageOutcome = "done" | "skipped";
 
+/**
+ * How the stage came to be recorded.
+ *
+ * `evidence` means the runner found the stage's own record — a graded card, a
+ * completed unit, answered drill items. `self` means the learner said so. The
+ * distinction is surfaced rather than merged: a session built entirely from
+ * self-reports should not be presented as verified.
+ */
+export type StageSource = "self" | "evidence";
+
 export interface SessionStage {
   id: string;
   kind: StageKind;
@@ -50,6 +60,8 @@ export interface CompletedStage {
   outcome: StageOutcome;
   /** Minutes the runner measured, or the stage's estimate if it could not. */
   minutes: number;
+  /** Absent in records written before this field existed; read as "self". */
+  source?: StageSource;
 }
 
 export interface SessionRecord {
@@ -166,6 +178,7 @@ export function advance(
   session: SessionRecord,
   outcome: StageOutcome,
   now: Date = new Date(),
+  source: StageSource = "self",
 ): SessionRecord {
   if (session.finishedAt) return session;
   const stage = currentStage(session);
@@ -173,10 +186,33 @@ export function advance(
 
   const completed = [
     ...session.completed,
-    { id: stage.id, at: now.toISOString(), outcome, minutes: stage.minutes },
+    { id: stage.id, at: now.toISOString(), outcome, minutes: stage.minutes, source },
   ];
   const next: SessionRecord = { ...session, completed };
   return remainingStages(next).length === 0 ? { ...next, finishedAt: now.toISOString() } : next;
+}
+
+/**
+ * The moment the current stage became current, which is the window inference
+ * looks at. Derived rather than stored: one less field to keep in sync.
+ */
+export function sinceOf(session: SessionRecord): Date {
+  const last = session.completed.at(-1);
+  const iso = last?.at ?? session.startedAt;
+  const parsed = new Date(iso);
+  return Number.isNaN(parsed.getTime()) ? new Date(session.startedAt) : parsed;
+}
+
+/** Counts by source, so the end card can be honest about what was verified. */
+export function verifiedCount(session: SessionRecord): { verified: number; self: number } {
+  let verified = 0;
+  let self = 0;
+  for (const entry of session.completed) {
+    if (entry.outcome !== "done") continue;
+    if (entry.source === "evidence") verified += 1;
+    else self += 1;
+  }
+  return { verified, self };
 }
 
 function remainingStages(session: SessionRecord): SessionStage[] {
@@ -320,11 +356,13 @@ function parseCompleted(value: unknown): CompletedStage | null {
   if (typeof record.id !== "string" || !isIso(record.at)) return null;
   if (!OUTCOMES.includes(record.outcome as StageOutcome)) return null;
   if (typeof record.minutes !== "number" || !Number.isFinite(record.minutes)) return null;
+  const source: StageSource = record.source === "evidence" ? "evidence" : "self";
   return {
     id: record.id,
     at: record.at,
     outcome: record.outcome as StageOutcome,
     minutes: Math.max(0, Math.round(record.minutes)),
+    source,
   };
 }
 
