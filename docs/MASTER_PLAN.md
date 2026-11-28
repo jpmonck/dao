@@ -470,11 +470,13 @@ this audio and these targets, so it must be split before it can be passed:
 - **Gate B — positional targets.** Targets for `final` and `medial` positions,
   calibrated from Gate A's recordings rather than hand-drawn, with
   leave-one-out reported so the fit is not laundered into the score.
-- **Gate C — the octave question.** Decide whether the octave split is a
-  property of the TTS (re-synthesise with a different voice and compare) or a
-  bias in the tracker (compare YIN's chosen lag against the spectral harmonic
-  spacing across the whole set). Either way `anchorOctaves` stays; the answer
-  decides whether the tracker needs a fix.
+- **Gate C — the octave question.** *Partly answered the same day.* The
+  harmonic spacing in the spectrum shows the audio's periodicity really is
+  halved on the T2/T3 clips, and re-synthesising the same text reproduces it
+  exactly, so this is neither the corpus nor a bad frame choice by the tracker.
+  Still open: *why* the synthesis produces it — a second voice, or an explicit
+  SSML pitch range, would say whether it is this voice's behaviour or the
+  mp3 → 16 kHz conversion. `anchorOctaves` stays either way.
 - Citation ≥85%, false negatives <10%, and the human tier as before.
 
 **Status:** the representation is built, measured, and committed; it is not
