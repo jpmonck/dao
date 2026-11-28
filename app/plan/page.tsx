@@ -10,9 +10,9 @@ import { HSK_BANDS, type HskBand } from "@/content/schema";
 import { getUnits } from "@/lib/content/load";
 
 export const metadata: Metadata = {
-  title: "Today | Dao",
+  title: "Planning | Dao",
   description:
-    "A short daily plan built from your placement and practice evidence, with no account.",
+    "Why today looks the way it does: the spine plan, the atlas frontier and the shape you committed to. Start the session when you are ready.",
 };
 
 export default function PlanPage() {
@@ -37,12 +37,20 @@ export default function PlanPage() {
           <p className="text-xs font-semibold uppercase tracking-wide text-primary">
             Account-free
           </p>
-          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Today</h1>
+          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Planning</h1>
           <p className="text-base leading-relaxed text-muted-foreground">
-            This plan reads your placement result and practice evidence from this
-            browser. It never asks for an account, and every block says why it is
-            there.
+            This is the view that explains the day: the spine plan, the atlas
+            frontier and the shape you committed to, each block with its reason.
+            The session itself lives on one screen, with a beginning and an end.
           </p>
+          <div className="flex flex-wrap gap-2 pt-2">
+            <Link
+              href="/today"
+              className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90"
+            >
+              Start today&apos;s session
+            </Link>
+          </div>
         </header>
 
         <section aria-labelledby="plan-heading" className="mt-8">

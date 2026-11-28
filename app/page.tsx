@@ -44,11 +44,11 @@ const TRY = [
     cta: "Record a word",
   },
   {
-    href: "/plan",
+    href: "/today",
     icon: CalendarCheck,
-    title: "Today's plan",
-    body: "Placement and drill evidence become a small session that says why each block is there. No account.",
-    cta: "Open today",
+    title: "Today's session",
+    body: "Placement and drill evidence become one session — retrieval, a lesson, practice — with an end card that says what to do tomorrow. No account.",
+    cta: "Start today's session",
   },
 ];
 
@@ -89,7 +89,7 @@ export default function LandingPage() {
             <div className="text-sm text-slate-600">Dao</div>
           </Link>
           <div className="flex items-center gap-2 sm:gap-4">
-            <Link href="/plan" className="hidden text-sm text-slate-600 hover:text-slate-900 sm:inline">
+            <Link href="/today" className="hidden text-sm text-slate-600 hover:text-slate-900 sm:inline">
               Today
             </Link>
             <Link href="/hsk" className="hidden text-sm text-slate-600 hover:text-slate-900 sm:inline">
@@ -260,8 +260,8 @@ export default function LandingPage() {
         <div className="container mx-auto flex flex-wrap items-center justify-between gap-2 px-4 py-8 text-sm text-slate-600">
           <p>© 2026 Dao · 华语指导</p>
           <div className="flex flex-wrap gap-4">
-            <Link href="/plan" className="hover:text-slate-900">
-              Today&apos;s plan
+            <Link href="/today" className="hover:text-slate-900">
+              Today&apos;s session
             </Link>
             <Link href="/hsk" className="hover:text-slate-900">
               HSK spine

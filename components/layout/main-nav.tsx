@@ -48,7 +48,7 @@ import { TextWithPinyinUnderneath } from "@/components/i18n/TextWithPinyin";
 const navigationItems = [
   {
     key: "nav.today",
-    href: "/plan",
+    href: "/today",
     icon: Sun,
   },
   {

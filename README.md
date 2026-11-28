@@ -49,9 +49,21 @@ an account.
 
 **Planning.** A rule-based planner turns due reviews, tone weaknesses, the next
 unit and your available minutes into a small plan where every block says why it
-is there. `/plan` renders it without an account, reading placement, completed units,
-local drill evidence and the browser's FSRS due count. Signed-in learners get account-backed due
-counts and cross-device sync instead.
+is there. `/plan` renders it without an account, reading placement, completed
+units, local drill evidence and the browser's FSRS due count. Signed-in learners
+get account-backed due counts and cross-device sync instead.
+
+**Today.** `/today` turns that plan into a runnable session: retrieval, a lesson,
+the day's scene, tone repair, immersion, speaking — in that order, ending when
+the last stage is cleared. State lives in this browser, so closing the tab
+resumes where you left off rather than restarting the day. A two-minute fallback
+keeps a busy day from costing the streak, and the streak reports days it bridged
+instead of pretending they were consecutive. The end card gives one win, one fix
+drawn from evidence, and tomorrow's first move.
+
+The exit gate is a seven-day simulation in `lib/session/session.test.ts`: each
+day composes from that day's evidence, reloads storage before and mid-session,
+and must finish with no dead ends.
 
 ## Quick start
 
@@ -148,6 +160,9 @@ $0.76 at $16/1M characters).
   Thresholds are provisional and have not been calibrated against raters.
 - Placement writes nothing to the account and does not seed review cards; the
   result lives in this browser.
+- The session runner cannot see what happened after you tap "Open", so marking a
+  stage done is self-reported. Review is the exception that will be inferred
+  from recorded attempts rather than asked about.
 - Milestone evidence lives in this browser too. Four capabilities are measured
   from drill accuracy — tone perception, slow listening, aspect markers and basic
   word order; the rest are self-reported, and the UI says which.

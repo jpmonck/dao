@@ -257,23 +257,47 @@ it moving, and no threshold change without the number attached.
 
 ### S4 — Close the product loop
 
-**Why now:** the thesis is one 12-minute session, and today it is four pages the
-learner stitches together themselves: `/plan`, `/review`, `/lesson`, `/tutors`.
-Habit lives in one screen with a beginning and an end.
+**Status: shipped 2026-11-28.**
 
-**Write**
-- `/today`: a session runner that sequences review → lesson → scene → immersion
-  from `composeAtlasPlan` and `composeShapedDay`, with resumable state.
-- An end card — one win, one fix, tomorrow's preview — and a streak that survives
-  a missed day via a two-minute fallback.
-- Move `/plan` to a planning view that links into the session rather than being
-  the session.
+`/today` is one screen with a beginning and an end. It composes the day from
+both planners — `composePlan` (spine: review, lesson, tone repair, speaking) and
+`composeAtlasPlan` (the day's scene) — then sequences them: retrieval, new
+input, the scene, tone repair, immersion, speaking. A greedy allocator gives
+each stage minutes in that order and **drops** a stage it cannot afford rather
+than shrinking it below usefulness; a two-minute lesson is not a lesson.
 
-**Exit gate:** an end-to-end test walks placement → session → completion, state
-survives reload, and seven consecutive simulated days produce seven sessions with
-no dead ends.
+Three details matter more than the UI:
 
-**Size:** L (1–2 weeks). **Depends on:** S1.
+- **The session is resumable by construction.** Cursor, completions and skips
+  live in `dao.session.v1`, so closing the tab is not the same as giving up.
+  A finished session stays "today's" until the date rolls over, which is what
+  lets the end card survive a reload and stops the same day being started twice.
+- **Dates are local calendar dates.** `toISOString().slice(0, 10)` shifts by the
+  UTC offset and would reset the streak every morning for anyone east of
+  Greenwich — including the entire Chinese audience.
+- **The streak allows exactly one bridged day, and says so.** Two consecutive
+  misses end it; one is closed by the two-minute fallback, and the UI prints
+  "1 bridged" rather than presenting a gap as consecutive. A streak that lies is
+  worse than no streak.
+
+The end card is one win, one fix, tomorrow's first move. The fix comes from
+evidence — a regressed milestone outranks a weak tone — because a card that only
+says "great job" is a slot machine.
+
+`/plan` is now the planning view: the spine plan, the atlas frontier and the
+shape, each with its reason, and a button into the session. The homepage and the
+nav both point at `/today`.
+
+**Exit gate:** `lib/session/session.test.ts` walks seven consecutive simulated
+days, composing each from that day's evidence, reloading storage before and
+mid-session, finishing every stage, and asserting a clean seven-day streak. A
+second test misses a day and proves the fallback bridges it and reports the
+bridge. 26 tests in that file; 376 in the suite.
+
+**Still open:** the runner cannot see what happened on the other side of "Open",
+so marking a stage done is self-reported and the UI says so. The honest fix is
+for each drill to report completion back — review already records attempts, so
+the session could infer "review done" from `dao.drills.log.v1` instead of asking.
 
 ---
 
