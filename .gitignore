@@ -34,8 +34,11 @@ test-results
 .vscode/*
 !.vscode/extensions.json
 
-# generated audio (regenerate with `pnpm audio:generate`)
-public/audio
+# Generated audio for HSK 1–3 is committed: it is the shipped product, ~22 MB,
+# and `pnpm audio:verify` fails if the manifest names a file that is not here.
+# Bands 4–9 (another ~50 MB) are generated with `pnpm audio:generate --band N`
+# and must move to object storage before they ship; committing them here is the
+# decision to make when that happens, not a default.
 
 # content packs are committed on purpose; the vendor dumps are large but are
 # the offline source of truth for `pnpm content:build`

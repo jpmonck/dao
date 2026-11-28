@@ -27,14 +27,20 @@ interface RawManifest {
 let cache: Record<string, string> | null = null;
 
 /**
- * A manifest path must be relative, inside the audio tree, and an mp3.
- * Anything else is ignored rather than trusted: this string ends up in an
- * `<audio src>`, so a bad manifest must not become a redirect.
+ * Normalise a manifest path to a URL the player can use.
+ *
+ * The generator writes `/audio/zh/<sha1>.mp3`; older or hand-made manifests may
+ * use the relative form `zh/<sha1>.mp3`. Both are accepted and normalised.
+ * Anything else — a traversal, an absolute URL, a non-mp3, another host — is
+ * rejected: this string ends up in an `<audio src>`, so a bad manifest must not
+ * become a redirect.
  */
 export function safeAudioUrl(file: unknown): string | null {
   if (typeof file !== "string" || file.length === 0 || file.length > 200) return null;
-  if (!/^(zh|en)\/[A-Za-z0-9._-]+\.mp3$/.test(file)) return null;
-  return `/audio/${file}`;
+  const relative = file.startsWith("/audio/") ? file.slice("/audio/".length) : file;
+  if (relative.startsWith("/") || relative.includes("..")) return null;
+  if (!/^(zh|en)\/[A-Za-z0-9._-]+\.mp3$/.test(relative)) return null;
+  return `/audio/${relative}`;
 }
 
 function parseEntries(raw: unknown): Record<string, string> {

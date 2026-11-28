@@ -4,15 +4,19 @@ import { describe, it } from "node:test";
 import { audioForKeys, parseAudioManifest, safeAudioUrl } from "./manifest";
 
 describe("safeAudioUrl", () => {
-  it("accepts the shape the generator writes", () => {
+  it("accepts both shapes a manifest can carry", () => {
     assert.equal(safeAudioUrl("zh/0123456789abcdef.mp3"), "/audio/zh/0123456789abcdef.mp3");
     assert.equal(safeAudioUrl("en/abc.mp3"), "/audio/en/abc.mp3");
+    // What `pnpm audio:generate` actually writes.
+    assert.equal(safeAudioUrl("/audio/zh/abc.mp3"), "/audio/zh/abc.mp3");
   });
 
   it("rejects anything that is not a relative clip in the audio tree", () => {
     assert.equal(safeAudioUrl("../secrets.mp3"), null);
     assert.equal(safeAudioUrl("/etc/passwd.mp3"), null);
     assert.equal(safeAudioUrl("zh/../../x.mp3"), null);
+    assert.equal(safeAudioUrl("/audio/zh/../../x.mp3"), null);
+    assert.equal(safeAudioUrl("/audio//evil.example/x.mp3"), null);
     assert.equal(safeAudioUrl("https://evil.example/x.mp3"), null);
     assert.equal(safeAudioUrl("zh/x.wav"), null);
     assert.equal(safeAudioUrl("zh/x.mp3?x=1"), null);

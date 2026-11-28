@@ -186,9 +186,23 @@ Verified end to end with one synthetic clip: the loader attached 1 of 25 keys,
 `/hsk/unit/hsk1-u001` carried the `/audio/zh/…mp3` URL, and the file served 200.
 The artifact was then removed; `public/audio` is still 0 bytes.
 
-**Still blocked on a key.** Band 1 is 513 clips / 2,139 unique characters /
-$0.034. The full spine is 9,722 clips / 47,371 unique characters / $0.76. The
-runtime is ready; the purchase is not made.
+**Generated 2026-11-28 with Azure.** Bands 1–3 are complete and committed:
+1,684 clips, 22 MB, 100% key coverage on all 60 lessons
+(`pnpm audio:verify`). Generation took 104 s + 89 s + 177 s and cost, at the
+free-tier list price, nothing: the unique-character count was well under the
+500k monthly allowance.
+
+Two bugs were found only by generating for real, which is why the dry run is not
+the test:
+- Nothing read the manifest (see above).
+- The path whitelist rejected the `/audio/zh/…` form the generator actually
+  writes, so every entry was silently dropped — coverage read 0/655 until the
+  normalisation was fixed and covered by a test.
+
+Bands 4–9 remain: 8,038 clips, ~50 MB, needing an object-storage decision
+before they ship. `pnpm audio:verify` fails if the manifest names a file that is
+not on disk, so generating them locally without shipping them is a deliberate
+red build, not an accident.
 
 ---
 

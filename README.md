@@ -132,10 +132,15 @@ claims we refuse to make.
 ## Audio
 
 Narration is generated from the lesson scripts rather than recorded per request.
-`pnpm audio:report` reports the budget without network access: 9,722 clips,
-about 62 minutes of runtime, 47,371 unique characters — roughly $0.76 one-time
-at $16/1M characters. The app currently speaks through the browser's installed
-Mandarin voice when no pre-generated audio is present.
+HSK 1–3 is generated and committed: 1,684 Azure clips, 22 MB, complete coverage
+on all 60 lessons, so those lessons never touch browser speech. `pnpm audio:verify`
+checks the manifest against disk and prints coverage per band; `pnpm audio:check`
+tests the provider credentials with one two-character request.
+
+Bands 4–9 are not generated yet: 8,038 clips, about 50 MB, which need object
+storage rather than the repository. `pnpm audio:report` reports the whole-spine
+budget without network access (9,722 clips, 47,371 unique characters, roughly
+$0.76 at $16/1M characters).
 
 ## Honest limits
 
@@ -145,8 +150,9 @@ Mandarin voice when no pre-generated audio is present.
   result lives in this browser.
 - Milestone evidence lives in this browser too. Two capabilities are measured
   from drill accuracy; the rest are self-reported, and the UI says which.
-- Listening and tone drills use the browser's speech synthesis. With no Mandarin
-  voice installed, audio drills say so and stay text-only.
+- Listening and tone drills use the browser's speech synthesis. Lessons in HSK
+  1–3 play generated audio; the drills and the HSK 4–9 lessons still speak
+  through an installed Mandarin voice, and say so when there is none.
 - HSK band names describe the vocabulary and grammar a unit uses. They are not
   an official HSK score.
 - Some grammar explanations are marked `auto-drafted` and have not been
