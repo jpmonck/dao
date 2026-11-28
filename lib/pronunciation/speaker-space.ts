@@ -301,23 +301,59 @@ export function anchorOctaves(
 /**
  * Canonical Chao trajectory for a tone, from the same templates v1 uses, so the
  * two scorers compare against the same targets rather than different ones.
+ *
+ * `position` selects which realisation is being asked for. A syllable read on
+ * its own, or in a drill, is the citation form; the last syllable of a word is
+ * produced phrase-finally, where the tone is realised over a shorter range and
+ * Tone 3 is a half-dip rather than a full dip-and-rise. Grading the first
+ * against the second is the mismatch Gate B exists to fix.
  */
-export function chaoTemplate(tone: ToneNumber): number[] {
-  return TONE_TEMPLATES[tone].map((height) => CHAO_FLOOR + (CHAO_CEILING - CHAO_FLOOR) * height);
+export function chaoTemplate(tone: ToneNumber, position: ToneTargetPosition = 'citation'): number[] {
+  const heights = position === 'final' ? PHRASE_FINAL_HEIGHTS[tone] : TONE_TEMPLATES[tone];
+  return heights.map((height) => CHAO_FLOOR + (CHAO_CEILING - CHAO_FLOOR) * height);
 }
+
+/**
+ * Phrase-final shapes, in the same 0..1 height space as `TONE_TEMPLATES`.
+ *
+ * These are the standard attested realisations (44, 34, 21, 51), not numbers
+ * fitted to the golden set: T1 loses its final step, T2 rises over a raised
+ * floor, T3 loses the final rise and stays low, T4 is largely unchanged. The
+ * point of declaring them here is that the choice can be argued with, rather
+ * than being hidden inside a fitted constant.
+ */
+export const PHRASE_FINAL_HEIGHTS: Record<ToneNumber, number[]> = {
+  0: [0.42, 0.4, 0.38, 0.36, 0.34],
+  1: [0.78, 0.78, 0.76, 0.75, 0.74],
+  2: [0.55, 0.62, 0.72, 0.83, 0.92],
+  3: [0.45, 0.38, 0.3, 0.22, 0.15],
+  4: [0.95, 0.8, 0.55, 0.28, 0.1],
+};
 
 /** Points each syllable contributes to the expected word path. */
 const POINTS_PER_SYLLABLE = 20;
 
+/**
+ * Which realisation of a tone the target describes. `citation` is a syllable
+ * with its own stress; `final` is the last syllable of a word, where the tone
+ * is compressed and Tone 3 loses its final rise.
+ */
+export type ToneTargetPosition = 'citation' | 'final';
+
 /** The expected Chao path for a tone sequence, concatenated syllable by syllable. */
-export function expectedPath(tones: ReadonlyArray<ToneNumber>): number[] {
+export function expectedPath(
+  tones: ReadonlyArray<ToneNumber>,
+  options: { finalPosition?: ToneTargetPosition } = {},
+): number[] {
+  const finalPosition = options.finalPosition ?? 'citation';
   const out: number[] = [];
-  for (const tone of tones) {
+  tones.forEach((tone, index) => {
+    const isFinal = finalPosition === 'final' && index === tones.length - 1;
     // Concatenate rather than smooth across the join: a syllable boundary is a
     // real discontinuity in Chao space (T4 ends at 1, the next T1 starts at 5),
     // and smoothing it would delete the level jump that separates sequences.
-    out.push(...normaliseContour(chaoTemplate(tone), POINTS_PER_SYLLABLE));
-  }
+    out.push(...normaliseContour(chaoTemplate(tone, isFinal ? 'final' : 'citation'), POINTS_PER_SYLLABLE));
+  });
   return out;
 }
 
@@ -351,6 +387,12 @@ export interface SpeakerSpaceOptions {
    * throws away the only level information it has.
    */
   centre?: boolean;
+  /**
+   * Score against the phrase-final realisation of the last tone rather than the
+   * citation one. A drill says the whole word, so its last syllable is
+   * phrase-final and is not being asked to produce a full citation contour.
+   */
+  finalPosition?: ToneTargetPosition;
 }
 
 export function scoreInSpeakerSpace(
@@ -362,7 +404,7 @@ export function scoreInSpeakerSpace(
   if (path.length < 2 || tones.length === 0) {
     return { distance: Number.POSITIVE_INFINITY, score: 0, verdict: 'wrong' };
   }
-  let expected = expectedPath(tones);
+  let expected = expectedPath(tones, { finalPosition: options.finalPosition });
   let observed = observedPath(path);
   if (options.centre) {
     const observedOffset = median(observed);

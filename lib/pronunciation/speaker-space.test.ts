@@ -95,6 +95,20 @@ test('expectedPath concatenates one segment per syllable without smoothing the j
   assert.ok(jump > 2, `expected a level jump at the syllable boundary, got ${jump.toFixed(2)}`);
 });
 
+test('expectedPath only moves the last syllable when asked for a final target', () => {
+  const citation = expectedPath([1, 2, 3]);
+  const final = expectedPath([1, 2, 3], { finalPosition: 'final' });
+  const segment = citation.length / 3;
+  assert.deepEqual(final.slice(0, segment * 2), citation.slice(0, segment * 2));
+
+  // The whole point of Gate B: a phrase-final T3 is a half-dip, so its target
+  // ends lower than the citation target, which rises at the end.
+  const citationTail = expectedPath([3]);
+  const finalTail = expectedPath([3], { finalPosition: 'final' });
+  assert.ok(finalTail[finalTail.length - 1] < citationTail[citationTail.length - 1] - 0.5);
+  assert.ok(finalTail[finalTail.length - 1] < finalTail[0]);
+});
+
 test('scoreInSpeakerSpace prefers the tone that was produced', () => {
   const space = { lowSt: -4, highSt: 8, source: 'reference' as const };
   // A level trajectory close to T1.

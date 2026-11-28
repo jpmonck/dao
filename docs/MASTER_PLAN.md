@@ -510,16 +510,66 @@ five-syllable utterance must be aligned (a two-syllable assumption silently
 placed the word end 25 ms into the clip); `f-xiai` has two syllables too quiet
 for the pitch tracker and is reported as skipped rather than failing the run.
 
+#### Gate B — built, measured, falsified 2026-11-28
+
+Gate A removed the position excuse, so Gate B removed the target excuse: score
+the *last syllable of a word* against the phrase-final realisation instead of
+the citation one. `PHRASE_FINAL_HEIGHTS` declares the standard attested shapes
+(44/34/21/51 — T1 loses its final step, T2 rises over a raised floor, T3 drops
+its final rise, T4 is unchanged), `scoreInSpeakerSpace` takes
+`finalPosition: 'final'`, and `pnpm tone:eval:v2` reports the same 47 words both
+ways. Nothing was fitted to the set; the targets are a prior, so there is no
+leave-one-out to report and the comparison is honest.
+
+| targets | words | position #1 | position #2 |
+| --- | --- | --- | --- |
+| citation (baseline) | 23.4% (11/47) | 27/47 | 14/47 |
+| phrase-final | **10.6% (5/47)** | 29/47 | **5/47** |
+| phrase-final, utterance-centred | 19.1% (9/47) | 27/47 | 12/47 |
+
+Final targets make it worse, and they make it worse exactly where they were
+meant to help: position two falls from 14 to 5. Position one creeps up, which is
+just the ranking reshuffling.
+
+**Why: the contrast is not in the audio.** Splitting every two-syllable word at
+its midpoint and measuring the net change across the second half gives, per
+final tone (n = clips, sd = within-tone spread):
+
+| final tone | net change | sd | n |
+| --- | --- | --- | --- |
+| T1 | +3.9 st | 5.8 | 7 |
+| T2 | −1.1 st | 5.8 | 16 |
+| T3 | −6.5 st | 3.8 | 8 |
+| T4 | −2.2 st | 5.2 | 16 |
+
+T2 and T4 — 32 of the 47 words — differ by **1.1 semitones against a within-class
+spread of 5.8**. The two classes overlap almost completely. Only T3 is
+separable, and only because it falls a long way. No target, no alignment and no
+model can recover a distinction that the recording does not contain: the second
+syllable of these clips is a declination ramp, not a tone.
+
+That closes the loop on all three numbers. Adding context lowered agreement
+(Gate A). Fixing the target lowered it again (Gate B). The remaining explanation
+is the audio, and it is the one the earlier diagnostics kept pointing at — half
+the clips an octave out, a Chao level of register noise within a tone class, and
+final syllables that never realise their contour.
+
+**So S3b's blocker is data, not modelling.** The 85% word gate needs recordings
+whose final syllables carry tone — human recordings (already the plan's S3
+dependency) or a different voice/engine — and until one of those exists the
+word tier cannot be validated, however the scorer is arranged. What *is* validated
+today is the citation tier at 66.7%, which is also the only form the audio
+realises cleanly, so that is what a tone drill can honestly score.
+
 **What this changes about the gates.** The 85% word gate is not reachable with
 this audio and these targets, so it must be split before it can be passed:
 
 - **Gate A — realised-tone audio.** *Measured and closed above: it does not
   work.* Framed audio is now a calibration set, not a scoring tier.
-- **Gate B — positional targets.** Targets for the `final` (and later `medial`)
-  position, taken from how phrase-final syllables are actually produced rather
-  than hand-drawn citation diacritics, with leave-one-out reported so the fit is
-  not laundered into the score. The priors are standard (final 21/34/44/51) and
-  are tested once; if they fail, that is an answer too.
+- **Gate B — positional targets.** *Measured and closed above: it makes things
+  worse, because final T2 and T4 are indistinguishable in the recording.* The
+  phrase-final targets are now declared in `speaker-space.ts` and stay usable if
+  better audio arrives.
 - **Gate C — the octave question.** *Partly answered the same day.* The
   harmonic spacing in the spectrum shows the audio's periodicity really is
   halved on the T2/T3 clips, and re-synthesising the same text reproduces it
@@ -530,10 +580,12 @@ this audio and these targets, so it must be split before it can be passed:
 - Citation ≥85%, false negatives <10%, and the human tier as before.
 
 **Status:** the representation is built, measured, and committed; it is not
-wired into the app and no user-facing score changed. Gate A is closed (framed
-audio lowers agreement to 13.0%), so the next move is Gate B — positional
-targets on the isolated tier — followed by Gate C for the octave question.
-Sentence-level scoring is parked until prominence is in the model.
+wired into the app and no user-facing score changed. Gates A and B are both
+closed as negative results, and together they say the blocker is the recordings
+rather than the model: final T2 and T4 are 1.1 st apart against a 5.8 st spread.
+The next move is audio — human recordings, or a different voice — and until then
+only the citation tier (66.7%) can honestly be scored. Sentence-level tone
+scoring stays parked until prominence is in the model.
 
 **Exit gates** (all reported by `pnpm tone:eval`, all in CI)
 

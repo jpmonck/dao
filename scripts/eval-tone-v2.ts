@@ -38,6 +38,7 @@ import {
   speakerSpaceFromContours,
   toChao,
   type SpeakerSpace,
+  type ToneTargetPosition,
 } from "@/lib/pronunciation/speaker-space";
 
 const ROOT = path.join(process.cwd(), "content", "eval");
@@ -109,7 +110,15 @@ function centreChao(levels: number[], expected: number[]): { observed: number[];
   };
 }
 
-function evaluate(space: SpeakerSpace, subset: Clip[], centre = false) {
+interface ScoreOptions {
+  /** Remove one offset per utterance before comparing. */
+  centre?: boolean;
+  /** Which realisation of the last tone the expected path describes. */
+  finalPosition?: ToneTargetPosition;
+}
+
+function evaluate(space: SpeakerSpace, subset: Clip[], options: ScoreOptions = {}) {
+  const { centre = false, finalPosition } = options;
   const perTone: Record<number, number> = { 1: 0, 2: 0, 3: 0, 4: 0 };
   const perToneTotal: Record<number, number> = { 1: 0, 2: 0, 3: 0, 4: 0 };
   const positions: Array<{ total: number; correct: number }> = [];
@@ -124,7 +133,7 @@ function evaluate(space: SpeakerSpace, subset: Clip[], centre = false) {
     const label = clip.item.tones;
     const candidates = sequencesOf(label.length).map((sequence) => ({
       sequence,
-      distance: scoreInSpeakerSpace(levels, sequence, { centre }).distance,
+      distance: scoreInSpeakerSpace(levels, sequence, { centre, finalPosition }).distance,
     }));
     const ranked = [...candidates].sort((a, b) => a.distance - b.distance);
     const labelEntry = candidates.find((entry) => entry.sequence.every((tone, i) => tone === label[i]));
@@ -157,10 +166,12 @@ function mean(values: number[]): number {
   return values.length === 0 ? Number.NaN : values.reduce((sum, value) => sum + value, 0) / values.length;
 }
 
-function report(name: string, space: SpeakerSpace, centre = false): void {
-  const cit = evaluate(space, citation, centre);
-  const wrd = evaluate(space, words, centre);
-  console.log(`\n=== ${name}${centre ? " · utterance-centred" : " · level kept"} ===`);
+function report(name: string, space: SpeakerSpace, options: ScoreOptions = {}): void {
+  const { centre = false, finalPosition } = options;
+  const cit = evaluate(space, citation, { centre });
+  const wrd = evaluate(space, words, options);
+  const suffix = `${centre ? " · utterance-centred" : " · level kept"}${finalPosition ? ` · ${finalPosition} targets` : ""}`;
+  console.log(`\n=== ${name}${suffix} ===`);
   console.log(`space: low ${space.lowSt.toFixed(2)} st · high ${space.highSt.toFixed(2)} st · span ${(space.highSt - space.lowSt).toFixed(2)} st · source ${space.source}`);
   console.log(`citation: ${cit.correct}/${cit.total} = ${(cit.agreement * 100).toFixed(1)}%`);
   console.log(`words:    ${wrd.correct}/${wrd.total} = ${(wrd.agreement * 100).toFixed(1)}%`);
@@ -181,8 +192,13 @@ function report(name: string, space: SpeakerSpace, centre = false): void {
 
 console.log(`\nreference F0 (shared median): ${referenceHz.toFixed(0)} Hz · ${clips.length} clips`);
 report("measured space", measured ?? fallback);
-report("measured space", measured ?? fallback, true);
+report("measured space", measured ?? fallback, { centre: true });
 report("declared fallback space", fallback);
+
+// Gate B: the last syllable of a word is produced phrase-finally, so grade it
+// against the phrase-final realisation instead of the citation one.
+report("GATE B measured space", measured ?? fallback, { finalPosition: "final" });
+report("GATE B measured space", measured ?? fallback, { finalPosition: "final", centre: true });
 
 // Where does each citation tone land in the measured space?
 const space = measured ?? fallback;
@@ -243,4 +259,26 @@ console.log(
 for (const row of pairRows) {
   if (row.n < 2) continue;
   console.log(`    ${row.pair}: ${row.average.toFixed(1)} st · sd ${row.sd.toFixed(1)} (n=${row.n})`);
+}
+
+/**
+ * Does the second syllable carry its tone at all?
+ *
+ * If the last syllable of a word were only a declination ramp, every final tone
+ * would fall by the same amount and no target could ever separate them. Splitting
+ * each two-syllable word at its midpoint and measuring the *net change* across
+ * the second half asks that directly, without fitting anything: the tones differ
+ * only if these means differ.
+ */
+console.log("\nsecond-syllable net change by final tone (semitones, midpoint split):");
+for (const tone of TONES) {
+  const values: number[] = [];
+  for (const clip of words.filter((entry) => entry.item.tones[entry.item.tones.length - 1] === tone)) {
+    const half = Math.floor(clip.semitones.length / 2);
+    const tail = clip.semitones.slice(half);
+    if (tail.length < 3) continue;
+    values.push(tail[tail.length - 1] - tail[0]);
+  }
+  const sd = values.length < 2 ? 0 : Math.sqrt(mean(values.map((value) => (value - mean(values)) ** 2)));
+  console.log(`  final T${tone}: ${mean(values) >= 0 ? "+" : ""}${mean(values).toFixed(1)} st · sd ${sd.toFixed(1)} (n=${values.length})`);
 }
