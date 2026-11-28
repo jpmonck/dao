@@ -20,12 +20,24 @@ export interface DialogueTurn {
   en: string;
 }
 
+export interface DialogueProperNoun {
+  hanzi: string;
+  pinyin: string;
+  en: string;
+}
+
 export interface Dialogue {
   unitId: string;
   title: string;
   setting: string;
   turns: DialogueTurn[];
   targetWords: string[];
+  /**
+   * People and places the dialogue mentions. Declared instead of guessed: HSK
+   * word lists deliberately leave proper nouns out, so without this a text
+   * about 小高 would report 高 as an unknown word the learner must study.
+   */
+  names?: DialogueProperNoun[];
   notes: string | null;
 }
 

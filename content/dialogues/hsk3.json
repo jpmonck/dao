@@ -559,6 +559,13 @@
           "en": "Then you could invite him to eat with you."
         }
       ],
+      "names": [
+        {
+          "hanzi": "北京",
+          "pinyin": "Běijīng",
+          "en": "Beijing"
+        }
+      ],
       "targetWords": ["邻居", "留学生", "聊", "了解"],
       "notes": "Can ask about a new neighbour, comment on someone's spoken Chinese, and explain why someone came to China."
     },

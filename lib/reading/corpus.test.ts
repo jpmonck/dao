@@ -1,0 +1,164 @@
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+
+import { USABLE_COVERAGE } from "@/lib/reading/coverage";
+import { corpusSize, rankReading, readText, readingTable } from "@/lib/reading/corpus";
+import { READING_BANDS } from "@/lib/reading/shared";
+
+/**
+ * The reading library is the first place the app states a number about the
+ * learner's comprehension, so the queue and the text page have to agree. These
+ * tests are mostly about that agreement: a dialogue advertised at 96% must not
+ * say 91% when opened.
+ */
+
+describe("reading corpus", () => {
+  it("has the dialogues the loader counts", () => {
+    const size = corpusSize();
+    assert.equal(size.texts, 175);
+    assert.ok(size.characters > 15_000, `expected a real corpus, got ${size.characters}`);
+    assert.ok(size.words > 10_000);
+  });
+
+  it("measures every text at every band", () => {
+    const table = readingTable();
+    assert.equal(table.length, 175);
+    for (const entry of table) {
+      assert.equal(entry.ratios.length, READING_BANDS.length);
+      for (const ratio of entry.ratios) {
+        assert.ok(ratio >= 0 && ratio <= 1, `${entry.id} has ratio ${ratio}`);
+      }
+      assert.ok(entry.length > 0);
+    }
+  });
+
+  it("never lowers coverage as the learner's band rises", () => {
+    for (const entry of readingTable()) {
+      for (let index = 1; index < entry.ratios.length; index += 1) {
+        assert.ok(
+          entry.ratios[index]! >= entry.ratios[index - 1]! - 1e-9,
+          `${entry.id} loses coverage going from band ${index} to ${index + 1}`,
+        );
+      }
+    }
+  });
+
+  it("queues only what clears the threshold, and puts everything else in study", () => {
+    for (const band of READING_BANDS) {
+      const { queue, study } = rankReading(band);
+      assert.equal(queue.length + study.length, 175);
+      for (const text of queue) {
+        assert.ok(text.coverage.ratio >= USABLE_COVERAGE, `${text.id} at band ${band} should not be queued`);
+      }
+      for (const text of study) {
+        assert.ok(text.coverage.ratio < USABLE_COVERAGE);
+      }
+    }
+  });
+
+  it("does not queue text by band alone: a harder readable text outranks an easier one", () => {
+    const { queue } = rankReading(1);
+    assert.ok(queue.length > 1);
+    // The first few must all be readable; the ranking is by coverage, then band.
+    for (let index = 1; index < Math.min(queue.length, 20); index += 1) {
+      const previous = queue[index - 1]!;
+      const current = queue[index]!;
+      assert.ok(previous.coverage.ratio >= current.coverage.ratio - 1e-9);
+    }
+  });
+
+  it("agrees with itself: the queue number and the text page number are the same", () => {
+    for (const band of [1, 3, 5, 7]) {
+      const { queue } = rankReading(band);
+      for (const text of queue.slice(0, 12)) {
+        const view = readText(text.id, band);
+        assert.ok(view, `${text.id} should open at band ${band}`);
+        assert.equal(
+          view.coverage.ratio.toFixed(4),
+          text.coverage.ratio.toFixed(4),
+          `${text.id} at band ${band}: queue said ${text.coverage.ratio}, page said ${view.coverage.ratio}`,
+        );
+      }
+    }
+  });
+
+  it("reconstructs the original text exactly from the tokens", () => {
+    for (const id of ["hsk1-u001", "hsk3-u010", "hsk7-u020"]) {
+      const view = readText(id, 3);
+      assert.ok(view, `${id} should exist`);
+      view.turns.forEach((turn, index) => {
+        assert.equal(turn.tokens.map((token) => token.text).join(""), view.text.turns[index]!.hanzi);
+      });
+    }
+  });
+
+  it("marks exactly the unknown words it lists in the glossary", () => {
+    const view = readText("hsk2-u001", 1);
+    assert.ok(view);
+    const marked = new Set<string>();
+    for (const turn of view.turns) {
+      for (const token of turn.tokens) if (!token.known && token.kind !== "other") marked.add(token.text);
+    }
+    assert.deepEqual(
+      [...marked].sort(),
+      view.glossary.map((entry) => entry.text).sort(),
+    );
+    assert.deepEqual([...marked], ["帮"]);
+  });
+
+  it("gives an unknown word its pinyin and gloss when the lexicon has them", () => {
+    const view = readText("hsk2-u001", 1);
+    assert.ok(view);
+    const entry = view.glossary.find((item) => item.text === "帮");
+    assert.ok(entry);
+    assert.ok(entry.pinyin && entry.pinyin.length > 0, "expected pinyin for 帮");
+    assert.ok(entry.gloss && entry.gloss.length > 0, "expected a gloss for 帮");
+  });
+
+  it("returns null for a text that does not exist", () => {
+    assert.equal(readText("nope-u999", 1), null);
+  });
+
+  it("stays readable at the band it was written for", () => {
+    // The dialogues were authored under a unit vocabulary constraint. They are
+    // not perfectly clean: a handful carry one word from just above their band
+    // (hsk1-u007 uses 一起, an HSK 2 word), which is the intended new-word load,
+    // not a violation. What must hold is that every dialogue clears the reading
+    // threshold at its own band, or it is not comprehensible input at all.
+    for (const band of READING_BANDS) {
+      const { queue, study } = rankReading(band);
+      const own = [...queue, ...study].filter((text) => text.band === band);
+      assert.ok(own.length > 0, `expected band-${band} text`);
+      for (const text of own) {
+        assert.ok(
+          text.coverage.ratio >= USABLE_COVERAGE,
+          `${text.id} is only ${(text.coverage.ratio * 100).toFixed(1)}% at its own band`,
+        );
+      }
+    }
+  });
+
+  it("does not count proper nouns as vocabulary", () => {
+    // 北京 is not in the HSK word list, and 高 is a surname here. A text about
+    // 小高 must not tell a beginner that 高 is a word they are missing.
+    const beijing = readText("hsk2-u005", 2);
+    assert.ok(beijing);
+    assert.deepEqual(beijing.glossary.map((entry) => entry.text), ["张"]);
+    // 张 here is the measure word for tickets (两张), a genuine band-3 word,
+    // not a name — so it stays in the glossary while 北京 does not.
+    const nameTokens = beijing.turns.flatMap((turn) =>
+      turn.tokens.filter((token) => token.kind === "name"),
+    );
+    assert.deepEqual(new Set(nameTokens.map((token) => token.text)), new Set(["北京"]));
+    assert.ok(beijing.names.some((noun) => noun.hanzi === "北京"));
+
+    const xiaogao = readText("hsk1-u011", 1);
+    assert.ok(xiaogao);
+    assert.ok(!xiaogao.glossary.some((entry) => entry.text === "高"));
+    const gao = xiaogao.turns
+      .flatMap((turn) => turn.tokens)
+      .find((token) => token.text === "小高");
+    assert.equal(gao?.kind, "name");
+    assert.equal(gao?.gloss, "Xiao Gao (a name)");
+  });
+});

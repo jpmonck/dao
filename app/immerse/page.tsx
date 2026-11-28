@@ -101,6 +101,23 @@ export default function ImmersePage() {
           </p>
         </header>
 
+        <section aria-labelledby="library-heading" className="mt-8 rounded-lg border border-border bg-card p-5">
+          <h2 id="library-heading" className="text-lg font-semibold">
+            Not ready for native material yet?
+          </h2>
+          <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+            175 dialogues written for this course, each measured against the HSK vocabulary of your
+            band, so you only see text you can actually read. Below HSK 3 that library is the input;
+            the links below are where you go once it is too easy.
+          </p>
+          <Link
+            href="/read"
+            className="mt-3 inline-flex rounded-md border border-border px-3 py-1.5 text-sm font-medium hover:bg-secondary"
+          >
+            Open the graded reader
+          </Link>
+        </section>
+
         <section aria-labelledby="ladder-heading" className="mt-10">
           <h2 id="ladder-heading" className="text-lg font-semibold">
             The order to use them in

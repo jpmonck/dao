@@ -228,6 +228,13 @@
       "targetWords": [
         "跟"
       ],
+      "names": [
+        {
+          "hanzi": "北京",
+          "pinyin": "Běijīng",
+          "en": "Beijing"
+        }
+      ],
       "notes": "票 is not in this unit yet; the counter says 两张, and 跟 joins the two travellers."
     },
     {
@@ -458,6 +465,13 @@
       ],
       "targetWords": [
         "旅游"
+      ],
+      "names": [
+        {
+          "hanzi": "北京",
+          "pinyin": "Běijīng",
+          "en": "Beijing"
+        }
       ],
       "notes": null
     },
@@ -691,6 +705,13 @@
       ],
       "targetWords": [
         "网上"
+      ],
+      "names": [
+        {
+          "hanzi": "北京",
+          "pinyin": "Běijīng",
+          "en": "Beijing"
+        }
       ],
       "notes": null
     },
@@ -931,6 +952,13 @@
       "targetWords": [
         "周",
         "走"
+      ],
+      "names": [
+        {
+          "hanzi": "北京",
+          "pinyin": "Běijīng",
+          "en": "Beijing"
+        }
       ],
       "notes": null
     }

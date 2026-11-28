@@ -26,6 +26,7 @@ import {
   Users,
   BookType,
   PenLine,
+  BookOpenCheck,
   Radio,
   Gauge,
   Network,
@@ -76,6 +77,11 @@ const navigationItems = [
     key: "nav.characters",
     href: "/characters",
     icon: BookType,
+  },
+  {
+    key: "nav.read",
+    href: "/read",
+    icon: BookOpenCheck,
   },
   {
     key: "nav.write",

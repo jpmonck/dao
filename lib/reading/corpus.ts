@@ -1,0 +1,258 @@
+/**
+ * The reading library: the authored dialogues, levelled by what a learner can
+ * actually read rather than by what band they were written for.
+ *
+ * `/immerse` used to be a curated link list. This is the other half of that
+ * page — a queue of text that exists in the repository, ranked by measured
+ * coverage against a stated vocabulary list, so "is this readable for me" has
+ * an answer instead of a star rating.
+ *
+ * The corpus is small (175 dialogues, about 16,600 characters) because it was
+ * authored as comprehensible input, one dialogue per unit. It is the part of the
+ * library that can be levelled exactly. Native material has to be indexed, and
+ * that is a different job.
+ */
+import { getDialoguePacks } from "@/lib/content/dialogues";
+import { getCharacterRow, getWords } from "@/lib/content/load";
+import type { Word } from "@/content/schema";
+import {
+  USABLE_COVERAGE,
+  measureCoverage,
+  vocabularyThroughBand,
+  type Coverage,
+  type KnownVocabulary,
+} from "./coverage";
+import { buildLexicon, segment, type Lexicon } from "./segment";
+import {
+  READING_BANDS,
+  type RankedText,
+  type ReadingEntry,
+  type ReadingText,
+  type ReadingTokenView,
+  type ReadingView,
+} from "./shared";
+
+export {
+  COVERAGE_COPY,
+  READING_BANDS,
+  bandLabel,
+  isReadingBand,
+  type RankedText,
+  type ReadingBand,
+  type ReadingEntry,
+  type ReadingText,
+  type ReadingTokenView,
+  type ReadingTurn,
+  type ReadingView,
+} from "./shared";
+
+interface Corpus {
+  texts: ReadingText[];
+  words: Word[];
+  lexicon: Lexicon;
+}
+
+let cache: Corpus | null = null;
+
+function corpus(): Corpus {
+  if (cache) return cache;
+  const words = getWords();
+  const texts: ReadingText[] = [];
+  for (const pack of getDialoguePacks()) {
+    for (const dialogue of pack.dialogues) {
+      if (!dialogue.unitId || dialogue.turns.length === 0) continue;
+      texts.push({
+        id: dialogue.unitId,
+        band: Number(pack.band) || 1,
+        title: dialogue.title,
+        setting: dialogue.setting,
+        turns: dialogue.turns.map((turn) => ({
+          speaker: turn.speaker,
+          hanzi: turn.hanzi,
+          pinyin: turn.pinyin,
+          en: turn.en,
+        })),
+        targetWords: dialogue.targetWords ?? [],
+        names: dialogue.names ?? [],
+        notes: dialogue.notes ?? null,
+      });
+    }
+  }
+  cache = {
+    texts,
+    words,
+    lexicon: buildLexicon(words.map((word) => ({ hanzi: word.hanzi, frequency: word.frequency }))),
+  };
+  return cache;
+}
+
+/** The vocabulary list a band selection implies, named so the UI can state it. */
+export function knownVocabulary(band: number): KnownVocabulary {
+  return vocabularyThroughBand(corpus().words, band);
+}
+
+export function corpusSize(): { texts: number; characters: number; words: number } {
+  const { texts, words } = corpus();
+  return {
+    texts: texts.length,
+    characters: texts.reduce(
+      (sum, text) => sum + text.turns.reduce((count, turn) => count + [...turn.hanzi].length, 0),
+      0,
+    ),
+    words: words.length,
+  };
+}
+
+function textBody(text: ReadingText): string {
+  return text.turns.map((turn) => turn.hanzi).join("\n");
+}
+
+const nameSets = new WeakMap<ReadingText, ReadonlySet<string>>();
+
+/** The proper nouns of one text, as the segmenter wants them. */
+function nameSet(text: ReadingText): ReadonlySet<string> {
+  const cached = nameSets.get(text);
+  if (cached) return cached;
+  const set = new Set(text.names.map((noun) => noun.hanzi));
+  nameSets.set(text, set);
+  return set;
+}
+
+/**
+ * Every text, measured against a vocabulary band.
+ *
+ * Ranking is by coverage first, then by band: among texts the learner can read,
+ * prefer the harder one. Coverage is what decides readability; band only breaks
+ * ties between texts that are equally readable, and putting band first would
+ * serve the easiest thing in the corpus forever.
+ */
+export function rankReading(band: number): {
+  queue: RankedText[];
+  study: RankedText[];
+  band: number;
+} {
+  const { texts, lexicon } = corpus();
+  const known = knownVocabulary(band);
+
+  const measured: RankedText[] = texts.map((text) => ({
+    ...text,
+    coverage: measureCoverage(segment(textBody(text), lexicon, nameSet(text)), known),
+    length: [...textBody(text)].filter((character) => character.trim().length > 0).length,
+  }));
+
+  const queue = measured
+    .filter((text) => text.coverage.ratio >= USABLE_COVERAGE)
+    .sort(
+      (a, b) => b.coverage.ratio - a.coverage.ratio || b.band - a.band || a.id.localeCompare(b.id),
+    );
+  const study = measured
+    .filter((text) => text.coverage.ratio < USABLE_COVERAGE)
+    .sort((a, b) => b.coverage.ratio - a.coverage.ratio || a.band - b.band);
+
+  return { queue, study, band };
+}
+
+/**
+ * One text, tokenised and annotated for a reader at a given band.
+ *
+ * The text is measured with the same rules as the queue, so a dialogue that says
+ * 96% here does not say 91% on the list.
+ */
+export function readText(id: string, band: number): ReadingView | null {
+  const { texts, lexicon, words } = corpus();
+  const text = texts.find((candidate) => candidate.id === id);
+  if (!text) return null;
+
+  const known = knownVocabulary(band);
+  const body = textBody(text);
+  const coverage = measureCoverage(segment(body, lexicon, nameSet(text)), known);
+
+  const byHanzi = new Map<string, Word>();
+  for (const word of words) if (!byHanzi.has(word.hanzi)) byHanzi.set(word.hanzi, word);
+
+  const annotate = (token: {
+    text: string;
+    kind: "word" | "char" | "name" | "other";
+  }): ReadingTokenView => {
+    if (token.kind === "other") return { text: token.text, kind: "other", known: true };
+    if (token.kind === "name") {
+      const noun = text.names.find((candidate) => candidate.hanzi === token.text);
+      return {
+        text: token.text,
+        kind: "name",
+        known: true,
+        pinyin: noun?.pinyin,
+        gloss: noun?.en,
+      };
+    }
+    const isKnown =
+      token.kind === "word" ? known.words.has(token.text) : known.characters.has(token.text);
+    if (isKnown) return { text: token.text, kind: token.kind, known: true };
+    const word = byHanzi.get(token.text);
+    if (word) {
+      return {
+        text: token.text,
+        kind: token.kind,
+        known: false,
+        pinyin: word.pinyin,
+        gloss: word.meanings[0] ?? "",
+      };
+    }
+    const character = getCharacterRow(token.text);
+    return {
+      text: token.text,
+      kind: token.kind,
+      known: false,
+      pinyin: character?.pinyin ?? undefined,
+      gloss: character?.gloss ?? undefined,
+    };
+  };
+
+  const turns = text.turns.map((turn) => ({
+    speaker: turn.speaker,
+    pinyin: turn.pinyin,
+    en: turn.en,
+    tokens: segment(turn.hanzi, lexicon, nameSet(text)).map(annotate),
+  }));
+
+  const glossary = coverage.unknown.map((entry) => {
+    const word = byHanzi.get(entry.text);
+    if (word) return { text: entry.text, pinyin: word.pinyin, gloss: word.meanings[0], count: entry.count };
+    const character = getCharacterRow(entry.text);
+    return {
+      text: entry.text,
+      pinyin: character?.pinyin ?? undefined,
+      gloss: character?.gloss ?? undefined,
+      count: entry.count,
+    };
+  });
+
+  return { text, names: text.names, coverage, turns, glossary };
+}
+
+/**
+ * The whole library measured at every band, for the browser.
+ *
+ * 175 texts times 7 bands is 1,225 numbers: small enough to ship to the client
+ * so choosing a band is instant, and cheap enough to compute once per process.
+ * The alternative — measuring in the browser — would mean shipping the 10,896
+ * word lexicon with the page.
+ */
+export function readingTable(): ReadingEntry[] {
+  const { texts, lexicon } = corpus();
+  return texts.map((text) => {
+    const body = textBody(text);
+    const tokens = segment(body, lexicon, nameSet(text));
+    return {
+      id: text.id,
+      band: text.band,
+      title: text.title,
+      setting: text.setting,
+      length: [...body].filter((character) => character.trim().length > 0).length,
+      targetWords: text.targetWords,
+      ratios: READING_BANDS.map(
+        (band) => measureCoverage(tokens, knownVocabulary(band)).ratio,
+      ),
+    };
+  });
+}
