@@ -661,6 +661,46 @@ everything else.
   only — averaging an ungraded attempt into an average would be the exact
   laundering the ladder is there to prevent.
 
+#### Human recordings — tooling ready, audio pending — 2026-11-28
+
+Every remaining number in S3b is bounded by what a synthesiser chooses to
+realise, so the human tier is now a pipeline rather than an intention.
+
+- **`pnpm tone:sheet`** writes `content/eval/recording-sheet.md`: 107 takes,
+  numbered 1–107 in the order `pnpm tone:ingest` reads filenames, with the shape
+  of each tone spelled out. It is generated from the manifest rather than typed,
+  because a sheet that drifts from the labels is how a golden set silently
+  acquires wrong ones.
+- **Protocol, and the reason for each rule.** One item per take (two items in a
+  file cannot be attributed). Two takes each, `007b.m4a` for the second (a bad
+  first take should not cost a re-record of the whole set). No trimming,
+  normalising or de-noising — the contour is the measurement, so a repaired take
+  is a different take. Citation form, because that is what the drill asks a
+  learner for. Session breaks, because a tired voice is a different speaker.
+- **`pnpm tone:ingest <dir> --speaker <id> --kind native --consent`** converts to
+  16 kHz mono, audits every take, and *refuses rather than repairs*: too short,
+  too long, too quiet, clipped, no stable pitch, or a syllable boundary whose
+  energy valley is too shallow to trust. Rejects are listed for re-recording and
+  never appear in the manifest, so a half-recorded set is a smaller set rather
+  than a wrong one. `--consent` is mandatory and the speaker block records it;
+  `--speaker` must be pseudonymous.
+- **A separate manifest** (`tone-golden-human.json`). The synthetic tier is
+  deterministic and its agreement is ratcheted in CI; a human tier that quietly
+  joined it would move the floor every time somebody recorded a word.
+- **`pnpm tone:eval:human`** scores each tier in *its own* speaker space — a
+  learner is calibrated on their own voice, so pooling two speakers into one
+  range makes both wrong — and prints citation agreement, word agreement and the
+  second-syllable contrast side by side. With no recordings it says so and exits
+  0: it is a measurement waiting for data, not a gate, and it is not in CI.
+
+**What success looks like.** In the synthetic tier the last syllable's net
+change is −4.5 st for T2 and −4.7 st for T4 with an 8.2 st spread: overlapping
+classes, 32 of the 47 words. Human audio that carries its tones should separate
+them. If it does, the word gate becomes a target problem again and Gate B can be
+re-opened on real data instead of on synthesiser artefacts. If it does not, the
+problem is the scoring of connected speech itself, which is S3c's prominence
+question and should be answered there.
+
 **Status:** the representation is built, measured, and committed, and the
 citation tier is wired into the drill. Gates A and B
 are both closed as negative results, but the voice probe turned up the largest
