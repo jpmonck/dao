@@ -49,6 +49,12 @@ jobs:
       - name: Validate spine content
         run: pnpm content:verify
 
+      # Hermetic: committed WAVs, no credentials, no network. Fails only on a
+      # regression below the measured agreement baseline, and prints the gap to
+      # the 85% target so the number stays visible.
+      - name: Tone scorer calibration
+        run: pnpm tone:eval
+
       - name: Unit tests
         run: pnpm test
 

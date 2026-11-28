@@ -236,22 +236,62 @@ mp3s become redundant at that point and can be removed in a follow-up.
 
 ### S3 — Make the tone score trustworthy
 
-**Why now:** pronunciation is the product's credibility. Today the DTW boundaries
-(0.8 / 1.6 semitones) and the logistic mapping were chosen by inspection. Shipping
-more voice features on top of an uncalibrated score compounds the risk.
+**Status: harness shipped 2026-11-28; the scorer fails it.**
 
-**Write**
-- A golden set: 50–200 utterances with human tone labels, checked into
-  `content/eval/` with provenance and consent.
-- `scripts/eval-tone.ts`: agreement with the labels, per tone and per confusion
-  pair, printed in CI as a report.
-- Fit the thresholds to that set; record the fit and the resulting number.
-- Surface confidence in the UI: a screening signal, never a verdict.
+The measurement exists. The scorer does not pass it, and the number is now
+published rather than assumed.
+
+**Shipped**
+- `content/eval/tone-golden.json` — 60 single-syllable items, 15 per tone, across
+  varied onsets and rhymes, with tier (`synthetic` / `human`) and consent fields.
+- `content/eval/audio/*.wav` — 60 committed 16 kHz mono clips (3.0 MB), so the
+  evaluation is hermetic: no network, no Azure key, no ffmpeg in CI.
+- `scripts/build-tone-golden.ts` — regenerates the synthetic tier via Azure TTS.
+- `scripts/eval-tone.ts` + `lib/eval/tone-eval.ts` — agreement, per-tone recall,
+  confusion matrix, distance margins, and an optional threshold fit.
+- Pitch tracker: the difference function is now normalised from lag 1 (it was
+  starting at `minLag`, which left `d'(τ) = τ` and made the first lag unusable),
+  and `stabiliseOctaves` repairs single-frame octave slips from creak and
+  breathy onsets. A test now runs a synthetic glide through the WAV decoder and
+  asserts the trajectory survives, which the old tests never checked.
+- CI runs `pnpm tone:eval` as a **ratchet**: it fails on a regression below the
+  measured baseline, and prints the gap to the target.
+
+**The number: 61.7% agreement on the synthetic tier** (37/60). Target 85%.
+Per tone: T1 53% · T2 87% · T3 20% · T4 87%. Median distance margin between the
+best and second-best template is 0.21 semitones — the scorer is barely
+separating the templates at all.
+
+**Diagnosis** (each point measured, not assumed)
+1. The tracker is not the main culprit. It recovers a 250→130 Hz glide to
+   within 1 Hz per frame, and steady tones exactly. It also locks onto the
+   second harmonic of male TTS output, which is harmless: a uniform octave
+   shift is invisible to a median-referenced contour.
+2. The audio does carry the tones, but single-syllable prompts are dominated by
+   declarative declination. An independent harmonic-product-spectrum estimate
+   puts the T4 clip's fall at ~15 semitones and the T2 clip's rise at ~9, while
+   the tracker-visible contour is compressed into 3–6 semitones near the
+   syllable edges. Eliciting the syllable inside a carrier phrase recovers more
+   of the excursion; single characters are poor calibration material.
+3. T3 fails because its shape (dip ~3 st, recover ~4 st) is the closest of the
+   four to a plain falling declination, and it is the shortest and most
+   creak-prone tone. It is the first thing to break when the margin is near zero.
+
+The conclusion is uncomfortable and worth stating plainly: **a DTW
+nearest-template comparison over a 20-point medians-referenced contour cannot
+separate four Mandarin tones at 85% on this material.** The next change is to
+the scorer's representation (normalise excursion before comparing, or classify
+on fitted slope/curvature features with a fitted decision boundary), not to the
+thresholds — thresholds cannot manufacture margin that the features do not
+have.
+
+**Still required:** the human tier. A synthetic-only set calibrates one voice
+reading canonical tones; it cannot tell you whether a learner's attempt was
+understood. Record 50+ human utterances with consent before calling this done.
 
 **Exit gate:** a published agreement number in the README, a CI report that shows
-it moving, and no threshold change without the number attached.
-
-**Size:** M for the code, but blocked on human-labelled recordings.
+it moving, and no threshold change without the number attached. *The README
+number exists; it is 61.7%.*
 
 ---
 

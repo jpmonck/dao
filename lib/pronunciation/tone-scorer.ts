@@ -29,8 +29,12 @@ export const MAX_F0_HZ = 400;
 /** Frame length and hop for the pitch tracker (ms). */
 export const PITCH_FRAME_MS = 40;
 export const PITCH_HOP_MS = 10;
-/** Normalised-autocorrelation peak below which a frame is treated as unvoiced. */
-export const VOICING_THRESHOLD = 0.35;
+/**
+ * YIN's absolute threshold on the cumulative-mean-normalised difference. The
+ * published default is 0.1; 0.15 trades a little extra voicing for fewer
+ * spurious periods in breathy onsets.
+ */
+export const VOICING_THRESHOLD = 0.15;
 /** Absolute RMS floor: quieter frames are never considered voiced. */
 const MIN_RMS = 0.004;
 /** Frames quieter than this fraction of the loudest frame are unvoiced. */
@@ -61,15 +65,25 @@ export interface PitchContour {
 }
 
 /**
- * Track F0 with a normalised-autocorrelation ("YIN-lite") detector.
+ * Track F0 with the YIN cumulative-mean-normalised difference function.
  *
- * For each 40 ms frame we search lags corresponding to 60-400 Hz, normalise the
- * autocorrelation by the energy of both windows, take the shortest strong local
- * peak (to avoid octave-down errors), and refine it parabolically. Frames with
- * no peak above `VOICING_THRESHOLD`, or with too little energy, are gated out.
+ * The previous detector took the peak of a normalised autocorrelation. On real
+ * clips that reports the octave below roughly half the time: the correlation at
+ * twice the period is slightly *higher* than at the period, because a longer
+ * lag averages over fewer samples. A contour that jumps between 130 Hz and 65 Hz
+ * is still "smooth" after median-centring — the semitone offset is constant — but
+ * the jumps themselves add 12-semitone steps that no template matches, which is
+ * what made the tone score meaningless for a third of labelled syllables.
  *
- * Unvoiced frames are omitted rather than emitted as 0 Hz: downstream code
- * must never treat silence as a pitch value.
+ * YIN fixes the specific failure rather than tuning around it. The difference
+ * function is normalised by its own cumulative mean, which penalises long lags
+ * by construction, and the first lag below an absolute threshold wins — so a
+ * genuine period is chosen even when twice the period correlates slightly
+ * better.
+ *
+ * 60-400 Hz, 40 ms frames, 10 ms hop. Voiced frames only: silence is omitted
+ * rather than emitted as 0 Hz, because downstream code must never treat silence
+ * as a pitch value.
  */
 export function extractPitchContour(samples: Float32Array, sampleRate: number): PitchContour {
   if (!Number.isFinite(sampleRate) || sampleRate <= 0 || samples.length === 0) {
@@ -80,7 +94,10 @@ export function extractPitchContour(samples: Float32Array, sampleRate: number): 
   const hop = Math.max(1, Math.round((sampleRate * PITCH_HOP_MS) / 1000));
   const minLag = Math.max(2, Math.floor(sampleRate / MAX_F0_HZ));
   const maxLag = Math.min(frameSize - 2, Math.ceil(sampleRate / MIN_F0_HZ));
-  if (maxLag <= minLag || samples.length < frameSize) {
+  // Every lag must have full support inside the frame, so the difference window
+  // is whatever is left over.
+  const window = frameSize - maxLag;
+  if (maxLag <= minLag || window < 2 || samples.length < frameSize) {
     return { times: [], hz: [] };
   }
 
@@ -100,9 +117,8 @@ export function extractPitchContour(samples: Float32Array, sampleRate: number): 
 
   const times: number[] = [];
   const hz: number[] = [];
-  const frame = new Float64Array(frameSize);
-  const prefixEnergy = new Float64Array(frameSize + 1);
-  const correlation = new Float64Array(maxLag + 2);
+  const difference = new Float64Array(maxLag + 2);
+  const normed = new Float64Array(maxLag + 2);
 
   for (let start = 0; start + frameSize <= samples.length; start += hop) {
     let mean = 0;
@@ -110,68 +126,65 @@ export function extractPitchContour(samples: Float32Array, sampleRate: number): 
     mean /= frameSize;
 
     let energy = 0;
-    for (let i = 0; i < frameSize; i++) {
+    for (let i = 0; i < window; i++) {
       const value = samples[start + i] - mean;
-      frame[i] = value;
       energy += value * value;
     }
-    if (energy <= 0) continue;
-
-    const rms = Math.sqrt(energy / frameSize);
+    const rms = Math.sqrt(energy / window);
     if (rms < rmsGate) continue;
 
-    prefixEnergy[0] = 0;
-    for (let i = 0; i < frameSize; i++) {
-      prefixEnergy[i + 1] = prefixEnergy[i] + frame[i] * frame[i];
+    // Difference function from lag 1, not from minLag: the cumulative-mean
+    // normalisation divides by the sum over all lags up to tau, so starting it
+    // late leaves d'(minLag) equal to minLag itself and nothing is ever chosen.
+    for (let lag = 1; lag <= maxLag; lag++) {
+      let sum = 0;
+      for (let i = 0; i < window; i++) {
+        const delta = (samples[start + i] - mean) - (samples[start + i + lag] - mean);
+        sum += delta * delta;
+      }
+      difference[lag] = sum;
     }
 
-    let bestLag = -1;
-    let bestCorrelation = -1;
+    // Cumulative mean normalisation: d'(t) = d(t) * t / sum_{1..t} d(j).
+    let cumulative = 0;
+    for (let lag = 1; lag <= maxLag; lag++) {
+      cumulative += difference[lag];
+      normed[lag] = lag < minLag ? Number.POSITIVE_INFINITY : (difference[lag] * lag) / (cumulative || 1);
+    }
 
+    // First lag below the absolute threshold wins; otherwise the global minimum.
+    let chosenLag = -1;
     for (let lag = minLag; lag <= maxLag; lag++) {
-      const overlap = frameSize - lag;
-      if (overlap < Math.max(4, Math.round(minLag / 2))) {
-        correlation[lag] = -1;
-        continue;
-      }
-      let numerator = 0;
-      for (let i = 0; i < overlap; i++) {
-        numerator += frame[i] * frame[i + lag];
-      }
-      const referenceEnergy = prefixEnergy[overlap];
-      const laggedEnergy = prefixEnergy[frameSize] - prefixEnergy[lag];
-      const denominator = Math.sqrt(referenceEnergy * laggedEnergy);
-      const value = denominator > 0 ? numerator / denominator : -1;
-      correlation[lag] = value;
-      if (value > bestCorrelation) {
-        bestCorrelation = value;
-        bestLag = lag;
-      }
-    }
-
-    if (bestLag < 0 || bestCorrelation < VOICING_THRESHOLD) continue;
-
-    // Prefer the shortest local peak within 90% of the global peak. This is the
-    // cheap YIN heuristic that stops us reporting half the true F0.
-    let chosenLag = bestLag;
-    for (let lag = minLag + 1; lag <= maxLag - 1; lag++) {
-      const value = correlation[lag];
-      if (value < Math.max(VOICING_THRESHOLD, 0.9 * bestCorrelation)) continue;
-      if (value >= correlation[lag - 1] && value >= correlation[lag + 1]) {
+      if (normed[lag] < VOICING_THRESHOLD) {
+        // Walk to the local minimum so a rising flank is not taken as the period.
+        while (lag + 1 <= maxLag && normed[lag + 1] < normed[lag]) lag += 1;
         chosenLag = lag;
         break;
       }
     }
+    if (chosenLag < 0) {
+      let best = Number.POSITIVE_INFINITY;
+      for (let lag = minLag; lag <= maxLag; lag++) {
+        if (normed[lag] < best) {
+          best = normed[lag];
+          chosenLag = lag;
+        }
+      }
+      if (!Number.isFinite(best) || best > 0.5) continue;
+    }
 
+    // Parabolic interpolation on the normalised difference gives sub-sample lag.
     let refinedLag = chosenLag;
     if (chosenLag - 1 >= minLag && chosenLag + 1 <= maxLag) {
-      const left = correlation[chosenLag - 1];
-      const centre = correlation[chosenLag];
-      const right = correlation[chosenLag + 1];
-      const denominator = left - 2 * centre + right;
-      if (Number.isFinite(denominator) && denominator !== 0) {
-        const delta = (0.5 * (left - right)) / denominator;
-        refinedLag = chosenLag + Math.max(-0.5, Math.min(0.5, delta));
+      const left = normed[chosenLag - 1];
+      const centre = normed[chosenLag];
+      const right = normed[chosenLag + 1];
+      if (Number.isFinite(left) && Number.isFinite(right)) {
+        const denominator = left - 2 * centre + right;
+        if (Number.isFinite(denominator) && denominator !== 0) {
+          const delta = (0.5 * (left - right)) / denominator;
+          refinedLag = chosenLag + Math.max(-0.5, Math.min(0.5, delta));
+        }
       }
     }
 
@@ -314,11 +327,46 @@ export function dtwDistance(a: number[], b: number[]): number {
  * `verdict: 'wrong'` with `distance: Infinity` so callers can detect it and
  * report "unavailable" instead of showing the learner a failure.
  */
+/**
+ * Remove single-frame octave errors left by the pitch tracker.
+ *
+ * A tracker that has locked onto the second harmonic is harmless here: every
+ * frame is displaced by the same factor, and `toSemitones` is referenced to the
+ * speaker's own median, so a uniform octave shift is invisible to the score.
+ * What is *not* harmless is an occasional frame that jumps an octave or two —
+ * creak at the end of a syllable, a breathy onset — because DTW pays for it as
+ * a genuine pitch movement and the tone templates never contain such a step.
+ *
+ * This pass compares each frame with the median of the five that precede it and,
+ * when the gap is larger than a plausible glide between adjacent 10 ms frames,
+ * moves the frame by whole octaves towards that reference. Slowly rising and
+ * falling tones survive: a T3 dip of ten semitones takes a dozen frames to
+ * happen, while an octave slip happens in one.
+ *
+ * Non-finite values are dropped, matching the other contour helpers.
+ */
+export function stabiliseOctaves(contour: ReadonlyArray<number>, maxStepSemitones = 8): number[] {
+  const values = contour.filter((value) => Number.isFinite(value));
+  if (values.length < 3) return values;
+
+  const out = [...values];
+  for (let index = 1; index < out.length; index++) {
+    const reference = median(out.slice(Math.max(0, index - 5), index));
+    const gap = out[index] - reference;
+    if (Math.abs(gap) <= maxStepSemitones) continue;
+    const octaves = Math.round(gap / 12);
+    if (octaves === 0) continue;
+    const corrected = out[index] - octaves * 12;
+    if (Math.abs(corrected - reference) < Math.abs(gap)) out[index] = corrected;
+  }
+  return out;
+}
+
 export function scoreTone(
   observed: number[],
   expectedTone: ToneNumber,
 ): { score: number; distance: number; verdict: ToneVerdict } {
-  const clean = observed.filter(Number.isFinite);
+  const clean = stabiliseOctaves(observed);
   if (clean.length < 2) {
     return { score: 0, distance: Number.POSITIVE_INFINITY, verdict: 'wrong' };
   }

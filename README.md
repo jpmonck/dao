@@ -92,9 +92,10 @@ pnpm content:dialogues
 
 ```bash
 pnpm typecheck          # tsc --noEmit
-pnpm test               # 170 node:test cases
+pnpm test               # 204 node:test cases
 pnpm content:verify     # spine integrity, pinyin/tone gates, provenance
 pnpm content:dialogues  # zero unintroduced words, A/B parity, syllable counts
+pnpm tone:eval          # tone-scorer agreement against the golden set
 pnpm build              # production build
 ```
 
@@ -156,8 +157,12 @@ $0.76 at $16/1M characters).
 
 ## Honest limits
 
-- Automatic pitch scoring is a screening signal, not a human accent rating.
-  Thresholds are provisional and have not been calibrated against raters.
+- Automatic pitch scoring is a **screening signal measured at 61.7% agreement**
+  on a 60-item golden set of synthetically generated canonical tones
+  (`pnpm tone:eval`, target 85%). Per tone: T1 53% · T2 87% · T3 20% · T4 87%.
+  It is not a human accent rating and it is not yet good enough to grade an
+  attempt — treat a red verdict as a prompt to listen again, not as a fact.
+  The number is a CI ratchet: it can only go up.
 - Placement writes nothing to the account and does not seed review cards; the
   result lives in this browser.
 - The session runner watches recorded work rather than asking: a graded review

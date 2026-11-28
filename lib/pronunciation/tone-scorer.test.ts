@@ -29,6 +29,7 @@ import {
   normaliseContour,
   scoreSequence,
   scoreTone,
+  stabiliseOctaves,
   templateAsSemitones,
   toSemitones,
   type PitchContour,
@@ -199,6 +200,64 @@ test('extractPitchContour tracks a synthetic 150 Hz vowel', () => {
     Math.abs(measured - 150) < 5,
     `expected ~150 Hz, measured median ${measured.toFixed(1)} Hz`,
   );
+});
+
+test('extractPitchContour follows a falling glide through the WAV decoder', () => {
+  // End-to-end: encode a WAV, decode it, track it. The unit tests above track
+  // Float32Arrays directly, so a decoder that mangled samples would go unnoticed
+  // while every contour test still passed.
+  const sampleRate = 16000;
+  const frames = Math.round(sampleRate * 1.2);
+  const samples = new Float32Array(frames);
+  let phase = 0;
+  for (let i = 0; i < frames; i++) {
+    const t = i / frames;
+    const hz = 250 - 120 * t;
+    phase += (2 * Math.PI * hz) / sampleRate;
+    samples[i] =
+      0.4 * Math.sin(phase) + 0.2 * Math.sin(2 * phase) + 0.1 * Math.sin(3 * phase);
+  }
+
+  const decoded = decodeWavToMonoFloat32(encodePcm16Wav(samples, sampleRate));
+  assert.ok(decoded);
+
+  const contour = extractPitchContour(decoded.samples, decoded.sampleRate);
+  assert.ok(contour.hz.length > 40, 'expected a voiced contour for the whole glide');
+
+  const edge = Math.max(3, Math.round(contour.hz.length * 0.15));
+  const start = median(contour.hz.slice(0, edge));
+  const end = median(contour.hz.slice(-edge));
+  const dropSemitones = 12 * Math.log2(start / end);
+
+  // The true glide falls 11.3 semitones; anything under 8 means the tracker is
+  // flattening the trajectory, which is the failure mode that makes tone
+  // scoring meaningless even when every frame is individually "correct".
+  assert.ok(
+    dropSemitones > 8,
+    `expected the contour to fall ~11 semitones, measured ${dropSemitones.toFixed(1)} ` +
+      `(${start.toFixed(0)} Hz -> ${end.toFixed(0)} Hz)`,
+  );
+});
+
+test('stabiliseOctaves repairs single-frame octave slips and keeps real movement', () => {
+  // A flat tone with two frames that dropped an octave: creak or a breathy
+  // onset, the most common tracker failure in real speech.
+  const slipped = [0, 0.2, -0.1, 0.1, -12.2, 0.05, 0.1, -0.05, -24.4, 0.0, -0.1];
+  const repaired = stabiliseOctaves(slipped);
+  assert.ok(
+    Math.max(...repaired.map(Math.abs)) < 1,
+    `octave slips should be pulled back to the contour, got ${repaired.map((v) => v.toFixed(1)).join(',')}`,
+  );
+
+  // A genuine T3 — down 4 semitones and back up — must survive untouched. This
+  // is the property that stops the repair from flattening every tone into T1.
+  const dip = normaliseContour([0, -1, -2, -3, -4, -4, -3, -1, 1, 2], 40);
+  const kept = stabiliseOctaves(dip);
+  assert.ok(Math.abs(Math.min(...kept) + 4) < 0.3, 'the dip must remain four semitones deep');
+  assert.ok(Math.abs(Math.max(...kept) - 2) < 0.3, 'the recovery must remain two semitones up');
+
+  assert.deepEqual(stabiliseOctaves([]), []);
+  assert.deepEqual(stabiliseOctaves([Number.NaN, 1]), [1]);
 });
 
 test('scoreSequence splits a contour proportionally by syllable count', () => {

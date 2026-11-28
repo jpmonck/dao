@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "description": "Labelled single-syllable utterances for calibrating the pitch-contour tone scorer in lib/pronunciation/tone-scorer.ts. Every item has exactly one syllable and a known tone.",
+  "provenance": {
+    "kind": "synthetic",
+    "voice": "zh-CN-YunxiNeural",
+    "generator": "scripts/build-tone-golden.ts",
+    "note": "Synthetic speech with known labels. A high agreement number here proves the scorer separates the four tones on clean, canonical contours. It does NOT measure agreement with human speakers, which is the number that matters for learners. Human items must carry their own speaker block with consent; the report prints the tiers separately and never pools them."
+  },
+  "items": [
+    { "id": "ma1", "text": "妈", "pinyin": "mā", "tones": [1], "tier": "synthetic" },
+    { "id": "ma2", "text": "麻", "pinyin": "má", "tones": [2], "tier": "synthetic" },
+    { "id": "ma3", "text": "马", "pinyin": "mǎ", "tones": [3], "tier": "synthetic" },
+    { "id": "ma4", "text": "骂", "pinyin": "mà", "tones": [4], "tier": "synthetic" },
+
+    { "id": "ba1", "text": "八", "pinyin": "bā", "tones": [1], "tier": "synthetic" },
+    { "id": "ba2", "text": "拔", "pinyin": "bá", "tones": [2], "tier": "synthetic" },
+    { "id": "ba3", "text": "把", "pinyin": "bǎ", "tones": [3], "tier": "synthetic" },
+    { "id": "ba4", "text": "爸", "pinyin": "bà", "tones": [4], "tier": "synthetic" },
+
+    { "id": "yi1", "text": "一", "pinyin": "yī", "tones": [1], "tier": "synthetic" },
+    { "id": "yi2", "text": "姨", "pinyin": "yí", "tones": [2], "tier": "synthetic" },
+    { "id": "yi3", "text": "椅", "pinyin": "yǐ", "tones": [3], "tier": "synthetic" },
+    { "id": "yi4", "text": "亿", "pinyin": "yì", "tones": [4], "tier": "synthetic" },
+
+    { "id": "shu1", "text": "书", "pinyin": "shū", "tones": [1], "tier": "synthetic" },
+    { "id": "shu2", "text": "熟", "pinyin": "shú", "tones": [2], "tier": "synthetic" },
+    { "id": "shu3", "text": "属", "pinyin": "shǔ", "tones": [3], "tier": "synthetic" },
+    { "id": "shu4", "text": "树", "pinyin": "shù", "tones": [4], "tier": "synthetic" },
+
+    { "id": "tang1", "text": "汤", "pinyin": "tāng", "tones": [1], "tier": "synthetic" },
+    { "id": "tang2", "text": "糖", "pinyin": "táng", "tones": [2], "tier": "synthetic" },
+    { "id": "tang3", "text": "躺", "pinyin": "tǎng", "tones": [3], "tier": "synthetic" },
+    { "id": "tang4", "text": "烫", "pinyin": "tàng", "tones": [4], "tier": "synthetic" },
+
+    { "id": "ji1", "text": "机", "pinyin": "jī", "tones": [1], "tier": "synthetic" },
+    { "id": "ji2", "text": "极", "pinyin": "jí", "tones": [2], "tier": "synthetic" },
+    { "id": "ji3", "text": "挤", "pinyin": "jǐ", "tones": [3], "tier": "synthetic" },
+    { "id": "ji4", "text": "记", "pinyin": "jì", "tones": [4], "tier": "synthetic" },
+
+    { "id": "bao1", "text": "包", "pinyin": "bāo", "tones": [1], "tier": "synthetic" },
+    { "id": "bao2", "text": "雹", "pinyin": "báo", "tones": [2], "tier": "synthetic" },
+    { "id": "bao3", "text": "饱", "pinyin": "bǎo", "tones": [3], "tier": "synthetic" },
+    { "id": "bao4", "text": "报", "pinyin": "bào", "tones": [4], "tier": "synthetic" },
+
+    { "id": "shao1", "text": "烧", "pinyin": "shāo", "tones": [1], "tier": "synthetic" },
+    { "id": "shao2", "text": "勺", "pinyin": "sháo", "tones": [2], "tier": "synthetic" },
+    { "id": "shao3", "text": "少", "pinyin": "shǎo", "tones": [3], "tier": "synthetic" },
+    { "id": "shao4", "text": "哨", "pinyin": "shào", "tones": [4], "tier": "synthetic" },
+
+    { "id": "tian1", "text": "天", "pinyin": "tiān", "tones": [1], "tier": "synthetic" },
+    { "id": "gao1", "text": "高", "pinyin": "gāo", "tones": [1], "tier": "synthetic" },
+    { "id": "ta1", "text": "他", "pinyin": "tā", "tones": [1], "tier": "synthetic" },
+    { "id": "jia1", "text": "家", "pinyin": "jiā", "tones": [1], "tier": "synthetic" },
+    { "id": "chi1", "text": "吃", "pinyin": "chī", "tones": [1], "tier": "synthetic" },
+    { "id": "kai1", "text": "开", "pinyin": "kāi", "tones": [1], "tier": "synthetic" },
+    { "id": "san1", "text": "三", "pinyin": "sān", "tones": [1], "tier": "synthetic" },
+
+    { "id": "shi2", "text": "十", "pinyin": "shí", "tones": [2], "tier": "synthetic" },
+    { "id": "mang2", "text": "忙", "pinyin": "máng", "tones": [2], "tier": "synthetic" },
+    { "id": "lan2", "text": "蓝", "pinyin": "lán", "tones": [2], "tier": "synthetic" },
+    { "id": "shei2", "text": "谁", "pinyin": "shéi", "tones": [2], "tier": "synthetic" },
+    { "id": "qian2", "text": "钱", "pinyin": "qián", "tones": [2], "tier": "synthetic" },
+    { "id": "cha2", "text": "茶", "pinyin": "chá", "tones": [2], "tier": "synthetic" },
+    { "id": "xue2", "text": "学", "pinyin": "xué", "tones": [2], "tier": "synthetic" },
+
+    { "id": "jiu3", "text": "九", "pinyin": "jiǔ", "tones": [3], "tier": "synthetic" },
+    { "id": "ni3", "text": "你", "pinyin": "nǐ", "tones": [3], "tier": "synthetic" },
+    { "id": "hao3", "text": "好", "pinyin": "hǎo", "tones": [3], "tier": "synthetic" },
+    { "id": "wu3", "text": "五", "pinyin": "wǔ", "tones": [3], "tier": "synthetic" },
+    { "id": "wo3", "text": "我", "pinyin": "wǒ", "tones": [3], "tier": "synthetic" },
+    { "id": "shui3", "text": "水", "pinyin": "shuǐ", "tones": [3], "tier": "synthetic" },
+    { "id": "mai3", "text": "买", "pinyin": "mǎi", "tones": [3], "tier": "synthetic" },
+
+    { "id": "si4", "text": "四", "pinyin": "sì", "tones": [4], "tier": "synthetic" },
+    { "id": "da4", "text": "大", "pinyin": "dà", "tones": [4], "tier": "synthetic" },
+    { "id": "shi4", "text": "是", "pinyin": "shì", "tones": [4], "tier": "synthetic" },
+    { "id": "qu4", "text": "去", "pinyin": "qù", "tones": [4], "tier": "synthetic" },
+    { "id": "kan4", "text": "看", "pinyin": "kàn", "tones": [4], "tier": "synthetic" },
+    { "id": "zuo4", "text": "坐", "pinyin": "zuò", "tones": [4], "tier": "synthetic" },
+    { "id": "kuai4", "text": "快", "pinyin": "kuài", "tones": [4], "tier": "synthetic" }
+  ]
+}

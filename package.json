@@ -7,7 +7,7 @@
     "build": "next build",
     "dev": "next dev",
     "typecheck": "tsc --noEmit",
-    "verify": "pnpm typecheck && pnpm content:verify && pnpm content:dialogues && pnpm test && pnpm build",
+    "verify": "pnpm typecheck && pnpm content:verify && pnpm content:dialogues && pnpm tone:eval && pnpm test && pnpm build",
     "start": "next start",
     "generate-content": "tsx scripts/generate-content.ts",
     "seed:lexicon": "tsx scripts/seed-lexicon.ts",
@@ -26,11 +26,13 @@
     "test": "tsx --test lib/spaced-repetition/fsrs.test.ts lib/planner/compose.test.ts lib/planner/shapes.test.ts lib/planner/atlas-plan.test.ts lib/drills/minimal-pairs.test.ts lib/drills/grammar.test.ts lib/drills/listening.test.ts lib/drills/local-log.test.ts lib/tutors/session.test.ts lib/pronunciation/tone-scorer.test.ts lib/pronunciation/coach.test.ts lib/placement/test.test.ts lib/placement/local.test.ts lib/placement/report.test.ts lib/content/search.test.ts lib/review/local.test.ts lib/hsk/local-progress.test.ts scripts/verify-content.test.ts lib/grammar/display.test.ts lib/characters/phonetic-cues.test.ts lib/characters/character-graph.test.ts lib/content/character-search.test.ts lib/immersion/catalog.test.ts lib/build/hermetic-fonts.test.ts lib/build/client-bundle.test.ts lib/build/test-inventory.test.ts lib/atlas/atlas.test.ts lib/atlas/evidence.test.ts lib/audio/manifest.test.ts lib/session/session.test.ts lib/session/inference.test.ts lib/i18n/pinyin-reader.test.ts",
     "phonetic:report": "tsx scripts/measure-phonetic-cues.ts",
     "check:spine": "git diff --exit-code -- content/generated",
-    "verify:ci": "pnpm typecheck && pnpm content:build && pnpm check:spine && pnpm content:verify && pnpm content:dialogues && pnpm audio:verify && pnpm test && pnpm build",
+    "verify:ci": "pnpm typecheck && pnpm content:build && pnpm check:spine && pnpm content:verify && pnpm content:dialogues && pnpm audio:verify && pnpm tone:eval && pnpm test && pnpm build",
     "hooks": "git config core.hooksPath .githooks",
     "audio:check": "tsx scripts/check-azure.ts",
     "audio:verify": "tsx scripts/verify-audio.ts",
-    "audio:upload": "tsx scripts/upload-audio.ts"
+    "audio:upload": "tsx scripts/upload-audio.ts",
+    "tone:golden": "tsx scripts/build-tone-golden.ts",
+    "tone:eval": "tsx scripts/eval-tone.ts"
   },
   "dependencies": {
     "@radix-ui/react-avatar": "1.3.1",
