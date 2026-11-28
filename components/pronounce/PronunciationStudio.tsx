@@ -13,14 +13,30 @@ import {
   type PracticeWord,
 } from "@/lib/pronunciation/coach";
 import { extractPitchContour, normaliseContour, scoreSequence, templateAsSemitones, toSemitones } from "@/lib/pronunciation/tone-scorer";
+import {
+  buildVoiceCalibration,
+  calibrationSpanSt,
+  readVoiceCalibration,
+  writeVoiceCalibration,
+  type VoiceCalibration,
+} from "@/lib/pronunciation/calibration";
+import { gradeCitation } from "@/lib/pronunciation/grading";
 import type { ToneNumber, ToneVerdict } from "@/lib/pronunciation/types";
 import { cn } from "@/lib/utils";
 
 export interface AttemptResult {
+  /**
+   * Shown to the learner only when this configuration is validated. `null`
+   * means "compare the shapes below", which is a different thing from a low
+   * score and is labelled differently.
+   */
+  grade: number | null;
   overall: number;
   perSyllable: Array<{
     index: number;
     expectedTone: ToneNumber;
+    /** True when this syllable's verdict is validated and may be shown. */
+    graded: boolean;
     score: number;
     verdict: ToneVerdict;
     contour: number[];
@@ -31,8 +47,10 @@ export interface AttemptResult {
 }
 
 export interface WordAttempt {
+  /** Graded scores only. An ungraded attempt is a listen, not a measurement. */
   scores: number[];
   better: number;
+  attempts: number;
 }
 
 export function PronunciationStudio({ words }: { words: PracticeWord[] }) {
@@ -43,10 +61,17 @@ export function PronunciationStudio({ words }: { words: PracticeWord[] }) {
   const [error, setError] = useState<string | null>(null);
   const [supported, setSupported] = useState(true);
   const [attempts, setAttempts] = useState<Record<string, WordAttempt>>({});
+  const [calibration, setCalibration] = useState<VoiceCalibration | null>(null);
+  const [calibrating, setCalibrating] = useState(false);
+  const [calibrationError, setCalibrationError] = useState<string | null>(null);
 
   const word = words[index] ?? null;
 
   const recorderRef = useRef<MediaRecorder | null>(null);
+  const calibrationRecorderRef = useRef<MediaRecorder | null>(null);
+  // `analyse` runs from a MediaRecorder callback, so it reads the calibration
+  // through a ref rather than closing over a stale state value.
+  const calibrationRef = useRef<VoiceCalibration | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const chunksRef = useRef<Blob[]>([]);
   const contextRef = useRef<AudioContext | null>(null);
@@ -54,6 +79,9 @@ export function PronunciationStudio({ words }: { words: PracticeWord[] }) {
 
   useEffect(() => {
     mountedRef.current = true;
+    const stored = readVoiceCalibration(typeof window === "undefined" ? null : window.localStorage);
+    calibrationRef.current = stored;
+    setCalibration(stored);
     if (typeof window !== "undefined") {
       const mediaDevices = navigator.mediaDevices;
       const canRecord =
@@ -73,6 +101,15 @@ export function PronunciationStudio({ words }: { words: PracticeWord[] }) {
         }
       }
       recorderRef.current = null;
+      const calibrationRecorder = calibrationRecorderRef.current;
+      if (calibrationRecorder && calibrationRecorder.state !== "inactive") {
+        try {
+          calibrationRecorder.stop();
+        } catch {
+          // Already torn down.
+        }
+      }
+      calibrationRecorderRef.current = null;
       streamRef.current?.getTracks().forEach((track) => track.stop());
       streamRef.current = null;
       void contextRef.current?.close().catch(() => undefined);
@@ -132,43 +169,60 @@ export function PronunciationStudio({ words }: { words: PracticeWord[] }) {
         const sequence = scoreSequence(resampled, target.tones);
         const slices = splitContour(resampled, target.tones.length);
 
+        // One syllable in a calibrated range is the one configuration the golden
+        // set validates (86.7%), so it is the only one that produces a grade.
+        // Everything else shows the shapes and describes the miss.
+        const single = target.tones.length === 1;
+        const graded =
+          single && calibrationRef.current
+            ? gradeCitation(contour.hz, target.tones[0], calibrationRef.current)
+            : null;
+
         const perSyllable = sequence.perSyllable.map((syllable) => {
           const slice = slices[syllable.index] ?? [];
+          const useGrade = graded !== null && syllable.index === 0;
           return {
             index: syllable.index,
             expectedTone: syllable.expectedTone,
-            score: syllable.score,
-            verdict: syllable.verdict,
-            contour: slice,
+            graded: useGrade,
+            score: useGrade ? graded.score : syllable.score,
+            verdict: useGrade ? graded.verdict : syllable.verdict,
+            contour: useGrade ? graded.semitones : slice,
             feedback:
-              syllable.verdict === "wrong" ? describeToneMiss(slice, syllable.expectedTone) : null,
+              (useGrade ? graded.verdict : syllable.verdict) === "wrong"
+                ? describeToneMiss(useGrade ? graded.semitones : slice, syllable.expectedTone)
+                : null,
           };
         });
 
         if (!mountedRef.current) return;
         setResult({
+          grade: graded ? graded.score : null,
           overall: sequence.overall,
           perSyllable,
-          summary: describeResult(
-            sequence.overall,
-            perSyllable.map((syllable) => syllable.verdict),
-          ),
-          note:
-            target.tones.length > 1
-              ? "Split evenly across syllables from your own pitch contour, which loses phrase-final "
-                + "declination and the speaker's pitch level. Word-level tone scoring is uncalibrated "
-                + "(12.8% on 47 canonical words), so read this as a prompt to listen again, not a grade."
-              : "Scored from your own pitch contour. This measures tone shape, not articulation.",
+          summary: graded
+            ? describeResult(graded.score, [graded.verdict])
+            : single
+              ? "Compare the two shapes below. Calibrate your voice to turn this into a score."
+              : "Compare the shapes below, syllable by syllable. Words are not graded yet.",
+          note: graded
+            ? "Scored against your own calibrated pitch range. This measures tone shape, not articulation."
+            : single
+              ? "No voice calibration yet, so the level of your voice is unknown and only the shape is "
+                + "shown. Calibrating takes one recording of 妈麻马骂."
+              : "Word-level tone scoring is not validated: on 47 canonical words the best model reaches "
+                + "40.4% against an 85% target, because the last syllable is reduced in connected speech. "
+                + "Read this as a prompt to listen again, not a grade.",
         });
 
         setAttempts((current) => {
-          const previous = current[target.hanzi];
-          const score = sequence.overall;
+          const previous = current[target.hanzi] ?? { scores: [], better: 0, attempts: 0 };
           return {
             ...current,
             [target.hanzi]: {
-              scores: [...(previous?.scores ?? []), score].slice(-10),
-              better: previous ? Math.max(previous.better, score) : score,
+              scores: graded ? [...previous.scores, graded.score].slice(-10) : previous.scores,
+              better: graded ? Math.max(previous.better, graded.score) : previous.better,
+              attempts: previous.attempts + 1,
             },
           };
         });
@@ -222,6 +276,93 @@ export function PronunciationStudio({ words }: { words: PracticeWord[] }) {
     setRecording(false);
   }, []);
 
+  /**
+   * One take of 妈麻马骂 is the bootstrap the scoring model needs. Without it a
+   * score would be computed in a generic range, which is the miscalibration
+   * `lib/pronunciation/calibration.ts` exists to avoid, so the drill asks rather
+   * than guessing.
+   */
+  const finishCalibration = useCallback(async (blob: Blob) => {
+    setCalibrationError(null);
+    try {
+      const buffer = await blob.arrayBuffer();
+      const AudioCtor =
+        (window as unknown as { AudioContext?: typeof AudioContext; webkitAudioContext?: typeof AudioContext })
+          .AudioContext ??
+        (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+      if (!AudioCtor) {
+        setCalibrationError("This browser cannot decode audio for calibration.");
+        return;
+      }
+      if (!contextRef.current) contextRef.current = new AudioCtor();
+      const decoded = await contextRef.current.decodeAudioData(buffer.slice(0));
+      const samples = decoded.getChannelData(0);
+      const contour = extractPitchContour(samples, decoded.sampleRate);
+      if (contour.hz.length < 12) {
+        setCalibrationError("Too little pitch to measure. Say 妈麻马骂 clearly in one breath and try again.");
+        return;
+      }
+
+      // One take, four tones: split it evenly. Calibration only needs the whole
+      // range, so a boundary a frame or two out does not change the answer.
+      const syllables = splitContour(contour.hz, 4);
+      const built = buildVoiceCalibration(syllables);
+      if (!built) {
+        setCalibrationError(
+          "That take did not move enough to measure a range. Say 妈 (high), 麻 (rising), 马 (low), 骂 (falling).",
+        );
+        return;
+      }
+      calibrationRef.current = built;
+      setCalibration(built);
+      writeVoiceCalibration(window.localStorage, built);
+    } catch {
+      setCalibrationError("The calibration recording could not be decoded. Try again.");
+    } finally {
+      if (mountedRef.current) setCalibrating(false);
+    }
+  }, []);
+
+  const startCalibration = useCallback(async () => {
+    if (calibrating) return;
+    setCalibrationError(null);
+    if (typeof navigator === "undefined" || !navigator.mediaDevices) return;
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      if (!mountedRef.current) {
+        stream.getTracks().forEach((track) => track.stop());
+        return;
+      }
+      const recorder = new MediaRecorder(stream);
+      calibrationRecorderRef.current = recorder;
+      const chunks: Blob[] = [];
+      recorder.ondataavailable = (event) => {
+        if (event.data.size > 0) chunks.push(event.data);
+      };
+      recorder.onstop = () => {
+        const blob = new Blob(chunks, { type: recorder.mimeType || "audio/webm" });
+        stream.getTracks().forEach((track) => track.stop());
+        calibrationRecorderRef.current = null;
+        if (mountedRef.current && blob.size > 0) void finishCalibration(blob);
+      };
+      recorder.start();
+      setCalibrating(true);
+    } catch {
+      setCalibrationError("Microphone access was refused, so the voice cannot be calibrated.");
+    }
+  }, [calibrating, finishCalibration]);
+
+  const stopCalibration = useCallback(() => {
+    const recorder = calibrationRecorderRef.current;
+    if (recorder && recorder.state !== "inactive") recorder.stop();
+  }, []);
+
+  const forgetCalibration = useCallback(() => {
+    calibrationRef.current = null;
+    setCalibration(null);
+    writeVoiceCalibration(window.localStorage, null);
+  }, []);
+
   const next = useCallback(() => {
     setResult(null);
     setError(null);
@@ -229,11 +370,17 @@ export function PronunciationStudio({ words }: { words: PracticeWord[] }) {
   }, [words.length]);
 
   const stats = useMemo(() => {
-    const values = Object.values(attempts).flatMap((entry) => entry.scores);
-    if (values.length === 0) return null;
-    const average = Math.round(values.reduce((sum, value) => sum + value, 0) / values.length);
-    const best = Math.max(...Object.values(attempts).map((entry) => entry.better));
-    return { attempts: values.length, average, best, words: Object.keys(attempts).length };
+    const entries = Object.values(attempts);
+    if (entries.length === 0) return null;
+    const graded = entries.flatMap((entry) => entry.scores);
+    const attemptsMade = entries.reduce((sum, entry) => sum + entry.attempts, 0);
+    return {
+      attempts: attemptsMade,
+      graded: graded.length,
+      average: graded.length === 0 ? null : Math.round(graded.reduce((sum, value) => sum + value, 0) / graded.length),
+      best: graded.length === 0 ? null : Math.max(...graded),
+      words: entries.length,
+    };
   }, [attempts]);
 
   if (words.length === 0) {
@@ -246,6 +393,60 @@ export function PronunciationStudio({ words }: { words: PracticeWord[] }) {
 
   return (
     <div className="space-y-6">
+      <section
+        aria-labelledby="calibration-heading"
+        className="rounded-xl border border-border bg-muted/30 p-4"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 id="calibration-heading" className="text-sm font-semibold">
+              {calibration ? "Your voice range" : "Calibrate your voice"}
+            </h2>
+            <p className="mt-1 text-xs text-muted-foreground">
+              {calibration
+                ? `Measured from ${calibration.syllables} tones, ${calibrationSpanSt(calibration).toFixed(0)} semitones wide. One-syllable drills are scored in this range.`
+                : "Say 妈麻马骂 once, in one breath. Four numbers are kept in this browser so a tone score can use your own range; the recording is not stored."}
+            </p>
+          </div>
+          <div className="flex items-center gap-2">
+            {calibrating ? (
+              <button
+                type="button"
+                onClick={stopCalibration}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-rose-600 px-3 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-600"
+              >
+                <Square className="h-4 w-4" aria-hidden="true" />
+                Stop
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => void startCalibration()}
+                disabled={!supported}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-2 text-sm font-medium transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              >
+                <Mic className="h-4 w-4" aria-hidden="true" />
+                {calibration ? "Re-measure" : "Record 妈麻马骂"}
+              </button>
+            )}
+            {calibration ? (
+              <button
+                type="button"
+                onClick={forgetCalibration}
+                className="rounded-lg px-2 py-2 text-xs text-muted-foreground underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              >
+                Clear
+              </button>
+            ) : null}
+          </div>
+        </div>
+        {calibrationError ? (
+          <p role="alert" className="mt-3 text-xs text-rose-700 dark:text-rose-300">
+            {calibrationError}
+          </p>
+        ) : null}
+      </section>
+
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-sm text-muted-foreground">
           Word {index + 1} of {words.length}
@@ -338,10 +539,22 @@ export function PronunciationStudio({ words }: { words: PracticeWord[] }) {
       {result ? (
         <section aria-labelledby="result-heading" className="rounded-2xl border border-border bg-card p-6">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 id="result-heading" className="text-lg font-semibold">
-              Tone score
-            </h2>
-            <p className="text-2xl font-semibold tabular-nums">{result.overall}</p>
+            <div className="flex items-center gap-2">
+              <h2 id="result-heading" className="text-lg font-semibold">
+                Tone score
+              </h2>
+              <span
+                className={cn(
+                  "rounded px-1.5 py-0.5 text-[11px] font-medium",
+                  result.grade === null
+                    ? "bg-muted text-muted-foreground"
+                    : "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-200",
+                )}
+              >
+                {result.grade === null ? "not graded" : "graded"}
+              </span>
+            </div>
+            <p className="text-2xl font-semibold tabular-nums">{result.grade ?? "–"}</p>
           </div>
           <p className="mt-1 text-sm text-muted-foreground">{result.summary}</p>
 
@@ -352,18 +565,24 @@ export function PronunciationStudio({ words }: { words: PracticeWord[] }) {
                   <p className="text-sm font-medium">
                     Syllable {syllable.index + 1} · {toneName(syllable.expectedTone)} tone
                   </p>
-                  <span
-                    className={cn(
-                      "rounded px-1.5 py-0.5 text-[11px] font-medium",
-                      syllable.verdict === "match"
-                        ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-200"
-                        : syllable.verdict === "close"
-                          ? "bg-amber-100 text-amber-900 dark:bg-amber-950/60 dark:text-amber-200"
-                          : "bg-rose-100 text-rose-900 dark:bg-rose-950/60 dark:text-rose-200",
-                    )}
-                  >
-                    {verdictLabel(syllable.verdict)} · {Number.isFinite(syllable.score) ? syllable.score : "–"}
-                  </span>
+                  {syllable.graded ? (
+                    <span
+                      className={cn(
+                        "rounded px-1.5 py-0.5 text-[11px] font-medium",
+                        syllable.verdict === "match"
+                          ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-200"
+                          : syllable.verdict === "close"
+                            ? "bg-amber-100 text-amber-900 dark:bg-amber-950/60 dark:text-amber-200"
+                            : "bg-rose-100 text-rose-900 dark:bg-rose-950/60 dark:text-rose-200",
+                      )}
+                    >
+                      {verdictLabel(syllable.verdict)} · {Number.isFinite(syllable.score) ? syllable.score : "–"}
+                    </span>
+                  ) : (
+                    <span className="rounded bg-muted px-1.5 py-0.5 text-[11px] font-medium text-muted-foreground">
+                      shape only
+                    </span>
+                  )}
                 </div>
                 <ContourCompare
                   expectedTone={syllable.expectedTone}
@@ -385,9 +604,9 @@ export function PronunciationStudio({ words }: { words: PracticeWord[] }) {
           <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             {[
               ["Attempts", String(stats.attempts)],
-              ["Average", String(stats.average)],
-              ["Best", String(stats.best)],
-              ["Words", String(stats.words)],
+              ["Graded", String(stats.graded)],
+              ["Average", stats.average === null ? "–" : String(stats.average)],
+              ["Best", stats.best === null ? "–" : String(stats.best)],
             ].map(([label, value]) => (
               <div key={label}>
                 <dt className="text-xs text-muted-foreground">{label}</dt>

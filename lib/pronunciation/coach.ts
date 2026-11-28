@@ -216,7 +216,17 @@ export function splitContour(
  */
 export function pickPracticeWords(
   words: ReadonlyArray<{ hanzi: string; pinyin: string; meanings: string[]; tones: number[]; band: number }>,
-  options: { count?: number; bands?: readonly number[]; seed?: number } = {},
+  options: {
+    count?: number;
+    bands?: readonly number[];
+    seed?: number;
+    /**
+     * Put single syllables first. Only a citation form is gradeable today (see
+     * `lib/pronunciation/grading.ts`), so a drill that grades should lead with
+     * the words it can actually score rather than burying them.
+     */
+    preferSingleSyllable?: boolean;
+  } = {},
 ): PracticeWord[] {
   const count = Math.max(1, Math.min(40, Math.round(options.count ?? 10)));
   const bands = options.bands && options.bands.length > 0 ? new Set(options.bands) : null;
@@ -247,5 +257,8 @@ export function pickPracticeWords(
     const word = pool[Math.min(pool.length - 1, Math.floor(offset + index * step))];
     if (word && !picked.includes(word)) picked.push(word);
   }
-  return picked;
+  // Stable sort: equal-length words keep the even sampling above.
+  return options.preferSingleSyllable
+    ? picked.sort((a, b) => a.tones.length - b.tones.length)
+    : picked;
 }

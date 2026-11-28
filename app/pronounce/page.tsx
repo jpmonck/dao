@@ -9,7 +9,7 @@ import { pickPracticeWords } from "@/lib/pronunciation/coach";
 export const metadata: Metadata = {
   title: "Pronunciation studio | Dao",
   description:
-    "Record a word and see your own pitch contour against the target tone. Scored in your browser.",
+    "Record a syllable and see your own pitch contour against the target tone. Scored in your browser.",
 };
 
 const BANDS = [1, 2, 3, 4, 5, 6, 7] as const;
@@ -37,7 +37,7 @@ export default async function PronouncePage({
       tones: word.tones,
       band: word.band,
     })),
-    { count: 12, bands: [band], seed },
+    { count: 12, bands: [band], seed, preferSingleSyllable: true },
   );
 
   const unitCount = getUnits(band).length;
@@ -48,9 +48,10 @@ export default async function PronouncePage({
         <p className="text-xs font-semibold uppercase tracking-wide text-primary">Voice coach</p>
         <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Pronunciation studio</h1>
         <p className="max-w-2xl text-base leading-relaxed text-muted-foreground">
-          Listen to a word, say it, and see your own pitch contour against the tone it should have. The
-          score comes from your recording, measured in this browser — no audio is uploaded and no score is
-          invented.
+          Listen to a word, say it, and see your own pitch contour against the tone it should have. Calibrate
+          your voice once and single syllables are scored against your own pitch range; whole words are shown
+          as shapes only, because connected speech is not yet scored accurately enough to grade. Everything
+          is measured in this browser — no audio is uploaded and no score is invented.
         </p>
       </header>
 
@@ -96,8 +97,14 @@ export default async function PronouncePage({
             long pause between syllables can shift the slices.
           </li>
           <li>
-            Thresholds are provisional and not yet calibrated against human raters. Treat the score as a
-            screening signal.
+            A single syllable is scored in your own calibrated range, where the model names the tone 86.7%
+            of the time on 60 recorded tones — above the 85% target, so it is graded. Whole words are shown
+            as shapes only: the same model reaches 40.4% on 47 canonical words, because the last syllable is
+            reduced in connected speech. A number there would be wrong three times in five.
+          </li>
+          <li>
+            Thresholds still have not been checked against human raters, so treat a grade as a screening
+            signal rather than a verdict.
           </li>
         </ul>
       </section>

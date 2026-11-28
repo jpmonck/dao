@@ -640,13 +640,35 @@ this audio and these targets, so it must be split before it can be passed:
   mp3 → 16 kHz conversion. `anchorOctaves` stays either way.
 - Citation ≥85%, false negatives <10%, and the human tier as before.
 
-**Status:** the representation is built, measured, and committed. Gates A and B
+#### Shipped — the citation drill grades, words do not — 2026-11-28
+
+This is the first user-facing change in S3b, and it is deliberately narrow: the
+drill now grades exactly what the golden set validates and shows shapes for
+everything else.
+
+- `lib/pronunciation/calibration.ts` — the 妈麻马骂 bootstrap. One take, split
+  into four contours, reduced to `referenceHz`, `lowSt`, `highSt`: four numbers
+  in `localStorage`, no audio. A take that is too short or moves fewer than six
+  semitones is refused, because a stretched range turns noise into confident
+  grades.
+- `lib/pronunciation/grading.ts` — `gradeCitation` scores one syllable in the
+  learner's own range, and `wordTierIsGradeable()` is the single switch for
+  whole words. It returns `false` and cites the 40.4% measurement, so turning it
+  on is a deliberate change with a number attached rather than a UI decision.
+- The studio shows a **graded** chip and a score for a calibrated single
+  syllable, **shape only** for every other attempt, and the practice set is
+  sorted so single syllables come first. Attempt statistics count graded attempts
+  only — averaging an ungraded attempt into an average would be the exact
+  laundering the ladder is there to prevent.
+
+**Status:** the representation is built, measured, and committed, and the
+citation tier is wired into the drill. Gates A and B
 are both closed as negative results, but the voice probe turned up the largest
 single gain in the whole of S3b: **the golden set now uses the tutor voice
 (Xiaoxiao)**, and citation clears the 85% gate in both scorers. Whole words are
 at 40.4% (v2) and 21.3% (v1), so they still must not grade a learner. The
-ratchet is raised to 85% citation / 20% words. Nothing is wired into the app.
-Sentence-level tone scoring stays parked until prominence is in the model.
+ratchet is raised to 85% citation / 20% words. Sentence-level tone scoring stays
+parked until prominence is in the model.
 
 **Exit gates** (all reported by `pnpm tone:eval`, all in CI)
 
