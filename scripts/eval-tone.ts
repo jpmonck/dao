@@ -37,10 +37,15 @@ const MANIFEST = path.join(ROOT, "tone-golden.json");
 /** The quality bar. Not met yet — see the report. */
 const TARGET_AGREEMENT = 0.85;
 /**
- * The measured floor. Anything below this is a regression and fails the build.
- * Raise it whenever a fix is landed and verified.
+ * The measured floors, per case. Anything below one of these is a regression
+ * and fails the build. Raise a floor whenever a fix is landed and verified.
+ *
+ * Two numbers, because they measure different jobs. Citation says whether the
+ * scorer can name the shape of one syllable. Context says whether it can rank
+ * whole words, which is what tone practice is for — and where it currently
+ * fails badly enough that the UI must not offer it.
  */
-const BASELINE_AGREEMENT = 0.65;
+const BASELINE = { citation: 0.65, context: 0.12 } as const;
 
 function argValue(flag: string): string | null {
   const index = process.argv.indexOf(flag);
@@ -118,6 +123,20 @@ function main(): void {
       return support === 0 ? `T${tone} n/a` : `T${tone} ${percent(correct / support)} (${correct}/${support})`;
     });
     console.log(`  per tone: ${recalls.join(" · ")}`);
+
+    const lengths = Object.keys(tierReport.byLength).map(Number).sort((a, b) => a - b);
+    const byLength = lengths.map((n) => {
+      const entry = tierReport.byLength[n];
+      const correctCount = Math.round(entry.agreement * entry.total);
+      return `${n} syllable${n === 1 ? "" : "s"} ${percent(entry.agreement)} (${correctCount}/${entry.total})`;
+    });
+    console.log(`  by length: ${byLength.join(" · ")}`);
+    if (tierReport.perPosition.length > 1) {
+      const positions = tierReport.perPosition
+        .map((entry, index) => `#${index + 1} ${percent(entry.correct / Math.max(1, entry.support))}`)
+        .join(" · ");
+      console.log(`  per syllable position: ${positions}`);
+    }
     printConfusion(tierReport.confusion);
     console.log("");
   }
@@ -148,20 +167,50 @@ function main(): void {
     console.log(`Report written to ${jsonPath}`);
   }
 
-  if (report.agreement < BASELINE_AGREEMENT) {
-    console.error(
-      `\nAgreement ${percent(report.agreement)} is below the ${percent(BASELINE_AGREEMENT)} baseline: this is a regression. ` +
-        "A change to the tracker, templates or thresholds made the scorer worse.",
+  // The ratchet guards the case learners actually meet. Single-syllable items
+  // stay in the set as a control and are reported, but a change that improves
+  // citation scoring while wrecking words is not an improvement.
+  const contextual = results.filter((result) => result.labelSequence.length >= 2);
+  const contextualAgreement =
+    contextual.length === 0 ? null : contextual.filter((result) => result.correct).length / contextual.length;
+  console.log(
+    contextualAgreement === null
+      ? "In context (2+ syllables): no items"
+      : `In context (2+ syllables): ${percent(contextualAgreement)} over ${contextual.length} words`,
+  );
+
+  const citation = results.filter((result) => result.labelSequence.length === 1);
+  const citationAgreement =
+    citation.length === 0 ? null : citation.filter((result) => result.correct).length / citation.length;
+
+  const regressions: string[] = [];
+  if (citationAgreement !== null && citationAgreement < BASELINE.citation) {
+    regressions.push(
+      `citation ${percent(citationAgreement)} is below the ${percent(BASELINE.citation)} floor`,
     );
+  }
+  if (contextualAgreement !== null && contextualAgreement < BASELINE.context) {
+    regressions.push(
+      `in context ${percent(contextualAgreement)} is below the ${percent(BASELINE.context)} floor`,
+    );
+  }
+  if (regressions.length > 0) {
+    console.error(`\nRegression: ${regressions.join("; ")}.`);
+    console.error("A change to the tracker, templates or thresholds made the scorer worse.");
     process.exitCode = 1;
     return;
   }
 
-  if (report.agreement < TARGET_AGREEMENT) {
+  const short = [
+    citationAgreement !== null && citationAgreement < TARGET_AGREEMENT ? "citation" : null,
+    contextualAgreement !== null && contextualAgreement < TARGET_AGREEMENT ? "in context" : null,
+  ].filter(Boolean);
+
+  if (short.length > 0) {
     console.log(
-      `\nADVISORY: agreement ${percent(report.agreement)} is under the ${percent(TARGET_AGREEMENT)} target. ` +
-        "That is above the ratchet, so the build passes, but tone scores are not yet trustworthy enough " +
-        "to grade a learner. See docs/MASTER_PLAN.md (S3) for the diagnosis.",
+      `\nADVISORY: ${short.join(" and ")} ${short.length > 1 ? "are" : "is"} under the ${percent(TARGET_AGREEMENT)} target. ` +
+        "Above the ratchet, so the build passes, but tone scores are not yet trustworthy enough to grade " +
+        "a learner. See docs/MASTER_PLAN.md (S3) for the diagnosis.",
     );
     return;
   }

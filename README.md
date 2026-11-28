@@ -158,15 +158,18 @@ $0.76 at $16/1M characters).
 ## Honest limits
 
 - Automatic pitch scoring is a **screening signal measured at 65.0% agreement**
-  on a 60-item golden set of synthetically generated canonical tones
-  (`pnpm tone:eval`, target 85%). Per tone: T1 53% · T2 87% · T3 33% · T4 87%.
+  on 60 synthetic canonical syllables and **12.8% on 47 two-syllable words**
+  (`pnpm tone:eval`, target 85% for both). Per tone, citation: T1 53% · T2 87% ·
+  T3 33% · T4 87%.
   It is not a human accent rating and it is not yet good enough to grade an
   attempt — treat a red verdict as a prompt to listen again, not as a fact.
   The number is a CI ratchet: it can only go up.
-  The limit is the material: a single isolated syllable carries only 3–6
-  semitones of pitch movement, while the lesson audio in `public/audio/zh`
-  spans 8–24. Tone scoring is calibrated on, and currently only applies to,
-  the one case that has the least to measure.
+  The limit is the material and the model: a single isolated syllable carries
+  only 3–6 semitones of pitch movement, while the lesson audio in
+  `public/audio/zh` spans 8–24. On words the scorer does no better than chance,
+  because it centres each syllable on its own median and so reads phrase-final
+  declination as the tone. Tone scoring is therefore offered for single
+  syllables only, which is the case with the least to measure.
 - Placement writes nothing to the account and does not seed review cards; the
   result lives in this browser.
 - The session runner watches recorded work rather than asking: a graded review

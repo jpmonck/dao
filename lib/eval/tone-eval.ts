@@ -21,7 +21,7 @@
  */
 
 import type { GoldenItem, GoldenTier, LabelTone } from "@/lib/eval/golden";
-import { scoreTone } from "@/lib/pronunciation/tone-scorer";
+import { scoreSequence, scoreTone } from "@/lib/pronunciation/tone-scorer";
 import type { ToneVerdict } from "@/lib/pronunciation/types";
 
 export const TONES: readonly LabelTone[] = [1, 2, 3, 4];
@@ -31,9 +31,17 @@ export interface ItemResult {
   text: string;
   pinyin: string;
   tier: GoldenTier;
+  /** One tone per syllable, as spoken. */
+  labelSequence: LabelTone[];
+  /** The sequence the scorer ranks first. */
+  predictedSequence: LabelTone[];
+  /** Exact sequence match. */
+  correct: boolean;
+  /** Per-syllable correctness, used for in-context items. */
+  positions: boolean[];
+  /** First syllable, so the single-tone confusion matrix keeps its meaning. */
   label: LabelTone;
   predicted: LabelTone;
-  correct: boolean;
   /** DTW distance to each tone template. */
   distances: Record<LabelTone, number>;
   /** What the scorer would say if it knew the label. */
@@ -47,11 +55,17 @@ export interface ItemResult {
   margin: number;
   /** Voiced frames the pitch tracker found. Zero means the clip was unusable. */
   frames: number;
+  /** Distance per syllable to the labelled sequence. Empty when unvoiced. */
+  syllableDistances: number[];
 }
 
 export interface TierReport {
   total: number;
   agreement: number;
+  /** Exact-match agreement split by syllable count: 1 is citation, 2+ is context. */
+  byLength: Record<number, { total: number; agreement: number }>;
+  /** Per-position accuracy across every item, left to right. */
+  perPosition: Array<{ support: number; correct: number }>;
   perTone: Record<LabelTone, { support: number; correct: number }>;
   confusion: Record<LabelTone, Record<LabelTone, number>>;
   medianMargin: number;
@@ -70,10 +84,87 @@ export interface ToneEvalReport {
   threshold: { match: number; close: number };
 }
 
+/** Every tone sequence of length `count`, in a stable order. */
+function sequencesOf(count: number): LabelTone[][] {
+  let out: LabelTone[][] = [[]];
+  for (let i = 0; i < count; i++) {
+    const next: LabelTone[][] = [];
+    for (const prefix of out) for (const tone of TONES) next.push([...prefix, tone]);
+    out = next;
+  }
+  return out;
+}
+
+/**
+ * Score a whole word: the label is a tone *sequence*, and the scorer wins the
+ * item when the right sequence has the lowest total distance.
+ *
+ * Equal-duration syllable slicing is the same approximation `scoreSequence`
+ * documents. It is honest for canonical synthetic words, where syllables are
+ * even; for a learner who pauses mid-word it is wrong, which is why the UI does
+ * not present a verdict for multi-syllable attempts yet.
+ */
+function evaluateSequences(item: GoldenItem, contour: number[]): ItemResult {
+  const labelSequence = item.tones;
+  const candidates = sequencesOf(labelSequence.length);
+
+  let best: { sequence: LabelTone[]; cost: number } | null = null;
+  let labelCost = Number.POSITIVE_INFINITY;
+  let labelDistances: number[] = [];
+  let runnerUp = Number.POSITIVE_INFINITY;
+
+  for (const candidate of candidates) {
+    const { perSyllable } = scoreSequence(contour, candidate);
+    const distances = perSyllable.map((syllable) => syllable.distance);
+    const cost = distances.reduce((sum, value) => sum + (Number.isFinite(value) ? value : 50), 0);
+    const isLabel = candidate.every((tone, index) => tone === labelSequence[index]);
+    if (isLabel) {
+      labelCost = cost;
+      labelDistances = distances;
+    }
+    if (!best || cost < best.cost) best = { sequence: candidate, cost };
+  }
+
+  for (const candidate of candidates) {
+    const isLabel = candidate.every((tone, index) => tone === labelSequence[index]);
+    if (isLabel) continue;
+    const { perSyllable } = scoreSequence(contour, candidate);
+    const cost = perSyllable.reduce((sum, syllable) => sum + (Number.isFinite(syllable.distance) ? syllable.distance : 50), 0);
+    if (cost < runnerUp) runnerUp = cost;
+  }
+
+  const predictedSequence = best?.sequence ?? [...labelSequence];
+  const correct = predictedSequence.every((tone, index) => tone === labelSequence[index]);
+  const verdicts = labelDistances.map((distance) =>
+    distance < 0.8 ? "match" : distance < 1.6 ? "close" : "wrong",
+  );
+
+  return {
+    id: item.id,
+    text: item.text,
+    pinyin: item.pinyin,
+    tier: item.tier,
+    labelSequence,
+    predictedSequence,
+    correct,
+    positions: labelSequence.map((tone, index) => predictedSequence[index] === tone),
+    label: labelSequence[0],
+    predicted: predictedSequence[0],
+    distances: {} as Record<LabelTone, number>,
+    scoreAtLabel: 0,
+    verdictAtLabel: verdicts.includes("wrong") ? "wrong" : verdicts.includes("close") ? "close" : "match",
+    margin: Number.isFinite(runnerUp) && Number.isFinite(labelCost) ? runnerUp - labelCost : 0,
+    frames: contour.length,
+    syllableDistances: labelDistances,
+  };
+}
+
 export function evaluateContour(
   item: GoldenItem,
   contour: number[],
 ): ItemResult {
+  if (item.tones.length > 1) return evaluateSequences(item, contour);
+
   const label = item.tones[0];
   const distances = {} as Record<LabelTone, number>;
   const verdicts = {} as Record<LabelTone, ToneVerdict>;
@@ -96,6 +187,9 @@ export function evaluateContour(
     text: item.text,
     pinyin: item.pinyin,
     tier: item.tier,
+    labelSequence: [label],
+    predictedSequence: [predicted],
+    positions: [predicted === label],
     label,
     predicted,
     correct: predicted === label,
@@ -104,6 +198,7 @@ export function evaluateContour(
     verdictAtLabel: verdicts[label],
     margin,
     frames: contour.length,
+    syllableDistances: Number.isFinite(distances[label]) ? [distances[label]] : [],
   };
 }
 
@@ -131,25 +226,51 @@ function summariseTier(results: ItemResult[], match: number, close: number): Tie
   let falseNegatives = 0;
   let falsePositives = 0;
 
+  const byLength: TierReport["byLength"] = {};
+  const perPositionTotals: Array<{ support: number; correct: number }> = [];
+
   for (const result of results) {
-    confusion[result.label][result.predicted] += 1;
-    perTone[result.label].support += 1;
+    // The per-tone confusion matrix only means something when the item has one
+    // tone; a word's first syllable is not "the prediction".
+    if (result.labelSequence.length === 1) {
+      confusion[result.label][result.predicted] += 1;
+      perTone[result.label].support += 1;
+      if (result.correct) perTone[result.label].correct += 1;
+    }
+
+    const length = result.labelSequence.length;
+    byLength[length] ??= { total: 0, agreement: 0 };
+    byLength[length].total += 1;
+
+    result.positions.forEach((right, index) => {
+      perPositionTotals[index] ??= { support: 0, correct: 0 };
+      perPositionTotals[index].support += 1;
+      if (right) perPositionTotals[index].correct += 1;
+    });
+
     if (result.correct) {
       correct += 1;
-      perTone[result.label].correct += 1;
+      byLength[length].agreement += 1;
     }
-    if (Number.isFinite(result.distances[result.label]) && result.distances[result.label] >= close) {
+
+    if (result.syllableDistances.some((distance) => Number.isFinite(distance) && distance >= close)) {
       falseNegatives += 1;
     }
-    for (const tone of TONES) {
-      if (tone === result.label) continue;
-      if (result.distances[tone] < match) falsePositives += 1;
+    if (result.labelSequence.length === 1) {
+      for (const tone of TONES) {
+        if (tone === result.label) continue;
+        if (result.distances[tone] < match) falsePositives += 1;
+      }
     }
   }
+
+  for (const entry of Object.values(byLength)) entry.agreement = entry.total === 0 ? 0 : entry.agreement / entry.total;
 
   return {
     total: results.length,
     agreement: results.length === 0 ? 0 : correct / results.length,
+    byLength,
+    perPosition: perPositionTotals,
     perTone,
     confusion,
     medianMargin: median(results.map((result) => result.margin)),

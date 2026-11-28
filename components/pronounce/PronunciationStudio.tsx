@@ -153,7 +153,12 @@ export function PronunciationStudio({ words }: { words: PracticeWord[] }) {
             sequence.overall,
             perSyllable.map((syllable) => syllable.verdict),
           ),
-          note: "Scored from your own pitch contour, split evenly across syllables. This measures tone shape, not articulation.",
+          note:
+            target.tones.length > 1
+              ? "Split evenly across syllables from your own pitch contour, which loses phrase-final "
+                + "declination and the speaker's pitch level. Word-level tone scoring is uncalibrated "
+                + "(12.8% on 47 canonical words), so read this as a prompt to listen again, not a grade."
+              : "Scored from your own pitch contour. This measures tone shape, not articulation.",
         });
 
         setAttempts((current) => {

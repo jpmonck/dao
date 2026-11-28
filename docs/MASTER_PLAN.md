@@ -318,6 +318,34 @@ movement and where a learner's own recording has the same richness. Scoring one
 citation syllable in isolation is the case the app currently ships and cannot
 support.
 
+**In context, measured.** The set now also holds 47 two-syllable words drawn
+from the HSK vocabulary (`content/vendor/hsk/vocabulary.csv`), chosen to cover
+14 of the 16 tone pairs with every tone full and no sandhi context: no 一 or 不,
+no T3+T3. The label is a tone *sequence*, the scorer wins an item when the right
+sequence has the lowest total distance, and each word is split into two slices
+of equal duration.
+
+| Case | Items | Agreement | Chance |
+|---|---|---|---|
+| One citation syllable | 60 | 65.0% | 25% |
+| Two-syllable word, whole sequence right | 47 | 12.8% | 6.25% |
+| First syllable position | 47 | 63.6% | 25% |
+| Second syllable position | 47 | 23.4% | 25% |
+
+The first position scores like a citation syllable; the second collapses. That
+is not an alignment artefact — an alignment failure would hurt both positions
+equally. It is the same disease as T3/T4 in one syllable: the second syllable of
+a word carries phrase-final declination, the scorer median-centres each slice
+and so reads that fall as the tone itself, and everything final looks like T4.
+The cue that separates tones is the *shape relative to the speaker's level*;
+centring on the slice's own median deletes the level.
+
+So the in-context path is not a re-calibration. It needs a scorer that models
+pitch level and declination — speaker-referenced contours with declination
+removed — and a syllable aligner better than "split the duration in half".
+Until then word-level tone scoring must not be offered in the UI, and the
+ratchet holds both numbers where they are.
+
 **Still required:** the human tier. A synthetic-only set calibrates one voice
 reading canonical tones; it cannot tell you whether a learner's attempt was
 understood. Record 50+ human utterances with consent before calling this done.

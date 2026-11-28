@@ -32,8 +32,15 @@ export interface GoldenItem {
   id: string;
   text: string;
   pinyin: string;
-  /** Exactly one tone, 1-4. Neutral tone is out of scope for now. */
-  tones: [LabelTone];
+  /**
+   * One tone per syllable, 1-4. Neutral tone is out of scope for now.
+   *
+   * Single tones test whether the scorer can name a shape; sequences test the
+   * thing learners actually meet — a word, where the scored contour carries
+   * several tone targets and where the pitch movement is large enough to
+   * measure at all.
+   */
+  tones: LabelTone[];
   tier: GoldenTier;
   speaker?: GoldenSpeaker;
   /** Relative to content/eval, e.g. audio/ma1.wav. */
@@ -81,12 +88,12 @@ function parseItem(value: unknown, index: number): GoldenItem {
     fail(`item ${String(record.id)} has no pinyin`);
   }
 
-  if (!Array.isArray(record.tones) || record.tones.length !== 1) {
-    fail(`item ${String(record.id)} must have exactly one tone; sequence scoring is not calibrated`);
+  if (!Array.isArray(record.tones) || record.tones.length < 1 || record.tones.length > 4) {
+    fail(`item ${String(record.id)} must have one to four tones`);
   }
-  const tone = record.tones[0];
-  if (typeof tone !== "number" || !TONES.includes(tone)) {
-    fail(`item ${String(record.id)} has tone ${String(tone)}; expected 1-4`);
+  const tones = record.tones;
+  if (!tones.every((tone) => typeof tone === "number" && TONES.includes(tone))) {
+    fail(`item ${String(record.id)} has a tone outside 1-4`);
   }
 
   if (record.tier !== "synthetic" && record.tier !== "human") {
@@ -127,7 +134,7 @@ function parseItem(value: unknown, index: number): GoldenItem {
     id: record.id,
     text: record.text,
     pinyin: record.pinyin,
-    tones: [tone as LabelTone],
+    tones: tones as LabelTone[],
     tier: record.tier,
     audio,
     ...(speaker ? { speaker } : {}),
