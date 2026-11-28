@@ -148,8 +148,9 @@ $0.76 at $16/1M characters).
   Thresholds are provisional and have not been calibrated against raters.
 - Placement writes nothing to the account and does not seed review cards; the
   result lives in this browser.
-- Milestone evidence lives in this browser too. Two capabilities are measured
-  from drill accuracy; the rest are self-reported, and the UI says which.
+- Milestone evidence lives in this browser too. Four capabilities are measured
+  from drill accuracy — tone perception, slow listening, aspect markers and basic
+  word order; the rest are self-reported, and the UI says which.
 - Listening and tone drills use the browser's speech synthesis. Lessons in HSK
   1–3 play generated audio; the drills and the HSK 4–9 lessons still speak
   through an installed Mandarin voice, and say so when there is none.

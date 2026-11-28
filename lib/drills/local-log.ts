@@ -16,6 +16,8 @@ export const WEAK_TONE_MISS_RATE = 0.25;
 
 export type PracticeKind = "tone" | "listening" | "grammar" | "review";
 
+export type ExerciseMode = "cloze" | "order" | "translate";
+
 export interface PracticeAttempt {
   /** ISO timestamp. */
   at: string;
@@ -24,6 +26,16 @@ export interface PracticeAttempt {
   correct: boolean;
   /** For tone drills: the tone pattern the prompt asked for. */
   tones?: number[];
+  /**
+   * For grammar drills: the point the exercise came from. Milestone evidence
+   * needs to know *which* structure was tested — "70% in grammar" says nothing
+   * about 了/过/着, and asking a learner to repair a point they have never
+   * missed is how a planner loses their trust.
+   */
+  point?: string;
+  /** For grammar drills: the exercise, so repeats can be told from new items. */
+  exerciseId?: string;
+  mode?: ExerciseMode;
 }
 
 function isKind(value: unknown): value is PracticeKind {
@@ -34,6 +46,17 @@ function isKind(value: unknown): value is PracticeKind {
 
 function isBand(value: unknown): value is number {
   return typeof value === "number" && Number.isInteger(value) && value >= 1 && value <= 7;
+}
+
+function isMode(value: unknown): value is ExerciseMode {
+  return value === "cloze" || value === "order" || value === "translate";
+}
+
+/** Ids and point ids are short and printable; anything else is dropped. */
+function shortId(value: unknown): string | null {
+  if (typeof value !== "string") return null;
+  if (value.length === 0 || value.length > 48) return null;
+  return /^[\w.:-]+$/.test(value) ? value : null;
 }
 
 function parseAttempt(value: unknown): PracticeAttempt | null {
@@ -58,6 +81,12 @@ function parseAttempt(value: unknown): PracticeAttempt | null {
     );
     if (tones.length > 0) attempt.tones = tones.slice(0, 4);
   }
+
+  const point = shortId(record.point);
+  if (point) attempt.point = point;
+  const exerciseId = shortId(record.exerciseId);
+  if (exerciseId) attempt.exerciseId = exerciseId;
+  if (isMode(record.mode)) attempt.mode = record.mode;
 
   return attempt;
 }
@@ -167,4 +196,47 @@ export function weakTones(
     .filter((row): row is ToneAccuracy & { tone: 1 | 2 | 3 | 4 } => row.tone >= 1 && row.tone <= 4)
     .slice(0, Math.max(0, limit))
     .map((row) => row.tone);
+}
+
+/**
+ * Accuracy per grammar point, over distinct exercises.
+ *
+ * Distinct items matter more than raw attempts: answering the same cloze five
+ * times says nothing about the structure, and a milestone that counts repeats
+ * can be cleared by grinding one sentence.
+ */
+export interface PointAccuracy {
+  point: string;
+  /** Distinct exercises answered. */
+  items: number;
+  correct: number;
+  /** Of the *last* answer for each exercise, so a retry can fix a miss. */
+  rate: number;
+}
+
+export function pointAccuracy(log: ReadonlyArray<PracticeAttempt>): PointAccuracy[] {
+  const byPoint = new Map<string, Map<string, boolean>>();
+
+  for (const attempt of log) {
+    if (attempt.kind !== "grammar" || !attempt.point) continue;
+    // Exercises without an id are counted under their timestamp: they are
+    // real answers, just not retryable ones.
+    const itemId = attempt.exerciseId ?? `anon:${attempt.at}`;
+    const items = byPoint.get(attempt.point) ?? new Map<string, boolean>();
+    items.set(itemId, attempt.correct);
+    byPoint.set(attempt.point, items);
+  }
+
+  return [...byPoint.entries()]
+    .map(([point, items]) => {
+      const answers = [...items.values()];
+      const correct = answers.filter(Boolean).length;
+      return {
+        point,
+        items: answers.length,
+        correct,
+        rate: answers.length > 0 ? correct / answers.length : 0,
+      };
+    })
+    .sort((a, b) => b.items - a.items || a.point.localeCompare(b.point));
 }

@@ -274,8 +274,8 @@ export function AtlasDay() {
           Check drills for measured evidence
         </button>
         <span className="text-xs leading-relaxed text-muted-foreground">
-          Reads tone and listening accuracy from this browser. Only decisive results
-          count; a near miss is not a failure.
+          Reads tone, listening and grammar results from this browser. Only
+          decisive results count; a near miss is not a failure.
         </span>
       </div>
 

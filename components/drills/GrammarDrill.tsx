@@ -132,6 +132,12 @@ export function GrammarDrill({ exercises }: GrammarDrillProps) {
         kind: "grammar",
         band: exercise.band,
         correct,
+        // Which structure was tested, and which item. Milestone evidence needs
+        // both: a point with no misses is not a weakness, and the same cloze
+        // answered five times is not five items.
+        point: exercise.grammarId,
+        exerciseId: exercise.id,
+        mode: exercise.kind,
       });
       setAttempts((previous) => [
         ...previous,

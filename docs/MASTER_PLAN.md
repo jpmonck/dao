@@ -149,12 +149,25 @@ frontier. 21 new tests cover parsing, regression-after-pass, unknown ids, quota
 failure, the measured thresholds, and the loop closing (a pass moves the plan on;
 a failure produces a repair).
 
-The gap: only two milestones can be **measured** from existing signals —
-`sound.tones-isolated` (single-voice proxy, labelled as such in the record) and
-`listening.slow`. The other forty are self-reported until the drills or the
-scanner produce a real measurement. That is deliberate: inventing a number for
-"can hold an argument" would make the graph look alive while teaching the learner
-that its verdicts mean nothing.
+**Extended 2026-11-28: four milestones are now measured, not two.**
+`sound.tones-isolated` (single-voice proxy, labelled) and `listening.slow` come
+from accuracy. Two more came from the grammar drill once it started recording
+*which* point and *which* item an answer came from: `grammar.aspect` (the eight
+syllabus points under 动作的态 — 了1, 了2, 在/正在, 呢, 着, 过) and
+`grammar.core` (band 1–2 sentence-ordering items only, because cloze and
+translation do not isolate word order).
+
+Items are counted, not attempts: the same cloze answered five times is one item,
+so a milestone cannot be cleared by grinding one sentence, and a retry replaces
+an earlier miss. Each record says what it did not test — "recognition, not free
+production", "arranging given pieces". A test asserts the eight aspect ids still
+carry the category 动作的态 in the content pack, so a rebuild that renumbers them
+fails loudly instead of measuring the wrong structures.
+
+The other thirty-eight milestones are self-reported until a purpose-built check
+exists. That is deliberate: inventing a number for "can hold an argument" would
+make the graph look alive while teaching the learner that its verdicts mean
+nothing.
 
 ---
 

@@ -142,12 +142,24 @@ of the planner follow from that — passed milestones leave the remaining path,
 failed ones drive the repair block, dependants unlock only when their
 prerequisites are passed, and `/progress` reports tier position.
 
-Only two milestones are measured today: isolated tone perception (from the tone
-drill, explicitly a single-voice proxy) and slow listening comprehension (from
-the listening drill over the authored corpus). A near miss writes nothing; a
-threshold is not evidence until it is decisive. Everything else is the learner's
-own report, labelled as such in the UI, because a fabricated number would make
-the graph look alive while making its verdicts worthless.
+Four milestones are measured today. Isolated tone perception (tone drill,
+explicitly a single-voice proxy) and slow listening comprehension (listening
+drill over the authored corpus) come from accuracy. Aspect markers (了/过/着 and
+the progressive forms) come from grammar items whose point is one of the eight
+under the syllabus category 动作的态; basic word order comes from band 1–2
+sentence-ordering items only, because cloze and translation do not isolate word
+order.
+
+Two rules keep those numbers honest. Items are counted, not attempts: the same
+cloze answered five times is one item, so a milestone cannot be cleared by
+grinding one sentence, and a retry replaces an earlier miss. And every record
+states what it did not test — "recognition, not free production", "arranging
+given pieces" — rather than implying the milestone's full evidence text.
+
+A near miss writes nothing; a threshold is not evidence until it is decisive. The
+other thirty-eight milestones are the learner's own report, labelled as such,
+because a fabricated number would make the graph look alive while making its
+verdicts worthless.
 
 ## 6. What is modelled vs measured
 

@@ -20,7 +20,7 @@
 
 import type { Milestone } from "./graph";
 import { MILESTONES } from "./milestones";
-import type { PracticeAttempt } from "@/lib/drills/local-log";
+import { pointAccuracy, type PracticeAttempt } from "@/lib/drills/local-log";
 
 export const ATLAS_EVIDENCE_KEY = "dao.atlas.evidence.v1";
 const MAX_RECORDS = 500;
@@ -231,6 +231,8 @@ interface Threshold {
 
 const TONE_ISOLATED: Threshold = { pass: 0.8, fail: 0.55, minAttempts: 30 };
 const LISTENING_SLOW: Threshold = { pass: 0.8, fail: 0.55, minAttempts: 20 };
+/** Grammar items are harder to guess than a two-way tone choice, so 20 items is enough. */
+const GRAMMAR_ITEMS = 20;
 
 function accuracy(attempts: ReadonlyArray<PracticeAttempt>): {
   correct: number;
@@ -245,6 +247,27 @@ function accuracy(attempts: ReadonlyArray<PracticeAttempt>): {
 function percent(rate: number): number {
   return Math.round(rate * 100);
 }
+
+/**
+ * The aspect-marker points in the official syllabus: 了1, 了2, 在/正在, 呢, 着,
+ * and 过. These ids are the ones in `content/generated/grammar.json` under the
+ * category 动作的态 (aspect); `lib/atlas/evidence.test.ts` asserts that they
+ * still are, so a content rebuild that renumbers them fails a test rather than
+ * silently measuring the wrong structures.
+ *
+ * Kept as a literal rather than loaded from the pack because this module is
+ * imported by client components, and the pack is read with `node:fs`.
+ */
+export const ASPECT_POINT_IDS = new Set([
+  "g062", // 了1
+  "g063", // 了2 — change of state
+  "g064", // 在/正在
+  "g065", // 在/正在 … 呢
+  "g066", // 呢
+  "g142", // 着 — continuous state
+  "g143", // 着 — ongoing action
+  "g144", // 过 — experiential
+]);
 
 /**
  * Milestones the app can measure today, with the caveat stated in the record.
@@ -303,6 +326,70 @@ export function measureMilestones(
         at,
         source: "listening-drill",
         measurement: `${percent(listening.rate)}% over ${listening.total} listening items. Speed is not the problem yet.`,
+      });
+    }
+  }
+
+  const grammar = pointAccuracy(attempts);
+
+  // --- grammar.aspect: 了/过/着 and the progressive forms -------------------
+  const aspectRows = grammar.filter((row) => ASPECT_POINT_IDS.has(row.point));
+  const aspectItems = aspectRows.reduce((sum, row) => sum + row.items, 0);
+  const aspectCorrect = aspectRows.reduce((sum, row) => sum + row.correct, 0);
+  if (aspectItems >= GRAMMAR_ITEMS) {
+    const rate = aspectCorrect / aspectItems;
+    const base = `${aspectCorrect} of ${aspectItems} aspect-marking items across ${aspectRows.length} syllabus points.`;
+    if (rate >= 0.85) {
+      records.push({
+        milestoneId: "grammar.aspect",
+        status: "passed",
+        at,
+        source: "grammar-drill",
+        measurement: `${base} Recognition, not free production — but the choice was made against three other markers.`,
+      });
+    } else if (rate < 0.55) {
+      records.push({
+        milestoneId: "grammar.aspect",
+        status: "failed",
+        at,
+        source: "grammar-drill",
+        measurement: `${base} Close to guessing between the markers, so the distinction is not there yet.`,
+      });
+    }
+  }
+
+  // --- grammar.core: word order at band 1–2 --------------------------------
+  // Only sentence-ordering items count. They are arrangement rather than free
+  // production, so the record says so; cloze and translation are excluded
+  // because neither isolates word order.
+  const orderItems = new Map<string, boolean>();
+  for (const attempt of attempts) {
+    if (attempt.kind !== "grammar" || attempt.mode !== "order") continue;
+    if (attempt.band > 2) continue;
+    const itemId = attempt.exerciseId ?? `anon:${attempt.at}`;
+    orderItems.set(itemId, attempt.correct);
+  }
+
+  if (orderItems.size >= GRAMMAR_ITEMS) {
+    const answers = [...orderItems.values()];
+    const correct = answers.filter(Boolean).length;
+    const rate = correct / answers.length;
+    const base = `${correct} of ${answers.length} distinct sentence-ordering items at HSK 1–2.`;
+    if (rate >= 0.9) {
+      records.push({
+        milestoneId: "grammar.core",
+        status: "passed",
+        at,
+        source: "grammar-drill",
+        measurement: `${base} Arranging given pieces, not producing from scratch.`,
+      });
+    } else if (rate < 0.55) {
+      records.push({
+        milestoneId: "grammar.core",
+        status: "failed",
+        at,
+        source: "grammar-drill",
+        measurement: `${base} Word order is close to chance, so more vocabulary would not help yet.`,
       });
     }
   }

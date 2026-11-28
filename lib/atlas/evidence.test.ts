@@ -5,6 +5,7 @@ import type { PracticeAttempt } from "@/lib/drills/local-log";
 import { MILESTONES } from "./milestones";
 import { composeAtlasPlan } from "@/lib/planner/atlas-plan";
 import {
+  ASPECT_POINT_IDS,
   ATLAS_EVIDENCE_KEY,
   clearEvidence,
   measureMilestones,
@@ -296,5 +297,104 @@ describe("the loop closes", () => {
     const scheduled = plan.blocks.map((block) => block.milestoneId);
     assert.ok(!scheduled.includes("sound.tones-isolated"));
     assert.ok(!scheduled.includes("sound.tones-talkers"));
+  });
+});
+
+describe("grammar evidence", () => {
+  const at = "2026-11-28T12:00:00.000Z";
+
+  function grammarItem(point: string, index: number, correct: boolean, mode: "cloze" | "order" | "translate" = "cloze", band = 1): PracticeAttempt {
+    return {
+      at,
+      kind: "grammar",
+      band,
+      correct,
+      point,
+      exerciseId: `${point}-${index}`,
+      mode,
+    };
+  }
+
+  it("keeps the aspect point ids aligned with the content pack", async () => {
+    const { getGrammarPoints } = await import("@/lib/content/load");
+    const byId = new Map(getGrammarPoints().map((point) => [point.id, point]));
+    assert.equal(ASPECT_POINT_IDS.size, 8);
+    for (const id of ASPECT_POINT_IDS) {
+      const point = byId.get(id);
+      assert.ok(point, `${id} is no longer in the grammar pack`);
+      assert.equal(point!.category, "动作的态", `${id} is no longer an aspect point`);
+    }
+  });
+
+  it("measures aspect recognition only when the item count is real", () => {
+    const few = Array.from({ length: 19 }, (_, index) => grammarItem("g062", index, true));
+    assert.deepEqual(measureMilestones(few), []);
+
+    const enough = Array.from({ length: 20 }, (_, index) => grammarItem("g062", index, true));
+    const found = measureMilestones(enough).find((entry) => entry.milestoneId === "grammar.aspect");
+    assert.ok(found);
+    assert.equal(found!.status, "passed");
+    assert.match(found!.measurement, /Recognition, not free production/);
+  });
+
+  it("counts distinct items, not repeats", () => {
+    // The same exercise answered twenty times is one item.
+    const repeated = Array.from({ length: 40 }, () => ({
+      ...grammarItem("g142", 0, true),
+      exerciseId: "same-exercise",
+      at: "2026-11-28T12:00:00.000Z",
+    }));
+    assert.deepEqual(measureMilestones(repeated), []);
+  });
+
+  it("lets a retry fix an earlier miss on the same item", () => {
+    const log = [
+      ...Array.from({ length: 19 }, (_, index) => grammarItem("g144", index, true)),
+      grammarItem("g144", 99, false, "cloze"),
+      { ...grammarItem("g144", 99, true, "cloze"), at: "2026-11-28T12:05:00.000Z" },
+    ];
+    const found = measureMilestones(log).find((entry) => entry.milestoneId === "grammar.aspect");
+    assert.equal(found?.status, "passed");
+    assert.match(found!.measurement, /20 of 20/);
+  });
+
+  it("fails aspect only when the choice is close to guessing", () => {
+    const middling = Array.from({ length: 20 }, (_, index) => grammarItem("g062", index, index < 14));
+    assert.deepEqual(measureMilestones(middling), []);
+
+    const guessing = Array.from({ length: 20 }, (_, index) => grammarItem("g062", index, index < 8));
+    const found = measureMilestones(guessing).find((entry) => entry.milestoneId === "grammar.aspect");
+    assert.equal(found?.status, "failed");
+  });
+
+  it("ignores grammar points outside the aspect group", () => {
+    const other = Array.from({ length: 40 }, (_, index) => grammarItem("g001", index, true));
+    assert.deepEqual(measureMilestones(other), []);
+  });
+
+  it("measures word order from ordering items only, at band 1-2", () => {
+    const cloze = Array.from({ length: 30 }, (_, index) => grammarItem("g001", index, true, "cloze"));
+    assert.deepEqual(measureMilestones(cloze), [], "cloze does not isolate word order");
+
+    const order = Array.from({ length: 20 }, (_, index) => grammarItem("g001", index, true, "order"));
+    const found = measureMilestones(order).find((entry) => entry.milestoneId === "grammar.core");
+    assert.equal(found?.status, "passed");
+    assert.match(found!.measurement, /Arranging given pieces/);
+
+    const highBand = Array.from({ length: 20 }, (_, index) => grammarItem("g200", index, true, "order", 5));
+    assert.deepEqual(
+      measureMilestones(highBand).filter((entry) => entry.milestoneId === "grammar.core"),
+      [],
+      "band 5 ordering is not evidence for the band 1-2 milestone",
+    );
+  });
+
+  it("reports both grammar milestones at once when both qualify", () => {
+    const log = [
+      ...Array.from({ length: 20 }, (_, index) => grammarItem("g062", index, true, "cloze")),
+      ...Array.from({ length: 20 }, (_, index) => grammarItem("g001", index, true, "order")),
+    ];
+    const ids = measureMilestones(log).map((entry) => entry.milestoneId).sort();
+    assert.deepEqual(ids, ["grammar.aspect", "grammar.core"]);
   });
 });
