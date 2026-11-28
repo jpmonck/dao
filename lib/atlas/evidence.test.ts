@@ -683,3 +683,61 @@ describe("speaking evidence", () => {
     );
   });
 });
+
+/** Distinct 把/被 transformation items, `right` of them grammatical. */
+function beiRun(total: number, right: number): PracticeAttempt[] {
+  return Array.from({ length: total }, (_, index) => ({
+    at: "2026-11-28T09:00:00.000Z",
+    kind: "grammar" as const,
+    band: 4,
+    correct: index < right,
+    point: "bei.transform",
+    exerciseId: `bei.${String(index + 1).padStart(2, "0")}`,
+  }));
+}
+
+describe("把/被 evidence", () => {
+  it("never passes grammar.bei on a four-way choice", () => {
+    const ids = measureMilestones(beiRun(15, 15)).filter(
+      (entry) => entry.milestoneId === "grammar.bei",
+    );
+    assert.deepEqual(
+      ids.map((entry) => entry.status),
+      [],
+      "choosing a rendering is not converting a sentence",
+    );
+  });
+
+  it("rules it out when the choices are near chance", () => {
+    const found = measureMilestones(beiRun(15, 5)).find(
+      (entry) => entry.milestoneId === "grammar.bei",
+    );
+    assert.ok(found, "expected grammar.bei evidence");
+    assert.equal(found!.status, "failed");
+    assert.equal(found!.source, "grammar-drill");
+    assert.match(found!.measurement, /5 of 15 把\/被 transformation items/);
+    assert.match(found!.measurement, /shown rather than asked/);
+  });
+
+  it("leaves a near-miss unjudged rather than failed", () => {
+    assert.deepEqual(
+      measureMilestones(beiRun(15, 11)).filter((entry) => entry.milestoneId === "grammar.bei"),
+      [],
+    );
+  });
+
+  it("does not confuse the bei point with the aspect or core points", () => {
+    const log: PracticeAttempt[] = Array.from({ length: 15 }, (_, index) => ({
+      at: "2026-11-28T09:00:00.000Z",
+      kind: "grammar" as const,
+      band: 4,
+      correct: false,
+      point: "g142",
+      exerciseId: `g142-${index}`,
+    }));
+    assert.deepEqual(
+      measureMilestones(log).filter((entry) => entry.milestoneId === "grammar.bei"),
+      [],
+    );
+  });
+});

@@ -286,6 +286,21 @@ const SPEAKING_POINT = "intelligibility";
 const SPEAKING_LINES = 12;
 const SPEAKING_FAIL = 0.5;
 
+/**
+ * grammar.bei asks for fifteen sentences converted into 把/被 forms *and* an
+ * explanation of when each is preferred.
+ *
+ * The drill asks the first half as a choice between four renderings and shows
+ * the second half as a line of feedback after answering. Neither is what the
+ * milestone names: choosing a rendering is recognition rather than conversion,
+ * and a reason you read is not one you produced. So it fails and never passes.
+ * One correct option in four makes a rate near the floor pure guesswork, which
+ * is the falsification worth recording.
+ */
+const BEI_POINT = "bei.transform";
+const BEI_ITEMS = 15;
+const BEI_FAIL = 0.55;
+
 function accuracy(attempts: ReadonlyArray<PracticeAttempt>): {
   correct: number;
   total: number;
@@ -621,6 +636,20 @@ export function measureMilestones(
       measurement: `${spoken.correct} of ${spoken.items} distinct lines read aloud were transcribed back as the right characters (${percent(
         spoken.rate,
       )}%). Half the line failing to land means a stranger will not follow, so an eight-minute unscripted exchange is out of reach for now. This measures read-aloud intelligibility, not spontaneous speech, and a silent attempt counts as unintelligible here — which understates you if the microphone was the problem.`,
+    });
+  }
+
+  // --- grammar.bei: ruled out by near-chance transformation choices ----------
+  const bei = grammar.find((row) => row.point === BEI_POINT);
+  if (bei && bei.items >= BEI_ITEMS && bei.rate < BEI_FAIL) {
+    records.push({
+      milestoneId: "grammar.bei",
+      status: "failed",
+      at,
+      source: "grammar-drill",
+      measurement: `${bei.correct} of ${bei.items} 把/被 transformation items, picking one grammatical rendering from four with a different failure behind each distractor (${percent(
+        bei.rate,
+      )}%). That is closer to guessing than to knowing where the marker and the endpoint go, so the construction is not available yet. Choosing a rendering is not converting a sentence, and the milestone's explain-when-preferred half is shown rather than asked; this records the failure and not a pass.`,
     });
   }
 
