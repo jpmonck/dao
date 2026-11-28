@@ -175,6 +175,21 @@ from the core lesson path. Nothing else on this list has that ratio.
 
 **Size:** S (1 day + a TTS key). **Depends on:** S0.
 
+**Half shipped 2026-11-28: the seam was missing, not just the files.** The
+generator wrote `content/generated/audio-manifest.json`, but nothing read it, so
+generated clips would have been ignored and the player would still have fallen
+back to browser speech. `lib/audio/manifest.ts` now parses the manifest with a
+path whitelist (relative, `zh|en/`, `.mp3` only), and `getLessonScript` attaches
+the subset each lesson needs. A missing manifest stays a valid state.
+
+Verified end to end with one synthetic clip: the loader attached 1 of 25 keys,
+`/hsk/unit/hsk1-u001` carried the `/audio/zh/…mp3` URL, and the file served 200.
+The artifact was then removed; `public/audio` is still 0 bytes.
+
+**Still blocked on a key.** Band 1 is 513 clips / 2,139 unique characters /
+$0.034. The full spine is 9,722 clips / 47,371 unique characters / $0.76. The
+runtime is ready; the purchase is not made.
+
 ---
 
 ### S3 — Make the tone score trustworthy
