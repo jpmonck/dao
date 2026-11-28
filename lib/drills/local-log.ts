@@ -99,6 +99,18 @@ export interface PracticeAttempt {
    * trials and leave the number of voices asserted rather than counted.
    */
   talker?: string;
+  /**
+   * For syllable counting: the true count and what was typed.
+   *
+   * `sound.fast-speech` passes on the *summed* error across six segments, so a
+   * boolean per segment cannot carry the verdict — six segments each 15% out is
+   * a different sitting from one 90% out and five exact, and the sum is the only
+   * thing that tells them apart. `correct` is still written, meaning "this
+   * segment was within 10%", because the per-segment view is worth having; the
+   * milestone rule reads the counts.
+   */
+  syllables?: number;
+  syllablesCounted?: number;
 }
 
 function isKind(value: unknown): value is PracticeKind {
@@ -182,6 +194,13 @@ function parseAttempt(value: unknown): PracticeAttempt | null {
   if (characters !== null && charactersCorrect !== null && charactersCorrect <= characters) {
     attempt.characters = characters;
     attempt.charactersCorrect = charactersCorrect;
+  }
+
+  const syllables = wholeCount(record.syllables, 1, 200);
+  const syllablesCounted = wholeCount(record.syllablesCounted, 0, 200);
+  if (syllables !== null && syllablesCounted !== null) {
+    attempt.syllables = syllables;
+    attempt.syllablesCounted = syllablesCounted;
   }
 
   const rank = wholeCount(record.rank, 1, 40_000);

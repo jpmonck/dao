@@ -1,0 +1,30 @@
+{
+  "items": [
+    {
+      "id": "fs-01",
+      "title": "The missing key",
+      "setting": "Someone retelling a small morning disaster. Six segments, about thirty seconds in all.",
+      "segments": [
+        "我今天早上出门的时候发现车钥匙找不到了",
+        "在客厅和厨房翻了两遍，最后在冰箱上面看见它",
+        "我估计是昨晚买东西回来随手放那里的",
+        "开车到公司已经迟了二十分钟，会也开完了",
+        "同事说没关系，会议记录下午发到邮箱里",
+        "下班以后我去超市买了牛奶鸡蛋和一袋米"
+      ]
+    },
+    {
+      "id": "fs-02",
+      "title": "The bicycle repairman",
+      "setting": "Someone describing the man who fixes bicycles at the gate of their compound.",
+      "segments": [
+        "小区门口的修车师傅姓王，六十多岁，手很巧",
+        "上个月我的自行车链条断了，他十分钟就修好了",
+        "他说这辆车骑了七八年，该换轮胎了",
+        "我问多少钱，他摆摆手说下次再说",
+        "第二天我拿了两瓶啤酒过去，他笑着收下了",
+        "从那以后我每次路过都跟他打个招呼"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "generatedAt": "2026-11-28T23:13:55.286Z",
+  "provider": "azure",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": 1,
+  "entries": [
+    {
+      "id": "fs-01-1",
+      "itemId": "fs-01",
+      "segment": 1,
+      "file": "fast/fs-01-1.mp3",
+      "bytes": 24912,
+      "seconds": 4.152
+    },
+    {
+      "id": "fs-01-2",
+      "itemId": "fs-01",
+      "segment": 2,
+      "file": "fast/fs-01-2.mp3",
+      "bytes": 30240,
+      "seconds": 5.04
+    },
+    {
+      "id": "fs-01-3",
+      "itemId": "fs-01",
+      "segment": 3,
+      "file": "fast/fs-01-3.mp3",
+      "bytes": 24048,
+      "seconds": 4.008,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": 1
+    },
+    {
+      "id": "fs-01-4",
+      "itemId": "fs-01",
+      "segment": 4,
+      "file": "fast/fs-01-4.mp3",
+      "bytes": 25776,
+      "seconds": 4.296
+    },
+    {
+      "id": "fs-01-5",
+      "itemId": "fs-01",
+      "segment": 5,
+      "file": "fast/fs-01-5.mp3",
+      "bytes": 26208,
+      "seconds": 4.368
+    },
+    {
+      "id": "fs-01-6",
+      "itemId": "fs-01",
+      "segment": 6,
+      "file": "fast/fs-01-6.mp3",
+      "bytes": 25920,
+      "seconds": 4.32
+    },
+    {
+      "id": "fs-02-1",
+      "itemId": "fs-02",
+      "segment": 1,
+      "file": "fast/fs-02-1.mp3",
+      "bytes": 28800,
+      "seconds": 4.8
+    },
+    {
+      "id": "fs-02-2",
+      "itemId": "fs-02",
+      "segment": 2,
+      "file": "fast/fs-02-2.mp3",
+      "bytes": 30240,
+      "seconds": 5.04
+    },
+    {
+      "id": "fs-02-3",
+      "itemId": "fs-02",
+      "segment": 3,
+      "file": "fast/fs-02-3.mp3",
+      "bytes": 24192,
+      "seconds": 4.032
+    },
+    {
+      "id": "fs-02-4",
+      "itemId": "fs-02",
+      "segment": 4,
+      "file": "fast/fs-02-4.mp3",
+      "bytes": 22176,
+      "seconds": 3.696
+    },
+    {
+      "id": "fs-02-5",
+      "itemId": "fs-02",
+      "segment": 5,
+      "file": "fast/fs-02-5.mp3",
+      "bytes": 25776,
+      "seconds": 4.296
+    },
+    {
+      "id": "fs-02-6",
+      "itemId": "fs-02",
+      "segment": 6,
+      "file": "fast/fs-02-6.mp3",
+      "bytes": 23040,
+      "seconds": 3.84
+    }
+  ]
+}

@@ -832,6 +832,55 @@ function readingRun(options: {
 const readingEvidence = (log: PracticeAttempt[]) =>
   measureMilestones(log).filter((entry) => entry.milestoneId === "reading.sentences");
 
+function fastRun(id: string, offsets: number[]): PracticeAttempt[] {
+  const truth = [20, 20, 18, 19, 18, 18];
+  return truth.map((syllables, index) => ({
+    at: "2026-11-29T09:00:00.000Z",
+    kind: "listening" as const,
+    band: 4,
+    correct: Math.abs(offsets[index] ?? 0) <= Math.max(1, Math.round(syllables * 0.1)),
+    point: "fast.segment",
+    exerciseId: `${id}-${index + 1}`,
+    syllables,
+    syllablesCounted: syllables + (offsets[index] ?? 0),
+  }));
+}
+
+const fastEvidence = (log: PracticeAttempt[]) =>
+  measureMilestones(log).filter((entry) => entry.milestoneId === "sound.fast-speech");
+
+describe("fast-speech evidence", () => {
+  it("passes on a summed error within ten per cent", () => {
+    // 113 syllables; 3 + 3 + 2 + 2 + 1 + 1 = 12 out, 11%.
+    const found = fastEvidence(fastRun("fs-01", [0, 0, 0, 0, 0, 0]))[0];
+    assert.ok(found, "expected sound.fast-speech evidence");
+    assert.equal(found!.status, "passed");
+    assert.match(found!.measurement, /113 syllables in all/);
+    assert.match(found!.measurement, /0 out, 0%/);
+  });
+
+  it("adds the six errors together rather than scoring segments", () => {
+    // Two segments badly out, the rest exact: the sum is 24 of 113, 21% — not judged.
+    assert.deepEqual(fastEvidence(fastRun("fs-01", [12, 12, 0, 0, 0, 0])), []);
+  });
+
+  it("fails at thirty per cent or worse", () => {
+    assert.equal(fastEvidence(fastRun("fs-01", [20, 20, 0, 0, 0, 0]))[0]?.status, "failed");
+  });
+
+  it("needs all six segments before judging", () => {
+    assert.deepEqual(fastEvidence(fastRun("fs-01", [0, 0, 0, 0, 0, 0]).slice(0, 5)), []);
+  });
+
+  it("ignores rows with no counts recorded", () => {
+    const rows = fastRun("fs-01", [0, 0, 0, 0, 0, 0]).map((row) => {
+      const { syllables: _t, syllablesCounted: _c, ...rest } = row;
+      return rest;
+    });
+    assert.deepEqual(fastEvidence(rows), []);
+  });
+});
+
 function reportRun(id: string, correct: number): PracticeAttempt[] {
   return Array.from({ length: 10 }, (_, index) => ({
     at: "2026-11-29T09:00:00.000Z",

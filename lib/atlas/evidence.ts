@@ -28,6 +28,12 @@ import {
   readingSittingTooFast,
 } from "@/lib/reading/passage-shared";
 import {
+  FAST_FAIL_RATIO,
+  FAST_PASS_RATIO,
+  FAST_POINT,
+  FAST_SEGMENTS,
+} from "@/lib/listening/fast-shared";
+import {
   REPORT_FAIL,
   REPORT_PASS,
   REPORT_POINT,
@@ -923,6 +929,55 @@ export function measureMilestones(
           at,
           source: "listening-drill",
           measurement: `${correct} of ${NEWS_LISTEN_TOTAL} questions right on an unseen two-minute bulletin (${bulletinId}) with no transcript. The questions name facts stated outright, so this is not a matter of missing nuance — the bulletin was not followed.`,
+        });
+      }
+    }
+  }
+
+  // --- sound.fast-speech: syllable counts on fast speech --------------------
+  {
+    // Summed absolute error over the item, not per-segment hits: six segments each
+    // 15% out is a different failure from one 90% out and five exact, and the
+    // milestone's number is a tolerance on the whole clip.
+    const clips = new Map<string, Map<string, { true: number; counted: number }>>();
+    for (const attempt of attempts) {
+      if (attempt.kind !== "listening" || attempt.point !== FAST_POINT) continue;
+      const exerciseId = attempt.exerciseId;
+      if (!exerciseId) continue;
+      if (typeof attempt.syllables !== "number" || typeof attempt.syllablesCounted !== "number") continue;
+      const match = /^([a-z]+-\d+)-(\d+)$/.exec(exerciseId);
+      if (!match) continue;
+      const held = clips.get(match[1]!) ?? new Map<string, { true: number; counted: number }>();
+      if (!held.has(exerciseId)) {
+        held.set(exerciseId, { true: attempt.syllables, counted: attempt.syllablesCounted });
+      }
+      clips.set(match[1]!, held);
+    }
+    for (const [clipId, segments] of clips) {
+      if (segments.size < FAST_SEGMENTS) continue;
+      let truth = 0;
+      let error = 0;
+      for (const segment of segments.values()) {
+        truth += segment.true;
+        error += Math.abs(segment.counted - segment.true);
+      }
+      const ratio = truth > 0 ? error / truth : Number.NaN;
+      const rounded = Math.round(ratio * 100);
+      if (ratio <= FAST_PASS_RATIO) {
+        records.push({
+          milestoneId: "sound.fast-speech",
+          status: "passed",
+          at,
+          source: "listening-drill",
+          measurement: `Syllable counts on ${FAST_SEGMENTS} segments of natural-speed speech (${clipId}, ${truth} syllables in all) summed to ${error} out, ${rounded}% — within the milestone's 10%. Shadowing itself was not recorded, so this is the counting half of the evidence: the syllable boundaries were heard at speed.`,
+        });
+      } else if (ratio >= FAST_FAIL_RATIO) {
+        records.push({
+          milestoneId: "sound.fast-speech",
+          status: "failed",
+          at,
+          source: "listening-drill",
+          measurement: `Syllable counts on ${FAST_SEGMENTS} segments of natural-speed speech (${clipId}, ${truth} syllables in all) summed to ${error} out, ${rounded}% — past the milestone's 30% floor. That is not a slow reader's error but a listener estimating from the length of the clip; the boundaries were not heard.`,
         });
       }
     }
