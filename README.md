@@ -157,9 +157,9 @@ $0.76 at $16/1M characters).
 
 ## Honest limits
 
-- Automatic pitch scoring is a **screening signal measured at 61.7% agreement**
+- Automatic pitch scoring is a **screening signal measured at 65.0% agreement**
   on a 60-item golden set of synthetically generated canonical tones
-  (`pnpm tone:eval`, target 85%). Per tone: T1 53% · T2 87% · T3 20% · T4 87%.
+  (`pnpm tone:eval`, target 85%). Per tone: T1 53% · T2 87% · T3 33% · T4 87%.
   It is not a human accent rating and it is not yet good enough to grade an
   attempt — treat a red verdict as a prompt to listen again, not as a fact.
   The number is a CI ratchet: it can only go up.

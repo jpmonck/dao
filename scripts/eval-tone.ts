@@ -11,8 +11,8 @@
  * There are two numbers here, and confusing them is how a build ends up lying:
  *
  *  - `TARGET_AGREEMENT` (85%) is the quality bar. The scorer does not meet it.
- *    At 61.7% it mislabels two out of five correctly-produced tones, which is
- *    why voice features must not claim to grade a learner yet.
+ *    At 65% it mislabels one in three correctly-produced tones, which is why
+ *    voice features must not claim to grade a learner yet.
  *  - `BASELINE_AGREEMENT` is the ratchet. It is the measured number, and the
  *    build fails if agreement drops below it. Tightening the ratchet upwards is
  *    a change you make deliberately, with the report in hand.
@@ -40,7 +40,7 @@ const TARGET_AGREEMENT = 0.85;
  * The measured floor. Anything below this is a regression and fails the build.
  * Raise it whenever a fix is landed and verified.
  */
-const BASELINE_AGREEMENT = 0.6;
+const BASELINE_AGREEMENT = 0.65;
 
 function argValue(flag: string): string | null {
   const index = process.argv.indexOf(flag);

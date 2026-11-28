@@ -338,14 +338,18 @@ export function dtwDistance(a: number[], b: number[]): number {
  * a genuine pitch movement and the tone templates never contain such a step.
  *
  * This pass compares each frame with the median of the five that precede it and,
- * when the gap is larger than a plausible glide between adjacent 10 ms frames,
- * moves the frame by whole octaves towards that reference. Slowly rising and
- * falling tones survive: a T3 dip of ten semitones takes a dozen frames to
- * happen, while an octave slip happens in one.
+ * when the gap reaches a whole octave, moves the frame by whole octaves towards
+ * that reference. The threshold is one octave (12 semitones) on purpose: the
+ * repair only has jurisdiction over gaps that are exactly the failure it is
+ * named for. A tighter threshold clips T3, whose dip can legitimately reach
+ * eight or nine semitones below the syllable's own median — measured on the
+ * golden set, tightening to 8 dropped T3 recall from 33% to 20%. Excursions
+ * beyond an octave inside one syllable are not modelled; nothing in Mandarin
+ * needs them.
  *
  * Non-finite values are dropped, matching the other contour helpers.
  */
-export function stabiliseOctaves(contour: ReadonlyArray<number>, maxStepSemitones = 8): number[] {
+export function stabiliseOctaves(contour: ReadonlyArray<number>, maxStepSemitones = 12): number[] {
   const values = contour.filter((value) => Number.isFinite(value));
   if (values.length < 3) return values;
 

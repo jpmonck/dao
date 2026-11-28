@@ -257,8 +257,8 @@ published rather than assumed.
 - CI runs `pnpm tone:eval` as a **ratchet**: it fails on a regression below the
   measured baseline, and prints the gap to the target.
 
-**The number: 61.7% agreement on the synthetic tier** (37/60). Target 85%.
-Per tone: T1 53% · T2 87% · T3 20% · T4 87%. Median distance margin between the
+**The number: 65.0% agreement on the synthetic tier** (39/60). Target 85%.
+Per tone: T1 53% · T2 87% · T3 33% · T4 87%. Median distance margin between the
 best and second-best template is 0.21 semitones — the scorer is barely
 separating the templates at all.
 
@@ -276,6 +276,12 @@ separating the templates at all.
 3. T3 fails because its shape (dip ~3 st, recover ~4 st) is the closest of the
    four to a plain falling declination, and it is the shortest and most
    creak-prone tone. It is the first thing to break when the margin is near zero.
+   Its dip also sits right at the octave-repair threshold: setting that
+   threshold to 8 semitones instead of 12 clips legitimate T3 dips and costs
+   13 points of T3 recall, which is why the repair is anchored at exactly one
+   octave. A data-derived classifier over range-normalised contours
+   (leave-one-out nearest centroid) reaches only 53% and gets T3 0/15, so the
+   ceiling is in the representation, not in the thresholds.
 
 The conclusion is uncomfortable and worth stating plainly: **a DTW
 nearest-template comparison over a 20-point medians-referenced contour cannot
@@ -291,7 +297,7 @@ understood. Record 50+ human utterances with consent before calling this done.
 
 **Exit gate:** a published agreement number in the README, a CI report that shows
 it moving, and no threshold change without the number attached. *The README
-number exists; it is 61.7%.*
+number exists; it is 65.0%.*
 
 ---
 
