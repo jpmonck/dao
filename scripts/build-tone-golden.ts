@@ -78,7 +78,7 @@ async function synthesise(item: GoldenItem): Promise<void> {
   const result = await azureProvider().synthesize({
     text: item.text,
     lang: "zh",
-    voice: voiceFor("narrator", "zh"),
+    voice: voiceFor("tutor", "zh"),
     format: "mp3",
   });
   toWav(result.audio, destination);

@@ -469,11 +469,16 @@ neutralised, so the fix is to record the word somewhere other than phrase-final.
 boundaries from the same energy aligner and the speaker space from the citation
 tier only (the framed clips never calibrate their own measurement).
 
+Measured on the Yunxi clips the set had at the time:
+
 | | isolated (word final) | framed (word medial) |
 | --- | --- | --- |
 | Word agreement | 23.4% (11/47) | **13.0% (6/46)** |
 | Position #1 | 57.4% (27/47) | 50.0% (23/46) |
 | Position #2 | 29.8% (14/47) | 26.1% (12/46) |
+
+Re-measured after the voice swap below: 31.9% framed against 40.4% isolated —
+same direction, a third of the size.
 
 Moving the word off the phrase end makes it **worse, at both positions**. The
 per-tone breakdown says where:
@@ -521,17 +526,22 @@ its final rise, T4 is unchanged), `scoreInSpeakerSpace` takes
 ways. Nothing was fitted to the set; the targets are a prior, so there is no
 leave-one-out to report and the comparison is honest.
 
+On the Yunxi clips:
+
 | targets | words | position #1 | position #2 |
 | --- | --- | --- | --- |
 | citation (baseline) | 23.4% (11/47) | 27/47 | 14/47 |
 | phrase-final | **10.6% (5/47)** | 29/47 | **5/47** |
 | phrase-final, utterance-centred | 19.1% (9/47) | 27/47 | 12/47 |
 
+On the tutor voice: 23.4% (11/47) against 40.4% (19/47), position two 19/47
+against 26/47. The direction holds across both voices; only the size moved.
+
 Final targets make it worse, and they make it worse exactly where they were
 meant to help: position two falls from 14 to 5. Position one creeps up, which is
 just the ranking reshuffling.
 
-**Why: the contrast is not in the audio.** Splitting every two-syllable word at
+**Where it looked like the contrast was missing.** Splitting every two-syllable word at
 its midpoint and measuring the net change across the second half gives, per
 final tone (n = clips, sd = within-tone spread):
 
@@ -543,23 +553,74 @@ final tone (n = clips, sd = within-tone spread):
 | T4 | −2.2 st | 5.2 | 16 |
 
 T2 and T4 — 32 of the 47 words — differ by **1.1 semitones against a within-class
-spread of 5.8**. The two classes overlap almost completely. Only T3 is
-separable, and only because it falls a long way. No target, no alignment and no
-model can recover a distinction that the recording does not contain: the second
-syllable of these clips is a declination ramp, not a tone.
+spread of 5.8**, which reads as the two classes overlapping almost completely.
 
-That closes the loop on all three numbers. Adding context lowered agreement
-(Gate A). Fixing the target lowered it again (Gate B). The remaining explanation
-is the audio, and it is the one the earlier diagnostics kept pointing at — half
-the clips an octave out, a Chao level of register noise within a tone class, and
-final syllables that never realise their contour.
+**That reading was too strong, and the next section is why.** The same proxy on
+the tutor voice still puts T2 and T4 half a semitone apart, yet that voice scores
+55% at position two, so a midpoint split is too coarse an instrument to decide
+whether a tone is there. What the proxy does establish is that final syllables in
+the Yunxi clips are close to a plain declination ramp; it does not establish that
+no target could ever work.
 
-**So S3b's blocker is data, not modelling.** The 85% word gate needs recordings
-whose final syllables carry tone — human recordings (already the plan's S3
-dependency) or a different voice/engine — and until one of those exists the
-word tier cannot be validated, however the scorer is arranged. What *is* validated
-today is the citation tier at 66.7%, which is also the only form the audio
-realises cleanly, so that is what a tone drill can honestly score.
+What survives is the direct result, in both voices: **citation targets beat
+phrase-final targets at both positions.** Whatever the last syllable is doing,
+the citation template describes it better than the reduced one. Position two
+falls every time the target is changed towards a shorter contour, so the
+expected path should keep the full shape and let the distance absorb the
+reduction.
+
+#### The voice was the binding constraint — measured 2026-11-28
+
+Gate A and Gate B both said "the audio", so the next question was whether it is
+*this* voice or the provider. `pnpm tone:probe` synthesises the same 107 items
+three ways into a temp directory and measures each: the committed voice as a
+control, a second voice at normal rate, and that second voice slowed to 0.75.
+Clips are cached, so re-running only measures.
+
+| condition | words (v2) | position #1 | position #2 | final T2 / T4 |
+| --- | --- | --- | --- | --- |
+| yunxi @ 1.00 (control) | 23.4% (11/47) | 27/47 | 14/47 | −1.1 / −2.2 st |
+| **xiaoxiao @ 1.00** | **40.4% (19/47)** | 31/47 | 26/47 | −4.5 / −4.7 st |
+| xiaoxiao @ 0.75 | 4.3% (2/47) | 11/47 | 6/47 | −2.2 / −5.2 st |
+
+The control reproduces the committed numbers exactly (11/47 on 107 clips that
+were re-synthesised rather than read), which is what makes the other two rows
+trustworthy. Two things follow.
+
+**The voice, not the model, was the largest single term.** A different voice with
+no code change nearly doubles word agreement and more than halves the register
+problem. So all 154 clips were re-synthesised in the tutor voice
+(`zh-CN-XiaoxiaoNeural`) — the voice a learner actually imitates — and the whole
+measurement re-run:
+
+| | yunxi (before) | xiaoxiao (after) |
+| --- | --- | --- |
+| v1 citation | 65.0% | **86.7%** |
+| v1 words (in context) | 12.8% | 21.3% |
+| v2 citation | 66.7% | **86.7%** |
+| v2 words | 23.4% | **40.4%** |
+| framed words (Gate A) | 13.0% | 31.9% |
+
+**v1 moved too, and it was never touched.** That is the cleanest evidence in this
+whole section that the constraint was the recording: the same code that scored
+65.0% on one voice scores 86.7% on another. Citation now clears the 85% gate in
+both scorers, so the ratchet in `scripts/eval-tone.ts` is raised from 65/12 to
+**85% citation / 20% words** and the advisory now names only the word tier.
+
+**The slow-rate branch is inconclusive, not negative.** At 0.75 the measured
+speaker space spans −27.9 to 5.7 st — 34 semitones, i.e. `anchorOctaves` shifted
+some clips by more than an octave — so that row is a pipeline failure and says
+nothing about whether slow speech realises tones better. If slow audio is ever
+wanted for beginners, the anchoring has to be fixed first.
+
+Word agreement at 40.4% is still half the gate. The interesting shift is that the
+two positions have converged — the framed set now scores 59.6% at position one
+against 46.8% at position two, where it used to be 50.0% against 26.1% — so the
+remaining loss is no longer concentrated in the last syllable, which is where
+every diagnosis so far has pointed. The cheapest thing left is still human
+recordings: every result in this section is bounded by what a synthesiser
+chooses to realise.
+
 
 **What this changes about the gates.** The 85% word gate is not reachable with
 this audio and these targets, so it must be split before it can be passed:
@@ -579,13 +640,13 @@ this audio and these targets, so it must be split before it can be passed:
   mp3 → 16 kHz conversion. `anchorOctaves` stays either way.
 - Citation ≥85%, false negatives <10%, and the human tier as before.
 
-**Status:** the representation is built, measured, and committed; it is not
-wired into the app and no user-facing score changed. Gates A and B are both
-closed as negative results, and together they say the blocker is the recordings
-rather than the model: final T2 and T4 are 1.1 st apart against a 5.8 st spread.
-The next move is audio — human recordings, or a different voice — and until then
-only the citation tier (66.7%) can honestly be scored. Sentence-level tone
-scoring stays parked until prominence is in the model.
+**Status:** the representation is built, measured, and committed. Gates A and B
+are both closed as negative results, but the voice probe turned up the largest
+single gain in the whole of S3b: **the golden set now uses the tutor voice
+(Xiaoxiao)**, and citation clears the 85% gate in both scorers. Whole words are
+at 40.4% (v2) and 21.3% (v1), so they still must not grade a learner. The
+ratchet is raised to 85% citation / 20% words. Nothing is wired into the app.
+Sentence-level tone scoring stays parked until prominence is in the model.
 
 **Exit gates** (all reported by `pnpm tone:eval`, all in CI)
 

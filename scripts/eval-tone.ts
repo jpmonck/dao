@@ -10,9 +10,9 @@
  *
  * There are two numbers here, and confusing them is how a build ends up lying:
  *
- *  - `TARGET_AGREEMENT` (85%) is the quality bar. The scorer does not meet it.
- *    At 65% it mislabels one in three correctly-produced tones, which is why
- *    voice features must not claim to grade a learner yet.
+ *  - `TARGET_AGREEMENT` (85%) is the quality bar. Citation now clears it
+ *    (86.7%) after the golden set moved to the tutor voice; whole words do not
+ *    (21.3%), so voice features must not grade a learner on a word yet.
  *  - `BASELINE_AGREEMENT` is the ratchet. It is the measured number, and the
  *    build fails if agreement drops below it. Tightening the ratchet upwards is
  *    a change you make deliberately, with the report in hand.
@@ -45,7 +45,7 @@ const TARGET_AGREEMENT = 0.85;
  * whole words, which is what tone practice is for — and where it currently
  * fails badly enough that the UI must not offer it.
  */
-const BASELINE = { citation: 0.65, context: 0.12 } as const;
+const BASELINE = { citation: 0.85, context: 0.2 } as const;
 
 function argValue(flag: string): string | null {
   const index = process.argv.indexOf(flag);

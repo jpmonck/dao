@@ -35,7 +35,8 @@
     "tone:eval": "tsx scripts/eval-tone.ts",
     "tone:eval:v2": "tsx scripts/eval-tone-v2.ts",
     "tone:golden:frames": "tsx scripts/build-frame-golden.ts",
-    "tone:eval:frames": "tsx scripts/eval-tone-frames.ts"
+    "tone:eval:frames": "tsx scripts/eval-tone-frames.ts",
+    "tone:probe": "tsx scripts/probe-tone-audio.ts"
   },
   "dependencies": {
     "@radix-ui/react-avatar": "1.3.1",

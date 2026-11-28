@@ -84,7 +84,7 @@ function frameManifest(source: GoldenItem[]): unknown {
     frame: FRAME,
     provenance: {
       kind: "synthetic",
-      voice: voiceFor("narrator", "zh"),
+      voice: voiceFor("tutor", "zh"),
       generator: "scripts/build-frame-golden.ts",
       note: "Same items and labels as the two-syllable half of tone-golden.json. Re-synthesised in a carrier because phrase-final position neutralises T2 and T3.",
     },
@@ -128,7 +128,7 @@ async function main(): Promise<void> {
 
   const provider = azureProvider();
   for (const item of missing) {
-    const result = await provider.synthesize({ text: item.text, lang: "zh", voice: voiceFor("narrator", "zh"), format: "mp3" });
+    const result = await provider.synthesize({ text: item.text, lang: "zh", voice: voiceFor("tutor", "zh"), format: "mp3" });
     toWav(result.audio, path.join(ROOT, item.audio));
     console.log(`  ${item.id.padEnd(12)} ${item.text}  (${item.tones.join("-")})  ${Math.round(fs.statSync(path.join(ROOT, item.audio)).size / 1024)} KB`);
   }
