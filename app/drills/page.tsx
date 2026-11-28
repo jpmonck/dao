@@ -215,6 +215,26 @@ export default function DrillsPage() {
         </section>
 
         <section className="rounded-xl border p-5 dark:border-slate-800">
+          <h2 className="text-base font-semibold">A news report</h2>
+          <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
+            Four hundred characters of reportage with no glossary, then ten questions on it with the
+            text off the screen. The facts are asked directly because a summary cannot be graded in a
+            browser.
+          </p>
+          <p className="mt-3 text-xs text-gray-500 dark:text-gray-400">
+            Milestone reading.news: nine of ten is recorded as met, six or fewer as failed. A pass is
+            proof the report was understood, not that a summary would be well made.
+          </p>
+          <Link
+            href="/drills/report"
+            className="mt-4 inline-flex items-center gap-1 rounded-lg bg-blue-600 px-3 py-1.5 text-sm font-medium text-white transition-colors hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+          >
+            Read a report
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
+        </section>
+
+        <section className="rounded-xl border p-5 dark:border-slate-800">
           <h2 className="text-base font-semibold">Two people talking</h2>
           <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
             A three-and-a-half-minute conversation between two speakers at natural speed, nothing

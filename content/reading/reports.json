@@ -1,0 +1,123 @@
+{
+  "reports": [
+    {
+      "id": "nr-01",
+      "title": "Night buses replaced by minibuses",
+      "summary": "A coastal city replaces eight night bus routes with thirty bookable minibuses.",
+      "hanzi": "从下个月一号起，滨海市将在市区取消八条夜班公交线路，改由三十辆小型网约巴士负责深夜出行。市民可以在手机应用上选好上车点和下车点，系统会把附近的乘客合并到同一条线路。票价定在三元，与原来的夜班公交相同，六十五岁以上的老人凭卡免费。\n\n市交通局说，这次调整的原因是夜班车空驶太严重。去年夜班公交平均每趟只载四名乘客，而一条线路跑一整夜的电费和人工要花一千多元。相比之下，小型巴士最多坐十二个人，调度灵活，可以根据实时需求增减车辆。\n\n试点从三年前开始，先在东城区运行了半年。数据显示，试点期间深夜出行的总人数增加了两成，乘客等车的时间从平均二十五分钟缩短到九分钟。也有市民提出意见：不会用手机的老人怎么办。交通局回应，会保留两条固定线路，并且允许打电话预约。\n\n原有的夜班司机不会被辞退，其中二十人转去开小型巴士，其余的人调到白班或者维修部门。交通局表示，如果半年后投诉超过每月一百件，会重新评估这项方案。\n\n首批三十辆巴士将在本月底到位，车身统一为深蓝色，车头有白色标识，方便乘客辨认。",
+      "en": "From the first of next month, the coastal city of Binhai will cancel eight night bus routes in the urban area and hand late-night travel to thirty small bookable minibuses. Passengers choose a pickup point and a drop-off point in a phone app, and the system merges nearby passengers onto one route. The fare is set at three yuan, the same as the night buses it replaces, and free for people over sixty-five on presentation of a card.\n\nThe city transport bureau said the reason is that the night buses were running almost empty. Last year a night bus carried an average of four passengers per trip, while electricity and wages for one route running all night cost more than a thousand yuan. A minibus seats twelve, can be scheduled flexibly, and vehicles can be added or withdrawn according to live demand.\n\nThe pilot began three years ago and ran for half a year in the eastern district first. The figures show that during the pilot the total number of late-night trips rose by twenty percent, and average waiting time fell from twenty-five minutes to nine. Some residents raised a problem: what about older people who cannot use a phone. The bureau replied that two fixed routes would be kept and that telephone booking would be allowed.\n\nThe existing night drivers will not be laid off: twenty of them move to driving the minibuses and the rest go to day shifts or maintenance. The bureau said that if complaints exceed a hundred a month after six months, the scheme will be reassessed.\n\nThe first thirty buses arrive at the end of this month, all in dark blue with a white mark on the front so passengers can recognise them.",
+      "questions": [
+        {
+          "prompt": "When does the change take effect?",
+          "options": [
+            "At the end of this month",
+            "In three years",
+            "The first of next month",
+            "After six months"
+          ],
+          "answer": 2,
+          "because": "从下个月一号起"
+        },
+        {
+          "prompt": "How many night bus routes are being cancelled?",
+          "options": [
+            "Eight",
+            "Two",
+            "Twelve",
+            "Thirty"
+          ],
+          "answer": 0,
+          "because": "取消八条夜班公交线路"
+        },
+        {
+          "prompt": "How does a passenger get one of the new minibuses?",
+          "options": [
+            "By waiting at a bus stop as before",
+            "By calling the transport bureau",
+            "By buying a ticket at a machine",
+            "By choosing a pickup and a drop-off point in an app"
+          ],
+          "answer": 3,
+          "because": "在手机应用上选好上车点和下车点"
+        },
+        {
+          "prompt": "What does the ride cost, and who rides free?",
+          "options": [
+            "Two yuan, free for students",
+            "Three yuan, free for people over sixty-five with a card",
+            "Five yuan, free for nobody",
+            "Three yuan, free for everyone after midnight"
+          ],
+          "answer": 1,
+          "because": "六十五岁以上的老人凭卡免费"
+        },
+        {
+          "prompt": "Why was the change made?",
+          "options": [
+            "The night buses were too crowded",
+            "The city wanted to sell the bus depots",
+            "The night buses were running almost empty and cost more than they carried",
+            "Drivers asked for shorter routes"
+          ],
+          "answer": 2,
+          "because": "夜班车空驶太严重"
+        },
+        {
+          "prompt": "How many passengers does one minibus seat?",
+          "options": [
+            "Twelve",
+            "Four",
+            "Eight",
+            "Twenty-five"
+          ],
+          "answer": 0,
+          "because": "小型巴士最多坐十二个人"
+        },
+        {
+          "prompt": "What did the pilot show?",
+          "options": [
+            "Late-night trips fell by twenty percent",
+            "Waiting time stayed the same",
+            "Nobody used the minibuses",
+            "Late-night trips rose by twenty percent and waiting fell from twenty-five minutes to nine"
+          ],
+          "answer": 3,
+          "because": "深夜出行的总人数增加了两成"
+        },
+        {
+          "prompt": "What objection did residents raise?",
+          "options": [
+            "That the buses are too small",
+            "That older people who cannot use a phone would be left out",
+            "That the fare is too high",
+            "That the buses are the wrong colour"
+          ],
+          "answer": 1,
+          "because": "不会用手机的老人怎么办"
+        },
+        {
+          "prompt": "What happens to the existing night drivers?",
+          "options": [
+            "All of them are laid off",
+            "All of them move to the minibuses",
+            "Twenty move to the minibuses and the rest go to day shifts or maintenance",
+            "They take early retirement"
+          ],
+          "answer": 2,
+          "because": "原有的夜班司机不会被辞退"
+        },
+        {
+          "prompt": "What would make the bureau reassess the scheme?",
+          "options": [
+            "More than a hundred complaints a month after six months",
+            "More than three hundred complaints in a year",
+            "A fall in late-night travel",
+            "Any complaint from a resident over sixty-five"
+          ],
+          "answer": 0,
+          "because": "投诉超过每月一百件"
+        }
+      ]
+    }
+  ]
+}

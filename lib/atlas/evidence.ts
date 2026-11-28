@@ -28,6 +28,12 @@ import {
   readingSittingTooFast,
 } from "@/lib/reading/passage-shared";
 import {
+  REPORT_FAIL,
+  REPORT_PASS,
+  REPORT_POINT,
+  REPORT_QUESTIONS,
+} from "@/lib/reading/reports-shared";
+import {
   PODCAST_FAIL,
   PODCAST_PASS,
   PODCAST_POINT,
@@ -917,6 +923,42 @@ export function measureMilestones(
           at,
           source: "listening-drill",
           measurement: `${correct} of ${NEWS_LISTEN_TOTAL} questions right on an unseen two-minute bulletin (${bulletinId}) with no transcript. The questions name facts stated outright, so this is not a matter of missing nuance — the bulletin was not followed.`,
+        });
+      }
+    }
+  }
+
+  // --- reading.news: ten facts from an unseen report ------------------------
+  {
+    const reports = new Map<string, Map<string, boolean>>();
+    for (const attempt of attempts) {
+      if (attempt.kind !== "reading" || attempt.point !== REPORT_POINT) continue;
+      const exerciseId = attempt.exerciseId;
+      if (!exerciseId) continue;
+      const match = /^([a-z]+-\d+)\.q\.(\d+)$/.exec(exerciseId);
+      if (!match) continue;
+      const held = reports.get(match[1]!) ?? new Map<string, boolean>();
+      if (!held.has(exerciseId)) held.set(exerciseId, attempt.correct);
+      reports.set(match[1]!, held);
+    }
+    for (const [reportId, answers] of reports) {
+      if (answers.size < REPORT_QUESTIONS) continue;
+      const correct = [...answers.values()].filter(Boolean).length;
+      if (correct >= REPORT_PASS) {
+        records.push({
+          milestoneId: "reading.news",
+          status: "passed",
+          at,
+          source: "reading-drill",
+          measurement: `${correct} of ${REPORT_QUESTIONS} questions right on a 400-character news report (${reportId}) read once with the text taken off the screen, questions in English and four options each. The milestone asks for a summary with 85% of the key facts; a summary cannot be graded in a browser, so the facts are asked directly. This shows the report was understood, not that a well-made five-sentence summary follows from it.`,
+        });
+      } else if (correct <= REPORT_FAIL) {
+        records.push({
+          milestoneId: "reading.news",
+          status: "failed",
+          at,
+          source: "reading-drill",
+          measurement: `${correct} of ${REPORT_QUESTIONS} questions right on a 400-character news report (${reportId}) with the text hidden for the questions. The questions name facts stated outright, and with four options chance is two or three, so this is not a matter of missing nuance: the report was not read.`,
         });
       }
     }

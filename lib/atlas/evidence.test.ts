@@ -832,6 +832,46 @@ function readingRun(options: {
 const readingEvidence = (log: PracticeAttempt[]) =>
   measureMilestones(log).filter((entry) => entry.milestoneId === "reading.sentences");
 
+function reportRun(id: string, correct: number): PracticeAttempt[] {
+  return Array.from({ length: 10 }, (_, index) => ({
+    at: "2026-11-29T09:00:00.000Z",
+    kind: "reading" as const,
+    band: 4,
+    correct: index < correct,
+    point: "report.comprehend",
+    exerciseId: `${id}.q.${index + 1}`,
+  }));
+}
+
+const reportEvidence = (log: PracticeAttempt[]) =>
+  measureMilestones(log).filter((entry) => entry.milestoneId === "reading.news");
+
+describe("news report evidence", () => {
+  it("passes reading.news at nine of ten and says what it did not test", () => {
+    const found = reportEvidence(reportRun("nr-01", 9))[0];
+    assert.ok(found, "expected reading.news evidence");
+    assert.equal(found!.status, "passed");
+    assert.equal(found!.source, "reading-drill");
+    assert.match(found!.measurement, /9 of 10 questions/);
+    assert.match(found!.measurement, /summary cannot be graded/);
+  });
+
+  it("fails at six of ten and leaves seven or eight unjudged", () => {
+    assert.equal(reportEvidence(reportRun("nr-01", 6))[0]?.status, "failed");
+    assert.deepEqual(reportEvidence(reportRun("nr-01", 7)), []);
+    assert.deepEqual(reportEvidence(reportRun("nr-01", 8)), []);
+  });
+
+  it("needs all ten answers before judging", () => {
+    assert.deepEqual(reportEvidence(reportRun("nr-01", 10).slice(0, 9)), []);
+  });
+
+  it("does not read a prose page as a report", () => {
+    const prose = reportRun("nr-01", 10).map((row) => ({ ...row, point: "prose.recognise" }));
+    assert.deepEqual(reportEvidence(prose), []);
+  });
+});
+
 function podcastRun(id: string, correct: number): PracticeAttempt[] {
   return Array.from({ length: 10 }, (_, index) => ({
     at: "2026-11-29T09:00:00.000Z",
