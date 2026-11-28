@@ -460,16 +460,66 @@ agreement to 34% — the best number any variant produced, and still not a gate.
 result.) Alignment helps once level is kept, which is the opposite of what it
 did in S3, where centring had already thrown the level away.
 
+#### Gate A — built, measured, falsified 2026-11-28
+
+The diagnosis above said position two fails because the final syllable is
+neutralised, so the fix is to record the word somewhere other than phrase-final.
+`pnpm tone:golden:frames` synthesises all 47 words as `{word}这个词` and
+`pnpm tone:eval:frames` scores the first `tones.length` syllables, taking
+boundaries from the same energy aligner and the speaker space from the citation
+tier only (the framed clips never calibrate their own measurement).
+
+| | isolated (word final) | framed (word medial) |
+| --- | --- | --- |
+| Word agreement | 23.4% (11/47) | **13.0% (6/46)** |
+| Position #1 | 57.4% (27/47) | 50.0% (23/46) |
+| Position #2 | 29.8% (14/47) | 26.1% (12/46) |
+
+Moving the word off the phrase end makes it **worse, at both positions**. The
+per-tone breakdown says where:
+
+- final T1 100% (7/7) — the one tone that survives reduction in any position;
+- final T2 12.5% (2/16), final T4 20% (3/15);
+- final T3 0% (0/8) — a half-T3 in a carrier is a plain level fall.
+
+Reading the contours directly (`--dump`): 金额 still runs monotonically down
+through 额, 因而 and 婴儿 the same, and the only clip that rises is 天鹅, whose
+rise arrives a syllable late and is cut off by the boundary. So the tones are
+not restored by the position change.
+
+**The diagnosis was half right.** Phrase-final neutralisation is real, but it is
+not the mechanism that dominates here. The dominant one is **prominence**: a
+word inside a carrier is more deaccented than a word read alone, so it reduces
+*more*, not less. That is why every step that added context — syllables into
+words, words into carriers — lowered agreement. The variable that matters is not
+where the syllable sits but whether the speaker was asked to accent it.
+
+That inverts the remaining plan, and cheaply:
+
+- The learner's production *is* the accented one, because a drill asks them to
+  say a single word. So the isolated tier is the right material and does not
+  need replacing; Gate B's positional targets have to describe *it*.
+- The carrier recordings are not wasted: they are the calibration set for
+  medial targets, which is the form reading and prosody work will need later.
+- Sentence-level scoring is now explicitly out of scope for the tone score. It
+  needs prominence and focus in the model, which is S3c's problem, and pretending
+  otherwise would put a number on a target the audio never aimed at.
+
+Practical notes for the next person: 这个词 is three syllables, not two, so a
+five-syllable utterance must be aligned (a two-syllable assumption silently
+placed the word end 25 ms into the clip); `f-xiai` has two syllables too quiet
+for the pitch tracker and is reported as skipped rather than failing the run.
+
 **What this changes about the gates.** The 85% word gate is not reachable with
 this audio and these targets, so it must be split before it can be passed:
 
-- **Gate A — realised-tone audio.** Score words synthesised in a carrier where
-  the target word is not phrase-final, or human recordings. Without this, the
-  final syllable is being graded against a target the speaker was never asked to
-  produce.
-- **Gate B — positional targets.** Targets for `final` and `medial` positions,
-  calibrated from Gate A's recordings rather than hand-drawn, with
-  leave-one-out reported so the fit is not laundered into the score.
+- **Gate A — realised-tone audio.** *Measured and closed above: it does not
+  work.* Framed audio is now a calibration set, not a scoring tier.
+- **Gate B — positional targets.** Targets for the `final` (and later `medial`)
+  position, taken from how phrase-final syllables are actually produced rather
+  than hand-drawn citation diacritics, with leave-one-out reported so the fit is
+  not laundered into the score. The priors are standard (final 21/34/44/51) and
+  are tested once; if they fail, that is an answer too.
 - **Gate C — the octave question.** *Partly answered the same day.* The
   harmonic spacing in the spectrum shows the audio's periodicity really is
   halved on the T2/T3 clips, and re-synthesising the same text reproduces it
@@ -480,8 +530,10 @@ this audio and these targets, so it must be split before it can be passed:
 - Citation ≥85%, false negatives <10%, and the human tier as before.
 
 **Status:** the representation is built, measured, and committed; it is not
-wired into the app and no user-facing score changed. Gate C is a day's work and
-unblocks A; A is a re-synthesis run.
+wired into the app and no user-facing score changed. Gate A is closed (framed
+audio lowers agreement to 13.0%), so the next move is Gate B — positional
+targets on the isolated tier — followed by Gate C for the octave question.
+Sentence-level scoring is parked until prominence is in the model.
 
 **Exit gates** (all reported by `pnpm tone:eval`, all in CI)
 

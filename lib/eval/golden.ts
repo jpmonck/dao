@@ -177,3 +177,119 @@ export function parseGoldenSet(value: unknown): GoldenSet {
     items,
   };
 }
+
+/**
+ * The framed tier: the same words, spoken before a carrier so the last syllable
+ * is not phrase-final.
+ *
+ * Kept as its own manifest and its own type because the contract is different:
+ * `tones` describes only the **leading** syllables of `text`, not all of it. A
+ * parser for the isolated set would score the carrier as if it were part of the
+ * word, and an item whose word is not at the start would be silently mis-scored,
+ * so that is a validation error here rather than a convention.
+ */
+export interface FrameGoldenItem {
+  id: string;
+  /** The target word, which must be the first syllables of `text`. */
+  word: string;
+  pinyin: string;
+  /** One tone per target syllable. The carrier's tones are not scored. */
+  tones: LabelTone[];
+  /** The full utterance, e.g. 金额这个词. */
+  text: string;
+  /** Relative to content/eval. */
+  audio: string;
+}
+
+export interface FrameGoldenSet {
+  version: 1;
+  description: string;
+  /** The carrier template, e.g. `{word}这个词`, for provenance. */
+  frame: string;
+  provenance: {
+    kind: string;
+    voice?: string;
+    generator?: string;
+    note: string;
+  };
+  items: FrameGoldenItem[];
+}
+
+function parseFrameItem(value: unknown, index: number): FrameGoldenItem {
+  if (!value || typeof value !== "object") fail(`framed item ${index} is not an object`);
+  const record = value as Record<string, unknown>;
+
+  if (typeof record.id !== "string" || !ID.test(record.id)) {
+    fail(`framed item ${index} has an id that is not a slug ([a-z0-9-], up to 32 chars)`);
+  }
+  const id = record.id;
+  if (typeof record.word !== "string" || record.word.trim().length === 0) fail(`framed item ${id} has no word`);
+  if (typeof record.pinyin !== "string" || record.pinyin.trim().length === 0) fail(`framed item ${id} has no pinyin`);
+  if (typeof record.text !== "string" || record.text.trim().length === 0) fail(`framed item ${id} has no text`);
+
+  // The evaluator scores the leading syllables and nothing else. If the word is
+  // not at the start, the labels describe the wrong part of the audio.
+  if (!record.text.startsWith(record.word)) {
+    fail(`framed item ${id} text must start with its word, so the labels describe the leading syllables`);
+  }
+
+  if (!Array.isArray(record.tones) || record.tones.length < 2 || record.tones.length > 4) {
+    fail(`framed item ${id} must have two to four tones on the target word`);
+  }
+  if (!record.tones.every((tone) => typeof tone === "number" && TONES.includes(tone))) {
+    fail(`framed item ${id} has a tone outside 1-4`);
+  }
+
+  const audio = typeof record.audio === "string" ? record.audio : `audio/${id}.wav`;
+  if (!AUDIO.test(audio)) fail(`framed item ${id} audio must be a WAV under audio/`);
+
+  return {
+    id,
+    word: record.word,
+    pinyin: record.pinyin,
+    tones: record.tones as LabelTone[],
+    text: record.text,
+    audio,
+  };
+}
+
+export function parseFrameGoldenSet(value: unknown): FrameGoldenSet {
+  if (!value || typeof value !== "object") fail("the framed file is not an object");
+  const record = value as Record<string, unknown>;
+  if (record.version !== 1) fail(`unsupported framed version ${String(record.version)}`);
+  if (typeof record.description !== "string" || record.description.length === 0) {
+    fail("a description is required, so the set cannot be repurposed without saying so");
+  }
+  if (typeof record.frame !== "string" || !record.frame.includes("{word}")) {
+    fail("frame must contain {word}, so the carrier is part of the record");
+  }
+
+  const provenance = record.provenance as Record<string, unknown> | undefined;
+  if (!provenance || typeof provenance.kind !== "string" || typeof provenance.note !== "string") {
+    fail("provenance needs a kind and a note");
+  }
+
+  if (!Array.isArray(record.items) || record.items.length === 0) fail("no framed items");
+
+  const items: FrameGoldenItem[] = [];
+  const seen = new Set<string>();
+  for (let index = 0; index < record.items.length; index += 1) {
+    const item = parseFrameItem(record.items[index], index);
+    if (seen.has(item.id)) fail(`duplicate framed id ${item.id}`);
+    seen.add(item.id);
+    items.push(item);
+  }
+
+  return {
+    version: 1,
+    description: record.description,
+    frame: record.frame,
+    provenance: {
+      kind: provenance.kind,
+      note: provenance.note,
+      ...(typeof provenance.voice === "string" ? { voice: provenance.voice } : {}),
+      ...(typeof provenance.generator === "string" ? { generator: provenance.generator } : {}),
+    },
+    items,
+  };
+}

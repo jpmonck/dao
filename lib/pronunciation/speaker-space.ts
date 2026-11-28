@@ -154,6 +154,113 @@ export function chaoLevel(st: number, space: SpeakerSpace): number {
   return Math.max(CHAO_FLOOR, Math.min(CHAO_CEILING, level));
 }
 
+/**
+ * Split an utterance into syllables at energy valleys.
+ *
+ * `scoreSequence` divides a contour evenly because it has no audio; given the
+ * audio, a boundary belongs where the envelope is quietest between two peaks.
+ * That is a real measurement and it is reported with a confidence so a caller
+ * can decline to score rather than guess: a word with two vowels and no
+ * consonant between them has a shallow valley, and a boundary placed there is
+ * a guess wearing a number.
+ *
+ * Measured on the golden set this places ordered boundaries on every clip, with
+ * a mean valley depth of 0.64. Boundary sanity is *not* the binding constraint
+ * on tone scoring — S3 showed better boundaries can score worse when the
+ * representation has already thrown level away — but it is necessary once level
+ * is kept, because a syllable's start and end carry the tone's level anchors.
+ *
+ * `count` is the number of syllables expected; the result always has `count + 1`
+ * times (start, the internal boundaries, end) or is empty when the clip has no
+ * usable voicing.
+ */
+export interface SyllableBoundaries {
+  /** Seconds. Length `count + 1`, or empty when nothing was voiced. */
+  times: number[];
+  /** Mean depth of the internal valleys, 0-1. No internal boundaries means 1. */
+  confidence: number;
+}
+
+export function alignSyllables(samples: Float32Array, sampleRate: number, count: number): SyllableBoundaries {
+  if (!Number.isFinite(sampleRate) || sampleRate <= 0 || samples.length === 0 || count < 1) {
+    return { times: [], confidence: 0 };
+  }
+
+  // A short window: the gap between syllables is a few tens of milliseconds, and
+  // a long window would average it away against the neighbouring vowels.
+  const size = Math.round(sampleRate * 0.02);
+  const hop = Math.round(sampleRate * 0.005);
+  if (size < 8 || samples.length < size) return { times: [], confidence: 0 };
+
+  const frames: Array<{ time: number; rms: number }> = [];
+  let peak = 0;
+  for (let start = 0; start + size <= samples.length; start += hop) {
+    let sum = 0;
+    for (let i = 0; i < size; i++) sum += samples[start + i] * samples[start + i];
+    const rms = Math.sqrt(sum / size);
+    frames.push({ time: (start + size / 2) / sampleRate, rms });
+    if (rms > peak) peak = rms;
+  }
+  if (peak <= 0) return { times: [], confidence: 0 };
+
+  const voiced = frames.filter((frame) => frame.rms > 0.12 * peak);
+  if (voiced.length < 2) return { times: [], confidence: 0 };
+
+  const start = voiced[0].time;
+  const end = voiced[voiced.length - 1].time;
+  const span = end - start;
+  const spacing = span / count;
+  const times = [start];
+  const depths: number[] = [];
+
+  for (let boundary = 1; boundary < count; boundary++) {
+    const nominal = start + spacing * boundary;
+    const radius = 0.18 * span;
+
+    // Boundaries must stay apart. Without a floor, the first valley after the
+    // previous boundary wins and two syllables collapse into one: measured on
+    // 金额这个词, that put the first two boundaries 25 ms apart.
+    const earliest = times[boundary - 1] + Math.max(0.03, 0.35 * spacing);
+
+    let bestTime = Math.max(earliest, nominal);
+    let bestValue = Number.POSITIVE_INFINITY;
+    let bestIndex = -1;
+    for (let index = 0; index < frames.length; index++) {
+      const frame = frames[index];
+      if (frame.time < nominal - radius || frame.time > nominal + radius) continue;
+      if (frame.time < earliest) continue;
+      if (frame.time >= end - 0.02) continue;
+      if (frame.rms < bestValue) {
+        bestValue = frame.rms;
+        bestTime = frame.time;
+        bestIndex = index;
+      }
+    }
+    if (bestIndex < 0) {
+      times.push(Math.min(end - 0.02, Math.max(earliest, nominal)));
+      depths.push(0);
+      continue;
+    }
+
+    // How far the valley sits below the louder of the two peaks it separates.
+    let leftPeak = 0;
+    for (let index = Math.max(0, bestIndex - 40); index < bestIndex; index++) {
+      if (frames[index].rms > leftPeak) leftPeak = frames[index].rms;
+    }
+    let rightPeak = 0;
+    for (let index = bestIndex + 1; index < Math.min(frames.length, bestIndex + 41); index++) {
+      if (frames[index].rms > rightPeak) rightPeak = frames[index].rms;
+    }
+    const flank = Math.max(leftPeak, rightPeak);
+    depths.push(flank > 0 ? Math.max(0, Math.min(1, 1 - bestValue / flank)) : 0);
+    times.push(bestTime);
+  }
+
+  times.push(end);
+  const confidence = depths.length === 0 ? 1 : depths.reduce((sum, depth) => sum + depth, 0) / depths.length;
+  return { times, confidence };
+}
+
 /** Map a whole semitone contour into Chao levels. */
 export function toChao(contour: ReadonlyArray<number>, space: SpeakerSpace): number[] {
   return contour

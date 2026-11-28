@@ -1,0 +1,530 @@
+{
+  "version": 1,
+  "description": "Two-syllable words placed before a fixed carrier so the last syllable is phrase-medial and keeps its tone. The target is syllables 1-2 of 4; the carrier's tones are not scored.",
+  "frame": "{word}这个词",
+  "provenance": {
+    "kind": "synthetic",
+    "voice": "zh-CN-YunxiNeural",
+    "generator": "scripts/build-frame-golden.ts",
+    "note": "Same items and labels as the two-syllable half of tone-golden.json. Re-synthesised in a carrier because phrase-final position neutralises T2 and T3."
+  },
+  "items": [
+    {
+      "id": "f-gongan",
+      "word": "公安",
+      "pinyin": "gōng’ān",
+      "tones": [
+        1,
+        1
+      ],
+      "text": "公安这个词",
+      "audio": "audio/f-gongan.wav"
+    },
+    {
+      "id": "f-beiai",
+      "word": "悲哀",
+      "pinyin": "bēi’āi",
+      "tones": [
+        1,
+        1
+      ],
+      "text": "悲哀这个词",
+      "audio": "audio/f-beiai.wav"
+    },
+    {
+      "id": "f-yiner",
+      "word": "因而",
+      "pinyin": "yīn’ér",
+      "tones": [
+        1,
+        2
+      ],
+      "text": "因而这个词",
+      "audio": "audio/f-yiner.wav"
+    },
+    {
+      "id": "f-yinger",
+      "word": "婴儿",
+      "pinyin": "yīng’ér",
+      "tones": [
+        1,
+        2
+      ],
+      "text": "婴儿这个词",
+      "audio": "audio/f-yinger.wav"
+    },
+    {
+      "id": "f-jine",
+      "word": "金额",
+      "pinyin": "jīn’é",
+      "tones": [
+        1,
+        2
+      ],
+      "text": "金额这个词",
+      "audio": "audio/f-jine.wav"
+    },
+    {
+      "id": "f-tiane",
+      "word": "天鹅",
+      "pinyin": "tiān’é",
+      "tones": [
+        1,
+        2
+      ],
+      "text": "天鹅这个词",
+      "audio": "audio/f-tiane.wav"
+    },
+    {
+      "id": "f-jiaoao",
+      "word": "骄傲",
+      "pinyin": "jiāo’ào",
+      "tones": [
+        1,
+        4
+      ],
+      "text": "骄傲这个词",
+      "audio": "audio/f-jiaoao.wav"
+    },
+    {
+      "id": "f-qinai",
+      "word": "亲爱",
+      "pinyin": "qīn’ài",
+      "tones": [
+        1,
+        4
+      ],
+      "text": "亲爱这个词",
+      "audio": "audio/f-qinai.wav"
+    },
+    {
+      "id": "f-fangan",
+      "word": "方案",
+      "pinyin": "fāng’àn",
+      "tones": [
+        1,
+        4
+      ],
+      "text": "方案这个词",
+      "audio": "audio/f-fangan.wav"
+    },
+    {
+      "id": "f-guanai",
+      "word": "关爱",
+      "pinyin": "guān’ài",
+      "tones": [
+        1,
+        4
+      ],
+      "text": "关爱这个词",
+      "audio": "audio/f-guanai.wav"
+    },
+    {
+      "id": "f-pingan",
+      "word": "平安",
+      "pinyin": "píng’ān",
+      "tones": [
+        2,
+        1
+      ],
+      "text": "平安这个词",
+      "audio": "audio/f-pingan.wav"
+    },
+    {
+      "id": "f-raner",
+      "word": "然而",
+      "pinyin": "rán’ér",
+      "tones": [
+        2,
+        2
+      ],
+      "text": "然而这个词",
+      "audio": "audio/f-raner.wav"
+    },
+    {
+      "id": "f-conger",
+      "word": "从而",
+      "pinyin": "cóng’ér",
+      "tones": [
+        2,
+        2
+      ],
+      "text": "从而这个词",
+      "audio": "audio/f-conger.wav"
+    },
+    {
+      "id": "f-yue",
+      "word": "余额",
+      "pinyin": "yú’é",
+      "tones": [
+        2,
+        2
+      ],
+      "text": "余额这个词",
+      "audio": "audio/f-yue.wav"
+    },
+    {
+      "id": "f-minge",
+      "word": "名额",
+      "pinyin": "míng’é",
+      "tones": [
+        2,
+        2
+      ],
+      "text": "名额这个词",
+      "audio": "audio/f-minge.wav"
+    },
+    {
+      "id": "f-nengfou",
+      "word": "能否",
+      "pinyin": "néng fǒu",
+      "tones": [
+        2,
+        3
+      ],
+      "text": "能否这个词",
+      "audio": "audio/f-nengfou.wav"
+    },
+    {
+      "id": "f-yuanyou",
+      "word": "原有",
+      "pinyin": "yuán yǒu",
+      "tones": [
+        2,
+        3
+      ],
+      "text": "原有这个词",
+      "audio": "audio/f-yuanyou.wav"
+    },
+    {
+      "id": "f-youci",
+      "word": "由此",
+      "pinyin": "yóu cǐ",
+      "tones": [
+        2,
+        3
+      ],
+      "text": "由此这个词",
+      "audio": "audio/f-youci.wav"
+    },
+    {
+      "id": "f-heai",
+      "word": "和蔼",
+      "pinyin": "hé’ǎi",
+      "tones": [
+        2,
+        3
+      ],
+      "text": "和蔼这个词",
+      "audio": "audio/f-heai.wav"
+    },
+    {
+      "id": "f-changyong",
+      "word": "常用",
+      "pinyin": "cháng yòng",
+      "tones": [
+        2,
+        4
+      ],
+      "text": "常用这个词",
+      "audio": "audio/f-changyong.wav"
+    },
+    {
+      "id": "f-changjian",
+      "word": "常见",
+      "pinyin": "cháng jiàn",
+      "tones": [
+        2,
+        4
+      ],
+      "text": "常见这个词",
+      "audio": "audio/f-changjian.wav"
+    },
+    {
+      "id": "f-daan",
+      "word": "答案",
+      "pinyin": "dá’àn",
+      "tones": [
+        2,
+        4
+      ],
+      "text": "答案这个词",
+      "audio": "audio/f-daan.wav"
+    },
+    {
+      "id": "f-lingxia",
+      "word": "零下",
+      "pinyin": "líng xià",
+      "tones": [
+        2,
+        4
+      ],
+      "text": "零下这个词",
+      "audio": "audio/f-lingxia.wav"
+    },
+    {
+      "id": "f-wanan",
+      "word": "晚安",
+      "pinyin": "wǎn’ān",
+      "tones": [
+        3,
+        1
+      ],
+      "text": "晚安这个词",
+      "audio": "audio/f-wanan.wav"
+    },
+    {
+      "id": "f-baoan",
+      "word": "保安",
+      "pinyin": "bǎo’ān",
+      "tones": [
+        3,
+        1
+      ],
+      "text": "保安这个词",
+      "audio": "audio/f-baoan.wav"
+    },
+    {
+      "id": "f-ganen",
+      "word": "感恩",
+      "pinyin": "gǎn’ēn",
+      "tones": [
+        3,
+        1
+      ],
+      "text": "感恩这个词",
+      "audio": "audio/f-ganen.wav"
+    },
+    {
+      "id": "f-nver",
+      "word": "女儿",
+      "pinyin": "nǚ’ér",
+      "tones": [
+        3,
+        2
+      ],
+      "text": "女儿这个词",
+      "audio": "audio/f-nver.wav"
+    },
+    {
+      "id": "f-zhineng",
+      "word": "只能",
+      "pinyin": "zhǐ néng",
+      "tones": [
+        3,
+        2
+      ],
+      "text": "只能这个词",
+      "audio": "audio/f-zhineng.wav"
+    },
+    {
+      "id": "f-faner",
+      "word": "反而",
+      "pinyin": "fǎn’ér",
+      "tones": [
+        3,
+        2
+      ],
+      "text": "反而这个词",
+      "audio": "audio/f-faner.wav"
+    },
+    {
+      "id": "f-zonge",
+      "word": "总额",
+      "pinyin": "zǒng’é",
+      "tones": [
+        3,
+        2
+      ],
+      "text": "总额这个词",
+      "audio": "audio/f-zonge.wav"
+    },
+    {
+      "id": "f-keai",
+      "word": "可爱",
+      "pinyin": "kě’ài",
+      "tones": [
+        3,
+        4
+      ],
+      "text": "可爱这个词",
+      "audio": "audio/f-keai.wav"
+    },
+    {
+      "id": "f-xiai",
+      "word": "喜爱",
+      "pinyin": "xǐ’ài",
+      "tones": [
+        3,
+        4
+      ],
+      "text": "喜爱这个词",
+      "audio": "audio/f-xiai.wav"
+    },
+    {
+      "id": "f-cici",
+      "word": "此次",
+      "pinyin": "cǐ cì",
+      "tones": [
+        3,
+        4
+      ],
+      "text": "此次这个词",
+      "audio": "audio/f-cici.wav"
+    },
+    {
+      "id": "f-youhai",
+      "word": "有害",
+      "pinyin": "yǒu hài",
+      "tones": [
+        3,
+        4
+      ],
+      "text": "有害这个词",
+      "audio": "audio/f-youhai.wav"
+    },
+    {
+      "id": "f-zhian",
+      "word": "治安",
+      "pinyin": "zhì’ān",
+      "tones": [
+        4,
+        1
+      ],
+      "text": "治安这个词",
+      "audio": "audio/f-zhian.wav"
+    },
+    {
+      "id": "f-shaoer",
+      "word": "少儿",
+      "pinyin": "shào’ér",
+      "tones": [
+        4,
+        2
+      ],
+      "text": "少儿这个词",
+      "audio": "audio/f-shaoer.wav"
+    },
+    {
+      "id": "f-jiner",
+      "word": "进而",
+      "pinyin": "jìn’ér",
+      "tones": [
+        4,
+        2
+      ],
+      "text": "进而这个词",
+      "audio": "audio/f-jiner.wav"
+    },
+    {
+      "id": "f-fene",
+      "word": "份额",
+      "pinyin": "fèn’é",
+      "tones": [
+        4,
+        2
+      ],
+      "text": "份额这个词",
+      "audio": "audio/f-fene.wav"
+    },
+    {
+      "id": "f-jue",
+      "word": "巨额",
+      "pinyin": "jù’é",
+      "tones": [
+        4,
+        2
+      ],
+      "text": "巨额这个词",
+      "audio": "audio/f-jue.wav"
+    },
+    {
+      "id": "f-xiayu",
+      "word": "下雨",
+      "pinyin": "xià yǔ",
+      "tones": [
+        4,
+        3
+      ],
+      "text": "下雨这个词",
+      "audio": "audio/f-xiayu.wav"
+    },
+    {
+      "id": "f-cier",
+      "word": "刺耳",
+      "pinyin": "cì’ěr",
+      "tones": [
+        4,
+        3
+      ],
+      "text": "刺耳这个词",
+      "audio": "audio/f-cier.wav"
+    },
+    {
+      "id": "f-yueer",
+      "word": "悦耳",
+      "pinyin": "yuè’ěr",
+      "tones": [
+        4,
+        3
+      ],
+      "text": "悦耳这个词",
+      "audio": "audio/f-yueer.wav"
+    },
+    {
+      "id": "f-muou",
+      "word": "木偶",
+      "pinyin": "mù’ǒu",
+      "tones": [
+        4,
+        3
+      ],
+      "text": "木偶这个词",
+      "audio": "audio/f-muou.wav"
+    },
+    {
+      "id": "f-zuofan",
+      "word": "做饭",
+      "pinyin": "zuò fàn",
+      "tones": [
+        4,
+        4
+      ],
+      "text": "做饭这个词",
+      "audio": "audio/f-zuofan.wav"
+    },
+    {
+      "id": "f-lianai",
+      "word": "恋爱",
+      "pinyin": "liàn’ài",
+      "tones": [
+        4,
+        4
+      ],
+      "text": "恋爱这个词",
+      "audio": "audio/f-lianai.wav"
+    },
+    {
+      "id": "f-reai",
+      "word": "热爱",
+      "pinyin": "rè’ài",
+      "tones": [
+        4,
+        4
+      ],
+      "text": "热爱这个词",
+      "audio": "audio/f-reai.wav"
+    },
+    {
+      "id": "f-dangan",
+      "word": "档案",
+      "pinyin": "dàng’àn",
+      "tones": [
+        4,
+        4
+      ],
+      "text": "档案这个词",
+      "audio": "audio/f-dangan.wav"
+    }
+  ]
+}
