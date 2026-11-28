@@ -22,7 +22,8 @@ export type PracticeKind =
   | "speaking"
   | "dictation"
   | "script"
-  | "vocab";
+  | "vocab"
+  | "reading";
 
 export type ExerciseMode = "cloze" | "order" | "translate";
 
@@ -80,6 +81,17 @@ export interface PracticeAttempt {
    */
   audio?: AudioSource;
   /**
+   * For timed reading: the length of the passage and how long it took.
+   *
+   * `reading.sentences` is two claims at once — 300 characters *in four minutes*
+   * at 90% comprehension — so a correct answer with no clock says only half of
+   * it. `characters` is not reused for this: there it means characters written
+   * in a dictation, and a reader who took six minutes would look like a fast
+   * typist.
+   */
+  passageChars?: number;
+  elapsedMs?: number;
+  /**
    * For tone trials: the voice that spoke the clip (a talker id).
    *
    * `sound.tones-talkers` requires six unfamiliar voices, so a pass on one voice
@@ -98,7 +110,8 @@ function isKind(value: unknown): value is PracticeKind {
     value === "speaking" ||
     value === "dictation" ||
     value === "script" ||
-    value === "vocab"
+    value === "vocab" ||
+    value === "reading"
   );
 }
 
@@ -173,6 +186,13 @@ function parseAttempt(value: unknown): PracticeAttempt | null {
 
   const rank = wholeCount(record.rank, 1, 40_000);
   if (rank !== null) attempt.rank = rank;
+
+  // A passage can be longer than the 200-character cap on a dictation, and a
+  // sitting can take longer than a minute, so both get their own bounds.
+  const passageChars = wholeCount(record.passageChars, 1, 5_000);
+  const elapsedMs = wholeCount(record.elapsedMs, 0, 3_600_000);
+  if (passageChars !== null) attempt.passageChars = passageChars;
+  if (elapsedMs !== null) attempt.elapsedMs = elapsedMs;
 
   return attempt;
 }

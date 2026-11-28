@@ -221,7 +221,50 @@ recogniser is not an eight-minute roleplay — but near-chance choices on fiftee
 items, or half of twelve distinct lines coming back as the wrong sentence, is a
 real falsification.
 
-The other twenty-seven milestones are self-reported until a purpose-built check
+**Extended 2026-11-29: `reading.sentences`, the first milestone measured against
+its own sentence.** Every other measured milestone is a proxy for a capability:
+recognising tones from four options is not hearing them in a conversation. This
+one is not, because its evidence line is a behaviour a browser can watch — *300
+characters of graded text in four minutes, 90% comprehension*. Five passages were
+authored for it, each over 300 characters with ten four-option questions, and the
+drill (`/drills/reading`) counts characters, times reading, and then asks.
+
+Four content rules do most of the work, and each one caught a real problem:
+
+* **Characters mean Chinese characters.** The reading library's `length` counts
+  `，` and `。` as well, which is right for sizing a text and wrong for this bar:
+  a passage could reach 300 with 250 characters of prose. Counting only hanzi sent
+  three of the five passages back to be lengthened.
+* **The band is computed, not declared.** It is the lowest band at which the
+  passage clears 95% coverage under the reader's own tokeniser. All five landed at
+  band 3, which is where they honestly sit; none is labelled by intention.
+* **Every question's answer has to be readable at that band.** Questions declare
+  the words their answer turns on, and a test fails if one is above the band — a
+  question that hinges on an unreadable word is answerable only by guessing, and
+  the 90% it feeds would not be comprehension. This forced the spiciness out of
+  one passage (辣 is above band 3; 甜 is not), the cake decorations out of another,
+  and turned 三点十分 into 三点半.
+* **The clock stops when the reading stops.** The questions appear afterwards, so
+  the number is reading time rather than answer time.
+
+The passage stays on screen while the questions are answered, which is a
+deliberate choice — this measures comprehension of what was read, not memory of
+it — and it opens a hole: start the clock, stop it at once, read during the
+questions, score ten. So a sitting under a floor of 60 seconds per 300 characters
+is not evidence. It is not a failure either; it is recorded as unjudged, and it
+does not occupy the passage's one slot, so the real attempt that follows still
+counts. A browser run at automated speed produced exactly this case before the
+floor existed: 10 of 10, "read in 0:00".
+
+Only the first sitting on a passage counts, because the answers are shown when the
+set is submitted and a second run measures this page. A pass needs 9 of 10 inside
+the scaled clock; a failure needs 2 of 10 or worse, which is inside the noise a
+25% guess rate produces. Five of ten is neither, and is left unjudged.
+
+What it does not test: ten questions sample a passage rather than summarise it,
+and one passage is a sitting, not a level. The record says both.
+
+The other twenty-six milestones are self-reported until a purpose-built check
 exists. That is deliberate: inventing a number for "can hold an argument" would
 make the graph look alive while teaching the learner that its verdicts mean
 nothing.

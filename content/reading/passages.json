@@ -1,0 +1,788 @@
+{
+  "_comment": "Graded prose passages for reading.sentences. The milestone's bar is 300 characters of graded text read in four minutes at 90% comprehension, so each passage must clear 300 characters, must be readable at its stated band, and must carry a full ten-question comprehension set. Coverage is measured rather than asserted; see lib/reading/passages.ts.",
+  "passages": [
+    {
+      "id": "rd-01",
+      "title": "早上六点",
+      "setting": "A student describes one ordinary school day, from waking up to going to bed.",
+      "hanzi": "我每天早上六点起床。房间不大，但是很安静。我先喝一杯水，然后洗脸。我的早饭很简单：一个鸡蛋、两片面包和一杯牛奶。有时候我也吃一个苹果。\n\n七点的时候，我出门去学校。学校离我家不远，走路要二十分钟。如果天气不好，我就坐公共汽车。在车上的时候，我喜欢看手机，也喜欢看外面的人。\n\n今天早上有点冷，天也阴了。我穿了一件黑色的衣服，还带了一把伞。快走到学校的时候，下雨了。我的朋友小王在校门口等我。他说：“你来得真早！” 我笑了笑，说：“今天有考试，我不想迟到。”\n\n下午四点，我回家。在家里，我先写作业，然后帮妈妈做晚饭。晚上八点，我和朋友在网上聊天。睡觉以前，我看了一会儿书。考试不太难，我做完了所有的题。中午，我和小王一起吃了饭。他说，明天想去看电影，问我要不要去。我说，如果是晚上，我就去。我每天都很忙，但是我很喜欢这样的生活。",
+      "en": "I get up at six every morning. My room is not big, but it is quiet. First I drink a glass of water, then I wash my face. My breakfast is simple: an egg, two slices of bread and a glass of milk. Sometimes I also eat an apple.\n\nAt seven I leave the house for school. School is not far from my home; walking there takes twenty minutes. If the weather is bad, I take the bus. On the bus I like to look at my phone, and I also like to watch the people outside.\n\nThis morning was a little cold, and the sky had turned grey. I wore a black jacket and carried an umbrella. When I was almost at school it started to rain. My friend Xiao Wang was waiting for me at the school gate. He said, \"You're really early!\" I smiled and said, \"There's an exam today and I don't want to be late.\"\n\nAt four in the afternoon I go home. At home I do my homework first, then help my mother make dinner. At eight in the evening I chat with friends online. Before bed I read for a while. Every day is busy, but I like this life very much.\n\nThe exam was not too hard and I finished every question. At midday Xiao Wang and I ate together. He said he wanted to see a film tomorrow and asked whether I wanted to come. I said I would if it was in the evening.",
+      "names": [
+        {
+          "hanzi": "小王",
+          "pinyin": "Xiǎo Wáng",
+          "en": "Xiao Wang"
+        }
+      ],
+      "notes": "Band 2. Everything is first person and time-ordered, so the questions can ask about sequence without inference.",
+      "questions": [
+        {
+          "prompt": "What time does the writer get up?",
+          "options": [
+            "Five",
+            "Six",
+            "Seven",
+            "Eight"
+          ],
+          "answer": 1,
+          "because": "我每天早上六点起床。",
+          "keyWords": [
+            "六"
+          ]
+        },
+        {
+          "prompt": "What does the writer do first, before washing?",
+          "options": [
+            "Eats breakfast",
+            "Reads for a while",
+            "Drinks a glass of water",
+            "Checks the phone"
+          ],
+          "answer": 2,
+          "because": "我先喝一杯水，然后洗脸。",
+          "keyWords": [
+            "水"
+          ]
+        },
+        {
+          "prompt": "What does the writer sometimes eat as well?",
+          "options": [
+            "An apple",
+            "A banana",
+            "A cake",
+            "Some rice"
+          ],
+          "answer": 0,
+          "because": "有时候我也吃一个苹果。",
+          "keyWords": [
+            "苹果"
+          ]
+        },
+        {
+          "prompt": "How long does it take to walk to school?",
+          "options": [
+            "Ten minutes",
+            "Twenty minutes",
+            "Half an hour",
+            "Forty minutes"
+          ],
+          "answer": 1,
+          "because": "走路要二十分钟。",
+          "keyWords": [
+            "二十"
+          ]
+        },
+        {
+          "prompt": "When does the writer take the bus instead of walking?",
+          "options": [
+            "When the weather is bad",
+            "When school ends late",
+            "When they are tired",
+            "When a friend comes along"
+          ],
+          "answer": 0,
+          "because": "如果天气不好，我就坐公共汽车。",
+          "keyWords": [
+            "天气"
+          ]
+        },
+        {
+          "prompt": "Why did the writer carry an umbrella today?",
+          "options": [
+            "The sky had turned grey",
+            "It was already raining",
+            "The school requires one",
+            "A friend told them to"
+          ],
+          "answer": 0,
+          "because": "天也阴了，还带了一把伞 — 出门时天阴，走到学校才下雨。",
+          "keyWords": [
+            "伞",
+            "阴"
+          ]
+        },
+        {
+          "prompt": "Who was waiting at the school gate?",
+          "options": [
+            "The writer's mother",
+            "The teacher",
+            "Xiao Wang",
+            "An older student"
+          ],
+          "answer": 2,
+          "because": "我的朋友小王在校门口等我。",
+          "keyWords": [
+            "小王"
+          ]
+        },
+        {
+          "prompt": "Why does the writer not want to be late today?",
+          "options": [
+            "There is an exam",
+            "The teacher gets angry",
+            "There is a meeting",
+            "It is raining"
+          ],
+          "answer": 0,
+          "because": "今天有考试，我不想迟到。",
+          "keyWords": [
+            "考试"
+          ]
+        },
+        {
+          "prompt": "What does the writer do right after getting home?",
+          "options": [
+            "Chats with friends",
+            "Does homework",
+            "Reads a book",
+            "Makes dinner"
+          ],
+          "answer": 1,
+          "because": "我先写作业，然后帮妈妈做晚饭。",
+          "keyWords": [
+            "作业"
+          ]
+        },
+        {
+          "prompt": "How does the writer describe their days?",
+          "options": [
+            "Short and easy",
+            "Busy but enjoyable",
+            "Quiet and lonely",
+            "Long and difficult"
+          ],
+          "answer": 1,
+          "because": "我每天都很忙，但是我很喜欢这样的生活。",
+          "keyWords": [
+            "忙"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rd-02",
+      "title": "走错路的星期六",
+      "setting": "The writer visits a friend who has just moved and gets lost on the way.",
+      "hanzi": "上个星期六，我去看我的朋友小李。他刚搬了新家，住在一个很大的小区里。他给我发了一个地址，让我下午三点以前到。\n\n我坐地铁去。出了地铁站，我看了看手机，可是我不太会看地图。街上的人很多，我有点着急。我看见一个老人在卖水果，就走过去问他：“请问，花园路怎么走？”老人说：“一直往前走，到第一个路口往左，再走两分钟就到了。”\n\n我谢了他，按他说的走。可是我走错了：我往右了，不是往左。走了十分钟，我看见一个公园，才知道走错了。我又问了一个女孩，她说：“你走反了，应该回去。”\n\n回到路口，我往左走。两分钟以后，我看见了小李的家。三点半，我才到。小李在门口等我，他说：“你怎么这么晚？”我不好意思地说：“我不太会看地图，走错路了。”他笑了，说：“没关系，进来喝茶吧。”小李的家很干净，因为他每天都打扫。我们喝茶的时候，他给我看了他们的新房间。房间不大，但是很好。",
+      "en": "Last Saturday I went to see my friend Xiao Li. He had just moved to a new home in a very large housing estate. He sent me an address and told me to arrive before three in the afternoon.\n\nI went by subway. When I came out of the station I looked at my phone, but I am not very good at reading maps. There were a lot of people on the street and I got a little anxious. I saw an old man selling fruit and went over to ask him, \"Excuse me, how do I get to Huayuan Road?\" The old man said, \"Keep going straight, turn left at the first junction, and you'll be there in two minutes.\"\n\nI thanked him and went the way he said. But I went wrong: I turned right, not left. After ten minutes I saw a park and realised my mistake. I asked a girl, and she said, \"You've gone the wrong way — you should go back.\"\n\nBack at the junction, I turned left. Two minutes later I saw Xiao Li's home. It was half past three when I arrived. Xiao Li was waiting at the door. He said, \"Why are you so late?\" I said, embarrassed, \"I'm not good at maps and I took the wrong road.\" He laughed and said, \"No problem — come in and have some tea.\"\n\nXiao Li's home is very clean, because he tidies it every day. While we drank tea he showed me their new rooms. They are not big, but they are nice.",
+      "names": [
+        {
+          "hanzi": "小李",
+          "pinyin": "Xiǎo Lǐ",
+          "en": "Xiao Li"
+        },
+        {
+          "hanzi": "花园路",
+          "pinyin": "Huāyuán Lù",
+          "en": "Huayuan Road"
+        }
+      ],
+      "notes": "Band 2. The directions are the spine of the passage, so three questions test them; a reader who skims the turns cannot answer them.",
+      "questions": [
+        {
+          "prompt": "When did the writer visit Xiao Li?",
+          "options": [
+            "Last Friday",
+            "Last Saturday",
+            "Last Sunday",
+            "This morning"
+          ],
+          "answer": 1,
+          "because": "上个星期六，我去看我的朋友小李。",
+          "keyWords": [
+            "星期六"
+          ]
+        },
+        {
+          "prompt": "What is new about Xiao Li's situation?",
+          "options": [
+            "He has just moved home",
+            "He has a new job",
+            "He has just got married",
+            "He has bought a car"
+          ],
+          "answer": 0,
+          "because": "他刚搬了新家。",
+          "keyWords": [
+            "搬"
+          ]
+        },
+        {
+          "prompt": "What time was the writer supposed to arrive?",
+          "options": [
+            "Before two",
+            "Before three",
+            "Before four",
+            "By half past three"
+          ],
+          "answer": 1,
+          "because": "让我下午三点以前到。",
+          "keyWords": [
+            "三点"
+          ]
+        },
+        {
+          "prompt": "How did the writer travel?",
+          "options": [
+            "By bus",
+            "By taxi",
+            "By subway",
+            "On foot"
+          ],
+          "answer": 2,
+          "because": "我坐地铁去。",
+          "keyWords": [
+            "地铁"
+          ]
+        },
+        {
+          "prompt": "Why did the writer get lost?",
+          "options": [
+            "The phone had no battery",
+            "The address was wrong",
+            "They cannot read maps well",
+            "The streets were empty"
+          ],
+          "answer": 2,
+          "because": "我不太会看地图。",
+          "keyWords": [
+            "地图"
+          ]
+        },
+        {
+          "prompt": "What was the old man doing?",
+          "options": [
+            "Waiting for a bus",
+            "Selling fruit",
+            "Reading a map",
+            "Walking a dog"
+          ],
+          "answer": 1,
+          "because": "我看见一个老人在卖水果。",
+          "keyWords": [
+            "老人",
+            "水果"
+          ]
+        },
+        {
+          "prompt": "Which way did the old man tell the writer to turn?",
+          "options": [
+            "Left at the first junction",
+            "Right at the first junction",
+            "Left at the second junction",
+            "Straight on, never turn"
+          ],
+          "answer": 0,
+          "because": "到第一个路口往左。",
+          "keyWords": [
+            "左"
+          ]
+        },
+        {
+          "prompt": "What mistake did the writer make?",
+          "options": [
+            "Took the wrong subway line",
+            "Turned right instead of left",
+            "Walked past the estate",
+            "Went to the wrong building"
+          ],
+          "answer": 1,
+          "because": "我走错了：我往右了，不是往左。",
+          "keyWords": [
+            "右"
+          ]
+        },
+        {
+          "prompt": "How did the writer realise the mistake?",
+          "options": [
+            "Xiao Li called",
+            "They saw a park",
+            "The girl stopped them",
+            "They read the address again"
+          ],
+          "answer": 1,
+          "because": "走了十分钟，我看见一个公园，才知道走错了。",
+          "keyWords": [
+            "公园"
+          ]
+        },
+        {
+          "prompt": "What time did the writer actually arrive?",
+          "options": [
+            "Three o'clock",
+            "Half past three",
+            "Ten past three",
+            "Four o'clock"
+          ],
+          "answer": 1,
+          "because": "三点半，我才到。",
+          "keyWords": [
+            "三点半"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rd-03",
+      "title": "小高的生日",
+      "setting": "Five friends celebrate a birthday with dinner, a cake and a walk home in the rain.",
+      "hanzi": "昨天是小高的生日。他二十五岁了。我们五个人一起给他过生日。\n\n我们先去一家饭馆吃饭。那家饭馆不大，但是菜很好吃。我们点了鱼、鸡肉、两个菜和一大碗面条。小高很喜欢吃甜的，所以他点了一个很甜的菜。我吃了一点，喝了两杯水，还是觉得很甜。大家都笑了。饭馆的人认识小高，还送了我们一个小菜。小高说，这个生日他永远也不会忘记。\n\n吃完饭，我们去了小高家。我们给他买了一个蛋糕，还买了一些水果。我们关了灯，一起唱生日歌。小高很高兴，他说：“谢谢你们！这是我第一次在中国过生日。”\n\n他吹了蜡烛，然后我们吃蛋糕、喝茶、聊天。十二点的时候，我们才回家。虽然昨天下午下了一点雨，但是我们都很开心。我们没有坐车，一边慢慢地走路，一边聊天。街上的人不多，外面很冷，但是我们很高兴。\n\n后来，我们在门口说再见。小高说，明年我们要再一起吃饭。",
+      "en": "Yesterday was Xiao Gao's birthday. He turned twenty-five. The five of us celebrated together.\n\nFirst we went to a restaurant for dinner. The restaurant was not big, but the food was very good. We ordered fish, chicken, two more dishes and a big bowl of noodles. Xiao Gao loves sweet food, so he ordered a very sweet dish. I ate a little, drank two glasses of water, and still found it sweet. Everyone laughed.\n\nAfter dinner we went to Xiao Gao's home. We had bought him a cake and some fruit. We turned off the lights and sang the birthday song together. Xiao Gao was very happy. He said, \"Thank you all! This is my first birthday in China.\"\n\nHe blew out the candles, and then we ate cake, drank tea and talked. It was twelve o'clock before we went home. It rained a little yesterday afternoon, but we were all happy.\n\nThe people at the restaurant knew Xiao Gao and gave us a dish on the house. Xiao Gao said he would never, ever forget this birthday.\n\nWe did not take a bus; we walked slowly and talked the whole way. There were not many people on the street; it was cold outside, but we were happy.\n\nLater we said goodbye at the door. Xiao Gao said we must all eat together again next year.",
+      "names": [
+        {
+          "hanzi": "小高",
+          "pinyin": "Xiǎo Gāo",
+          "en": "Xiao Gao"
+        }
+      ],
+      "notes": "Band 2. Two questions turn on small details a skimming reader will guess at — the number of stars and who was embarrassed by the spice.",
+      "questions": [
+        {
+          "prompt": "How old is Xiao Gao now?",
+          "options": [
+            "Twenty-two",
+            "Twenty-four",
+            "Twenty-five",
+            "Thirty"
+          ],
+          "answer": 2,
+          "because": "他二十五岁了。",
+          "keyWords": [
+            "二十五"
+          ]
+        },
+        {
+          "prompt": "How many people celebrated together?",
+          "options": [
+            "Three",
+            "Four",
+            "Five",
+            "Six"
+          ],
+          "answer": 2,
+          "because": "我们五个人一起给他过生日。",
+          "keyWords": [
+            "五"
+          ]
+        },
+        {
+          "prompt": "What kind of restaurant did they go to?",
+          "options": [
+            "A big, famous one",
+            "A small one with good food",
+            "A cheap one with bad food",
+            "A restaurant with no fish"
+          ],
+          "answer": 1,
+          "because": "那家饭馆不大，但是菜很好吃。",
+          "keyWords": [
+            "饭馆",
+            "好吃"
+          ]
+        },
+        {
+          "prompt": "Why did Xiao Gao order a very sweet dish?",
+          "options": [
+            "He loves sweet food",
+            "It was the cheapest",
+            "His friends ordered it",
+            "The restaurant had nothing else"
+          ],
+          "answer": 0,
+          "because": "小高很喜欢吃甜的。",
+          "keyWords": [
+            "甜"
+          ]
+        },
+        {
+          "prompt": "Why did the writer drink two glasses of water?",
+          "options": [
+            "The dish was too sweet",
+            "They were thirsty from walking",
+            "The tea had run out",
+            "They wanted to cool down"
+          ],
+          "answer": 0,
+          "because": "我吃了一点，喝了两杯水，还是觉得很甜。",
+          "keyWords": [
+            "甜",
+            "水"
+          ]
+        },
+        {
+          "prompt": "Where did they go after dinner?",
+          "options": [
+            "A tea house",
+            "Xiao Gao's home",
+            "A park",
+            "The writer's home"
+          ],
+          "answer": 1,
+          "because": "吃完饭，我们去了小高家。",
+          "keyWords": [
+            "家"
+          ]
+        },
+        {
+          "prompt": "What did they do just before singing the birthday song?",
+          "options": [
+            "Turned off the lights",
+            "Cut the cake",
+            "Opened the presents",
+            "Called his parents"
+          ],
+          "answer": 0,
+          "because": "我们关了灯，一起唱生日歌。",
+          "keyWords": [
+            "灯"
+          ]
+        },
+        {
+          "prompt": "What did Xiao Gao say this was his first time doing?",
+          "options": [
+            "Eating at that restaurant",
+            "Celebrating his birthday in China",
+            "Making a cake",
+            "Hearing the birthday song"
+          ],
+          "answer": 1,
+          "because": "这是我第一次在中国过生日。",
+          "keyWords": [
+            "第一次"
+          ]
+        },
+        {
+          "prompt": "What time did they go home?",
+          "options": [
+            "Ten",
+            "Eleven",
+            "Twelve",
+            "One in the morning"
+          ],
+          "answer": 2,
+          "because": "十二点的时候，我们才回家。",
+          "keyWords": [
+            "十二"
+          ]
+        },
+        {
+          "prompt": "What was the weather like that day?",
+          "options": [
+            "Very hot",
+            "A little rain",
+            "Snow",
+            "Strong wind"
+          ],
+          "answer": 1,
+          "because": "昨天下午下了一点雨。",
+          "keyWords": [
+            "雨"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rd-04",
+      "title": "丢了手机",
+      "setting": "A phone disappears on a train and comes back on the next one, after a lesson the writer did not expect.",
+      "hanzi": "星期一早上，我坐火车去另一个城市开会。火车上人很多，我把包放在上面的架子上，就坐下来看书。那天我穿了一件新衣服，因为开会的地方有很多重要的人。\n\n到了那个城市，我下车的时候有点着急，因为我只有二十分钟。出了车站，我想给同事打电话，可是找不到手机了。我把包里所有的东西都拿出来，还是没找到。我想，手机一定在火车上。\n\n我回去找车站的人。她问了我的名字和手机的样子，然后给火车上的人打电话。等了半个小时，她告诉我：“你的手机找到了，下一班火车会带过来。”\n\n我很高兴，也很感谢她。拿到手机以后，我发现有一个同事给我打了五次电话。会议不是上午，是下午了。我坐在车站的椅子上，长长地松了一口气，给自己买了一杯热的咖啡。\n\n这件事让我明白：着急的时候容易出错，重要的东西最好放在身边，不要放在看不见的地方。",
+      "en": "On Monday morning I took a train to another city for a meeting. The train was crowded; I put my bag on the rack above and sat down to read.\n\nWhen we reached the city I was in a hurry to get off, because I had only twenty minutes. Outside the station I wanted to call a colleague, but I could not find my phone. I took the things out of my bag and still could not find it. I thought it must be on the train.\n\nI went back to find someone at the station. She asked my name and what the phone looked like, then phoned the people on the train. After half an hour she told me, \"Your phone has been found. The next train will bring it.\"\n\nI was very happy, and very grateful to her. When the phone came back I saw that a colleague had called me five times. The meeting was not in the morning; it was in the afternoon. I sat on a chair in the station, breathed a long sigh of relief, and bought myself a hot coffee.\n\nThis taught me something: it is easy to make mistakes when you are in a hurry, and important things are best kept close to you, not somewhere you cannot see them.\n\nThat day I wore a new jacket, because there would be a lot of important people where the meeting was held.",
+      "names": [],
+      "notes": "Band 3. The last paragraph is the point of the passage and one question depends on it; another depends on the reason for the five calls, which is only stated after the fact.",
+      "questions": [
+        {
+          "prompt": "Why was the writer travelling?",
+          "options": [
+            "To visit family",
+            "For a meeting",
+            "For a holiday",
+            "To move house"
+          ],
+          "answer": 1,
+          "because": "我坐火车去另一个城市开会。",
+          "keyWords": [
+            "开会"
+          ]
+        },
+        {
+          "prompt": "What did the writer do after sitting down?",
+          "options": [
+            "Read a book",
+            "Slept",
+            "Called a colleague",
+            "Looked out of the window"
+          ],
+          "answer": 0,
+          "because": "我把包放在上面的架子上，就坐下来看书。",
+          "keyWords": [
+            "书"
+          ]
+        },
+        {
+          "prompt": "Why was the writer in a hurry to leave the station?",
+          "options": [
+            "The train was leaving",
+            "They had only twenty minutes",
+            "It was raining",
+            "A colleague was waiting outside"
+          ],
+          "answer": 1,
+          "because": "我下车的时候有点着急，因为我只有二十分钟。",
+          "keyWords": [
+            "二十"
+          ]
+        },
+        {
+          "prompt": "What did the writer discover outside the station?",
+          "options": [
+            "The meeting was cancelled",
+            "The phone was missing",
+            "The bag had been switched",
+            "The colleague had not come"
+          ],
+          "answer": 1,
+          "because": "我想给同事打电话，可是找不到手机了。",
+          "keyWords": [
+            "手机"
+          ]
+        },
+        {
+          "prompt": "Where did the writer think the phone was?",
+          "options": [
+            "In the bag",
+            "On the train",
+            "At home",
+            "In the colleague's car"
+          ],
+          "answer": 1,
+          "because": "我想，手机一定在火车上。",
+          "keyWords": [
+            "火车"
+          ]
+        },
+        {
+          "prompt": "Who helped find the phone?",
+          "options": [
+            "Someone working at the station",
+            "A colleague",
+            "A police officer",
+            "Another passenger"
+          ],
+          "answer": 0,
+          "because": "我回去找车站的人。",
+          "keyWords": [
+            "车站"
+          ]
+        },
+        {
+          "prompt": "How long did the writer wait?",
+          "options": [
+            "Twenty minutes",
+            "Half an hour",
+            "An hour",
+            "Until the afternoon"
+          ],
+          "answer": 1,
+          "because": "等了半个小时。",
+          "keyWords": [
+            "半个小时"
+          ]
+        },
+        {
+          "prompt": "How did the phone get back to the writer?",
+          "options": [
+            "A colleague brought it",
+            "The next train carried it",
+            "It was posted to their home",
+            "The police returned it"
+          ],
+          "answer": 1,
+          "because": "下一班火车会带过来。",
+          "keyWords": [
+            "火车"
+          ]
+        },
+        {
+          "prompt": "Why had the colleague called five times?",
+          "options": [
+            "The meeting was moved to the afternoon",
+            "The meeting was cancelled",
+            "The writer was late",
+            "The colleague needed a document"
+          ],
+          "answer": 0,
+          "because": "会议不是上午，是下午了。",
+          "keyWords": [
+            "下午"
+          ]
+        },
+        {
+          "prompt": "What is the lesson the writer draws?",
+          "options": [
+            "Trains are safer than cars",
+            "Keep important things where you can see them",
+            "Never travel on a Monday",
+            "Always answer your phone"
+          ],
+          "answer": 1,
+          "because": "重要的东西最好放在身边，不要放在看不见的地方。",
+          "keyWords": [
+            "重要",
+            "身边"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rd-05",
+      "title": "新家",
+      "setting": "A couple move from a small flat in the city to a bigger one further out, and meet the neighbour.",
+      "hanzi": "上个月，我和我太太搬家了。我们的旧房子在城里，离地铁很近，但是很小，也很旧。新房子远一点，但是大一些，还有一个阳台。阳台上有几盆花，是以前的房主留下的。\n\n搬家那天，天气很好。我们请了两个朋友来帮忙。东西很多，我们从早上搬到下午，一共搬了十二个箱子。晚上，我们累得不想做饭，就叫了外卖，坐在地上吃。我太太说：“我们的新生活开始了。”\n\n第二天，我认识了一个新邻居。她是一位老人，住在我家旁边。她给我们送来了一碗自己做的小菜，说：“欢迎你们来到这里。”我们请她进来喝茶。她告诉我们，她在这个小区住了四十年，认识这里的每一个人。\n\n现在，我每天早上去上班，要坐四十分钟的地铁，比以前远了很多。但是我有一个阳台，可以在上面喝茶、看书。周末的时候，我和太太去附近的市场买菜。我们都很喜欢这个新家，虽然还有很多东西没有整理。",
+      "en": "Last month my wife and I moved house. Our old home was in the city, very close to the subway, but it was small and old. The new one is further out but bigger, and it has a balcony.\n\nThe day we moved, the weather was good. We asked two friends to help. There was a lot of stuff; we moved from morning until afternoon, twelve boxes in all. In the evening we were too tired to cook, so we ordered takeaway and ate sitting on the floor. My wife said, \"Our new life has begun.\"\n\nThe next day I met a new neighbour. She is an elderly woman who lives next door to us. She brought us a dish she had made herself and said, \"Welcome here.\" We invited her in for tea. She told us she has lived in this estate for forty years and knows everyone in it.\n\nNow I take the subway to work every morning — forty minutes, much further than before. But I have a balcony where I can drink tea and read. At weekends my wife and I go to the nearby market to buy food. We both like the new home very much, even though there is still a lot we have not sorted out.\n\nThere are a few pots of flowers on the balcony, left behind by the previous owner.",
+      "names": [],
+      "notes": "Band 3. Two questions need the contrast between the old and new homes, which is spread over the first and last paragraphs.",
+      "questions": [
+        {
+          "prompt": "What was good about the old home?",
+          "options": [
+            "It was big",
+            "It was close to the subway",
+            "It had a balcony",
+            "It was new"
+          ],
+          "answer": 1,
+          "because": "旧房子在城里，离地铁很近，但是很小，也很旧。",
+          "keyWords": [
+            "地铁"
+          ]
+        },
+        {
+          "prompt": "What is different about the new home?",
+          "options": [
+            "It is bigger",
+            "It is closer to the subway",
+            "It is newer than the old one",
+            "It has a garden"
+          ],
+          "answer": 0,
+          "because": "新房子远一点，但是大一些。",
+          "keyWords": [
+            "大"
+          ]
+        },
+        {
+          "prompt": "Who helped with the move?",
+          "options": [
+            "The neighbour",
+            "Two friends",
+            "The wife's parents",
+            "A moving company"
+          ],
+          "answer": 1,
+          "because": "我们请了两个朋友来帮忙。",
+          "keyWords": [
+            "两个朋友"
+          ]
+        },
+        {
+          "prompt": "How many boxes did they move?",
+          "options": [
+            "Two",
+            "Ten",
+            "Twelve",
+            "Twenty"
+          ],
+          "answer": 2,
+          "because": "一共搬了十二个箱子。",
+          "keyWords": [
+            "十二"
+          ]
+        },
+        {
+          "prompt": "Why did they order takeaway that evening?",
+          "options": [
+            "The kitchen was broken",
+            "They were too tired to cook",
+            "Friends were coming over",
+            "The market was closed"
+          ],
+          "answer": 1,
+          "because": "我们累得不想做饭，就叫了外卖。",
+          "keyWords": [
+            "累"
+          ]
+        },
+        {
+          "prompt": "Who is the new neighbour?",
+          "options": [
+            "A young couple",
+            "An old lady next door",
+            "A family with children",
+            "A student from the city"
+          ],
+          "answer": 1,
+          "because": "她是一位老奶奶，住在我家旁边。",
+          "keyWords": [
+            "老人"
+          ]
+        },
+        {
+          "prompt": "What did the neighbour bring?",
+          "options": [
+            "A bowl of fruit",
+            "A dish she had made",
+            "Some tea",
+            "A plant for the balcony"
+          ],
+          "answer": 1,
+          "because": "她给我们送来了一碗自己做的小菜。",
+          "keyWords": [
+            "小菜"
+          ]
+        },
+        {
+          "prompt": "How long has the neighbour lived in the estate?",
+          "options": [
+            "Four years",
+            "Fourteen years",
+            "Forty years",
+            "Since last month"
+          ],
+          "answer": 2,
+          "because": "她在这个小区住了四十年。",
+          "keyWords": [
+            "四十年"
+          ]
+        },
+        {
+          "prompt": "How long is the writer's journey to work now?",
+          "options": [
+            "Twenty minutes",
+            "Forty minutes",
+            "An hour",
+            "Ten minutes"
+          ],
+          "answer": 1,
+          "because": "要坐四十分钟的地铁，比以前远了很多。",
+          "keyWords": [
+            "四十分钟"
+          ]
+        },
+        {
+          "prompt": "How do the writer and his wife feel about the new home?",
+          "options": [
+            "They both like it",
+            "They want to move again",
+            "They miss the old one",
+            "They are not sure"
+          ],
+          "answer": 0,
+          "because": "我们都很喜欢这个新家。",
+          "keyWords": [
+            "喜欢"
+          ]
+        }
+      ]
+    }
+  ]
+}

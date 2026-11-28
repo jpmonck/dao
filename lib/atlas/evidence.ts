@@ -18,6 +18,15 @@
  * arrive, this is the state that gets migrated, not rebuilt.
  */
 
+import {
+  READING_FAIL,
+  READING_MIN_CHARS,
+  READING_PASS,
+  READING_POINT,
+  READING_QUESTIONS,
+  readingAllowanceMs,
+  readingSittingTooFast,
+} from "@/lib/reading/passage-shared";
 import type { Milestone } from "./graph";
 import { MILESTONES } from "./milestones";
 import {
@@ -50,6 +59,7 @@ export type EvidenceSource =
   | "character-drill"
   | "vocabulary-drill"
   | "speaking-drill"
+  | "reading-drill"
   | "review"
   | "lesson"
   | "tutor"
@@ -76,6 +86,7 @@ const SOURCES: readonly EvidenceSource[] = [
   "character-drill",
   "vocabulary-drill",
   "speaking-drill",
+  "reading-drill",
   "review",
   "lesson",
   "tutor",
@@ -755,6 +766,88 @@ export function measureMilestones(
         bei.rate,
       )}%). That is closer to guessing than to knowing where the marker and the endpoint go, so the construction is not available yet. Choosing a rendering is not converting a sentence, and the milestone's explain-when-preferred half is shown rather than asked; this records the failure and not a pass.`,
     });
+  }
+
+  // --- reading.sentences: one graded passage, timed, then comprehended ------
+  //
+  // This is the milestone whose own bar is a behaviour the browser can watch:
+  // 300 characters of graded text in four minutes at 90% comprehension. Both
+  // halves are needed. A perfect score with no clock is a different, easier
+  // claim, and a fast read with a near-chance score is not reading at all.
+  //
+  // Only the first sitting on a passage counts. The answers are shown when the
+  // set is submitted, so a second attempt measures recall of the review screen;
+  // the log cannot tell a first sitting from a third except by order, and order
+  // is what is used.
+  const reading = new Map<string, PracticeAttempt[]>();
+  for (const attempt of attempts) {
+    if (attempt.kind !== "reading" || attempt.point !== READING_POINT) continue;
+    if (!attempt.exerciseId) continue;
+    if (typeof attempt.passageChars !== "number" || attempt.passageChars < READING_MIN_CHARS) continue;
+    if (typeof attempt.elapsedMs !== "number") continue;
+    // A sitting that was too fast to be a sitting does not occupy the passage's
+    // one slot: an accidental instant click must not poison the passage for the
+    // real attempt that follows it.
+    if (readingSittingTooFast(attempt.elapsedMs, attempt.passageChars)) continue;
+    const held = reading.get(attempt.exerciseId) ?? [];
+    if (held.length >= READING_QUESTIONS) continue;
+    held.push(attempt);
+    reading.set(attempt.exerciseId, held);
+  }
+
+  const sittings = [...reading.entries()]
+    .filter(([, held]) => held.length >= READING_QUESTIONS)
+    .map(([passageId, held]) => {
+      const total = held.length;
+      const correct = held.filter((attempt) => attempt.correct).length;
+      const first = held[0]!;
+      const characters = first.passageChars ?? 0;
+      return {
+        passageId,
+        correct,
+        total,
+        characters,
+        elapsedMs: first.elapsedMs ?? 0,
+        allowanceMs: readingAllowanceMs(characters),
+        band: first.band,
+        at: first.at,
+      };
+    });
+
+  // A sitting under the plausibility floor is not a pass and not a failure: the
+  // clock says the passage was not read while it was running, so the score is
+  // about the text on screen during the questions.
+  const met = sittings.find(
+    (sitting) =>
+      !readingSittingTooFast(sitting.elapsedMs, sitting.characters) &&
+      sitting.correct / sitting.total >= READING_PASS &&
+      sitting.elapsedMs <= sitting.allowanceMs,
+  );
+  if (met) {
+    records.push({
+      milestoneId: "reading.sentences",
+      status: "passed",
+      at: met.at,
+      source: "reading-drill",
+      measurement: `${met.correct} of ${met.total} comprehension questions right on a ${met.characters}-character band-${met.band} passage, read in ${Math.round(
+        met.elapsedMs / 1000,
+      )}s of the ${Math.round(met.allowanceMs / 1000)}s its length allows (four options give a 25% guess rate, so ${Math.ceil(
+        READING_PASS * met.total,
+      )} of ${met.total} or better is far outside it). The passage stayed on screen, so this is comprehension of what was read, not a memory test; the milestone's own bar is exactly this, and one passage is a sitting rather than proof of the level.`,
+    });
+  } else {
+    const worst = sittings
+      .filter((sitting) => sitting.correct / sitting.total <= READING_FAIL)
+      .sort((a, b) => a.correct / a.total - b.correct / b.total)[0];
+    if (worst) {
+      records.push({
+        milestoneId: "reading.sentences",
+        status: "failed",
+        at: worst.at,
+        source: "reading-drill",
+        measurement: `${worst.correct} of ${worst.total} comprehension questions right on a ${worst.characters}-character band-${worst.band} passage. At four options a quarter of guesses land, and two of ten is inside that noise, so the passage was not followed even at graded length. This is not a verdict on the whole level: five passages exist precisely so one hard text is not the answer, and the record says what was read rather than what could not be.`,
+      });
+    }
   }
 
   return records;

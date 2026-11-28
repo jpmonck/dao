@@ -801,6 +801,148 @@ function beiRun(total: number, right: number): PracticeAttempt[] {
   }));
 }
 
+/**
+ * One sitting on a passage: ten answers, one clock, one passage length.
+ *
+ * `clock` is the reading time recorded on every answer, which is what the
+ * evidence rule reads; per-question timings never exist.
+ */
+function readingRun(options: {
+  correct: number;
+  elapsedMs?: number;
+  characters?: number;
+  passageId?: string;
+  at?: string;
+}): PracticeAttempt[] {
+  const characters = options.characters ?? 312;
+  const elapsedMs = options.elapsedMs ?? 150_000;
+  const passageId = options.passageId ?? "rd-01";
+  return Array.from({ length: 10 }, (_, index) => ({
+    at: options.at ?? "2026-11-28T09:00:00.000Z",
+    kind: "reading" as const,
+    band: 3,
+    correct: index < options.correct,
+    point: "reading.sentences",
+    exerciseId: passageId,
+    passageChars: characters,
+    elapsedMs,
+  }));
+}
+
+const readingEvidence = (log: PracticeAttempt[]) =>
+  measureMilestones(log).filter((entry) => entry.milestoneId === "reading.sentences");
+
+describe("timed reading evidence", () => {
+  it("passes when the passage was read inside the clock and understood", () => {
+    const found = readingEvidence(readingRun({ correct: 9, elapsedMs: 150_000 }))[0];
+    assert.ok(found, "expected reading.sentences evidence");
+    assert.equal(found!.status, "passed");
+    assert.equal(found!.source, "reading-drill");
+    assert.match(found!.measurement, /9 of 10 comprehension questions/);
+    assert.match(found!.measurement, /312-character band-3 passage/);
+    // 312 characters allow 250 seconds; the record has to state both numbers.
+    assert.match(found!.measurement, /150s of the 250s/);
+  });
+
+  it("will not pass the same score outside the clock", () => {
+    // Ninety percent comprehension is half the bar. The other half is speed,
+    // and a slow read is a different claim rather than a smaller one.
+    assert.deepEqual(
+      readingEvidence(readingRun({ correct: 9, elapsedMs: 400_000 })),
+      [],
+      "a 6:40 read of 312 characters is not the milestone",
+    );
+  });
+
+  it("rules it out when the questions were near chance", () => {
+    const found = readingEvidence(readingRun({ correct: 2, elapsedMs: 90_000 }))[0];
+    assert.ok(found, "expected a failure");
+    assert.equal(found!.status, "failed");
+    assert.match(found!.measurement, /2 of 10/);
+    assert.match(found!.measurement, /inside that noise/);
+  });
+
+  it("refuses a score recorded faster than the text can be read", () => {
+    // The passage stays on screen during the questions, so an instant clock plus
+    // ten right is a reading done while answering. It is not a pass, and it is
+    // not a failure either — it is not a sitting.
+    assert.deepEqual(
+      readingEvidence(readingRun({ correct: 10, elapsedMs: 900 })),
+      [],
+      "under a second for 312 characters is not reading",
+    );
+  });
+
+  it("lets a real sitting follow a too-fast one on the same passage", () => {
+    // The fast run cannot stand as evidence, and it must not take the passage's
+    // slot either, or one misclick would retire the passage for good.
+    const log = [
+      ...readingRun({ correct: 10, elapsedMs: 800, at: "2026-11-28T09:00:00.000Z" }),
+      ...readingRun({ correct: 9, elapsedMs: 150_000, at: "2026-11-28T09:20:00.000Z" }),
+    ];
+    const found = readingEvidence(log)[0];
+    assert.ok(found, "expected the real sitting to count");
+    assert.equal(found!.status, "passed");
+    assert.match(found!.measurement, /9 of 10/);
+  });
+
+  it("leaves a fast but shaky read unjudged", () => {
+    // Five of ten is above the 20% fail floor and below the 90% pass bar: real
+    // information, but not a verdict either way.
+    assert.deepEqual(readingEvidence(readingRun({ correct: 5, elapsedMs: 90_000 })), []);
+  });
+
+  it("ignores a passage shorter than the milestone's 300 characters", () => {
+    assert.deepEqual(
+      readingEvidence(readingRun({ correct: 10, elapsedMs: 60_000, characters: 250 })),
+      [],
+      "a 250-character passage is a different, easier test",
+    );
+  });
+
+  it("ignores a sitting with no clock", () => {
+    const noClock = readingRun({ correct: 10 }).map((attempt) => {
+      const { elapsedMs: _drop, ...rest } = attempt;
+      return rest;
+    });
+    assert.deepEqual(readingEvidence(noClock), [], "a score with no clock is half a claim");
+  });
+
+  it("counts only the first sitting on a passage", () => {
+    // The answers are shown after submitting, so a second run measures the
+    // review screen. Ten right, then ten wrong, must not read as a pass.
+    const log = [
+      ...readingRun({ correct: 9, elapsedMs: 150_000, at: "2026-11-28T09:00:00.000Z" }),
+      ...readingRun({ correct: 0, elapsedMs: 60_000, at: "2026-11-28T09:30:00.000Z" }),
+    ];
+    const found = readingEvidence(log)[0];
+    assert.ok(found);
+    assert.equal(found!.status, "passed");
+    assert.match(found!.measurement, /9 of 10/);
+
+    const reversed = [
+      // Above the plausibility floor, so it really is the first sitting.
+      ...readingRun({ correct: 0, elapsedMs: 90_000, at: "2026-11-28T09:00:00.000Z" }),
+      ...readingRun({ correct: 9, elapsedMs: 150_000, at: "2026-11-28T09:30:00.000Z" }),
+    ];
+    const second = readingEvidence(reversed)[0];
+    assert.ok(second);
+    assert.equal(
+      second!.status,
+      "failed",
+      "re-reading after seeing the answers cannot turn a fail into a pass",
+    );
+  });
+
+  it("does not borrow another point's answers", () => {
+    const log = readingRun({ correct: 10 }).map((attempt) => ({
+      ...attempt,
+      point: "reading.longform",
+    }));
+    assert.deepEqual(readingEvidence(log), []);
+  });
+});
+
 describe("把/被 evidence", () => {
   it("never passes grammar.bei on a four-way choice", () => {
     const ids = measureMilestones(beiRun(15, 15)).filter(

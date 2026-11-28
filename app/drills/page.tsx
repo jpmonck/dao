@@ -10,6 +10,7 @@ import { dictationCoverage } from "@/lib/drills/dictation";
 import { decomposeCoverage, readCoverage } from "@/lib/drills/script";
 import { vocabCorpusSize, vocabCoverage } from "@/lib/drills/vocab";
 import { buildMinimalPairIndex, getMinimalPairStats } from "@/lib/drills/minimal-pairs";
+import { readingReadiness } from "@/lib/reading/passages";
 
 export const metadata: Metadata = {
   title: "Drills · Dao",
@@ -36,6 +37,7 @@ export default function DrillsPage() {
   const grammarTotal = grammar.reduce((total, coverage) => total + coverage.usableExamples, 0);
   const listening = BANDS.map((band) => listeningCoverage(band));
   const listeningLines = listening.reduce((total, coverage) => total + coverage.lines, 0);
+  const reading = readingReadiness();
   const dictationLines = BANDS.map((band) => dictationCoverage(band).lines).reduce(
     (total, lines) => total + lines,
     0,
@@ -206,6 +208,26 @@ export default function DrillsPage() {
             className="mt-4 inline-flex items-center gap-1 rounded-lg bg-blue-600 px-3 py-1.5 text-sm font-medium text-white transition-colors hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
           >
             Estimate your vocabulary
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
+        </section>
+
+        <section className="rounded-xl border p-5 dark:border-slate-800">
+          <h2 className="text-base font-semibold">Timed reading</h2>
+          <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
+            A graded passage of at least 300 characters, a clock you stop yourself, then ten
+            questions about it. Speed and comprehension are checked together, because either
+            one alone is easy to claim.
+          </p>
+          <p className="mt-3 text-xs text-gray-500 dark:text-gray-400">
+            {reading.usable.length} {reading.usable.length === 1 ? "passage" : "passages"} clear
+            the 300-character bar; the longest is {reading.longest}.
+          </p>
+          <Link
+            href="/drills/reading"
+            className="mt-4 inline-flex items-center gap-1 rounded-lg bg-blue-600 px-3 py-1.5 text-sm font-medium text-white transition-colors hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+          >
+            Start a timed passage
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </Link>
         </section>
