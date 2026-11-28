@@ -453,3 +453,25 @@ describe("local dates", () => {
     assert.equal(shiftDate("2026-12-31", 1), "2027-01-01");
   });
 });
+
+describe("immersion and the short day", () => {
+  it("includes immersion on a twenty-minute day, after the scene", () => {
+    const composed = composeSession({
+      spine: spineFor({ due: 0, minutes: 25 }),
+      atlas: atlasFor(),
+      minutesAvailable: 25,
+    });
+    const kinds = composed.stages.map((stage) => stage.kind);
+    assert.ok(kinds.includes("immersion"), "a 25-minute day can afford five minutes of input");
+    assert.ok(kinds.indexOf("immersion") > kinds.indexOf("drill"), "input comes after the scene");
+  });
+
+  it("does not tour on a ten-minute day", () => {
+    const composed = composeSession({
+      spine: spineFor({ due: 0, minutes: 10 }),
+      atlas: atlasFor(),
+      minutesAvailable: 10,
+    });
+    assert.ok(!composed.stages.some((stage) => stage.kind === "immersion"));
+  });
+});

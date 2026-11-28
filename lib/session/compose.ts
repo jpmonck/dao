@@ -149,7 +149,9 @@ export function composeSession(input: ComposeSessionInput): ComposedSession {
 
   // 5. Immersion. Last because it is the easiest to do elsewhere and the
   //    easiest to fake; it should not displace retrieval or a lesson.
-  if (input.includeImmersion !== false && remaining >= IMMERSION_MINUTES + MIN_STAGE_MINUTES) {
+  // A short day should deepen the lesson rather than tour; immersion starts
+  // earning its place at twenty minutes.
+  if (input.includeImmersion !== false && budget >= 20 && remaining >= IMMERSION_MINUTES) {
     take(
       stage(
         "immersion",

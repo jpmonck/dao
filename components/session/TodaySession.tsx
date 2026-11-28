@@ -394,6 +394,7 @@ export function TodaySession({ unitsByBand, defaultBand }: TodaySessionProps) {
             streak={streak}
             failed={failed}
             weakTone={weak[0] ? String(weak[0]) : null}
+            tomorrowTitle={compose(budget).stages[0]?.title ?? null}
             onRestart={() => {
               // A finished session stays on screen until the day rolls over;
               // starting again is a deliberate choice, not an accident.
@@ -453,12 +454,15 @@ function EndCard({
   streak,
   failed,
   weakTone,
+  tomorrowTitle,
   onRestart,
 }: {
   session: SessionRecord;
   streak: { days: number; atRisk: boolean; repaired: number };
   failed: string | null;
   weakTone: string | null;
+  /** What tomorrow would open with, composed from the evidence as it stands. */
+  tomorrowTitle: string | null;
   onRestart: () => void;
 }) {
   const progress = progressOf(session);
@@ -476,7 +480,9 @@ function EndCard({
     firstWinTitle: firstDone?.title ?? null,
     failed,
     weakTone,
-    tomorrowTitle: unfinished?.title ?? null,
+    // An unfinished stage is the honest "next move"; when the day is complete,
+    // tomorrow is re-composed from the evidence as it now stands.
+    tomorrowTitle: unfinished?.title ?? tomorrowTitle,
     streakDays: streak.days,
     repaired: streak.repaired,
   });
