@@ -348,6 +348,14 @@ export function dtwDistance(a: number[], b: number[]): number {
  * needs them.
  *
  * Non-finite values are dropped, matching the other contour helpers.
+ *
+ * **Input is semitones, never Hz.** The threshold is a semitone count and the
+ * repair subtracts multiples of twelve *of the same unit*: hand it a Hz contour
+ * and it subtracts 12 Hz from any frame more than 12 Hz from its neighbours,
+ * which is most of them. Measured on a four-second sentence, that flattens a
+ * 13-semitone contour to about 1 while looking like it worked. Call
+ * `toSemitones` first, and use `anchorOctaves` in `speaker-space.ts` for a
+ * whole-clip offset.
  */
 export function stabiliseOctaves(contour: ReadonlyArray<number>, maxStepSemitones = 12): number[] {
   const values = contour.filter((value) => Number.isFinite(value));

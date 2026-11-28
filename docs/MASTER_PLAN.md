@@ -416,6 +416,71 @@ contour to a five-point hand-drawn ideal, in a space where one of the two
 dimensions (level) has been removed. S3b should begin by building the
 speaker-space model and measuring on it, not by adjusting the current scorer.
 
+#### First pass — built and measured 2026-11-28
+
+`lib/pronunciation/speaker-space.ts` implements the representation above: a
+speaker space bootstrapped from a reference (`speakerSpaceFromContours`), the
+Chao mapping, a concatenated expected path per tone sequence, DTW over the whole
+utterance, and `anchorOctaves` for a whole-clip octave offset. Ten tests.
+`pnpm tone:eval:v2` scores it on the same 107 items as v1.
+
+| | v1 (citation / words) | v2 (citation / words) |
+| --- | --- | --- |
+| Agreement | 65.0% / 12.8% | **66.7% / 23.4%** |
+| Word position #1 / #2 | 63.6% / 23.4% | 57.4% / 29.8% |
+
+Word agreement nearly doubles, which is the direction the diagnosis predicted:
+level is real information. It is still a quarter of the way to the gate, and the
+measurement says why. Three findings, in order of size:
+
+1. **Half the committed clips are an octave out.** The same voice renders /ma/
+   at 250 Hz for T1 and 137 Hz for T2 — verified against the harmonic spacing in
+   the spectrum, and reproducible by re-synthesising the same text with the same
+   provider, so it is in the audio rather than in the corpus or the tracker.
+   Anchoring each clip's median by whole octaves (`anchorOctaves`) cuts the
+   within-tone spread of median level from 3.1–3.8 to 2.3–2.8 semitones, and it
+   is what lets v2 edge out v1. It does not make the level trustworthy.
+2. **Within-class register noise is the size of the signal.** After anchoring,
+   the same tone still varies by about one Chao level across clips, and two
+   recordings of the same tone pair differ by up to 5 semitones. A level
+   classifier built on these 107 items is working at a signal-to-noise ratio of
+   about one.
+3. **Final syllables are neutralised.** In an isolated two-syllable word the
+   final T2 does not rise (金额, 天鹅 fall monotonically end to end) and the
+   final T3 falls flat instead of dipping. That is ordinary phrase-final
+   Mandarin, and it means **citation templates cannot be the targets for the
+   last syllable of a word, whatever the representation.** Position two is at
+   29.8% because the target is wrong, not because the contour is.
+
+A real energy-valley aligner was re-measured on the way through: it places
+ordered boundaries on 107/107 clips with a mean valley depth of 0.64, and with
+level-preserving landmarks scored by leave-one-out centroids it lifts word
+agreement to 34% — the best number any variant produced, and still not a gate.
+(That 34% is a different scorer, so it is evidence about alignment, not a v2
+result.) Alignment helps once level is kept, which is the opposite of what it
+did in S3, where centring had already thrown the level away.
+
+**What this changes about the gates.** The 85% word gate is not reachable with
+this audio and these targets, so it must be split before it can be passed:
+
+- **Gate A — realised-tone audio.** Score words synthesised in a carrier where
+  the target word is not phrase-final, or human recordings. Without this, the
+  final syllable is being graded against a target the speaker was never asked to
+  produce.
+- **Gate B — positional targets.** Targets for `final` and `medial` positions,
+  calibrated from Gate A's recordings rather than hand-drawn, with
+  leave-one-out reported so the fit is not laundered into the score.
+- **Gate C — the octave question.** Decide whether the octave split is a
+  property of the TTS (re-synthesise with a different voice and compare) or a
+  bias in the tracker (compare YIN's chosen lag against the spectral harmonic
+  spacing across the whole set). Either way `anchorOctaves` stays; the answer
+  decides whether the tracker needs a fix.
+- Citation ≥85%, false negatives <10%, and the human tier as before.
+
+**Status:** the representation is built, measured, and committed; it is not
+wired into the app and no user-facing score changed. Gate C is a day's work and
+unblocks A; A is a re-synthesis run.
+
 **Exit gates** (all reported by `pnpm tone:eval`, all in CI)
 
 - Alignment: aligned slicing beats even slicing on word agreement. Boundary
