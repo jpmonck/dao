@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { FlashcardsPractice } from './modes/FlashcardsPractice';
 import { CharacterBuilder } from './modes/CharacterBuilder';
@@ -72,20 +73,8 @@ export function PracticeArena() {
       setCurrentMode(customEvent.detail);
     };
 
-    console.log('PracticeArena: Setting up event listeners...');
     window.addEventListener('radical-selected', handleRadicalSelect);
     window.addEventListener('practice-mode-selected', handlePracticeModeSelect);
-    
-    // Test event listener
-    console.log('PracticeArena: Event listeners set up. Testing...');
-    setTimeout(() => {
-      const testEvent = new CustomEvent('radical-selected', { 
-        detail: { id: 'test', radical: '人', meaning: 'person' },
-        bubbles: true 
-      });
-      console.log('PracticeArena: Dispatching test event...');
-      window.dispatchEvent(testEvent);
-    }, 1000);
 
     return () => {
       console.log('PracticeArena: Cleaning up event listeners...');
@@ -237,9 +226,14 @@ export function PracticeArena() {
             <div className="text-4xl">🎯</div>
             <div className="text-lg font-medium">Select a radical to start practicing</div>
             <div className="text-sm">Choose a radical from the sidebar above</div>
-            <div className="text-xs mt-2 p-2 bg-gray-100 dark:bg-gray-800 rounded">
-              Debug: selectedRadical = {selectedRadical ? JSON.stringify(selectedRadical).substring(0, 100) : 'NULL'}
-            </div>
+            {currentMode === 'writing' && (
+              <Link
+                href="/write"
+                className="rounded-lg bg-blue-500 px-4 py-2 text-sm font-medium text-white hover:bg-blue-600"
+              >
+                Or write the HSK handwriting list
+              </Link>
+            )}
           </div>
         )}
       </div>

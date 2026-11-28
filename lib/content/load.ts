@@ -486,6 +486,32 @@ export interface CharacterFilter {
   limit?: number;
 }
 
+/**
+ * The characters the syllabus requires by hand, in course order: band, then the
+ * order of `characters.json`, which is frequency within a band.
+ *
+ * This is the handwriting list (1,200 characters), not every character, and not
+ * the same thing as "characters you have met". The writing session works through
+ * it in this order, so the order matters.
+ */
+export function listWritingCharacters(): Array<{
+  hanzi: string;
+  pinyin: string;
+  band: number;
+  gloss: string;
+}> {
+  const index = loadCharacters().byChar;
+  return load()
+    .characters.filter((character) => character.writing)
+    .map((character) => ({
+      hanzi: character.hanzi,
+      pinyin: character.pinyin,
+      band: character.band,
+      gloss: index.get(character.hanzi)?.gloss ?? "",
+    }))
+    .sort((a, b) => a.band - b.band);
+}
+
 /** Frequency-ordered listing. Characters with no rank sort last. */
 export function listCharacters(filter: CharacterFilter = {}) {
   const { rows } = loadCharacters();

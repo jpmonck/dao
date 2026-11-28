@@ -29,6 +29,10 @@ const CJK_STACK =
 
 interface WritingCanvasProps {
   onAnswer: (isCorrect: boolean) => void;
+  /** The character to write. Takes precedence over `radical`, which is the older form. */
+  character?: string;
+  meaning?: string;
+  pinyin?: string;
   radical?: { radical?: string; meaning?: string; pinyin?: string } | null;
 }
 
@@ -97,7 +101,7 @@ function MaskPreview({ mask, className }: { mask: InkMask; className: string }) 
   return <canvas ref={canvasRef} width={cells} height={cells} className={className} aria-hidden />;
 }
 
-export function WritingCanvas({ onAnswer, radical }: WritingCanvasProps) {
+export function WritingCanvas({ onAnswer, character: glyph, meaning, pinyin, radical }: WritingCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const strokesRef = useRef<Point[][]>([]);
   const drawingRef = useRef(false);
@@ -108,7 +112,9 @@ export function WritingCanvas({ onAnswer, radical }: WritingCanvasProps) {
   const [unscored, setUnscored] = useState<string | null>(null);
   const [referenceVisible, setReferenceVisible] = useState(false);
 
-  const character = radical?.radical ?? '';
+  const character = glyph ?? radical?.radical ?? '';
+  const label = meaning ?? radical?.meaning ?? '';
+  const readAs = pinyin ?? radical?.pinyin ?? '';
 
   const reference = useMemo(() => {
     if (!character || typeof document === 'undefined') return null;
@@ -213,7 +219,7 @@ export function WritingCanvas({ onAnswer, radical }: WritingCanvasProps) {
     if (!referenceVisible) onAnswer(scored.verdict === 'match');
   };
 
-  if (!radical) {
+  if (!character) {
     return (
       <div className="flex h-full items-center justify-center text-gray-500">
         Select a character to practise writing
@@ -227,10 +233,12 @@ export function WritingCanvas({ onAnswer, radical }: WritingCanvasProps) {
     <div className="flex h-full flex-col items-center justify-center space-y-5">
       <div className="text-center">
         <h3 className="mb-1 text-2xl font-bold text-gray-800 dark:text-gray-200">Write the character</h3>
-        <div className="text-sm text-gray-600 dark:text-gray-400">
-          {radical.meaning}
-          {radical.pinyin ? ` · ${radical.pinyin}` : ''}
-        </div>
+        {label && (
+          <div className="text-sm text-gray-600 dark:text-gray-400">
+            {label}
+            {readAs ? ` · ${readAs}` : ''}
+          </div>
+        )}
         <p className="mt-2 text-xs text-gray-500 dark:text-gray-500">
           From memory. The character is checked against its shape, not stroke order.
         </p>

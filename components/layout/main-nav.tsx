@@ -25,6 +25,7 @@ import {
   RefreshCw,
   Users,
   BookType,
+  PenLine,
   Radio,
   Gauge,
   Network,
@@ -75,6 +76,11 @@ const navigationItems = [
     key: "nav.characters",
     href: "/characters",
     icon: BookType,
+  },
+  {
+    key: "nav.write",
+    href: "/write",
+    icon: PenLine,
   },
   {
     key: "nav.immerse",
