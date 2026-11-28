@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { MainNav } from "@/components/layout/main-nav";
 import { GuestPlan } from "@/components/planner/GuestPlan";
+import { ShapeDay } from "@/components/planner/ShapeDay";
 import type { TodayPlanUnit } from "@/components/planner/TodayPlan";
 import { HSK_BANDS, type HskBand } from "@/content/schema";
 import { getUnits } from "@/lib/content/load";
@@ -54,6 +55,28 @@ export default function PlanPage() {
             nextUnitByBand={nextUnitByBand}
             unitsByBand={unitsByBand}
           />
+        </section>
+
+        <section aria-labelledby="shape-heading" className="mt-10">
+          <h2 id="shape-heading" className="text-lg font-semibold">
+            Or commit to a shape
+          </h2>
+          <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+            Minutes today is a mood. A shape is a decision: how much you will do
+            every week, for how long, and what that implies for the calendar. It
+            is the same evidence, scheduled at a different volume. Eight hours a
+            day is available here — it composes four sittings with real breaks,
+            because one eight-hour block does not work.
+          </p>
+          <div className="mt-4 rounded-xl border border-border bg-card p-4">
+            <ShapeDay
+              nextUnit={
+                nextUnitByBand[1]
+                  ? { id: nextUnitByBand[1]!.id, title: nextUnitByBand[1]!.title }
+                  : null
+              }
+            />
+          </div>
         </section>
 
         <section className="mt-8 rounded-xl border border-dashed border-border p-4 text-sm text-muted-foreground">

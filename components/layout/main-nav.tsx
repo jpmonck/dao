@@ -24,6 +24,10 @@ import {
   GraduationCap,
   RefreshCw,
   Users,
+  BookType,
+  Radio,
+  Gauge,
+  Network,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -66,6 +70,26 @@ const navigationItems = [
     key: "nav.learn",
     href: "/learn",
     icon: BookOpen,
+  },
+  {
+    key: "nav.characters",
+    href: "/characters",
+    icon: BookType,
+  },
+  {
+    key: "nav.immerse",
+    href: "/immerse",
+    icon: Radio,
+  },
+  {
+    key: "nav.atlas",
+    href: "/atlas",
+    icon: Network,
+  },
+  {
+    key: "nav.shapes",
+    href: "/shapes",
+    icon: Gauge,
   },
   {
     key: "nav.converse",
