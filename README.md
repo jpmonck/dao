@@ -143,6 +143,8 @@ Mandarin voice when no pre-generated audio is present.
   Thresholds are provisional and have not been calibrated against raters.
 - Placement writes nothing to the account and does not seed review cards; the
   result lives in this browser.
+- Milestone evidence lives in this browser too. Two capabilities are measured
+  from drill accuracy; the rest are self-reported, and the UI says which.
 - Listening and tone drills use the browser's speech synthesis. With no Mandarin
   voice installed, audio drills say so and stay text-only.
 - HSK band names describe the vocabulary and grammar a unit uses. They are not

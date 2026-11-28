@@ -1,0 +1,311 @@
+/**
+ * Milestone evidence.
+ *
+ * The atlas is the product's spine, but a spine that never advances is a
+ * diagram. This is the missing half: what the learner has actually demonstrated,
+ * where it came from, and when.
+ *
+ * Two rules, because this module is where the app could start lying:
+ *
+ * 1. Evidence is either *measured* or *self-reported*, and the record says
+ *    which. A measured record carries the numbers it came from. A self-reported
+ *    record is still evidence — a tutor session you know you passed is real —
+ *    but it never pretends to be a test.
+ * 2. The latest record wins. Passing something and then failing it is a
+ *    regression, not a completed milestone; failing and then passing is a fix.
+ *
+ * Storage is the browser, like every other account-free surface. When accounts
+ * arrive, this is the state that gets migrated, not rebuilt.
+ */
+
+import type { Milestone } from "./graph";
+import { MILESTONES } from "./milestones";
+import type { PracticeAttempt } from "@/lib/drills/local-log";
+
+export const ATLAS_EVIDENCE_KEY = "dao.atlas.evidence.v1";
+const MAX_RECORDS = 500;
+
+export type EvidenceSource =
+  | "tone-drill"
+  | "listening-drill"
+  | "grammar-drill"
+  | "review"
+  | "lesson"
+  | "tutor"
+  | "self";
+
+export type EvidenceStatus = "passed" | "failed";
+
+export interface EvidenceRecord {
+  milestoneId: string;
+  status: EvidenceStatus;
+  /** ISO timestamp. */
+  at: string;
+  source: EvidenceSource;
+  /** What justified it, in the learner's terms. Always present. */
+  measurement: string;
+}
+
+const SOURCES: readonly EvidenceSource[] = [
+  "tone-drill",
+  "listening-drill",
+  "grammar-drill",
+  "review",
+  "lesson",
+  "tutor",
+  "self",
+];
+
+function isSource(value: unknown): value is EvidenceSource {
+  return typeof value === "string" && (SOURCES as readonly string[]).includes(value);
+}
+
+function parseRecord(value: unknown): EvidenceRecord | null {
+  if (typeof value !== "object" || value === null) return null;
+  const record = value as Record<string, unknown>;
+  if (typeof record.milestoneId !== "string" || record.milestoneId.length === 0) return null;
+  if (record.status !== "passed" && record.status !== "failed") return null;
+  if (typeof record.at !== "string" || Number.isNaN(Date.parse(record.at))) return null;
+  if (!isSource(record.source)) return null;
+  if (typeof record.measurement !== "string" || record.measurement.length === 0) return null;
+
+  return {
+    milestoneId: record.milestoneId,
+    status: record.status,
+    at: record.at,
+    source: record.source,
+    measurement: record.measurement.slice(0, 240),
+  };
+}
+
+function storageOf(explicit?: Storage): Storage | null {
+  if (explicit) return explicit;
+  if (typeof window === "undefined") return null;
+  try {
+    return window.localStorage;
+  } catch {
+    return null;
+  }
+}
+
+/** Parse a raw store, dropping anything malformed. Never throws. */
+export function parseEvidence(raw: string | null): EvidenceRecord[] {
+  if (!raw) return [];
+  let value: unknown;
+  try {
+    value = JSON.parse(raw);
+  } catch {
+    return [];
+  }
+  if (!Array.isArray(value)) return [];
+  return value
+    .map(parseRecord)
+    .filter((record): record is EvidenceRecord => record !== null);
+}
+
+export function readEvidence(storage?: Storage): EvidenceRecord[] {
+  const store = storageOf(storage);
+  if (!store) return [];
+  try {
+    return parseEvidence(store.getItem(ATLAS_EVIDENCE_KEY));
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * Append a record. History is kept, capped; resolution happens on read so that
+ * "why did this clear?" stays answerable after the fact.
+ */
+export function recordEvidence(
+  record: Omit<EvidenceRecord, "at"> & { at?: string },
+  storage?: Storage,
+): EvidenceRecord[] {
+  const store = storageOf(storage);
+  const clean = parseRecord({
+    ...record,
+    at: record.at ?? new Date().toISOString(),
+  });
+  if (!store || !clean) return readEvidence(storage);
+  const next = [...readEvidence(storage), clean].slice(-MAX_RECORDS);
+  try {
+    store.setItem(ATLAS_EVIDENCE_KEY, JSON.stringify(next));
+  } catch {
+    // A blocked quota must not break a lesson.
+  }
+  return next;
+}
+
+export function clearEvidence(storage?: Storage): void {
+  const store = storageOf(storage);
+  if (!store) return;
+  try {
+    store.removeItem(ATLAS_EVIDENCE_KEY);
+  } catch {
+    // Ignore.
+  }
+}
+
+/** Latest record per milestone. Ties break towards the later entry. */
+export function resolveEvidence(
+  records: ReadonlyArray<EvidenceRecord>,
+): Map<string, EvidenceRecord> {
+  const latest = new Map<string, EvidenceRecord>();
+  for (const record of records) {
+    const current = latest.get(record.milestoneId);
+    if (!current) {
+      latest.set(record.milestoneId, record);
+      continue;
+    }
+    const incoming = Date.parse(record.at);
+    const existing = Date.parse(current.at);
+    // `>=` so that two records written in the same millisecond still resolve to
+    // the one appended last, which is what "latest" means here.
+    if (incoming >= existing) latest.set(record.milestoneId, record);
+  }
+  return latest;
+}
+
+export interface AtlasStanding {
+  passed: ReadonlySet<string>;
+  /** Milestones whose latest evidence is a failure. These drive repair. */
+  failed: string[];
+  latest: ReadonlyMap<string, EvidenceRecord>;
+  cleared: number;
+  total: number;
+  /** Cleared count per domain, for the progress view. */
+  byDomain: Record<string, { cleared: number; total: number }>;
+}
+
+/**
+ * Reduce raw records to the planner's inputs. Records for unknown milestones are
+ * ignored rather than counted: a renamed milestone must not inflate the score.
+ */
+export function standingOf(
+  records: ReadonlyArray<EvidenceRecord>,
+  milestones: Milestone[] = MILESTONES,
+): AtlasStanding {
+  const latest = resolveEvidence(records);
+  const passed = new Set<string>();
+  const failed: string[] = [];
+  const byDomain: Record<string, { cleared: number; total: number }> = {};
+
+  for (const milestone of milestones) {
+    const row = byDomain[milestone.domain] ?? { cleared: 0, total: 0 };
+    row.total += 1;
+    byDomain[milestone.domain] = row;
+
+    const record = latest.get(milestone.id);
+    if (!record) continue;
+    if (record.status === "passed") {
+      passed.add(milestone.id);
+      row.cleared += 1;
+    } else {
+      failed.push(milestone.id);
+    }
+  }
+
+  return {
+    passed,
+    failed,
+    latest,
+    cleared: passed.size,
+    total: milestones.length,
+    byDomain,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Measured signals
+// ---------------------------------------------------------------------------
+
+/**
+ * A signal is not evidence until it is decisive. Between these bounds, the
+ * learner is still mid-milestone and the honest answer is "not yet".
+ */
+interface Threshold {
+  pass: number;
+  fail: number;
+  minAttempts: number;
+}
+
+const TONE_ISOLATED: Threshold = { pass: 0.8, fail: 0.55, minAttempts: 30 };
+const LISTENING_SLOW: Threshold = { pass: 0.8, fail: 0.55, minAttempts: 20 };
+
+function accuracy(attempts: ReadonlyArray<PracticeAttempt>): {
+  correct: number;
+  total: number;
+  rate: number;
+} {
+  const total = attempts.length;
+  const correct = attempts.filter((attempt) => attempt.correct).length;
+  return { correct, total, rate: total > 0 ? correct / total : 0 };
+}
+
+function percent(rate: number): number {
+  return Math.round(rate * 100);
+}
+
+/**
+ * Milestones the app can measure today, with the caveat stated in the record.
+ *
+ * Only two, deliberately. Tone accuracy is a genuine measurement, but it runs on
+ * one browser voice, so it is a proxy for the multi-talker test the milestone
+ * actually asks for. Listening comprehension over the authored dialogue corpus is
+ * a real measurement of slow, scripted audio.
+ *
+ * Everything else stays manual. Inventing a number for "can hold an argument" or
+ * "can read a novel" would make the graph look alive while teaching the learner
+ * that its verdicts mean nothing.
+ */
+export function measureMilestones(
+  attempts: ReadonlyArray<PracticeAttempt>,
+  now: Date = new Date(),
+): EvidenceRecord[] {
+  const records: EvidenceRecord[] = [];
+  const at = now.toISOString();
+
+  const tone = accuracy(attempts.filter((attempt) => attempt.kind === "tone"));
+  if (tone.total >= TONE_ISOLATED.minAttempts) {
+    if (tone.rate >= TONE_ISOLATED.pass) {
+      records.push({
+        milestoneId: "sound.tones-isolated",
+        status: "passed",
+        at,
+        source: "tone-drill",
+        measurement: `${percent(tone.rate)}% over ${tone.total} tone trials. Single-voice proxy — this does not yet prove the six-talker version.`,
+      });
+    } else if (tone.rate < TONE_ISOLATED.fail) {
+      records.push({
+        milestoneId: "sound.tones-isolated",
+        status: "failed",
+        at,
+        source: "tone-drill",
+        measurement: `${percent(tone.rate)}% over ${tone.total} tone trials. Close to chance, so the contrast is not being heard yet.`,
+      });
+    }
+  }
+
+  const listening = accuracy(attempts.filter((attempt) => attempt.kind === "listening"));
+  if (listening.total >= LISTENING_SLOW.minAttempts) {
+    if (listening.rate >= LISTENING_SLOW.pass) {
+      records.push({
+        milestoneId: "listening.slow",
+        status: "passed",
+        at,
+        source: "listening-drill",
+        measurement: `${percent(listening.rate)}% over ${listening.total} items from the authored dialogue corpus.`,
+      });
+    } else if (listening.rate < LISTENING_SLOW.fail) {
+      records.push({
+        milestoneId: "listening.slow",
+        status: "failed",
+        at,
+        source: "listening-drill",
+        measurement: `${percent(listening.rate)}% over ${listening.total} listening items. Speed is not the problem yet.`,
+      });
+    }
+  }
+
+  return records;
+}

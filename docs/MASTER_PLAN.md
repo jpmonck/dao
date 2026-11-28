@@ -109,6 +109,13 @@ a day of work protects all of it.
 
 **Size:** S. **Depends on:** nothing.
 
+**Shipped 2026-11-28.** The repo is public, so Actions minutes are free. First
+green run: [run 46091768003](https://github.com/jpmonck/dao/actions/runs/46091768003),
+both jobs green. `pnpm verify:ci` is now the single definition of the gate and CI
+calls it, so the two cannot drift. `.githooks/pre-push` runs it on every push;
+`git config core.hooksPath .githooks` was applied, and `pnpm hooks` re-applies it
+on a fresh clone. The three legacy roadmaps are marked superseded.
+
 ---
 
 ### S1 — Close the evidence loop
@@ -133,6 +140,21 @@ dependants, (b) a recorded failure changes tomorrow's plan to the repair path,
 milestones, and (d) evidence survives a reload.
 
 **Size:** M (3–5 days). **Depends on:** S0.
+
+**Shipped 2026-11-28, with one honest gap.** `lib/atlas/evidence.ts` stores
+measured and self-reported records, latest-wins, and `/plan` reads it: each
+milestone block now has *I can do this* / *Not yet*, and a *Not yet* routes
+tomorrow to the cause. `/progress` shows tier position and the available
+frontier. 21 new tests cover parsing, regression-after-pass, unknown ids, quota
+failure, the measured thresholds, and the loop closing (a pass moves the plan on;
+a failure produces a repair).
+
+The gap: only two milestones can be **measured** from existing signals —
+`sound.tones-isolated` (single-voice proxy, labelled as such in the record) and
+`listening.slow`. The other forty are self-reported until the drills or the
+scanner produce a real measurement. That is deliberate: inventing a number for
+"can hold an argument" would make the graph look alive while teaching the learner
+that its verdicts mean nothing.
 
 ---
 
@@ -339,12 +361,23 @@ move earlier if S3 is waiting on recordings.
 
 ## 6. Next seven days
 
-1. Choose the CI option in §2 and get one green run on `main` (S0).
-2. Add the pre-push hook and mark the three old roadmaps superseded (S0).
-3. Build `lib/atlas/evidence.ts` and wire `AtlasDay` to it (S1).
-4. Set a TTS key and run `pnpm audio:generate` (S2 — start the spend decision).
-5. Decide whether the golden set recordings happen internally or with the
-   curriculum lead, then book the session (S3 is the long lead item).
+1. Set a TTS key and run `pnpm audio:generate` for bands 1–3 (S2). This is one
+   day and $0.76, and it is the biggest unmeasured quality gain left.
+2. Add a measured evaluation for a third and fourth milestone. Candidates that
+   already have data: grammar-drill accuracy against `grammar.core`, and review
+   retention (reps ≥ 3) against the lexicon milestones — but only if the evidence
+   text can be met honestly, not by redefining the milestone.
+3. Book the golden-set session for S3. Recordings are the long lead item, and
+   tone scoring should not grow another feature until they exist.
+4. Start S4's skeleton: a `/today` route that sequences the existing review,
+   lesson and tutor surfaces under one resumable session. Do not build new
+   surfaces into it until S2 lands.
+
+## 7. Change log
+
+- **2026-11-28** — S0 shipped (CI green for the first time; shared gate).
+  S1 shipped (`lib/atlas/evidence.ts`; milestones can clear, failures repair).
+  Master plan rewritten from an audit; three legacy roadmaps superseded.
 
 ---
 

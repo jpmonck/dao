@@ -1,0 +1,300 @@
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+
+import type { PracticeAttempt } from "@/lib/drills/local-log";
+import { MILESTONES } from "./milestones";
+import { composeAtlasPlan } from "@/lib/planner/atlas-plan";
+import {
+  ATLAS_EVIDENCE_KEY,
+  clearEvidence,
+  measureMilestones,
+  parseEvidence,
+  readEvidence,
+  recordEvidence,
+  resolveEvidence,
+  standingOf,
+  type EvidenceRecord,
+} from "./evidence";
+
+/** Minimal in-memory Storage, including the failure modes a browser has. */
+class MemoryStorage implements Storage {
+  private map = new Map<string, string>();
+  failWrites = false;
+
+  get length(): number {
+    return this.map.size;
+  }
+
+  clear(): void {
+    this.map.clear();
+  }
+
+  getItem(key: string): string | null {
+    return this.map.get(key) ?? null;
+  }
+
+  key(index: number): string | null {
+    return [...this.map.keys()][index] ?? null;
+  }
+
+  removeItem(key: string): void {
+    this.map.delete(key);
+  }
+
+  setItem(key: string, value: string): void {
+    if (this.failWrites) throw new Error("quota exceeded");
+    this.map.set(key, value);
+  }
+}
+
+function attempt(kind: PracticeAttempt["kind"], correct: boolean, at = "2026-11-28T09:00:00.000Z"): PracticeAttempt {
+  return { kind, correct, band: 2, at };
+}
+
+function toneRun(total: number, correct: number): PracticeAttempt[] {
+  return Array.from({ length: total }, (_, index) => attempt("tone", index < correct));
+}
+
+const T0 = "2026-11-28T09:00:00.000Z";
+const T1 = "2026-11-28T10:00:00.000Z";
+
+function record(
+  milestoneId: string,
+  status: "passed" | "failed",
+  at = T0,
+): EvidenceRecord {
+  return {
+    milestoneId,
+    status,
+    at,
+    source: "self",
+    measurement: status === "passed" ? "Did it in a tutor session." : "Could not do it.",
+  };
+}
+
+describe("parsing", () => {
+  it("drops malformed records instead of throwing", () => {
+    const raw = JSON.stringify([
+      record("sound.tones-isolated", "passed"),
+      { milestoneId: "x" },
+      { ...record("y", "passed"), status: "maybe" },
+      { ...record("z", "passed"), source: "vibes" },
+      { ...record("w", "passed"), at: "not a date" },
+      null,
+      "nope",
+    ]);
+    const parsed = parseEvidence(raw);
+    assert.equal(parsed.length, 1);
+    assert.equal(parsed[0].milestoneId, "sound.tones-isolated");
+  });
+
+  it("survives corrupt and non-array payloads", () => {
+    assert.deepEqual(parseEvidence("{not json"), []);
+    assert.deepEqual(parseEvidence('{"a":1}'), []);
+    assert.deepEqual(parseEvidence(null), []);
+  });
+
+  it("truncates an absurd measurement rather than storing a novel", () => {
+    const parsed = parseEvidence(
+      JSON.stringify([record("sound.tones-isolated", "passed")].map((entry) => ({
+        ...entry,
+        measurement: "x".repeat(1000),
+      }))),
+    );
+    assert.equal(parsed[0].measurement.length, 240);
+  });
+});
+
+describe("storage", () => {
+  it("round-trips and refuses to lose a drill to a full disk", () => {
+    const storage = new MemoryStorage();
+    recordEvidence(record("sound.tones-isolated", "passed"), storage);
+    assert.equal(readEvidence(storage).length, 1);
+
+    storage.failWrites = true;
+    assert.doesNotThrow(() => recordEvidence(record("lexicon.500", "passed"), storage));
+    assert.equal(readEvidence(storage).length, 1, "failed write must not corrupt the store");
+  });
+
+  it("clears cleanly", () => {
+    const storage = new MemoryStorage();
+    recordEvidence(record("sound.tones-isolated", "passed"), storage);
+    clearEvidence(storage);
+    assert.deepEqual(readEvidence(storage), []);
+    assert.equal(storage.getItem(ATLAS_EVIDENCE_KEY), null);
+  });
+
+  it("caps history without losing the newest record", () => {
+    const storage = new MemoryStorage();
+    for (let index = 0; index < 520; index += 1) {
+      recordEvidence(
+        { ...record("sound.tones-isolated", "passed"), at: new Date(Date.UTC(2026, 0, 1, 0, 0, index)).toISOString() },
+        storage,
+      );
+    }
+    const stored = readEvidence(storage);
+    assert.equal(stored.length, 500);
+    const last = stored[stored.length - 1];
+    assert.equal(last.at, new Date(Date.UTC(2026, 0, 1, 0, 8, 39)).toISOString());
+  });
+});
+
+describe("resolution", () => {
+  it("lets a later failure undo a pass", () => {
+    const latest = resolveEvidence([
+      record("sound.tones-isolated", "passed", T0),
+      record("sound.tones-isolated", "failed", T1),
+    ]);
+    assert.equal(latest.get("sound.tones-isolated")?.status, "failed");
+  });
+
+  it("lets a later pass end a repair", () => {
+    const latest = resolveEvidence([
+      record("sound.tones-isolated", "failed", T0),
+      record("sound.tones-isolated", "passed", T1),
+    ]);
+    assert.equal(latest.get("sound.tones-isolated")?.status, "passed");
+  });
+
+  it("breaks ties towards the record appended last", () => {
+    const latest = resolveEvidence([
+      record("sound.tones-isolated", "passed", T0),
+      record("sound.tones-isolated", "failed", T0),
+    ]);
+    assert.equal(latest.get("sound.tones-isolated")?.status, "failed");
+  });
+
+  it("ignores milestones that do not exist", () => {
+    const standing = standingOf([
+      record("sound.tones-isolated", "passed"),
+      record("sound.invented", "passed"),
+    ]);
+    assert.equal(standing.cleared, 1);
+    assert.equal(standing.total, MILESTONES.length);
+    assert.ok(!standing.passed.has("sound.invented"));
+  });
+
+  it("counts per domain consistently with the total", () => {
+    const standing = standingOf([
+      record("sound.tones-isolated", "passed"),
+      record("script.char-100", "passed"),
+      record("lexicon.500", "failed"),
+    ]);
+    const summed = Object.values(standing.byDomain).reduce((sum, row) => sum + row.cleared, 0);
+    assert.equal(summed, standing.cleared);
+    assert.equal(standing.cleared, 2);
+    assert.deepEqual(standing.failed, ["lexicon.500"]);
+    assert.equal(standing.byDomain.sound.cleared, 1);
+    assert.equal(standing.byDomain.sound.total, 4);
+  });
+});
+
+describe("measured signals", () => {
+  it("says nothing before there is enough evidence", () => {
+    assert.deepEqual(measureMilestones(toneRun(29, 29)), []);
+  });
+
+  it("passes tone perception at the stated threshold", () => {
+    const records = measureMilestones(toneRun(40, 33));
+    assert.equal(records.length, 1);
+    assert.equal(records[0].milestoneId, "sound.tones-isolated");
+    assert.equal(records[0].status, "passed");
+    assert.match(records[0].measurement, /83%/);
+    assert.match(records[0].measurement, /single-voice proxy/i);
+  });
+
+  it("fails it only when the signal is decisively bad", () => {
+    const nearMiss = measureMilestones(toneRun(40, 26));
+    assert.deepEqual(nearMiss, [], "a near miss is not a failure");
+
+    const bad = measureMilestones(toneRun(40, 18));
+    assert.equal(bad[0]?.status, "failed");
+    assert.match(bad[0].measurement, /chance/);
+  });
+
+  it("measures slow listening separately from tone", () => {
+    const records = measureMilestones([
+      ...toneRun(30, 30),
+      ...Array.from({ length: 20 }, (_, index) => attempt("listening", index < 17)),
+    ]);
+    const listening = records.find((entry) => entry.milestoneId === "listening.slow");
+    assert.ok(listening);
+    assert.equal(listening!.status, "passed");
+    assert.equal(listening!.source, "listening-drill");
+  });
+
+  it("does not invent evidence for milestones it cannot test", () => {
+    const records = measureMilestones(toneRun(200, 200));
+    for (const entry of records) {
+      assert.ok(
+        ["sound.tones-isolated", "listening.slow"].includes(entry.milestoneId),
+        `${entry.milestoneId} is not measured by this app yet`,
+      );
+    }
+  });
+
+  it("is deterministic for a given log", () => {
+    const log = toneRun(40, 33);
+    assert.deepEqual(measureMilestones(log, new Date(T1)), measureMilestones(log, new Date(T1)));
+  });
+});
+
+describe("the loop closes", () => {
+  const GOALS = ["lexicon.4000", "reading.news", "listening.news", "speaking.monologue"];
+
+  function planFor(records: EvidenceRecord[], minutes = 45) {
+    const standing = standingOf(records);
+    return {
+      standing,
+      plan: composeAtlasPlan({
+        passed: standing.passed,
+        failed: standing.failed,
+        goals: GOALS,
+        minutesAvailable: minutes,
+        dueCount: 0,
+        now: new Date(T1),
+      }),
+    };
+  }
+
+  it("starts a fresh learner on tone perception", () => {
+    const { plan } = planFor([]);
+    const primary = plan.blocks.find((block) => block.slot === "primary");
+    assert.equal(primary?.milestoneId, "sound.tones-isolated");
+  });
+
+  it("clears it and moves the plan on", () => {
+    const before = planFor([]).plan;
+    const after = planFor([record("sound.tones-isolated", "passed")]).plan;
+    assert.notEqual(
+      after.blocks.find((block) => block.slot === "primary")?.milestoneId,
+      before.blocks.find((block) => block.slot === "primary")?.milestoneId,
+    );
+    assert.ok(
+      after.frontier.some((entry) => entry.id === "sound.tones-talkers"),
+      "the next sound milestone should be available once its prerequisite clears",
+    );
+  });
+
+  it("turns a recorded failure into a repair, not a repeat", () => {
+    const { standing, plan } = planFor([record("listening.slow", "failed")]);
+    assert.deepEqual(standing.failed, ["listening.slow"]);
+    const repair = plan.blocks.find((block) => block.kind === "repair");
+    assert.ok(repair, "a failure must produce a repair block");
+    assert.notEqual(repair!.milestoneId, "listening.slow");
+    // The diagnosed cause is talker variability, which needs isolated tones, so
+    // with nothing passed the repair starts one step earlier and says so.
+    assert.equal(repair!.milestoneId, "sound.tones-isolated");
+    assert.match(repair!.reason, /way back runs through/);
+  });
+
+  it("caps a pass so the milestone cannot be scheduled twice", () => {
+    const { plan } = planFor([
+      record("sound.tones-isolated", "passed"),
+      record("sound.tones-talkers", "passed"),
+    ]);
+    const scheduled = plan.blocks.map((block) => block.milestoneId);
+    assert.ok(!scheduled.includes("sound.tones-isolated"));
+    assert.ok(!scheduled.includes("sound.tones-talkers"));
+  });
+});

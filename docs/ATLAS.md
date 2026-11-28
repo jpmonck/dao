@@ -133,6 +133,22 @@ Three rules the implementation enforces, each with a test:
    milestone in evidence, hearing outranks everything. The preference switches
    off once one is cleared, so it is a floor and not a permanent bias.
 
+### Evidence
+
+`lib/atlas/evidence.ts` is what lets a milestone clear. Records say whether the
+evidence was **measured** or **self-reported**, and the latest record wins: a
+pass followed by a failure is a regression, not a completed milestone. Four areas
+of the planner follow from that — passed milestones leave the remaining path,
+failed ones drive the repair block, dependants unlock only when their
+prerequisites are passed, and `/progress` reports tier position.
+
+Only two milestones are measured today: isolated tone perception (from the tone
+drill, explicitly a single-voice proxy) and slow listening comprehension (from
+the listening drill over the authored corpus). A near miss writes nothing; a
+threshold is not evidence until it is decisive. Everything else is the learner's
+own report, labelled as such in the UI, because a fabricated number would make
+the graph look alive while making its verdicts worthless.
+
 ## 6. What is modelled vs measured
 
 Stated plainly, because a curriculum that hides its uncertainty is a sales pitch:

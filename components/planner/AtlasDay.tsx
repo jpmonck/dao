@@ -3,9 +3,19 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 
+import {
+  measureMilestones,
+  readEvidence,
+  recordEvidence,
+  resolveEvidence,
+  standingOf,
+  type EvidenceRecord,
+  type EvidenceStatus,
+} from "@/lib/atlas/evidence";
 import { DOMAIN_LABEL } from "@/lib/atlas/graph";
 import { MILESTONES } from "@/lib/atlas/milestones";
 import { TRAILS } from "@/lib/atlas/trails";
+import { readPracticeLog } from "@/lib/drills/local-log";
 import { composeAtlasPlan } from "@/lib/planner/atlas-plan";
 import { dueLocalReviewCards, readLocalReviewCards } from "@/lib/review/local";
 
@@ -29,35 +39,87 @@ const BUDGETS = [10, 25, 45, 60, 90, 120] as const;
  * The atlas plan, account-free.
  *
  * Evidence comes from this browser, the goal comes from the trail the learner
- * picks, and the shape of the day is composed by `composeAtlasPlan`. The one
- * thing this component adds is honesty about which links are provisional.
+ * picks, and the shape of the day is composed by `composeAtlasPlan`. What this
+ * component adds is the half the graph was missing: a way for a milestone to
+ * clear, and an honest label on where that judgement came from.
  */
 export function AtlasDay() {
   const [trailId, setTrailId] = useState<string>("hsk6");
   const [minutes, setMinutes] = useState<number>(25);
   const [dueCount, setDueCount] = useState(0);
-  const [failed, setFailed] = useState<string[]>([]);
+  const [records, setRecords] = useState<EvidenceRecord[]>([]);
+  const [note, setNote] = useState<string | null>(null);
 
   useEffect(() => {
     setDueCount(dueLocalReviewCards(readLocalReviewCards()).length);
+    setRecords(readEvidence());
   }, []);
 
+  const standing = useMemo(() => standingOf(records), [records]);
   const trail = TRAILS.find((entry) => entry.id === trailId) ?? TRAILS[1];
 
   const plan = useMemo(
     () =>
       composeAtlasPlan({
-        passed: new Set<string>(),
+        passed: standing.passed,
         goals: trail.goals,
         minutesAvailable: minutes,
         dueCount,
-        failed,
+        failed: standing.failed,
       }),
-    [trail, minutes, dueCount, failed],
+    [standing, trail, minutes, dueCount],
   );
 
   const nextUp = plan.frontier.slice(0, 4);
   const approximateBlocks = plan.blocks.filter((block) => block.approximate);
+
+  function mark(milestoneId: string, status: EvidenceStatus) {
+    const title = MILESTONES.find((entry) => entry.id === milestoneId)?.title ?? milestoneId;
+    setRecords(
+      recordEvidence({
+        milestoneId,
+        status,
+        source: "self",
+        measurement:
+          status === "passed"
+            ? "Marked by the learner after doing it in today's session."
+            : "The learner reported this was not doable yet.",
+      }),
+    );
+    setNote(
+      status === "passed"
+        ? `Cleared: ${title}. Tomorrow unlocks whatever depended on it.`
+        : `Not yet: ${title}. Tomorrow's plan goes to its cause rather than repeating it.`,
+    );
+  }
+
+  /**
+   * Pull evidence the drills already measured. Only changes are written, so
+   * opening the page repeatedly does not fill the log with duplicates.
+   */
+  function checkDrills() {
+    const proposals = measureMilestones(readPracticeLog());
+    if (proposals.length === 0) {
+      setNote("No drill has reached a decisive threshold yet. Keep going; this is not a verdict.");
+      return;
+    }
+
+    const latest = resolveEvidence(records);
+    const changed = proposals.filter((entry) => latest.get(entry.milestoneId)?.status !== entry.status);
+    if (changed.length === 0) {
+      setNote("Drill evidence already matches what the plan knows. Nothing new.");
+      return;
+    }
+
+    let next = records;
+    for (const entry of changed) next = recordEvidence(entry);
+    setRecords(next);
+    setNote(
+      changed
+        .map((entry) => `${entry.status === "passed" ? "Cleared" : "Flagged"}: ${entry.measurement}`)
+        .join(" "),
+    );
+  }
 
   return (
     <div>
@@ -114,11 +176,23 @@ export function AtlasDay() {
       <p className="mt-4 rounded-md border border-border bg-muted/40 px-3 py-2 text-sm leading-relaxed">
         <span className="font-medium">{plan.summary}</span>
         <span className="block text-muted-foreground">{trail.goal}</span>
+        <span className="mt-1 block text-xs text-muted-foreground">
+          {standing.cleared} of {standing.total} capabilities cleared in this browser.
+          {standing.failed.length > 0
+            ? ` ${standing.failed.length} open failure${standing.failed.length === 1 ? "" : "s"} driving repair.`
+            : ""}
+        </span>
       </p>
 
       {plan.warning ? (
         <p className="mt-2 rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-sm leading-relaxed text-amber-800 dark:text-amber-300">
           {plan.warning}
+        </p>
+      ) : null}
+
+      {note ? (
+        <p className="mt-2 rounded-md border border-border bg-card px-3 py-2 text-xs leading-relaxed text-muted-foreground">
+          {note}
         </p>
       ) : null}
 
@@ -160,6 +234,26 @@ export function AtlasDay() {
                 {block.evidence}
               </p>
             ) : null}
+
+            {block.milestoneId ? (
+              <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
+                <button
+                  type="button"
+                  onClick={() => mark(block.milestoneId!, "passed")}
+                  className="rounded-full border border-emerald-600/60 px-2.5 py-1 font-medium hover:bg-emerald-600 hover:text-white"
+                >
+                  I can do this
+                </button>
+                <button
+                  type="button"
+                  onClick={() => mark(block.milestoneId!, "failed")}
+                  className="rounded-full border border-amber-600/60 px-2.5 py-1 font-medium hover:bg-amber-600 hover:text-white"
+                >
+                  Not yet
+                </button>
+                <span className="text-muted-foreground">self-reported</span>
+              </div>
+            ) : null}
           </li>
         ))}
       </ol>
@@ -171,9 +265,23 @@ export function AtlasDay() {
         </p>
       ) : null}
 
+      <div className="mt-4 flex flex-wrap items-center gap-3">
+        <button
+          type="button"
+          onClick={checkDrills}
+          className="rounded-md border border-border px-3 py-1.5 text-sm font-medium hover:bg-secondary"
+        >
+          Check drills for measured evidence
+        </button>
+        <span className="text-xs leading-relaxed text-muted-foreground">
+          Reads tone and listening accuracy from this browser. Only decisive results
+          count; a near miss is not a failure.
+        </span>
+      </div>
+
       <details className="mt-4 rounded-md border border-border bg-card p-3">
         <summary className="cursor-pointer text-sm font-medium">
-          Tell the planner something just failed
+          Blocked on something that failed elsewhere
         </summary>
         <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
           A failure is evidence, and the planner answers it with the cause rather
@@ -183,19 +291,13 @@ export function AtlasDay() {
           {MILESTONES.filter((milestone) => milestone.remediate.length > 0)
             .slice(0, 12)
             .map((milestone) => {
-              const active = failed.includes(milestone.id);
+              const active = standing.failed.includes(milestone.id);
               return (
                 <button
                   key={milestone.id}
                   type="button"
                   aria-pressed={active}
-                  onClick={() =>
-                    setFailed((current) =>
-                      current.includes(milestone.id)
-                        ? current.filter((id) => id !== milestone.id)
-                        : [...current, milestone.id],
-                    )
-                  }
+                  onClick={() => mark(milestone.id, active ? "passed" : "failed")}
                   className={
                     active
                       ? "rounded-full border border-amber-600 bg-amber-600 px-2.5 py-1 text-xs font-medium text-white"
@@ -207,15 +309,6 @@ export function AtlasDay() {
               );
             })}
         </div>
-        {failed.length > 0 ? (
-          <button
-            type="button"
-            onClick={() => setFailed([])}
-            className="mt-2 text-xs font-medium text-primary underline underline-offset-4"
-          >
-            Clear
-          </button>
-        ) : null}
       </details>
 
       {nextUp.length > 0 ? (

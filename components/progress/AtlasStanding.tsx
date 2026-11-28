@@ -1,0 +1,118 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useMemo, useState } from "react";
+
+import { standingOf, readEvidence, type EvidenceRecord } from "@/lib/atlas/evidence";
+import { DOMAIN_LABEL, TIER_DEFINITIONS, type Tier } from "@/lib/atlas/graph";
+import { MILESTONES } from "@/lib/atlas/milestones";
+import { frontierOf } from "@/lib/planner/atlas-plan";
+
+/**
+ * Where the learner actually is on the graph.
+ *
+ * Deliberately not a percentage of the course. The atlas is not a course: it is
+ * 42 capabilities with dependencies, and "3 of 42" with five tier bars is the
+ * honest version of progress. The frontier — what is available *now* — is more
+ * useful than the total, so it gets the space.
+ */
+export function AtlasStanding() {
+  const [records, setRecords] = useState<EvidenceRecord[] | null>(null);
+
+  useEffect(() => {
+    setRecords(readEvidence());
+  }, []);
+
+  const standing = useMemo(() => standingOf(records ?? []), [records]);
+
+  const frontier = useMemo(() => {
+    const outstanding = new Set(
+      MILESTONES.filter((milestone) => !standing.passed.has(milestone.id)).map(
+        (milestone) => milestone.id,
+      ),
+    );
+    return frontierOf(MILESTONES, outstanding, standing.passed)
+      .sort((left, right) => left.tier - right.tier)
+      .slice(0, 3);
+  }, [standing]);
+
+  const tiers = useMemo(
+    () =>
+      TIER_DEFINITIONS.map((definition) => {
+        const items = MILESTONES.filter((milestone) => milestone.tier === definition.tier);
+        const cleared = items.filter((milestone) => standing.passed.has(milestone.id)).length;
+        return { ...definition, total: items.length, cleared };
+      }),
+    [standing],
+  );
+
+  return (
+    <section aria-labelledby="atlas-heading" className="mt-6 rounded-xl border border-border p-5">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 id="atlas-heading" className="text-base font-semibold">
+          Curriculum position
+        </h2>
+        <Link href="/atlas" className="text-sm font-medium text-primary underline underline-offset-4">
+          Open the graph
+        </Link>
+      </div>
+
+      <p className="mt-1 text-sm text-muted-foreground">
+        {standing.cleared} of {standing.total} capabilities cleared in this browser.
+        {standing.failed.length > 0
+          ? ` ${standing.failed.length} open failure${standing.failed.length === 1 ? "" : "s"} — tomorrow's plan goes to their cause.`
+          : " Nothing is marked failed."}
+      </p>
+
+      <div className="mt-4 space-y-2">
+        {tiers.map((tier) => (
+          <div key={tier.tier} className="flex items-center gap-3">
+            <span className="w-28 shrink-0 text-xs font-medium">
+              T{tier.tier} · {tier.name}
+            </span>
+            <div
+              className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-secondary"
+              role="img"
+              aria-label={`${tier.cleared} of ${tier.total} tier ${tier.tier} capabilities`}
+            >
+              <div
+                className="h-full rounded-full bg-primary"
+                style={{
+                  width: `${tier.total > 0 ? Math.round((tier.cleared / tier.total) * 100) : 0}%`,
+                }}
+              />
+            </div>
+            <span className="w-10 shrink-0 text-right text-xs tabular-nums text-muted-foreground">
+              {tier.cleared}/{tier.total}
+            </span>
+          </div>
+        ))}
+      </div>
+
+      {frontier.length > 0 ? (
+        <div className="mt-4">
+          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+            Available now
+          </p>
+          <ul className="mt-1.5 space-y-1">
+            {frontier.map((milestone) => (
+              <li key={milestone.id} className="text-sm">
+                <span className="font-medium">{milestone.title}</span>{" "}
+                <span className="text-xs text-muted-foreground">
+                  {DOMAIN_LABEL[milestone.domain]} · tier {milestone.tier as Tier}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+
+      <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+        A capability clears when the evidence for it exists — a measured drill result
+        where the app can measure one, otherwise your own report from a session. The
+        plan on <Link href="/plan" className="underline underline-offset-4">Today</Link> reads
+        this, so clearing something changes tomorrow.
+      </p>
+    </section>
+  );
+}

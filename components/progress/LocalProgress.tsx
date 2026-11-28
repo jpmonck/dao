@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 
 import { MainNav } from "@/components/layout/main-nav";
+import { AtlasStanding } from "@/components/progress/AtlasStanding";
 import {
   clearPracticeLog,
   readPracticeLog,
@@ -170,6 +171,8 @@ export function LocalProgress() {
               : `${completedUnits.length} ${completedUnits.length === 1 ? "unit" : "units"} marked complete in this browser. The daily plan skips them.`}
           </p>
         </section>
+
+        <AtlasStanding />
 
         <section aria-labelledby="review-heading" className="mt-6 rounded-xl border border-border p-5">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
