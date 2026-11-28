@@ -7,6 +7,8 @@ import type { PlanBlock, SessionPlan } from "@/lib/planner/compose";
 const KIND_LABEL: Record<PlanBlock["kind"], string> = {
   review: "Review",
   lesson: "Lesson",
+  reading: "Reading",
+  dictation: "Dictation",
   drill: "Drill",
   tutor: "Speaking",
   break: "Break",

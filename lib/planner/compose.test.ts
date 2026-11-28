@@ -114,6 +114,40 @@ test("the plan is deterministic for identical input", () => {
   assert.deepEqual(composePlan(input), composePlan(input));
 });
 
+test("reading is added once the learner has finished a unit, and never before", () => {
+  const fresh = composePlan(base({ minutesAvailable: 60, completedUnitCount: 0 }));
+  assert.equal(fresh.blocks.some((b) => b.kind === "reading"), false);
+
+  const reader = composePlan(base({ minutesAvailable: 60, completedUnitCount: 4 }));
+  const reading = reader.blocks.find((b) => b.kind === "reading");
+  assert.ok(reading, "a learner with four units done should get reading");
+  assert.match(reading.href ?? "", /^\/read\?band=/);
+  assert.match(reading.reason, /95%/);
+});
+
+test("dictation is added as a short output block with a working link", () => {
+  const plan = composePlan(base({ minutesAvailable: 60, completedUnitCount: 2 }));
+  const dictation = plan.blocks.find((b) => b.kind === "dictation");
+  assert.ok(dictation, "expected a dictation block");
+  assert.match(dictation.href ?? "", /^\/drills\/dictation\?band=/);
+  assert.ok(dictation.minutes <= 6, `dictation took ${dictation.minutes} minutes`);
+  assert.match(dictation.reason, /listening problem apart from a spelling problem/);
+});
+
+test("reading comes before dictation and both come before the tutor", () => {
+  const plan = composePlan(base({ minutesAvailable: 120, completedUnitCount: 5 }));
+  const order = plan.blocks.map((b) => b.kind).filter((kind) =>
+    ["reading", "dictation", "tutor"].includes(kind),
+  );
+  assert.deepEqual(order, ["reading", "dictation", "tutor"]);
+});
+
+test("a tight budget spends itself on the lesson rather than adding four skills", () => {
+  const plan = composePlan(base({ minutesAvailable: 12, completedUnitCount: 5 }));
+  assert.ok(plan.totalMinutes <= 12 + 10);
+  assert.equal(plan.blocks.some((b) => b.kind === "reading" && b.minutes < 3), false);
+});
+
 test("every block has a reason and a non-zero duration", () => {
   const plan = composePlan(base({ dueCount: 25, minutesAvailable: 60, weakTones: [3] }));
   for (const block of plan.blocks) {

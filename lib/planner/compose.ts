@@ -18,7 +18,14 @@
 
 import type { HskBand } from "@/content/schema";
 
-export type PlanBlockKind = "review" | "lesson" | "drill" | "tutor" | "break";
+export type PlanBlockKind =
+  | "review"
+  | "lesson"
+  | "reading"
+  | "dictation"
+  | "drill"
+  | "tutor"
+  | "break";
 
 export interface PlanBlock {
   id: string;
@@ -148,7 +155,41 @@ export function composePlan(input: PlanInput): SessionPlan {
     remaining -= minutes;
   }
 
-  // --- 3. Weakness repair --------------------------------------------------
+  // --- 3. Reading ----------------------------------------------------------
+  // Only after a unit has been completed: reading a graded text before any
+  // characters have been taught is decoding practice dressed up as input.
+  if (input.completedUnitCount && input.completedUnitCount > 0 && remaining >= MIN_USEFUL_BLOCK) {
+    const minutes = roundMinutes(Math.min(10, remaining));
+    blocks.push({
+      id: "reading",
+      kind: "reading",
+      title: "Read something at your level",
+      reason:
+        "Reading text you already know 95% of is where vocabulary turns into speed. Picking the wrong level is why most reading practice fails, so the queue is measured, not rated.",
+      minutes,
+      href: `/read?band=${input.band}`,
+      required: false,
+    });
+    remaining -= minutes;
+  }
+
+  // --- 4. Dictation --------------------------------------------------------
+  if (input.completedUnitCount && input.completedUnitCount > 0 && remaining >= MIN_USEFUL_BLOCK) {
+    const minutes = roundMinutes(Math.min(6, remaining));
+    blocks.push({
+      id: "dictation",
+      kind: "dictation",
+      title: "Dictation: three lines",
+      reason:
+        "Hearing a line and writing it is the only exercise that tells a listening problem apart from a spelling problem. Three lines is enough; it is dense.",
+      minutes,
+      href: `/drills/dictation?band=${input.band}`,
+      required: false,
+    });
+    remaining -= minutes;
+  }
+
+  // --- 5. Weakness repair --------------------------------------------------
   const weakTone = input.weakTones?.[0];
   if (weakTone !== undefined && remaining >= MIN_USEFUL_BLOCK) {
     const minutes = roundMinutes(Math.min(6, remaining));
@@ -164,7 +205,7 @@ export function composePlan(input: PlanInput): SessionPlan {
     remaining -= minutes;
   }
 
-  // --- 4. Speaking ---------------------------------------------------------
+  // --- 6. Speaking ---------------------------------------------------------
   if (remaining >= 8 && blocks.length > 0) {
     const minutes = roundMinutes(Math.min(10, remaining));
     blocks.push({
@@ -229,9 +270,11 @@ export function sortByPriority(blocks: PlanBlock[]): PlanBlock[] {
   const rank: Record<PlanBlockKind, number> = {
     review: 0,
     lesson: 1,
-    drill: 2,
-    tutor: 3,
-    break: 4,
+    reading: 2,
+    dictation: 3,
+    drill: 4,
+    tutor: 5,
+    break: 6,
   };
   return [...blocks].sort((a, b) => rank[a.kind] - rank[b.kind]);
 }

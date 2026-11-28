@@ -57,6 +57,8 @@ const BUDGETS = [10, 25, 45] as const;
 const KIND_LABEL: Record<string, string> = {
   review: "Retrieval",
   lesson: "Lesson",
+  reading: "Reading",
+  dictation: "Dictation",
   drill: "Practice",
   tutor: "Speaking",
   immersion: "Input",
