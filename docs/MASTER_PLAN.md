@@ -295,7 +295,33 @@ would have meant two copies of the keyboard order, the saved-count read-back and
 the failure badges drifting apart — and the next transformation drill (着/了,
 degree complements) then costs a bank rather than a component.
 
-The other twenty-five milestones are self-reported until a purpose-built check
+**Extended 2026-11-29: `script.char-1800`, the first script measurement that can
+pass.** The milestone asks for an unseen 150-character news item read at 95%
+character recognition with 80% of compounds glossed. `/drills/news` asks twenty
+character questions and ten compound questions sampled from the item the reader
+has just read.
+
+Three things made it honest rather than plausible:
+
+* **The sample frame is the text.** Characters are sampled evenly through the
+  item rather than from the opening sentence, so the estimate is of *this text*,
+  which is what the milestone measures. Twenty is the smallest sample that can
+  express 95%: nineteen of twenty.
+* **The pinyin source had to change.** The frequency order gives single
+  characters corpus readings — 个 as *gě*, 约 as *yāo* — so a fair test was
+  impossible from it. The character spine (`characters.json`) gives gè and yuē.
+  Characters with a second common reading are excluded, because the spine carries
+  one reading each and asking 长 could mark the right answer wrong.
+* **The compounds are declared, not discovered.** Automatic segmentation produced
+  三条 glossed "three of a kind" for 三条地铁线. Each item now names its ten words,
+  which is the only way to know the sense asked for is the sense the text uses.
+
+Near misses are unjudged, not failed: 18 of 20 and 7 of 10 met neither bar and
+crossed no floor, and a failed record is a claim that the capability is absent.
+Only the first answer to each question counts, because the correct pinyin and
+glosses have been on screen after that.
+
+The other twenty-four milestones are self-reported until a purpose-built check
 exists. That is deliberate: inventing a number for "can hold an argument" would
 make the graph look alive while teaching the learner that its verdicts mean
 nothing.

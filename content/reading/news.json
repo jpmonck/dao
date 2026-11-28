@@ -1,0 +1,81 @@
+{
+  "about": "Unseen 150-character news items for the script.char-1800 measurement. Each is a self-contained report of roughly 150-190 hanzi at HSK 3-5. None of these texts appears anywhere else in the app, which is what 'unseen' can honestly mean here: the reader cannot have met them in a lesson or a graded passage.",
+  "items": [
+    {
+      "id": "nw-01",
+      "title": "新地铁线今天开通",
+      "summary": "A third subway line opens, cutting a ninety-minute bus trip to forty minutes.",
+      "hanzi": "本市第三条地铁线今天早上六点正式开通。新线从火车站出发，经过市中心的商业区，一直通到东边的大学城，一共有十八个站。早上七点到九点，坐这条线的人很多，车站里排起了长队。工作人员说，新线每天可以运送大约三十万人。以前从这里到大学城，坐公共汽车要一个半小时，现在坐地铁只要四十分钟。住在东边的市民表示，以后上班方便多了。这条线一共用了五年时间建成。",
+      "en": "The city's third subway line opened officially at six this morning. The new line starts at the railway station, passes through the commercial district in the centre, and runs all the way to the university town in the east, with eighteen stations in total. Between seven and nine, many people rode the line and long queues formed in the stations. Staff said the line can carry about three hundred thousand people a day. The trip from here to the university town used to take an hour and a half by bus; by subway it now takes forty minutes. Residents living in the east said getting to work would be much easier from now on. The line took five years to build.",
+      "words": [
+        "地铁",
+        "开通",
+        "火车站",
+        "车站",
+        "运送",
+        "公共汽车",
+        "市民",
+        "上班",
+        "大约",
+        "方便"
+      ]
+    },
+    {
+      "id": "nw-02",
+      "title": "大雨提醒市民减少外出",
+      "summary": "Heavy rain closes some bus routes and lets primary schools out early.",
+      "hanzi": "昨天夜里，本市下了一场大雨。气象部门提醒，今天白天还会有很大的雨，部分低洼地区可能积水。市政府已经派出工作人员，检查城市里的排水设施。教育部门通知，今天下午所有小学提前放学，请家长按时来接孩子。公交公司表示，如果路上水太深，部分线路会暂时停开，希望乘客出门前先查看最新的消息。市民最好减少外出，不要开车经过不熟悉的街道。明天天气会慢慢变好。",
+      "en": "It rained heavily in the city last night. The weather service warned that there would be more heavy rain during the day and that some low-lying areas might flood. The city government has sent staff to check the drainage facilities. The education department announced that all primary schools would finish early this afternoon and asked parents to collect their children on time. The bus company said some routes would be suspended temporarily if the water on the roads was too deep, and asked passengers to check the latest news before setting out. Residents are advised to stay in as much as possible and not to drive through streets they do not know. The weather will gradually improve tomorrow.",
+      "words": [
+        "气象",
+        "部门",
+        "提醒",
+        "排水",
+        "设施",
+        "提前",
+        "乘客",
+        "街道",
+        "暂时",
+        "熟悉"
+      ]
+    },
+    {
+      "id": "nw-03",
+      "title": "博物馆举办宋代展览",
+      "summary": "Two hundred Song objects go on show, some for the first time.",
+      "hanzi": "市博物馆本周五开始举办一个特别的展览，展出两百多件宋代的文物，其中有一些是第一次和观众见面。展览分为三个部分，分别介绍宋代的日常生活、手工业和文学艺术。博物馆的负责人介绍，为了让大家看得更明白，每个展厅都安排了讲解员，周末还有两场免费的讲座。展览持续到明年三月，门票三十元，学生和老人可以半价。有兴趣的观众可以在网上提前买票。去年这个博物馆有八十多万人参观。",
+      "en": "The city museum opens a special exhibition this Friday, showing more than two hundred objects from the Song dynasty, some of them meeting the public for the first time. The exhibition has three parts, covering daily life, crafts, and literature and art in the Song. The museum's director said that to make things clearer every gallery has a guide, and there are two free lectures at the weekend. The exhibition runs until March next year; tickets are thirty yuan, with half price for students and the elderly. Anyone interested can buy tickets online in advance. More than eight hundred thousand people visited the museum last year.",
+      "words": [
+        "博物馆",
+        "展览",
+        "文物",
+        "观众",
+        "部分",
+        "讲座",
+        "门票",
+        "持续",
+        "免费",
+        "举办"
+      ]
+    },
+    {
+      "id": "nw-04",
+      "title": "公司给山区小学送书",
+      "summary": "A company donates a thousand books and ten computers to a mountain school.",
+      "hanzi": "上个月，一家公司给山区的一所小学送去了一千多本书和十台电脑。这所小学一共有六十多个学生，以前学校只有一间很小的图书室，书大多很旧。校长说，孩子们特别喜欢新送来的故事书和科学书，每天中午都有人在图书室里看书。公司还答应，明年会派人来教老师们使用电脑，帮助学校开设新的课程。县里的教育部门表示，希望更多的企业关心山区教育。学校打算下周开始使用这些新书。",
+      "en": "Last month a company delivered more than a thousand books and ten computers to a primary school in the mountains. The school has just over sixty pupils; before this it had only one very small library room, and most of the books were old. The head teacher said the children were especially fond of the new story books and science books, and that someone was reading in the library every midday. The company has also promised to send people next year to teach the teachers to use the computers and to help the school offer new courses. The county education department said it hoped more businesses would take an interest in education in the mountains. The school plans to start using the new books next week.",
+      "words": [
+        "山区",
+        "小学",
+        "电脑",
+        "校长",
+        "科学",
+        "课程",
+        "企业",
+        "使用",
+        "开设",
+        "帮助"
+      ]
+    }
+  ]
+}

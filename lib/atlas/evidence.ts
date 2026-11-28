@@ -27,6 +27,12 @@ import {
   readingAllowanceMs,
   readingSittingTooFast,
 } from "@/lib/reading/passage-shared";
+import {
+  NEWS_CHAR_QUESTIONS,
+  NEWS_POINT,
+  NEWS_WORD_QUESTIONS,
+  newsVerdict,
+} from "@/lib/reading/news-shared";
 import type { Milestone } from "./graph";
 import { MILESTONES } from "./milestones";
 import {
@@ -364,6 +370,21 @@ const BEI_FAIL = 0.55;
 const COMPLEMENTS_POINT = "complement.rewrite";
 const COMPLEMENTS_ITEMS = 15;
 const COMPLEMENTS_FAIL = 0.55;
+
+/**
+ * script.char-1800 asks for an unseen 150-character news item read at 95%
+ * character recognition with 80% of its compounds glossed.
+ *
+ * Unlike the grammar drills this one can pass: both questions are sampled from
+ * the text the reader has just read, and a four-option score of 19/20 and 8/10 is
+ * well clear of the 25% guess floor. What it cannot do is count every character
+ * in the text, so the record says "19 of 20 sampled" rather than "95% of the
+ * text". Only the first answer to each question counts: the correct pinyin and
+ * glosses have been on screen after that.
+ *
+ * An item whose answers fall between the two bars is unjudged, not failed. The
+ * difference matters: a failed record is a claim that the capability is absent.
+ */
 
 function accuracy(attempts: ReadonlyArray<PracticeAttempt>): {
   correct: number;
@@ -781,6 +802,50 @@ export function measureMilestones(
       measurement: `${bei.correct} of ${bei.items} 把/被 transformation items, picking one grammatical rendering from four with a different failure behind each distractor (${percent(
         bei.rate,
       )}%). That is closer to guessing than to knowing where the marker and the endpoint go, so the construction is not available yet. Choosing a rendering is not converting a sentence, and the milestone's explain-when-preferred half is shown rather than asked; this records the failure and not a pass.`,
+    });
+  }
+
+  // --- script.char-1800: an unseen news item, sampled ------------------------
+  //
+  // Grouped by item, keeping the first answer to each exercise id. A sitting is
+  // complete when all twenty character and ten compound questions are present;
+  // anything less is a partial sitting and says nothing.
+  const newsChars = new Map<string, Map<string, boolean>>();
+  const newsWords = new Map<string, Map<string, boolean>>();
+  for (const attempt of attempts) {
+    if (attempt.kind !== "reading" || attempt.point !== NEWS_POINT) continue;
+    const exerciseId = attempt.exerciseId;
+    if (!exerciseId) continue;
+    const match = /^(nw-\d+)\.([cw])\.(\d+)$/.exec(exerciseId);
+    if (!match) continue;
+    const itemId = match[1]!;
+    const book = match[2] === "c" ? newsChars : newsWords;
+    const held = book.get(itemId) ?? new Map<string, boolean>();
+    if (!held.has(exerciseId)) held.set(exerciseId, attempt.correct);
+    book.set(itemId, held);
+  }
+
+  for (const [itemId, charBook] of newsChars) {
+    if (charBook.size < NEWS_CHAR_QUESTIONS) continue;
+    const wordBook = newsWords.get(itemId);
+    // A character-only sitting is not the milestone: half of it is compound
+    // glossing, and an item that never asked the words has not been read.
+    if (!wordBook || wordBook.size < NEWS_WORD_QUESTIONS) continue;
+    const chars = [...charBook.values()].filter(Boolean).length;
+    const words = [...wordBook.values()].filter(Boolean).length;
+    const verdict = newsVerdict(chars, words);
+    if (verdict === "unjudged") continue;
+    const charRate = percent(chars / NEWS_CHAR_QUESTIONS);
+    const wordRate = percent(words / NEWS_WORD_QUESTIONS);
+    records.push({
+      milestoneId: "script.char-1800",
+      status: verdict === "pass" ? "passed" : "failed",
+      at,
+      source: "reading-drill",
+      measurement:
+        verdict === "pass"
+          ? `${chars} of ${NEWS_CHAR_QUESTIONS} characters sampled from an unseen 150-character news item read correctly (${charRate}%, bar 95%), and ${words} of ${NEWS_WORD_QUESTIONS} of its compounds glossed (${wordRate}%, bar 80%). The sample is the test: it is not a count of every character in the text, and the gloss is the sense the author picked.`
+          : `${chars} of ${NEWS_CHAR_QUESTIONS} characters (${charRate}%) and ${words} of ${NEWS_WORD_QUESTIONS} compounds (${wordRate}%) on an unseen news item — below 70% of characters or 50% of compounds, so the text was not read rather than narrowly missed.`,
     });
   }
 

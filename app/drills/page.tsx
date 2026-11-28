@@ -215,6 +215,26 @@ export default function DrillsPage() {
         </section>
 
         <section className="rounded-xl border p-5 dark:border-slate-800">
+          <h2 className="text-base font-semibold">Unseen news</h2>
+          <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
+            Read a 150-character news report you have not met anywhere in the app, then answer
+            twenty questions on how its characters are pronounced and ten on what its compounds
+            mean. Both are four-way, so the bar cannot be reached by guessing.
+          </p>
+          <p className="mt-3 text-xs text-gray-500 dark:text-gray-400">
+            Milestone script.char-1800: 95% of characters recognised, 80% of compounds glossed. This
+            is the one script measurement that can pass as well as fail.
+          </p>
+          <Link
+            href="/drills/news"
+            className="mt-4 inline-flex items-center gap-1 rounded-lg bg-blue-600 px-3 py-1.5 text-sm font-medium text-white transition-colors hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+          >
+            Read unseen news
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
+        </section>
+
+        <section className="rounded-xl border p-5 dark:border-slate-800">
           <h2 className="text-base font-semibold">Complements</h2>
           <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
             Fifteen sentences rewritten with the right complement: what happened as a result, which

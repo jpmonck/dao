@@ -832,6 +832,82 @@ function readingRun(options: {
 const readingEvidence = (log: PracticeAttempt[]) =>
   measureMilestones(log).filter((entry) => entry.milestoneId === "reading.sentences");
 
+function newsRun(item: string, chars: number, words: number): PracticeAttempt[] {
+  const rows: PracticeAttempt[] = [];
+  for (let index = 0; index < 20; index += 1) {
+    rows.push({
+      at: "2026-11-29T09:00:00.000Z",
+      kind: "reading" as const,
+      band: 5,
+      correct: index < chars,
+      point: "news.read",
+      exerciseId: `${item}.c.${index + 1}`,
+    });
+  }
+  for (let index = 0; index < 10; index += 1) {
+    rows.push({
+      at: "2026-11-29T09:00:00.000Z",
+      kind: "reading" as const,
+      band: 5,
+      correct: index < words,
+      point: "news.read",
+      exerciseId: `${item}.w.${index + 1}`,
+    });
+  }
+  return rows;
+}
+
+const newsEvidence = (log: PracticeAttempt[]) =>
+  measureMilestones(log).filter((entry) => entry.milestoneId === "script.char-1800");
+
+describe("unseen news evidence", () => {
+  it("passes script.char-1800 at 19 of 20 characters and 8 of 10 compounds", () => {
+    const found = newsEvidence(newsRun("nw-01", 19, 8))[0];
+    assert.ok(found, "expected script.char-1800 evidence");
+    assert.equal(found!.status, "passed");
+    assert.equal(found!.source, "reading-drill");
+    assert.match(found!.measurement, /19 of 20 characters/);
+    assert.match(found!.measurement, /8 of 10/);
+  });
+
+  it("fails well below the bars", () => {
+    const found = newsEvidence(newsRun("nw-01", 12, 4))[0];
+    assert.ok(found);
+    assert.equal(found!.status, "failed");
+    assert.match(found!.measurement, /not read rather than narrowly missed/);
+  });
+
+  it("leaves a near miss unjudged", () => {
+    // 17 of 20 and 7 of 10: met neither bar, crossed neither failure threshold.
+    assert.deepEqual(newsEvidence(newsRun("nw-01", 17, 7)), []);
+  });
+
+  it("does not judge a character-only sitting", () => {
+    const half = newsRun("nw-01", 20, 0).filter((row) => row.exerciseId!.includes(".c."));
+    assert.deepEqual(newsEvidence(half), []);
+  });
+
+  it("keeps the first answer to each question", () => {
+    const second: PracticeAttempt[] = newsRun("nw-01", 20, 10).map((row) => ({
+      ...row,
+      at: "2026-11-29T10:00:00.000Z",
+    }));
+    // First sitting poor, second perfect: the second cannot overwrite it.
+    const found = newsEvidence([...newsRun("nw-01", 12, 4), ...second])[0];
+    assert.ok(found);
+    assert.equal(found!.status, "failed");
+    assert.match(found!.measurement, /12 of 20/);
+  });
+
+  it("judges each item separately", () => {
+    const found = newsEvidence([...newsRun("nw-01", 19, 8), ...newsRun("nw-02", 10, 3)]);
+    assert.deepEqual(
+      found.map((entry) => entry.status).sort(),
+      ["failed", "passed"],
+    );
+  });
+});
+
 function complementRun(total: number, right: number): PracticeAttempt[] {
   return Array.from({ length: total }, (_, index) => ({
     at: "2026-11-29T09:00:00.000Z",
