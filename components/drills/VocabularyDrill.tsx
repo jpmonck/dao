@@ -10,6 +10,7 @@ import {
   readPracticeLog,
   recordPracticeAttempt,
   vocabEstimate,
+  vocabItemsForHalfWidth,
   vocabPoint,
   type VocabEstimate,
   type VocabLevel,
@@ -46,6 +47,12 @@ function VocabStanding({ estimate, level }: { estimate: VocabEstimate | null; le
   const range = `(${Math.round(estimate.low).toLocaleString("en")}–${Math.round(
     estimate.high,
   ).toLocaleString("en")}, 95%)`;
+  // The width in words, not just the interval: ±3,200 reads as a fact about
+  // precision in a way "(10,137–16,530)" does not.
+  const halfWidth = Math.round((estimate.halfWidth / level) * 100);
+  const moreItems = vocabItemsForHalfWidth(level, estimate.rate, estimate.halfWidth / 2);
+  const extraItems =
+    moreItems === null ? null : Math.max(0, moreItems - estimate.items);
   const known = Math.round(estimate.known).toLocaleString("en");
   const levelText = level.toLocaleString("en");
   const rate = `${Math.round(estimate.rate * 100)}%`;
@@ -61,6 +68,9 @@ function VocabStanding({ estimate, level }: { estimate: VocabEstimate | null; le
         <>
           <p className="mt-1 text-sm">
             {`About ${known} of the first ${levelText} words recognised ${range}, after correcting for four-option guessing.`}
+          </p>
+          <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+            {`The interval is ±${Math.round(estimate.halfWidth).toLocaleString("en")} words, about ±${halfWidth}% of the level. ${extraItems === null || extraItems === 0 ? "That is as tight as this test gets at this length." : `Answering ${extraItems} more distinct ${extraItems === 1 ? "word" : "words"} at this level would halve that.`}`}
           </p>
           <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
             {level === 500 ? (

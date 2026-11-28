@@ -538,6 +538,12 @@ export interface VocabEstimate {
   known: number;
   low: number;
   high: number;
+  /**
+   * Half the 95% interval, in words. Stated separately because it is the number
+   * a reader needs and the one a range string hides: ±3,200 on a 20,000-word
+   * level is a very different claim from ±100.
+   */
+  halfWidth: number;
   /** Distinct words still needed before any judgment is made. */
   missing: number;
   /** Every slice has evidence and the item floor is met. */
@@ -603,10 +609,19 @@ export function vocabEstimate(
     // the pessimism of a Wilson bound on an eight-item sample.
     const adjustedItems = slice.items + Z_SQUARED;
     const adjusted = (slice.correct + Z_SQUARED / 2) / adjustedItems;
-    variance += (slice.size * slice.size * adjusted * (1 - adjusted)) / adjustedItems;
+    // The proportion the interval is built for is the *raw* one, but the number
+    // reported is the guessing-corrected rate, which is raw scaled by
+    // 1 / (1 - floor). Variance scales with the square of that factor, so using
+    // the raw variance here understated the interval by a third — the tool
+    // claimed more precision than forty four-option items can buy.
+    variance +=
+      ((slice.size * slice.size * adjusted * (1 - adjusted)) / adjustedItems) /
+      (CORRECTION * CORRECTION);
   }
 
   const margin = Z * Math.sqrt(variance);
+  // Clamping the bounds can make the interval narrower than twice the margin at
+  // the edges; the width reported is the one the learner can actually see.
   const raw = items > 0 ? correct / items : 0;
   const rate = corrected(raw);
   const point = Math.min(known, safe);
@@ -621,6 +636,7 @@ export function vocabEstimate(
     known: point,
     low: Math.max(0, Math.min(point - margin, point)),
     high: Math.max(0, Math.min(point + margin, safe)),
+    halfWidth: (Math.max(0, Math.min(point + margin, safe)) - Math.max(0, Math.min(point - margin, point))) / 2,
     missing: Math.max(0, VOCAB_MIN_ITEMS - items),
     judged: items >= VOCAB_MIN_ITEMS && slices.every((slice) => slice.items > 0),
   };
@@ -629,7 +645,46 @@ export function vocabEstimate(
 const Z = 1.96;
 const Z_SQUARED = Z * Z;
 
+/**
+ * How many items at a level would bring the 95% half-width down to a target.
+ *
+ * The interval on a vocabulary size is the number most likely to be read as
+ * precision it does not have — forty items on a 20,000-word level is ±3,200
+ * words. Rather than hide that, the drill states it and says how much more work
+ * would narrow it. The arithmetic is the binomial one, divided by the guessing
+ * correction squared for the same reason the interval is: the reported rate is
+ * the corrected one.
+ *
+ * Returns null when the target is unreachable (a half-width of zero) and 0 when
+ * the current sample already beats it.
+ */
+export function vocabItemsForHalfWidth(
+  level: number,
+  rate: number,
+  targetHalfWidth: number,
+): number | null {
+  const safeLevel = Math.max(1, level);
+  const p = Math.max(0.0001, Math.min(0.9999, rate));
+  const target = targetHalfWidth / safeLevel;
+  if (!(target > 0)) return null;
+  // A half-width of half the level is the widest an interval can be, so any
+  // target at or beyond it needs no work at all.
+  if (targetHalfWidth >= safeLevel / 2) return 0;
+  const needed = ((Z * Z * p * (1 - p)) / (target * target)) / (CORRECTION * CORRECTION);
+  if (!Number.isFinite(needed)) return null;
+  return Math.max(0, Math.ceil(needed));
+}
+
+/**
+ * The share of a score that is not given away by four options.
+ *
+ * Also the scale factor between the raw proportion and the corrected one, which
+ * is why the interval divides by its square: a rate derived from raw/(1-floor)
+ * has variance raw's variance divided by (1-floor)².
+ */
+const CORRECTION = 1 - VOCAB_GUESS_FLOOR;
+
 /** Remove the share of a score that four options give away for free. */
 function corrected(proportion: number): number {
-  return Math.max(0, Math.min(1, (proportion - VOCAB_GUESS_FLOOR) / (1 - VOCAB_GUESS_FLOOR)));
+  return Math.max(0, Math.min(1, (proportion - VOCAB_GUESS_FLOOR) / CORRECTION));
 }

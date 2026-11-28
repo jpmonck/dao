@@ -13,6 +13,7 @@ import {
   scriptProgress,
   toneAccuracy,
   vocabEstimate,
+  vocabItemsForHalfWidth,
   vocabPoint,
   VOCAB_MIN_ITEMS,
   VOCAB_PASS,
@@ -297,4 +298,33 @@ test("an empty log estimates nothing rather than zero words", () => {
   assert.equal(estimate.judged, false);
   assert.equal(estimate.known, 0);
   assert.equal(estimate.missing, VOCAB_MIN_ITEMS);
+});
+
+test("the interval is widened by the guessing correction, not narrowed", () => {
+  // The reported rate is corrected for four-option guessing, so its variance is
+  // the raw variance divided by (1 - floor)². Building the interval on the raw
+  // proportion understated the width by a third and made the estimator look
+  // more precise than forty items can be.
+  const estimate = vocabEstimate(vocabRun(4000, 8, 32), 4000);
+  assert.equal(estimate.judged, true);
+  // 40 items at 80% on four options: half-width is over 300 words on a 4,000 scale.
+  assert.ok(estimate.halfWidth > 300, `half-width ${estimate.halfWidth}`);
+  assert.ok(estimate.halfWidth < 4000, `half-width ${estimate.halfWidth}`);
+  // And the width is what the bounds say it is, so the two cannot drift apart.
+  const fromBounds = (estimate.high - estimate.low) / 2;
+  assert.ok(Math.abs(estimate.halfWidth - fromBounds) < 1e-9);
+});
+
+test("states how many more words would halve the interval", () => {
+  const estimate = vocabEstimate(vocabRun(4000, 8, 32), 4000);
+  const target = vocabItemsForHalfWidth(4000, estimate.rate, estimate.halfWidth / 2);
+  assert.ok(target !== null);
+  assert.ok(target > estimate.items, `target ${target} vs items ${estimate.items}`);
+  // Answering that many should land near the requested half-width.
+  const atTarget = vocabEstimate(vocabRun(4000, Math.ceil(target / 5), 32), 4000);
+  assert.ok(atTarget.halfWidth <= estimate.halfWidth, "more items must not widen the interval");
+  // A target of zero is unreachable rather than silently satisfied.
+  assert.equal(vocabItemsForHalfWidth(4000, 0.8, 0), null);
+  // An already-met target needs nothing.
+  assert.equal(vocabItemsForHalfWidth(4000, 0.8, 5000), 0);
 });
