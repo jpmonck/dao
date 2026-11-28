@@ -1,0 +1,305 @@
+{
+  "about": "Eight-syllable phrases for the connected-speech tone transcription. No phrase contains 一, 不, or a 3+3 adjacency, so the tones heard are the tones written: https://example.invalid",
+  "phrases": [
+    {
+      "id": "cs-01",
+      "hanzi": "今天早上他去医院",
+      "syllables": [
+        "jīn",
+        "tiān",
+        "zǎo",
+        "shàng",
+        "tā",
+        "qù",
+        "yī",
+        "yuàn"
+      ],
+      "tones": [
+        1,
+        1,
+        3,
+        4,
+        1,
+        4,
+        1,
+        4
+      ],
+      "gloss": "He went to the hospital this morning."
+    },
+    {
+      "id": "cs-02",
+      "hanzi": "明天下午他们开会",
+      "syllables": [
+        "míng",
+        "tiān",
+        "xià",
+        "wǔ",
+        "tā",
+        "men",
+        "kāi",
+        "huì"
+      ],
+      "tones": [
+        2,
+        1,
+        4,
+        3,
+        1,
+        0,
+        1,
+        4
+      ],
+      "gloss": "They have a meeting tomorrow afternoon."
+    },
+    {
+      "id": "cs-03",
+      "hanzi": "这个星期我特别忙",
+      "syllables": [
+        "zhè",
+        "gè",
+        "xīng",
+        "qī",
+        "wǒ",
+        "tè",
+        "bié",
+        "máng"
+      ],
+      "tones": [
+        4,
+        4,
+        1,
+        1,
+        3,
+        4,
+        2,
+        2
+      ],
+      "gloss": "I am especially busy this week."
+    },
+    {
+      "id": "cs-04",
+      "hanzi": "明天早上八点出门",
+      "syllables": [
+        "míng",
+        "tiān",
+        "zǎo",
+        "shàng",
+        "bā",
+        "diǎn",
+        "chū",
+        "mén"
+      ],
+      "tones": [
+        2,
+        1,
+        3,
+        4,
+        1,
+        3,
+        1,
+        2
+      ],
+      "gloss": "We leave at eight tomorrow morning."
+    },
+    {
+      "id": "cs-05",
+      "hanzi": "那家饭馆的菜很贵",
+      "syllables": [
+        "nà",
+        "jiā",
+        "fàn",
+        "guǎn",
+        "de",
+        "cài",
+        "hěn",
+        "guì"
+      ],
+      "tones": [
+        4,
+        1,
+        4,
+        3,
+        0,
+        4,
+        3,
+        4
+      ],
+      "gloss": "That restaurant's food is expensive."
+    },
+    {
+      "id": "cs-06",
+      "hanzi": "请问火车站在哪边",
+      "syllables": [
+        "qǐng",
+        "wèn",
+        "huǒ",
+        "chē",
+        "zhàn",
+        "zài",
+        "nǎ",
+        "biān"
+      ],
+      "tones": [
+        3,
+        4,
+        3,
+        1,
+        4,
+        4,
+        3,
+        1
+      ],
+      "gloss": "Excuse me, which side is the station on?"
+    },
+    {
+      "id": "cs-07",
+      "hanzi": "下午他们去看电影",
+      "syllables": [
+        "xià",
+        "wǔ",
+        "tā",
+        "men",
+        "qù",
+        "kàn",
+        "diàn",
+        "yǐng"
+      ],
+      "tones": [
+        4,
+        3,
+        1,
+        0,
+        4,
+        4,
+        4,
+        3
+      ],
+      "gloss": "They are going to a film this afternoon."
+    },
+    {
+      "id": "cs-08",
+      "hanzi": "这本书大概多少钱",
+      "syllables": [
+        "zhè",
+        "běn",
+        "shū",
+        "dà",
+        "gài",
+        "duō",
+        "shǎo",
+        "qián"
+      ],
+      "tones": [
+        4,
+        3,
+        1,
+        4,
+        4,
+        1,
+        3,
+        2
+      ],
+      "gloss": "About how much is this book?"
+    },
+    {
+      "id": "cs-09",
+      "hanzi": "你什么时候回家呢",
+      "syllables": [
+        "nǐ",
+        "shén",
+        "me",
+        "shí",
+        "hou",
+        "huí",
+        "jiā",
+        "ne"
+      ],
+      "tones": [
+        3,
+        2,
+        0,
+        2,
+        0,
+        2,
+        1,
+        0
+      ],
+      "gloss": "When are you going home?"
+    },
+    {
+      "id": "cs-10",
+      "hanzi": "外边下雨了别出去",
+      "syllables": [
+        "wài",
+        "biān",
+        "xià",
+        "yǔ",
+        "le",
+        "bié",
+        "chū",
+        "qù"
+      ],
+      "tones": [
+        4,
+        1,
+        4,
+        3,
+        0,
+        2,
+        1,
+        4
+      ],
+      "gloss": "It's raining outside, don't go out."
+    },
+    {
+      "id": "cs-11",
+      "hanzi": "医生说他需要休息",
+      "syllables": [
+        "yī",
+        "shēng",
+        "shuō",
+        "tā",
+        "xū",
+        "yào",
+        "xiū",
+        "xi"
+      ],
+      "tones": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        4,
+        1,
+        0
+      ],
+      "gloss": "The doctor says he needs rest."
+    },
+    {
+      "id": "cs-12",
+      "hanzi": "这家公司服务很差",
+      "syllables": [
+        "zhè",
+        "jiā",
+        "gōng",
+        "sī",
+        "fú",
+        "wù",
+        "hěn",
+        "chà"
+      ],
+      "tones": [
+        4,
+        1,
+        1,
+        1,
+        2,
+        4,
+        3,
+        4
+      ],
+      "gloss": "This company's service is poor."
+    }
+  ]
+}

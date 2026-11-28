@@ -321,7 +321,23 @@ crossed no floor, and a failed record is a claim that the capability is absent.
 Only the first answer to each question counts, because the correct pinyin and
 glosses have been on screen after that.
 
-The other twenty-four milestones are self-reported until a purpose-built check
+**Extended 2026-11-29: `sound.connected-speech`, fail-only, with the reason
+stated.** The milestone names three things — third-tone sandhi, the 一/不 shifts,
+and neutral-tone reduction. `/drills/tones-connected` records twelve
+eight-syllable phrases at natural rate and asks for the tone sequence; each
+distractor differs by exactly one syllable. Neutral-tone reduction and fast
+delivery are in the set. Sandhi is not, and the page says why: the phrases are
+synthesised, and nothing here can verify what the synthesizer does with 3+3 or
+一/不. A question whose right answer nobody has checked is worse than no
+question, so the drill can only rule the milestone out.
+
+One defect the browser run caught: with a plain shuffle, seven of twelve answers
+sat in the first slot, and clicking the first option scored 58% without any
+listening. Answer positions are now balanced by construction — three per slot,
+assigned in a seeded permutation — so a fixed click is exactly 25%. Re-checked:
+the same blind run scored 3 of 12 and wrote the expected failed record.
+
+The other twenty-three milestones are self-reported until a purpose-built check
 exists. That is deliberate: inventing a number for "can hold an argument" would
 make the graph look alive while teaching the learner that its verdicts mean
 nothing.

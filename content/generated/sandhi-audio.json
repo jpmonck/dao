@@ -1,0 +1,104 @@
+{
+  "generatedAt": "2026-11-28T22:55:39.501Z",
+  "provider": "azure",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": 1,
+  "entries": [
+    {
+      "id": "cs-01",
+      "hanzi": "今天早上他去医院",
+      "file": "sandhi/cs-01.mp3",
+      "bytes": 13392,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": 1
+    },
+    {
+      "id": "cs-02",
+      "hanzi": "明天下午他们开会",
+      "file": "sandhi/cs-02.mp3",
+      "bytes": 14688,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": 1
+    },
+    {
+      "id": "cs-03",
+      "hanzi": "这个星期我特别忙",
+      "file": "sandhi/cs-03.mp3",
+      "bytes": 13392,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": 1
+    },
+    {
+      "id": "cs-04",
+      "hanzi": "明天早上八点出门",
+      "file": "sandhi/cs-04.mp3",
+      "bytes": 13968,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": 1
+    },
+    {
+      "id": "cs-05",
+      "hanzi": "那家饭馆的菜很贵",
+      "file": "sandhi/cs-05.mp3",
+      "bytes": 13824,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": 1
+    },
+    {
+      "id": "cs-06",
+      "hanzi": "请问火车站在哪边",
+      "file": "sandhi/cs-06.mp3",
+      "bytes": 15120,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": 1
+    },
+    {
+      "id": "cs-07",
+      "hanzi": "下午他们去看电影",
+      "file": "sandhi/cs-07.mp3",
+      "bytes": 12960,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": 1
+    },
+    {
+      "id": "cs-08",
+      "hanzi": "这本书大概多少钱",
+      "file": "sandhi/cs-08.mp3",
+      "bytes": 15408,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": 1
+    },
+    {
+      "id": "cs-09",
+      "hanzi": "你什么时候回家呢",
+      "file": "sandhi/cs-09.mp3",
+      "bytes": 12096,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": 1
+    },
+    {
+      "id": "cs-10",
+      "hanzi": "外边下雨了别出去",
+      "file": "sandhi/cs-10.mp3",
+      "bytes": 13248,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": 1
+    },
+    {
+      "id": "cs-11",
+      "hanzi": "医生说他需要休息",
+      "file": "sandhi/cs-11.mp3",
+      "bytes": 13248,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": 1
+    },
+    {
+      "id": "cs-12",
+      "hanzi": "这家公司服务很差",
+      "file": "sandhi/cs-12.mp3",
+      "bytes": 13824,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": 1
+    }
+  ]
+}

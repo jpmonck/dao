@@ -372,6 +372,21 @@ const COMPLEMENTS_ITEMS = 15;
 const COMPLEMENTS_FAIL = 0.55;
 
 /**
+ * sound.connected-speech asks you to transcribe the tones of an unseen
+ * eight-syllable phrase at natural speed, 75%+ correct.
+ *
+ * The drill does that with twelve synthesised phrases, and deliberately leaves
+ * out third-tone sandhi and the 一/不 shifts: the phrases are synthesised and the
+ * app cannot verify what the synthesizer does with those rules, so an answer key
+ * for them would be a guess. Neutral-tone reduction and natural-rate delivery are
+ * in. That makes this a fail-only measurement — below half, tone tracking at
+ * speed is not happening, and the untested sandhi cannot rescue it.
+ */
+const SANDHI_POINT = "sandhi.transcribe";
+const SANDHI_ITEMS = 12;
+const SANDHI_FAIL = 0.5;
+
+/**
  * script.char-1800 asks for an unseen 150-character news item read at 95%
  * character recognition with 80% of its compounds glossed.
  *
@@ -803,6 +818,31 @@ export function measureMilestones(
         bei.rate,
       )}%). That is closer to guessing than to knowing where the marker and the endpoint go, so the construction is not available yet. Choosing a rendering is not converting a sentence, and the milestone's explain-when-preferred half is shown rather than asked; this records the failure and not a pass.`,
     });
+  }
+
+  // --- sound.connected-speech: ruled out by tone mistranscription ------------
+  {
+    const heard = new Map<string, boolean>();
+    for (const attempt of attempts) {
+      if (attempt.kind !== "listening" || attempt.point !== SANDHI_POINT) continue;
+      if (!attempt.exerciseId) continue;
+      if (!heard.has(attempt.exerciseId)) heard.set(attempt.exerciseId, attempt.correct);
+    }
+    if (heard.size >= SANDHI_ITEMS) {
+      const exact = [...heard.values()].filter(Boolean).length;
+      const rate = exact / heard.size;
+      if (rate < SANDHI_FAIL) {
+        records.push({
+          milestoneId: "sound.connected-speech",
+          status: "failed",
+          at,
+          source: "tone-drill",
+          measurement: `${exact} of ${heard.size} eight-syllable phrases transcribed exactly (${percent(
+            rate,
+          )}%), against the milestone's 75% bar. Each option differed from the truth in one syllable, so this is not a lucky-unlucky spread — tone sequences are not being tracked at natural speed. Nothing above the bar is recorded: the set deliberately omits third-tone sandhi and the 一/不 shifts, which the milestone also names.`,
+        });
+      }
+    }
   }
 
   // --- script.char-1800: an unseen news item, sampled ------------------------

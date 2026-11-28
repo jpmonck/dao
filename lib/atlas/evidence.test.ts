@@ -832,6 +832,46 @@ function readingRun(options: {
 const readingEvidence = (log: PracticeAttempt[]) =>
   measureMilestones(log).filter((entry) => entry.milestoneId === "reading.sentences");
 
+function sandhiRun(exact: number, total = 12): PracticeAttempt[] {
+  return Array.from({ length: total }, (_, index) => ({
+    at: "2026-11-29T09:00:00.000Z",
+    kind: "listening" as const,
+    band: 3,
+    correct: index < exact,
+    point: "sandhi.transcribe",
+    exerciseId: `cs-${String(index + 1).padStart(2, "0")}`,
+  }));
+}
+
+const sandhiEvidence = (log: PracticeAttempt[]) =>
+  measureMilestones(log).filter((entry) => entry.milestoneId === "sound.connected-speech");
+
+describe("connected-speech evidence", () => {
+  it("never passes above the bar, because sandhi is not tested", () => {
+    assert.deepEqual(sandhiEvidence(sandhiRun(12)), []);
+    assert.deepEqual(sandhiEvidence(sandhiRun(9)), []);
+  });
+
+  it("rules it out below half", () => {
+    const found = sandhiEvidence(sandhiRun(4))[0];
+    assert.ok(found, "expected sound.connected-speech evidence");
+    assert.equal(found!.status, "failed");
+    assert.match(found!.measurement, /4 of 12 eight-syllable phrases/);
+    assert.match(found!.measurement, /deliberately omits third-tone sandhi/);
+  });
+
+  it("needs the whole set before judging", () => {
+    assert.deepEqual(sandhiEvidence(sandhiRun(2, 8)), []);
+  });
+
+  it("keeps the first answer per phrase", () => {
+    const second = sandhiRun(12).map((row) => ({ ...row, at: "2026-11-29T10:00:00.000Z" }));
+    const found = sandhiEvidence([...sandhiRun(3), ...second])[0];
+    assert.ok(found);
+    assert.equal(found!.status, "failed");
+  });
+});
+
 function newsRun(item: string, chars: number, words: number): PracticeAttempt[] {
   const rows: PracticeAttempt[] = [];
   for (let index = 0; index < 20; index += 1) {

@@ -215,6 +215,26 @@ export default function DrillsPage() {
         </section>
 
         <section className="rounded-xl border p-5 dark:border-slate-800">
+          <h2 className="text-base font-semibold">Connected-speech tones</h2>
+          <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
+            Twelve eight-syllable phrases at natural speed. Hear one and pick the tone sequence you
+            heard from four candidates that each differ in a single syllable — so the only way through
+            is to hear all eight.
+          </p>
+          <p className="mt-3 text-xs text-gray-500 dark:text-gray-400">
+            Milestone sound.connected-speech. Third-tone sandhi and the 一/不 shifts are deliberately
+            absent, so this can rule the milestone out and never clear it.
+          </p>
+          <Link
+            href="/drills/tones-connected"
+            className="mt-4 inline-flex items-center gap-1 rounded-lg bg-blue-600 px-3 py-1.5 text-sm font-medium text-white transition-colors hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+          >
+            Practise connected-speech tones
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
+        </section>
+
+        <section className="rounded-xl border p-5 dark:border-slate-800">
           <h2 className="text-base font-semibold">Unseen news</h2>
           <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
             Read a 150-character news report you have not met anywhere in the app, then answer
