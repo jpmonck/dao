@@ -289,6 +289,11 @@ export function TodaySession({ unitsByBand, defaultBand }: TodaySessionProps) {
               The two-minute version is one real thing — the cards due, or a tone
               round — so a busy day does not cost the streak.
             </p>
+            {note ? (
+              <p className="mt-3 rounded-lg border border-border bg-muted/40 px-3 py-2 text-sm text-muted-foreground">
+                {note}
+              </p>
+            ) : null}
           </section>
         ) : null}
 

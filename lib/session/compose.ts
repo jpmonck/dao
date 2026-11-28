@@ -272,9 +272,10 @@ const TONE_NAME: Record<number, string> = {
 export function endCardOf(input: EndCardInput): EndCard {
   const allDone = input.total > 0 && input.done === input.total;
 
+  const stageWord = input.total === 1 ? "stage" : "stages";
   const headline = allDone
-    ? `Session complete — ${input.done} of ${input.total} stages, ${input.minutes} minutes.`
-    : `You stopped after ${input.done} of ${input.total} stages (${input.minutes} minutes).`;
+    ? `Session complete — ${input.done} of ${input.total} ${stageWord}, ${input.minutes} minutes.`
+    : `You stopped after ${input.done} of ${input.total} ${stageWord} (${input.minutes} minutes).`;
 
   const win = allDone
     ? `You did the whole thing${input.minutes > 0 ? ` in ${input.minutes} minutes` : ""}.`

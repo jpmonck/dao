@@ -267,6 +267,22 @@ describe("end card", () => {
     assert.match(card.tomorrow, /bridged/);
   });
 
+  it("says 'stage' when there is one of them", () => {
+    const card = endCardOf({
+      done: 1,
+      total: 1,
+      minutes: 3,
+      firstWinTitle: "Two minutes of tone pairs, HSK 1",
+      failed: null,
+      weakTone: null,
+      tomorrowTitle: "First words 1",
+      streakDays: 1,
+      repaired: 0,
+    });
+    assert.match(card.headline, /1 of 1 stage,/);
+    assert.doesNotMatch(card.headline, /stages/);
+  });
+
   it("does not invent a fix when there is no evidence", () => {
     const card = endCardOf({
       done: 2,
