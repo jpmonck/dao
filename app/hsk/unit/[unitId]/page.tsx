@@ -151,7 +151,7 @@ export default async function HskUnitPage({
         <div aria-hidden="true" className="h-[3px] w-full bg-surface">
           <div
             className="h-full bg-brand"
-            style={{ width: `${progressPercent}%` }}
+            style={{ width: `${progressPercent}%`, minWidth: "6px" }}
           />
         </div>
         <p className="sr-only">
@@ -163,7 +163,7 @@ export default async function HskUnitPage({
       <section className="relative overflow-hidden border-b border-border bg-surface">
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute -right-6 -top-14 select-none font-display text-[10rem] leading-none text-text opacity-[0.06] sm:-right-10 sm:-top-24 sm:text-[13.75rem]"
+          className="pointer-events-none absolute -right-4 -top-4 select-none font-display text-[10rem] leading-none text-text opacity-[0.06] sm:-right-8 sm:-top-6 sm:text-[13.75rem]"
         >
           {hero}
         </span>
@@ -225,12 +225,12 @@ export default async function HskUnitPage({
         {/* ----------------------------------------------------- listen */}
         <section
           id="listen"
-          aria-labelledby="audio-lesson-heading"
+          aria-labelledby="unit-listen-heading"
           className="scroll-mt-14 border-b border-border py-10 sm:py-12"
         >
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
             <h2
-              id="audio-lesson-heading"
+              id="unit-listen-heading"
               className="text-h2 font-semibold text-text"
             >
               Listen
@@ -243,20 +243,20 @@ export default async function HskUnitPage({
             The unit as speech first: every line carries its English, and the
             words stay inside what you have already met.
           </p>
-          <div className="mt-6">
+          <article aria-label={`Audio lesson: ${chineseTitle}`} className="mt-6">
             <LessonSessionPlayer script={script} />
-          </div>
+          </article>
         </section>
 
         {/* ------------------------------------------------------- read */}
         {dialogue ? (
           <section
-            aria-labelledby="dialogue-heading"
+            aria-labelledby="unit-read-heading"
             className="border-b border-border py-10 sm:py-12"
           >
             <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
               <h2
-                id="dialogue-heading"
+                id="unit-read-heading"
                 className="text-h2 font-semibold text-text"
               >
                 Read
@@ -276,11 +276,11 @@ export default async function HskUnitPage({
 
         {/* ------------------------------------------------------ words */}
         <section
-          aria-labelledby="words-heading"
+          aria-labelledby="unit-words-heading"
           className="border-b border-border py-10 sm:py-12"
         >
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-            <h2 id="words-heading" className="text-h2 font-semibold text-text">
+            <h2 id="unit-words-heading" className="text-h2 font-semibold text-text">
               Words
             </h2>
             <p className="text-micro uppercase text-text-muted tabular-nums">
@@ -308,12 +308,12 @@ export default async function HskUnitPage({
 
         {/* ---------------------------------------------------- grammar */}
         <section
-          aria-labelledby="grammar-heading"
+          aria-labelledby="unit-grammar-heading"
           className="border-b border-border py-10 sm:py-12"
         >
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
             <h2
-              id="grammar-heading"
+              id="unit-grammar-heading"
               className="text-h2 font-semibold text-text"
             >
               Grammar
@@ -415,12 +415,12 @@ export default async function HskUnitPage({
 
         {/* --------------------------------------------------- practice */}
         <section
-          aria-labelledby="practice-heading"
+          aria-labelledby="unit-practice-heading"
           className="border-b border-border py-10 sm:py-12"
         >
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
             <h2
-              id="practice-heading"
+              id="unit-practice-heading"
               className="text-h2 font-semibold text-text"
             >
               Practice this unit
