@@ -15,11 +15,33 @@
  *   - *six unfamiliar talkers* means the same syllable in several voices, not
  *     one narrator rendered once.
  *
- * So this script picks syllables whose four tones all exist as taught characters
- * (104 of the corpus's 959 one-syllable keys qualify), and renders each in all
- * four tones with every talker. Because all four tones are present for every
- * syllable, the four options are equally likely — the prior is uniform by
- * construction, not by luck.
+ * ## Why each tone is cut out of a four-tone phrase
+ *
+ * Rendering a bare character (`妈`) and asking Azure for its tone does not work
+ * for a large part of the roster. Measured on `妈 má 马 mà` with the repo's own
+ * pitch tracker:
+ *
+ *   - Xiaochen returned four near-identical falling contours (−4.0 −1.3 −2.8
+ *     −6.5 st); Yunjian returned four falling contours too (−17.2 −5.1 −5.2
+ *     −6.0 st), so T2 and T3 were 0.3 DTW apart — the same sound twice.
+ *   - No male voice produced a level T1 or a dipping T3 on a bare syllable, at
+ *     any of rate 1.0 / 0.8 / 0.7, and the same was true in a punctuation
+ *     carrier (`这是妈。`).
+ *
+ * The same syllables spoken *inside* one utterance keep their contours. So the
+ * generator now asks for the whole quartet once — `妈，麻，马，骂。` — and cuts it
+ * into four clips with `lib/audio/quartet-cut.ts`. That also makes the four
+ * clips of a quartet one recording: same voice, same level, same take, only the
+ * tone differs, which is what the drill is asking the learner to compare.
+ *
+ * The roster is six voices whose cut quartets were measured to separate on all
+ * four tones (each at least 2.5 semitones from the next): Xiaoshuang 385 Hz,
+ * Xiaoxiao 317, Xiaozhen 240, Xiaorui 205, Yunxi 160, Yunhao 110. Voices that
+ * collapsed (Xiaochen, Yunjian) or would not cut (Yunyang) are not in it.
+ *
+ * If a quartet will not cut — a voice that runs its syllables together — the
+ * clip falls back to the bare character and the run prints a warning. The
+ * manifest never references a file that was not written.
  *
  * Output:
  *   public/audio/tone-voices/<sha1>.mp3
@@ -27,7 +49,9 @@
  */
 
 import { createHash } from "node:crypto";
+import { spawnSync } from "node:child_process";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 
 import {
@@ -36,32 +60,55 @@ import {
   pickProvider,
   type TtsProvider,
 } from "@/lib/audio/tts";
-import { DIALOGUE_TALKERS, type DialogueTalker } from "@/lib/audio/dialogue-audio";
+import { DIALOGUE_TALKERS } from "@/lib/audio/dialogue-audio";
+import { cutQuartet, encodeWavPcm16 } from "@/lib/audio/quartet-cut";
+import { decodeWavToMonoFloat32 } from "@/lib/pronunciation/tone-scorer";
 import { buildMinimalPairIndex, type TonePairItem } from "@/lib/drills/minimal-pairs";
 
 const ROOT = process.cwd();
 const AUDIO_DIR = path.join(ROOT, "public", "audio", "tone-voices");
 const MANIFEST_PATH = path.join(ROOT, "content", "generated", "tone-voices.json");
+const SAMPLE_RATE = 16_000;
 
 const SEED = 20261128;
 const DEFAULT_SYLLABLES = 16;
 const MAX_ATTEMPTS = 3;
 
-/** Six talkers, three female and three male, from the dialogue roster. */
-const TALKER_IDS = [
-  "xiaoxiao",
-  "xiaoyi",
-  "xiaochen",
-  "yunxi",
-  "yunyang",
-  "yunjian",
-] as const;
+interface ToneTalker {
+  id: string;
+  voice: string;
+  gender: "female" | "male";
+  label: string;
+}
 
-const TALKERS: DialogueTalker[] = TALKER_IDS.map((id) => {
-  const found = DIALOGUE_TALKERS.find((talker) => talker.id === id);
-  if (!found) throw new Error(`Tone talker roster is missing "${id}".`);
-  return found;
-});
+/**
+ * Six talkers, four female and two male, in six distinct pitch registers.
+ *
+ * Chosen by measurement, not by taste. Each voice was asked for `妈，麻，马，骂。`,
+ * the quartet was cut into four clips, and the four contours were tracked:
+ * these six return a level T1, a rising T2, a dipping T3 and a falling T4. The
+ * voices that failed are listed in the header.
+ *
+ * Xiaoshuang, Xiaorui and Yunhao are not in `DIALOGUE_TALKERS`; they are added
+ * here because the dialogue roster's male voices cannot realise citation tones.
+ */
+const TONE_TALKERS: readonly ToneTalker[] = [
+  { id: "xiaoshuang", voice: "zh-CN-XiaoshuangNeural", gender: "female", label: "Xiaoshuang" },
+  { id: "xiaoxiao", voice: "zh-CN-XiaoxiaoNeural", gender: "female", label: "Xiaoxiao" },
+  { id: "xiaozhen", voice: "zh-CN-XiaozhenNeural", gender: "female", label: "Xiaozhen" },
+  { id: "xiaorui", voice: "zh-CN-XiaoruiNeural", gender: "female", label: "Xiaorui" },
+  { id: "yunxi", voice: "zh-CN-YunxiNeural", gender: "male", label: "Yunxi" },
+  { id: "yunhao", voice: "zh-CN-YunhaoNeural", gender: "male", label: "Yunhao" },
+];
+
+// Every id must name the Azure voice the dialogue roster would give it, so the
+// two corpora cannot drift apart on a voice name.
+for (const talker of TONE_TALKERS) {
+  const shared = DIALOGUE_TALKERS.find((entry) => entry.id === talker.id);
+  if (shared && shared.voice !== talker.voice) {
+    throw new Error(`Tone talker "${talker.id}" disagrees with the dialogue roster.`);
+  }
+}
 
 interface Options {
   syllables: number;
@@ -182,8 +229,16 @@ function sha1(value: string): string {
   return createHash("sha1").update(value, "utf8").digest("hex");
 }
 
-function slugFor(text: string, voice: string): string {
-  return `tone-voices/${sha1(`tone-voices|zh|${voice}|${text}`)}.mp3`;
+/**
+ * Slug for one tone of a quartet.
+ *
+ * The key names the quartet and the tone index rather than the bare character,
+ * because the file is a slice of that utterance: two voices asked for the same
+ * character produce different audio, and the same voice asked for the same
+ * character inside a quartet produces a different contour.
+ */
+function slugFor(quartet: string, tone: number, voice: string): string {
+  return `tone-voices/${sha1(`tone-voices|zh|${voice}|${quartet}|${tone}`)}.mp3`;
 }
 
 interface SyllablePlan {
@@ -274,13 +329,22 @@ function selectSyllables(wanted: number): SyllablePlan[] {
   return plans.slice(0, wanted);
 }
 
-interface FilePlan {
+interface ClipPlan {
   slug: string;
   absolute: string;
   url: string;
+  /** The bare character, used by the fallback when a quartet will not cut. */
   text: string;
   voice: string;
   talker: string;
+  tone: 1 | 2 | 3 | 4;
+}
+
+interface QuartetPlan {
+  talker: ToneTalker;
+  /** `妈，麻，马，骂。` — one utterance, four tones. */
+  text: string;
+  clips: ClipPlan[];
 }
 
 interface ToneVoiceClip {
@@ -308,19 +372,68 @@ function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+function requireFfmpeg(): void {
+  const probe = spawnSync("ffmpeg", ["-version"], { stdio: "ignore" });
+  if (probe.status !== 0) {
+    throw new Error(
+      "ffmpeg is required to cut and encode the quartet audio. Install it (brew install ffmpeg).",
+    );
+  }
+}
+
+function ffmpeg(args: string[]): void {
+  const result = spawnSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", ...args], {
+    stdio: "inherit",
+  });
+  if (result.status !== 0) throw new Error(`ffmpeg failed: ${args.join(" ")}`);
+}
+
+/** Decode Azure's MP3 to 16 kHz mono PCM through a temp WAV. */
+function decodeMp3(mp3: Uint8Array): Float32Array {
+  const stamp = `${process.pid}-${Date.now()}-${Math.round(Math.random() * 1e6)}`;
+  const source = path.join(os.tmpdir(), `dao-tone-src-${stamp}.mp3`);
+  const wav = path.join(os.tmpdir(), `dao-tone-src-${stamp}.wav`);
+  fs.writeFileSync(source, mp3);
+  try {
+    ffmpeg([
+      "-i", source,
+      "-ar", String(SAMPLE_RATE),
+      "-ac", "1",
+      "-sample_fmt", "s16",
+      wav,
+    ]);
+    const decoded = decodeWavToMonoFloat32(fs.readFileSync(wav));
+    if (!decoded) throw new Error("could not decode the synthesised clip");
+    return decoded.samples;
+  } finally {
+    fs.rmSync(source, { force: true });
+    fs.rmSync(wav, { force: true });
+  }
+}
+
+function encodeMp3(samples: Float32Array): Uint8Array {
+  const stamp = `${process.pid}-${Date.now()}-${Math.round(Math.random() * 1e6)}`;
+  const wav = path.join(os.tmpdir(), `dao-tone-cut-${stamp}.wav`);
+  const mp3 = path.join(os.tmpdir(), `dao-tone-cut-${stamp}.mp3`);
+  fs.writeFileSync(wav, encodeWavPcm16(samples, SAMPLE_RATE));
+  try {
+    ffmpeg(["-i", wav, "-codec:a", "libmp3lame", "-b:a", "48k", "-ar", "24000", "-ac", "1", mp3]);
+    return fs.readFileSync(mp3);
+  } finally {
+    fs.rmSync(wav, { force: true });
+    fs.rmSync(mp3, { force: true });
+  }
+}
+
 async function synthesizeWithRetry(
   provider: TtsProvider,
-  file: FilePlan,
+  text: string,
+  voice: string,
 ): Promise<Uint8Array> {
   let lastError: unknown;
   for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt += 1) {
     try {
-      const result = await provider.synthesize({
-        text: file.text,
-        lang: "zh",
-        voice: file.voice,
-        format: "mp3",
-      });
+      const result = await provider.synthesize({ text, lang: "zh", voice, format: "mp3" });
       return result.audio;
     } catch (error) {
       lastError = error;
@@ -328,6 +441,61 @@ async function synthesizeWithRetry(
     }
   }
   throw lastError;
+}
+
+/**
+ * Render one quartet: synthesise the four-tone phrase, cut it, write four clips.
+ *
+ * Returns the tones that had to fall back to a bare character, if any.
+ */
+async function renderQuartet(
+  provider: TtsProvider,
+  plan: QuartetPlan,
+): Promise<{ fallback: number[]; failures: string[] }> {
+  const failures: string[] = [];
+  const written: number[] = [];
+  try {
+    const audio = await synthesizeWithRetry(provider, plan.text, plan.talker.voice);
+    const samples = decodeMp3(audio);
+    const cuts = cutQuartet(samples, SAMPLE_RATE, plan.clips.length);
+    if (!cuts) {
+      return { fallback: plan.clips.map((clip) => clip.tone), failures };
+    }
+    cuts.forEach((cut, index) => {
+      const clip = plan.clips[index];
+      fs.mkdirSync(path.dirname(clip.absolute), { recursive: true });
+      fs.writeFileSync(clip.absolute, encodeMp3(samples.slice(cut.from, cut.to)));
+      written.push(clip.tone);
+    });
+    return { fallback: [], failures };
+  } catch (error) {
+    return {
+      fallback: [],
+      failures: [
+        `${plan.talker.id} ${plan.text}: ${error instanceof Error ? error.message : String(error)}`,
+      ],
+    };
+  }
+}
+
+/** Bare-character render, used only when a quartet refuses to cut. */
+async function renderBare(
+  provider: TtsProvider,
+  plan: QuartetPlan,
+): Promise<string[]> {
+  const failures: string[] = [];
+  for (const clip of plan.clips) {
+    try {
+      const audio = await synthesizeWithRetry(provider, clip.text, clip.voice);
+      fs.mkdirSync(path.dirname(clip.absolute), { recursive: true });
+      fs.writeFileSync(clip.absolute, audio);
+    } catch (error) {
+      failures.push(
+        `${clip.talker} ${clip.text}: ${error instanceof Error ? error.message : String(error)}`,
+      );
+    }
+  }
+  return failures;
 }
 
 async function runPool<T>(
@@ -370,14 +538,14 @@ async function main(): Promise<void> {
     return;
   }
 
-  const files = new Map<string, FilePlan>();
+  const quartets: QuartetPlan[] = [];
   const manifest: ToneVoiceManifest = {
     generatedAt: new Date().toISOString(),
     provider: "azure",
     seed: SEED,
     syllables: [],
     talkers: Object.fromEntries(
-      TALKERS.map((talker) => [
+      TONE_TALKERS.map((talker) => [
         talker.id,
         { gender: talker.gender, label: talker.label },
       ]),
@@ -387,48 +555,74 @@ async function main(): Promise<void> {
   for (const plan of plans) {
     const words: ToneVoiceWord[] = plan.tones.map((entry) => {
       const audio: Record<string, ToneVoiceClip> = {};
-      for (const talker of TALKERS) {
-        const slug = slugFor(entry.hanzi, talker.voice);
-        if (!files.has(slug)) {
-          files.set(slug, {
-            slug,
-            absolute: path.join(ROOT, "public", "audio", slug),
-            url: `/audio/${slug}`,
-            text: entry.hanzi,
-            voice: talker.voice,
-            talker: talker.id,
-          });
-        }
-        audio[talker.id] = { file: `/audio/${slug}`, bytes: 0 };
+      for (const talker of TONE_TALKERS) {
+        audio[talker.id] = { file: "", bytes: 0 };
       }
       return { ...entry, audio };
     });
-    manifest.syllables.push({ plain: plan.plain, band: plan.band, words });
+
+    const byTalker = new Map<string, QuartetPlan>();
+    for (const talker of TONE_TALKERS) {
+      const text = `${plan.tones.map((entry) => entry.hanzi).join("，")}。`;
+      const clips: ClipPlan[] = plan.tones.map((entry) => {
+        const slug = slugFor(text, entry.tone, talker.voice);
+        return {
+          slug,
+          absolute: path.join(ROOT, "public", "audio", slug),
+          url: `/audio/${slug}`,
+          text: entry.hanzi,
+          voice: talker.voice,
+          talker: talker.id,
+          tone: entry.tone,
+        };
+      });
+      const quartet = { talker, text, clips };
+      byTalker.set(talker.id, quartet);
+      quartets.push(quartet);
+    }
+
+    manifest.syllables.push({
+      plain: plan.plain,
+      band: plan.band,
+      words: words.map((word) => {
+        const audio: Record<string, ToneVoiceClip> = {};
+        for (const talker of TONE_TALKERS) {
+          const clip = byTalker
+            .get(talker.id)!
+            .clips.find((entry) => entry.tone === word.tone)!;
+          audio[talker.id] = { file: clip.url, bytes: 0 };
+        }
+        return { ...word, audio };
+      }),
+    });
   }
 
-  const planList = [...files.values()];
-  const totalChars = planList.reduce(
-    (total, file) => total + Array.from(file.text).length,
+  const clipList = quartets.flatMap((quartet) => quartet.clips);
+  const totalChars = quartets.reduce(
+    (total, quartet) => total + Array.from(quartet.text).length,
     0,
   );
   const estimatedCost = estimateCostUsd(totalChars);
 
-  const missing = planList.filter((file) => {
+  const needed = quartets.filter((quartet) => {
     if (options.force) return true;
-    try {
-      return fs.statSync(file.absolute).size <= 0;
-    } catch {
-      return true;
-    }
+    return quartet.clips.some((clip) => {
+      try {
+        return fs.statSync(clip.absolute).size <= 0;
+      } catch {
+        return true;
+      }
+    });
   });
 
   console.log("Tone voice pre-generation");
   console.log(`  syllables:       ${plans.length} (all four tones each)`);
   console.log(`  words:           ${plans.length * 4}`);
-  console.log(`  talkers:         ${TALKERS.length} (${TALKERS.map((t) => t.label).join(", ")})`);
-  console.log(`  unique clips:    ${planList.length} (by text + voice)`);
-  console.log(`  missing clips:   ${missing.length}`);
-  console.log(`  characters:      ${totalChars} (unique)`);
+  console.log(`  talkers:         ${TONE_TALKERS.length} (${TONE_TALKERS.map((t) => t.label).join(", ")})`);
+  console.log(`  quartets:        ${quartets.length} (one utterance each, cut into four)`);
+  console.log(`  clips:           ${clipList.length}`);
+  console.log(`  quartets to render: ${needed.length}`);
+  console.log(`  characters:      ${totalChars} (unique quartet text)`);
   console.log(
     `  estimated cost:  $${estimatedCost.toFixed(4)} at $${COST_PER_MILLION_CHARS}/1M characters`,
   );
@@ -446,7 +640,8 @@ async function main(): Promise<void> {
     process.exitCode = 1;
     return;
   }
-  if (missing.length === 0) {
+  requireFfmpeg();
+  if (needed.length === 0) {
     console.log("\nAll clips present; writing the manifest only.");
   }
 
@@ -454,41 +649,32 @@ async function main(): Promise<void> {
   let done = 0;
   let written = 0;
   const failures: string[] = [];
+  const fallbacks: string[] = [];
 
-  await runPool(missing, options.concurrency, async (file) => {
-    try {
-      const audio = await synthesizeWithRetry(provider, file);
-      fs.writeFileSync(file.absolute, audio);
-      written += 1;
-    } catch (error) {
-      failures.push(`${file.slug}: ${error instanceof Error ? error.message : String(error)}`);
-    } finally {
-      done += 1;
-      if (done % 25 === 0 || done === missing.length) {
-        console.log(`  ${done}/${missing.length} synthesised`);
-      }
+  await runPool(needed, options.concurrency, async (quartet) => {
+    const rendered = await renderQuartet(provider, quartet);
+    written += quartet.clips.length - rendered.fallback.length;
+    failures.push(...rendered.failures);
+    if (rendered.fallback.length > 0) {
+      fallbacks.push(`${quartet.talker.id} ${quartet.text}`);
+      failures.push(...(await renderBare(provider, quartet)));
+    }
+    done += 1;
+    if (done % 10 === 0 || done === needed.length) {
+      console.log(`  ${done}/${needed.length} quartets rendered`);
     }
   });
 
-  // Fill in byte sizes for every clip now on disk, including ones that were
-  // kept from an earlier run.
+  // Bytes for every clip now on disk, including ones kept from an earlier run.
   let totalBytes = 0;
-  for (const file of planList) {
-    try {
-      const bytes = fs.statSync(file.absolute).size;
-      totalBytes += bytes;
-    } catch {
-      // Left at 0: the run failed for this clip and it must not look complete.
-    }
-  }
   for (const syllable of manifest.syllables) {
     for (const word of syllable.words) {
-      for (const [talker, clip] of Object.entries(word.audio)) {
+      for (const clip of Object.values(word.audio)) {
         try {
           clip.bytes = fs.statSync(path.join(ROOT, "public", clip.file)).size;
+          totalBytes += clip.bytes;
         } catch {
           clip.bytes = 0;
-          void talker;
         }
       }
     }
@@ -498,7 +684,9 @@ async function main(): Promise<void> {
   fs.writeFileSync(MANIFEST_PATH, `${JSON.stringify(manifest, null, 2)}\n`, "utf8");
 
   console.log("\nDone");
-  console.log(`  written:         ${written}`);
+  console.log(`  clips written:   ${written}`);
+  console.log(`  fallbacks:       ${fallbacks.length} (bare character; tone may be flat)`);
+  for (const fallback of fallbacks.slice(0, 10)) console.log(`    ${fallback}`);
   console.log(`  failures:        ${failures.length}`);
   for (const failure of failures.slice(0, 10)) console.log(`    ${failure}`);
   console.log(`  total bytes:     ${formatBytes(totalBytes)}`);

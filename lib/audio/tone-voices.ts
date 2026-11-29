@@ -13,6 +13,13 @@
  * likely and the prior is uniform — that is what makes the task a real
  * four-way discrimination rather than a two-way one in disguise.
  *
+ * Each clip is one syllable cut out of a single spoken quartet (`妈，麻，马，骂。`)
+ * by `lib/audio/quartet-cut.ts`. Asking Azure for a bare character does not
+ * work: measured on that quartet, several voices return four near-identical
+ * falling contours, so the four options sound the same. Cutting the quartet
+ * gives four clips from one take — same voice, same level, only the tone
+ * differs — which is exactly the comparison the drill asks for.
+ *
  * As with `dialogue-audio.ts`, a missing manifest is a valid state: the reader
  * never throws, and the drill degrades to "not measured" rather than inventing
  * audio.
