@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import { vocabPoint, type PracticeAttempt } from "@/lib/drills/local-log";
+import { SPEAKING_CONVERSATION_POINT } from "@/lib/speaking/constants";
 import { MILESTONES } from "./milestones";
 import { composeAtlasPlan } from "@/lib/planner/atlas-plan";
 import {
@@ -740,6 +741,18 @@ function speakingRun(total: number, right: number): PracticeAttempt[] {
   }));
 }
 
+/** Distinct conversation prompts answered, `right` of them understood first time. */
+function conversationRun(total: number, right: number, at = "2026-11-29T09:00:00.000Z"): PracticeAttempt[] {
+  return Array.from({ length: total }, (_, index) => ({
+    at,
+    kind: "speaking" as const,
+    band: 1,
+    correct: index < right,
+    point: SPEAKING_CONVERSATION_POINT,
+    exerciseId: `hsk1-u00${index + 1}#0`,
+  }));
+}
+
 describe("speaking evidence", () => {
   it("never passes the survival milestone from read-aloud practice", () => {
     const ids = measureMilestones(speakingRun(30, 30)).filter((entry) =>
@@ -786,6 +799,137 @@ describe("speaking evidence", () => {
       measureMilestones(repeated).filter((entry) => entry.milestoneId.startsWith("speaking.")),
       [],
     );
+  });
+
+  it("passes survival from eleven of twelve distinct conversation prompts", () => {
+    const found = measureMilestones(conversationRun(12, 11)).find(
+      (entry) => entry.milestoneId === "speaking.survival",
+    );
+    assert.ok(found, "expected speaking.survival evidence");
+    assert.equal(found!.status, "passed");
+    assert.equal(found!.source, "speaking-drill");
+    assert.match(found!.measurement, /11 of 12 distinct prompts understood on the first attempt/);
+    assert.match(found!.measurement, /not an eight-minute unscripted roleplay/);
+    assert.match(found!.measurement, /tones, grammar and fluency are not graded/);
+  });
+
+  it("leaves ten of twelve unjudged rather than failed", () => {
+    assert.deepEqual(
+      measureMilestones(conversationRun(12, 10)).filter((entry) =>
+        entry.milestoneId.startsWith("speaking."),
+      ),
+      [],
+    );
+  });
+
+  it("fails survival when a conversation recogniser cannot resolve half the prompts", () => {
+    const found = measureMilestones(conversationRun(12, 5)).find(
+      (entry) => entry.milestoneId === "speaking.survival",
+    );
+    assert.ok(found, "expected speaking.survival evidence");
+    assert.equal(found!.status, "failed");
+    assert.match(found!.measurement, /5 of 12 distinct conversation prompts/);
+    assert.match(found!.measurement, /intelligibility, not a microphone artefact/);
+  });
+
+  it("waits for two loops before a conversation failure is a claim", () => {
+    assert.deepEqual(
+      measureMilestones(conversationRun(4, 1)).filter((entry) =>
+        entry.milestoneId.startsWith("speaking."),
+      ),
+      [],
+      "one bad loop is a bad day, not a milestone failure",
+    );
+    const found = measureMilestones(conversationRun(8, 3)).find(
+      (entry) => entry.milestoneId === "speaking.survival",
+    );
+    assert.equal(found?.status, "failed");
+    assert.match(found!.measurement, /3 of 8/);
+  });
+
+  it("lets a later conversation answer regress an earlier pass", () => {
+    let log = conversationRun(12, 12);
+    assert.equal(
+      measureMilestones(log).find((entry) => entry.milestoneId === "speaking.survival")?.status,
+      "passed",
+    );
+
+    log = [
+      ...log,
+      {
+        at: "2026-11-30T09:00:00.000Z",
+        kind: "speaking" as const,
+        band: 1,
+        correct: false,
+        point: SPEAKING_CONVERSATION_POINT,
+        exerciseId: "hsk1-u001#0",
+      },
+    ];
+    assert.equal(
+      measureMilestones(log).find((entry) => entry.milestoneId === "speaking.survival")?.status,
+      "passed",
+      "eleven of twelve still passes",
+    );
+
+    log = [
+      ...log,
+      {
+        at: "2026-11-30T09:00:01.000Z",
+        kind: "speaking" as const,
+        band: 1,
+        correct: false,
+        point: SPEAKING_CONVERSATION_POINT,
+        exerciseId: "hsk1-u002#0",
+      },
+    ];
+    assert.deepEqual(
+      measureMilestones(log).filter((entry) => entry.milestoneId === "speaking.survival"),
+      [],
+      "nine of twelve is neither a pass nor a failure",
+    );
+
+    for (const id of ["hsk1-u003#0", "hsk1-u004#0", "hsk1-u005#0", "hsk1-u006#0", "hsk1-u007#0"]) {
+      log = [
+        ...log,
+        {
+          at: "2026-11-30T09:00:02.000Z",
+          kind: "speaking" as const,
+          band: 1,
+          correct: false,
+          point: SPEAKING_CONVERSATION_POINT,
+          exerciseId: id,
+        },
+      ];
+    }
+    const found = measureMilestones(log).find(
+      (entry) => entry.milestoneId === "speaking.survival",
+    );
+    assert.equal(found?.status, "failed");
+    assert.match(found!.measurement, /5 of 12/);
+  });
+
+  it("counts a conversation prompt once, so replaying one loop is not twelve", () => {
+    const repeated: PracticeAttempt[] = Array.from({ length: 40 }, () => ({
+      at: "2026-11-29T09:00:00.000Z",
+      kind: "speaking" as const,
+      band: 1,
+      correct: true,
+      point: SPEAKING_CONVERSATION_POINT,
+      exerciseId: "hsk1-u001#0",
+    }));
+    assert.deepEqual(
+      measureMilestones(repeated).filter((entry) => entry.milestoneId.startsWith("speaking.")),
+      [],
+    );
+  });
+
+  it("still lets the read-aloud drill fail survival when no conversation exists", () => {
+    const found = measureMilestones(speakingRun(12, 4)).find(
+      (entry) => entry.milestoneId === "speaking.survival",
+    );
+    assert.equal(found?.status, "failed");
+    assert.match(found!.measurement, /read-aloud|read aloud/i);
+    assert.match(found!.measurement, /passing needs the conversation loop/i);
   });
 });
 
