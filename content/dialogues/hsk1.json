@@ -409,10 +409,10 @@
         }
       ],
       "targetWords": [
-        "在",
         "哪儿",
         "学校",
-        "房间"
+        "房间",
+        "边"
       ],
       "notes": "在 is the verb of location, so 哪儿 is the question and 在这儿/在那儿/在学校里边 are the answers. 呢 repeats the question without repeating 在哪儿."
     },
@@ -888,52 +888,55 @@
     },
     {
       "unitId": "hsk1-u019",
-      "title": "Whose book?",
-      "setting": "A student finds a book and asks whose it is.",
+      "title": "先生、女士",
+      "setting": "At the school office, asking after a teacher and enrolling a daughter.",
       "turns": [
         {
           "speaker": "A",
-          "hanzi": "这是谁的书？",
-          "pinyin": "zhè shì shéi de shū？",
-          "en": "Whose book is this?"
+          "hanzi": "先生，您好！老师正在上课吗？",
+          "pinyin": "xiān shēng，nín hǎo！lǎo shī zhèng zài shàng kè ma？",
+          "en": "Sir, hello! Is the teacher in class right now?"
         },
         {
           "speaker": "B",
-          "hanzi": "这是老师的书。",
-          "pinyin": "zhè shì lǎo shī de shū。",
-          "en": "It's the teacher's book."
+          "hanzi": "没有，老师不在。您请坐。",
+          "pinyin": "méi yǒu，lǎo shī bú zài。nín qǐng zuò。",
+          "en": "No, the teacher isn't here. Please sit down."
         },
         {
           "speaker": "A",
-          "hanzi": "老师呢？",
-          "pinyin": "lǎo shī ne？",
-          "en": "And the teacher?"
+          "hanzi": "学校有多少学生？",
+          "pinyin": "xué xiào yǒu duō shǎo xué shēng？",
+          "en": "How many students does the school have?"
         },
         {
           "speaker": "B",
-          "hanzi": "老师上课了。",
-          "pinyin": "lǎo shī shàng kè le。",
-          "en": "The teacher has gone to class."
+          "hanzi": "一半是女的，一些是男的，还有一些女士。",
+          "pinyin": "yí bàn shì nǚ de，yì xiē shì nán de，hái yǒu yì xiē nǚ shì。",
+          "en": "Half are girls, some are boys, and there are some women too."
         },
         {
           "speaker": "A",
-          "hanzi": "我们去上课吧。",
-          "pinyin": "wǒ men qù shàng kè ba。",
-          "en": "Let's go to class, then."
+          "hanzi": "我女儿今年十八岁，她也想上课。",
+          "pinyin": "wǒ nǚ ér jīn nián shí bā suì，tā yě xiǎng shàng kè。",
+          "en": "My daughter is eighteen this year, and she wants to take classes too."
         },
         {
           "speaker": "B",
-          "hanzi": "好！",
-          "pinyin": "hǎo！",
-          "en": "OK!"
+          "hanzi": "好，请给她一本书，不要钱。",
+          "pinyin": "hǎo，qǐng gěi tā yì běn shū，bú yào qián。",
+          "en": "Good — give her a book, no charge."
         }
       ],
       "targetWords": [
-        "的",
-        "了",
-        "吧"
+        "先生",
+        "正在",
+        "一半",
+        "一些",
+        "岁",
+        "给"
       ],
-      "notes": "The three particles in one exchange: 的 marks possession, 了 marks a change of state, 吧 softens a suggestion."
+      "notes": "先生 and 女士 are how you address an adult you do not know. 正在 marks what is happening now; 一半, 一些 and 还 count and add people without needing a new noun. 不要钱 is how a free school says it."
     },
     {
       "unitId": "hsk1-u020",
@@ -978,11 +981,11 @@
         }
       ],
       "targetWords": [
-        "岁",
         "国",
-        "学习"
+        "学习",
+        "学"
       ],
-      "notes": "The first three hundred words in one exchange: age, nationality, and what you do with the language."
+      "notes": "The first three hundred words in one exchange: nationality, study, and what you do with the language. Age is now a unit-19 review."
     }
   ]
 }
