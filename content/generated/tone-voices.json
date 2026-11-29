@@ -1,8 +1,142 @@
 {
-  "generatedAt": "2026-11-28T13:07:21.704Z",
+  "generatedAt": "2026-11-29T02:39:58.034Z",
   "provider": "azure",
   "seed": 20261128,
   "syllables": [
+    {
+      "plain": "ma",
+      "band": 1,
+      "words": [
+        {
+          "tone": 1,
+          "hanzi": "妈",
+          "pinyin": "mā",
+          "gloss": "mother",
+          "audio": {
+            "xiaoxiao": {
+              "file": "/audio/tone-voices/6ce5116baa88c1d259246ad81509eba571e4a5a0.mp3",
+              "bytes": 6048
+            },
+            "xiaoyi": {
+              "file": "/audio/tone-voices/1e04334160277a25251c7f37e3cacb419d799cd3.mp3",
+              "bytes": 8208
+            },
+            "xiaochen": {
+              "file": "/audio/tone-voices/2eba5cf6fdb2c5edfb3b7e928f0aaabaebff7832.mp3",
+              "bytes": 7776
+            },
+            "yunxi": {
+              "file": "/audio/tone-voices/7b3d97b190fca58a304c83fae66818e2d586c7c9.mp3",
+              "bytes": 10080
+            },
+            "yunyang": {
+              "file": "/audio/tone-voices/c0e37ea3dad83c7c1a45ad2dc70161014a4edf56.mp3",
+              "bytes": 6048
+            },
+            "yunjian": {
+              "file": "/audio/tone-voices/461743d2f20cf030488aeaec860bb826a58a87ae.mp3",
+              "bytes": 8064
+            }
+          }
+        },
+        {
+          "tone": 2,
+          "hanzi": "麻",
+          "pinyin": "má",
+          "gloss": "hemp; numb",
+          "audio": {
+            "xiaoxiao": {
+              "file": "/audio/tone-voices/8253f5cf80dbf5a0f3e00132baca30c581590e0c.mp3",
+              "bytes": 6192
+            },
+            "xiaoyi": {
+              "file": "/audio/tone-voices/d2a04d4aa587984fc8a4ea5d6d8443793058057f.mp3",
+              "bytes": 8352
+            },
+            "xiaochen": {
+              "file": "/audio/tone-voices/265bc24496a44a8231fdd29fc1c57c92fc9f8d0d.mp3",
+              "bytes": 7344
+            },
+            "yunxi": {
+              "file": "/audio/tone-voices/2a70d4099837c8c7e61b12638ade372f9ea4bf50.mp3",
+              "bytes": 9360
+            },
+            "yunyang": {
+              "file": "/audio/tone-voices/d200f6d57f88330a66fb6435de6a74752057c8af.mp3",
+              "bytes": 6192
+            },
+            "yunjian": {
+              "file": "/audio/tone-voices/0a7751c9f73503b53254b91d84ea39391860491a.mp3",
+              "bytes": 7488
+            }
+          }
+        },
+        {
+          "tone": 3,
+          "hanzi": "马",
+          "pinyin": "mǎ",
+          "gloss": "horse",
+          "audio": {
+            "xiaoxiao": {
+              "file": "/audio/tone-voices/61006e34e32d62953ecdf2411d9d42923573338d.mp3",
+              "bytes": 6048
+            },
+            "xiaoyi": {
+              "file": "/audio/tone-voices/66af928e55235b4dbfd92bd92d4fb32cbcf1c436.mp3",
+              "bytes": 8352
+            },
+            "xiaochen": {
+              "file": "/audio/tone-voices/da2566902eb8d300ca9cf3f9f8729c2b978ce6bb.mp3",
+              "bytes": 7920
+            },
+            "yunxi": {
+              "file": "/audio/tone-voices/4a5d739a1a6c8cea1805817b07c112a3d16842a2.mp3",
+              "bytes": 11232
+            },
+            "yunyang": {
+              "file": "/audio/tone-voices/848dc5c7a464656dc581d93d496e8c178a45ad37.mp3",
+              "bytes": 6192
+            },
+            "yunjian": {
+              "file": "/audio/tone-voices/13dc933b1ac5a8bb05e9228989198b865d8c0496.mp3",
+              "bytes": 7200
+            }
+          }
+        },
+        {
+          "tone": 4,
+          "hanzi": "骂",
+          "pinyin": "mà",
+          "gloss": "to scold",
+          "audio": {
+            "xiaoxiao": {
+              "file": "/audio/tone-voices/26013e11edcdcd4d060aaccace162dffcf0553cf.mp3",
+              "bytes": 6336
+            },
+            "xiaoyi": {
+              "file": "/audio/tone-voices/2b23a0e4cb4bc6f46502d3db2613d42835baa008.mp3",
+              "bytes": 8208
+            },
+            "xiaochen": {
+              "file": "/audio/tone-voices/a8df512acf363f6d02a879901fb79840542fadff.mp3",
+              "bytes": 8208
+            },
+            "yunxi": {
+              "file": "/audio/tone-voices/bf281daf10def53268a510f157adaaf04df1482f.mp3",
+              "bytes": 10368
+            },
+            "yunyang": {
+              "file": "/audio/tone-voices/5f3e55d1b8685339c5a7d47aa8519082d10ffb97.mp3",
+              "bytes": 6192
+            },
+            "yunjian": {
+              "file": "/audio/tone-voices/d8f48ab7f6d35e385e4d43640443a53b6a8e9106.mp3",
+              "bytes": 7488
+            }
+          }
+        }
+      ]
+    },
     {
       "plain": "ai",
       "band": 1,

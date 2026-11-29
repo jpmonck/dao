@@ -100,6 +100,18 @@ export default async function ToneDrillPage({
               ? "Hear one syllable, then choose the character you heard. Every option uses the same sounds and differs only in tone, so the answer is in the pitch contour, not the spelling."
               : "Hear a two-syllable word, then choose the word whose tone pattern you heard. Sandhi is applied: 3–3 is spoken and labelled 2–3, so the label matches the audio."}
           </p>
+          <p className="text-sm leading-relaxed text-muted-foreground">
+            This is a check, not a lesson: if you have never heard the four tones,
+            start with{" "}
+            <Link
+              href="/drills/tone/first"
+              className="font-medium text-primary underline underline-offset-4"
+            >
+              the six-minute first-tones lesson
+            </Link>
+            . Otherwise a score under half here means the guesses are doing the work,
+            not the ear.
+          </p>
         </header>
 
         <nav aria-label="Choose a band" className="mt-6">

@@ -258,6 +258,18 @@ export default async function HskUnitPage({
             Drills stay inside {bandLabel} vocabulary, and the tone drill is
             aimed at the tones that actually appear in these words.
           </p>
+          {unit.band === 1 && unit.index === 1 ? (
+            <p className="mt-3 rounded-lg border border-primary/40 bg-primary/5 px-3 py-2 text-sm leading-relaxed">
+              Never heard the tones?{" "}
+              <Link
+                href="/drills/tone/first"
+                className="font-medium text-primary underline underline-offset-4"
+              >
+                The six-minute first-tones lesson
+              </Link>{" "}
+              comes before this unit, not after it. Every word below depends on it.
+            </p>
+          ) : null}
           <div className="mt-4 grid gap-2 sm:grid-cols-3">
             <Link
               href={`/drills/tone?focus=${toneFocus}`}

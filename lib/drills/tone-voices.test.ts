@@ -4,6 +4,7 @@ import path from "node:path";
 import test from "node:test";
 
 import {
+  loadToneVoiceManifest,
   parseToneVoiceManifest,
   toneVoiceTalkers,
   type ToneVoiceManifest,
@@ -146,4 +147,29 @@ test("toneForOption rejects indices outside the four tones", () => {
   assert.equal(toneForOption(3), 4);
   assert.equal(toneForOption(4), null);
   assert.equal(toneForOption(-1), null);
+});
+
+test("the first-tones lesson has its syllable in every voice", () => {
+  // The lesson is built on 妈麻马骂: four meanings that differ only in pitch.
+  // A lesson that silently lost the syllable would still render, so the corpus
+  // is pinned here rather than discovered when a beginner opens day one.
+  const coverage = toneVoiceCoverage();
+  if (!coverage.ready) return;
+
+  const manifest = loadToneVoiceManifest();
+  const ma = manifest.syllables.find((syllable) => syllable.plain === "ma");
+  assert.ok(ma, "the demo syllable is missing from tone-voices.json");
+  assert.deepEqual(
+    ma!.words.map((word) => word.hanzi),
+    ["妈", "麻", "马", "骂"],
+  );
+  assert.deepEqual(
+    ma!.words.map((word) => word.pinyin),
+    ["mā", "má", "mǎ", "mà"],
+  );
+  for (const word of ma!.words) {
+    assert.ok(word.gloss.length > 0, `${word.hanzi} needs a gloss for the lesson`);
+    assert.equal(Object.keys(word.audio).length, 6, `${word.hanzi} needs six voices`);
+  }
+  assert.ok(toneVoiceTalkers(manifest).length >= 6);
 });

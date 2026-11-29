@@ -12,11 +12,23 @@ function base(overrides: Partial<PlanInput> = {}): PlanInput {
     nextUnit: { id: "hsk1-u001", title: "First words 1", targetMinutes: 10, band: 1 },
     dueCount: 0,
     minutesAvailable: 20,
-    completedUnitCount: 0,
+    // A learner who has already started. The first day is its own test below,
+    // because it is the one day that does not open on new words.
+    completedUnitCount: 1,
     sessionsToday: 0,
     ...overrides,
   };
 }
+
+test("the first day opens on tones, before any new word", () => {
+  const plan = composePlan(base({ completedUnitCount: 0 }));
+  assert.equal(plan.blocks[0]?.id, "first-sounds");
+  // The lesson, not the test: a beginner cannot identify a tone before hearing one.
+  assert.equal(plan.blocks[0]?.href, "/drills/tone/first?band=1");
+  assert.equal(plan.blocks[1]?.kind, "lesson");
+  // A tone block is the one required thing on day one; it is not optional.
+  assert.equal(plan.blocks[0]?.required, true);
+});
 
 test("an empty backlog goes straight to the next lesson", () => {
   const plan = composePlan(base());
@@ -89,7 +101,11 @@ test("no next unit still yields a useful plan", () => {
 });
 
 test("an entirely empty state is honest instead of inventing work", () => {
-  const plan = composePlan(base({ nextUnit: null, dueCount: 0, minutesAvailable: 20 }));
+  // A brand-new learner with no course and no backlog: nothing is due, nothing
+  // can be taught, and the day says so instead of padding itself.
+  const plan = composePlan(
+    base({ nextUnit: null, dueCount: 0, minutesAvailable: 20, completedUnitCount: 0 }),
+  );
   assert.equal(plan.blocks.length, 0);
   assert.match(plan.summary, /Nothing to do today/);
 });

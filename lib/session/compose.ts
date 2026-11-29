@@ -118,6 +118,16 @@ export function composeSession(input: ComposeSessionInput): ComposedSession {
     remaining -= minutes;
   };
 
+  // 0. First sounds. On a first day there is nothing due and nothing to repair;
+  //    the tone drill is the one stage that must come before new words, because
+  //    a tone learned wrong is paid for again on every word after it.
+  const firstSounds = input.spine.blocks.find((block) => block.id === "first-sounds");
+  if (firstSounds?.href) {
+    take(
+      stage("first-sounds", "drill", firstSounds.title, firstSounds.reason, firstSounds.minutes, firstSounds.href, true),
+    );
+  }
+
   // 1. Retrieval. Required when it exists: this is the only work that is
   //    actually lost by skipping.
   const review = input.spine.blocks.find((block) => block.kind === "review");
@@ -139,10 +149,27 @@ export function composeSession(input: ComposeSessionInput): ComposedSession {
   }
 
   // 3. Today's scene, from the atlas.
-  take(sceneFrom(input.atlas));
+  //
+  // Unless the day is already standing on that screen. On the first day the
+  // atlas's scene is the tone drill, and "first sounds" is the tone lesson: one
+  // is a test of the other, and shipping both is a copy of the day rather than
+  // a second stage.
+  const scene = sceneFrom(input.atlas);
+  const screen = (href: string) => href.split("?")[0];
+  const toneScreen = (href: string) => /^\/drills\/tones?(\/|$)/.test(href);
+  const alreadyOpen = scene
+    ? stages.some(
+        (entry) =>
+          screen(entry.href) === screen(scene.href) ||
+          (toneScreen(entry.href) && toneScreen(scene.href)),
+      )
+    : false;
+  if (!alreadyOpen) take(scene);
 
   // 4. Tone repair, if the spine plan asked for one.
-  const drill = input.spine.blocks.find((block) => block.kind === "drill");
+  const drill = input.spine.blocks.find(
+    (block) => block.kind === "drill" && block.id !== "first-sounds",
+  );
   if (drill?.href) {
     take(stage("drill", "drill", drill.title, drill.reason, Math.min(6, drill.minutes), drill.href));
   }
@@ -151,7 +178,15 @@ export function composeSession(input: ComposeSessionInput): ComposedSession {
   //    easiest to fake; it should not displace retrieval or a lesson.
   // A short day should deepen the lesson rather than tour; immersion starts
   // earning its place at twenty minutes.
-  if (input.includeImmersion !== false && budget >= 20 && remaining >= IMMERSION_MINUTES) {
+  // Not on the first day: five minutes of native material a beginner understands
+  // none of is not input, it is wallpaper. The first day's extra minutes belong
+  // to production instead.
+  if (
+    input.includeImmersion !== false &&
+    budget >= 20 &&
+    remaining >= IMMERSION_MINUTES &&
+    !firstSounds?.href
+  ) {
     take(
       stage(
         "immersion",
@@ -184,6 +219,11 @@ export interface FallbackInput {
   band: HskBand;
   dueCount: number;
   minutesAvailable: number;
+  /**
+   * Units finished, so a brand-new learner gets the tone lesson rather than the
+   * tone test. Defaults to none: a fallback with no history is day one.
+   */
+  completedUnitCount?: number;
 }
 
 /**
@@ -212,14 +252,19 @@ export function composeFallback(input: FallbackInput): ComposedSession {
       ),
     );
   } else {
+    const firstLesson = (input.completedUnitCount ?? 0) === 0;
     stages.push(
       stage(
         "tone",
         "drill",
-        `Two minutes of tone pairs, HSK ${band}`,
-        "No cards are due, so this is the smallest thing that still counts: hear a syllable, pick the tone.",
+        firstLesson
+          ? "Hear the four tones once"
+          : `Two minutes of tone pairs, HSK ${band}`,
+        firstLesson
+          ? "No cards are due and nothing has been learned yet, so the smallest useful thing is the sound system itself: one syllable, four pitches, four meanings."
+          : "No cards are due, so this is the smallest thing that still counts: hear a syllable, pick the tone.",
         Math.min(budget, 3),
-        `/drills/tone?band=${input.band}`,
+        firstLesson ? `/drills/tone/first?band=${input.band}` : `/drills/tone?band=${input.band}`,
         true,
       ),
     );

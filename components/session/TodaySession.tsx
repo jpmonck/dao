@@ -205,7 +205,12 @@ export function TodaySession({ unitsByBand, defaultBand }: TodaySessionProps) {
 
   function start(minutes: number, fallback = false) {
     const composed = fallback
-      ? composeFallback({ band, dueCount, minutesAvailable: 3 })
+      ? composeFallback({
+          band,
+          dueCount,
+          minutesAvailable: 3,
+          completedUnitCount: readCompletedUnits().length,
+        })
       : compose(minutes);
     const record = startSession({
       stages: composed.stages,

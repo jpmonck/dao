@@ -45,6 +45,8 @@ function spineFor(options: { due: number; minutes: number; weakTone?: 1 | 2 | 3 
     nextUnit: { id: "hsk1-u004", title: "Ordering at a noodle shop", targetMinutes: 12, band: BAND },
     dueCount: options.due,
     minutesAvailable: options.minutes,
+    // Three units in: this helper is a learner mid-course, not on day one.
+    completedUnitCount: 3,
     weakTones: options.weakTone ? [options.weakTone] : [],
   });
 }
@@ -520,6 +522,23 @@ describe("immersion and the short day", () => {
     const kinds = composed.stages.map((stage) => stage.kind);
     assert.ok(kinds.includes("immersion"), "a 25-minute day can afford five minutes of input");
     assert.ok(kinds.indexOf("immersion") > kinds.indexOf("drill"), "input comes after the scene");
+  });
+
+  it("does not tour on the first day, even with time to spare", () => {
+    // Day one is tones, the first unit, and then speaking. Five minutes of
+    // native material a beginner understands none of is not input.
+    const firstDay = composePlan({
+      now: new Date("2026-03-02T09:00:00"),
+      band: BAND,
+      nextUnit: { id: "hsk1-u001", title: "First class", targetMinutes: 10, band: BAND },
+      dueCount: 0,
+      minutesAvailable: 25,
+    });
+    const composed = composeSession({ spine: firstDay, minutesAvailable: 25 });
+    const kinds = composed.stages.map((stage) => stage.kind);
+    assert.equal(composed.stages[0]?.id, "first-sounds");
+    assert.equal(kinds.includes("immersion"), false, "day one does not tour");
+    assert.ok(kinds.includes("lesson"), "day one still teaches");
   });
 
   it("does not tour on a ten-minute day", () => {

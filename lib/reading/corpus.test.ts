@@ -152,13 +152,17 @@ describe("reading corpus", () => {
     assert.deepEqual(new Set(nameTokens.map((token) => token.text)), new Set(["北京"]));
     assert.ok(beijing.names.some((noun) => noun.hanzi === "北京"));
 
-    const xiaogao = readText("hsk1-u011", 1);
-    assert.ok(xiaogao);
-    assert.ok(!xiaogao.glossary.some((entry) => entry.text === "高"));
-    const gao = xiaogao.turns
-      .flatMap((turn) => turn.tokens)
-      .find((token) => token.text === "小高");
-    assert.equal(gao?.kind, "name");
-    assert.equal(gao?.gloss, "Xiao Gao (a name)");
+    // Band 1 is written without proper nouns at all. A name cannot be segmented
+    // from the vocabulary taught in the first twenty units, so the dialogue
+    // verifier would reject it — and the reader must not invent one either.
+    for (const unitId of ["hsk1-u001", "hsk1-u006", "hsk1-u011"]) {
+      const text = readText(unitId, 1);
+      assert.ok(text, `${unitId} should be readable at band 1`);
+      assert.deepEqual(
+        text.names.map((noun) => noun.hanzi),
+        [],
+        `${unitId} should not contain a proper noun`,
+      );
+    }
   });
 });

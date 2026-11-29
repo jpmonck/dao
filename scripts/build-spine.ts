@@ -32,6 +32,7 @@ import {
 import { pinyin as hanziPinyin } from "pinyin-pro";
 
 import { splitSyllables, toneSequence, toNumeric } from "../lib/content/pinyin";
+import { BAND1_SYLLABUS } from "../lib/content/syllabus-band1";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const VENDOR = path.join(ROOT, "content", "vendor");
@@ -780,24 +781,63 @@ const BAND_TITLE: Record<HskBand, string> = {
 const units: Unit[] = [];
 const bandUnitCounters = new Map<HskBand, number>();
 
+/**
+ * Band 1 follows the authored syllabus; every other band still chunks in the
+ * generated order. `positionOf` turns the syllabus into a sort key, so the
+ * chunking loop below produces exactly the authored sets and nothing else has
+ * to know about the syllabus.
+ */
+const band1Position = new Map<string, number>(
+  BAND1_SYLLABUS.flatMap((unit) => unit.words).map((hanzi, index) => [hanzi, index]),
+);
+const band1GrammarPosition = new Map<string, number>(
+  BAND1_SYLLABUS.flatMap((unit) => unit.grammar).map((id, index) => [id, index]),
+);
+
+function teachingOrder(band: HskBand) {
+  return (left: Word, right: Word): number => {
+    if (band !== 1) return 0;
+    const a = band1Position.get(left.hanzi) ?? Number.MAX_SAFE_INTEGER;
+    const b = band1Position.get(right.hanzi) ?? Number.MAX_SAFE_INTEGER;
+    if (a !== b) return a - b;
+    // Two senses of one spelling keep the generated order between them.
+    return left.hanzi.localeCompare(right.hanzi) || left.sense - right.sense;
+  };
+}
+
 for (const band of HSK_BANDS) {
-  const bandWords = words.filter((w) => w.band === band);
+  const bandWords = words.filter((w) => w.band === band).sort(teachingOrder(band));
   const size = BAND_UNIT_SIZE[band];
   const bandGrammar = grammar.filter((g) => g.band === band);
   const bandTopics = topics.filter((t) => t.band === band);
   const bandTasks = tasks.filter((t) => t.band === band);
   const count = Math.ceil(bandWords.length / size);
   const grammarPerUnit = bandGrammar.length / Math.max(count, 1);
+  const authored = band === 1 ? BAND1_SYLLABUS : null;
 
   for (let i = 0; i < count; i += 1) {
-    const slice = bandWords.slice(i * size, (i + 1) * size);
+    const authoredUnit = authored?.[i] ?? null;
+    /**
+     * Band 1's unit sizes are the syllabus's, not the chunker's: a first unit can
+     * legitimately hold fourteen words and a politeness unit sixteen, and forcing
+     * fifteen is how words end up in units whose sentences cannot use them.
+     */
+    const slice = authoredUnit
+      ? authoredUnit.words
+          .map((hanzi) => bandWords.find((word) => word.hanzi === hanzi))
+          .filter((word): word is Word => Boolean(word))
+      : bandWords.slice(i * size, (i + 1) * size);
     const unitIndex = i + 1;
     const unitId = `hsk${band}-u${pad(unitIndex, 3)}`;
-    const scenario = SCENARIOS[band][i % SCENARIOS[band].length];
+    const scenario = authoredUnit?.scenario ?? SCENARIOS[band][i % SCENARIOS[band].length];
     const topic = bandTopics[i % Math.max(bandTopics.length, 1)];
     const grammarFrom = Math.floor(i * grammarPerUnit);
     const grammarTo = Math.floor((i + 1) * grammarPerUnit);
-    const unitGrammar = bandGrammar.slice(grammarFrom, Math.max(grammarTo, grammarFrom + 1));
+    const unitGrammar = authoredUnit
+      ? (authoredUnit.grammar
+          .map((id) => grammar.find((point) => point.id === id))
+          .filter((point): point is GrammarPoint => Boolean(point)))
+      : bandGrammar.slice(grammarFrom, Math.max(grammarTo, grammarFrom + 1));
     const task = bandTasks[i % Math.max(bandTasks.length, 1)];
 
     for (const word of slice) word.unitId = unitId;
@@ -806,14 +846,20 @@ for (const band of HSK_BANDS) {
       id: unitId,
       band,
       index: unitIndex,
-      title: `${BAND_TITLE[band]} ${unitIndex}`,
-      subtitle: topic ? `${topic.topic} · ${topic.subtopic}` : scenario,
+      title: authoredUnit ? authoredUnit.title : `${BAND_TITLE[band]} ${unitIndex}`,
+      subtitle: authoredUnit
+        ? authoredUnit.subtitle
+        : topic
+          ? `${topic.topic} · ${topic.subtopic}`
+          : scenario,
       scenario,
-      canDo: [
-        task ? task.type : "Hold a short conversation",
-        `Recognise and produce ${slice.length} new words`,
-        unitGrammar.length > 0 ? `Use ${unitGrammar.length} new grammar pattern(s)` : "Recycle earlier grammar",
-      ],
+      canDo: authoredUnit
+        ? authoredUnit.canDo
+        : [
+            task ? task.type : "Hold a short conversation",
+            `Recognise and produce ${slice.length} new words`,
+            unitGrammar.length > 0 ? `Use ${unitGrammar.length} new grammar pattern(s)` : "Recycle earlier grammar",
+          ],
       wordIds: slice.map((w) => w.id),
       grammarIds: unitGrammar.map((g) => g.id),
       topicIds: topic ? [topic.id] : [],

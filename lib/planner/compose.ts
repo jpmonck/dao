@@ -107,6 +107,26 @@ export function composePlan(input: PlanInput): SessionPlan {
 
   const newBudget = clamp(input.newCardBudget ?? 8, 0, 20);
 
+  // --- 0. First sounds -----------------------------------------------------
+  // A learner with no history has nothing due and no weak tone to repair, so
+  // without this the first day opens on new words. Tones are the one thing that
+  // cannot be fixed later without touching every word learned in the meantime,
+  // so day one starts on the four tones and nothing else competes with them.
+  if (input.dueCount === 0 && !input.completedUnitCount && input.nextUnit) {
+    const minutes = Math.min(6, Math.max(MIN_USEFUL_BLOCK, Math.floor(budget * 0.3)));
+    blocks.push({
+      id: "first-sounds",
+      kind: "drill",
+      title: "First sounds: the four tones",
+      reason:
+        "Nothing is due and nothing is weak yet, so there is nothing to repair — only something to install. Four tones on one syllable, before the first word: a tone learned wrong is paid for again on every word that contains it.",
+      minutes,
+      href: `/drills/tone/first?band=${input.band}`,
+      required: true,
+    });
+    remaining -= minutes;
+  }
+
   // --- 1. Review -----------------------------------------------------------
   if (input.dueCount > 0) {
     const fullMinutes = (input.dueCount * REVIEW_SECONDS_PER_CARD) / 60;

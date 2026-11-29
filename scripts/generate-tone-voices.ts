@@ -198,6 +198,37 @@ interface SyllablePlan {
 }
 
 /**
+ * Syllables kept in the manifest on every run, whatever the selection sort
+ * says.
+ *
+ * `ma` is the canonical demonstration of tone in Mandarin: 妈 mother, 麻 hemp,
+ * 马 horse, 骂 to scold. None of the four is frequent enough in HSK 1 to win
+ * the sort, but that is exactly why the lesson needs them — four meanings that
+ * differ only in pitch is the whole point of tone, and a beginner needs to hear
+ * the set before any test. The entries are authored rather than derived so the
+ * gloss shown under each character is the one a lesson wants to say out loud.
+ */
+const CURATED_SYLLABLES: SyllablePlan[] = [
+  {
+    plain: "ma",
+    band: 1,
+    tones: [
+      { tone: 1, hanzi: "妈", pinyin: "mā", gloss: "mother" },
+      { tone: 2, hanzi: "麻", pinyin: "má", gloss: "hemp; numb" },
+      { tone: 3, hanzi: "马", pinyin: "mǎ", gloss: "horse" },
+      { tone: 4, hanzi: "骂", pinyin: "mà", gloss: "to scold" },
+    ],
+  },
+];
+
+/** Curated syllables first, then the sorted selection, de-duplicated by sound. */
+function withCurated(plans: SyllablePlan[]): SyllablePlan[] {
+  const seen = new Set(plans.map((plan) => plan.plain));
+  const curated = CURATED_SYLLABLES.filter((plan) => !seen.has(plan.plain));
+  return [...curated, ...plans];
+}
+
+/**
  * Pick syllables whose four tones are all taught, easiest band first.
  *
  * A syllable missing one tone is unusable: the drill offers all four options, so
@@ -332,7 +363,7 @@ async function main(): Promise<void> {
     return;
   }
 
-  const plans = selectSyllables(options.syllables);
+  const plans = withCurated(selectSyllables(options.syllables));
   if (plans.length === 0) {
     console.error("No four-tone syllables found; is content/generated populated?");
     process.exitCode = 1;

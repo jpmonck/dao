@@ -142,8 +142,23 @@ test("role-play uses an authored dialogue and asks only for the learner's lines"
   }
 });
 
+/**
+ * One single-syllable word, passed explicitly.
+ *
+ * These two tests are about grading, not about which words unit 5 happens to
+ * contain. Reading the targets out of a generated unit made them fail the day
+ * the syllabus changed the unit's word list, which is a false alarm: nothing
+ * about grading had moved.
+ */
+const singleSyllable = require(
+  words.find((word) => word.hanzi === "家"),
+  "家 should be in the lexicon",
+);
+const gradedSession = () =>
+  build({ words: [singleSyllable], length: 4 });
+
 test("grading accepts hanzi, tone-marked pinyin, and numeric pinyin", () => {
-  const session = build();
+  const session = gradedSession();
   const turn = session.turns.find((candidate) => candidate.answer?.hanzi.length === 1);
   assert.ok(turn?.answer);
 
@@ -158,7 +173,7 @@ test("grading accepts hanzi, tone-marked pinyin, and numeric pinyin", () => {
 });
 
 test("right syllables with the wrong tone are graded close, not wrong", () => {
-  const session = build();
+  const session = gradedSession();
   const turn = session.turns.find(
     (candidate) => candidate.kind === "elicit" && candidate.answer?.tones.length === 1,
   );
