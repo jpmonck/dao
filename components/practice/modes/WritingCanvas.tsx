@@ -271,7 +271,7 @@ export function WritingCanvas({ onAnswer, character: glyph, meaning, pinyin, rad
       <div className="flex flex-wrap items-center justify-center gap-3">
         <button
           onClick={reset}
-          className="rounded-chip bg-text-muted px-6 py-2 text-white hover:bg-text-muted/90"
+          className="rounded-chip bg-text-muted px-6 py-2 text-background hover:bg-text-muted/90"
         >
           Clear
         </button>

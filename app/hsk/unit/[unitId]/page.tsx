@@ -4,15 +4,22 @@ import { notFound } from "next/navigation";
 import { LessonSessionPlayer } from "@/components/audio/LessonSessionPlayer";
 import { DialogueReader } from "@/components/hsk/DialogueReader";
 import { UnitCompleteButton } from "@/components/hsk/UnitCompleteButton";
-import { WordChip } from "@/components/hsk/WordChip";
-import { BAND_LABELS, type HskBand } from "@/content/schema";
+import { ThemeToggle } from "@/components/theme/theme-toggle";
+import { UnitWordList } from "@/components/study/unit-word-list";
+import {
+  BAND_LABELS,
+  HSK_BANDS,
+  type HskBand,
+} from "@/content/schema";
 import { usesOnlyMetVocabulary } from "@/lib/audio/build-lesson";
 import { grammarTitle } from "@/lib/grammar/display";
 import {
   getDialogue,
   getGrammarForUnit,
   getLessonScript,
+  getManifest,
   getUnit,
+  getUnits,
   getWordsForUnit,
   getWordsTaughtBefore,
 } from "@/lib/content/load";
@@ -23,6 +30,19 @@ const numberFormat = new Intl.NumberFormat("en-US");
 
 function bandSlug(band: number): string {
   return band === 7 ? "7-9" : String(band);
+}
+
+function isChinese(value: string): boolean {
+  return /[\u3400-\u9fff]/.test(value);
+}
+
+/** The one character the hero is built around: the unit's first hanzi. */
+function heroCharacter(...candidates: string[]): string {
+  for (const candidate of candidates) {
+    const found = Array.from(candidate).find((char) => isChinese(char));
+    if (found) return found;
+  }
+  return "道";
 }
 
 export default async function HskUnitPage({
@@ -59,146 +79,256 @@ export default async function HskUnitPage({
   ).sort();
   const toneFocus = unitTones.length > 0 ? unitTones.join(",") : "1,2,3,4";
 
-  return (
-    <main className="min-h-screen bg-background text-foreground">
-      <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
-        <nav aria-label="Breadcrumb">
-          <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
-            <li>
-              <Link
-                href="/hsk"
-                className="rounded-sm underline-offset-4 hover:underline hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-              >
-                HSK spine
-              </Link>
-            </li>
-            <li aria-hidden="true">/</li>
-            <li>
-              <Link
-                href={`/hsk/${bandSlug(unit.band)}`}
-                className="rounded-sm underline-offset-4 hover:underline hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-              >
-                {bandLabel}
-              </Link>
-            </li>
-            <li aria-hidden="true">/</li>
-            <li aria-current="page" className="font-medium text-foreground">
-              Unit {unit.index}
-            </li>
-          </ol>
-        </nav>
+  // Position in the mountain, not just in the band: the learner has to be able
+  // to tell 20 units from 175.
+  const bandUnits = getUnits(unit.band as HskBand);
+  const bandPosition = Math.max(
+    1,
+    bandUnits.findIndex((entry) => entry.id === unit.id) + 1,
+  );
+  const unitsBefore = HSK_BANDS.filter((band) => band < unit.band).reduce(
+    (sum, band) => sum + getUnits(band).length,
+    0,
+  );
+  const curriculumPosition = unitsBefore + bandPosition;
+  const curriculumTotal = getManifest().counts.units;
+  const progressPercent = Math.min(
+    100,
+    Math.round((curriculumPosition / curriculumTotal) * 1000) / 10,
+  );
 
-        <header className="mt-6 space-y-2">
-          <p className="text-xs font-semibold uppercase tracking-wide text-primary">
-            {bandLabel} / Unit {unit.index}
+  const previousUnit = bandUnits[bandPosition - 2] ?? null;
+  const nextUnit = bandUnits[bandPosition] ?? null;
+
+  const chineseTitle = isChinese(unit.title) ? unit.title : unit.subtitle;
+  const englishTitle = chineseTitle === unit.title ? null : unit.title;
+  const hero = heroCharacter(unit.title, unit.subtitle, ...words.map((word) => word.hanzi));
+
+  return (
+    <main className="min-h-screen bg-background text-text">
+      {/* ---------------------------------------------------------- place */}
+      <header className="sticky top-0 z-30 border-b border-border bg-background">
+        <div className="flex h-10 items-center gap-3 px-4 sm:px-6">
+          <nav aria-label="Breadcrumb" className="min-w-0 flex-1">
+            <ol className="flex items-center gap-1.5 overflow-hidden text-micro uppercase text-text-muted">
+              <li className="shrink-0">
+                <Link
+                  href="/hsk"
+                  className="transition-colors duration-[160ms] hover:text-text"
+                >
+                  Curriculum
+                </Link>
+              </li>
+              <li aria-hidden="true" className="shrink-0 opacity-60">
+                /
+              </li>
+              <li className="shrink-0">
+                <Link
+                  href={`/hsk/${bandSlug(unit.band)}`}
+                  className="transition-colors duration-[160ms] hover:text-text"
+                >
+                  {bandLabel}
+                </Link>
+              </li>
+              <li aria-hidden="true" className="shrink-0 opacity-60">
+                /
+              </li>
+              <li aria-current="page" className="truncate text-text">
+                Unit {unit.index}
+              </li>
+            </ol>
+          </nav>
+          <p className="hidden shrink-0 text-micro uppercase text-text-muted tabular-nums md:block">
+            Unit {unit.index} of {bandUnits.length}
+            <span aria-hidden="true" className="px-1.5 opacity-60">
+              ·
+            </span>
+            {curriculumPosition} of {curriculumTotal}
           </p>
-          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-            {script.title}
+          <ThemeToggle />
+        </div>
+        {/* How far into the whole curriculum this unit sits. */}
+        <div aria-hidden="true" className="h-[3px] w-full bg-surface">
+          <div
+            className="h-full bg-brand"
+            style={{ width: `${progressPercent}%` }}
+          />
+        </div>
+        <p className="sr-only">
+          Unit {curriculumPosition} of {curriculumTotal} in the curriculum.
+        </p>
+      </header>
+
+      {/* --------------------------------------------------------- hero */}
+      <section className="relative overflow-hidden border-b border-border bg-surface">
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-6 -top-14 select-none font-display text-[10rem] leading-none text-text opacity-[0.06] sm:-right-10 sm:-top-24 sm:text-[13.75rem]"
+        >
+          {hero}
+        </span>
+
+        <div className="relative mx-auto w-full max-w-5xl px-4 py-10 sm:px-6 sm:py-16">
+          <p className="text-micro uppercase text-text-muted">
+            {bandLabel}
+            <span aria-hidden="true" className="px-1.5 opacity-60">
+              ·
+            </span>
+            Unit {bandPosition} of {bandUnits.length}
+          </p>
+          <h1 className="mt-3 max-w-[18ch] font-display text-display text-text">
+            {chineseTitle}
           </h1>
-          <p className="text-sm text-muted-foreground">
-            <span lang="zh-CN">{unit.subtitle}</span>
+          <p className="mt-3 flex flex-wrap items-baseline gap-x-3 text-small text-text-muted">
+            {englishTitle ? <span>{englishTitle}</span> : null}
+            {!isChinese(unit.subtitle) ? null : (
+              <span lang="zh-CN">{unit.subtitle}</span>
+            )}
           </p>
-          <p className="text-base leading-relaxed text-foreground/80">
+          <p className="mt-5 max-w-[64ch] text-lede leading-[1.6] text-text">
             {script.scenario}
           </p>
-          <div className="pt-1">
+
+          <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <Link
+              href="#listen"
+              className="text-small font-medium text-brand underline underline-offset-4 transition-colors duration-[160ms] hover:text-text"
+            >
+              Start with the audio lesson
+            </Link>
             <UnitCompleteButton unitId={unit.id} />
           </div>
 
-          <dl className="grid grid-cols-2 gap-2 pt-2 sm:grid-cols-3">
-            <div className="rounded-lg border border-border bg-card p-3">
-              <dt className="text-xs text-muted-foreground">Minutes</dt>
-              <dd className="mt-1 text-lg font-semibold tabular-nums">
-                {unit.targetMinutes}
-              </dd>
+          {/* Three facts, one strip. Dividers instead of three boxes. */}
+          <dl className="mt-9 grid grid-cols-3 border-y border-border">
+            <div className="py-4 pr-3 sm:pr-6">
+              <dt className="text-micro uppercase text-text-muted">Minutes</dt>
+              <dd className="mt-1 text-h2 tabular-nums">{unit.targetMinutes}</dd>
             </div>
-            <div className="rounded-lg border border-border bg-card p-3">
-              <dt className="text-xs text-muted-foreground">Words</dt>
-              <dd className="mt-1 text-lg font-semibold tabular-nums">
+            <div className="border-l border-border py-4 px-3 sm:px-6">
+              <dt className="text-micro uppercase text-text-muted">Words</dt>
+              <dd className="mt-1 text-h2 tabular-nums">
                 {numberFormat.format(words.length)}
               </dd>
             </div>
-            <div className="rounded-lg border border-border bg-card p-3">
-              <dt className="text-xs text-muted-foreground">Grammar points</dt>
-              <dd className="mt-1 text-lg font-semibold tabular-nums">
+            <div className="border-l border-border py-4 pl-3 sm:pl-6">
+              <dt className="text-micro uppercase text-text-muted">Grammar</dt>
+              <dd className="mt-1 text-h2 tabular-nums">
                 {numberFormat.format(grammar.length)}
               </dd>
             </div>
           </dl>
-        </header>
+        </div>
+      </section>
 
+      <div className="mx-auto w-full max-w-5xl px-4 sm:px-6">
+        {/* ----------------------------------------------------- listen */}
         <section
+          id="listen"
           aria-labelledby="audio-lesson-heading"
-          className="mt-8 border-t border-border pt-8"
+          className="scroll-mt-14 border-b border-border py-10 sm:py-12"
         >
-          <h2 id="audio-lesson-heading" className="sr-only">
-            Audio lesson
-          </h2>
-          <LessonSessionPlayer script={script} />
+          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+            <h2
+              id="audio-lesson-heading"
+              className="text-h2 font-semibold text-text"
+            >
+              Listen
+            </h2>
+            <p className="text-micro uppercase text-text-muted tabular-nums">
+              {unit.targetMinutes} min
+            </p>
+          </div>
+          <p className="mt-2 max-w-[64ch] text-body leading-[1.625] text-text-muted">
+            The unit as speech first: every line carries its English, and the
+            words stay inside what you have already met.
+          </p>
+          <div className="mt-6">
+            <LessonSessionPlayer script={script} />
+          </div>
         </section>
 
+        {/* ------------------------------------------------------- read */}
         {dialogue ? (
-          <div className="mt-10 border-t border-border pt-8">
-            <DialogueReader dialogue={dialogue} />
-          </div>
+          <section
+            aria-labelledby="dialogue-heading"
+            className="border-b border-border py-10 sm:py-12"
+          >
+            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <h2
+                id="dialogue-heading"
+                className="text-h2 font-semibold text-text"
+              >
+                Read
+              </h2>
+              <p className="text-micro uppercase text-text-muted">
+                {dialogue.turns.length} turns
+              </p>
+            </div>
+            <p className="mt-2 max-w-[64ch] text-body leading-[1.625] text-text-muted">
+              {dialogue.setting}
+            </p>
+            <div className="mt-6">
+              <DialogueReader dialogue={dialogue} />
+            </div>
+          </section>
         ) : null}
 
+        {/* ------------------------------------------------------ words */}
         <section
           aria-labelledby="words-heading"
-          className="mt-10 border-t border-border pt-8"
+          className="border-b border-border py-10 sm:py-12"
         >
-          <h2 id="words-heading" className="text-xl font-semibold">
-            Words
-          </h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            {numberFormat.format(words.length)} words in {bandLabel} unit{" "}
-            {unit.index}.
-          </p>
+          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+            <h2 id="words-heading" className="text-h2 font-semibold text-text">
+              Words
+            </h2>
+            <p className="text-micro uppercase text-text-muted tabular-nums">
+              {numberFormat.format(words.length)} words · {bandLabel} unit{" "}
+              {unit.index}
+            </p>
+          </div>
 
           {words.length > 0 ? (
-            <ul
-              aria-label={`Words in ${unit.title}`}
-              className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2"
-            >
-              {words.map((word) => (
-                <li key={word.id} className="min-w-0">
-                  <Link
-                    href={`/vocabulary/${word.id}`}
-                    className="block rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  >
-                    <WordChip
-                      hanzi={word.hanzi}
-                      pinyin={word.pinyin}
-                      gloss={word.meanings[0] ?? ""}
-                      tones={word.tones}
-                    />
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <UnitWordList
+              words={words.map((word) => ({
+                id: word.id,
+                hanzi: word.hanzi,
+                pinyin: word.pinyin,
+                gloss: word.meanings[0] ?? "",
+              }))}
+              label={`Words in ${unit.title}`}
+            />
           ) : (
-            <p className="mt-4 text-sm text-muted-foreground">
+            <p className="mt-4 max-w-[64ch] text-body text-text-muted">
               No words have been recorded for this unit yet.
             </p>
           )}
         </section>
 
+        {/* ---------------------------------------------------- grammar */}
         <section
           aria-labelledby="grammar-heading"
-          className="mt-10 border-t border-border pt-8"
+          className="border-b border-border py-10 sm:py-12"
         >
-          <h2 id="grammar-heading" className="text-xl font-semibold">
-            Grammar
-          </h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            {numberFormat.format(grammar.length)} grammar points for this unit.
-          </p>
+          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+            <h2
+              id="grammar-heading"
+              className="text-h2 font-semibold text-text"
+            >
+              Grammar
+            </h2>
+            <p className="text-micro uppercase text-text-muted tabular-nums">
+              {numberFormat.format(grammar.length)} points
+            </p>
+          </div>
 
           {grammar.length > 0 ? (
-            <ul className="mt-4 space-y-3">
+            <ul className="mt-4 border-t border-border">
               {grammar.map((point) => {
                 const readable = point.examples.find(
-                  (candidate) => candidate.zh && usesOnlyMetVocabulary(candidate.zh, metWords),
+                  (candidate) =>
+                    candidate.zh && usesOnlyMetVocabulary(candidate.zh, metWords),
                 );
                 const example = readable ?? point.examples[0] ?? null;
                 const exampleAhead = Boolean(example && !readable);
@@ -207,59 +337,59 @@ export default async function HskUnitPage({
                 return (
                   <li
                     key={point.id}
-                    className="rounded-lg border border-border bg-card p-4"
+                    className="max-w-[64ch] border-b border-border py-6"
                   >
-                    <div className="flex flex-wrap items-baseline justify-between gap-2">
-                      <h3 className="text-base font-semibold">
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                      <h3 className="text-h3 font-semibold text-text">
                         <Link
                           href={`/grammar/${point.id}`}
-                          className="underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                          className="underline-offset-4 transition-colors duration-[160ms] hover:text-brand hover:underline"
                         >
                           {english ?? name}
                         </Link>
                         {english ? (
                           <span
                             lang="zh-CN"
-                            className="ml-2 text-sm font-normal text-muted-foreground"
+                            className="ml-2 text-small font-normal text-text-muted"
                           >
                             {name}
                           </span>
                         ) : null}
                       </h3>
-                      <span className="text-xs text-muted-foreground">
+                      <span className="text-micro uppercase text-text-muted">
                         {point.categoryEnglish}
                       </span>
                     </div>
 
                     {point.explanation ? (
-                      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                      <p className="mt-2 text-body leading-[1.625] text-text-muted">
                         {point.explanation}
                       </p>
                     ) : null}
 
-                    <p className="mt-2 text-sm leading-relaxed">
-                      <span className="font-medium text-muted-foreground">
-                        Pattern:{" "}
+                    <p className="mt-2 text-body leading-[1.625] text-text">
+                      <span className="text-micro uppercase text-text-muted">
+                        Pattern{" "}
                       </span>
                       <span lang="zh-CN">{point.pattern ?? "Not listed"}</span>
                     </p>
 
                     {example ? (
                       <>
-                        <p className="mt-1.5 text-sm leading-relaxed">
-                          <span className="font-medium text-muted-foreground">
-                            Example:{" "}
+                        <p className="mt-1.5 text-body leading-[1.625] text-text">
+                          <span className="text-micro uppercase text-text-muted">
+                            Example{" "}
                           </span>
                           <span lang="zh-CN">{example.zh}</span>
                           {example.en ? (
-                            <span className="text-muted-foreground">
+                            <span className="text-text-muted">
                               {" "}
                               ({example.en})
                             </span>
                           ) : null}
                         </p>
                         {exampleAhead ? (
-                          <p className="mt-0.5 text-xs text-muted-foreground">
+                          <p className="mt-1 text-small text-text-muted">
                             This example uses words from later units.
                           </p>
                         ) : null}
@@ -268,7 +398,7 @@ export default async function HskUnitPage({
 
                     <Link
                       href={`/grammar/${point.id}`}
-                      className="mt-2 inline-block text-sm font-medium text-primary underline underline-offset-4"
+                      className="mt-3 inline-block text-small font-medium text-brand underline underline-offset-4 transition-colors duration-[160ms] hover:text-text"
                     >
                       Read this point →
                     </Link>
@@ -277,78 +407,159 @@ export default async function HskUnitPage({
               })}
             </ul>
           ) : (
-            <p className="mt-4 text-sm text-muted-foreground">
+            <p className="mt-4 max-w-[64ch] text-body text-text-muted">
               No grammar points have been recorded for this unit yet.
             </p>
           )}
         </section>
 
+        {/* --------------------------------------------------- practice */}
         <section
           aria-labelledby="practice-heading"
-          className="mt-10 border-t border-border pt-8"
+          className="border-b border-border py-10 sm:py-12"
         >
-          <h2 id="practice-heading" className="text-xl font-semibold">
-            Practice this unit
-          </h2>
-          <p className="mt-1 text-sm text-muted-foreground">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+            <h2
+              id="practice-heading"
+              className="text-h2 font-semibold text-text"
+            >
+              Practice this unit
+            </h2>
+            <p className="text-micro uppercase text-text-muted">{bandLabel}</p>
+          </div>
+          <p className="mt-2 max-w-[64ch] text-body leading-[1.625] text-text-muted">
             Drills stay inside {bandLabel} vocabulary. The tone drill is aimed at
             the tones that actually appear in these words; sentence building and
             listening draw on the whole band, so they can include words from
             units you have not reached yet — every prompt carries its English.
           </p>
           {unit.band === 1 && unit.index === 1 ? (
-            <p className="mt-3 rounded-lg border border-primary/40 bg-primary/5 px-3 py-2 text-sm leading-relaxed">
+            <p className="mt-3 max-w-[64ch] border-l-2 border-brand pl-4 text-body leading-[1.625] text-text">
               Never heard the tones?{" "}
               <Link
                 href="/drills/tone/first"
-                className="font-medium text-primary underline underline-offset-4"
+                className="font-medium text-brand underline underline-offset-4 transition-colors duration-[160ms] hover:text-text"
               >
                 The six-minute first-tones lesson
               </Link>{" "}
-              comes before this unit, not after it. Every word below depends on it.
+              comes before this unit, not after it. Every word below depends on
+              it.
             </p>
           ) : null}
-          <div className="mt-4 grid gap-2 sm:grid-cols-3">
+
+          <div className="mt-6 grid grid-cols-1 sm:grid-cols-3">
             <Link
               href={`/drills/tone?focus=${toneFocus}`}
-              className="rounded-lg border border-border bg-card p-4 transition-colors hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              className="group border-b border-border py-5 transition-colors duration-[160ms] hover:text-brand sm:border-b-0 sm:border-l sm:border-border sm:pl-5 sm:first:border-l-0 sm:first:pl-0"
             >
-              <span className="block text-sm font-medium">Tone drill</span>
-              <span className="mt-1 block text-xs text-muted-foreground">
+              <span className="block text-body font-medium text-text transition-colors duration-[160ms] group-hover:text-brand">
+                Tone drill
+              </span>
+              <span className="mt-1 block text-small leading-snug text-text-muted">
                 Tones {unitTones.join(", ")} — hear the difference and label it.
               </span>
             </Link>
             <Link
               href={`/drills/grammar?band=${unit.band}`}
-              className="rounded-lg border border-border bg-card p-4 transition-colors hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              className="group border-b border-border py-5 transition-colors duration-[160ms] hover:text-brand sm:border-b-0 sm:border-l sm:border-border sm:pl-5 sm:first:border-l-0 sm:first:pl-0"
             >
-              <span className="block text-sm font-medium">Sentence building</span>
-              <span className="mt-1 block text-xs text-muted-foreground">
+              <span className="block text-body font-medium text-text transition-colors duration-[160ms] group-hover:text-brand">
+                Sentence building
+              </span>
+              <span className="mt-1 block text-small leading-snug text-text-muted">
                 Put {bandLabel} sentences back in order.
               </span>
             </Link>
             <Link
               href={`/drills/listening?band=${unit.band}`}
-              className="rounded-lg border border-border bg-card p-4 transition-colors hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              className="group border-b border-border py-5 transition-colors duration-[160ms] hover:text-brand sm:border-b-0 sm:border-l sm:border-border sm:pl-5 sm:first:border-l-0 sm:first:pl-0"
             >
-              <span className="block text-sm font-medium">Listening</span>
-              <span className="mt-1 block text-xs text-muted-foreground">
+              <span className="block text-body font-medium text-text transition-colors duration-[160ms] group-hover:text-brand">
+                Listening
+              </span>
+              <span className="mt-1 block text-small leading-snug text-text-muted">
                 Understand lines from {bandLabel} dialogues.
               </span>
             </Link>
           </div>
         </section>
 
-        <nav
-          aria-label="Unit links"
-          className="mt-10 border-t border-border pt-6"
-        >
-          <Link
-            href={`/hsk/${bandSlug(unit.band)}`}
-            className="text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-          >
-            Back to {bandLabel} units
-          </Link>
+        {/* ------------------------------------------ where to go next */}
+        <nav aria-label="Unit navigation" className="py-10 sm:py-12">
+          <div className="flex flex-col gap-6 sm:flex-row sm:items-baseline sm:justify-between">
+            {previousUnit ? (
+              <Link
+                href={`/hsk/unit/${previousUnit.id}`}
+                className="group min-w-0 text-left"
+              >
+                <span className="block text-micro uppercase text-text-muted">
+                  Previous unit
+                </span>
+                <span className="mt-1 block truncate text-body text-text transition-colors duration-[160ms] group-hover:text-brand">
+                  <span lang="zh-CN">
+                    {isChinese(previousUnit.title)
+                      ? previousUnit.title
+                      : previousUnit.subtitle}
+                  </span>
+                  <span className="text-text-muted">
+                    {" "}
+                    · {previousUnit.index}
+                  </span>
+                </span>
+              </Link>
+            ) : (
+              <Link href={`/hsk/${bandSlug(unit.band)}`} className="group">
+                <span className="block text-micro uppercase text-text-muted">
+                  Start here
+                </span>
+                <span className="mt-1 block text-body text-text transition-colors duration-[160ms] group-hover:text-brand">
+                  All {bandLabel} units
+                </span>
+              </Link>
+            )}
+
+            <Link
+              href={`/hsk/${bandSlug(unit.band)}`}
+              className="shrink-0 text-small text-text-muted underline underline-offset-4 transition-colors duration-[160ms] hover:text-text"
+            >
+              {bandLabel} contents
+            </Link>
+
+            {nextUnit ? (
+              <Link
+                href={`/hsk/unit/${nextUnit.id}`}
+                className="group min-w-0 text-left sm:text-right"
+              >
+                <span className="block text-micro uppercase text-text-muted">
+                  Next unit
+                </span>
+                <span className="mt-1 block truncate text-body text-text transition-colors duration-[160ms] group-hover:text-brand">
+                  <span lang="zh-CN">
+                    {isChinese(nextUnit.title)
+                      ? nextUnit.title
+                      : nextUnit.subtitle}
+                  </span>
+                  <span className="text-text-muted"> · {nextUnit.index}</span>
+                </span>
+              </Link>
+            ) : (
+              <Link
+                href={`/hsk/${bandSlug(unit.band)}`}
+                className="group sm:text-right"
+              >
+                <span className="block text-micro uppercase text-text-muted">
+                  End of band
+                </span>
+                <span className="mt-1 block text-body text-text transition-colors duration-[160ms] group-hover:text-brand">
+                  Back to {bandLabel}
+                </span>
+              </Link>
+            )}
+          </div>
+
+          <p className="mt-8 text-micro uppercase text-text-muted tabular-nums">
+            Unit {curriculumPosition} of {curriculumTotal} in the curriculum
+          </p>
         </nav>
       </div>
     </main>

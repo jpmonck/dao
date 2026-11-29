@@ -171,7 +171,7 @@ export function RadicalDetailView({ radical, onStartPractice, userLevel }: Radic
   return (
     <div className="bg-surface rounded-panel shadow-panel overflow-hidden">
       {/* Header */}
-      <div className="bg-brand p-6 text-white">
+      <div className="bg-brand p-6 text-brand-contrast">
         <div className="flex items-center justify-between mb-4">
           <div>
             <div className="text-6xl font-serif mb-2">{radical.radical}</div>
@@ -288,7 +288,7 @@ export function RadicalDetailView({ radical, onStartPractice, userLevel }: Radic
               className={`
  flex items-center gap-3 p-4 rounded-chip font-medium transition-colors
  ${isUnlocked
- ? 'bg-brand hover:bg-brand/90 text-white shadow-panel'
+ ? 'bg-brand hover:bg-brand/90 text-brand-contrast shadow-panel'
  : 'bg-border text-text-muted cursor-not-allowed'
  }`}
             >

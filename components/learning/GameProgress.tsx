@@ -32,7 +32,7 @@ export function GameProgress({ progress, achievements = [], onLevelUp }: GamePro
       <motion.div
         initial={{ scale: 0.9 }}
         animate={{ scale: 1 }}
-        className="bg-brand rounded-panel p-6 text-white text-center shadow-panel"
+        className="bg-brand rounded-panel p-6 text-brand-contrast text-center shadow-panel"
       >
         <div className="text-4xl font-bold mb-1">Level {currentLevel}</div>
         <div className="text-sm opacity-90">Radical Master</div>
@@ -129,7 +129,7 @@ export function GameProgress({ progress, achievements = [], onLevelUp }: GamePro
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
           onClick={onLevelUp}
-          className="w-full bg-success text-white font-bold py-3 rounded-chip shadow-panel hover:shadow-panel transition-colors"
+          className="w-full bg-success text-on-success font-bold py-3 rounded-chip shadow-panel hover:shadow-panel transition-colors"
         >
           <TrendingUp className="w-5 h-5 inline mr-2" />
           Level Up Available!

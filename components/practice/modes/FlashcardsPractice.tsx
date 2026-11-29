@@ -113,7 +113,7 @@ export function FlashcardsPractice({ onAnswer, radical }: FlashcardsPracticeProp
           >
             {/* Front of card */}
             <div
-              className="absolute inset-0 bg-brand rounded-panel shadow-panel flex items-center justify-center text-white"
+              className="absolute inset-0 bg-brand rounded-panel shadow-panel flex items-center justify-center text-brand-contrast"
               style={{ 
                 backfaceVisibility: 'hidden',
                 WebkitBackfaceVisibility: 'hidden',
@@ -129,7 +129,7 @@ export function FlashcardsPractice({ onAnswer, radical }: FlashcardsPracticeProp
 
             {/* Back of card */}
             <div
-              className="absolute inset-0 bg-success rounded-panel shadow-panel flex items-center justify-center text-white"
+              className="absolute inset-0 bg-success rounded-panel shadow-panel flex items-center justify-center text-on-success"
               style={{ 
                 backfaceVisibility: 'hidden',
                 WebkitBackfaceVisibility: 'hidden',

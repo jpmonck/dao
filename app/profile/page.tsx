@@ -57,7 +57,7 @@ export default async function ProfilePage() {
             <CardContent className="space-y-6">
               <div className="flex items-center gap-6">
                 <Avatar className="h-24 w-24 border border-brand">
-                  <AvatarFallback className="bg-brand text-white text-2xl font-bold">
+                  <AvatarFallback className="bg-brand text-brand-contrast text-2xl font-bold">
                     {userInitials}
                   </AvatarFallback>
                 </Avatar>

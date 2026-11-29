@@ -68,7 +68,7 @@ export function LearningPathVisualizer({
                     animate={{ scale: 1 }}
                     className="flex h-16 w-16 items-center justify-center rounded-full bg-success shadow-panel"
                   >
-                    <CheckCircle2 className="h-8 w-8 text-white" />
+                    <CheckCircle2 className="h-8 w-8 text-on-success" />
                   </motion.div>
                 ) : isCurrent ? (
                   <motion.div
@@ -76,7 +76,7 @@ export function LearningPathVisualizer({
                     transition={{ repeat: Infinity, duration: 2 }}
                     className="flex h-16 w-16 items-center justify-center rounded-full bg-brand shadow-panel ring-4 ring-focus-ring"
                   >
-                    <Circle className="h-8 w-8 text-white fill-white" />
+                    <Circle className="h-8 w-8 text-brand-contrast fill-brand-contrast" />
                   </motion.div>
                 ) : isLocked ? (
                   <div className="flex h-16 w-16 items-center justify-center rounded-full bg-border">

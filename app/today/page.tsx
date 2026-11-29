@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { TodaySession, type TodayUnit } from "@/components/session/TodaySession";
+import { TodayView, type TodayUnit } from "@/components/study/today-view";
 import { HSK_BANDS, type HskBand } from "@/content/schema";
 import { getUnits } from "@/lib/content/load";
 
@@ -30,8 +30,8 @@ export default function TodayPage() {
   }
 
   return (
-    <main className="min-h-screen bg-background text-foreground">
-      <TodaySession unitsByBand={unitsByBand} defaultBand={1} />
+    <main className="min-h-screen bg-background text-text">
+      <TodayView unitsByBand={unitsByBand} defaultBand={1} />
     </main>
   );
 }

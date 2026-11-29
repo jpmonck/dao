@@ -223,13 +223,13 @@ export function TutorPersonalitySystem({ userId }: TutorPersonalitySystemProps) 
           <div className="flex items-center gap-3">
             <div className="text-4xl">{selectedPersonality.avatar}</div>
             <div>
-              <h3 className="text-white font-bold text-lg">{selectedPersonality.name}</h3>
-              <p className="text-white/80 text-sm">{selectedPersonality.description}</p>
+              <h3 className="text-brand-contrast font-bold text-lg">{selectedPersonality.name}</h3>
+              <p className="text-brand-contrast/80 text-sm">{selectedPersonality.description}</p>
             </div>
           </div>
           <button
             onClick={() => setShowPersonalitySelector(!showPersonalitySelector)}
-            className="bg-surface/20 hover:bg-surface/30 text-white px-4 py-2 rounded-chip transition-colors text-sm font-medium"
+            className="bg-surface/20 hover:bg-surface/30 text-brand-contrast px-4 py-2 rounded-chip transition-colors text-sm font-medium"
           >
             Switch Tutor
           </button>
@@ -253,12 +253,12 @@ export function TutorPersonalitySystem({ userId }: TutorPersonalitySystemProps) 
                   className={`
                     p-3 rounded-chip border transition-colors text-left
                     ${selectedPersonality.id === personality.id
-                      ? `bg-gradient-to-r ${personality.color} text-white border-transparent`
+                      ? `bg-gradient-to-r ${personality.color} text-brand-contrast border-transparent`
  : 'bg-surface border-border hover:border-brand'
  }`}
                 >
                   <div className="text-2xl mb-1">{personality.avatar}</div>
-                  <div className={`text-xs font-semibold ${selectedPersonality.id === personality.id ? 'text-white' : 'text-text'}`}>
+                  <div className={`text-xs font-semibold ${selectedPersonality.id === personality.id ? 'text-brand-contrast' : 'text-text'}`}>
                     {personality.name}
                   </div>
                 </button>
@@ -279,7 +279,7 @@ export function TutorPersonalitySystem({ userId }: TutorPersonalitySystemProps) 
               className={`flex gap-3 ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}
             >
               {message.role === 'tutor' && (
-                <div className={`w-8 h-8 rounded-full bg-gradient-to-r ${selectedPersonality.color} flex items-center justify-center text-white text-lg flex-shrink-0`}>
+                <div className={`w-8 h-8 rounded-full bg-gradient-to-r ${selectedPersonality.color} flex items-center justify-center text-brand-contrast text-lg flex-shrink-0`}>
                   {selectedPersonality.avatar}
                 </div>
               )}
@@ -287,7 +287,7 @@ export function TutorPersonalitySystem({ userId }: TutorPersonalitySystemProps) 
                 max-w-[80%] rounded-panel px-4 py-2
                 ${message.role === 'user'
                   ? 'bg-brand text-brand-contrast'
-                  : `bg-gradient-to-r ${selectedPersonality.color} text-white`
+                  : `bg-gradient-to-r ${selectedPersonality.color} text-brand-contrast`
                 }
               `}>
                 <p className="text-sm whitespace-pre-wrap">{message.content}</p>
@@ -309,7 +309,7 @@ export function TutorPersonalitySystem({ userId }: TutorPersonalitySystemProps) 
             animate={{ opacity: 1 }}
             className="flex gap-3"
           >
-            <div className={`w-8 h-8 rounded-full bg-gradient-to-r ${selectedPersonality.color} flex items-center justify-center text-white text-lg`}>
+            <div className={`w-8 h-8 rounded-full bg-gradient-to-r ${selectedPersonality.color} flex items-center justify-center text-brand-contrast text-lg`}>
               {selectedPersonality.avatar}
             </div>
             <div className="bg-border rounded-panel px-4 py-2">
@@ -341,7 +341,7 @@ export function TutorPersonalitySystem({ userId }: TutorPersonalitySystemProps) 
             className={`px-6 py-2 rounded-chip font-medium transition-colors flex items-center gap-2 ${
  loading || !input.trim()
  ? 'bg-border text-text-muted cursor-not-allowed'
- :`bg-gradient-to-r ${selectedPersonality.color} text-white hover:opacity-90`
+ :`bg-gradient-to-r ${selectedPersonality.color} text-brand-contrast hover:opacity-90`
             }`}
           >
             <Send className="w-4 h-4" />

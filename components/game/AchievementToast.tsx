@@ -42,18 +42,18 @@ export function AchievementToast() {
               <div className="text-4xl">{achievement.icon}</div>
               <div className="flex-1">
                 <div className="flex items-center gap-2 mb-1">
-                  <Trophy className="w-5 h-5 text-white" />
-                  <h3 className="font-bold text-white text-lg">Achievement Unlocked!</h3>
+                  <Trophy className="w-5 h-5 text-on-warning" />
+                  <h3 className="font-bold text-on-warning text-lg">Achievement Unlocked!</h3>
                 </div>
-                <p className="text-white font-semibold mb-1">{achievement.name}</p>
-                <p className="text-white/90 text-sm">{achievement.description}</p>
+                <p className="text-on-warning font-semibold mb-1">{achievement.name}</p>
+                <p className="text-on-warning/90 text-sm">{achievement.description}</p>
                 <div className="mt-2 flex items-center gap-2">
-                  <span className="text-white/80 text-xs">+{achievement.xpReward} XP</span>
+                  <span className="text-on-warning/80 text-xs">+{achievement.xpReward} XP</span>
                 </div>
               </div>
               <button
                 onClick={() => setAchievements(prev => prev.filter(a => a.id !== achievement.id))}
-                className="text-white/80 hover:text-white transition-colors"
+                className="text-on-warning/80 hover:text-on-warning transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>

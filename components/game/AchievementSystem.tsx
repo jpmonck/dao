@@ -278,7 +278,7 @@ function AchievementCard({ achievement, onUnlock }: { achievement: Achievement; 
       className={`
         relative p-4 rounded-panel border transition-colors
         ${isUnlocked
-          ? `bg-gradient-to-br ${tierColors[achievement.tier]} border-transparent text-white shadow-panel`
+          ? `bg-gradient-to-br ${tierColors[achievement.tier]} border-transparent text-brand-contrast shadow-panel`
  : 'bg-surface border-border text-text opacity-60'
  }
 `}
@@ -290,7 +290,7 @@ function AchievementCard({ achievement, onUnlock }: { achievement: Achievement; 
       <h3 className="font-bold text-lg mb-1">{achievement.name}</h3>
 
       {/* Description */}
-      <p className={`text-sm mb-3 ${isUnlocked ? 'text-white/90' : 'text-text-muted'}`}>
+      <p className={`text-sm mb-3 ${isUnlocked ? 'text-brand-contrast/90' : 'text-text-muted'}`}>
         {achievement.description}
       </p>
 
@@ -313,7 +313,7 @@ function AchievementCard({ achievement, onUnlock }: { achievement: Achievement; 
       )}
 
       {/* XP Reward */}
-      <div className={`flex items-center gap-1 text-xs ${isUnlocked ? 'text-white/80' : 'text-text-muted'}`}>
+      <div className={`flex items-center gap-1 text-xs ${isUnlocked ? 'text-brand-contrast/80' : 'text-text-muted'}`}>
         <Zap className="w-3 h-3" />
         <span>{achievement.xpReward} XP</span>
       </div>
@@ -321,7 +321,7 @@ function AchievementCard({ achievement, onUnlock }: { achievement: Achievement; 
       {/* Unlocked Badge */}
       {isUnlocked && (
         <div className="absolute top-2 right-2">
-          <Award className="w-5 h-5 text-white" />
+          <Award className="w-5 h-5 text-brand-contrast" />
         </div>
       )}
     </motion.div>
