@@ -120,7 +120,7 @@ export default async function WordPage({ params }: PageProps) {
         </header>
 
         <section aria-labelledby="characters-heading" className="mt-10 border-t border-border pt-8">
-          <h2 id="characters-heading" className="text-xl font-semibold">
+          <h2 id="characters-heading" className="text-h2 font-semibold">
             Characters
           </h2>
           <ul className="mt-4 grid gap-2 sm:grid-cols-2">
@@ -154,7 +154,7 @@ export default async function WordPage({ params }: PageProps) {
 
         {example ? (
           <section aria-labelledby="example-heading" className="mt-10 border-t border-border pt-8">
-            <h2 id="example-heading" className="text-xl font-semibold">
+            <h2 id="example-heading" className="text-h2 font-semibold">
               In a sentence
             </h2>
             <blockquote className="mt-3 rounded-chip border border-border bg-card p-4">
@@ -171,7 +171,7 @@ export default async function WordPage({ params }: PageProps) {
 
         {relatedGrammar.length > 0 ? (
           <section aria-labelledby="grammar-heading" className="mt-10 border-t border-border pt-8">
-            <h2 id="grammar-heading" className="text-xl font-semibold">
+            <h2 id="grammar-heading" className="text-h2 font-semibold">
               Grammar points using this word
             </h2>
             <ul className="mt-3 space-y-2">
@@ -202,7 +202,7 @@ export default async function WordPage({ params }: PageProps) {
         ) : null}
 
         <section aria-labelledby="practice-heading" className="mt-10 border-t border-border pt-8">
-          <h2 id="practice-heading" className="text-xl font-semibold">
+          <h2 id="practice-heading" className="text-h2 font-semibold">
             Practice this word
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">

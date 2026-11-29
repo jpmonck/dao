@@ -118,7 +118,7 @@ export default async function GrammarPointPage({ params }: PageProps) {
         ) : null}
 
         <section aria-labelledby="examples-heading" className="mt-8">
-          <h2 id="examples-heading" className="text-xl font-semibold">
+          <h2 id="examples-heading" className="text-h2 font-semibold">
             Examples
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">

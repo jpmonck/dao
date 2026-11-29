@@ -87,7 +87,7 @@ export default async function VocabularyPage({
 
         <section aria-labelledby="band-words-heading" className="mt-6">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 id="band-words-heading" className="text-xl font-semibold">
+            <h2 id="band-words-heading" className="text-h2 font-semibold">
               {BAND_LABELS[band]} words
             </h2>
             <p className="text-sm text-muted-foreground">
