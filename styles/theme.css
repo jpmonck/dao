@@ -1,12 +1,17 @@
 /*
  * Dao theme foundation.
  *
+ * Identity: "Ink and Paper". Warm paper, one ink, one jade, one seal. There is
+ * no blue in any mode; the seal is the only warm accent in the product, and it
+ * is reserved (see --seal below).
+ *
  * Three modes, one set of semantic tokens:
  *
- *   light        default; follows the OS unless the learner chooses otherwise
- *   dark         the light/dark pair for night reading
- *   low-sensory  a standalone calm mode: warm paper, no gradients, no shadows,
- *                no motion, longer reading measure and a serif body
+ *   light        default; paper by day, follows the OS unless the learner
+ *                chooses otherwise
+ *   dark         night ink for long reading sessions
+ *   low-sensory  a standalone calm room: quieter paper, no gradients, no
+ *                shadows, no motion, longer reading measure and a serif body
  *
  * Pages should style against these tokens (bg-surface, text-text-muted,
  * border-border, text-accent, ...) instead of literal palette classes. The
@@ -21,18 +26,20 @@
 :root {
   color-scheme: light;
 
-  --background: #ffffff;
-  --surface: #f8fafc;
+  --background: #faf7f2;
+  --surface: #ffffff;
   --surface-raised: #ffffff;
-  --text: #0f172a;
-  --text-muted: #5b6b80;
-  --border: #e2e8f0;
-  --accent: #2563eb;
+  --text: #14181c;
+  --text-muted: #5c6672;
+  --border: #e7e0d6;
+  --accent: #1d4e43;
   --accent-contrast: #ffffff;
-  --success: #15803d;
-  --warning: #b45309;
-  --danger: #b91c1c;
-  --focus-ring: #2563eb;
+  --success: #2f7a4f;
+  /* Supplied #9a6a12 measured 4.42:1 on paper, just under AA. Darkened by
+     three steps in green and one in blue; same hue, now 4.61:1. */
+  --warning: #976711;
+  --danger: #a33a32;
+  --focus-ring: #1d4e43;
 
   /* Text on a solid status fill. Kept separate from --accent-contrast because
      the dark-mode status colours are light tints and need dark text. */
@@ -42,8 +49,17 @@
 
   /* Supporting tokens. --accent-soft is the legacy shadcn "accent" hover/active
      tint; --accent is the brand colour that drives links and primary actions. */
-  --accent-soft: #f1f5f9;
-  --accent-soft-foreground: #0f172a;
+  --accent-soft: #e8f0ec;
+  --accent-soft-foreground: #14181c;
+
+  /* Seal red: the carved chop in the corner of a page. It is ONLY for the 道
+     mark, unit numbers and tone-4 marks. Never use it for body text, links or
+     status — those are --text, --accent and --success/--warning/--danger. */
+  --seal: #b23a2e;
+
+  /* The one gradient in the product, and only behind the landing hero. Every
+     other mode sets its own wash; low-sensory turns it off. */
+  --hero-wash: radial-gradient(60% 50% at 70% 0%, rgba(29, 78, 67, 0.1), transparent 70%);
 
   --font-body: var(--font-geist-sans), 'Geist', ui-sans-serif, system-ui, sans-serif;
   --body-line-height: 1.6;
@@ -61,31 +77,35 @@
   --dao-shadow-panel: none;
 }
 
-/* Night reading. Not a filter or an inverted light theme: surfaces are blue-black
-   so long reading sessions do not glow, and the accent lightens so it still
-   passes AA against the background. */
+/* Night ink. Not a filter or an inverted light theme: surfaces are near-black
+   with only a cool temperature, never a blue hue, and the accent lightens to
+   jade so it still passes AA against the background. */
 .dark {
   color-scheme: dark;
 
-  --background: #0b1120;
-  --surface: #131c2e;
-  --surface-raised: #1c2740;
-  --text: #e8eef7;
-  --text-muted: #a3b1c6;
-  --border: #2d3a52;
-  --accent: #7db3ff;
-  --accent-contrast: #0b1120;
+  --background: #0b0f14;
+  --surface: #121820;
+  --surface-raised: #1a222c;
+  --text: #e8eae6;
+  --text-muted: #9aa3a9;
+  --border: #232b33;
+  --accent: #7fd1b9;
+  --accent-contrast: #0b0f14;
   --success: #6ee7a8;
   --warning: #f7c86b;
   --danger: #ff8f8f;
-  --focus-ring: #8fc2ff;
+  --focus-ring: #7fd1b9;
 
-  --on-success: #0b1120;
-  --on-warning: #0b1120;
-  --on-danger: #0b1120;
+  --on-success: #0b0f14;
+  --on-warning: #0b0f14;
+  --on-danger: #0b0f14;
 
-  --accent-soft: #1d2b45;
-  --accent-soft-foreground: #e8eef7;
+  --accent-soft: #16241f;
+  --accent-soft-foreground: #e8eae6;
+
+  --seal: #e8735f;
+
+  --hero-wash: radial-gradient(60% 50% at 70% 0%, rgba(127, 209, 185, 0.08), transparent 70%);
 
   --body-line-height: 1.65;
 
@@ -93,31 +113,35 @@
   --dao-shadow-panel: 0 1px 2px rgb(0 0 0 / 0.4);
 }
 
-/* Low-sensory is a third, standalone choice, not "dark but quieter". Warm paper,
-   distance from pure black/white, no gradients or shadows, and a serif body with
-   room to breathe. Every text pair still passes WCAG AA. */
+/* Calm room is a third, standalone choice, not "dark but quieter". Quieter warm
+   paper, distance from pure black/white, no gradients or shadows, and a serif
+   body with room to breathe. Every text pair still passes WCAG AA. */
 .low-sensory {
   color-scheme: light;
 
-  --background: #f3efe6;
-  --surface: #ece7dc;
-  --surface-raised: #f8f5ee;
-  --text: #3d3a34;
-  --text-muted: #5e5a50;
-  --border: #cfc8b8;
-  --accent: #35635a;
+  --background: #f2ede3;
+  --surface: #eae4d8;
+  --surface-raised: #f6f2ea;
+  --text: #3b3a35;
+  --text-muted: #5f5c55;
+  --border: #d3cbb9;
+  --accent: #4a5a52;
   --accent-contrast: #f7f4ec;
   --success: #3f6212;
   --warning: #7a5200;
   --danger: #8a3030;
-  --focus-ring: #35635a;
+  --focus-ring: #4a5a52;
 
   --on-success: #f7f4ec;
   --on-warning: #f7f4ec;
   --on-danger: #f7f4ec;
 
-  --accent-soft: #e3ddd0;
-  --accent-soft-foreground: #3d3a34;
+  --accent-soft: #e2dccd;
+  --accent-soft-foreground: #3b3a35;
+
+  --seal: #8a5a4a;
+
+  --hero-wash: none;
 
   --font-body: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
   --body-line-height: 1.85;
@@ -156,6 +180,9 @@
   --color-on-warning: var(--on-warning);
   --color-on-danger: var(--on-danger);
   --color-focus-ring: var(--focus-ring);
+  /* Reserved: 道 mark, unit numbers, tone-4 marks. Never body text, links or
+     status. See the --seal comment in :root. */
+  --color-seal: var(--seal);
 
   /* Legacy shadcn names, kept so existing markup keeps working. */
   --color-foreground: var(--text);
@@ -408,6 +435,15 @@ html.low-sensory .bg-clip-text {
 }
 
 /* --------------------------------------------------------- rendering wins */
+
+/*
+ * The landing hero wash. One gradient in the whole product; it is painted from
+ * --hero-wash so each mode owns its own tint and low-sensory sets it to none.
+ * Nothing else may use a gradient.
+ */
+.hero-wash {
+  background-image: var(--hero-wash, none);
+}
 
 /*
  * One route-level fade, 220ms, opacity 0->1 and a 4px lift. Nothing else in the

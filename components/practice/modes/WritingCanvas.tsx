@@ -48,6 +48,8 @@ function renderCharacterMask(character: string): { mask: InkMask; cells: number 
   const empty = { mask: maskFromStrokes([], GRID), cells: 0 };
   if (!ctx) return empty;
 
+  // Black glyph on white is the offscreen comparison buffer, not UI colour: the
+  // scorer thresholds on luminance, so these two must stay literal.
   ctx.fillStyle = '#ffffff';
   ctx.fillRect(0, 0, resolution, resolution);
   ctx.fillStyle = '#000000';
@@ -78,6 +80,17 @@ function renderCharacterMask(character: string): { mask: InkMask; cells: number 
   return { mask, cells: countInk(mask) };
 }
 
+/**
+ * Writing ink. Canvas cannot use CSS variables, so the resolved --text token is
+ * read at draw time. That keeps the stroke in the palette in every mode (ink in
+ * light, paper in night ink, warm ink in the calm room) instead of a literal.
+ */
+function inkColor(): string {
+  if (typeof document === 'undefined') return '#14181c';
+  const value = getComputedStyle(document.documentElement).getPropertyValue('--text').trim();
+  return value || '#14181c';
+}
+
 /** Draw a mask as small squares, for the "what was judged" strip. */
 function MaskPreview({ mask, className }: { mask: InkMask; className: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -88,7 +101,7 @@ function MaskPreview({ mask, className }: { mask: InkMask; className: string }) 
     const ctx = canvas?.getContext('2d');
     if (!canvas || !ctx) return;
     ctx.clearRect(0, 0, cells, cells);
-    ctx.fillStyle = '#3b82f6';
+    ctx.fillStyle = inkColor();
     const unit = cells / mask.size;
     for (let y = 0; y < mask.size; y += 1) {
       for (let x = 0; x < mask.size; x += 1) {
@@ -162,7 +175,7 @@ export function WritingCanvas({ onAnswer, character: glyph, meaning, pinyin, rad
     const point = toCanvas(event);
     strokesRef.current.push([point]);
     drawingRef.current = true;
-    ctx.strokeStyle = '#3b82f6';
+    ctx.strokeStyle = inkColor();
     ctx.lineWidth = 12;
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';

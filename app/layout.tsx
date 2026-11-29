@@ -13,7 +13,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#2563eb",
+  // Ink and Paper: jade chrome in both modes; the old blue here was a literal.
+  themeColor: "#1D4E43",
   width: "device-width",
   initialScale: 1,
   userScalable: true,

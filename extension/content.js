@@ -46,7 +46,7 @@
         top: 10px;
         right: 10px;
         background: white;
-        border: 2px solid #3b82f6;
+        border: 2px solid #1d4e43;
         border-radius: 8px;
         padding: 12px;
         box-shadow: 0 4px 6px rgba(0,0,0,0.1);
@@ -55,8 +55,8 @@
         font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       }
       .shoulder-angel-suggestion {
-        background: #eff6ff;
-        border-left: 3px solid #3b82f6;
+        background: #e8f0ec;
+        border-left: 3px solid #1d4e43;
         padding: 8px;
         margin: 4px 0;
         border-radius: 4px;
@@ -230,7 +230,7 @@
       width: 50px;
       height: 50px;
       border-radius: 50%;
-      background: #3b82f6;
+      background: #1d4e43;
       color: white;
       border: none;
       cursor: pointer;

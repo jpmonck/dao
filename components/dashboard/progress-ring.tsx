@@ -43,7 +43,7 @@ export function ProgressRing({
             cx={size / 2}
             cy={size / 2}
             r={radius}
-            stroke="#e5e7eb"
+            stroke="var(--border)"
             strokeWidth={strokeWidth}
             fill="none"
           />
