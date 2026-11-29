@@ -6,6 +6,7 @@ import { TutorPersonalitySystem } from '@/components/ai-tutor/TutorPersonalitySy
 import { VoiceToneAnalysis } from '@/components/voice/VoiceToneAnalysis';
 import { Trophy, Bot, Mic, BookOpen, Users, TrendingUp } from 'lucide-react';
 import { MainNav } from '@/components/layout/main-nav';
+import { displaySerif } from "@/lib/fonts/display";
 
 export default function FeaturesPage() {
   const [activeTab, setActiveTab] = useState<'achievements' | 'tutor' | 'voice' | 'srs'>('achievements');
@@ -18,11 +19,11 @@ export default function FeaturesPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-brand/20">
+    <div className={`min-h-screen bg-brand/20 ${displaySerif.variable}`}>
       <MainNav />
       <div className="container mx-auto p-6">
         <div className="mb-8">
-          <h1 className="text-4xl font-bold text-text mb-2">
+          <h1 className="font-display text-display text-text mb-2">
             Learning Features
           </h1>
           <p className="text-text-muted">
@@ -53,7 +54,7 @@ export default function FeaturesPage() {
         </div>
 
         {/* Feature Content */}
-        <div className="bg-surface rounded-panel shadow-panel p-6">
+        <div className="bg-surface rounded-panel border border-border shadow-panel p-6">
           {activeTab === 'achievements' && (
             <div>
               <h2 className="text-2xl font-bold text-text mb-4">

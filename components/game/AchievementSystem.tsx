@@ -161,14 +161,14 @@ export function AchievementSystem({ userId, onAchievementUnlocked }: Achievement
 
   if (loading) {
     return (
-      <div className="bg-surface rounded-panel p-8 shadow-panel text-center">
+      <div className="bg-surface rounded-panel border border-border p-8 shadow-panel text-center">
         <div className="text-text-muted">Loading achievements...</div>
       </div>
     );
   }
 
   return (
-    <div className="bg-surface rounded-panel shadow-panel p-6">
+    <div className="bg-surface rounded-panel border border-border shadow-panel p-6">
       {/* Header */}
       <div className="flex items-center justify-between mb-6">
         <div>

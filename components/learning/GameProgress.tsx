@@ -39,7 +39,7 @@ export function GameProgress({ progress, achievements = [], onLevelUp }: GamePro
       </motion.div>
 
       {/* XP Progress */}
-      <div className="bg-surface rounded-chip p-4 shadow-panel">
+      <div className="bg-surface rounded-chip border border-border p-4 shadow-panel">
         <div className="flex justify-between items-center mb-2">
           <span className="text-sm font-medium text-text">XP Progress</span>
           <span className="text-sm font-bold text-brand">
@@ -62,7 +62,7 @@ export function GameProgress({ progress, achievements = [], onLevelUp }: GamePro
       {/* Stats Grid */}
       <div className="grid grid-cols-2 gap-3">
         {/* Total XP */}
-        <div className="bg-surface rounded-chip p-3 shadow-panel">
+        <div className="bg-surface rounded-chip border border-border p-3 shadow-panel">
           <div className="flex items-center gap-2 mb-1">
             <Zap className="w-4 h-4 text-warning" />
             <span className="text-xs text-text-muted">Total XP</span>
@@ -73,7 +73,7 @@ export function GameProgress({ progress, achievements = [], onLevelUp }: GamePro
         </div>
 
         {/* Daily Streak */}
-        <div className="bg-surface rounded-chip p-3 shadow-panel">
+        <div className="bg-surface rounded-chip border border-border p-3 shadow-panel">
           <div className="flex items-center gap-2 mb-1">
             <Flame className="w-4 h-4 text-warning" />
             <span className="text-xs text-text-muted">Streak</span>
@@ -86,7 +86,7 @@ export function GameProgress({ progress, achievements = [], onLevelUp }: GamePro
 
       {/* Recent Achievements */}
       {achievements.length > 0 && (
-        <div className="bg-surface rounded-chip p-4 shadow-panel">
+        <div className="bg-surface rounded-chip border border-border p-4 shadow-panel">
           <div className="flex items-center gap-2 mb-3">
             <Award className="w-5 h-5 text-warning" />
             <span className="font-semibold text-text">Recent Achievements</span>

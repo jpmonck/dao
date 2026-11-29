@@ -143,7 +143,7 @@ export function RadicalDetailView({ radical, onStartPractice, userLevel }: Radic
 
   if (!radical) {
     return (
-      <div className="bg-surface rounded-panel p-12 shadow-panel text-center">
+      <div className="bg-surface rounded-panel border border-border p-12 shadow-panel text-center">
         <div className="text-6xl mb-4">🎯</div>
         <h2 className="text-2xl font-bold mb-2 text-text">
           {language === 'zh-pinyin' ? (
@@ -169,7 +169,7 @@ export function RadicalDetailView({ radical, onStartPractice, userLevel }: Radic
   const isUnlocked = userLevel >= radical.unlocked_at_level;
 
   return (
-    <div className="bg-surface rounded-panel shadow-panel overflow-hidden">
+    <div className="bg-surface rounded-panel border border-border shadow-panel overflow-hidden">
       {/* Header */}
       <div className="bg-brand p-6 text-brand-contrast">
         <div className="flex items-center justify-between mb-4">

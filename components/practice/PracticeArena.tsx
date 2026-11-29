@@ -138,7 +138,7 @@ export function PracticeArena() {
     : 0;
 
   return (
-    <div className="bg-surface rounded-panel shadow-panel p-6 h-full flex flex-col">
+    <div className="bg-surface rounded-panel border border-border shadow-panel p-6 h-full flex flex-col">
       {/* Practice Mode Selector */}
       <div className="flex space-x-2 mb-6 overflow-x-auto pb-2 scrollbar-hide">
         {PRACTICE_MODES.map((mode) => (

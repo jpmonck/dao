@@ -128,14 +128,14 @@ export function RadicalNavigation() {
 
   if (loading) {
     return (
-      <div className="bg-surface rounded-panel shadow-panel p-4 h-full flex items-center justify-center">
+      <div className="bg-surface rounded-panel border border-border shadow-panel p-4 h-full flex items-center justify-center">
         <div className="text-text-muted">Loading radicals...</div>
       </div>
     );
   }
 
   return (
-    <div className="bg-surface rounded-panel shadow-panel p-4 h-full flex flex-col">
+    <div className="bg-surface rounded-panel border border-border shadow-panel p-4 h-full flex flex-col">
       {/* Header */}
       <div className="flex items-center justify-between mb-6">
         <h2 className="text-xl font-bold text-text">部首导航</h2>

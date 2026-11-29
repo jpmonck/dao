@@ -142,7 +142,7 @@ export function VoiceToneAnalysis() {
   }
 
   return (
-    <div className="bg-surface rounded-panel shadow-panel p-6">
+    <div className="bg-surface rounded-panel border border-border shadow-panel p-6">
       <h2 className="text-2xl font-bold text-text mb-6 flex items-center gap-2">
         <Waves className="w-6 h-6 text-brand" />
         Voice & Tone Analysis

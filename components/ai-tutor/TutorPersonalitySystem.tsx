@@ -216,7 +216,7 @@ export function TutorPersonalitySystem({ userId }: TutorPersonalitySystemProps) 
   }
 
   return (
-    <div className="bg-surface rounded-panel shadow-panel h-full flex flex-col">
+    <div className="bg-surface rounded-panel border border-border shadow-panel h-full flex flex-col">
       {/* Header */}
       <div className={`bg-gradient-to-r ${selectedPersonality.color} p-4 rounded-t-panel`}>
         <div className="flex items-center justify-between">
