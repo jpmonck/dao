@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   LayoutDashboard,
   Sun,
@@ -29,6 +29,7 @@ import {
   Radio,
   Gauge,
   Network,
+  Ellipsis,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -135,6 +136,43 @@ const navigationItems = [
   },
 ];
 
+/**
+ * Seventeen destinations do not fit on one row: the full set measures about
+ * 1,835px before the logo and account controls, so even a 1,920px window
+ * overflows. The bar therefore carries the destinations a learner reaches for
+ * every day, and the rest live in a grouped "More" menu. Nothing is dropped —
+ * every destination is reachable from the wide bar, from "More", and from the
+ * compact menu.
+ */
+const PRIMARY_KEYS = [
+  "nav.today",
+  "nav.curriculum",
+  "nav.review",
+  "nav.read",
+  "nav.write",
+  "nav.progress",
+];
+
+const MORE_GROUPS: ReadonlyArray<{ label: string; keys: string[] }> = [
+  {
+    label: "Learn",
+    keys: ["nav.learn", "nav.characters", "nav.vocabulary", "nav.grammar"],
+  },
+  {
+    label: "Practice",
+    keys: ["nav.drills", "nav.pronounce", "nav.converse"],
+  },
+  {
+    label: "Explore",
+    keys: ["nav.tutors", "nav.immerse", "nav.atlas", "nav.shapes"],
+  },
+];
+
+const NAV_BY_KEY = new Map(navigationItems.map((item) => [item.key, item]));
+const PRIMARY_ITEMS = PRIMARY_KEYS.map((key) => NAV_BY_KEY.get(key)).filter(
+  (item): item is (typeof navigationItems)[number] => Boolean(item),
+);
+
 export function MainNav() {
   const pathname = usePathname();
   const router = useRouter();
@@ -143,6 +181,58 @@ export function MainNav() {
   const [userProfile, setUserProfile] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const supabase = createClient();
+
+  // Whether the wide row fits is measured, not guessed: the bar renders a
+  // hidden copy of the row at its natural width and compares that with the
+  // space the row actually has. Adding a destination, translating a label or
+  // widening the account controls moves the breakpoint on its own.
+  const [wide, setWide] = useState(false);
+  const slotRef = useRef<HTMLDivElement>(null);
+  const measureRef = useRef<HTMLDivElement>(null);
+  const compactRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const slot = slotRef.current;
+    const ghost = measureRef.current;
+    if (!slot || !ghost) return;
+
+    let frame = 0;
+    const check = () => {
+      const required = Math.ceil(ghost.getBoundingClientRect().width);
+      setWide((current) => {
+        // While compact, the trigger occupies space the bar would get back.
+        // Count it, or the row could look too wide to fit only because the
+        // button that would disappear is sitting in the way.
+        const reclaimed = current ? 0 : (compactRef.current?.offsetWidth ?? 0);
+        const available = slot.clientWidth + reclaimed;
+        // One pixel of slack so a sub-pixel measurement cannot clip a label.
+        return required > 0 && required + 1 <= available;
+      });
+    };
+    const schedule = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(check);
+    };
+
+    check();
+    const resize = new ResizeObserver(schedule);
+    resize.observe(slot);
+    resize.observe(ghost);
+    const mutations = new MutationObserver(schedule);
+    mutations.observe(ghost, {
+      childList: true,
+      subtree: true,
+      characterData: true,
+      attributes: true,
+    });
+    void document.fonts?.ready.then(schedule);
+
+    return () => {
+      cancelAnimationFrame(frame);
+      resize.disconnect();
+      mutations.disconnect();
+    };
+  }, [language, loading]);
 
   useEffect(() => {
     loadUser();
@@ -210,11 +300,83 @@ export function MainNav() {
 
   const displayName = userProfile?.full_name || user?.email?.split('@')[0] || 'User';
 
+  const navLabel = (key: string) => {
+    const label = t(key);
+    return language === "zh-pinyin" ? (
+      <TextWithPinyinUnderneath>{label}</TextWithPinyinUnderneath>
+    ) : (
+      label
+    );
+  };
+
+  const desktopLink = (item: (typeof navigationItems)[number]) => {
+    const isActive =
+      pathname === item.href || pathname?.startsWith(item.href + "/");
+    return (
+      <Link key={item.href} href={item.href} className="shrink-0">
+        <div
+          className={cn(
+            "flex items-center gap-2 whitespace-nowrap rounded-chip px-2.5 py-2",
+            isActive
+              ? "bg-surface text-brand"
+              : "text-text-muted hover:bg-surface hover:text-text"
+          )}
+        >
+          <item.icon className="h-4 w-4 shrink-0" />
+          <span className="font-medium">{navLabel(item.key)}</span>
+        </div>
+      </Link>
+    );
+  };
+
+  // The same tree is painted when it fits and measured when it does not, so
+  // the breakpoint can never disagree with the content.
+  const desktopRow = (
+    <div className="flex items-center gap-1 whitespace-nowrap">
+      {PRIMARY_ITEMS.map(desktopLink)}
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button
+            variant="ghost"
+            size="sm"
+            className="gap-1 px-2.5 font-medium"
+            aria-label="More destinations"
+          >
+            <Ellipsis className="h-4 w-4 shrink-0" />
+            <span>More</span>
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end" className="w-56">
+          {MORE_GROUPS.map((group, index) => (
+            <div key={group.label}>
+              {index > 0 ? <DropdownMenuSeparator /> : null}
+              <DropdownMenuLabel className="text-xs font-medium text-text-muted">
+                {group.label}
+              </DropdownMenuLabel>
+              {group.keys.map((key) => {
+                const item = NAV_BY_KEY.get(key);
+                if (!item) return null;
+                return (
+                  <Link key={item.href} href={item.href}>
+                    <DropdownMenuItem className="cursor-pointer">
+                      <item.icon className="mr-2 h-4 w-4" />
+                      <span>{navLabel(item.key)}</span>
+                    </DropdownMenuItem>
+                  </Link>
+                );
+              })}
+            </div>
+          ))}
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </div>
+  );
+
   return (
     <nav className="sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
       <div className="container mx-auto flex h-16 items-center justify-between px-4">
         {/* Logo */}
-        <Link href="/" className="flex items-center space-x-2">
+        <Link href="/" className="flex shrink-0 items-center space-x-2">
           <div className="flex items-center space-x-2">
             <div className="flex h-10 w-10 items-center justify-center rounded-chip bg-brand shadow-panel">
               <span className="text-xl font-bold text-brand-contrast">道</span>
@@ -229,63 +391,57 @@ export function MainNav() {
         </Link>
 
         {/* Navigation Items */}
-        <div className="hidden xl:flex items-center space-x-1">
-          {navigationItems.map((item) => {
-            const isActive = pathname === item.href || pathname?.startsWith(item.href + "/");
-            const label = t(item.key);
-            return (
-              <Link key={item.href} href={item.href}>
-                <div
-                  className={cn(
-                    "flex items-center space-x-2 px-2.5 py-2 rounded-chip transition-colors",
-                    isActive
-                      ? "bg-surface text-brand"
-                      : "text-text-muted hover:bg-surface hover:text-text"
-                  )}
-                >
-                  <item.icon className="h-4 w-4" />
-                  <span className="font-medium">
-                    {language === 'zh-pinyin' ? (
-                      <TextWithPinyinUnderneath>{label}</TextWithPinyinUnderneath>
-                    ) : (
-                      label
-                    )}
-                  </span>
-                </div>
-              </Link>
-            );
-          })}
+        <div
+          ref={slotRef}
+          className="relative flex min-w-0 flex-1 items-center justify-center overflow-hidden px-2"
+        >
+          {/*
+            Invisible at natural width: this is the measurement the breakpoint
+            is derived from. `invisible` keeps it out of paints and focus order;
+            it stays in layout so its intrinsic width is real.
+          */}
+          <div
+            ref={measureRef}
+            aria-hidden="true"
+            className="pointer-events-none invisible absolute left-0 top-1/2 flex -translate-y-1/2 items-center gap-1 whitespace-nowrap"
+          >
+            {desktopRow}
+          </div>
+
+          {wide ? <div className="flex items-center">{desktopRow}</div> : null}
         </div>
 
         {/* User Profile & Menu */}
-        <div className="flex items-center space-x-2 sm:space-x-4">
+        <div className="flex shrink-0 items-center space-x-2 sm:space-x-4">
           {/* Compact navigation for widths where the full bar does not fit. */}
-          <div className="xl:hidden">
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="icon" aria-label="Open navigation">
-                  <Menu className="h-5 w-5" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-72">
-                {navigationItems.map((item) => (
-                  <Link key={item.href} href={item.href}>
-                    <DropdownMenuItem className="cursor-pointer">
-                      <item.icon className="mr-2 h-4 w-4" />
-                      <span>{t(item.key)}</span>
-                    </DropdownMenuItem>
-                  </Link>
-                ))}
-                <DropdownMenuSeparator />
-                <div className="px-2 py-2">
-                  <p className="mb-2 text-xs font-medium text-text-muted">
-                    Theme
-                  </p>
-                  <ThemeToggle variant="panel" />
-                </div>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          </div>
+          {wide ? null : (
+            <div ref={compactRef}>
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="ghost" size="icon" aria-label="Open navigation">
+                    <Menu className="h-5 w-5" />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="w-72">
+                  {navigationItems.map((item) => (
+                    <Link key={item.href} href={item.href}>
+                      <DropdownMenuItem className="cursor-pointer">
+                        <item.icon className="mr-2 h-4 w-4" />
+                        <span>{navLabel(item.key)}</span>
+                      </DropdownMenuItem>
+                    </Link>
+                  ))}
+                  <DropdownMenuSeparator />
+                  <div className="px-2 py-2">
+                    <p className="mb-2 text-xs font-medium text-text-muted">
+                      Theme
+                    </p>
+                    <ThemeToggle variant="panel" />
+                  </div>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </div>
+          )}
 
           {/* Appearance */}
           <div className="hidden items-center sm:flex">
