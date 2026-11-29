@@ -15,6 +15,7 @@ const nextConfig = {
     "/**/*": [
       "./content/generated/**/*.json",
       "./content/dialogues/**/*.json",
+      "./content/practice/**/*.json",
     ],
   },
 }
