@@ -440,7 +440,7 @@ export function buildLessonScript(sources: LessonSources): LessonScript {
 
   // ---- Mouth: backward build-up ------------------------------------------
   t.begin("mouth");
-  const buildSentence = chooseSentence(grammar, metWords);
+  const buildSentence = chooseSentence(grammar, metWords, sources.dialogue);
   t.add({
     kind: "narrate",
     speak: {
@@ -741,7 +741,11 @@ export function buildLessonScript(sources: LessonSources): LessonScript {
       id: g.id,
       title: g.title,
       pattern: g.pattern,
-      example: g.examples[0]?.zh ?? null,
+      // The lesson summary must not print a sentence the learner cannot read.
+      // When every official example for the point uses later vocabulary, show
+      // nothing rather than a disclosure the lesson has no room to explain.
+      example:
+        g.examples.find((e) => e.zh && usesOnlyMetVocabulary(e.zh, metWords))?.zh ?? null,
     })),
   });
 
@@ -824,6 +828,7 @@ function pickTonePairs(words: Word[], count: number): Word[] {
 function chooseSentence(
   grammar: GrammarPoint[],
   metWords: Word[] = [],
+  dialogue: DialogueInput | null | undefined = null,
 ): { zh: string; en: string | null } | null {
   for (const point of grammar) {
     const example = point.examples.find(
@@ -835,6 +840,22 @@ function chooseSentence(
     );
     if (example) return example;
   }
+
+  // Every official example for this unit uses a word the learner has not met.
+  // The authored dialogue is written to the unit's own vocabulary, so a line
+  // from it is a better model than a sentence from unit 12. Character coverage
+  // is still checked: the dialogue constraint is word-level, and a name or a
+  // stray character can fall outside the met set.
+  if (dialogue) {
+    const turn = dialogue.turns.find(
+      (candidate) =>
+        Array.from(candidate.hanzi).length >= 4 &&
+        isSpeakableExample(candidate.hanzi) &&
+        usesOnlyMetVocabulary(candidate.hanzi, metWords),
+    );
+    if (turn) return { zh: turn.hanzi, en: turn.en };
+  }
+
   return null;
 }
 

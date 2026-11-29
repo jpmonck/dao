@@ -165,6 +165,47 @@ describe("lesson sentences", () => {
     }
   });
 
+  it("models a mouth sentence the learner can actually read", () => {
+    // Units 3, 5, 6 and 8 have no official grammar example inside their own
+    // vocabulary. Before the dialogue fallback, those lessons silently skipped
+    // the model; when they did show one it could be a unit-12 sentence. The
+    // model is the line the learner copies, so it has to be readable now.
+    for (const { unit, lesson, met } of bandOne) {
+      if (unit.index > 8) continue;
+      assert.ok(lesson, `${unit.id} has a lesson`);
+      if (!lesson) continue;
+      const models = lesson.script.segments.filter(
+        (segment) => segment.section === "mouth" && segment.kind === "model",
+      );
+      assert.ok(models.length >= 1, `${unit.id} skips the model sentence entirely`);
+      for (const segment of models) {
+        const text = segment.speak?.text ?? "";
+        assert.ok(
+          usesOnlyMetVocabulary(text, met),
+          `${unit.id} models "${text}" before its words are taught`,
+        );
+      }
+    }
+  });
+
+  it("never prints a grammar example the learner cannot read", () => {
+    // `script.grammar[].example` used to be `examples[0]` regardless of scope:
+    // unit 1's summary could show 我哥哥是大学生。. A grammar point with no
+    // readable example now shows none rather than a sentence from unit 5.
+    for (const { unit, lesson, met } of bandOne) {
+      if (unit.index > 8) continue;
+      assert.ok(lesson, `${unit.id} has a lesson`);
+      if (!lesson) continue;
+      for (const point of lesson.script.grammar) {
+        if (!point.example) continue;
+        assert.ok(
+          usesOnlyMetVocabulary(point.example, met),
+          `${unit.id} prints "${point.example}" for ${point.id} before its words are taught`,
+        );
+      }
+    }
+  });
+
   it("does not build a table into a sentence", () => {
     for (const { unit, lesson } of bandOne) {
       assert.ok(lesson, `${unit.id} has a lesson`);
