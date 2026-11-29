@@ -1,0 +1,360 @@
+/*
+ * Dao theme foundation.
+ *
+ * Three modes, one set of semantic tokens:
+ *
+ *   light        default; follows the OS unless the learner chooses otherwise
+ *   dark         the light/dark pair for night reading
+ *   low-sensory  a standalone calm mode: warm paper, no gradients, no shadows,
+ *                no motion, longer reading measure and a serif body
+ *
+ * Pages should style against these tokens (bg-surface, text-text-muted,
+ * border-border, text-accent, ...) instead of literal palette classes. The
+ * legacy shadcn names (background, foreground, card, primary, muted,
+ * destructive, ring) are mapped below so existing markup keeps working.
+ *
+ * Mode is selected by a class + data-mode on <html>. The blocking script in
+ * app/layout.tsx applies it before first paint; ThemeProvider keeps it in sync
+ * after hydration.
+ */
+
+:root {
+  color-scheme: light;
+
+  --background: #ffffff;
+  --surface: #f8fafc;
+  --surface-raised: #ffffff;
+  --text: #0f172a;
+  --text-muted: #5b6b80;
+  --border: #e2e8f0;
+  --accent: #2563eb;
+  --accent-contrast: #ffffff;
+  --success: #15803d;
+  --warning: #b45309;
+  --danger: #b91c1c;
+  --focus-ring: #2563eb;
+
+  /* Text on a solid status fill. Kept separate from --accent-contrast because
+     the dark-mode status colours are light tints and need dark text. */
+  --on-success: #ffffff;
+  --on-warning: #ffffff;
+  --on-danger: #ffffff;
+
+  /* Supporting tokens. --accent-soft is the legacy shadcn "accent" hover/active
+     tint; --accent is the brand colour that drives links and primary actions. */
+  --accent-soft: #f1f5f9;
+  --accent-soft-foreground: #0f172a;
+
+  --font-body: var(--font-geist-sans), 'Geist', ui-sans-serif, system-ui, sans-serif;
+  --body-line-height: 1.6;
+  --body-letter-spacing: 0;
+  --reading-measure: 68ch;
+  --space-unit: 0.25rem;
+  --motion-duration: 160ms;
+
+  /* Shape. Panels are 10px, chips 8px, pills are fully round. No elevation in
+     light: separation comes from a 1px border. */
+  --dao-radius-panel: 10px;
+  --dao-radius-chip: 8px;
+  --dao-radius-pill: 9999px;
+  --dao-shadow-panel: none;
+}
+
+/* Night reading. Not a filter or an inverted light theme: surfaces are blue-black
+   so long reading sessions do not glow, and the accent lightens so it still
+   passes AA against the background. */
+.dark {
+  color-scheme: dark;
+
+  --background: #0b1120;
+  --surface: #131c2e;
+  --surface-raised: #1c2740;
+  --text: #e8eef7;
+  --text-muted: #a3b1c6;
+  --border: #2d3a52;
+  --accent: #7db3ff;
+  --accent-contrast: #0b1120;
+  --success: #6ee7a8;
+  --warning: #f7c86b;
+  --danger: #ff8f8f;
+  --focus-ring: #8fc2ff;
+
+  --on-success: #0b1120;
+  --on-warning: #0b1120;
+  --on-danger: #0b1120;
+
+  --accent-soft: #1d2b45;
+  --accent-soft-foreground: #e8eef7;
+
+  --body-line-height: 1.65;
+
+  /* The only shadow in the system: a hairline lift for raised surfaces at night. */
+  --dao-shadow-panel: 0 1px 2px rgb(0 0 0 / 0.4);
+}
+
+/* Low-sensory is a third, standalone choice, not "dark but quieter". Warm paper,
+   distance from pure black/white, no gradients or shadows, and a serif body with
+   room to breathe. Every text pair still passes WCAG AA. */
+.low-sensory {
+  color-scheme: light;
+
+  --background: #f3efe6;
+  --surface: #ece7dc;
+  --surface-raised: #f8f5ee;
+  --text: #3d3a34;
+  --text-muted: #5e5a50;
+  --border: #cfc8b8;
+  --accent: #35635a;
+  --accent-contrast: #f7f4ec;
+  --success: #3f6212;
+  --warning: #7a5200;
+  --danger: #8a3030;
+  --focus-ring: #35635a;
+
+  --on-success: #f7f4ec;
+  --on-warning: #f7f4ec;
+  --on-danger: #f7f4ec;
+
+  --accent-soft: #e3ddd0;
+  --accent-soft-foreground: #3d3a34;
+
+  --font-body: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+  --body-line-height: 1.85;
+  --body-letter-spacing: 0.01em;
+  --reading-measure: 62ch;
+  --space-unit: 0.3125rem;
+  --motion-duration: 0ms;
+  --dao-shadow-panel: none;
+}
+
+@theme inline {
+  --font-sans: var(--font-body);
+  /* No webfont: nothing in the app renders monospace, and preloading Geist
+     Mono cost 68 KB on every page view. The system stack is the fallback. */
+  --font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace;
+
+  /* The semantic surface the design pass should use. */
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-border: var(--border);
+  --color-brand: var(--accent);
+  --color-brand-contrast: var(--accent-contrast);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-on-success: var(--on-success);
+  --color-on-warning: var(--on-warning);
+  --color-on-danger: var(--on-danger);
+  --color-focus-ring: var(--focus-ring);
+
+  /* Legacy shadcn names, kept so existing markup keeps working. */
+  --color-foreground: var(--text);
+  --color-card: var(--surface);
+  --color-card-foreground: var(--text);
+  --color-popover: var(--surface-raised);
+  --color-popover-foreground: var(--text);
+  --color-primary: var(--accent);
+  --color-primary-foreground: var(--accent-contrast);
+  --color-secondary: var(--surface);
+  --color-secondary-foreground: var(--text);
+  --color-muted: var(--surface);
+  --color-muted-foreground: var(--text-muted);
+  --color-accent: var(--accent-soft);
+  --color-accent-foreground: var(--accent-soft-foreground);
+  --color-destructive: var(--danger);
+  --color-destructive-foreground: var(--accent-contrast);
+  --color-input: var(--border);
+  --color-ring: var(--focus-ring);
+  --radius: 0.5rem;
+
+  /* Shape utilities: rounded-panel, rounded-chip, rounded-pill, shadow-panel. */
+  --radius-panel: var(--dao-radius-panel);
+  --radius-chip: var(--dao-radius-chip);
+  --radius-pill: var(--dao-radius-pill);
+  --shadow-panel: var(--dao-shadow-panel);
+
+  /* One motion budget for the whole app. Utilities pick this up, so low-sensory
+     (which sets --motion-duration to 0ms) turns every transition off. */
+  --default-transition-duration: var(--motion-duration);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    background-color: var(--background);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--text);
+    font-family: var(--font-body);
+    line-height: var(--body-line-height);
+    letter-spacing: var(--body-letter-spacing);
+  }
+
+  /*
+   * One focus ring for the whole app. The !important is deliberate: shadcn's
+   * `outline-none` + box-shadow ring would otherwise hide it, and low-sensory
+   * mode removes shadows entirely.
+   */
+  :is(a, button, input, select, textarea, summary, [tabindex]:not([tabindex='-1'])):focus-visible {
+    outline: 3px solid var(--focus-ring) !important;
+    outline-offset: 2px !important;
+  }
+}
+
+/* ---------------------------------------------------------------- controls */
+
+.theme-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.125rem;
+  padding: 0.125rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background-color: var(--surface);
+}
+
+.theme-switch-option {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-width: 1.75rem;
+  height: 1.75rem;
+  padding: 0 0.4375rem;
+  border: 0;
+  border-radius: 999px;
+  background-color: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.8125rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.theme-switch-option:hover {
+  color: var(--text);
+  background-color: var(--accent-soft);
+}
+
+.theme-switch-option[data-mode-option='light'][aria-checked='true'],
+.theme-switch-option[data-mode-option='dark'][aria-checked='true'],
+.theme-switch-option[data-mode-option='low-sensory'][aria-checked='true'] {
+  background-color: var(--accent);
+  color: var(--accent-contrast);
+}
+
+/*
+ * The selected segment is painted from the html[data-mode] set by the blocking
+ * head script, so the control is already correct before React hydrates.
+ * After hydration these selectors and aria-checked agree.
+ */
+html[data-mode='light'] [data-mode-option='light'],
+html[data-mode='dark'] [data-mode-option='dark'],
+html[data-mode='low-sensory'] [data-mode-option='low-sensory'] {
+  background-color: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.theme-switch-panel {
+  border-radius: 0.75rem;
+  padding: 0.25rem;
+}
+
+.theme-switch-reset {
+  margin-top: 0.5rem;
+  padding: 0.25rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.75rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.theme-switch-reset:disabled {
+  cursor: default;
+  text-decoration: none;
+  opacity: 1;
+}
+
+/* ------------------------------------------------- motion + calm-room rules */
+
+/*
+ * Respect the OS setting independently of the chosen mode. Someone who picks
+ * dark mode still gets reduced motion if their system asks for it.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/*
+ * Low-sensory forces the same behaviour for everyone in that mode: nothing
+ * animates for longer than the reduced-motion threshold, nothing parallaxes,
+ * and framer-motion's inline transforms are pinned to rest.
+ */
+html.low-sensory {
+  scroll-behavior: auto !important;
+}
+
+html.low-sensory *,
+html.low-sensory *::before,
+html.low-sensory *::after {
+  animation-duration: 0.01ms !important;
+  animation-delay: 0ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  transition-delay: 0ms !important;
+  scroll-behavior: auto !important;
+  background-attachment: scroll !important;
+}
+
+/* Motion-library transforms live in the style attribute alongside an inline
+   opacity. Radix popper wrappers (dropdown/select positioning) only carry a
+   transform, and the flashcard flip carries rotateY, so both keep working. */
+html.low-sensory [style*='transform'][style*='opacity']:not([style*='rotateY']) {
+  transform: none !important;
+}
+
+html.low-sensory [class*='hover:-translate'],
+html.low-sensory [class*='hover:translate'],
+html.low-sensory [class*='hover:scale'],
+html.low-sensory [class*='hover:rotate'],
+html.low-sensory [class*='group-hover:scale'],
+html.low-sensory [class*='group-hover:translate'],
+html.low-sensory [class*='group-hover:rotate'] {
+  transform: none !important;
+}
+
+/* No gradients, glows or drop shadows in the calm room. */
+html.low-sensory *,
+html.low-sensory *::before,
+html.low-sensory *::after {
+  box-shadow: none !important;
+  text-shadow: none !important;
+  background-image: none !important;
+}
+
+/* Gradient-clipped text would turn invisible once background images are off. */
+html.low-sensory .text-transparent,
+html.low-sensory .bg-clip-text {
+  color: var(--text) !important;
+}

@@ -1,34 +1,14 @@
 @import 'tailwindcss';
+@import '../styles/theme.css';
 
-@theme inline {
-  /* Self-hosted via the `geist` package: no network fetch at build time. */
-  --font-sans: var(--font-geist-sans), 'Geist', ui-sans-serif, system-ui, sans-serif;
-  /* No webfont: nothing in the app renders monospace, and preloading Geist
-     Mono cost 68 KB on every page view. The system stack is the fallback if
-     something ever needs it. */
-  --font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace;
-  
-  --color-background: #ffffff;
-  --color-foreground: #0f172a;
-  --color-card: #ffffff;
-  --color-card-foreground: #0f172a;
-  --color-popover: #ffffff;
-  --color-popover-foreground: #0f172a;
-  --color-primary: #2563eb;
-  --color-primary-foreground: #ffffff;
-  --color-secondary: #f1f5f9;
-  --color-secondary-foreground: #0f172a;
-  --color-muted: #f1f5f9;
-  --color-muted-foreground: #64748b;
-  --color-accent: #f1f5f9;
-  --color-accent-foreground: #0f172a;
-  --color-destructive: #ef4444;
-  --color-destructive-foreground: #ffffff;
-  --color-border: #e2e8f0;
-  --color-input: #e2e8f0;
-  --color-ring: #2563eb;
-  --radius: 0.5rem;
-}
+/*
+ * Mode is a class on <html>, not the OS media query by default. The blocking
+ * script in app/layout.tsx resolves light/dark from prefers-color-scheme until
+ * the learner makes an explicit choice, then persists it. Class-based variants
+ * are what make an explicit "light" win on a dark OS.
+ */
+@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant low-sensory (&:where(.low-sensory, .low-sensory *));
 
 /* Flashcard flip animation */
 .perspective-1000 {

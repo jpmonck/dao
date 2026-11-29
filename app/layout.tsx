@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { GeistSans } from "geist/font/sans";
 import "./globals.css";
 import { LanguageProvider } from "@/lib/i18n/language-context";
+import { ThemeProvider } from "@/components/theme/theme-provider";
+import { ThemeInitScript } from "@/components/theme/theme-init-script";
 
 export const metadata: Metadata = {
   title: "Dao - Master Beijing Mandarin",
@@ -23,11 +25,22 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={GeistSans.variable}>
-      <body className={`${GeistSans.className} antialiased`}>
-        <LanguageProvider>
-          {children}
-        </LanguageProvider>
+    <html
+      lang="en"
+      className={GeistSans.variable}
+      data-mode="light"
+      suppressHydrationWarning
+    >
+      <head>
+        {/* Resolves the stored choice / OS preference before first paint. */}
+        <ThemeInitScript />
+      </head>
+      <body className="antialiased">
+        <ThemeProvider>
+          <LanguageProvider>
+            {children}
+          </LanguageProvider>
+        </ThemeProvider>
       </body>
     </html>
   );
