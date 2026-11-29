@@ -71,9 +71,10 @@ export default async function ExamPage({
           </p>
           <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Practice paper</h1>
           <p className="text-base leading-relaxed text-muted-foreground">
-            A full paper in the exam&apos;s three skills, assembled from material this course
-            teaches: listening, reading, and writing. It is timed, it gives no feedback until the
-            end, and it is marked against the real pass mark of 60%.
+            A timed practice paper ({items} items, about {minutes(seconds)}) in the exam&apos;s
+            three skills, assembled from material this course teaches: listening, reading, and
+            writing. It gives no feedback until the end, and it is marked against the real pass
+            mark of 60%.
           </p>
           <p className="text-sm leading-relaxed text-muted-foreground">
             It is not an official paper. There is no licensed past paper here, the item counts are

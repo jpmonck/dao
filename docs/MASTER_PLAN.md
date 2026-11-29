@@ -1,7 +1,7 @@
 # Dao (道) — Master Plan
 
 Status: living document
-Last updated: 2026-11-28
+Last updated: 2026-11-29
 Owner: JP
 
 This document is the only roadmap. `ROADMAP.md`, `docs/BUILD_PROGRESS.md` and
@@ -31,15 +31,15 @@ Audited 2026-11-28, from the repo rather than from memory.
 
 | Thing | State | Consequence |
 |---|---|---|
-| Code | 52 commits, ~57,400 lines in `app`/`lib`/`components`/`scripts` | Real system, not a prototype |
+| Code | 142 commits, ~100,400 lines in `app`/`lib`/`components`/`scripts` | Real system, not a prototype |
 | Surfaces | 35 pages, 32 API routes | Breadth is done; depth is not |
-| Tests | 300 passing, 28 suites, all in `lib/` | Pure logic is well covered; **0 route tests, 0 end-to-end tests** |
-| CI | **Never has run.** Every push reports failure in ~2 s: Actions blocked on billing | Nothing is actually gated |
+| Tests | 888 passing, 131 suites, all in `lib/` | Pure logic is well covered; **0 route tests, 0 end-to-end tests** |
+| CI | Green on `main`; runs `pnpm verify:ci` | The full gate can fail a push |
 | Deploy | Vercel, `v0-mandarin-learning-app-steel.vercel.app` | Live site can regress unnoticed |
 | Content | 175 units, 10,940 words, 3,088 characters, 593 grammar points | HSK 1–9 spine complete and verified |
-| Dialogues | 175 dialogues / 1,151 turns, all seven bands | Verified by `pnpm content:dialogues` |
-| Audio | **9,722 clips planned, 0 generated.** `public/audio` is 0 bytes | Every lesson runs on browser speech synthesis |
-| Pronunciation | Local pitch-contour scorer + Azure wrapper; no Azure key; DTW thresholds guessed | Tone score is a screening signal of unknown accuracy |
+| Dialogues | 175 dialogues / 1,162 turns, all seven bands | Verified by `pnpm content:dialogues` |
+| Audio | **10,097 clips committed, 142 MB; 175/175 lessons complete in every band** (measured 2026-11-29) | Every lesson plays static audio; no `speechSynthesis` on the lesson path |
+| Pronunciation | Local pitch-contour scorer + Azure wrapper; DTW thresholds guessed | Tone score is a screening signal of unknown accuracy |
 | Database | Supabase URL and keys set; no DB-backed route has ever been exercised | Auth and sync are unproven code paths |
 | Atlas | 42 milestones, 9 domains, 7 trails, 38 remediation edges | The model is the best thing in the repo |
 | Planner | Reads the graph (`lib/planner/atlas-plan.ts`) | But `AtlasDay` passes `passed: new Set()`, so no milestone ever clears |
@@ -47,45 +47,32 @@ Audited 2026-11-28, from the repo rather than from memory.
 
 ### The three facts this table hides
 
-1. **The loops do not close.** Content, drills, planning and the graph all exist,
-   but a learner's evidence does not reach the graph, the graph does not reach a
-   single session, and a session does not reach real audio. Every loop is open at
-   one end.
-2. **Nothing is verified.** Locally green means "green on JP's laptop". CI has
-   been red since the first commit for a billing reason, not a code reason.
-3. **The cheapest quality jump is a purchase, not a feature.** All 9,722 audio
-   clips cost **$0.7579** at $16 per million characters
-   (`pnpm audio:report`). That is less than an hour of engineering for the single
-   biggest perceived-quality difference in the product.
+1. **The loops do not all close.** Content, drills, planning and the graph all
+   exist, and a session now reaches real audio in every band. Evidence still does
+   not reach the graph, and the graph does not reach a single session: that loop
+   is open at both ends.
+2. **The gate is real, but narrow.** CI runs `pnpm verify:ci` on `main` and a
+   broken push is refused. It still has zero route tests and zero end-to-end
+   tests, so the server routes are gated by typecheck and build rather than by
+   behaviour.
+3. **The audio purchase is made.** All 9,746 clips are generated and committed
+   for about **$0.77** at $16 per million characters (`pnpm audio:report`).
+   The remaining quality jumps are engineering, not purchases.
 
 ---
 
-## 2. The rule that is currently broken
+## 2. The rule, and where it holds
 
 > Nothing counts until it runs where the code runs.
 
-`pnpm verify` (typecheck → rebuild spine → validate → dialogues → 300 tests →
-build) is a good gate. It runs on a laptop and nowhere else. `.github/workflows/ci.yml`
-is correct and has never executed, because the repo is private and the account's
-Actions spending limit is blocking jobs at startup:
+`pnpm verify:ci` (typecheck → rebuild spine → vocab order → spine drift →
+validate → dialogues → **audio coverage** → tone calibration → 888 tests →
+build) is the gate. `.github/workflows/ci.yml` calls that exact script, and
+`.githooks/pre-push` calls it too, so local and CI cannot drift. It first ran
+green on 2026-11-28, after the repo was made public.
 
-```
-The job was not started because recent account payments have failed
-or your spending limit needs to be increased.
-```
-
-Three ways out, in order of preference:
-
-1. **Make the repo public.** Actions minutes are free for public repos. The risk
-   is releasing the content packs and prompts; the code is unremarkable, the
-   content is the asset. Assess honestly before choosing.
-2. **Fix billing / add a spending limit.** Cheapest in engineering time, costs
-   money per month, keeps the repo private.
-3. **Run CI elsewhere** (a self-hosted runner or another provider). More moving
-   parts than either option above.
-
-Until one is chosen, a `pre-push` hook running `pnpm verify` is the honest
-interim: it gates the one machine that matters and takes ten minutes to install.
+What it still does not cover: server routes and end-to-end flows. A route can
+typecheck and build while behaving wrongly; only `lib/` logic is tested.
 
 ---
 
@@ -399,11 +386,19 @@ the test:
   writes, so every entry was silently dropped — coverage read 0/655 until the
   normalisation was fixed and covered by a test.
 
-Bands 4–9 remain: 8,038 clips, ~50 MB. They are going to Vercel Blob rather
-than the repository, because content-addressed binaries mean every future voice
-change would add another 50 MB to git history permanently.
+**Completed 2026-11-29: all seven bands, committed rather than uploaded.** The
+remaining 8,171 files were generated band by band (HSK 4: 1,307; HSK 5: 1,591;
+HSK 6: 1,759; HSK 7–9: 3,365; plus 149 that the reworked lesson builder and
+dialogue rewrites added afterwards). `pnpm audio:verify` now reports 175/175
+lessons complete and 10,670/10,670 required clip uses, across 10,097 files and
+142 MB in `public/audio/zh`. The pruning pass found zero files unreferenced by
+the manifest. Committing the binaries was the deliberate choice: it keeps the
+free, anonymous lesson path working from the repo alone. It also means a future
+voice change adds another large binary set to history, so object storage remains
+the right move before a model swap; the `base` machinery below is still the path.
 
-The machinery is in place and tested, waiting on one environment variable:
+The object-storage path is in place and tested, ready if the binaries move out of
+the repository:
 - the manifest gains an optional `base` (a bare https origin, validated);
 - the runtime prefixes it when resolving a clip, so there is no second
   configuration source and a stale env var cannot point at the wrong store;
@@ -415,9 +410,9 @@ The machinery is in place and tested, waiting on one environment variable:
 - in development, a clip that exists locally is preferred over the remote one,
   so working offline still plays the lesson.
 
-Add `BLOB_READ_WRITE_TOKEN` to `.env.local`, then: `pnpm audio:generate --band 4`
-… `--band 7`, `pnpm audio:upload`, commit the manifest. The committed HSK 1–3
-mp3s become redundant at that point and can be removed in a follow-up.
+To move the clips, add `BLOB_READ_WRITE_TOKEN` to `.env.local`, run
+`pnpm audio:upload`, and commit the manifest. The committed mp3s then become
+redundant and can be removed in a follow-up.
 
 ---
 
@@ -1033,12 +1028,12 @@ Runs in parallel with all of the above; it is the only track that can slip witho
 blocking code.
 
 - Review the 65 flagged `gloss-variant` words; fix the two missing glosses.
-- Generate audio for bands 4–9 after S2 proves the pipeline.
+- ~~Generate audio for bands 4–9~~ — done 2026-11-29, all seven bands are complete.
 - Author dialogues only where the corpus is thin; all 175 units have one today.
 - Build the literary/chengyu corpus for HSK 7–9 after S6 proves selection.
 
 **Exit gate:** zero `missing-english`, review flags under 20, audio coverage 100%
-for bands 1–3.
+for bands 1–9.
 
 ---
 
@@ -1093,9 +1088,9 @@ move earlier if S3 is waiting on recordings.
 
 | Risk | Status | Mitigation |
 |---|---|---|
-| CI never runs | **Real, current** | S0; until then a pre-push hook |
+| CI never runs | **Closed 2026-11-28** | S0; CI now calls `pnpm verify:ci` |
 | Evidence loop never closes | **Real, current** | S1 before any new surface |
-| Audio stays fake | **Real, current** | S2 costs $0.76 |
+| Audio stays fake | **Closed 2026-11-29** | All 9,746 keys generated and committed; `audio:verify` gates them |
 | Tone score is wrong | Uncalibrated | S3 golden set before more voice work |
 | Two maintainers, one calendar | Structural | Ships are ordered by dependency, not by appeal; S8 is the only parallel track |
 | Content licensing | Open | CC/own data only; provenance per sentence |
@@ -1106,8 +1101,9 @@ move earlier if S3 is waiting on recordings.
 
 ## 6. Next seven days
 
-1. Set a TTS key and run `pnpm audio:generate` for bands 1–3 (S2). This is one
-   day and $0.76, and it is the biggest unmeasured quality gain left.
+1. Make the audio gate boring: the coverage gate and the generated clips are in;
+   watch for lesson-builder changes that add a clip the manifest does not have,
+   and re-run `pnpm audio:generate` when they land.
 2. Add a measured evaluation for a third and fourth milestone. Candidates that
    already have data: grammar-drill accuracy against `grammar.core`, and review
    retention (reps ≥ 3) against the lexicon milestones — but only if the evidence
@@ -1120,6 +1116,11 @@ move earlier if S3 is waiting on recordings.
 
 ## 7. Change log
 
+- **2026-11-29** — Full lesson audio: all 175 lessons, 10,670/10,670 required
+  clips, 10,097 files committed. `audio:verify` now builds the required key set
+  from every lesson script and fails on a missing entry or file, closing the hole
+  that let a consistent-with-itself manifest pass at 16/60 complete lessons.
+  README and `/exam` copy corrected to match.
 - **2026-11-28** — S0 shipped (CI green for the first time; shared gate).
   S1 shipped (`lib/atlas/evidence.ts`; milestones can clear, failures repair).
   Master plan rewritten from an audit; three legacy roadmaps superseded.
@@ -1131,7 +1132,7 @@ move earlier if S3 is waiting on recordings.
 **Content and planning**
 
 - Deterministic HSK spine: 175 units, 10,940 words, 3,088 characters (1,200 with
-  handwriting), 593 grammar points, 175 dialogues / 1,151 turns across seven
+  handwriting), 593 grammar points, 175 dialogues / 1,162 turns across seven
   bands, all gated by `content:verify` and `content:dialogues`.
 - Eight-section lesson timeline with expanding-gap recall; measured 8–30 minutes
   per unit by band.

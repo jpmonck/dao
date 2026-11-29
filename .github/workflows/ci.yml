@@ -33,33 +33,13 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
-      - name: Typecheck
-        run: pnpm typecheck
-
-      # The spine is generated from vendored sources, so rebuild it in CI and
-      # fail if the committed packs differ. This is what stops hand-edited
-      # content from drifting away from the build script.
-      - name: Rebuild HSK spine
-        run: pnpm content:build
-
-      # Same command the pre-push hook runs, so local and CI cannot drift.
-      - name: Spine matches the build script
-        run: pnpm check:spine
-
-      - name: Validate spine content
-        run: pnpm content:verify
-
-      # Hermetic: committed WAVs, no credentials, no network. Fails only on a
-      # regression below the measured agreement baseline, and prints the gap to
-      # the 85% target so the number stays visible.
-      - name: Tone scorer calibration
-        run: pnpm tone:eval
-
-      - name: Unit tests
-        run: pnpm test
-
-      - name: Build
-        run: pnpm build
+      # One command, the same one `.githooks/pre-push` runs: typecheck, rebuild
+      # the spine from vendored sources, fail on spine drift, validate content,
+      # verify dialogues, verify lesson-audio coverage, ratchet the tone score,
+      # run the unit tests, and build. CI and local cannot drift because there
+      # is only one list.
+      - name: Full gate
+        run: pnpm verify:ci
 
   audio-budget:
     runs-on: ubuntu-latest

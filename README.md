@@ -145,15 +145,17 @@ claims we refuse to make.
 ## Audio
 
 Narration is generated from the lesson scripts rather than recorded per request.
-HSK 1–3 is generated and committed: 1,684 Azure clips, 22 MB, complete coverage
-on all 60 lessons, so those lessons never touch browser speech. `pnpm audio:verify`
-checks the manifest against disk and prints coverage per band; `pnpm audio:check`
-tests the provider credentials with one two-character request.
+All 175 lessons are generated and committed: 10,097 Azure clips, 142 MB in
+`public/audio/zh`, covering 10,670 required clip uses across HSK 1–9 — 175/175
+lessons complete in every band as of 2026-11-29, so no lesson falls back to
+browser speech. `pnpm audio:verify` rebuilds the required key set from every
+lesson script and fails if any required clip has no manifest entry or no file,
+printing per-band counts; `pnpm audio:check` tests the provider credentials with
+one two-character request.
 
-Bands 4–9 are not generated yet: 8,038 clips, about 50 MB, which need object
-storage rather than the repository. `pnpm audio:report` reports the whole-spine
-budget without network access (9,722 clips, 47,371 unique characters, roughly
-$0.76 at $16/1M characters).
+`pnpm audio:report` reports the whole-spine budget without network access (9,746
+keys, 48,150 unique characters, 3,721 audio minutes, roughly $0.77 at
+$16/1M characters).
 
 ## Honest limits
 
@@ -180,9 +182,9 @@ $0.76 at $16/1M characters).
 - Milestone evidence lives in this browser too. Four capabilities are measured
   from drill accuracy — tone perception, slow listening, aspect markers and basic
   word order; the rest are self-reported, and the UI says which.
-- Listening and tone drills use the browser's speech synthesis. Lessons in HSK
-  1–3 play generated audio; the drills and the HSK 4–9 lessons still speak
-  through an installed Mandarin voice, and say so when there is none.
+- Listening and tone drills use the browser's speech synthesis. Every lesson in
+  every band plays generated audio; the drills still speak through an installed
+  Mandarin voice, and say so when there is none.
 - HSK band names describe the vocabulary and grammar a unit uses. They are not
   an official HSK score.
 - Some grammar explanations are marked `auto-drafted` and have not been
