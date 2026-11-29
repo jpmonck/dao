@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { TodayView, type TodayUnit } from "@/components/study/today-view";
 import { HSK_BANDS, type HskBand } from "@/content/schema";
 import { getUnits } from "@/lib/content/load";
+import { displaySerif } from "@/lib/fonts/display";
 
 export const metadata: Metadata = {
   title: "Today | Dao",
@@ -30,7 +31,7 @@ export default function TodayPage() {
   }
 
   return (
-    <main className="min-h-screen bg-background text-text">
+    <main className={`min-h-screen bg-background text-text ${displaySerif.variable}`}>
       <TodayView unitsByBand={unitsByBand} defaultBand={1} />
     </main>
   );

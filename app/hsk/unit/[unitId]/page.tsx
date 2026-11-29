@@ -23,6 +23,7 @@ import {
   getWordsForUnit,
   getWordsTaughtBefore,
 } from "@/lib/content/load";
+import { displaySerif } from "@/lib/fonts/display";
 
 export const dynamic = "force-static";
 
@@ -105,7 +106,7 @@ export default async function HskUnitPage({
   const hero = heroCharacter(unit.title, unit.subtitle, ...words.map((word) => word.hanzi));
 
   return (
-    <main className="min-h-screen bg-background text-text">
+    <main className={`min-h-screen bg-background text-text ${displaySerif.variable}`}>
       {/* ---------------------------------------------------------- place */}
       <header className="sticky top-0 z-30 border-b border-border bg-background">
         <div className="flex h-10 items-center gap-3 px-4 sm:px-6">
