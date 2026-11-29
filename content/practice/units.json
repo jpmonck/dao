@@ -5914,71 +5914,88 @@
       "unitId": "hsk3-u001",
       "band": 3,
       "index": 1,
-      "metWords": 522,
+      "metWords": 521,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
         {
-          "id": "hsk3-u001:t0:order",
-          "kind": "order",
-          "grammarId": "d:hsk3-u001",
-          "grammarTitle": "Unit 1 dialogue",
-          "grammarPattern": null,
-          "band": 3,
-          "exampleIndex": 0,
-          "exampleZh": "我这周搬家，忙了半天。",
-          "prompt": "I moved this week and was busy half the day.",
-          "explanation": null,
-          "explanationSource": "none",
-          "openEnded": false,
-          "unitId": "hsk3-u001",
-          "source": "dialogue",
-          "originUnitId": "hsk3-u001",
-          "granularity": "word",
-          "fragments": [
-            "这",
-            "周",
-            "搬家，",
-            "忙",
-            "我",
-            "半天。",
-            "了"
-          ],
-          "solution": [
-            "我",
-            "这",
-            "周",
-            "搬家，",
-            "忙",
-            "了",
-            "半天。"
-          ],
-          "answer": "我这周搬家，忙了半天。"
-        },
-        {
-          "id": "hsk3-u001:t2:cloze",
+          "id": "hsk3-u001:t0:cloze",
           "kind": "cloze",
           "grammarId": "d:hsk3-u001",
           "grammarTitle": "Unit 1 dialogue",
           "grammarPattern": null,
           "band": 3,
-          "exampleIndex": 2,
-          "exampleZh": "搬到北边，离办公室比较近。",
-          "prompt": "North side, closer to the office.",
+          "exampleIndex": 0,
+          "exampleZh": "我这周搬家，来看看我的新房子吧。",
+          "prompt": "I'm moving this week — come and see my new flat.",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk3-u001",
           "source": "dialogue",
           "originUnitId": "hsk3-u001",
-          "text": "搬到北边，离＿＿比较近。",
-          "answer": "办公室",
+          "text": "我这周＿＿，来看看我的新房子吧。",
+          "answer": "搬家",
           "options": [
-            "公交车",
-            "出租车",
-            "办公室",
-            "中学生"
+            "搬家",
+            "上去",
+            "上来",
+            "上学"
           ]
+        },
+        {
+          "id": "hsk3-u001:t1:cloze",
+          "kind": "cloze",
+          "grammarId": "d:hsk3-u001",
+          "grammarTitle": "Unit 1 dialogue",
+          "grammarPattern": null,
+          "band": 3,
+          "exampleIndex": 1,
+          "exampleZh": "好。房子在几层？有电梯吗？",
+          "prompt": "Sure. Which floor is it on? Is there a lift?",
+          "explanation": null,
+          "explanationSource": "none",
+          "openEnded": false,
+          "unitId": "hsk3-u001",
+          "source": "dialogue",
+          "originUnitId": "hsk3-u001",
+          "text": "好。＿＿在几层？有电梯吗？",
+          "answer": "房子",
+          "options": [
+            "房子",
+            "个子",
+            "包子",
+            "儿子"
+          ]
+        },
+        {
+          "id": "hsk3-u001:t2:order",
+          "kind": "order",
+          "grammarId": "d:hsk3-u001",
+          "grammarTitle": "Unit 1 dialogue",
+          "grammarPattern": null,
+          "band": 3,
+          "exampleIndex": 2,
+          "exampleZh": "在八层，有电梯，但是有点儿慢。",
+          "prompt": "Eighth floor. There's a lift, but it's a bit slow.",
+          "explanation": null,
+          "explanationSource": "none",
+          "openEnded": false,
+          "unitId": "hsk3-u001",
+          "source": "dialogue",
+          "originUnitId": "hsk3-u001",
+          "granularity": "clause",
+          "fragments": [
+            "但是有点儿慢。",
+            "在八层，",
+            "有电梯，"
+          ],
+          "solution": [
+            "在八层，",
+            "有电梯，",
+            "但是有点儿慢。"
+          ],
+          "answer": "在八层，有电梯，但是有点儿慢。"
         },
         {
           "id": "hsk3-u001:t3:cloze",
@@ -5988,72 +6005,51 @@
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 3,
-          "exampleZh": "那很好。新家安静吗？",
-          "prompt": "That's good. Is the new place quiet?",
+          "exampleZh": "这个小区真安静，附近有超市吗？",
+          "prompt": "This neighbourhood is really quiet. Is there a supermarket nearby?",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk3-u001",
           "source": "dialogue",
           "originUnitId": "hsk3-u001",
-          "text": "那很好。新家＿＿吗？",
-          "answer": "安静",
+          "text": "这个＿＿真安静，附近有超市吗？",
+          "answer": "小区",
           "options": [
-            "不错",
-            "安全",
-            "安静",
-            "便宜"
+            "小时",
+            "小学",
+            "小区",
+            "丈夫"
           ]
         },
         {
-          "id": "hsk3-u001:t4:cloze",
-          "kind": "cloze",
+          "id": "hsk3-u001:t4:order",
+          "kind": "order",
           "grammarId": "d:hsk3-u001",
           "grammarTitle": "Unit 1 dialogue",
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 4,
-          "exampleZh": "很安静，就是比较小。",
-          "prompt": "Very quiet, just a bit small.",
+          "exampleZh": "很近。房子里比较脏，还没打扫。",
+          "prompt": "Very close. The flat is a bit dirty — I have not cleaned it yet.",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk3-u001",
           "source": "dialogue",
           "originUnitId": "hsk3-u001",
-          "text": "很＿＿，就是比较小。",
-          "answer": "安静",
-          "options": [
-            "安全",
-            "不错",
-            "便宜",
-            "安静"
-          ]
-        },
-        {
-          "id": "hsk3-u001:t5:cloze",
-          "kind": "cloze",
-          "grammarId": "d:hsk3-u001",
-          "grammarTitle": "Unit 1 dialogue",
-          "grammarPattern": null,
-          "band": 3,
-          "exampleIndex": 5,
-          "exampleZh": "星期天我来帮你。",
-          "prompt": "I'll come and help you at the weekend.",
-          "explanation": null,
-          "explanationSource": "none",
-          "openEnded": false,
-          "unitId": "hsk3-u001",
-          "source": "dialogue",
-          "originUnitId": "hsk3-u001",
-          "text": "＿＿我来帮你。",
-          "answer": "星期天",
-          "options": [
-            "星期日",
-            "星期天",
-            "公交车",
-            "中学生"
-          ]
+          "granularity": "clause",
+          "fragments": [
+            "房子里比较脏，",
+            "很近。",
+            "还没打扫。"
+          ],
+          "solution": [
+            "很近。",
+            "房子里比较脏，",
+            "还没打扫。"
+          ],
+          "answer": "很近。房子里比较脏，还没打扫。"
         }
       ]
     },
@@ -6061,34 +6057,88 @@
       "unitId": "hsk3-u002",
       "band": 3,
       "index": 2,
-      "metWords": 547,
+      "metWords": 548,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
         {
-          "id": "hsk3-u002:t2:cloze",
+          "id": "hsk3-u002:t0:cloze",
           "kind": "cloze",
           "grammarId": "d:hsk3-u002",
           "grammarTitle": "Unit 2 dialogue",
           "grammarPattern": null,
           "band": 3,
-          "exampleIndex": 2,
-          "exampleZh": "两天了。这个药一天吃几次？",
-          "prompt": "Two days. How many times a day do I take this?",
+          "exampleIndex": 0,
+          "exampleZh": "你每天几点起床？",
+          "prompt": "What time do you get up every day?",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk3-u002",
           "source": "dialogue",
           "originUnitId": "hsk3-u002",
-          "text": "两天了。＿＿药一天吃几次？",
-          "answer": "这个",
+          "text": "你每天几点＿＿？",
+          "answer": "起床",
           "options": [
-            "这个",
-            "那个",
-            "这么",
-            "哪个"
+            "上学",
+            "起床",
+            "起来",
+            "上去"
           ]
+        },
+        {
+          "id": "hsk3-u002:t1:cloze",
+          "kind": "cloze",
+          "grammarId": "d:hsk3-u002",
+          "grammarTitle": "Unit 2 dialogue",
+          "grammarPattern": null,
+          "band": 3,
+          "exampleIndex": 1,
+          "exampleZh": "我七点起床，但是常常睡得太晚。",
+          "prompt": "Seven, but I often go to bed too late.",
+          "explanation": null,
+          "explanationSource": "none",
+          "openEnded": false,
+          "unitId": "hsk3-u002",
+          "source": "dialogue",
+          "originUnitId": "hsk3-u002",
+          "text": "我七点＿＿，但是常常睡得太晚。",
+          "answer": "起床",
+          "options": [
+            "上去",
+            "起床",
+            "起来",
+            "上学"
+          ]
+        },
+        {
+          "id": "hsk3-u002:t2:order",
+          "kind": "order",
+          "grammarId": "d:hsk3-u002",
+          "grammarTitle": "Unit 2 dialogue",
+          "grammarPattern": null,
+          "band": 3,
+          "exampleIndex": 2,
+          "exampleZh": "我也差不多。我习惯早上跑步，然后吃早饭。",
+          "prompt": "Same here, more or less. I'm in the habit of running in the morning, then having breakfast.",
+          "explanation": null,
+          "explanationSource": "none",
+          "openEnded": false,
+          "unitId": "hsk3-u002",
+          "source": "dialogue",
+          "originUnitId": "hsk3-u002",
+          "granularity": "clause",
+          "fragments": [
+            "我习惯早上跑步，",
+            "然后吃早饭。",
+            "我也差不多。"
+          ],
+          "solution": [
+            "我也差不多。",
+            "我习惯早上跑步，",
+            "然后吃早饭。"
+          ],
+          "answer": "我也差不多。我习惯早上跑步，然后吃早饭。"
         },
         {
           "id": "hsk3-u002:t3:cloze",
@@ -6098,21 +6148,21 @@
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 3,
-          "exampleZh": "三次。你晚上睡得好吗？",
-          "prompt": "Three times. Do you sleep well at night?",
+          "exampleZh": "周末也跑吗？",
+          "prompt": "Do you run at weekends too?",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk3-u002",
           "source": "dialogue",
           "originUnitId": "hsk3-u002",
-          "text": "三次。你＿＿睡得好吗？",
-          "answer": "晚上",
+          "text": "＿＿也跑吗？",
+          "answer": "周末",
           "options": [
-            "网上",
-            "早上",
-            "路上",
-            "晚上"
+            "上午",
+            "丈夫",
+            "上面",
+            "周末"
           ]
         },
         {
@@ -6123,76 +6173,22 @@
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 4,
-          "exampleZh": "睡得不好，常常起来喝水。",
-          "prompt": "Not well. I keep getting up for water.",
+          "exampleZh": "不一定。周末我总想多睡一会儿。",
+          "prompt": "Not necessarily. At weekends I always want to sleep a bit longer.",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk3-u002",
           "source": "dialogue",
           "originUnitId": "hsk3-u002",
-          "text": "睡得不好，常常＿＿喝水。",
-          "answer": "起来",
+          "text": "不一定。＿＿我总想多睡一会儿。",
+          "answer": "周末",
           "options": [
-            "起来",
-            "上来",
-            "出来",
-            "下来"
-          ]
-        },
-        {
-          "id": "hsk3-u002:t5:cloze",
-          "kind": "cloze",
-          "grammarId": "d:hsk3-u002",
-          "grammarTitle": "Unit 2 dialogue",
-          "grammarPattern": null,
-          "band": 3,
-          "exampleIndex": 5,
-          "exampleZh": "我查一下。先吃这个药，不用去医院。",
-          "prompt": "Let me check. Take this medicine first; no need for the hospital.",
-          "explanation": null,
-          "explanationSource": "none",
-          "openEnded": false,
-          "unitId": "hsk3-u002",
-          "source": "dialogue",
-          "originUnitId": "hsk3-u002",
-          "text": "我查一下。先吃这个药，不用去＿＿。",
-          "answer": "医院",
-          "options": [
-            "上午",
+            "周末",
             "丈夫",
-            "医院",
-            "医生"
+            "上面",
+            "上午"
           ]
-        },
-        {
-          "id": "hsk3-u002:t6:order",
-          "kind": "order",
-          "grammarId": "d:hsk3-u002",
-          "grammarTitle": "Unit 2 dialogue",
-          "grammarPattern": null,
-          "band": 3,
-          "exampleIndex": 6,
-          "exampleZh": "好。你再说一遍，好吗？",
-          "prompt": "Okay. Could you say that again?",
-          "explanation": null,
-          "explanationSource": "none",
-          "openEnded": false,
-          "unitId": "hsk3-u002",
-          "source": "dialogue",
-          "originUnitId": "hsk3-u002",
-          "granularity": "clause",
-          "fragments": [
-            "你再说一遍，",
-            "好吗？",
-            "好。"
-          ],
-          "solution": [
-            "好。",
-            "你再说一遍，",
-            "好吗？"
-          ],
-          "answer": "好。你再说一遍，好吗？"
         }
       ]
     },
@@ -6200,7 +6196,7 @@
       "unitId": "hsk3-u003",
       "band": 3,
       "index": 3,
-      "metWords": 572,
+      "metWords": 577,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
@@ -6212,34 +6208,26 @@
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 0,
-          "exampleZh": "你好，这件衬衫大小不对。",
-          "prompt": "Hi, this shirt is the wrong size.",
+          "exampleZh": "经理，我下午想请假，好吗？",
+          "prompt": "Manager, I'd like to take the afternoon off — is that all right?",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk3-u003",
           "source": "dialogue",
           "originUnitId": "hsk3-u003",
-          "granularity": "word",
+          "granularity": "clause",
           "fragments": [
-            "大小",
-            "你好，",
-            "件",
-            "对。",
-            "衬衫",
-            "这",
-            "不"
+            "我下午想请假，",
+            "经理，",
+            "好吗？"
           ],
           "solution": [
-            "你好，",
-            "这",
-            "件",
-            "衬衫",
-            "大小",
-            "不",
-            "对。"
+            "经理，",
+            "我下午想请假，",
+            "好吗？"
           ],
-          "answer": "你好，这件衬衫大小不对。"
+          "answer": "经理，我下午想请假，好吗？"
         },
         {
           "id": "hsk3-u003:t1:cloze",
@@ -6249,21 +6237,21 @@
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 1,
-          "exampleZh": "怎么不对？",
-          "prompt": "How so?",
+          "exampleZh": "好。你手上的工作完成了吗？",
+          "prompt": "Sure. Have you finished the work you're holding?",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk3-u003",
           "source": "dialogue",
           "originUnitId": "hsk3-u003",
-          "text": "＿＿不对？",
-          "answer": "怎么",
+          "text": "好。你手上的＿＿完成了吗？",
+          "answer": "工作",
           "options": [
-            "他们",
-            "怎么",
-            "这么",
-            "什么"
+            "爱好",
+            "工作",
+            "开始",
+            "习惯"
           ]
         },
         {
@@ -6274,8 +6262,8 @@
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 2,
-          "exampleZh": "太小了，颜色也不同。",
-          "prompt": "It's too small, and the colour is different too.",
+          "exampleZh": "快完成了，我明天一定做完。",
+          "prompt": "Almost — I'll definitely finish it tomorrow.",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
@@ -6284,22 +6272,26 @@
           "originUnitId": "hsk3-u003",
           "granularity": "word",
           "fragments": [
-            "不同。",
-            "颜色",
-            "也",
-            "小",
+            "完。",
+            "完成",
+            "做",
+            "一定",
+            "明天",
             "了，",
-            "太"
+            "我",
+            "快"
           ],
           "solution": [
-            "太",
-            "小",
+            "快",
+            "完成",
             "了，",
-            "颜色",
-            "也",
-            "不同。"
+            "我",
+            "明天",
+            "一定",
+            "做",
+            "完。"
           ],
-          "answer": "太小了，颜色也不同。"
+          "answer": "快完成了，我明天一定做完。"
         },
         {
           "id": "hsk3-u003:t3:cloze",
@@ -6309,55 +6301,47 @@
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 3,
-          "exampleZh": "除了这件，你还要别的吗？",
-          "prompt": "Besides this one, do you want anything else?",
+          "exampleZh": "对了，新来的同事会用那个电脑吗？",
+          "prompt": "By the way, can the new colleague use that computer?",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk3-u003",
           "source": "dialogue",
           "originUnitId": "hsk3-u003",
-          "text": "＿＿这件，你还要别的吗？",
-          "answer": "除了",
+          "text": "对了，新来的＿＿会用那个电脑吗？",
+          "answer": "同事",
           "options": [
-            "一些",
-            "一下",
-            "一半",
-            "除了"
+            "丈夫",
+            "同学",
+            "上午",
+            "同事"
           ]
         },
         {
-          "id": "hsk3-u003:t4:order",
-          "kind": "order",
+          "id": "hsk3-u003:t4:cloze",
+          "kind": "cloze",
           "grammarId": "d:hsk3-u003",
           "grammarTitle": "Unit 3 dialogue",
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 4,
-          "exampleZh": "不用，我明天再来。",
-          "prompt": "No need. I'll come back tomorrow.",
+          "exampleZh": "还不太会，我下午教他。",
+          "prompt": "Not really yet. I'll show him this afternoon.",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk3-u003",
           "source": "dialogue",
           "originUnitId": "hsk3-u003",
-          "granularity": "word",
-          "fragments": [
-            "不用，",
-            "明天",
-            "来。",
-            "再",
-            "我"
-          ],
-          "solution": [
-            "不用，",
-            "我",
-            "明天",
-            "再",
-            "来。"
-          ],
-          "answer": "不用，我明天再来。"
+          "text": "还不太会，我＿＿教他。",
+          "answer": "下午",
+          "options": [
+            "上午",
+            "下面",
+            "下午",
+            "中午"
+          ]
         }
       ]
     },
@@ -6365,34 +6349,42 @@
       "unitId": "hsk3-u004",
       "band": 3,
       "index": 4,
-      "metWords": 597,
+      "metWords": 604,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
         {
-          "id": "hsk3-u004:t0:cloze",
-          "kind": "cloze",
+          "id": "hsk3-u004:t0:order",
+          "kind": "order",
           "grammarId": "d:hsk3-u004",
           "grammarTitle": "Unit 4 dialogue",
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 0,
-          "exampleZh": "过年你回家吗？",
-          "prompt": "Are you going home for New Year?",
+          "exampleZh": "你今天怎么迟到了？",
+          "prompt": "How come you were late today?",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk3-u004",
           "source": "dialogue",
           "originUnitId": "hsk3-u004",
-          "text": "＿＿你回家吗？",
-          "answer": "过年",
-          "options": [
-            "过年",
-            "上去",
-            "过来",
-            "过去"
-          ]
+          "granularity": "word",
+          "fragments": [
+            "你",
+            "迟到",
+            "今天",
+            "了？",
+            "怎么"
+          ],
+          "solution": [
+            "你",
+            "今天",
+            "怎么",
+            "迟到",
+            "了？"
+          ],
+          "answer": "你今天怎么迟到了？"
         },
         {
           "id": "hsk3-u004:t1:cloze",
@@ -6402,47 +6394,51 @@
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 1,
-          "exampleZh": "当然回。我要去东北看爸爸妈妈。",
-          "prompt": "Of course. I'm going to the Northeast to see my parents.",
+          "exampleZh": "路上人太多。老师讲了吗？",
+          "prompt": "The roads were too crowded. Did the teacher teach the lesson?",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk3-u004",
           "source": "dialogue",
           "originUnitId": "hsk3-u004",
-          "text": "当然回。我要去＿＿看爸爸妈妈。",
-          "answer": "东北",
+          "text": "＿＿人太多。老师讲了吗？",
+          "answer": "路上",
           "options": [
-            "东北",
-            "东南",
-            "东西",
-            "东方"
+            "路上",
+            "早上",
+            "网上",
+            "晚上"
           ]
         },
         {
-          "id": "hsk3-u004:t2:cloze",
-          "kind": "cloze",
+          "id": "hsk3-u004:t2:order",
+          "kind": "order",
           "grammarId": "d:hsk3-u004",
           "grammarTitle": "Unit 4 dialogue",
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 2,
-          "exampleZh": "那边冬天很冷，你得多带衣服。",
-          "prompt": "It's cold there in winter. You'll need to take extra clothes.",
+          "exampleZh": "讲了。她把课文读了一遍，还让我们练对话。",
+          "prompt": "She did. She read the text through once and had us practise the dialogue.",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk3-u004",
           "source": "dialogue",
           "originUnitId": "hsk3-u004",
-          "text": "那边＿＿很冷，你得多带衣服。",
-          "answer": "冬天",
-          "options": [
-            "冬天",
-            "今天",
-            "春天",
-            "明天"
-          ]
+          "granularity": "clause",
+          "fragments": [
+            "还让我们练对话。",
+            "讲了。",
+            "她把课文读了一遍，"
+          ],
+          "solution": [
+            "讲了。",
+            "她把课文读了一遍，",
+            "还让我们练对话。"
+          ],
+          "answer": "讲了。她把课文读了一遍，还让我们练对话。"
         },
         {
           "id": "hsk3-u004:t3:cloze",
@@ -6452,21 +6448,21 @@
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 3,
-          "exampleZh": "我知道，我买了一件大衣。",
-          "prompt": "I know. I bought a coat.",
+          "exampleZh": "我忘了课本，能看你的吗？",
+          "prompt": "I forgot my textbook — can I look at yours?",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk3-u004",
           "source": "dialogue",
           "originUnitId": "hsk3-u004",
-          "text": "我＿＿，我买了一件大衣。",
-          "answer": "知道",
+          "text": "我忘了＿＿，能看你的吗？",
+          "answer": "课本",
           "options": [
-            "上去",
-            "知道",
-            "上学",
-            "上来"
+            "课文",
+            "课本",
+            "丈夫",
+            "上午"
           ]
         },
         {
@@ -6477,8 +6473,8 @@
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 4,
-          "exampleZh": "太好了。你什么时候出发？",
-          "prompt": "Great. When are you setting off?",
+          "exampleZh": "好。下课我们去图书馆复习吧。",
+          "prompt": "Sure. Let's go to the library to review after class.",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
@@ -6487,24 +6483,24 @@
           "originUnitId": "hsk3-u004",
           "granularity": "word",
           "fragments": [
-            "什么",
-            "时候",
-            "出发？",
-            "好",
-            "太",
-            "你",
-            "了。"
+            "图书馆",
+            "复习",
+            "吧。",
+            "下课",
+            "好。",
+            "去",
+            "我们"
           ],
           "solution": [
-            "太",
-            "好",
-            "了。",
-            "你",
-            "什么",
-            "时候",
-            "出发？"
+            "好。",
+            "下课",
+            "我们",
+            "去",
+            "图书馆",
+            "复习",
+            "吧。"
           ],
-          "answer": "太好了。你什么时候出发？"
+          "answer": "好。下课我们去图书馆复习吧。"
         }
       ]
     },
@@ -6512,7 +6508,7 @@
       "unitId": "hsk3-u005",
       "band": 3,
       "index": 5,
-      "metWords": 622,
+      "metWords": 628,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
@@ -6524,8 +6520,8 @@
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 0,
-          "exampleZh": "昨天的电影你看了吗？",
-          "prompt": "Did you see the film yesterday?",
+          "exampleZh": "这次考试你的成绩怎么样？",
+          "prompt": "How were your results in this exam?",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
@@ -6534,24 +6530,24 @@
           "originUnitId": "hsk3-u005",
           "granularity": "word",
           "fragments": [
-            "电影",
-            "昨天",
-            "吗？",
+            "考试",
+            "这",
+            "怎么样？",
             "你",
-            "的",
-            "了",
-            "看"
+            "次",
+            "成绩",
+            "的"
           ],
           "solution": [
-            "昨天",
-            "的",
-            "电影",
+            "这",
+            "次",
+            "考试",
             "你",
-            "看",
-            "了",
-            "吗？"
+            "的",
+            "成绩",
+            "怎么样？"
           ],
-          "answer": "昨天的电影你看了吗？"
+          "answer": "这次考试你的成绩怎么样？"
         },
         {
           "id": "hsk3-u005:t1:cloze",
@@ -6561,21 +6557,21 @@
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 1,
-          "exampleZh": "看了。我发现那个电影很短。",
-          "prompt": "Yes. I found it very short.",
+          "exampleZh": "不太好，数学太难了。",
+          "prompt": "Not great. The maths was too hard.",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk3-u005",
           "source": "dialogue",
           "originUnitId": "hsk3-u005",
-          "text": "看了。我＿＿那个电影很短。",
-          "answer": "发现",
+          "text": "不太好，＿＿太难了。",
+          "answer": "数学",
           "options": [
-            "发生",
-            "发展",
-            "发现",
-            "发烧"
+            "大学",
+            "中学",
+            "数学",
+            "同学"
           ]
         },
         {
@@ -6586,21 +6582,21 @@
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 2,
-          "exampleZh": "有多短？一个小时？",
-          "prompt": "How short? An hour?",
+          "exampleZh": "我也有题不明白。你问老师了吗？",
+          "prompt": "There were questions I didn't understand either. Did you ask the teacher?",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk3-u005",
           "source": "dialogue",
           "originUnitId": "hsk3-u005",
-          "text": "有多短？一个＿＿？",
-          "answer": "小时",
+          "text": "我也有题不＿＿。你问老师了吗？",
+          "answer": "明白",
           "options": [
-            "丈夫",
-            "上午",
-            "小学",
-            "小时"
+            "明年",
+            "一定",
+            "明天",
+            "明白"
           ]
         },
         {
@@ -6611,47 +6607,51 @@
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 3,
-          "exampleZh": "差不多一个小时。",
-          "prompt": "About an hour.",
+          "exampleZh": "问了，她讲得很明白。",
+          "prompt": "Yes, she explained it very clearly.",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk3-u005",
           "source": "dialogue",
           "originUnitId": "hsk3-u005",
-          "text": "差不多一个＿＿。",
-          "answer": "小时",
+          "text": "问了，她讲得很＿＿。",
+          "answer": "明白",
           "options": [
-            "丈夫",
-            "小时",
-            "上午",
-            "小学"
+            "明年",
+            "明白",
+            "一定",
+            "明天"
           ]
         },
         {
-          "id": "hsk3-u005:t4:cloze",
-          "kind": "cloze",
+          "id": "hsk3-u005:t4:order",
+          "kind": "order",
           "grammarId": "d:hsk3-u005",
           "grammarTitle": "Unit 5 dialogue",
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 4,
-          "exampleZh": "太短了！放假我想看长一点的。",
-          "prompt": "Too short! On the holiday I want to see a longer one.",
+          "exampleZh": "那就好。我们一起复习吧，这次一定要努力。",
+          "prompt": "That's good. Let's review together — we really have to work hard this time.",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk3-u005",
           "source": "dialogue",
           "originUnitId": "hsk3-u005",
-          "text": "太短了！＿＿我想看长一点的。",
-          "answer": "放假",
-          "options": [
-            "放学",
-            "上去",
-            "放假",
-            "放心"
-          ]
+          "granularity": "clause",
+          "fragments": [
+            "这次一定要努力。",
+            "我们一起复习吧，",
+            "那就好。"
+          ],
+          "solution": [
+            "那就好。",
+            "我们一起复习吧，",
+            "这次一定要努力。"
+          ],
+          "answer": "那就好。我们一起复习吧，这次一定要努力。"
         }
       ]
     },
@@ -6659,7 +6659,7 @@
       "unitId": "hsk3-u006",
       "band": 3,
       "index": 6,
-      "metWords": 647,
+      "metWords": 655,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
@@ -6671,8 +6671,8 @@
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 0,
-          "exampleZh": "你昨天去哪里了？",
-          "prompt": "Where did you go yesterday?",
+          "exampleZh": "你饿了吧？我们先看菜单。",
+          "prompt": "You must be hungry. Let's look at the menu first.",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
@@ -6681,20 +6681,26 @@
           "originUnitId": "hsk3-u006",
           "granularity": "word",
           "fragments": [
-            "哪里",
-            "了？",
-            "去",
+            "饿",
+            "看",
+            "菜单。",
+            "吧？",
+            "先",
+            "我们",
             "你",
-            "昨天"
+            "了"
           ],
           "solution": [
             "你",
-            "昨天",
-            "去",
-            "哪里",
-            "了？"
+            "饿",
+            "了",
+            "吧？",
+            "我们",
+            "先",
+            "看",
+            "菜单。"
           ],
-          "answer": "你昨天去哪里了？"
+          "answer": "你饿了吧？我们先看菜单。"
         },
         {
           "id": "hsk3-u006:t1:cloze",
@@ -6704,21 +6710,21 @@
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 1,
-          "exampleZh": "去公园跑步了，风很大。",
-          "prompt": "I went running in the park. It was very windy.",
+          "exampleZh": "我想吃鱼，再来一个鸡蛋。",
+          "prompt": "I'd like fish, and an egg as well.",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk3-u006",
           "source": "dialogue",
           "originUnitId": "hsk3-u006",
-          "text": "去＿＿跑步了，风很大。",
-          "answer": "公园",
+          "text": "我想吃鱼，再来一个＿＿。",
+          "answer": "鸡蛋",
           "options": [
-            "公园",
+            "鸡蛋",
+            "上面",
             "上午",
-            "丈夫",
-            "公司"
+            "丈夫"
           ]
         },
         {
@@ -6729,8 +6735,8 @@
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 2,
-          "exampleZh": "我刚刚给你打电话，你关机了。",
-          "prompt": "I called you just now and your phone was off.",
+          "exampleZh": "好。这个西瓜新鲜吗？",
+          "prompt": "Sure. Is this watermelon fresh?",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
@@ -6739,26 +6745,20 @@
           "originUnitId": "hsk3-u006",
           "granularity": "word",
           "fragments": [
-            "你",
-            "关机",
-            "了。",
-            "打电话，",
-            "刚刚",
-            "给",
-            "我",
-            "你"
+            "西瓜",
+            "吗？",
+            "这个",
+            "好。",
+            "新鲜"
           ],
           "solution": [
-            "我",
-            "刚刚",
-            "给",
-            "你",
-            "打电话，",
-            "你",
-            "关机",
-            "了。"
+            "好。",
+            "这个",
+            "西瓜",
+            "新鲜",
+            "吗？"
           ],
-          "answer": "我刚刚给你打电话，你关机了。"
+          "answer": "好。这个西瓜新鲜吗？"
         },
         {
           "id": "hsk3-u006:t3:cloze",
@@ -6768,57 +6768,47 @@
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 3,
-          "exampleZh": "是吗？我手机没电了。",
-          "prompt": "Really? My phone ran out of power.",
+          "exampleZh": "很新鲜。你要不要尝一块？",
+          "prompt": "Very fresh. Do you want to try a piece?",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk3-u006",
           "source": "dialogue",
           "originUnitId": "hsk3-u006",
-          "text": "是吗？我＿＿没电了。",
-          "answer": "手机",
+          "text": "很＿＿。你要不要尝一块？",
+          "answer": "新鲜",
           "options": [
-            "耳机",
-            "手表",
-            "飞机",
-            "手机"
+            "不久",
+            "主要",
+            "不错",
+            "新鲜"
           ]
         },
         {
-          "id": "hsk3-u006:t4:order",
-          "kind": "order",
+          "id": "hsk3-u006:t4:cloze",
+          "kind": "cloze",
           "grammarId": "d:hsk3-u006",
           "grammarTitle": "Unit 6 dialogue",
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 4,
-          "exampleZh": "那个，你复习得怎么样了？",
-          "prompt": "So, how's the revision going?",
+          "exampleZh": "要。再来一瓶啤酒。",
+          "prompt": "Yes, please. And another bottle of beer.",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk3-u006",
           "source": "dialogue",
           "originUnitId": "hsk3-u006",
-          "granularity": "word",
-          "fragments": [
-            "那个，",
-            "复习",
-            "怎么样",
-            "你",
-            "得",
-            "了？"
-          ],
-          "solution": [
-            "那个，",
-            "你",
-            "复习",
-            "得",
-            "怎么样",
-            "了？"
-          ],
-          "answer": "那个，你复习得怎么样了？"
+          "text": "要。再来一瓶＿＿。",
+          "answer": "啤酒",
+          "options": [
+            "上面",
+            "丈夫",
+            "啤酒",
+            "上午"
+          ]
         }
       ]
     },
@@ -6826,102 +6816,84 @@
       "unitId": "hsk3-u007",
       "band": 3,
       "index": 7,
-      "metWords": 671,
+      "metWords": 685,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
         {
-          "id": "hsk3-u007:t0:order",
-          "kind": "order",
-          "grammarId": "d:hsk3-u007",
-          "grammarTitle": "Unit 7 dialogue",
-          "grammarPattern": null,
-          "band": 3,
-          "exampleIndex": 0,
-          "exampleZh": "医生，好久不见！",
-          "prompt": "Doctor, long time no see!",
-          "explanation": null,
-          "explanationSource": "none",
-          "openEnded": false,
-          "unitId": "hsk3-u007",
-          "source": "dialogue",
-          "originUnitId": "hsk3-u007",
-          "granularity": "word",
-          "fragments": [
-            "好久",
-            "医生，",
-            "不见！"
-          ],
-          "solution": [
-            "医生，",
-            "好久",
-            "不见！"
-          ],
-          "answer": "医生，好久不见！"
-        },
-        {
-          "id": "hsk3-u007:t1:cloze",
+          "id": "hsk3-u007:t0:cloze",
           "kind": "cloze",
           "grammarId": "d:hsk3-u007",
           "grammarTitle": "Unit 7 dialogue",
           "grammarPattern": null,
           "band": 3,
-          "exampleIndex": 1,
-          "exampleZh": "好久不见。你哪里不舒服？",
-          "prompt": "Long time no see. What's bothering you?",
+          "exampleIndex": 0,
+          "exampleZh": "这件衬衫有大一点儿的吗？这个大小不合适。",
+          "prompt": "Do you have this shirt a bit bigger? This size doesn't fit.",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk3-u007",
           "source": "dialogue",
           "originUnitId": "hsk3-u007",
-          "text": "＿＿不见。你哪里不舒服？",
-          "answer": "好久",
+          "text": "这件＿＿有大一点儿的吗？这个大小不合适。",
+          "answer": "衬衫",
           "options": [
-            "好听",
-            "好吃",
-            "不久",
-            "好久"
+            "衬衫",
+            "上衣",
+            "丈夫",
+            "上午"
           ]
         },
         {
-          "id": "hsk3-u007:t3:order",
-          "kind": "order",
+          "id": "hsk3-u007:t2:cloze",
+          "kind": "cloze",
+          "grammarId": "d:hsk3-u007",
+          "grammarTitle": "Unit 7 dialogue",
+          "grammarPattern": null,
+          "band": 3,
+          "exampleIndex": 2,
+          "exampleZh": "除了蓝的，还有别的颜色吗？我要上衣。",
+          "prompt": "Besides blue, do you have other colours? I want a top.",
+          "explanation": null,
+          "explanationSource": "none",
+          "openEnded": false,
+          "unitId": "hsk3-u007",
+          "source": "dialogue",
+          "originUnitId": "hsk3-u007",
+          "text": "除了蓝的，还有别的＿＿吗？我要上衣。",
+          "answer": "颜色",
+          "options": [
+            "红色",
+            "白色",
+            "颜色",
+            "黄色"
+          ]
+        },
+        {
+          "id": "hsk3-u007:t3:cloze",
+          "kind": "cloze",
           "grammarId": "d:hsk3-u007",
           "grammarTitle": "Unit 7 dialogue",
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 3,
-          "exampleZh": "你以前有过这个问题吗？",
-          "prompt": "Have you had this problem before?",
+          "exampleZh": "还有黄色的。短一点儿的也有。",
+          "prompt": "We also have yellow. We have a shorter one too.",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk3-u007",
           "source": "dialogue",
           "originUnitId": "hsk3-u007",
-          "granularity": "word",
-          "fragments": [
-            "以",
-            "这个",
-            "前",
-            "过",
-            "有",
-            "吗？",
-            "你",
-            "问题"
-          ],
-          "solution": [
-            "你",
-            "以",
-            "前",
-            "有",
-            "过",
-            "这个",
-            "问题",
-            "吗？"
-          ],
-          "answer": "你以前有过这个问题吗？"
+          "text": "还有＿＿的。短一点儿的也有。",
+          "answer": "黄色",
+          "options": [
+            "红色",
+            "黄色",
+            "白色",
+            "颜色"
+          ]
         },
         {
           "id": "hsk3-u007:t4:cloze",
@@ -6931,57 +6903,47 @@
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 4,
-          "exampleZh": "去年有过一次，后来自己好了。",
-          "prompt": "Once last year. It got better on its own afterwards.",
+          "exampleZh": "好，我试试。一共多少钱？",
+          "prompt": "Okay, let me try it. How much altogether?",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk3-u007",
           "source": "dialogue",
           "originUnitId": "hsk3-u007",
-          "text": "＿＿有过一次，后来自己好了。",
-          "answer": "去年",
+          "text": "好，我试试。＿＿多少钱？",
+          "answer": "一共",
           "options": [
-            "今年",
-            "明年",
-            "后年",
-            "去年"
+            "一直",
+            "不用",
+            "一起",
+            "一共"
           ]
         },
         {
-          "id": "hsk3-u007:t5:order",
-          "kind": "order",
+          "id": "hsk3-u007:t5:cloze",
+          "kind": "cloze",
           "grammarId": "d:hsk3-u007",
           "grammarTitle": "Unit 7 dialogue",
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 5,
-          "exampleZh": "不用害怕，多休息就好。",
-          "prompt": "No need to be afraid. Just rest more.",
+          "exampleZh": "三百块。信用卡、银行卡都能用。",
+          "prompt": "Three hundred. Credit card or bank card, either works.",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk3-u007",
           "source": "dialogue",
           "originUnitId": "hsk3-u007",
-          "granularity": "word",
-          "fragments": [
-            "就",
-            "害怕，",
-            "不用",
-            "休息",
-            "好。",
-            "多"
-          ],
-          "solution": [
-            "不用",
-            "害怕，",
-            "多",
-            "休息",
-            "就",
-            "好。"
-          ],
-          "answer": "不用害怕，多休息就好。"
+          "text": "三百块。＿＿、银行卡都能用。",
+          "answer": "信用卡",
+          "options": [
+            "信用卡",
+            "冰激凌",
+            "公交车",
+            "中学生"
+          ]
         }
       ]
     },
@@ -6989,70 +6951,33 @@
       "unitId": "hsk3-u008",
       "band": 3,
       "index": 8,
-      "metWords": 695,
+      "metWords": 706,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
         {
-          "id": "hsk3-u008:t0:order",
-          "kind": "order",
-          "grammarId": "d:hsk3-u008",
-          "grammarTitle": "Unit 8 dialogue",
-          "grammarPattern": null,
-          "band": 3,
-          "exampleIndex": 0,
-          "exampleZh": "你好，我要换这件衬衫。",
-          "prompt": "Hi, I'd like to exchange this shirt.",
-          "explanation": null,
-          "explanationSource": "none",
-          "openEnded": false,
-          "unitId": "hsk3-u008",
-          "source": "dialogue",
-          "originUnitId": "hsk3-u008",
-          "granularity": "word",
-          "fragments": [
-            "要",
-            "衬衫。",
-            "你好，",
-            "换",
-            "件",
-            "这",
-            "我"
-          ],
-          "solution": [
-            "你好，",
-            "我",
-            "要",
-            "换",
-            "这",
-            "件",
-            "衬衫。"
-          ],
-          "answer": "你好，我要换这件衬衫。"
-        },
-        {
-          "id": "hsk3-u008:t1:cloze",
+          "id": "hsk3-u008:t0:cloze",
           "kind": "cloze",
           "grammarId": "d:hsk3-u008",
           "grammarTitle": "Unit 8 dialogue",
           "grammarPattern": null,
           "band": 3,
-          "exampleIndex": 1,
-          "exampleZh": "为什么？大小不对吗？",
-          "prompt": "Why? Is the size wrong?",
+          "exampleIndex": 0,
+          "exampleZh": "你怎么才到？我等你半天了。",
+          "prompt": "How come you've only just arrived? I've been waiting half the day.",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk3-u008",
           "source": "dialogue",
           "originUnitId": "hsk3-u008",
-          "text": "为什么？＿＿不对吗？",
-          "answer": "大小",
+          "text": "你＿＿才到？我等你半天了。",
+          "answer": "怎么",
           "options": [
-            "大人",
-            "大衣",
-            "大学",
-            "大小"
+            "什么",
+            "他们",
+            "怎么",
+            "这么"
           ]
         },
         {
@@ -7063,47 +6988,61 @@
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 2,
-          "exampleZh": "不是，我要黄色的。",
-          "prompt": "No, I want the yellow one.",
+          "exampleZh": "明天我们骑自行车去吧，那条街很近。",
+          "prompt": "Let's cycle there tomorrow — that street is very close.",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk3-u008",
           "source": "dialogue",
           "originUnitId": "hsk3-u008",
-          "text": "不是，我要＿＿的。",
-          "answer": "黄色",
+          "text": "＿＿我们骑自行车去吧，那条街很近。",
+          "answer": "明天",
           "options": [
-            "白色",
-            "黄色",
-            "红色",
-            "颜色"
+            "今天",
+            "明天",
+            "前天",
+            "后天"
           ]
         },
         {
-          "id": "hsk3-u008:t3:cloze",
-          "kind": "cloze",
+          "id": "hsk3-u008:t3:order",
+          "kind": "order",
           "grammarId": "d:hsk3-u008",
           "grammarTitle": "Unit 8 dialogue",
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 3,
-          "exampleZh": "好，我检查一下。",
-          "prompt": "Okay, let me check it.",
+          "exampleZh": "好。过路口的时候要注意安全。",
+          "prompt": "Okay. Be careful when you cross the junction.",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk3-u008",
           "source": "dialogue",
           "originUnitId": "hsk3-u008",
-          "text": "好，我＿＿一下。",
-          "answer": "检查",
-          "options": [
-            "检查",
-            "上学",
-            "检票",
-            "上去"
-          ]
+          "granularity": "word",
+          "fragments": [
+            "过",
+            "路口",
+            "安全。",
+            "时候",
+            "要",
+            "注意",
+            "的",
+            "好。"
+          ],
+          "solution": [
+            "好。",
+            "过",
+            "路口",
+            "的",
+            "时候",
+            "要",
+            "注意",
+            "安全。"
+          ],
+          "answer": "好。过路口的时候要注意安全。"
         },
         {
           "id": "hsk3-u008:t4:cloze",
@@ -7113,22 +7052,55 @@
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 4,
-          "exampleZh": "那个，这件洗了一次就变小了。",
-          "prompt": "And, well, it shrank after one wash.",
+          "exampleZh": "我的地图呢？",
+          "prompt": "Where's my map?",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk3-u008",
           "source": "dialogue",
           "originUnitId": "hsk3-u008",
-          "text": "＿＿，这件洗了一次就变小了。",
-          "answer": "那个",
+          "text": "我的＿＿呢？",
+          "answer": "地图",
           "options": [
-            "那些",
-            "哪个",
-            "那个",
-            "这个"
+            "上午",
+            "地铁",
+            "地图",
+            "丈夫"
           ]
+        },
+        {
+          "id": "hsk3-u008:t5:order",
+          "kind": "order",
+          "grammarId": "d:hsk3-u008",
+          "grammarTitle": "Unit 8 dialogue",
+          "grammarPattern": null,
+          "band": 3,
+          "exampleIndex": 5,
+          "exampleZh": "在我这儿，别着急。",
+          "prompt": "Here with me — don't worry.",
+          "explanation": null,
+          "explanationSource": "none",
+          "openEnded": false,
+          "unitId": "hsk3-u008",
+          "source": "dialogue",
+          "originUnitId": "hsk3-u008",
+          "granularity": "word",
+          "fragments": [
+            "着急。",
+            "这儿，",
+            "别",
+            "我",
+            "在"
+          ],
+          "solution": [
+            "在",
+            "我",
+            "这儿，",
+            "别",
+            "着急。"
+          ],
+          "answer": "在我这儿，别着急。"
         }
       ]
     },
@@ -7136,7 +7108,7 @@
       "unitId": "hsk3-u009",
       "band": 3,
       "index": 9,
-      "metWords": 720,
+      "metWords": 739,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
@@ -7148,8 +7120,8 @@
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 0,
-          "exampleZh": "过年你打算做什么？",
-          "prompt": "What are you planning to do for New Year?",
+          "exampleZh": "请问，去火车站怎么走？",
+          "prompt": "Excuse me, how do I get to the train station?",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
@@ -7158,20 +7130,22 @@
           "originUnitId": "hsk3-u009",
           "granularity": "word",
           "fragments": [
-            "什么？",
-            "打算",
-            "做",
-            "你",
-            "过年"
+            "走？",
+            "站",
+            "怎么",
+            "去",
+            "火车",
+            "请问，"
           ],
           "solution": [
-            "过年",
-            "你",
-            "打算",
-            "做",
-            "什么？"
+            "请问，",
+            "去",
+            "火车",
+            "站",
+            "怎么",
+            "走？"
           ],
-          "answer": "过年你打算做什么？"
+          "answer": "请问，去火车站怎么走？"
         },
         {
           "id": "hsk3-u009:t1:cloze",
@@ -7181,47 +7155,61 @@
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 1,
-          "exampleZh": "我决定去南方看我姐姐。",
-          "prompt": "I've decided to go south to see my sister.",
+          "exampleZh": "一直往北走，到路口往东。",
+          "prompt": "Go straight north, then turn east at the junction.",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk3-u009",
           "source": "dialogue",
           "originUnitId": "hsk3-u009",
-          "text": "我＿＿去南方看我姐姐。",
-          "answer": "决定",
+          "text": "一直往北走，到＿＿往东。",
+          "answer": "路口",
           "options": [
-            "工作",
-            "变化",
-            "开始",
-            "决定"
+            "路上",
+            "门口",
+            "路边",
+            "路口"
           ]
         },
         {
-          "id": "hsk3-u009:t2:cloze",
-          "kind": "cloze",
+          "id": "hsk3-u009:t2:order",
+          "kind": "order",
           "grammarId": "d:hsk3-u009",
           "grammarTitle": "Unit 9 dialogue",
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 2,
-          "exampleZh": "太好了！她结婚了吗？",
-          "prompt": "Great! Is she married?",
+          "exampleZh": "从这儿走，大概要多长时间？",
+          "prompt": "How long does it take from here, roughly?",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk3-u009",
           "source": "dialogue",
           "originUnitId": "hsk3-u009",
-          "text": "太好了！她＿＿了吗？",
-          "answer": "结婚",
-          "options": [
-            "结束",
-            "上去",
-            "上学",
-            "结婚"
-          ]
+          "granularity": "word",
+          "fragments": [
+            "要",
+            "从",
+            "走，",
+            "长",
+            "大概",
+            "这儿",
+            "时间？",
+            "多"
+          ],
+          "solution": [
+            "从",
+            "这儿",
+            "走，",
+            "大概",
+            "要",
+            "多",
+            "长",
+            "时间？"
+          ],
+          "answer": "从这儿走，大概要多长时间？"
         },
         {
           "id": "hsk3-u009:t3:cloze",
@@ -7231,21 +7219,21 @@
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 3,
-          "exampleZh": "去年结的，她在医院上班。",
-          "prompt": "She married last year. Her husband works at a bank.",
+          "exampleZh": "差不多二十分钟。你看见那个大医院了吗？",
+          "prompt": "About twenty minutes. Do you see that big hospital?",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk3-u009",
           "source": "dialogue",
           "originUnitId": "hsk3-u009",
-          "text": "＿＿结的，她在医院上班。",
-          "answer": "去年",
+          "text": "差不多二十分钟。你＿＿那个大医院了吗？",
+          "answer": "看见",
           "options": [
-            "去年",
-            "明年",
-            "后年",
-            "今年"
+            "看见",
+            "看病",
+            "听见",
+            "再见"
           ]
         },
         {
@@ -7256,8 +7244,8 @@
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 4,
-          "exampleZh": "那你什么时候走？",
-          "prompt": "So when are you leaving?",
+          "exampleZh": "看见了。它在路的哪一边？",
+          "prompt": "I see it. Which side of the road is it on?",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
@@ -7266,20 +7254,26 @@
           "originUnitId": "hsk3-u009",
           "granularity": "word",
           "fragments": [
-            "走？",
-            "什么",
-            "你",
-            "时候",
-            "那"
+            "一边？",
+            "它",
+            "了。",
+            "路",
+            "的",
+            "在",
+            "哪",
+            "看见"
           ],
           "solution": [
-            "那",
-            "你",
-            "什么",
-            "时候",
-            "走？"
+            "看见",
+            "了。",
+            "它",
+            "在",
+            "路",
+            "的",
+            "哪",
+            "一边？"
           ],
-          "answer": "那你什么时候走？"
+          "answer": "看见了。它在路的哪一边？"
         }
       ]
     },
@@ -7287,7 +7281,7 @@
       "unitId": "hsk3-u010",
       "band": 3,
       "index": 10,
-      "metWords": 745,
+      "metWords": 757,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
@@ -7299,8 +7293,8 @@
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 0,
-          "exampleZh": "你昨天看的那个电影怎么样？",
-          "prompt": "How was that film you saw yesterday?",
+          "exampleZh": "你最喜欢哪个季节？",
+          "prompt": "Which season do you like best?",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
@@ -7309,24 +7303,20 @@
           "originUnitId": "hsk3-u010",
           "granularity": "word",
           "fragments": [
-            "昨天",
-            "看",
-            "电影",
-            "那个",
-            "的",
+            "哪个",
+            "喜欢",
+            "最",
             "你",
-            "怎么样？"
+            "季节？"
           ],
           "solution": [
             "你",
-            "昨天",
-            "看",
-            "的",
-            "那个",
-            "电影",
-            "怎么样？"
+            "最",
+            "喜欢",
+            "哪个",
+            "季节？"
           ],
-          "answer": "你昨天看的那个电影怎么样？"
+          "answer": "你最喜欢哪个季节？"
         },
         {
           "id": "hsk3-u010:t1:cloze",
@@ -7336,47 +7326,59 @@
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 1,
-          "exampleZh": "看来你没听说。电影很长，可是很好看。",
-          "prompt": "Apparently you haven't heard. It's long, but very good.",
+          "exampleZh": "秋天。不冷也不热，风也不大。",
+          "prompt": "Autumn. It's neither cold nor hot, and the wind isn't strong.",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk3-u010",
           "source": "dialogue",
           "originUnitId": "hsk3-u010",
-          "text": "＿＿你没听说。电影很长，可是很好看。",
-          "answer": "看来",
+          "text": "＿＿。不冷也不热，风也不大。",
+          "answer": "秋天",
           "options": [
-            "上来",
-            "看来",
-            "出来",
-            "下来"
+            "今天",
+            "秋天",
+            "前天",
+            "冬天"
           ]
         },
         {
-          "id": "hsk3-u010:t2:cloze",
-          "kind": "cloze",
+          "id": "hsk3-u010:t2:order",
+          "kind": "order",
           "grammarId": "d:hsk3-u010",
           "grammarTitle": "Unit 10 dialogue",
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 2,
-          "exampleZh": "真的？讲了什么？",
-          "prompt": "Really? What's it about?",
+          "exampleZh": "我喜欢夏天，能去海边。",
+          "prompt": "I like summer — you can go to the seaside.",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk3-u010",
           "source": "dialogue",
           "originUnitId": "hsk3-u010",
-          "text": "真的？讲了＿＿？",
-          "answer": "什么",
-          "options": [
-            "什么",
-            "这么",
-            "怎么",
-            "他们"
-          ]
+          "granularity": "word",
+          "fragments": [
+            "喜欢",
+            "我",
+            "能",
+            "边。",
+            "夏天，",
+            "海",
+            "去"
+          ],
+          "solution": [
+            "我",
+            "喜欢",
+            "夏天，",
+            "能",
+            "去",
+            "海",
+            "边。"
+          ],
+          "answer": "我喜欢夏天，能去海边。"
         },
         {
           "id": "hsk3-u010:t3:cloze",
@@ -7386,21 +7388,21 @@
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 3,
-          "exampleZh": "讲一个老人和一个孩子。",
-          "prompt": "An old man and a child.",
+          "exampleZh": "夏天太热了。冬天北方会下雪。",
+          "prompt": "Summer is too hot. In winter it snows in the north.",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk3-u010",
           "source": "dialogue",
           "originUnitId": "hsk3-u010",
-          "text": "讲一个＿＿和一个孩子。",
-          "answer": "老人",
+          "text": "＿＿太热了。冬天北方会下雪。",
+          "answer": "夏天",
           "options": [
-            "客人",
-            "老人",
-            "家人",
-            "大人"
+            "前天",
+            "夏天",
+            "后天",
+            "今天"
           ]
         },
         {
@@ -7411,30 +7413,26 @@
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 4,
-          "exampleZh": "我喜欢这样的故事。",
-          "prompt": "I like stories like that.",
+          "exampleZh": "是。去年冬天我去了东北，非常冷。",
+          "prompt": "True. Last winter I went to the northeast — it was freezing.",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk3-u010",
           "source": "dialogue",
           "originUnitId": "hsk3-u010",
-          "granularity": "word",
+          "granularity": "clause",
           "fragments": [
-            "我",
-            "故事。",
-            "的",
-            "喜欢",
-            "这样"
+            "非常冷。",
+            "是。",
+            "去年冬天我去了东北，"
           ],
           "solution": [
-            "我",
-            "喜欢",
-            "这样",
-            "的",
-            "故事。"
+            "是。",
+            "去年冬天我去了东北，",
+            "非常冷。"
           ],
-          "answer": "我喜欢这样的故事。"
+          "answer": "是。去年冬天我去了东北，非常冷。"
         }
       ]
     },
@@ -7442,7 +7440,7 @@
       "unitId": "hsk3-u011",
       "band": 3,
       "index": 11,
-      "metWords": 770,
+      "metWords": 789,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
@@ -7454,36 +7452,26 @@
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 0,
-          "exampleZh": "你认识楼下的新邻居吗？",
-          "prompt": "Do you know the new neighbour downstairs?",
+          "exampleZh": "医生，我这两天发烧，头也疼。",
+          "prompt": "Doctor, I've had a fever for two days and my head hurts too.",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk3-u011",
           "source": "dialogue",
           "originUnitId": "hsk3-u011",
-          "granularity": "word",
+          "granularity": "clause",
           "fragments": [
-            "楼",
-            "吗？",
-            "认识",
-            "新",
-            "下",
-            "你",
-            "邻居",
-            "的"
+            "医生，",
+            "头也疼。",
+            "我这两天发烧，"
           ],
           "solution": [
-            "你",
-            "认识",
-            "楼",
-            "下",
-            "的",
-            "新",
-            "邻居",
-            "吗？"
+            "医生，",
+            "我这两天发烧，",
+            "头也疼。"
           ],
-          "answer": "你认识楼下的新邻居吗？"
+          "answer": "医生，我这两天发烧，头也疼。"
         },
         {
           "id": "hsk3-u011:t1:cloze",
@@ -7493,55 +7481,47 @@
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 1,
-          "exampleZh": "认识，他是个留学生，来自南方。",
-          "prompt": "Yes. He's an overseas student from the south.",
+          "exampleZh": "先坐下，我看看。你感冒了吗？",
+          "prompt": "Sit down first, let me look. Have you caught a cold?",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk3-u011",
           "source": "dialogue",
           "originUnitId": "hsk3-u011",
-          "text": "＿＿，他是个留学生，来自南方。",
-          "answer": "认识",
+          "text": "先坐下，我看看。你＿＿了吗？",
+          "answer": "感冒",
           "options": [
-            "上去",
-            "上来",
-            "认识",
-            "上学"
+            "一定",
+            "上午",
+            "感冒",
+            "丈夫"
           ]
         },
         {
-          "id": "hsk3-u011:t2:order",
-          "kind": "order",
+          "id": "hsk3-u011:t2:cloze",
+          "kind": "cloze",
           "grammarId": "d:hsk3-u011",
           "grammarTitle": "Unit 11 dialogue",
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 2,
-          "exampleZh": "他中文说得怎么样？",
-          "prompt": "How's his Chinese?",
+          "exampleZh": "是。我嘴里也不舒服。",
+          "prompt": "Maybe. My mouth feels uncomfortable too.",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk3-u011",
           "source": "dialogue",
           "originUnitId": "hsk3-u011",
-          "granularity": "word",
-          "fragments": [
-            "中文",
-            "说",
-            "他",
-            "得",
-            "怎么样？"
-          ],
-          "solution": [
-            "他",
-            "中文",
-            "说",
-            "得",
-            "怎么样？"
-          ],
-          "answer": "他中文说得怎么样？"
+          "text": "是。我嘴里也不＿＿。",
+          "answer": "舒服",
+          "options": [
+            "舒服",
+            "不错",
+            "不久",
+            "主要"
+          ]
         },
         {
           "id": "hsk3-u011:t3:cloze",
@@ -7551,21 +7531,21 @@
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 3,
-          "exampleZh": "说得很好，我们昨天聊了半天。",
-          "prompt": "Very good. We chatted for ages yesterday.",
+          "exampleZh": "我给你检查一下。你要多喝水，多休息。",
+          "prompt": "Let me examine you. You need to drink more water and rest more.",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk3-u011",
           "source": "dialogue",
           "originUnitId": "hsk3-u011",
-          "text": "说得很好，我们＿＿聊了半天。",
-          "answer": "昨天",
+          "text": "我给你＿＿一下。你要多喝水，多休息。",
+          "answer": "检查",
           "options": [
-            "今天",
-            "后天",
-            "昨天",
-            "冬天"
+            "检票",
+            "上学",
+            "检查",
+            "上去"
           ]
         },
         {
@@ -7576,8 +7556,8 @@
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 5,
-          "exampleZh": "他说想了解中国文化。",
-          "prompt": "He says he wants to understand Chinese culture.",
+          "exampleZh": "不行。等好了再去锻炼。",
+          "prompt": "No. Wait until you're better before you exercise.",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
@@ -7586,24 +7566,24 @@
           "originUnitId": "hsk3-u011",
           "granularity": "word",
           "fragments": [
-            "说",
-            "文",
-            "了解",
-            "中国",
-            "化。",
-            "想",
-            "他"
+            "等",
+            "去",
+            "了",
+            "再",
+            "锻炼。",
+            "好",
+            "不行。"
           ],
           "solution": [
-            "他",
-            "说",
-            "想",
-            "了解",
-            "中国",
-            "文",
-            "化。"
+            "不行。",
+            "等",
+            "好",
+            "了",
+            "再",
+            "去",
+            "锻炼。"
           ],
-          "answer": "他说想了解中国文化。"
+          "answer": "不行。等好了再去锻炼。"
         }
       ]
     },
@@ -7611,59 +7591,112 @@
       "unitId": "hsk3-u012",
       "band": 3,
       "index": 12,
-      "metWords": 795,
+      "metWords": 813,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
         {
-          "id": "hsk3-u012:t1:cloze",
-          "kind": "cloze",
+          "id": "hsk3-u012:t0:order",
+          "kind": "order",
+          "grammarId": "d:hsk3-u012",
+          "grammarTitle": "Unit 12 dialogue",
+          "grammarPattern": null,
+          "band": 3,
+          "exampleIndex": 0,
+          "exampleZh": "你妹妹今年多大了？",
+          "prompt": "How old is your younger sister this year?",
+          "explanation": null,
+          "explanationSource": "none",
+          "openEnded": false,
+          "unitId": "hsk3-u012",
+          "source": "dialogue",
+          "originUnitId": "hsk3-u012",
+          "granularity": "word",
+          "fragments": [
+            "多",
+            "你",
+            "今年",
+            "了？",
+            "妹妹",
+            "大"
+          ],
+          "solution": [
+            "你",
+            "妹妹",
+            "今年",
+            "多",
+            "大",
+            "了？"
+          ],
+          "answer": "你妹妹今年多大了？"
+        },
+        {
+          "id": "hsk3-u012:t1:order",
+          "kind": "order",
           "grammarId": "d:hsk3-u012",
           "grammarTitle": "Unit 12 dialogue",
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 1,
-          "exampleZh": "你每天睡几个小时？",
-          "prompt": "How many hours do you sleep a day?",
+          "exampleZh": "二十。她比我高，也比我瘦。",
+          "prompt": "Twenty. She's taller than me and thinner too.",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk3-u012",
           "source": "dialogue",
           "originUnitId": "hsk3-u012",
-          "text": "你每天睡几个＿＿？",
-          "answer": "小时",
-          "options": [
-            "小时",
-            "丈夫",
-            "小学",
-            "平时"
-          ]
+          "granularity": "clause",
+          "fragments": [
+            "她比我高，",
+            "二十。",
+            "也比我瘦。"
+          ],
+          "solution": [
+            "二十。",
+            "她比我高，",
+            "也比我瘦。"
+          ],
+          "answer": "二十。她比我高，也比我瘦。"
         },
         {
-          "id": "hsk3-u012:t2:cloze",
-          "kind": "cloze",
+          "id": "hsk3-u012:t2:order",
+          "kind": "order",
           "grammarId": "d:hsk3-u012",
           "grammarTitle": "Unit 12 dialogue",
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 2,
-          "exampleZh": "五六个吧，工作太忙。",
-          "prompt": "Five or six. Work is too busy.",
+          "exampleZh": "她头发很长，脸也很好看。",
+          "prompt": "She has long hair and a lovely face.",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk3-u012",
           "source": "dialogue",
           "originUnitId": "hsk3-u012",
-          "text": "五六个吧，＿＿太忙。",
-          "answer": "工作",
-          "options": [
-            "变化",
-            "开始",
-            "工作",
-            "决定"
-          ]
+          "granularity": "word",
+          "fragments": [
+            "好看。",
+            "也",
+            "很",
+            "她",
+            "头发",
+            "脸",
+            "很",
+            "长，"
+          ],
+          "solution": [
+            "她",
+            "头发",
+            "很",
+            "长，",
+            "脸",
+            "也",
+            "很",
+            "好看。"
+          ],
+          "answer": "她头发很长，脸也很好看。"
         },
         {
           "id": "hsk3-u012:t3:cloze",
@@ -7673,72 +7706,59 @@
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 3,
-          "exampleZh": "这不是小问题。你要多休息。",
-          "prompt": "That's not a small problem. You need to rest more.",
+          "exampleZh": "是，大家都说她可爱。",
+          "prompt": "Yes, everyone says she's adorable.",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk3-u012",
           "source": "dialogue",
           "originUnitId": "hsk3-u012",
-          "text": "这不是小＿＿。你要多休息。",
-          "answer": "问题",
+          "text": "是，大家都说她＿＿。",
+          "answer": "可爱",
           "options": [
-            "难题",
-            "上午",
-            "丈夫",
-            "问题"
+            "一样",
+            "不久",
+            "一般",
+            "可爱"
           ]
         },
         {
-          "id": "hsk3-u012:t4:cloze",
-          "kind": "cloze",
+          "id": "hsk3-u012:t4:order",
+          "kind": "order",
           "grammarId": "d:hsk3-u012",
           "grammarTitle": "Unit 12 dialogue",
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 4,
-          "exampleZh": "我其实想睡，可是晚上睡不着。",
-          "prompt": "I actually want to sleep, but I can't at night.",
+          "exampleZh": "她今天不太开心，怎么了？",
+          "prompt": "She doesn't seem very happy today — what's wrong?",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk3-u012",
           "source": "dialogue",
           "originUnitId": "hsk3-u012",
-          "text": "我其实想睡，可是＿＿睡不着。",
-          "answer": "晚上",
-          "options": [
-            "网上",
-            "路上",
-            "晚上",
-            "早上"
-          ]
-        },
-        {
-          "id": "hsk3-u012:t5:cloze",
-          "kind": "cloze",
-          "grammarId": "d:hsk3-u012",
-          "grammarTitle": "Unit 12 dialogue",
-          "grammarPattern": null,
-          "band": 3,
-          "exampleIndex": 5,
-          "exampleZh": "别着急，先多运动。",
-          "prompt": "Don't worry. Start with more exercise.",
-          "explanation": null,
-          "explanationSource": "none",
-          "openEnded": false,
-          "unitId": "hsk3-u012",
-          "source": "dialogue",
-          "originUnitId": "hsk3-u012",
-          "text": "别着急，先多＿＿。",
-          "answer": "运动",
-          "options": [
-            "运动",
-            "变化",
-            "决定",
-            "工作"
-          ]
+          "granularity": "word",
+          "fragments": [
+            "不",
+            "太",
+            "开心，",
+            "了？",
+            "她",
+            "今天",
+            "怎么"
+          ],
+          "solution": [
+            "她",
+            "今天",
+            "不",
+            "太",
+            "开心，",
+            "怎么",
+            "了？"
+          ],
+          "answer": "她今天不太开心，怎么了？"
         }
       ]
     },
@@ -7746,7 +7766,7 @@
       "unitId": "hsk3-u013",
       "band": 3,
       "index": 13,
-      "metWords": 820,
+      "metWords": 839,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
@@ -7758,8 +7778,8 @@
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 0,
-          "exampleZh": "你好，前天买的裙子我要换。",
-          "prompt": "Hi, I'd like to exchange the skirt I bought the day before yesterday.",
+          "exampleZh": "很久不见！你怎么样？",
+          "prompt": "Long time no see! How have you been?",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
@@ -7768,26 +7788,20 @@
           "originUnitId": "hsk3-u013",
           "granularity": "word",
           "fragments": [
-            "我",
-            "前天",
-            "的",
-            "裙子",
-            "换。",
-            "要",
-            "买",
-            "你好，"
+            "不见！",
+            "怎么样？",
+            "你",
+            "久",
+            "很"
           ],
           "solution": [
-            "你好，",
-            "前天",
-            "买",
-            "的",
-            "裙子",
-            "我",
-            "要",
-            "换。"
+            "很",
+            "久",
+            "不见！",
+            "你",
+            "怎么样？"
           ],
-          "answer": "你好，前天买的裙子我要换。"
+          "answer": "很久不见！你怎么样？"
         },
         {
           "id": "hsk3-u013:t1:cloze",
@@ -7797,21 +7811,21 @@
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 1,
-          "exampleZh": "裙子怎么了？",
-          "prompt": "What's wrong with it?",
+          "exampleZh": "很好。我上个月结婚了。",
+          "prompt": "Very well. I got married last month.",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk3-u013",
           "source": "dialogue",
           "originUnitId": "hsk3-u013",
-          "text": "＿＿怎么了？",
-          "answer": "裙子",
+          "text": "很好。我上个月＿＿了。",
+          "answer": "结婚",
           "options": [
-            "勺子",
-            "个子",
-            "裙子",
-            "儿子"
+            "上学",
+            "结束",
+            "结婚",
+            "上去"
           ]
         },
         {
@@ -7822,26 +7836,30 @@
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 2,
-          "exampleZh": "怎么说呢，我回家看了，觉得太长。",
-          "prompt": "How shall I put it — I looked at it at home and thought it was too long.",
+          "exampleZh": "你爱人干什么工作？",
+          "prompt": "What does your wife do for work?",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk3-u013",
           "source": "dialogue",
           "originUnitId": "hsk3-u013",
-          "granularity": "clause",
+          "granularity": "word",
           "fragments": [
-            "我回家看了，",
-            "觉得太长。",
-            "怎么说呢，"
+            "爱人",
+            "什么",
+            "干",
+            "工作？",
+            "你"
           ],
           "solution": [
-            "怎么说呢，",
-            "我回家看了，",
-            "觉得太长。"
+            "你",
+            "爱人",
+            "干",
+            "什么",
+            "工作？"
           ],
-          "answer": "怎么说呢，我回家看了，觉得太长。"
+          "answer": "你爱人干什么工作？"
         },
         {
           "id": "hsk3-u013:t4:cloze",
@@ -7851,21 +7869,21 @@
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 4,
-          "exampleZh": "我不知道，你帮我看看。",
-          "prompt": "I don't know. Could you have a look for me?",
+          "exampleZh": "你叔叔阿姨一定很高兴。",
+          "prompt": "Your uncle and aunt must be very happy.",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk3-u013",
           "source": "dialogue",
           "originUnitId": "hsk3-u013",
-          "text": "我不＿＿，你帮我看看。",
-          "answer": "知道",
+          "text": "你＿＿阿姨一定很高兴。",
+          "answer": "叔叔",
           "options": [
-            "上学",
-            "知道",
-            "上来",
-            "上去"
+            "上午",
+            "叔叔",
+            "上衣",
+            "丈夫"
           ]
         },
         {
@@ -7876,34 +7894,26 @@
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 5,
-          "exampleZh": "如果你不满意，可以换别的。",
-          "prompt": "If you're not happy with it, you can swap it.",
+          "exampleZh": "当然，他们都放心了。下次来我家吃饭。",
+          "prompt": "Of course — they're all relieved. Come over for dinner next time.",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk3-u013",
           "source": "dialogue",
           "originUnitId": "hsk3-u013",
-          "granularity": "word",
+          "granularity": "clause",
           "fragments": [
-            "如果",
-            "不",
-            "满意，",
-            "你",
-            "换",
-            "可以",
-            "别的。"
+            "他们都放心了。",
+            "下次来我家吃饭。",
+            "当然，"
           ],
           "solution": [
-            "如果",
-            "你",
-            "不",
-            "满意，",
-            "可以",
-            "换",
-            "别的。"
+            "当然，",
+            "他们都放心了。",
+            "下次来我家吃饭。"
           ],
-          "answer": "如果你不满意，可以换别的。"
+          "answer": "当然，他们都放心了。下次来我家吃饭。"
         }
       ]
     },
@@ -7911,42 +7921,34 @@
       "unitId": "hsk3-u014",
       "band": 3,
       "index": 14,
-      "metWords": 845,
+      "metWords": 857,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
         {
-          "id": "hsk3-u014:t0:order",
-          "kind": "order",
+          "id": "hsk3-u014:t0:cloze",
+          "kind": "cloze",
           "grammarId": "d:hsk3-u014",
           "grammarTitle": "Unit 14 dialogue",
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 0,
-          "exampleZh": "过年你收到什么了？",
-          "prompt": "What did you get for New Year?",
+          "exampleZh": "新年你回家吗？",
+          "prompt": "Are you going home for New Year?",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk3-u014",
           "source": "dialogue",
           "originUnitId": "hsk3-u014",
-          "granularity": "word",
-          "fragments": [
-            "了？",
-            "收到",
-            "过年",
-            "你",
-            "什么"
-          ],
-          "solution": [
-            "过年",
-            "你",
-            "收到",
-            "什么",
-            "了？"
-          ],
-          "answer": "过年你收到什么了？"
+          "text": "＿＿你回家吗？",
+          "answer": "新年",
+          "options": [
+            "新年",
+            "前年",
+            "今年",
+            "去年"
+          ]
         },
         {
           "id": "hsk3-u014:t1:cloze",
@@ -7956,95 +7958,83 @@
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 1,
-          "exampleZh": "我叔叔送我一本书。",
-          "prompt": "My uncle gave me a book.",
+          "exampleZh": "回。今年我们一起过节。你们那儿有什么节目？",
+          "prompt": "Yes. We'll celebrate together this year. What's on where you are?",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk3-u014",
           "source": "dialogue",
           "originUnitId": "hsk3-u014",
-          "text": "我＿＿送我一本书。",
-          "answer": "叔叔",
+          "text": "回。＿＿我们一起过节。你们那儿有什么节目？",
+          "answer": "今年",
           "options": [
-            "叔叔",
-            "上衣",
-            "丈夫",
-            "上午"
+            "今年",
+            "后年",
+            "前年",
+            "去年"
           ]
         },
         {
-          "id": "hsk3-u014:t2:order",
-          "kind": "order",
-          "grammarId": "d:hsk3-u014",
-          "grammarTitle": "Unit 14 dialogue",
-          "grammarPattern": null,
-          "band": 3,
-          "exampleIndex": 2,
-          "exampleZh": "真好。我收到一件上衣。",
-          "prompt": "Nice. I got a top.",
-          "explanation": null,
-          "explanationSource": "none",
-          "openEnded": false,
-          "unitId": "hsk3-u014",
-          "source": "dialogue",
-          "originUnitId": "hsk3-u014",
-          "granularity": "word",
-          "fragments": [
-            "好。",
-            "我",
-            "一",
-            "件",
-            "上衣。",
-            "真",
-            "收到"
-          ],
-          "solution": [
-            "真",
-            "好。",
-            "我",
-            "收到",
-            "一",
-            "件",
-            "上衣。"
-          ],
-          "answer": "真好。我收到一件上衣。"
-        },
-        {
-          "id": "hsk3-u014:t3:cloze",
+          "id": "hsk3-u014:t2:cloze",
           "kind": "cloze",
           "grammarId": "d:hsk3-u014",
           "grammarTitle": "Unit 14 dialogue",
           "grammarPattern": null,
           "band": 3,
-          "exampleIndex": 3,
-          "exampleZh": "什么颜色的？",
-          "prompt": "What colour?",
+          "exampleIndex": 2,
+          "exampleZh": "有晚会，还有人唱歌。",
+          "prompt": "There's an evening party, and some people sing.",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk3-u014",
           "source": "dialogue",
           "originUnitId": "hsk3-u014",
-          "text": "什么＿＿的？",
-          "answer": "颜色",
+          "text": "有＿＿，还有人唱歌。",
+          "answer": "晚会",
           "options": [
-            "白色",
-            "黄色",
-            "红色",
-            "颜色"
+            "晚会",
+            "机会",
+            "晚饭",
+            "晚上"
           ]
         },
         {
-          "id": "hsk3-u014:t4:order",
-          "kind": "order",
+          "id": "hsk3-u014:t4:cloze",
+          "kind": "cloze",
           "grammarId": "d:hsk3-u014",
           "grammarTitle": "Unit 14 dialogue",
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 4,
-          "exampleZh": "黄色的，我特别喜欢。",
-          "prompt": "Blue. I like it a lot.",
+          "exampleZh": "当然，欢迎你来做客。",
+          "prompt": "Of course — you're welcome to be our guest.",
+          "explanation": null,
+          "explanationSource": "none",
+          "openEnded": false,
+          "unitId": "hsk3-u014",
+          "source": "dialogue",
+          "originUnitId": "hsk3-u014",
+          "text": "当然，＿＿你来做客。",
+          "answer": "欢迎",
+          "options": [
+            "上学",
+            "欢迎",
+            "上来",
+            "上去"
+          ]
+        },
+        {
+          "id": "hsk3-u014:t5:order",
+          "kind": "order",
+          "grammarId": "d:hsk3-u014",
+          "grammarTitle": "Unit 14 dialogue",
+          "grammarPattern": null,
+          "band": 3,
+          "exampleIndex": 5,
+          "exampleZh": "谢谢！我一定给你买礼物。",
+          "prompt": "Thanks! I'll definitely buy you a present.",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
@@ -8054,19 +8044,23 @@
           "granularity": "word",
           "fragments": [
             "我",
-            "黄色",
-            "的，",
-            "特别",
-            "喜欢。"
+            "礼物。",
+            "谢谢！",
+            "你",
+            "一定",
+            "买",
+            "给"
           ],
           "solution": [
-            "黄色",
-            "的，",
+            "谢谢！",
             "我",
-            "特别",
-            "喜欢。"
+            "一定",
+            "给",
+            "你",
+            "买",
+            "礼物。"
           ],
-          "answer": "黄色的，我特别喜欢。"
+          "answer": "谢谢！我一定给你买礼物。"
         }
       ]
     },
@@ -8074,7 +8068,7 @@
       "unitId": "hsk3-u015",
       "band": 3,
       "index": 15,
-      "metWords": 870,
+      "metWords": 879,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
@@ -8086,8 +8080,8 @@
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 0,
-          "exampleZh": "昨天的晚会你去了吗？",
-          "prompt": "Did you go to the party yesterday?",
+          "exampleZh": "你看到今天的新闻了吗？",
+          "prompt": "Did you see today's news?",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
@@ -8097,23 +8091,25 @@
           "granularity": "word",
           "fragments": [
             "你",
-            "昨天",
-            "了",
-            "去",
-            "晚会",
+            "新闻",
             "的",
-            "吗？"
+            "看",
+            "今天",
+            "吗？",
+            "到",
+            "了"
           ],
           "solution": [
-            "昨天",
-            "的",
-            "晚会",
             "你",
-            "去",
+            "看",
+            "到",
+            "今天",
+            "的",
+            "新闻",
             "了",
             "吗？"
           ],
-          "answer": "昨天的晚会你去了吗？"
+          "answer": "你看到今天的新闻了吗？"
         },
         {
           "id": "hsk3-u015:t1:cloze",
@@ -8123,21 +8119,21 @@
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 1,
-          "exampleZh": "去了。那个节目挺有意思。",
-          "prompt": "Yes. That performance was quite good.",
+          "exampleZh": "没有。我早上看了一会儿报纸。",
+          "prompt": "No. I read the newspaper for a bit in the morning.",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk3-u015",
           "source": "dialogue",
           "originUnitId": "hsk3-u015",
-          "text": "去了。那个＿＿挺有意思。",
-          "answer": "节目",
+          "text": "没有。我＿＿看了一会儿报纸。",
+          "answer": "早上",
           "options": [
-            "节目",
-            "丈夫",
-            "节日",
-            "上午"
+            "早上",
+            "晚上",
+            "以上",
+            "网上"
           ]
         },
         {
@@ -8148,8 +8144,8 @@
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 2,
-          "exampleZh": "我听说还有人跳舞。",
-          "prompt": "I heard there was dancing too.",
+          "exampleZh": "听说那个网站上有好多新闻。",
+          "prompt": "I hear that website has a lot of news.",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
@@ -8158,47 +8154,24 @@
           "originUnitId": "hsk3-u015",
           "granularity": "word",
           "fragments": [
-            "人",
+            "好多",
+            "那个",
             "有",
+            "网站",
+            "上",
             "听说",
-            "还",
-            "我",
-            "跳舞。"
+            "新闻。"
           ],
           "solution": [
-            "我",
             "听说",
-            "还",
+            "那个",
+            "网站",
+            "上",
             "有",
-            "人",
-            "跳舞。"
+            "好多",
+            "新闻。"
           ],
-          "answer": "我听说还有人跳舞。"
-        },
-        {
-          "id": "hsk3-u015:t3:cloze",
-          "kind": "cloze",
-          "grammarId": "d:hsk3-u015",
-          "grammarTitle": "Unit 15 dialogue",
-          "grammarPattern": null,
-          "band": 3,
-          "exampleIndex": 3,
-          "exampleZh": "对，可是后来突然下雨了。",
-          "prompt": "Yes, but then it suddenly rained.",
-          "explanation": null,
-          "explanationSource": "none",
-          "openEnded": false,
-          "unitId": "hsk3-u015",
-          "source": "dialogue",
-          "originUnitId": "hsk3-u015",
-          "text": "对，可是＿＿突然下雨了。",
-          "answer": "后来",
-          "options": [
-            "后天",
-            "后来",
-            "后面",
-            "后年"
-          ]
+          "answer": "听说那个网站上有好多新闻。"
         },
         {
           "id": "hsk3-u015:t4:cloze",
@@ -8208,21 +8181,46 @@
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 4,
-          "exampleZh": "那怎么办？",
-          "prompt": "What did you do then?",
+          "exampleZh": "好，你的邮箱是多少？",
+          "prompt": "Sure — what's your email?",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk3-u015",
           "source": "dialogue",
           "originUnitId": "hsk3-u015",
-          "text": "那＿＿办？",
-          "answer": "怎么",
+          "text": "好，你的＿＿是多少？",
+          "answer": "邮箱",
           "options": [
-            "他们",
-            "这么",
-            "怎么",
-            "什么"
+            "丈夫",
+            "邮件",
+            "邮箱",
+            "冰箱"
+          ]
+        },
+        {
+          "id": "hsk3-u015:t5:cloze",
+          "kind": "cloze",
+          "grammarId": "d:hsk3-u015",
+          "grammarTitle": "Unit 15 dialogue",
+          "grammarPattern": null,
+          "band": 3,
+          "exampleIndex": 5,
+          "exampleZh": "我发到你的手机上。号码你还记得吗？",
+          "prompt": "I'll send it to your phone. Do you still remember the number?",
+          "explanation": null,
+          "explanationSource": "none",
+          "openEnded": false,
+          "unitId": "hsk3-u015",
+          "source": "dialogue",
+          "originUnitId": "hsk3-u015",
+          "text": "我发到你的＿＿上。号码你还记得吗？",
+          "answer": "手机",
+          "options": [
+            "耳机",
+            "手机",
+            "司机",
+            "飞机"
           ]
         }
       ]
@@ -8231,7 +8229,7 @@
       "unitId": "hsk3-u016",
       "band": 3,
       "index": 16,
-      "metWords": 895,
+      "metWords": 899,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
@@ -8243,8 +8241,8 @@
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 0,
-          "exampleZh": "你搬来这个小区多久了？",
-          "prompt": "How long have you lived in this neighbourhood?",
+          "exampleZh": "假期你去哪儿？",
+          "prompt": "Where are you going for the holiday?",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
@@ -8253,51 +8251,18 @@
           "originUnitId": "hsk3-u016",
           "granularity": "word",
           "fragments": [
-            "了？",
-            "小区",
-            "久",
-            "来",
-            "多",
-            "这个",
-            "搬",
-            "你"
+            "去",
+            "你",
+            "哪儿？",
+            "假期"
           ],
           "solution": [
+            "假期",
             "你",
-            "搬",
-            "来",
-            "这个",
-            "小区",
-            "多",
-            "久",
-            "了？"
+            "去",
+            "哪儿？"
           ],
-          "answer": "你搬来这个小区多久了？"
-        },
-        {
-          "id": "hsk3-u016:t1:cloze",
-          "kind": "cloze",
-          "grammarId": "d:hsk3-u016",
-          "grammarTitle": "Unit 16 dialogue",
-          "grammarPattern": null,
-          "band": 3,
-          "exampleIndex": 1,
-          "exampleZh": "差不多半年了，我习惯这里的生活了。",
-          "prompt": "About half a year. I'm used to life here now.",
-          "explanation": null,
-          "explanationSource": "none",
-          "openEnded": false,
-          "unitId": "hsk3-u016",
-          "source": "dialogue",
-          "originUnitId": "hsk3-u016",
-          "text": "差不多半年了，我＿＿这里的生活了。",
-          "answer": "习惯",
-          "options": [
-            "变化",
-            "习惯",
-            "决定",
-            "外卖"
-          ]
+          "answer": "假期你去哪儿？"
         },
         {
           "id": "hsk3-u016:t2:cloze",
@@ -8307,82 +8272,101 @@
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 2,
-          "exampleZh": "夏天热不热？我听说北方夏天很热。",
-          "prompt": "Is summer hot? I heard summers in the north are very hot.",
+          "exampleZh": "他来自哪个国家？",
+          "prompt": "Which country is he from?",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk3-u016",
           "source": "dialogue",
           "originUnitId": "hsk3-u016",
-          "text": "夏天热不热？我＿＿北方夏天很热。",
-          "answer": "听说",
+          "text": "他＿＿哪个国家？",
+          "answer": "来自",
           "options": [
-            "上学",
-            "听见",
-            "听说",
-            "上去"
+            "上来",
+            "上去",
+            "来自",
+            "上学"
           ]
         },
         {
-          "id": "hsk3-u016:t3:cloze",
-          "kind": "cloze",
-          "grammarId": "d:hsk3-u016",
-          "grammarTitle": "Unit 16 dialogue",
-          "grammarPattern": null,
-          "band": 3,
-          "exampleIndex": 3,
-          "exampleZh": "挺热的。可是房子里有空调。",
-          "prompt": "Quite hot. But there's air conditioning indoors.",
-          "explanation": null,
-          "explanationSource": "none",
-          "openEnded": false,
-          "unitId": "hsk3-u016",
-          "source": "dialogue",
-          "originUnitId": "hsk3-u016",
-          "text": "挺热的。可是＿＿里有空调。",
-          "answer": "房子",
-          "options": [
-            "个子",
-            "儿子",
-            "勺子",
-            "房子"
-          ]
-        },
-        {
-          "id": "hsk3-u016:t4:order",
+          "id": "hsk3-u016:t3:order",
           "kind": "order",
           "grammarId": "d:hsk3-u016",
           "grammarTitle": "Unit 16 dialogue",
           "grammarPattern": null,
           "band": 3,
-          "exampleIndex": 4,
-          "exampleZh": "你平时在哪里买东西？",
-          "prompt": "Where do you usually buy things?",
+          "exampleIndex": 3,
+          "exampleZh": "外国。那家宾馆很干净，行李也不多。",
+          "prompt": "Abroad. The hotel is very clean, and we do not have much luggage.",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk3-u016",
           "source": "dialogue",
           "originUnitId": "hsk3-u016",
-          "granularity": "word",
+          "granularity": "clause",
           "fragments": [
-            "哪里",
-            "平时",
-            "买",
-            "在",
-            "东西？",
-            "你"
+            "行李也不多。",
+            "外国。",
+            "那家宾馆很干净，"
           ],
           "solution": [
-            "你",
-            "平时",
-            "在",
-            "哪里",
-            "买",
-            "东西？"
+            "外国。",
+            "那家宾馆很干净，",
+            "行李也不多。"
           ],
-          "answer": "你平时在哪里买东西？"
+          "answer": "外国。那家宾馆很干净，行李也不多。"
+        },
+        {
+          "id": "hsk3-u016:t4:cloze",
+          "kind": "cloze",
+          "grammarId": "d:hsk3-u016",
+          "grammarTitle": "Unit 16 dialogue",
+          "grammarPattern": null,
+          "band": 3,
+          "exampleIndex": 4,
+          "exampleZh": "护照和机票都放好了吗？",
+          "prompt": "Are your passport and ticket packed?",
+          "explanation": null,
+          "explanationSource": "none",
+          "openEnded": false,
+          "unitId": "hsk3-u016",
+          "source": "dialogue",
+          "originUnitId": "hsk3-u016",
+          "text": "＿＿和机票都放好了吗？",
+          "answer": "护照",
+          "options": [
+            "护照",
+            "上衣",
+            "上午",
+            "丈夫"
+          ]
+        },
+        {
+          "id": "hsk3-u016:t5:cloze",
+          "kind": "cloze",
+          "grammarId": "d:hsk3-u016",
+          "grammarTitle": "Unit 16 dialogue",
+          "grammarPattern": null,
+          "band": 3,
+          "exampleIndex": 5,
+          "exampleZh": "放好了。出发那天最好早点儿去机场。",
+          "prompt": "Yes. On the day we leave, we'd better get to the airport early.",
+          "explanation": null,
+          "explanationSource": "none",
+          "openEnded": false,
+          "unitId": "hsk3-u016",
+          "source": "dialogue",
+          "originUnitId": "hsk3-u016",
+          "text": "放好了。＿＿那天最好早点儿去机场。",
+          "answer": "出发",
+          "options": [
+            "出发",
+            "出来",
+            "出去",
+            "出国"
+          ]
         }
       ]
     },
@@ -8390,34 +8374,42 @@
       "unitId": "hsk3-u017",
       "band": 3,
       "index": 17,
-      "metWords": 920,
+      "metWords": 916,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
         {
-          "id": "hsk3-u017:t0:cloze",
-          "kind": "cloze",
+          "id": "hsk3-u017:t0:order",
+          "kind": "order",
           "grammarId": "d:hsk3-u017",
           "grammarTitle": "Unit 17 dialogue",
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 0,
-          "exampleZh": "医生，我牙疼了好几天。",
-          "prompt": "Doctor, my tooth has hurt for several days.",
+          "exampleZh": "你平时喜欢做什么？",
+          "prompt": "What do you like doing in your free time?",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk3-u017",
           "source": "dialogue",
           "originUnitId": "hsk3-u017",
-          "text": "＿＿，我牙疼了好几天。",
-          "answer": "医生",
-          "options": [
-            "女生",
-            "学生",
-            "医生",
-            "先生"
-          ]
+          "granularity": "word",
+          "fragments": [
+            "喜欢",
+            "做",
+            "你",
+            "什么？",
+            "平时"
+          ],
+          "solution": [
+            "你",
+            "平时",
+            "喜欢",
+            "做",
+            "什么？"
+          ],
+          "answer": "你平时喜欢做什么？"
         },
         {
           "id": "hsk3-u017:t1:cloze",
@@ -8427,21 +8419,21 @@
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 1,
-          "exampleZh": "先让我看看。晚上疼吗？",
-          "prompt": "Let me have a look first. Does it hurt at night?",
+          "exampleZh": "我喜欢拍照。上个月还买了一个新相机。",
+          "prompt": "I like taking photos. Last month I even bought a new camera.",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk3-u017",
           "source": "dialogue",
           "originUnitId": "hsk3-u017",
-          "text": "先让我看看。＿＿疼吗？",
-          "answer": "晚上",
+          "text": "我＿＿拍照。上个月还买了一个新相机。",
+          "answer": "喜欢",
           "options": [
-            "晚上",
-            "路上",
-            "网上",
-            "早上"
+            "喜欢",
+            "上学",
+            "上去",
+            "喜爱"
           ]
         },
         {
@@ -8452,21 +8444,21 @@
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 2,
-          "exampleZh": "晚上疼得睡不着。",
-          "prompt": "At night it hurts so much I can't sleep.",
+          "exampleZh": "给我看看你照的照片。",
+          "prompt": "Show me the photos you took.",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk3-u017",
           "source": "dialogue",
           "originUnitId": "hsk3-u017",
-          "text": "＿＿疼得睡不着。",
-          "answer": "晚上",
+          "text": "给我看看你照的＿＿。",
+          "answer": "照片",
           "options": [
-            "路上",
-            "网上",
-            "晚上",
-            "早上"
+            "上衣",
+            "上午",
+            "照片",
+            "丈夫"
           ]
         },
         {
@@ -8477,21 +8469,21 @@
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 3,
-          "exampleZh": "你平时一天刷几次牙？",
-          "prompt": "How many times a day do you usually brush?",
+          "exampleZh": "这张是一个有名的画家。我对他的画很感兴趣。",
+          "prompt": "This one is a famous painter. I'm very interested in his paintings.",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk3-u017",
           "source": "dialogue",
           "originUnitId": "hsk3-u017",
-          "text": "你＿＿一天刷几次牙？",
-          "answer": "平时",
+          "text": "这张是一个＿＿的画家。我对他的画很感兴趣。",
+          "answer": "有名",
           "options": [
-            "上午",
-            "小时",
-            "丈夫",
-            "平时"
+            "不久",
+            "一样",
+            "一般",
+            "有名"
           ]
         },
         {
@@ -8502,21 +8494,21 @@
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 4,
-          "exampleZh": "早上一次，晚上太累就不刷。",
-          "prompt": "Once in the morning. If I'm too tired at night I skip it.",
+          "exampleZh": "我也喜欢音乐，常常一边听歌一边玩游戏。",
+          "prompt": "I like music too — I often listen to songs while playing games.",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk3-u017",
           "source": "dialogue",
           "originUnitId": "hsk3-u017",
-          "text": "＿＿一次，晚上太累就不刷。",
-          "answer": "早上",
+          "text": "我也＿＿音乐，常常一边听歌一边玩游戏。",
+          "answer": "喜欢",
           "options": [
-            "早饭",
-            "路上",
-            "网上",
-            "早上"
+            "上学",
+            "上去",
+            "喜爱",
+            "喜欢"
           ]
         }
       ]
@@ -8525,34 +8517,42 @@
       "unitId": "hsk3-u018",
       "band": 3,
       "index": 18,
-      "metWords": 945,
+      "metWords": 948,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
         {
-          "id": "hsk3-u018:t0:cloze",
-          "kind": "cloze",
+          "id": "hsk3-u018:t0:order",
+          "kind": "order",
           "grammarId": "d:hsk3-u018",
           "grammarTitle": "Unit 18 dialogue",
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 0,
-          "exampleZh": "你好，我上个星期买的雨衣有问题。",
-          "prompt": "Hi, the raincoat I bought last week has a problem.",
+          "exampleZh": "你觉得这个电影怎么样？",
+          "prompt": "What did you think of this film?",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk3-u018",
           "source": "dialogue",
           "originUnitId": "hsk3-u018",
-          "text": "你好，我上个＿＿买的雨衣有问题。",
-          "answer": "星期",
-          "options": [
-            "假期",
-            "学期",
-            "丈夫",
-            "星期"
-          ]
+          "granularity": "word",
+          "fragments": [
+            "觉得",
+            "怎么样？",
+            "你",
+            "电影",
+            "这个"
+          ],
+          "solution": [
+            "你",
+            "觉得",
+            "这个",
+            "电影",
+            "怎么样？"
+          ],
+          "answer": "你觉得这个电影怎么样？"
         },
         {
           "id": "hsk3-u018:t1:cloze",
@@ -8562,59 +8562,47 @@
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 1,
-          "exampleZh": "什么问题？",
-          "prompt": "What problem?",
+          "exampleZh": "我觉得挺有意思的，而且音乐也很好听。",
+          "prompt": "I thought it was quite interesting, and the music was lovely too.",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk3-u018",
           "source": "dialogue",
           "originUnitId": "hsk3-u018",
-          "text": "什么＿＿？",
-          "answer": "问题",
+          "text": "我＿＿挺有意思的，而且音乐也很好听。",
+          "answer": "觉得",
           "options": [
-            "问题",
-            "丈夫",
-            "上午",
-            "难题"
+            "觉得",
+            "认得",
+            "记得",
+            "懂得"
           ]
         },
         {
-          "id": "hsk3-u018:t2:order",
-          "kind": "order",
+          "id": "hsk3-u018:t2:cloze",
+          "kind": "cloze",
           "grammarId": "d:hsk3-u018",
           "grammarTitle": "Unit 18 dialogue",
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 2,
-          "exampleZh": "那个，它现在不能用了。",
-          "prompt": "Well, it's unusable now.",
+          "exampleZh": "我不这么认为。我以为是讲历史的。",
+          "prompt": "I don't think so. I thought it was about history.",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk3-u018",
           "source": "dialogue",
           "originUnitId": "hsk3-u018",
-          "granularity": "word",
-          "fragments": [
-            "不",
-            "那个，",
-            "能",
-            "现在",
-            "它",
-            "了。",
-            "用"
-          ],
-          "solution": [
-            "那个，",
-            "它",
-            "现在",
-            "不",
-            "能",
-            "用",
-            "了。"
-          ],
-          "answer": "那个，它现在不能用了。"
+          "text": "我不这么＿＿。我以为是讲历史的。",
+          "answer": "认为",
+          "options": [
+            "认为",
+            "上去",
+            "认识",
+            "认得"
+          ]
         },
         {
           "id": "hsk3-u018:t3:cloze",
@@ -8624,21 +8612,21 @@
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 3,
-          "exampleZh": "我看看。你以前用过雨衣吗？",
-          "prompt": "Let me see. Have you used a raincoat before?",
+          "exampleZh": "不但是历史，而且是一个真的故事。",
+          "prompt": "Not only history — it's a true story.",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk3-u018",
           "source": "dialogue",
           "originUnitId": "hsk3-u018",
-          "text": "我看看。你＿＿用过雨衣吗？",
-          "answer": "以前",
+          "text": "不但是＿＿，而且是一个真的故事。",
+          "answer": "历史",
           "options": [
-            "面前",
-            "以前",
-            "以上",
-            "以下"
+            "丈夫",
+            "历史",
+            "上午",
+            "上衣"
           ]
         },
         {
@@ -8649,21 +8637,21 @@
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 4,
-          "exampleZh": "没有，这是第一次。",
-          "prompt": "No, this is my first.",
+          "exampleZh": "好，周末我再看一次。",
+          "prompt": "Fine, I'll watch it again at the weekend.",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk3-u018",
           "source": "dialogue",
           "originUnitId": "hsk3-u018",
-          "text": "＿＿，这是第一次。",
-          "answer": "没有",
+          "text": "好，＿＿我再看一次。",
+          "answer": "周末",
           "options": [
-            "一定",
-            "好像",
-            "没事",
-            "没有"
+            "上衣",
+            "丈夫",
+            "上午",
+            "周末"
           ]
         }
       ]
@@ -8672,7 +8660,7 @@
       "unitId": "hsk3-u019",
       "band": 3,
       "index": 19,
-      "metWords": 969,
+      "metWords": 968,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
@@ -8684,8 +8672,8 @@
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 0,
-          "exampleZh": "过年咱们去哪里玩？",
-          "prompt": "Where shall we go for New Year?",
+          "exampleZh": "周末你带孩子去哪儿了？",
+          "prompt": "Where did you take the kids at the weekend?",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
@@ -8694,20 +8682,24 @@
           "originUnitId": "hsk3-u019",
           "granularity": "word",
           "fragments": [
-            "哪里",
+            "孩子",
+            "了？",
+            "你",
             "去",
-            "过年",
-            "咱们",
-            "玩？"
+            "周末",
+            "带",
+            "哪儿"
           ],
           "solution": [
-            "过年",
-            "咱们",
+            "周末",
+            "你",
+            "带",
+            "孩子",
             "去",
-            "哪里",
-            "玩？"
+            "哪儿",
+            "了？"
           ],
-          "answer": "过年咱们去哪里玩？"
+          "answer": "周末你带孩子去哪儿了？"
         },
         {
           "id": "hsk3-u019:t1:cloze",
@@ -8717,55 +8709,47 @@
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 1,
-          "exampleZh": "我还没想好，你有什么办法？",
-          "prompt": "I haven't decided. Any ideas?",
+          "exampleZh": "去动物园了。她最喜欢大熊猫。",
+          "prompt": "To the zoo. She likes the giant panda best.",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk3-u019",
           "source": "dialogue",
           "originUnitId": "hsk3-u019",
-          "text": "我还没想好，你有什么＿＿？",
-          "answer": "办法",
+          "text": "去动物园了。她最＿＿大熊猫。",
+          "answer": "喜欢",
           "options": [
-            "丈夫",
-            "上午",
-            "办法",
-            "方法"
+            "上去",
+            "上学",
+            "喜欢",
+            "喜爱"
           ]
         },
         {
-          "id": "hsk3-u019:t2:order",
-          "kind": "order",
+          "id": "hsk3-u019:t2:cloze",
+          "kind": "cloze",
           "grammarId": "d:hsk3-u019",
           "grammarTitle": "Unit 19 dialogue",
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 2,
-          "exampleZh": "要不去公园照相？",
-          "prompt": "How about taking photos in the park?",
+          "exampleZh": "我们小区旁边也有一个小花园。",
+          "prompt": "There's a little garden next to our neighbourhood too.",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk3-u019",
           "source": "dialogue",
           "originUnitId": "hsk3-u019",
-          "granularity": "word",
-          "fragments": [
-            "公园",
-            "去",
-            "不",
-            "照相？",
-            "要"
-          ],
-          "solution": [
-            "要",
-            "不",
-            "去",
-            "公园",
-            "照相？"
-          ],
-          "answer": "要不去公园照相？"
+          "text": "我们＿＿旁边也有一个小花园。",
+          "answer": "小区",
+          "options": [
+            "小时",
+            "丈夫",
+            "小区",
+            "小学"
+          ]
         },
         {
           "id": "hsk3-u019:t3:cloze",
@@ -8775,47 +8759,51 @@
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 3,
-          "exampleZh": "好是好，可是人太多。",
-          "prompt": "It's good, but it'll be crowded.",
+          "exampleZh": "我知道。那里的树很高，草地上还有鸡。",
+          "prompt": "I know. The trees there are tall, and there are chickens on the lawn.",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk3-u019",
           "source": "dialogue",
           "originUnitId": "hsk3-u019",
-          "text": "好是好，＿＿人太多。",
-          "answer": "可是",
+          "text": "我＿＿。那里的树很高，草地上还有鸡。",
+          "answer": "知道",
           "options": [
-            "不但",
-            "只有",
-            "可是",
-            "但是"
+            "上学",
+            "上来",
+            "知道",
+            "上去"
           ]
         },
         {
-          "id": "hsk3-u019:t4:cloze",
-          "kind": "cloze",
+          "id": "hsk3-u019:t5:order",
+          "kind": "order",
           "grammarId": "d:hsk3-u019",
           "grammarTitle": "Unit 19 dialogue",
           "grammarPattern": null,
           "band": 3,
-          "exampleIndex": 4,
-          "exampleZh": "那去动物园？",
-          "prompt": "Then the zoo?",
+          "exampleIndex": 5,
+          "exampleZh": "有。我女儿害怕牛，但是喜欢马。",
+          "prompt": "Yes. My daughter is afraid of cows, but she likes horses.",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk3-u019",
           "source": "dialogue",
           "originUnitId": "hsk3-u019",
-          "text": "那去＿＿？",
-          "answer": "动物园",
-          "options": [
-            "体育馆",
-            "动物园",
-            "信用卡",
-            "中学生"
-          ]
+          "granularity": "clause",
+          "fragments": [
+            "我女儿害怕牛，",
+            "但是喜欢马。",
+            "有。"
+          ],
+          "solution": [
+            "有。",
+            "我女儿害怕牛，",
+            "但是喜欢马。"
+          ],
+          "answer": "有。我女儿害怕牛，但是喜欢马。"
         }
       ]
     },
@@ -8835,8 +8823,8 @@
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 0,
-          "exampleZh": "你最近看什么电影了？",
-          "prompt": "Have you seen any films lately?",
+          "exampleZh": "你以后打算做什么？",
+          "prompt": "What do you plan to do in the future?",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
@@ -8845,22 +8833,20 @@
           "originUnitId": "hsk3-u020",
           "granularity": "word",
           "fragments": [
-            "了？",
-            "电影",
+            "以后",
+            "做",
             "你",
-            "最近",
-            "什么",
-            "看"
+            "什么？",
+            "打算"
           ],
           "solution": [
             "你",
-            "最近",
-            "看",
-            "什么",
-            "电影",
-            "了？"
+            "以后",
+            "打算",
+            "做",
+            "什么？"
           ],
-          "answer": "你最近看什么电影了？"
+          "answer": "你以后打算做什么？"
         },
         {
           "id": "hsk3-u020:t1:cloze",
@@ -8870,21 +8856,21 @@
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 1,
-          "exampleZh": "看了一个讲老师的电影，最后我哭了。",
-          "prompt": "I saw one about a teacher. I cried at the end.",
+          "exampleZh": "我想回国工作。你呢？",
+          "prompt": "I want to go back home to work. What about you?",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk3-u020",
           "source": "dialogue",
           "originUnitId": "hsk3-u020",
-          "text": "看了一个讲＿＿的电影，最后我哭了。",
-          "answer": "老师",
+          "text": "我想回国＿＿。你呢？",
+          "answer": "工作",
           "options": [
-            "丈夫",
-            "老师",
-            "上午",
-            "老人"
+            "决定",
+            "工作",
+            "变化",
+            "习惯"
           ]
         },
         {
@@ -8895,30 +8881,26 @@
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 2,
-          "exampleZh": "中间呢？也好看吗？",
-          "prompt": "What about the middle? Is that good too?",
+          "exampleZh": "我还没决定。最近在学中文，越学越有意思。",
+          "prompt": "I haven't decided yet. I've been learning Chinese recently — the more I learn, the more interesting it gets.",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk3-u020",
           "source": "dialogue",
           "originUnitId": "hsk3-u020",
-          "granularity": "word",
+          "granularity": "clause",
           "fragments": [
-            "呢？",
-            "好看",
-            "吗？",
-            "中间",
-            "也"
+            "越学越有意思。",
+            "我还没决定。",
+            "最近在学中文，"
           ],
           "solution": [
-            "中间",
-            "呢？",
-            "也",
-            "好看",
-            "吗？"
+            "我还没决定。",
+            "最近在学中文，",
+            "越学越有意思。"
           ],
-          "answer": "中间呢？也好看吗？"
+          "answer": "我还没决定。最近在学中文，越学越有意思。"
         },
         {
           "id": "hsk3-u020:t3:cloze",
@@ -8928,21 +8910,21 @@
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 3,
-          "exampleZh": "中间比较慢，主要是对话，可是很有意思。",
-          "prompt": "The middle is slow — mostly dialogue — but it's very enjoyable.",
+          "exampleZh": "你以前不是想教中文吗？",
+          "prompt": "Didn't you want to teach Chinese before?",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk3-u020",
           "source": "dialogue",
           "originUnitId": "hsk3-u020",
-          "text": "＿＿比较慢，主要是对话，可是很有意思。",
-          "answer": "中间",
+          "text": "你＿＿不是想教中文吗？",
+          "answer": "以前",
           "options": [
-            "时间",
-            "中午",
-            "房间",
-            "中间"
+            "以上",
+            "以下",
+            "面前",
+            "以前"
           ]
         },
         {
@@ -8953,21 +8935,21 @@
           "grammarPattern": null,
           "band": 3,
           "exampleIndex": 4,
-          "exampleZh": "我周末也去看看。",
-          "prompt": "I'll go and see it at the weekend too.",
+          "exampleZh": "那是以前。后来我发现自己更喜欢电脑。",
+          "prompt": "That was before. Later I realised I prefer computers.",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk3-u020",
           "source": "dialogue",
           "originUnitId": "hsk3-u020",
-          "text": "我＿＿也去看看。",
-          "answer": "周末",
+          "text": "那是＿＿。后来我发现自己更喜欢电脑。",
+          "answer": "以前",
           "options": [
-            "丈夫",
-            "上午",
-            "上衣",
-            "周末"
+            "面前",
+            "以上",
+            "以下",
+            "以前"
           ]
         }
       ]
