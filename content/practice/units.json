@@ -5,7 +5,7 @@
       "unitId": "hsk1-u001",
       "band": 1,
       "index": 1,
-      "metWords": 15,
+      "metWords": 16,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
@@ -158,7 +158,7 @@
       "unitId": "hsk1-u002",
       "band": 1,
       "index": 2,
-      "metWords": 31,
+      "metWords": 34,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
@@ -307,9 +307,9 @@
       "unitId": "hsk1-u003",
       "band": 1,
       "index": 3,
-      "metWords": 46,
-      "ownItems": 1,
-      "reviewItems": 2,
+      "metWords": 52,
+      "ownItems": 4,
+      "reviewItems": 0,
       "exercises": [
         {
           "id": "hsk1-u003:t0:cloze",
@@ -333,62 +333,83 @@
             "同学",
             "学生",
             "名字",
-            "朋友"
+            "手机"
           ]
         },
         {
-          "id": "hsk1-u002:t0:cloze",
+          "id": "hsk1-u003:t1:cloze",
           "kind": "cloze",
-          "grammarId": "r:hsk1-u002",
-          "grammarTitle": "Review: Unit 2",
+          "grammarId": "d:hsk1-u003",
+          "grammarTitle": "Unit 3 dialogue",
           "grammarPattern": null,
           "band": 1,
-          "exampleIndex": 0,
-          "exampleZh": "老师，对不起！",
-          "prompt": "Teacher, I'm sorry!",
+          "exampleIndex": 1,
+          "exampleZh": "老师，我们几个人？",
+          "prompt": "Teacher, how many of us are there?",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk1-u003",
           "source": "dialogue",
-          "originUnitId": "hsk1-u002",
-          "text": "＿＿，对不起！",
+          "originUnitId": "hsk1-u003",
+          "text": "＿＿，我们几个人？",
           "answer": "老师",
           "options": [
             "名字",
             "学生",
-            "老师",
-            "同学"
+            "同学",
+            "老师"
           ]
         },
         {
-          "id": "hsk1-u002:t1:order",
-          "kind": "order",
-          "grammarId": "r:hsk1-u002",
-          "grammarTitle": "Review: Unit 2",
+          "id": "hsk1-u003:t2:cloze",
+          "kind": "cloze",
+          "grammarId": "d:hsk1-u003",
+          "grammarTitle": "Unit 3 dialogue",
           "grammarPattern": null,
           "band": 1,
-          "exampleIndex": 1,
-          "exampleZh": "没关系。同学们，请。",
-          "prompt": "It's all right. Everyone, please go ahead.",
+          "exampleIndex": 2,
+          "exampleZh": "你们十一个人。",
+          "prompt": "There are eleven of you.",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk1-u003",
           "source": "dialogue",
-          "originUnitId": "hsk1-u002",
-          "granularity": "clause",
-          "fragments": [
-            "同学们，",
-            "没关系。",
-            "请。"
-          ],
-          "solution": [
-            "没关系。",
-            "同学们，",
-            "请。"
-          ],
-          "answer": "没关系。同学们，请。"
+          "originUnitId": "hsk1-u003",
+          "text": "＿＿十一个人。",
+          "answer": "你们",
+          "options": [
+            "我们",
+            "他们",
+            "你们",
+            "什么"
+          ]
+        },
+        {
+          "id": "hsk1-u003:t3:cloze",
+          "kind": "cloze",
+          "grammarId": "d:hsk1-u003",
+          "grammarTitle": "Unit 3 dialogue",
+          "grammarPattern": null,
+          "band": 1,
+          "exampleIndex": 3,
+          "exampleZh": "这个手机多少钱？",
+          "prompt": "How much is this phone?",
+          "explanation": null,
+          "explanationSource": "none",
+          "openEnded": false,
+          "unitId": "hsk1-u003",
+          "source": "dialogue",
+          "originUnitId": "hsk1-u003",
+          "text": "这个＿＿多少钱？",
+          "answer": "手机",
+          "options": [
+            "手机",
+            "学生",
+            "同学",
+            "名字"
+          ]
         }
       ]
     },
@@ -396,10 +417,45 @@
       "unitId": "hsk1-u004",
       "band": 1,
       "index": 4,
-      "metWords": 61,
-      "ownItems": 3,
+      "metWords": 70,
+      "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
+        {
+          "id": "hsk1-u004:t0:order",
+          "kind": "order",
+          "grammarId": "d:hsk1-u004",
+          "grammarTitle": "Unit 4 dialogue",
+          "grammarPattern": null,
+          "band": 1,
+          "exampleIndex": 0,
+          "exampleZh": "昨天早上你几点来？",
+          "prompt": "What time did you come in yesterday morning?",
+          "explanation": null,
+          "explanationSource": "none",
+          "openEnded": false,
+          "unitId": "hsk1-u004",
+          "source": "dialogue",
+          "originUnitId": "hsk1-u004",
+          "granularity": "word",
+          "fragments": [
+            "早上",
+            "昨天",
+            "点",
+            "你",
+            "来？",
+            "几"
+          ],
+          "solution": [
+            "昨天",
+            "早上",
+            "你",
+            "几",
+            "点",
+            "来？"
+          ],
+          "answer": "昨天早上你几点来？"
+        },
         {
           "id": "hsk1-u004:t1:cloze",
           "kind": "cloze",
@@ -424,6 +480,43 @@
             "明天",
             "昨天"
           ]
+        },
+        {
+          "id": "hsk1-u004:t2:order",
+          "kind": "order",
+          "grammarId": "d:hsk1-u004",
+          "grammarTitle": "Unit 4 dialogue",
+          "grammarPattern": null,
+          "band": 1,
+          "exampleIndex": 2,
+          "exampleZh": "明天呢？你什么时候有时间？",
+          "prompt": "And tomorrow? When do you have time?",
+          "explanation": null,
+          "explanationSource": "none",
+          "openEnded": false,
+          "unitId": "hsk1-u004",
+          "source": "dialogue",
+          "originUnitId": "hsk1-u004",
+          "granularity": "word",
+          "fragments": [
+            "明天",
+            "时候",
+            "时间？",
+            "呢？",
+            "有",
+            "你",
+            "什么"
+          ],
+          "solution": [
+            "明天",
+            "呢？",
+            "你",
+            "什么",
+            "时候",
+            "有",
+            "时间？"
+          ],
+          "answer": "明天呢？你什么时候有时间？"
         },
         {
           "id": "hsk1-u004:t3:cloze",
@@ -468,13 +561,13 @@
           "originUnitId": "hsk1-u004",
           "granularity": "word",
           "fragments": [
-            "点？",
-            "现在",
-            "中午",
-            "几",
-            "有",
             "时间。",
-            "我"
+            "我",
+            "现在",
+            "点？",
+            "有",
+            "几",
+            "中午"
           ],
           "solution": [
             "中午",
@@ -493,13 +586,38 @@
       "unitId": "hsk1-u005",
       "band": 1,
       "index": 5,
-      "metWords": 76,
-      "ownItems": 2,
-      "reviewItems": 1,
+      "metWords": 86,
+      "ownItems": 5,
+      "reviewItems": 0,
       "exercises": [
         {
-          "id": "hsk1-u005:t2:order",
-          "kind": "order",
+          "id": "hsk1-u005:t1:cloze",
+          "kind": "cloze",
+          "grammarId": "d:hsk1-u005",
+          "grammarTitle": "Unit 5 dialogue",
+          "grammarPattern": null,
+          "band": 1,
+          "exampleIndex": 1,
+          "exampleZh": "我家有六口人：爸爸、妈妈、哥哥、姐姐、妹妹、我。",
+          "prompt": "Six of us: my dad, mum, older brother, older sister, younger sister and me.",
+          "explanation": null,
+          "explanationSource": "none",
+          "openEnded": false,
+          "unitId": "hsk1-u005",
+          "source": "dialogue",
+          "originUnitId": "hsk1-u005",
+          "text": "我家有六口人：＿＿、妈妈、哥哥、姐姐、妹妹、我。",
+          "answer": "爸爸",
+          "options": [
+            "中午",
+            "下午",
+            "上午",
+            "爸爸"
+          ]
+        },
+        {
+          "id": "hsk1-u005:t2:cloze",
+          "kind": "cloze",
           "grammarId": "d:hsk1-u005",
           "grammarTitle": "Unit 5 dialogue",
           "grammarPattern": null,
@@ -513,20 +631,76 @@
           "unitId": "hsk1-u005",
           "source": "dialogue",
           "originUnitId": "hsk1-u005",
+          "text": "＿＿有孩子吗？",
+          "answer": "妹妹",
+          "options": [
+            "中午",
+            "妹妹",
+            "下午",
+            "上午"
+          ]
+        },
+        {
+          "id": "hsk1-u005:t3:order",
+          "kind": "order",
+          "grammarId": "d:hsk1-u005",
+          "grammarTitle": "Unit 5 dialogue",
+          "grammarPattern": null,
+          "band": 1,
+          "exampleIndex": 3,
+          "exampleZh": "有一个女儿，一个儿子。",
+          "prompt": "She has a daughter and a son.",
+          "explanation": null,
+          "explanationSource": "none",
+          "openEnded": false,
+          "unitId": "hsk1-u005",
+          "source": "dialogue",
+          "originUnitId": "hsk1-u005",
           "granularity": "word",
           "fragments": [
+            "一",
             "有",
-            "孩子",
-            "吗？",
-            "妹妹"
+            "个",
+            "个",
+            "儿子。",
+            "女儿，",
+            "一"
           ],
           "solution": [
-            "妹妹",
             "有",
-            "孩子",
-            "吗？"
+            "一",
+            "个",
+            "女儿，",
+            "一",
+            "个",
+            "儿子。"
           ],
-          "answer": "妹妹有孩子吗？"
+          "answer": "有一个女儿，一个儿子。"
+        },
+        {
+          "id": "hsk1-u005:t4:cloze",
+          "kind": "cloze",
+          "grammarId": "d:hsk1-u005",
+          "grammarTitle": "Unit 5 dialogue",
+          "grammarPattern": null,
+          "band": 1,
+          "exampleIndex": 4,
+          "exampleZh": "你家人都是学生吗？",
+          "prompt": "Is everyone in your family a student?",
+          "explanation": null,
+          "explanationSource": "none",
+          "openEnded": false,
+          "unitId": "hsk1-u005",
+          "source": "dialogue",
+          "originUnitId": "hsk1-u005",
+          "text": "你＿＿都是学生吗？",
+          "answer": "家人",
+          "options": [
+            "中午",
+            "家人",
+            "下午",
+            "上午"
+          ]
         },
         {
           "id": "hsk1-u005:t5:cloze",
@@ -552,31 +726,6 @@
             "下午",
             "上午"
           ]
-        },
-        {
-          "id": "hsk1-u004:t1:cloze",
-          "kind": "cloze",
-          "grammarId": "r:hsk1-u004",
-          "grammarTitle": "Review: Unit 4",
-          "grammarPattern": null,
-          "band": 1,
-          "exampleIndex": 1,
-          "exampleZh": "八点。今天八点半。",
-          "prompt": "Eight. Today, half past eight.",
-          "explanation": null,
-          "explanationSource": "none",
-          "openEnded": false,
-          "unitId": "hsk1-u005",
-          "source": "dialogue",
-          "originUnitId": "hsk1-u004",
-          "text": "八点。＿＿八点半。",
-          "answer": "今天",
-          "options": [
-            "昨天",
-            "上午",
-            "今天",
-            "明天"
-          ]
         }
       ]
     },
@@ -584,8 +733,8 @@
       "unitId": "hsk1-u006",
       "band": 1,
       "index": 6,
-      "metWords": 91,
-      "ownItems": 4,
+      "metWords": 102,
+      "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
         {
@@ -611,6 +760,31 @@
             "多少",
             "什么",
             "他们"
+          ]
+        },
+        {
+          "id": "hsk1-u006:t1:cloze",
+          "kind": "cloze",
+          "grammarId": "d:hsk1-u006",
+          "grammarTitle": "Unit 6 dialogue",
+          "grammarPattern": null,
+          "band": 1,
+          "exampleIndex": 1,
+          "exampleZh": "我吃米饭、菜、鸡蛋。你呢？",
+          "prompt": "Rice, a dish and egg. You?",
+          "explanation": null,
+          "explanationSource": "none",
+          "openEnded": false,
+          "unitId": "hsk1-u006",
+          "source": "dialogue",
+          "originUnitId": "hsk1-u006",
+          "text": "我吃＿＿、菜、鸡蛋。你呢？",
+          "answer": "米饭",
+          "options": [
+            "中午",
+            "米饭",
+            "上午",
+            "下午"
           ]
         },
         {
@@ -694,10 +868,70 @@
       "unitId": "hsk1-u007",
       "band": 1,
       "index": 7,
-      "metWords": 106,
-      "ownItems": 1,
-      "reviewItems": 2,
+      "metWords": 120,
+      "ownItems": 5,
+      "reviewItems": 0,
       "exercises": [
+        {
+          "id": "hsk1-u007:t0:order",
+          "kind": "order",
+          "grammarId": "d:hsk1-u007",
+          "grammarTitle": "Unit 7 dialogue",
+          "grammarPattern": null,
+          "band": 1,
+          "exampleIndex": 0,
+          "exampleZh": "请问，这个杯子多少钱？",
+          "prompt": "Excuse me, how much is this cup?",
+          "explanation": null,
+          "explanationSource": "none",
+          "openEnded": false,
+          "unitId": "hsk1-u007",
+          "source": "dialogue",
+          "originUnitId": "hsk1-u007",
+          "granularity": "word",
+          "fragments": [
+            "个",
+            "杯子",
+            "多少",
+            "钱？",
+            "请问，",
+            "这"
+          ],
+          "solution": [
+            "请问，",
+            "这",
+            "个",
+            "杯子",
+            "多少",
+            "钱？"
+          ],
+          "answer": "请问，这个杯子多少钱？"
+        },
+        {
+          "id": "hsk1-u007:t2:cloze",
+          "kind": "cloze",
+          "grammarId": "d:hsk1-u007",
+          "grammarTitle": "Unit 7 dialogue",
+          "grammarPattern": null,
+          "band": 1,
+          "exampleIndex": 2,
+          "exampleZh": "贵了，便宜一点儿吧。",
+          "prompt": "That's too dear — knock a bit off.",
+          "explanation": null,
+          "explanationSource": "none",
+          "openEnded": false,
+          "unitId": "hsk1-u007",
+          "source": "dialogue",
+          "originUnitId": "hsk1-u007",
+          "text": "贵了，＿＿一点儿吧。",
+          "answer": "便宜",
+          "options": [
+            "下午",
+            "便宜",
+            "东西",
+            "上午"
+          ]
+        },
         {
           "id": "hsk1-u007:t4:cloze",
           "kind": "cloze",
@@ -724,53 +958,53 @@
           ]
         },
         {
-          "id": "hsk1-u006:t0:cloze",
+          "id": "hsk1-u007:t5:cloze",
           "kind": "cloze",
-          "grammarId": "r:hsk1-u006",
-          "grammarTitle": "Review: Unit 6",
+          "grammarId": "d:hsk1-u007",
+          "grammarTitle": "Unit 7 dialogue",
           "grammarPattern": null,
           "band": 1,
-          "exampleIndex": 0,
-          "exampleZh": "你吃什么？",
-          "prompt": "What are you eating?",
+          "exampleIndex": 5,
+          "exampleZh": "有，衣服都在超市里。",
+          "prompt": "Yes — the clothes are all in the supermarket.",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk1-u007",
           "source": "dialogue",
-          "originUnitId": "hsk1-u006",
-          "text": "你吃＿＿？",
-          "answer": "什么",
+          "originUnitId": "hsk1-u007",
+          "text": "有，＿＿都在超市里。",
+          "answer": "衣服",
           "options": [
-            "什么",
-            "多少",
-            "他们",
-            "你们"
+            "下午",
+            "东西",
+            "上午",
+            "衣服"
           ]
         },
         {
-          "id": "hsk1-u006:t2:cloze",
+          "id": "g067:e2:cloze",
           "kind": "cloze",
-          "grammarId": "r:hsk1-u006",
-          "grammarTitle": "Review: Unit 6",
-          "grammarPattern": null,
+          "grammarId": "g067",
+          "grammarTitle": "钱数表示法",
+          "grammarPattern": "数词＋块（钱）",
           "band": 1,
           "exampleIndex": 2,
-          "exampleZh": "我吃包子、饺子。",
-          "prompt": "I'm having baozi and dumplings.",
-          "explanation": null,
-          "explanationSource": "none",
+          "exampleZh": "这个苹果三块钱。",
+          "prompt": "This apple is three yuan.",
+          "explanation": "Prices are counted with 块 (colloquial) or 元 (formal): 三块钱 “three yuan”.",
+          "explanationSource": "official-en",
           "openEnded": false,
           "unitId": "hsk1-u007",
-          "source": "dialogue",
-          "originUnitId": "hsk1-u006",
-          "text": "我吃＿＿、饺子。",
-          "answer": "包子",
+          "source": "grammar",
+          "originUnitId": "hsk1-u007",
+          "text": "这个＿＿三块钱。",
+          "answer": "苹果",
           "options": [
-            "杯子",
-            "孩子",
-            "儿子",
-            "包子"
+            "上午",
+            "下午",
+            "苹果",
+            "水果"
           ]
         }
       ]
@@ -779,10 +1013,70 @@
       "unitId": "hsk1-u008",
       "band": 1,
       "index": 8,
-      "metWords": 121,
-      "ownItems": 1,
-      "reviewItems": 2,
+      "metWords": 134,
+      "ownItems": 5,
+      "reviewItems": 0,
       "exercises": [
+        {
+          "id": "hsk1-u008:t0:order",
+          "kind": "order",
+          "grammarId": "d:hsk1-u008",
+          "grammarTitle": "Unit 8 dialogue",
+          "grammarPattern": null,
+          "band": 1,
+          "exampleIndex": 0,
+          "exampleZh": "请问，我的房间在哪儿？",
+          "prompt": "Excuse me, where is my room?",
+          "explanation": null,
+          "explanationSource": "none",
+          "openEnded": false,
+          "unitId": "hsk1-u008",
+          "source": "dialogue",
+          "originUnitId": "hsk1-u008",
+          "granularity": "word",
+          "fragments": [
+            "房间",
+            "在",
+            "请问，",
+            "我",
+            "哪儿？",
+            "的"
+          ],
+          "solution": [
+            "请问，",
+            "我",
+            "的",
+            "房间",
+            "在",
+            "哪儿？"
+          ],
+          "answer": "请问，我的房间在哪儿？"
+        },
+        {
+          "id": "hsk1-u008:t1:cloze",
+          "kind": "cloze",
+          "grammarId": "d:hsk1-u008",
+          "grammarTitle": "Unit 8 dialogue",
+          "grammarPattern": null,
+          "band": 1,
+          "exampleIndex": 1,
+          "exampleZh": "你的房间在这儿。",
+          "prompt": "Your room is here.",
+          "explanation": null,
+          "explanationSource": "none",
+          "openEnded": false,
+          "unitId": "hsk1-u008",
+          "source": "dialogue",
+          "originUnitId": "hsk1-u008",
+          "text": "你的＿＿在这儿。",
+          "answer": "房间",
+          "options": [
+            "上午",
+            "时间",
+            "下午",
+            "房间"
+          ]
+        },
         {
           "id": "hsk1-u008:t2:order",
           "kind": "order",
@@ -801,8 +1095,8 @@
           "originUnitId": "hsk1-u008",
           "granularity": "word",
           "fragments": [
-            "在",
             "哪儿？",
+            "在",
             "学校"
           ],
           "solution": [
@@ -813,53 +1107,53 @@
           "answer": "学校在哪儿？"
         },
         {
-          "id": "hsk1-u007:t0:cloze",
+          "id": "hsk1-u008:t3:cloze",
           "kind": "cloze",
-          "grammarId": "r:hsk1-u007",
-          "grammarTitle": "Review: Unit 7",
+          "grammarId": "d:hsk1-u008",
+          "grammarTitle": "Unit 8 dialogue",
           "grammarPattern": null,
           "band": 1,
-          "exampleIndex": 0,
-          "exampleZh": "请问，这个杯子多少钱？",
-          "prompt": "Excuse me, how much is this cup?",
+          "exampleIndex": 3,
+          "exampleZh": "学校在那儿。大学、中学都在那儿。",
+          "prompt": "The school is over there. The university and the middle school are both over there.",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk1-u008",
           "source": "dialogue",
-          "originUnitId": "hsk1-u007",
-          "text": "＿＿，这个杯子多少钱？",
-          "answer": "请问",
+          "originUnitId": "hsk1-u008",
+          "text": "＿＿在那儿。大学、中学都在那儿。",
+          "answer": "学校",
           "options": [
-            "谢谢",
-            "请问",
+            "下午",
+            "学生",
             "上午",
-            "再见"
+            "学校"
           ]
         },
         {
-          "id": "hsk1-u007:t4:cloze",
+          "id": "hsk1-u008:t4:cloze",
           "kind": "cloze",
-          "grammarId": "r:hsk1-u007",
-          "grammarTitle": "Review: Unit 7",
+          "grammarId": "d:hsk1-u008",
+          "grammarTitle": "Unit 8 dialogue",
           "grammarPattern": null,
           "band": 1,
           "exampleIndex": 4,
-          "exampleZh": "我要买两个，你们商店有衣服吗？",
-          "prompt": "I'll take two. Do you sell clothes here?",
+          "exampleZh": "书店、饭店呢？",
+          "prompt": "And the bookshop and the restaurant?",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk1-u008",
           "source": "dialogue",
-          "originUnitId": "hsk1-u007",
-          "text": "我要买两个，你们＿＿有衣服吗？",
-          "answer": "商店",
+          "originUnitId": "hsk1-u008",
+          "text": "＿＿、饭店呢？",
+          "answer": "书店",
           "options": [
-            "书店",
+            "商店",
             "上午",
-            "饭店",
-            "商店"
+            "下午",
+            "书店"
           ]
         }
       ]
@@ -868,7 +1162,7 @@
       "unitId": "hsk1-u009",
       "band": 1,
       "index": 9,
-      "metWords": 136,
+      "metWords": 150,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
@@ -1011,7 +1305,7 @@
       "unitId": "hsk1-u010",
       "band": 1,
       "index": 10,
-      "metWords": 151,
+      "metWords": 165,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
@@ -1164,10 +1458,110 @@
       "unitId": "hsk1-u011",
       "band": 1,
       "index": 11,
-      "metWords": 166,
-      "ownItems": 3,
+      "metWords": 181,
+      "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
+        {
+          "id": "hsk1-u011:t0:cloze",
+          "kind": "cloze",
+          "grammarId": "d:hsk1-u011",
+          "grammarTitle": "Unit 11 dialogue",
+          "grammarPattern": null,
+          "band": 1,
+          "exampleIndex": 0,
+          "exampleZh": "你看这个电影了吗？",
+          "prompt": "Have you seen this film?",
+          "explanation": null,
+          "explanationSource": "none",
+          "openEnded": false,
+          "unitId": "hsk1-u011",
+          "source": "dialogue",
+          "originUnitId": "hsk1-u011",
+          "text": "你看这个＿＿了吗？",
+          "answer": "电影",
+          "options": [
+            "东西",
+            "下午",
+            "电影",
+            "上午"
+          ]
+        },
+        {
+          "id": "hsk1-u011:t1:cloze",
+          "kind": "cloze",
+          "grammarId": "d:hsk1-u011",
+          "grammarTitle": "Unit 11 dialogue",
+          "grammarPattern": null,
+          "band": 1,
+          "exampleIndex": 1,
+          "exampleZh": "看了。非常好看，我太喜欢了。",
+          "prompt": "I have. It's really good — I love it.",
+          "explanation": null,
+          "explanationSource": "none",
+          "openEnded": false,
+          "unitId": "hsk1-u011",
+          "source": "dialogue",
+          "originUnitId": "hsk1-u011",
+          "text": "看了。非常＿＿，我太喜欢了。",
+          "answer": "好看",
+          "options": [
+            "好看",
+            "便宜",
+            "好听",
+            "好吃"
+          ]
+        },
+        {
+          "id": "hsk1-u011:t2:cloze",
+          "kind": "cloze",
+          "grammarId": "d:hsk1-u011",
+          "grammarTitle": "Unit 11 dialogue",
+          "grammarPattern": null,
+          "band": 1,
+          "exampleIndex": 2,
+          "exampleZh": "那个歌呢？好听吗？",
+          "prompt": "And the song? Does it sound good?",
+          "explanation": null,
+          "explanationSource": "none",
+          "openEnded": false,
+          "unitId": "hsk1-u011",
+          "source": "dialogue",
+          "originUnitId": "hsk1-u011",
+          "text": "那个歌呢？＿＿吗？",
+          "answer": "好听",
+          "options": [
+            "好听",
+            "便宜",
+            "好看",
+            "好吃"
+          ]
+        },
+        {
+          "id": "hsk1-u011:t3:cloze",
+          "kind": "cloze",
+          "grammarId": "d:hsk1-u011",
+          "grammarTitle": "Unit 11 dialogue",
+          "grammarPattern": null,
+          "band": 1,
+          "exampleIndex": 3,
+          "exampleZh": "真好听！那个女的非常漂亮。",
+          "prompt": "It's lovely. And the woman in it is very pretty too.",
+          "explanation": null,
+          "explanationSource": "none",
+          "openEnded": false,
+          "unitId": "hsk1-u011",
+          "source": "dialogue",
+          "originUnitId": "hsk1-u011",
+          "text": "真＿＿！那个女的非常漂亮。",
+          "answer": "好听",
+          "options": [
+            "好看",
+            "便宜",
+            "好听",
+            "好吃"
+          ]
+        },
         {
           "id": "hsk1-u011:t4:order",
           "kind": "order",
@@ -1186,12 +1580,12 @@
           "originUnitId": "hsk1-u011",
           "granularity": "word",
           "fragments": [
-            "饭店",
             "个",
+            "觉得",
             "怎么样？",
+            "饭店",
             "那",
-            "你",
-            "觉得"
+            "你"
           ],
           "solution": [
             "你",
@@ -1202,64 +1596,6 @@
             "怎么样？"
           ],
           "answer": "你觉得那个饭店怎么样？"
-        },
-        {
-          "id": "g008:e0:cloze",
-          "kind": "cloze",
-          "grammarId": "g008",
-          "grammarTitle": "多、多少、几、哪、哪儿、哪里、哪些、什么、谁、怎么、怎么样",
-          "grammarPattern": "Question word in the answer position",
-          "band": 1,
-          "exampleIndex": 0,
-          "exampleZh": "你弟弟多大？",
-          "prompt": "How old is your younger brother?",
-          "explanation": "Question words like 谁, 什么, and 哪儿 stand where the answer would go.",
-          "explanationSource": "auto-drafted",
-          "openEnded": false,
-          "unitId": "hsk1-u011",
-          "source": "grammar",
-          "originUnitId": "hsk1-u011",
-          "text": "你＿＿多大？",
-          "answer": "弟弟",
-          "options": [
-            "下午",
-            "弟弟",
-            "上午",
-            "东西"
-          ]
-        },
-        {
-          "id": "g015:e0:order",
-          "kind": "order",
-          "grammarId": "g015",
-          "grammarTitle": "非常、很、太、真、有（一）点儿",
-          "grammarPattern": "Degree adverb + Adjective/Verb",
-          "band": 1,
-          "exampleIndex": 0,
-          "exampleZh": "我非常喜欢学中文。",
-          "prompt": "I like learning Chinese very much.",
-          "explanation": "Degree adverbs like 很, 太, and 非常 before an adjective or verb show how strong a quality is.",
-          "explanationSource": "auto-drafted",
-          "openEnded": false,
-          "unitId": "hsk1-u011",
-          "source": "grammar",
-          "originUnitId": "hsk1-u011",
-          "granularity": "word",
-          "fragments": [
-            "中文。",
-            "学",
-            "我",
-            "喜欢",
-            "非常"
-          ],
-          "solution": [
-            "我",
-            "非常",
-            "喜欢",
-            "学",
-            "中文。"
-          ],
-          "answer": "我非常喜欢学中文。"
         }
       ]
     },
@@ -1267,7 +1603,7 @@
       "unitId": "hsk1-u012",
       "band": 1,
       "index": 12,
-      "metWords": 181,
+      "metWords": 197,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
@@ -1355,8 +1691,33 @@
           "answer": "不认识。我会说一点儿汉语，可以问一个问题吗？"
         },
         {
-          "id": "hsk1-u012:t4:cloze",
+          "id": "hsk1-u012:t3:cloze",
           "kind": "cloze",
+          "grammarId": "d:hsk1-u012",
+          "grammarTitle": "Unit 12 dialogue",
+          "grammarPattern": null,
+          "band": 1,
+          "exampleIndex": 3,
+          "exampleZh": "可以。你问吧。",
+          "prompt": "Go ahead, ask.",
+          "explanation": null,
+          "explanationSource": "none",
+          "openEnded": false,
+          "unitId": "hsk1-u012",
+          "source": "dialogue",
+          "originUnitId": "hsk1-u012",
+          "text": "＿＿。你问吧。",
+          "answer": "可以",
+          "options": [
+            "可以",
+            "上学",
+            "上班",
+            "上午"
+          ]
+        },
+        {
+          "id": "hsk1-u012:t4:order",
+          "kind": "order",
           "grammarId": "d:hsk1-u012",
           "grammarTitle": "Unit 12 dialogue",
           "grammarPattern": null,
@@ -1370,43 +1731,18 @@
           "unitId": "hsk1-u012",
           "source": "dialogue",
           "originUnitId": "hsk1-u012",
-          "text": "你能再说一下吗？我没＿＿，不知道怎么说。",
-          "answer": "听见",
-          "options": [
-            "看见",
-            "听见",
-            "上学",
-            "再见"
-          ]
-        },
-        {
-          "id": "hsk1-u012:t5:order",
-          "kind": "order",
-          "grammarId": "d:hsk1-u012",
-          "grammarTitle": "Unit 12 dialogue",
-          "grammarPattern": null,
-          "band": 1,
-          "exampleIndex": 5,
-          "exampleZh": "好。你听，我再说一下。",
-          "prompt": "Sure. Listen — I'll say it once more.",
-          "explanation": null,
-          "explanationSource": "none",
-          "openEnded": false,
-          "unitId": "hsk1-u012",
-          "source": "dialogue",
-          "originUnitId": "hsk1-u012",
           "granularity": "clause",
           "fragments": [
-            "我再说一下。",
-            "好。",
-            "你听，"
+            "不知道怎么说。",
+            "我没听见，",
+            "你能再说一下吗？"
           ],
           "solution": [
-            "好。",
-            "你听，",
-            "我再说一下。"
+            "你能再说一下吗？",
+            "我没听见，",
+            "不知道怎么说。"
           ],
-          "answer": "好。你听，我再说一下。"
+          "answer": "你能再说一下吗？我没听见，不知道怎么说。"
         }
       ]
     },
@@ -1414,8 +1750,8 @@
       "unitId": "hsk1-u013",
       "band": 1,
       "index": 13,
-      "metWords": 196,
-      "ownItems": 4,
+      "metWords": 209,
+      "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
         {
@@ -1520,10 +1856,35 @@
           "text": "不，＿＿在椅子上。",
           "answer": "电脑",
           "options": [
+            "电影",
             "电视",
-            "电话",
             "电脑",
-            "上午"
+            "电话"
+          ]
+        },
+        {
+          "id": "g037:e0:cloze",
+          "kind": "cloze",
+          "grammarId": "g037",
+          "grammarTitle": "动词或动词性短语、形容词或形容词性短语作谓语",
+          "grammarPattern": "Subject + Verb/Adjective (+ Object)",
+          "band": 1,
+          "exampleIndex": 0,
+          "exampleZh": "老师来了。",
+          "prompt": "The teacher has come.",
+          "explanation": "A verb or adjective phrase can serve as the predicate of a sentence.",
+          "explanationSource": "auto-drafted",
+          "openEnded": false,
+          "unitId": "hsk1-u013",
+          "source": "grammar",
+          "originUnitId": "hsk1-u013",
+          "text": "＿＿来了。",
+          "answer": "老师",
+          "options": [
+            "老师",
+            "东西",
+            "上午",
+            "下午"
           ]
         }
       ]
@@ -1532,7 +1893,7 @@
       "unitId": "hsk1-u014",
       "band": 1,
       "index": 14,
-      "metWords": 210,
+      "metWords": 223,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
@@ -1677,7 +2038,7 @@
       "unitId": "hsk1-u015",
       "band": 1,
       "index": 15,
-      "metWords": 225,
+      "metWords": 237,
       "ownItems": 3,
       "reviewItems": 0,
       "exercises": [
@@ -1762,7 +2123,7 @@
       "unitId": "hsk1-u016",
       "band": 1,
       "index": 16,
-      "metWords": 240,
+      "metWords": 249,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
@@ -1905,7 +2266,7 @@
       "unitId": "hsk1-u017",
       "band": 1,
       "index": 17,
-      "metWords": 255,
+      "metWords": 262,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
@@ -2040,8 +2401,8 @@
       "unitId": "hsk1-u018",
       "band": 1,
       "index": 18,
-      "metWords": 270,
-      "ownItems": 3,
+      "metWords": 276,
+      "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
         {
@@ -2118,6 +2479,56 @@
             "上学",
             "上班"
           ]
+        },
+        {
+          "id": "g062:e0:cloze",
+          "kind": "cloze",
+          "grammarId": "g062",
+          "grammarTitle": "用动态助词“了”表示",
+          "grammarPattern": "动词＋了（＋宾语）",
+          "band": 1,
+          "exampleIndex": 0,
+          "exampleZh": "你学了多少个汉字？",
+          "prompt": "How many characters have you learned?",
+          "explanation": "The aspect particle 了 right after a verb marks a completed action.",
+          "explanationSource": "official-en",
+          "openEnded": false,
+          "unitId": "hsk1-u018",
+          "source": "grammar",
+          "originUnitId": "hsk1-u018",
+          "text": "你学了多少个＿＿？",
+          "answer": "汉字",
+          "options": [
+            "上午",
+            "汉字",
+            "汉语",
+            "名字"
+          ]
+        },
+        {
+          "id": "g066:e1:cloze",
+          "kind": "cloze",
+          "grammarId": "g066",
+          "grammarTitle": "……呢",
+          "grammarPattern": "…呢？",
+          "band": 1,
+          "exampleIndex": 1,
+          "exampleZh": "我是老师，你呢？",
+          "prompt": "I am a teacher. What about you?",
+          "explanation": "Sentence-final 呢 asks “what about…?”, softens a question in progress, or asks where something is.",
+          "explanationSource": "official-en",
+          "openEnded": false,
+          "unitId": "hsk1-u018",
+          "source": "grammar",
+          "originUnitId": "hsk1-u018",
+          "text": "我是＿＿，你呢？",
+          "answer": "老师",
+          "options": [
+            "上午",
+            "东西",
+            "老师",
+            "下午"
+          ]
         }
       ]
     },
@@ -2125,10 +2536,39 @@
       "unitId": "hsk1-u019",
       "band": 1,
       "index": 19,
-      "metWords": 285,
+      "metWords": 288,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
+        {
+          "id": "hsk1-u019:t0:order",
+          "kind": "order",
+          "grammarId": "d:hsk1-u019",
+          "grammarTitle": "Unit 19 dialogue",
+          "grammarPattern": null,
+          "band": 1,
+          "exampleIndex": 0,
+          "exampleZh": "先生，您好！老师正在上课吗？",
+          "prompt": "Sir, hello! Is the teacher in class right now?",
+          "explanation": null,
+          "explanationSource": "none",
+          "openEnded": false,
+          "unitId": "hsk1-u019",
+          "source": "dialogue",
+          "originUnitId": "hsk1-u019",
+          "granularity": "clause",
+          "fragments": [
+            "您好！",
+            "老师正在上课吗？",
+            "先生，"
+          ],
+          "solution": [
+            "先生，",
+            "您好！",
+            "老师正在上课吗？"
+          ],
+          "answer": "先生，您好！老师正在上课吗？"
+        },
         {
           "id": "hsk1-u019:t1:cloze",
           "kind": "cloze",
@@ -2137,15 +2577,15 @@
           "grammarPattern": null,
           "band": 1,
           "exampleIndex": 1,
-          "exampleZh": "这是老师的书。",
-          "prompt": "It's the teacher's book.",
+          "exampleZh": "没有，老师不在。您请坐。",
+          "prompt": "No, the teacher isn't here. Please sit down.",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk1-u019",
           "source": "dialogue",
           "originUnitId": "hsk1-u019",
-          "text": "这是＿＿的书。",
+          "text": "没有，＿＿不在。您请坐。",
           "answer": "老师",
           "options": [
             "东西",
@@ -2153,6 +2593,37 @@
             "上午",
             "老师"
           ]
+        },
+        {
+          "id": "hsk1-u019:t2:order",
+          "kind": "order",
+          "grammarId": "d:hsk1-u019",
+          "grammarTitle": "Unit 19 dialogue",
+          "grammarPattern": null,
+          "band": 1,
+          "exampleIndex": 2,
+          "exampleZh": "学校有多少学生？",
+          "prompt": "How many students does the school have?",
+          "explanation": null,
+          "explanationSource": "none",
+          "openEnded": false,
+          "unitId": "hsk1-u019",
+          "source": "dialogue",
+          "originUnitId": "hsk1-u019",
+          "granularity": "word",
+          "fragments": [
+            "学生？",
+            "学校",
+            "多少",
+            "有"
+          ],
+          "solution": [
+            "学校",
+            "有",
+            "多少",
+            "学生？"
+          ],
+          "answer": "学校有多少学生？"
         },
         {
           "id": "hsk1-u019:t3:cloze",
@@ -2162,111 +2633,47 @@
           "grammarPattern": null,
           "band": 1,
           "exampleIndex": 3,
-          "exampleZh": "老师上课了。",
-          "prompt": "The teacher has gone to class.",
+          "exampleZh": "一半是女的，一些是男的，还有一些女士。",
+          "prompt": "Half are girls, some are boys, and there are some women too.",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk1-u019",
           "source": "dialogue",
           "originUnitId": "hsk1-u019",
-          "text": "＿＿上课了。",
-          "answer": "老师",
+          "text": "一半是女的，一些是男的，还有一些＿＿。",
+          "answer": "女士",
           "options": [
-            "东西",
             "下午",
             "上午",
-            "老师"
+            "女儿",
+            "女士"
           ]
         },
         {
-          "id": "hsk1-u019:t4:order",
-          "kind": "order",
+          "id": "hsk1-u019:t4:cloze",
+          "kind": "cloze",
           "grammarId": "d:hsk1-u019",
           "grammarTitle": "Unit 19 dialogue",
           "grammarPattern": null,
           "band": 1,
           "exampleIndex": 4,
-          "exampleZh": "我们去上课吧。",
-          "prompt": "Let's go to class, then.",
+          "exampleZh": "我女儿今年十八岁，她也想上课。",
+          "prompt": "My daughter is eighteen this year, and she wants to take classes too.",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk1-u019",
           "source": "dialogue",
           "originUnitId": "hsk1-u019",
-          "granularity": "word",
-          "fragments": [
-            "吧。",
-            "我们",
-            "去",
-            "上课"
-          ],
-          "solution": [
-            "我们",
-            "去",
-            "上课",
-            "吧。"
-          ],
-          "answer": "我们去上课吧。"
-        },
-        {
-          "id": "g063:e0:cloze",
-          "kind": "cloze",
-          "grammarId": "g063",
-          "grammarTitle": "用语气助词“了”表示",
-          "grammarPattern": "Sentence + 了",
-          "band": 1,
-          "exampleIndex": 0,
-          "exampleZh": "八点了，起床吧。",
-          "prompt": "It is eight o'clock now, so get up.",
-          "explanation": "The particle 了 at the end of a sentence marks a new situation or a change.",
-          "explanationSource": "auto-drafted",
-          "openEnded": false,
-          "unitId": "hsk1-u019",
-          "source": "grammar",
-          "originUnitId": "hsk1-u019",
-          "text": "八点了，＿＿吧。",
-          "answer": "起床",
+          "text": "我＿＿今年十八岁，她也想上课。",
+          "answer": "女儿",
           "options": [
-            "起床",
-            "上学",
-            "上课",
-            "上班"
+            "下午",
+            "女儿",
+            "女士",
+            "上午"
           ]
-        },
-        {
-          "id": "g064:e0:order",
-          "kind": "order",
-          "grammarId": "g064",
-          "grammarTitle": "……在/正在+动词",
-          "grammarPattern": "在/正在 + Verb",
-          "band": 1,
-          "exampleIndex": 0,
-          "exampleZh": "同学们在/正在上课。",
-          "prompt": "The students are in class.",
-          "explanation": "在 or 正在 before a verb marks an action in progress at the moment.",
-          "explanationSource": "auto-drafted",
-          "openEnded": false,
-          "unitId": "hsk1-u019",
-          "source": "grammar",
-          "originUnitId": "hsk1-u019",
-          "granularity": "word",
-          "fragments": [
-            "上课。",
-            "在/",
-            "同学",
-            "正在",
-            "们"
-          ],
-          "solution": [
-            "同学",
-            "们",
-            "在/",
-            "正在",
-            "上课。"
-          ],
-          "answer": "同学们在/正在上课。"
         }
       ]
     },
