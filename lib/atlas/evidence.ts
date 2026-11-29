@@ -71,6 +71,13 @@ import {
   NEWS_WORD_QUESTIONS,
   newsVerdict,
 } from "@/lib/reading/news-shared";
+import {
+  SPEAKING_CONVERSATION_FAIL,
+  SPEAKING_CONVERSATION_FAIL_LINES,
+  SPEAKING_CONVERSATION_LINES,
+  SPEAKING_CONVERSATION_PASS,
+  SPEAKING_CONVERSATION_POINT,
+} from "@/lib/speaking/constants";
 import type { Milestone } from "./graph";
 import { MILESTONES } from "./milestones";
 import {
@@ -379,6 +386,59 @@ const SPEAKING_LINES = 12;
 const SPEAKING_FAIL = 0.5;
 
 /**
+ * speaking.survival — the pass path added by the conversation loop.
+ *
+ * The milestone's own bar is an eight-minute unscripted roleplay with a
+ * stranger. A browser cannot stage that, but the loop does ask the learner to
+ * answer an authored prompt they cannot see printed, and to recover when the
+ * answer does not land. Twelve distinct prompts (three loops) at 90%+ understood
+ * on the *first* attempt is the smallest sample that is not one lucky scene, and
+ * it is deliberately strict: a retry cannot lift an exchange into the pass,
+ * because the loop records only the first answer.
+ *
+ * This is a proxy and the record says so. It can pass; the read-aloud rule below
+ * remains fail-only and still fires when the conversation path has not spoken.
+ */
+export {
+  SPEAKING_CONVERSATION_POINT,
+  SPEAKING_CONVERSATION_LINES,
+  SPEAKING_CONVERSATION_PASS,
+  SPEAKING_CONVERSATION_FAIL_LINES,
+  SPEAKING_CONVERSATION_FAIL,
+};
+
+export interface SpeakingConversationProgress {
+  items: number;
+  understood: number;
+  required: number;
+  rate: number;
+  missing: number;
+}
+
+/**
+ * Distinct conversation prompts answered, for the milestone and for the page's
+ * progress line. Latest answer per prompt wins, so a later loop can regress an
+ * earlier pass — the same rule as every other measured milestone.
+ */
+export function speakingConversationProgress(
+  attempts: ReadonlyArray<PracticeAttempt>,
+): SpeakingConversationProgress {
+  const progress = distinctProgress(
+    attempts,
+    "speaking",
+    SPEAKING_CONVERSATION_POINT,
+    SPEAKING_CONVERSATION_LINES,
+  );
+  return {
+    items: progress.items,
+    understood: progress.correct,
+    required: SPEAKING_CONVERSATION_LINES,
+    rate: progress.rate,
+    missing: progress.missing,
+  };
+}
+
+/**
  * grammar.bei asks for fifteen sentences converted into 把/被 forms *and* an
  * explanation of when each is preferred.
  *
@@ -500,12 +560,14 @@ export const ASPECT_POINT_IDS = new Set([
  * tone proxy, which is kept separate and labelled as a proxy so it can never be
  * read as the six-talker claim.
  *
- * Two can only be failed. lexicon.500 is passed on its recognition half, since
- * that is what its evidence line asks for; the higher lexicon milestones are
- * ruled out when the estimate cannot reach the count, and never confirmed.
- * speaking.survival is the same shape: reading lines aloud to a recogniser
- * cannot show you can hold an eight-minute roleplay, but half the lines coming
- * back as the wrong sentence does show you cannot yet.
+ * Two can only be failed by the drills that predate the speaking loop.
+ * lexicon.500 is passed on its recognition half, since that is what its evidence
+ * line asks for; the higher lexicon milestones are ruled out when the estimate
+ * cannot reach the count, and never confirmed. speaking.survival is the same
+ * shape for the read-aloud drill: reading lines aloud cannot show you can hold
+ * an eight-minute roleplay, but half the lines coming back as the wrong sentence
+ * does show you cannot yet. The conversation loop records separately and can
+ * pass it — see the speaking rule below.
  *
  * Everything else stays manual. Inventing a number for "can hold an argument" or
  * "can read a novel" would make the graph look alive while teaching the learner
@@ -839,21 +901,60 @@ export function measureMilestones(
     });
   }
 
-  // --- speaking.survival: ruled out by unintelligible read-aloud --------------
+  // --- speaking.survival: conversation loop can pass, read-aloud can fail ----
   //
-  // Never passed. The milestone's bar is an unscripted eight-minute roleplay,
-  // and reading a line aloud to a recogniser is not that; a pass here would be
-  // a claim about conversational ability that nothing measured. A failure is
-  // different: if half the lines a learner reads cannot even be transcribed,
-  // then being understood by a stranger is not available yet.
-  const spoken = distinctProgress(attempts, "speaking", SPEAKING_POINT, SPEAKING_LINES);
-  if (spoken.items >= SPEAKING_LINES && spoken.rate < SPEAKING_FAIL) {
+  // Two sources of truth. The conversation loop asks the learner to answer an
+  // authored prompt they cannot see printed, and records the first answer per
+  // distinct prompt; at twelve prompts and 90%+ understood it passes. The
+  // measurement says plainly that this is a proxy, not the milestone's
+  // eight-minute unscripted roleplay.
+  //
+  // The read-aloud drill stays fail-only: half its lines failing to transcribe
+  // means a stranger will not follow, so the milestone is still out of reach.
+  // But when the conversation path has spoken it is the source of record, and a
+  // learner who can answer unseen prompts is not failed for skipping the reading
+  // drill afterwards.
+  const conversation = speakingConversationProgress(attempts);
+  let speakingRecorded = false;
+
+  if (
+    conversation.items >= SPEAKING_CONVERSATION_LINES &&
+    conversation.rate >= SPEAKING_CONVERSATION_PASS
+  ) {
+    records.push({
+      milestoneId: "speaking.survival",
+      status: "passed",
+      at,
+      source: "speaking-drill",
+      measurement: `${conversation.understood} of ${SPEAKING_CONVERSATION_LINES} distinct prompts understood on the first attempt (${percent(
+        conversation.rate,
+      )}%). Three scripted four-exchange scenes, not an eight-minute unscripted roleplay; tones, grammar and fluency are not graded, and the prompts are authored.`,
+    });
+    speakingRecorded = true;
+  } else if (
+    conversation.items >= SPEAKING_CONVERSATION_FAIL_LINES &&
+    conversation.rate < SPEAKING_CONVERSATION_FAIL
+  ) {
     records.push({
       milestoneId: "speaking.survival",
       status: "failed",
       at,
       source: "speaking-drill",
-      measurement: `${spoken.correct} of ${spoken.items} distinct lines read aloud were transcribed back as the right characters (${percent(
+      measurement: `${conversation.understood} of ${conversation.items} distinct conversation prompts understood on the first attempt (${percent(
+        conversation.rate,
+      )}%). Across at least two scripted loops; the prompts are authored, but a recogniser resolving fewer than half of them is intelligibility, not a microphone artefact.`,
+    });
+    speakingRecorded = true;
+  }
+
+  const spoken = distinctProgress(attempts, "speaking", SPEAKING_POINT, SPEAKING_LINES);
+  if (!speakingRecorded && spoken.items >= SPEAKING_LINES && spoken.rate < SPEAKING_FAIL) {
+    records.push({
+      milestoneId: "speaking.survival",
+      status: "failed",
+      at,
+      source: "speaking-drill",
+      measurement: `Passing needs the conversation loop. ${spoken.correct} of ${spoken.items} distinct lines read aloud were transcribed back as the right characters (${percent(
         spoken.rate,
       )}%). Half the line failing to land means a stranger will not follow, so an eight-minute unscripted exchange is out of reach for now. This measures read-aloud intelligibility, not spontaneous speech, and a silent attempt counts as unintelligible here — which understates you if the microphone was the problem.`,
     });
