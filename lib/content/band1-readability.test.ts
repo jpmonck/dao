@@ -1,5 +1,5 @@
 /**
- * The gate that keeps Band 1, Band 2, Band 3 and Band 7 teachable.
+ * The gate that keeps Band 1, Band 2, Band 3, Band 4 and Band 7 teachable.
  *
  * `scripts/measure-band1.ts` is the diagnostic: it prints where a dialogue
  * reaches past its unit. This file is the enforcement. It runs under
@@ -703,6 +703,204 @@ describe("Band 3 meets the same bar as Bands 1 and 2", () => {
     );
     assert.equal(band2.totalForwardReferences, 0, "harness disagrees with Band 2 on forward references");
     assert.ok(band2.totalOwnItems >= 100, `harness measures Band 2 at ${band2.totalOwnItems} own items`);
+  });
+});
+
+/**
+ * Band 4: 994 rows in twenty-five units.
+ *
+ * Measured before this work (2026-11-30): mean own-dialogue readability 92.7%,
+ * ten units below the 90% bar, worst `hsk4-u004` at 71.4%, 13 forward-reference
+ * instances across 12 distinct blockers, 125 own practice items. The band had
+ * no authored order, so each scene used words the learner would meet ten or
+ * twenty units later.
+ *
+ * Measured after `syllabus-band4.ts` and the dialogue rewrite: all twenty-five
+ * units at 100%, zero forward references, five own practice items per unit,
+ * zero borrowed review lines, zero recall-prompt collisions. Floors, not goals.
+ */
+const BAND4 = measureBandSequencing(4);
+
+/** Measured 2026-11-30: every unit fully readable. Ratchet only. */
+const BAND4_READABLE_FLOOR: Readonly<Record<number, number>> = {
+  1: 100,
+  2: 100,
+  3: 100,
+  4: 100,
+  5: 100,
+  6: 100,
+  7: 100,
+  8: 100,
+  9: 100,
+  10: 100,
+  11: 100,
+  12: 100,
+  13: 100,
+  14: 100,
+  15: 100,
+  16: 100,
+  17: 100,
+  18: 100,
+  19: 100,
+  20: 100,
+  21: 100,
+  22: 100,
+  23: 100,
+  24: 100,
+  25: 100,
+};
+
+/** Measured mean: 100.00% across twenty-five units. Ratchet only. */
+const BAND4_MEAN_READABLE_FLOOR = 100;
+
+/** Measured own-item counts: every Band 4 unit has five. Never lower. */
+const BAND4_OWN_ITEM_FLOOR: Readonly<Record<number, number>> = {
+  1: 5,
+  2: 5,
+  3: 5,
+  4: 5,
+  5: 5,
+  6: 5,
+  7: 5,
+  8: 5,
+  9: 5,
+  10: 5,
+  11: 5,
+  12: 5,
+  13: 5,
+  14: 5,
+  15: 5,
+  16: 5,
+  17: 5,
+  18: 5,
+  19: 5,
+  20: 5,
+  21: 5,
+  22: 5,
+  23: 5,
+  24: 5,
+  25: 5,
+};
+
+describe("Band 4 meets the same bar as Bands 1, 2 and 3", () => {
+  it("is twenty-five units and 994 words, every row placed exactly once", () => {
+    assert.equal(BAND4.units.length, 25, "the Band 4 spine must stay twenty-five units");
+    assert.equal(BAND4.words, 994, "the Band 4 word list must stay 994 rows");
+
+    const band4Words = WORDS.filter((word) => word.band === 4);
+    const taught = unitsOf(4).flatMap((unit) => unit.wordIds);
+    assert.equal(taught.length, 994, "the Band 4 units must place exactly 994 rows");
+    assert.equal(new Set(taught).size, 994, "no Band 4 row may be placed in two units");
+    assert.equal(
+      band4Words.length,
+      994,
+      "the 生#2 homograph keeps two Band 4 rows, so ids and rows both number 994",
+    );
+    const wordIds = new Set(band4Words.map((word) => word.id));
+    assert.deepEqual(
+      taught.filter((id) => !wordIds.has(id)),
+      [],
+      "a unit teaches a word that is not in the Band 4 list",
+    );
+  });
+
+  it("keeps every unit's own dialogue fully readable", () => {
+    const failures: string[] = [];
+    for (const row of BAND4.units) {
+      const floor = BAND4_READABLE_FLOOR[row.index];
+      if (floor === undefined) {
+        failures.push(`${row.unitId}: no measured readability floor for unit index ${row.index}`);
+        continue;
+      }
+      if (row.readablePct + PCT_EPSILON < floor) {
+        failures.push(
+          `${row.unitId}: ${row.readable}/${row.turns} turns readable (${row.readablePct.toFixed(
+            1,
+          )}%), below its measured ${floor.toFixed(1)}% — ${
+            row.neverTaught.length === 0
+              ? "no unknown tokens"
+              : row.neverTaught.map((token) => `${token.token} (${token.kind})`).join("; ")
+          }`,
+        );
+      }
+    }
+    assert.deepEqual(
+      failures,
+      [],
+      `Band 4 dialogue readability regressed:\n${failures.join("\n")}`,
+    );
+  });
+
+  it("never reaches past its unit for a word (measured forward references: 0)", () => {
+    const failures: string[] = [];
+    for (const row of BAND4.units) {
+      for (const reference of row.forwardReferences) {
+        failures.push(
+          `${row.unitId}: ${reference.token} (${reference.kind}) is taught in unit ${
+            reference.taught?.index ?? "?"
+          } as ${reference.taught?.as ?? "?"} — ${reference.distance ?? "?"} unit(s) ahead`,
+        );
+      }
+      for (const reference of row.neverTaught) {
+        failures.push(
+          `${row.unitId}: ${reference.token} (${reference.kind}) is never taught in Band 4`,
+        );
+      }
+    }
+    assert.equal(
+      BAND4.totalForwardReferences,
+      0,
+      `Band 4 uses vocabulary before its unit teaches it:\n${failures.join("\n")}`,
+    );
+    assert.equal(BAND4.turnsWithForwardReferences, 0, "no turn may need a later unit's word");
+    assert.deepEqual(failures, [], `Band 4 has unknown dialogue tokens:\n${failures.join("\n")}`);
+  });
+
+  it("keeps mean readability at the measured 100% floor", () => {
+    assert.ok(
+      BAND4.meanReadablePct + PCT_EPSILON >= BAND4_MEAN_READABLE_FLOOR,
+      `Band 4 mean own-dialogue readability is ${BAND4.meanReadablePct.toFixed(
+        2,
+      )}%, below the measured floor of ${BAND4_MEAN_READABLE_FLOOR}%`,
+    );
+  });
+
+  it("gives every unit at least 5 own practice items and borrows none", () => {
+    const failures: string[] = [];
+    for (const row of BAND4.units) {
+      const ownFloor = BAND4_OWN_ITEM_FLOOR[row.index];
+      if (ownFloor === undefined) {
+        failures.push(`${row.unitId}: no measured own-item floor for unit index ${row.index}`);
+      } else if (row.ownItems < ownFloor) {
+        failures.push(`${row.unitId}: ${row.ownItems} own practice item(s), measured floor is ${ownFloor}`);
+      }
+      if (row.reviewItems > 0) {
+        failures.push(`${row.unitId}: ${row.reviewItems} borrowed review item(s), expected 0`);
+      }
+    }
+    assert.deepEqual(failures, [], `Band 4 practice items drifted:\n${failures.join("\n")}`);
+  });
+
+  it("has no two words in a unit sharing their leading recall prompt", () => {
+    // A "Say: clean" prompt with both 打扫 and 干净 in the unit has two right
+    // answers and measures nothing. The same collision rule the lesson builder
+    // enforces for Bands 1-3 applies here: two curation moves (相互 and 性)
+    // were needed to reach zero.
+    const failures: string[] = [];
+    for (const unit of unitsOf(4)) {
+      const words = getWordsForUnit(unit.id);
+      const prompts = promptGlosses(words);
+      const seen = new Map<string, string>();
+      for (const word of words) {
+        const prompt = prompts.get(word.id) ?? "";
+        const prior = seen.get(prompt.toLowerCase());
+        if (prior) {
+          failures.push(`${unit.id}: ${prior} and ${word.hanzi} both prompt "${prompt}"`);
+        }
+        seen.set(prompt.toLowerCase(), word.hanzi);
+      }
+    }
+    assert.deepEqual(failures, [], `Band 4 recall prompts collide:\n${failures.join("\n")}`);
   });
 });
 
