@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T13:53:40.211Z",
+  "generatedAt": "2026-11-29T14:23:30.835Z",
   "provider": "azure",
   "entries": {
     "w00004": {
@@ -73829,6 +73829,587 @@
       "text": "好，好好生活。",
       "file": "/audio/zh/23ba1712974feacb747777d480b11fb53da0336a.mp3",
       "bytes": 14112,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w02015": {
+      "lang": "zh",
+      "text": "包裹",
+      "file": "/audio/zh/4a76da2214ce5b9fdb1a54c33c327975231e5b1a.mp3",
+      "bytes": 8784,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w02094": {
+      "lang": "zh",
+      "text": "册",
+      "file": "/audio/zh/bd540c6187b54bd3393eb07ddca0111bad754ad5.mp3",
+      "bytes": 7632,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w02208": {
+      "lang": "zh",
+      "text": "存放",
+      "file": "/audio/zh/07d9970ea7f72a34904756a4e4b6900d83f0e10d.mp3",
+      "bytes": 8496,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w02156": {
+      "lang": "zh",
+      "text": "尺子",
+      "file": "/audio/zh/0f89de207204d61b0e877796eaf3160b009821c2.mp3",
+      "bytes": 8496,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w02442": {
+      "lang": "zh",
+      "text": "广泛",
+      "file": "/audio/zh/05f762d8a911bfca3e5d769d577616950908222f.mp3",
+      "bytes": 8784,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w02492": {
+      "lang": "zh",
+      "text": "互动",
+      "file": "/audio/zh/b8542d607c8186991810e971bfa8f235dcadfe14.mp3",
+      "bytes": 8640,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我不是要吵，可家务总是我在做。": {
+      "lang": "zh",
+      "text": "我不是要吵，可家务总是我在做。",
+      "file": "/audio/zh/4d9b5329f2a6f4ecbccc91071c9d2bd694918c52.mp3",
+      "bytes": 22320,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w02556": {
+      "lang": "zh",
+      "text": "家务",
+      "file": "/audio/zh/475dad09b301966395f2217c94b9c928a8e90da6.mp3",
+      "bytes": 7776,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w02466": {
+      "lang": "zh",
+      "text": "汗水",
+      "file": "/audio/zh/921cb58e34e89e805226c1f7a89e95c17d9d4c1d.mp3",
+      "bytes": 8928,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w02481": {
+      "lang": "zh",
+      "text": "盒饭",
+      "file": "/audio/zh/b8fcc08ca4eec7f87496b148dc59e78db967954d.mp3",
+      "bytes": 8640,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w02551": {
+      "lang": "zh",
+      "text": "加工",
+      "file": "/audio/zh/0fa8546361ff8c2598b0582c441a90f99260be86.mp3",
+      "bytes": 8784,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w02543": {
+      "lang": "zh",
+      "text": "记载",
+      "file": "/audio/zh/c30f2adf423a10cb6d0fe971438a4556217d8c22.mp3",
+      "bytes": 8784,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w02565": {
+      "lang": "zh",
+      "text": "艰苦",
+      "file": "/audio/zh/a9b93ce0033b2cb71422f2906f751739165c4205.mp3",
+      "bytes": 9072,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w02627": {
+      "lang": "zh",
+      "text": "久远",
+      "file": "/audio/zh/d32d01f518043d26271d050f96f0b66356bede00.mp3",
+      "bytes": 10944,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w02659": {
+      "lang": "zh",
+      "text": "看作",
+      "file": "/audio/zh/83dbca4aee52e7f024232fa5270c3c0f73646471.mp3",
+      "bytes": 8784,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w02655": {
+      "lang": "zh",
+      "text": "开业",
+      "file": "/audio/zh/b8e76bf11ef5edad9dd853a37607fa8b2e765a8a.mp3",
+      "bytes": 8784,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w02723": {
+      "lang": "zh",
+      "text": "灵活",
+      "file": "/audio/zh/f75dcc96320051d8d6a31012968faac1fc5363a1.mp3",
+      "bytes": 9072,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w02739": {
+      "lang": "zh",
+      "text": "陆续",
+      "file": "/audio/zh/e27e0922cb039c144a4c5c31620084630234f33a.mp3",
+      "bytes": 8496,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w02885": {
+      "lang": "zh",
+      "text": "勤奋",
+      "file": "/audio/zh/61278501627ae3b58e2eb897c03828bc3f83baab.mp3",
+      "bytes": 10944,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w02880": {
+      "lang": "zh",
+      "text": "亲朋好友",
+      "file": "/audio/zh/e1629020881d81cbb71e3f341f147c2195694735.mp3",
+      "bytes": 11088,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w02922": {
+      "lang": "zh",
+      "text": "人力",
+      "file": "/audio/zh/859beb2977b2041f195b03bf46682fed982ba761.mp3",
+      "bytes": 10656,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w02937": {
+      "lang": "zh",
+      "text": "如下",
+      "file": "/audio/zh/a2f46e1142b2acf53dff8e0164a3d62096de0c39.mp3",
+      "bytes": 9072,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w02941": {
+      "lang": "zh",
+      "text": "洒",
+      "file": "/audio/zh/6c4278f918fc17e4b5e41a675099c4b2c257086b.mp3",
+      "bytes": 7920,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w02950": {
+      "lang": "zh",
+      "text": "删除",
+      "file": "/audio/zh/3cfd89bbd5e03b04c606f1e9ba0825e9908454e8.mp3",
+      "bytes": 9648,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w02962": {
+      "lang": "zh",
+      "text": "赏",
+      "file": "/audio/zh/6ba3ff773362957251a9a2c80f9728b86ab8d6c1.mp3",
+      "bytes": 7056,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w02916": {
+      "lang": "zh",
+      "text": "热心",
+      "file": "/audio/zh/91df3313ea841e0a2ee508579823827f1fc671fd.mp3",
+      "bytes": 8496,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w02982": {
+      "lang": "zh",
+      "text": "深度",
+      "file": "/audio/zh/131f5844411f11ddde55e1c9911e62f183040cf2.mp3",
+      "bytes": 8640,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w03025": {
+      "lang": "zh",
+      "text": "食用",
+      "file": "/audio/zh/f6c2895419f2f03a6709651734312696b4b17439.mp3",
+      "bytes": 8784,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w02958": {
+      "lang": "zh",
+      "text": "商家",
+      "file": "/audio/zh/e585e854c5a4bfadefc3015fd45f4c25ad38b361.mp3",
+      "bytes": 8352,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w03053": {
+      "lang": "zh",
+      "text": "首次",
+      "file": "/audio/zh/3229f3b5883acede088fdf8f0204c0ad5aa2bdac.mp3",
+      "bytes": 11376,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w03131": {
+      "lang": "zh",
+      "text": "调皮",
+      "file": "/audio/zh/a839c6c51df64d52daf660b6eab78d3722b5d705.mp3",
+      "bytes": 9360,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w03087": {
+      "lang": "zh",
+      "text": "酸甜苦辣",
+      "file": "/audio/zh/da2d872f639274015ddc4f58e6c46913ea184a0f.mp3",
+      "bytes": 11232,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w03120": {
+      "lang": "zh",
+      "text": "体力",
+      "file": "/audio/zh/c5fe21c3c9496ce4f70acd64788187d3e26eb7c3.mp3",
+      "bytes": 10800,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w03114": {
+      "lang": "zh",
+      "text": "提交",
+      "file": "/audio/zh/f0fd6a552d99208d7af079ed4ae25d64238eedb3.mp3",
+      "bytes": 8928,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w03125": {
+      "lang": "zh",
+      "text": "天上",
+      "file": "/audio/zh/a413858f4fba30c3d1488e5bc0f3b27658a63aee.mp3",
+      "bytes": 9216,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w03138": {
+      "lang": "zh",
+      "text": "停留",
+      "file": "/audio/zh/e58f0e2ff5b10736f3eeabf372dd2f9ee91f42a9.mp3",
+      "bytes": 8928,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w03207": {
+      "lang": "zh",
+      "text": "无奈",
+      "file": "/audio/zh/d0d8f17e698401e73d0f973c2c11d15ee2b1e675.mp3",
+      "bytes": 10224,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w03202": {
+      "lang": "zh",
+      "text": "问卷",
+      "file": "/audio/zh/4173d99312bea19f8f434559e746e8dc725ebfc3.mp3",
+      "bytes": 8496,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w03215": {
+      "lang": "zh",
+      "text": "物价",
+      "file": "/audio/zh/064cb39e734c3eac9fd47b5f8e7ef8898112e7ac.mp3",
+      "bytes": 8064,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w03311": {
+      "lang": "zh",
+      "text": "学历",
+      "file": "/audio/zh/ea0a8b43569040d72b29d21463f549aca9cd205f.mp3",
+      "bytes": 11232,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w03383": {
+      "lang": "zh",
+      "text": "影视",
+      "file": "/audio/zh/2dd7bacff3f4539e73d0ca3b709f4139f954e5d1.mp3",
+      "bytes": 8640,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w03333": {
+      "lang": "zh",
+      "text": "阳台",
+      "file": "/audio/zh/90d3627db216083f72607a4dfee5d39fc76a6c50.mp3",
+      "bytes": 11088,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w03424": {
+      "lang": "zh",
+      "text": "预订",
+      "file": "/audio/zh/17983ce322f7c2ae49c4e7f79c82c208276d3402.mp3",
+      "bytes": 8496,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w03427": {
+      "lang": "zh",
+      "text": "预约",
+      "file": "/audio/zh/f85b1eaa756d9646c34dc54de830fab2b8de1308.mp3",
+      "bytes": 8640,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w03459": {
+      "lang": "zh",
+      "text": "赠送",
+      "file": "/audio/zh/d4ef15548df9b33f23a480266333d044c6682e36.mp3",
+      "bytes": 8208,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w03472": {
+      "lang": "zh",
+      "text": "涨价",
+      "file": "/audio/zh/5393a90e2c65ed530f579ea70096f2912bead406.mp3",
+      "bytes": 8208,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w03524": {
+      "lang": "zh",
+      "text": "中期",
+      "file": "/audio/zh/b528c204eb5fc4bc2d0bbaf6510b117f8e9992be.mp3",
+      "bytes": 8496,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w03537": {
+      "lang": "zh",
+      "text": "竹子",
+      "file": "/audio/zh/12a1c146907fb79441aadcf16a2a05f0627ad48e.mp3",
+      "bytes": 8496,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w03463": {
+      "lang": "zh",
+      "text": "展出",
+      "file": "/audio/zh/3b5aee72acde296cc6e80d82852a0d099c139a0e.mp3",
+      "bytes": 8208,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w03572": {
+      "lang": "zh",
+      "text": "子女",
+      "file": "/audio/zh/1ab0fca080ae64730c251a957b10de026aebab2e.mp3",
+      "bytes": 8928,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w03700": {
+      "lang": "zh",
+      "text": "财物",
+      "file": "/audio/zh/ceefd4e276604b6ff23732d93d8f85ee17960059.mp3",
+      "bytes": 8784,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w03703": {
+      "lang": "zh",
+      "text": "采纳",
+      "file": "/audio/zh/7e6b4697e9263e4ca7681c7b0f2fff53d97cdf4e.mp3",
+      "bytes": 8352,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w03731": {
+      "lang": "zh",
+      "text": "厂商",
+      "file": "/audio/zh/44b618ba34553f50093123e48d0ddc9ad4f215fc.mp3",
+      "bytes": 9072,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w03790": {
+      "lang": "zh",
+      "text": "出游",
+      "file": "/audio/zh/39b244262a04bfc460f639f274b5ca9cc845f7e3.mp3",
+      "bytes": 8208,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w03863": {
+      "lang": "zh",
+      "text": "单调",
+      "file": "/audio/zh/7d910d285ef43bb443e33d46e72d03e519726199.mp3",
+      "bytes": 8208,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w03804": {
+      "lang": "zh",
+      "text": "传染病",
+      "file": "/audio/zh/f71085fab78451f798fbae54a66793b030a6358d.mp3",
+      "bytes": 9648,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w03847": {
+      "lang": "zh",
+      "text": "大都",
+      "file": "/audio/zh/cf9a4ef9e9ca9b1f66fae313b67d81aa1948435c.mp3",
+      "bytes": 8208,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w03878": {
+      "lang": "zh",
+      "text": "倒闭",
+      "file": "/audio/zh/b2e7cd1b7c307e0c4bf58272d790c2dc3c53aa7e.mp3",
+      "bytes": 8352,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w03986": {
+      "lang": "zh",
+      "text": "分期",
+      "file": "/audio/zh/3f117807b25f3a1e1974ceb55972cd9f2914bf42.mp3",
+      "bytes": 9216,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w04097": {
+      "lang": "zh",
+      "text": "广阔",
+      "file": "/audio/zh/3cd4286113ac4cc100986aa7d55eab385a883465.mp3",
+      "bytes": 9072,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w03993": {
+      "lang": "zh",
+      "text": "风力",
+      "file": "/audio/zh/9b782c906dfbe27ee0c2247c817ac05e3e19be97.mp3",
+      "bytes": 8496,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w04203": {
+      "lang": "zh",
+      "text": "饥饿",
+      "file": "/audio/zh/60ff8289cd55de24243536a26fbf2406c0ae2f6c.mp3",
+      "bytes": 8784,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w04284": {
+      "lang": "zh",
+      "text": "接连",
+      "file": "/audio/zh/6c5d6fcca3e45e390919a6c52d5e701eadfc20e7.mp3",
+      "bytes": 8496,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w04422": {
+      "lang": "zh",
+      "text": "劳动力",
+      "file": "/audio/zh/2e2fba000251562d5be0f58982756c1e1f896f8b.mp3",
+      "bytes": 9792,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w04448": {
+      "lang": "zh",
+      "text": "两极",
+      "file": "/audio/zh/1e7dbacfb50c530aa34cde85215e4be79144748d.mp3",
+      "bytes": 10944,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w04567": {
+      "lang": "zh",
+      "text": "排放",
+      "file": "/audio/zh/473ecca703c1319d149491424c74dedb2c12779f.mp3",
+      "bytes": 10944,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w04571": {
+      "lang": "zh",
+      "text": "盼望",
+      "file": "/audio/zh/49fce25e767d64e631d05a9346e7466c15d26e16.mp3",
+      "bytes": 8640,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w04560": {
+      "lang": "zh",
+      "text": "农产品",
+      "file": "/audio/zh/fd811e99a5c59169eb824a3c24be94231541087f.mp3",
+      "bytes": 10080,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w04632": {
+      "lang": "zh",
+      "text": "千家万户",
+      "file": "/audio/zh/d5d249b276be8436d57f6700fe00725b6a9ade52.mp3",
+      "bytes": 10944,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w04678": {
+      "lang": "zh",
+      "text": "趣味",
+      "file": "/audio/zh/cd8c34390668b8d74c2733502af8021c2532fd46.mp3",
+      "bytes": 8208,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w04738": {
+      "lang": "zh",
+      "text": "山峰",
+      "file": "/audio/zh/799fbb2f9e27b38b44f54d45546a7cf0118bbb72.mp3",
+      "bytes": 11088,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w04749": {
+      "lang": "zh",
+      "text": "上进",
+      "file": "/audio/zh/c7244e5ca3648f3fbd8f2ea383a433afea0b24f0.mp3",
+      "bytes": 8640,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w04821": {
+      "lang": "zh",
+      "text": "书写",
+      "file": "/audio/zh/b6613ec6da8efc4008fe74cc5d50c43fa3225718.mp3",
+      "bytes": 8928,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w04857": {
+      "lang": "zh",
+      "text": "台风",
+      "file": "/audio/zh/3b24d455aebc1dbde7e61c1b5cf8a6ae4c94f29d.mp3",
+      "bytes": 9072,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w04894": {
+      "lang": "zh",
+      "text": "添加",
+      "file": "/audio/zh/c4721557289ff6ff3b52c3d867a6db2538d2c4d3.mp3",
+      "bytes": 9072,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w04889": {
+      "lang": "zh",
+      "text": "天然气",
+      "file": "/audio/zh/f2fac531dea9e52dfb7d9c24491ec84f022e85f2.mp3",
+      "bytes": 10512,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w04876": {
+      "lang": "zh",
+      "text": "特长",
+      "file": "/audio/zh/2bcc6c7072cb61975ba9edd1b27518e02b60b68d.mp3",
+      "bytes": 8640,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w04958": {
+      "lang": "zh",
+      "text": "顽强",
+      "file": "/audio/zh/e7738d717591b5513a47bc8e0a50f5e5d751a654.mp3",
+      "bytes": 10944,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w05064": {
+      "lang": "zh",
+      "text": "心疼",
+      "file": "/audio/zh/d11472e1d62584446fcd15e4054018ea26b53be8.mp3",
+      "bytes": 9360,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w05151": {
+      "lang": "zh",
+      "text": "一再",
+      "file": "/audio/zh/a4884a8190a7e9088e83346fd5d723a75e0dc216.mp3",
+      "bytes": 8640,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w05133": {
+      "lang": "zh",
+      "text": "野外",
+      "file": "/audio/zh/c7d33719813ccd9e5fe16bf79bba9fe5b2a7e03c.mp3",
+      "bytes": 8784,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w05182": {
+      "lang": "zh",
+      "text": "饮用水",
+      "file": "/audio/zh/9743dbd964704d85c671d139039a5ae5d58375c3.mp3",
+      "bytes": 9792,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w05240": {
+      "lang": "zh",
+      "text": "灾害",
+      "file": "/audio/zh/321488baee2cd8ebc19f70f5fe0c6dc3167b1eae.mp3",
+      "bytes": 8496,
       "voice": "zh-CN-XiaoxiaoNeural"
     }
   }

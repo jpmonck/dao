@@ -12833,7 +12833,7 @@
       "unitId": "hsk5-u001",
       "band": 5,
       "index": 1,
-      "metWords": 2041,
+      "metWords": 2040,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
@@ -12986,7 +12986,7 @@
       "unitId": "hsk5-u002",
       "band": 5,
       "index": 2,
-      "metWords": 2103,
+      "metWords": 2101,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
@@ -13129,7 +13129,7 @@
       "unitId": "hsk5-u003",
       "band": 5,
       "index": 3,
-      "metWords": 2166,
+      "metWords": 2165,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
@@ -13268,7 +13268,7 @@
       "unitId": "hsk5-u004",
       "band": 5,
       "index": 4,
-      "metWords": 2230,
+      "metWords": 2231,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
@@ -13415,7 +13415,7 @@
       "unitId": "hsk5-u005",
       "band": 5,
       "index": 5,
-      "metWords": 2294,
+      "metWords": 2295,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
@@ -13564,13 +13564,38 @@
       "unitId": "hsk5-u006",
       "band": 5,
       "index": 6,
-      "metWords": 2358,
+      "metWords": 2360,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
         {
-          "id": "hsk5-u006:t1:order",
-          "kind": "order",
+          "id": "hsk5-u006:t0:cloze",
+          "kind": "cloze",
+          "grammarId": "d:hsk5-u006",
+          "grammarTitle": "Unit 6 dialogue",
+          "grammarPattern": null,
+          "band": 5,
+          "exampleIndex": 0,
+          "exampleZh": "我不是要吵，可家务总是我在做。",
+          "prompt": "I'm not trying to argue, but I'm always the one doing the housework.",
+          "explanation": null,
+          "explanationSource": "none",
+          "openEnded": false,
+          "unitId": "hsk5-u006",
+          "source": "dialogue",
+          "originUnitId": "hsk5-u006",
+          "text": "我不是要吵，可＿＿总是我在做。",
+          "answer": "家务",
+          "options": [
+            "家人",
+            "家务",
+            "任务",
+            "家乡"
+          ]
+        },
+        {
+          "id": "hsk5-u006:t1:cloze",
+          "kind": "cloze",
           "grammarId": "d:hsk5-u006",
           "grammarTitle": "Unit 6 dialogue",
           "grammarPattern": null,
@@ -13584,28 +13609,14 @@
           "unitId": "hsk5-u006",
           "source": "dialogue",
           "originUnitId": "hsk5-u006",
-          "granularity": "word",
-          "fragments": [
-            "不",
-            "加班",
-            "我",
-            "是",
-            "多，",
-            "知道。",
-            "不",
-            "你"
-          ],
-          "solution": [
-            "我",
-            "加班",
-            "多，",
-            "你",
-            "不",
-            "是",
-            "不",
-            "知道。"
-          ],
-          "answer": "我加班多，你不是不知道。"
+          "text": "我＿＿多，你不是不知道。",
+          "answer": "加班",
+          "options": [
+            "上班",
+            "下班",
+            "加入",
+            "加班"
+          ]
         },
         {
           "id": "hsk5-u006:t2:cloze",
@@ -13681,45 +13692,6 @@
             "上去",
             "否认"
           ]
-        },
-        {
-          "id": "hsk5-u006:t6:order",
-          "kind": "order",
-          "grammarId": "d:hsk5-u006",
-          "grammarTitle": "Unit 6 dialogue",
-          "grammarPattern": null,
-          "band": 5,
-          "exampleIndex": 6,
-          "exampleZh": "我不要你道歉，我要重新分配。",
-          "prompt": "I don't want an apology. I want a new division of labour.",
-          "explanation": null,
-          "explanationSource": "none",
-          "openEnded": false,
-          "unitId": "hsk5-u006",
-          "source": "dialogue",
-          "originUnitId": "hsk5-u006",
-          "granularity": "word",
-          "fragments": [
-            "道歉，",
-            "要",
-            "我",
-            "不要",
-            "你",
-            "分配。",
-            "我",
-            "重新"
-          ],
-          "solution": [
-            "我",
-            "不要",
-            "你",
-            "道歉，",
-            "我",
-            "要",
-            "重新",
-            "分配。"
-          ],
-          "answer": "我不要你道歉，我要重新分配。"
         }
       ]
     },
@@ -13727,7 +13699,7 @@
       "unitId": "hsk5-u007",
       "band": 5,
       "index": 7,
-      "metWords": 2422,
+      "metWords": 2423,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
@@ -13876,7 +13848,7 @@
       "unitId": "hsk5-u008",
       "band": 5,
       "index": 8,
-      "metWords": 2486,
+      "metWords": 2487,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
@@ -14025,7 +13997,7 @@
       "unitId": "hsk5-u009",
       "band": 5,
       "index": 9,
-      "metWords": 2550,
+      "metWords": 2547,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
@@ -14180,7 +14152,7 @@
       "unitId": "hsk5-u010",
       "band": 5,
       "index": 10,
-      "metWords": 2614,
+      "metWords": 2616,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
@@ -14762,7 +14734,7 @@
       "unitId": "hsk5-u014",
       "band": 5,
       "index": 14,
-      "metWords": 2868,
+      "metWords": 2869,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
@@ -14897,7 +14869,7 @@
       "unitId": "hsk5-u015",
       "band": 5,
       "index": 15,
-      "metWords": 2932,
+      "metWords": 2928,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
@@ -15044,7 +15016,7 @@
       "unitId": "hsk5-u016",
       "band": 5,
       "index": 16,
-      "metWords": 2995,
+      "metWords": 2994,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
@@ -15183,7 +15155,7 @@
       "unitId": "hsk5-u017",
       "band": 5,
       "index": 17,
-      "metWords": 3059,
+      "metWords": 3061,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
@@ -15358,7 +15330,7 @@
       "unitId": "hsk5-u018",
       "band": 5,
       "index": 18,
-      "metWords": 3122,
+      "metWords": 3121,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
@@ -15525,7 +15497,7 @@
       "unitId": "hsk5-u019",
       "band": 5,
       "index": 19,
-      "metWords": 3184,
+      "metWords": 3185,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
@@ -15672,7 +15644,7 @@
       "unitId": "hsk5-u020",
       "band": 5,
       "index": 20,
-      "metWords": 3248,
+      "metWords": 3249,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
@@ -15807,7 +15779,7 @@
       "unitId": "hsk5-u021",
       "band": 5,
       "index": 21,
-      "metWords": 3312,
+      "metWords": 3313,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
@@ -15948,7 +15920,7 @@
       "unitId": "hsk5-u022",
       "band": 5,
       "index": 22,
-      "metWords": 3376,
+      "metWords": 3378,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
@@ -16111,7 +16083,7 @@
       "unitId": "hsk5-u023",
       "band": 5,
       "index": 23,
-      "metWords": 3440,
+      "metWords": 3438,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
@@ -16264,7 +16236,7 @@
       "unitId": "hsk5-u024",
       "band": 5,
       "index": 24,
-      "metWords": 3504,
+      "metWords": 3505,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
@@ -16707,7 +16679,7 @@
       "unitId": "hsk6-u002",
       "band": 6,
       "index": 2,
-      "metWords": 3701,
+      "metWords": 3699,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
@@ -16850,7 +16822,7 @@
       "unitId": "hsk6-u003",
       "band": 6,
       "index": 3,
-      "metWords": 3772,
+      "metWords": 3770,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
@@ -17124,7 +17096,7 @@
       "unitId": "hsk6-u005",
       "band": 6,
       "index": 5,
-      "metWords": 3916,
+      "metWords": 3915,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
@@ -17414,7 +17386,7 @@
       "unitId": "hsk6-u007",
       "band": 6,
       "index": 7,
-      "metWords": 4058,
+      "metWords": 4057,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
@@ -17579,7 +17551,7 @@
       "unitId": "hsk6-u008",
       "band": 6,
       "index": 8,
-      "metWords": 4130,
+      "metWords": 4129,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
@@ -17722,7 +17694,7 @@
       "unitId": "hsk6-u009",
       "band": 6,
       "index": 9,
-      "metWords": 4202,
+      "metWords": 4199,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
@@ -17871,7 +17843,7 @@
       "unitId": "hsk6-u010",
       "band": 6,
       "index": 10,
-      "metWords": 4274,
+      "metWords": 4273,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
@@ -18159,7 +18131,7 @@
       "unitId": "hsk6-u012",
       "band": 6,
       "index": 12,
-      "metWords": 4415,
+      "metWords": 4414,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
@@ -18306,7 +18278,7 @@
       "unitId": "hsk6-u013",
       "band": 6,
       "index": 13,
-      "metWords": 4487,
+      "metWords": 4486,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
@@ -18441,7 +18413,7 @@
       "unitId": "hsk6-u014",
       "band": 6,
       "index": 14,
-      "metWords": 4559,
+      "metWords": 4556,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
@@ -18719,7 +18691,7 @@
       "unitId": "hsk6-u016",
       "band": 6,
       "index": 16,
-      "metWords": 4703,
+      "metWords": 4704,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
@@ -18866,7 +18838,7 @@
       "unitId": "hsk6-u017",
       "band": 6,
       "index": 17,
-      "metWords": 4774,
+      "metWords": 4776,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
@@ -19019,7 +18991,7 @@
       "unitId": "hsk6-u018",
       "band": 6,
       "index": 18,
-      "metWords": 4845,
+      "metWords": 4843,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
@@ -19311,7 +19283,7 @@
       "unitId": "hsk6-u020",
       "band": 6,
       "index": 20,
-      "metWords": 4989,
+      "metWords": 4990,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
@@ -19615,7 +19587,7 @@
       "unitId": "hsk6-u022",
       "band": 6,
       "index": 22,
-      "metWords": 5133,
+      "metWords": 5131,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
@@ -19754,7 +19726,7 @@
       "unitId": "hsk6-u023",
       "band": 6,
       "index": 23,
-      "metWords": 5205,
+      "metWords": 5204,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
