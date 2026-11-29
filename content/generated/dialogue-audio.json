@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T09:25:57.367Z",
+  "generatedAt": "2026-11-29T10:35:39.505Z",
   "provider": "azure",
   "talkers": {
     "zh-CN-XiaoxiaoNeural": {
@@ -900,45 +900,45 @@
     },
     "hsk1-u019#0": {
       "lang": "zh",
-      "text": "这是谁的书？",
-      "file": "/audio/dialogue/45156963128d5331dc434af4a6273f8b4adbee44.mp3",
-      "bytes": 11808,
+      "text": "先生，您好！老师正在上课吗？",
+      "file": "/audio/dialogue/ce3c5627c43f30f0939c75bad07779a3378e2415.mp3",
+      "bytes": 24912,
       "voice": "zh-CN-YunxiNeural",
       "talker": "yunxi",
       "speaker": "A"
     },
     "hsk1-u019#1": {
       "lang": "zh",
-      "text": "这是老师的书。",
-      "file": "/audio/dialogue/328655a47d5de78dddb989b18edf366248577059.mp3",
-      "bytes": 12672,
+      "text": "没有，老师不在。您请坐。",
+      "file": "/audio/dialogue/0da19908e02fa78d9e9981cae43c179211f59f78.mp3",
+      "bytes": 22608,
       "voice": "zh-CN-YunjianNeural",
       "talker": "yunjian",
       "speaker": "B"
     },
     "hsk1-u019#2": {
       "lang": "zh",
-      "text": "老师呢？",
-      "file": "/audio/dialogue/27d25fe4039c5ac203de75d581f8d9a7439e4dce.mp3",
-      "bytes": 10224,
+      "text": "学校有多少学生？",
+      "file": "/audio/dialogue/438d62168592b741af5a0bf185cd0b73a605a373.mp3",
+      "bytes": 14256,
       "voice": "zh-CN-YunxiNeural",
       "talker": "yunxi",
       "speaker": "A"
     },
     "hsk1-u019#3": {
       "lang": "zh",
-      "text": "老师上课了。",
-      "file": "/audio/dialogue/f0bfc1b56095a89d94d0a48e4fba5ec74d695028.mp3",
-      "bytes": 11952,
+      "text": "一半是女的，一些是男的，还有一些女士。",
+      "file": "/audio/dialogue/ddcfbc7d5266ccbae8732a864b1ea2f0155a065f.mp3",
+      "bytes": 28080,
       "voice": "zh-CN-YunjianNeural",
       "talker": "yunjian",
       "speaker": "B"
     },
     "hsk1-u019#4": {
       "lang": "zh",
-      "text": "我们去上课吧。",
-      "file": "/audio/dialogue/c2599d2531956784c24342e7dfb91300e16576b7.mp3",
-      "bytes": 12816,
+      "text": "我女儿今年十八岁，她也想上课。",
+      "file": "/audio/dialogue/df950d053d31fd8a8c08d12eedd5c8fcde694ba8.mp3",
+      "bytes": 21312,
       "voice": "zh-CN-YunxiNeural",
       "talker": "yunxi",
       "speaker": "A"
@@ -10449,9 +10449,9 @@
     },
     "hsk1-u019#5": {
       "lang": "zh",
-      "text": "好！",
-      "file": "/audio/dialogue/58808259f6e3d29267215d55aa8cf67545906988.mp3",
-      "bytes": 8064,
+      "text": "好，请给她一本书，不要钱。",
+      "file": "/audio/dialogue/f829a5c6a4a3e504d68b0aa118b08e3673fd59d3.mp3",
+      "bytes": 20592,
       "voice": "zh-CN-YunjianNeural",
       "talker": "yunjian",
       "speaker": "B"
