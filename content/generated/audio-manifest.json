@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T13:33:43.075Z",
+  "generatedAt": "2026-11-29T13:50:30.673Z",
   "provider": "azure",
   "entries": {
     "w00004": {
@@ -68313,6 +68313,3884 @@
       "text": "她是老师，教外语。我们的屋子不大，但是离学校很近。",
       "file": "/audio/zh/a876ee741c3d716a3de175b59062257da19dc840.mp3",
       "bytes": 37584,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w05468": {
+      "lang": "zh",
+      "text": "颁布",
+      "file": "/audio/zh/f45c55e6e71e08798f3277e130822823a834f1ef.mp3",
+      "bytes": 8640,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w05456": {
+      "lang": "zh",
+      "text": "百分比",
+      "file": "/audio/zh/99e92ec6e0b352306dbe30e598b191854b61d49c.mp3",
+      "bytes": 12384,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w05447": {
+      "lang": "zh",
+      "text": "坝",
+      "file": "/audio/zh/41d9db1e8c23819f62c08642099b39f8b981b614.mp3",
+      "bytes": 7488,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:不告诉他，他连安排以后的时间都没有。": {
+      "lang": "zh",
+      "text": "不告诉他，他连安排以后的时间都没有。",
+      "file": "/audio/zh/cd7ada77c0bfda3b7c7066d7c272b6d8e3ccc329.mp3",
+      "bytes": 24048,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w05515": {
+      "lang": "zh",
+      "text": "保鲜",
+      "file": "/audio/zh/ca3202cc9bb4cfc2bea9a2c8e8b3d2395f7ecc56.mp3",
+      "bytes": 8352,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w05521": {
+      "lang": "zh",
+      "text": "报案",
+      "file": "/audio/zh/9dfd39a3ee11f7994996248e65d7e081bd8475be.mp3",
+      "bytes": 7488,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w05464": {
+      "lang": "zh",
+      "text": "拜会",
+      "file": "/audio/zh/e2dec1b30c392e7d3804c5c34e20e3e8cde43ee0.mp3",
+      "bytes": 8640,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:保密不是安抚，不能代替病人知道的权利。": {
+      "lang": "zh",
+      "text": "保密不是安抚，不能代替病人知道的权利。",
+      "file": "/audio/zh/d831b253d0eb94304d7e4cf431f4f41b2d27e1a8.mp3",
+      "bytes": 27936,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w05504": {
+      "lang": "zh",
+      "text": "褒贬",
+      "file": "/audio/zh/8148484aadcf2af1fca3c62ed82f0730cd4ef0a2.mp3",
+      "bytes": 7920,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w05475": {
+      "lang": "zh",
+      "text": "版权",
+      "file": "/audio/zh/7823c5a56a13e2c5a3a291b7d3b5d6c521a40863.mp3",
+      "bytes": 8064,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w05567": {
+      "lang": "zh",
+      "text": "笨重",
+      "file": "/audio/zh/8ebb35e435bc65a1d8db91bf559a09113aab1a47.mp3",
+      "bytes": 8496,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:删掉可以。但你要书面说明，为什么不能见报。": {
+      "lang": "zh",
+      "text": "删掉可以。但你要书面说明，为什么不能见报。",
+      "file": "/audio/zh/1acde6d15ba9d9235fcb6c3c2476fcf2e1031ac0.mp3",
+      "bytes": 31968,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:先把证据交给法院，等调查清楚再发。": {
+      "lang": "zh",
+      "text": "先把证据交给法院，等调查清楚再发。",
+      "file": "/audio/zh/0bfe68ebf395eb96ec333e34a330b89bb20226de.mp3",
+      "bytes": 25920,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:因为那段话只有一个人肯作证，随时可以否认。": {
+      "lang": "zh",
+      "text": "因为那段话只有一个人肯作证，随时可以否认。",
+      "file": "/audio/zh/170f223ae667f86c65f434912b01d759c6f6cc8c.mp3",
+      "bytes": 29088,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:法院一查就是半年。我们先表态，再表决吧。": {
+      "lang": "zh",
+      "text": "法院一查就是半年。我们先表态，再表决吧。",
+      "file": "/audio/zh/07b726058b3c180cb780ddb4d7f30e8eeaccbf36.mp3",
+      "bytes": 31536,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w05670": {
+      "lang": "zh",
+      "text": "并列",
+      "file": "/audio/zh/28e75ee1ba9f9a6dd10d3978e8e13a7a0448399f.mp3",
+      "bytes": 8064,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w05578": {
+      "lang": "zh",
+      "text": "比比皆是",
+      "file": "/audio/zh/f91295c544927fe0a4cb3e7c2e43e65817194f03.mp3",
+      "bytes": 11232,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w05662": {
+      "lang": "zh",
+      "text": "冰天雪地",
+      "file": "/audio/zh/503ee944e53e1959d38b1648e64a313f99dd2606.mp3",
+      "bytes": 10512,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w05661": {
+      "lang": "zh",
+      "text": "冰山一角",
+      "file": "/audio/zh/01f9eb0d9a24d739c4cb5bff89b313aa97faa705.mp3",
+      "bytes": 10656,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w05672": {
+      "lang": "zh",
+      "text": "病历",
+      "file": "/audio/zh/6ea42283d8f13ef4938b39e14405797cc8d25289.mp3",
+      "bytes": 7632,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w05669": {
+      "lang": "zh",
+      "text": "并肩",
+      "file": "/audio/zh/0be83fe25c0765529eaafe3b0716c1ba95051007.mp3",
+      "bytes": 7920,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w05666": {
+      "lang": "zh",
+      "text": "并发症",
+      "file": "/audio/zh/dfd518a642d06dfe246a8f51c377ca5e296817cd.mp3",
+      "bytes": 8928,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w05665": {
+      "lang": "zh",
+      "text": "秉持",
+      "file": "/audio/zh/af81f070fe751212345ad977d262b7f977718d94.mp3",
+      "bytes": 8064,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w05765": {
+      "lang": "zh",
+      "text": "裁缝",
+      "file": "/audio/zh/4f250da24cc1d502f9842d9c186cf9a13b5413d4.mp3",
+      "bytes": 8784,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w05772": {
+      "lang": "zh",
+      "text": "参见",
+      "file": "/audio/zh/f3f83a3987de9a78e5124413accc7e8b53bd008d.mp3",
+      "bytes": 8928,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:法律只要求提前三十天通知，没要求先谈。": {
+      "lang": "zh",
+      "text": "法律只要求提前三十天通知，没要求先谈。",
+      "file": "/audio/zh/35fac12dcf4f6cd8bfb3aba08a67fa95c936011f.mp3",
+      "bytes": 28800,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w05900": {
+      "lang": "zh",
+      "text": "诚挚",
+      "file": "/audio/zh/fd62624f726a33b98a765d88a6d9ee71acd14a08.mp3",
+      "bytes": 9072,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w05733": {
+      "lang": "zh",
+      "text": "不像话",
+      "file": "/audio/zh/f1cd6ebfbd1fd5fbfd067ef33dc53e807cd76030.mp3",
+      "bytes": 11952,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:合法不等于公平。两百多人里，一半四十岁以上。": {
+      "lang": "zh",
+      "text": "合法不等于公平。两百多人里，一半四十岁以上。",
+      "file": "/audio/zh/bfe4b6dfb6dc1e107f103005b16167ff69d23f99.mp3",
+      "bytes": 34128,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:所以公司给了补助，每人多三个月工资。": {
+      "lang": "zh",
+      "text": "所以公司给了补助，每人多三个月工资。",
+      "file": "/audio/zh/b5ef88d1c3ecba4a26e9387198248f5054cf0020.mp3",
+      "bytes": 26784,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w05778": {
+      "lang": "zh",
+      "text": "残缺",
+      "file": "/audio/zh/4aeaae5098bd9d2d261811a920a2d9930133fafb.mp3",
+      "bytes": 8784,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:补助写进草案，再加优先招聘，这是我最大一步。": {
+      "lang": "zh",
+      "text": "补助写进草案，再加优先招聘，这是我最大一步。",
+      "file": "/audio/zh/d700a55a3b912d1d59b7a7a19be3f6df01f2298d.mp3",
+      "bytes": 32112,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w05688": {
+      "lang": "zh",
+      "text": "博大精深",
+      "file": "/audio/zh/282b96545641bd230fa6e22abd76db6a953a7808.mp3",
+      "bytes": 10656,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w05938": {
+      "lang": "zh",
+      "text": "充裕",
+      "file": "/audio/zh/68385ca054c9fcd22aa49ad623a77372ba17f200.mp3",
+      "bytes": 7632,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w05863": {
+      "lang": "zh",
+      "text": "潮水",
+      "file": "/audio/zh/ac2b614916e03c66b2e167dce782f5b2289c4643.mp3",
+      "bytes": 8496,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w05814": {
+      "lang": "zh",
+      "text": "插曲",
+      "file": "/audio/zh/e2946185e51a516e8bc49f0b70888492f8ee247e.mp3",
+      "bytes": 8352,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w05804": {
+      "lang": "zh",
+      "text": "草药",
+      "file": "/audio/zh/3978a7c62f421ecd7defbd099f1e9d6b947f0f3d.mp3",
+      "bytes": 8208,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w05801": {
+      "lang": "zh",
+      "text": "草丛",
+      "file": "/audio/zh/9d440a0ea2579bf816b0c7d9b2608a3ad81196a0.mp3",
+      "bytes": 8064,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w05770": {
+      "lang": "zh",
+      "text": "采摘",
+      "file": "/audio/zh/aa6c3d9021477ea2a7e0d5f6bdaf2cecaa01c8d3.mp3",
+      "bytes": 8208,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w05920": {
+      "lang": "zh",
+      "text": "迟疑",
+      "file": "/audio/zh/1e9b6af1782b058354c5d663e3e467826ffecad6.mp3",
+      "bytes": 8928,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w05824": {
+      "lang": "zh",
+      "text": "刹那",
+      "file": "/audio/zh/4fc793d451e1d5c80035e63b22908f5f1586dfba.mp3",
+      "bytes": 8928,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w05861": {
+      "lang": "zh",
+      "text": "嘲弄",
+      "file": "/audio/zh/277e5945aa7788c00fbac1c910c866d30f25f83e.mp3",
+      "bytes": 10800,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:观点相近很常见。他引用同一批数据。": {
+      "lang": "zh",
+      "text": "观点相近很常见。他引用同一批数据。",
+      "file": "/audio/zh/7c6520ef4b440e46715b33d3380d23006666087e.mp3",
+      "bytes": 27792,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:那为什么连标点都一样？我抽样比了十页。": {
+      "lang": "zh",
+      "text": "那为什么连标点都一样？我抽样比了十页。",
+      "file": "/audio/zh/440c8e59a5efa9d4370cf4275e4f15a0c2ff0bd4.mp3",
+      "bytes": 28224,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:抽样能说明问题，但不能裁定动机。": {
+      "lang": "zh",
+      "text": "抽样能说明问题，但不能裁定动机。",
+      "file": "/audio/zh/b809513722cdaad960408040282be680f9a0436b.mp3",
+      "bytes": 24048,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:他的陈述说参考了研究，但没写名字。": {
+      "lang": "zh",
+      "text": "他的陈述说参考了研究，但没写名字。",
+      "file": "/audio/zh/6d9168133c4d728f530c4c5214078172d7f70874.mp3",
+      "bytes": 26496,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w05919": {
+      "lang": "zh",
+      "text": "迟缓",
+      "file": "/audio/zh/e5a834046a3f4dc57722b4a380ef41409aa30d19.mp3",
+      "bytes": 8784,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:那就有问题。先要求杂志检查，别发群里。": {
+      "lang": "zh",
+      "text": "那就有问题。先要求杂志检查，别发群里。",
+      "file": "/audio/zh/781762d837a836595ae070e5f5488b3549f37fbf.mp3",
+      "bytes": 31968,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w05914": {
+      "lang": "zh",
+      "text": "痴心",
+      "file": "/audio/zh/b315585f8b0daecf3e394bb10bc6f1f6a357908c.mp3",
+      "bytes": 8208,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w09868": {
+      "lang": "zh",
+      "text": "相近",
+      "file": "/audio/zh/2d3024c775e382a3c80254e0dcf5f261833a81f4.mp3",
+      "bytes": 8208,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w05952": {
+      "lang": "zh",
+      "text": "抽查",
+      "file": "/audio/zh/3013490c3031495f75d99cbad9ad18d460bc014a.mp3",
+      "bytes": 8064,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w05955": {
+      "lang": "zh",
+      "text": "抽样",
+      "file": "/audio/zh/26150d7f1e3a89af79f4f55ed4ef86ae500727e3.mp3",
+      "bytes": 7920,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w05939": {
+      "lang": "zh",
+      "text": "憧憬",
+      "file": "/audio/zh/bfd9527cda340b3d35370af72e16f509fa5899b4.mp3",
+      "bytes": 8208,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w05940": {
+      "lang": "zh",
+      "text": "重重",
+      "file": "/audio/zh/98d83ea630cf0df68efd3c5117f9eff749b3a1d9.mp3",
+      "bytes": 8208,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w05935": {
+      "lang": "zh",
+      "text": "充斥",
+      "file": "/audio/zh/7912e103d22940d136db77095981a64c96e58ae4.mp3",
+      "bytes": 8208,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w06065": {
+      "lang": "zh",
+      "text": "次序",
+      "file": "/audio/zh/2713868a54515ca19efa3d7f5fd13ec6df595a68.mp3",
+      "bytes": 9216,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w06057": {
+      "lang": "zh",
+      "text": "慈祥",
+      "file": "/audio/zh/73920ef506caa4c1a095a753a563582777c07aa9.mp3",
+      "bytes": 11088,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w06058": {
+      "lang": "zh",
+      "text": "磁带",
+      "file": "/audio/zh/d4e9998a9a1e5dac8f81940673f88d18acd27778.mp3",
+      "bytes": 8784,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w06009": {
+      "lang": "zh",
+      "text": "触犯",
+      "file": "/audio/zh/303ca7b3610ee741975b7a4b81e011b911a6b2bf.mp3",
+      "bytes": 8784,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:三十万借给合作方周转，说好一个月还。": {
+      "lang": "zh",
+      "text": "三十万借给合作方周转，说好一个月还。",
+      "file": "/audio/zh/4dfb8b8ad39dd2f8af3d331c3955a78a3242691e.mp3",
+      "bytes": 26784,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:这不合规矩。丑闻一旦见报，钱就筹集不到。": {
+      "lang": "zh",
+      "text": "这不合规矩。丑闻一旦见报，钱就筹集不到。",
+      "file": "/audio/zh/28a71b959b6e35d60db22ad40bebf3443847e231.mp3",
+      "bytes": 32832,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我认错，也愿意接受处分。但钱追得回来。": {
+      "lang": "zh",
+      "text": "我认错，也愿意接受处分。但钱追得回来。",
+      "file": "/audio/zh/9baf5c9b02549bfe575a4dbaaf1662e6225fe537.mp3",
+      "bytes": 30384,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:处分不是目的。理事会能不能管住下一笔钱？": {
+      "lang": "zh",
+      "text": "处分不是目的。理事会能不能管住下一笔钱？",
+      "file": "/audio/zh/cdc0c30bcd7c5baaa6f38f75df98c2e64acccd25.mp3",
+      "bytes": 31536,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:那就设一条规矩：超过五万必须理事会同意。": {
+      "lang": "zh",
+      "text": "那就设一条规矩：超过五万必须理事会同意。",
+      "file": "/audio/zh/fb204a2c79f23fb6008cd971ad9c91dea50a6689.mp3",
+      "bytes": 29808,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w07935": {
+      "lang": "zh",
+      "text": "理事",
+      "file": "/audio/zh/f4e0401e3ff81df1785219d68221b55cf432d469.mp3",
+      "bytes": 8640,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w06095": {
+      "lang": "zh",
+      "text": "璀璨",
+      "file": "/audio/zh/b2f1f509eec3c5ad48f040448fa193d9ec023583.mp3",
+      "bytes": 8208,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w06071": {
+      "lang": "zh",
+      "text": "刺眼",
+      "file": "/audio/zh/f5ac552f642f07c3d69c98271146d8688d0f7be6.mp3",
+      "bytes": 8208,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w06060": {
+      "lang": "zh",
+      "text": "雌性",
+      "file": "/audio/zh/179c7659d54aa58db13cf5df248624986264ace5.mp3",
+      "bytes": 8208,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w06059": {
+      "lang": "zh",
+      "text": "磁铁",
+      "file": "/audio/zh/cd12d38334ced209cb4b7482df67f9546d55013b.mp3",
+      "bytes": 8352,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w06175": {
+      "lang": "zh",
+      "text": "担子",
+      "file": "/audio/zh/02128652c641468888b7f129eb0b1c60b30927f6.mp3",
+      "bytes": 8784,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w06165": {
+      "lang": "zh",
+      "text": "单薄",
+      "file": "/audio/zh/beef2935ed21891b495c3c3ed4ed648f656f247d.mp3",
+      "bytes": 10800,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w06249": {
+      "lang": "zh",
+      "text": "抵御",
+      "file": "/audio/zh/746fc1956bcb57c271c1b0da6624fc3b044907d9.mp3",
+      "bytes": 8496,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w06295": {
+      "lang": "zh",
+      "text": "雕刻",
+      "file": "/audio/zh/9bb70f21f8b17d099a2dff65d1a2ba1829541b52.mp3",
+      "bytes": 9072,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w06376": {
+      "lang": "zh",
+      "text": "断定",
+      "file": "/audio/zh/3e1b6f70a94635c88949762e0a5838fe15779b9f.mp3",
+      "bytes": 8640,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:测试报告我看了。你们把风险低估了至少一半。": {
+      "lang": "zh",
+      "text": "测试报告我看了。你们把风险低估了至少一半。",
+      "file": "/audio/zh/8c02e002055fa78b27b390a59113bfab6ab40f65.mp3",
+      "bytes": 31392,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:不是低估，是标准没写清楚。条件只给了一种。": {
+      "lang": "zh",
+      "text": "不是低估，是标准没写清楚。条件只给了一种。",
+      "file": "/audio/zh/5159139c6e2e0decc0d57589b7a7903f50b0fb16.mp3",
+      "bytes": 33408,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:那是临时搭建的，交付前会拆。检查的是主体。": {
+      "lang": "zh",
+      "text": "那是临时搭建的，交付前会拆。检查的是主体。",
+      "file": "/audio/zh/588906d907c37b0730b1b0b16968f2fd2b782f96.mp3",
+      "bytes": 35568,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:临时结构倒了，伤了两个人。当务之急是全查。": {
+      "lang": "zh",
+      "text": "临时结构倒了，伤了两个人。当务之急是全查。",
+      "file": "/audio/zh/bf4857a49f5c240a498d377447ed7dc35045907e.mp3",
+      "bytes": 32976,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:同意。今晚就成立小组，这次挫败由我承担。": {
+      "lang": "zh",
+      "text": "同意。今晚就成立小组，这次挫败由我承担。",
+      "file": "/audio/zh/cb486b882109e724ce298e00172fc8a770a8b457.mp3",
+      "bytes": 34704,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w06179": {
+      "lang": "zh",
+      "text": "淡水",
+      "file": "/audio/zh/b27b4eb8cfb799c5ae46a1108fcae333e2d065e6.mp3",
+      "bytes": 8928,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w06129": {
+      "lang": "zh",
+      "text": "大大咧咧",
+      "file": "/audio/zh/030ce55a3e448d21afe2445836cd6087cd765485.mp3",
+      "bytes": 10512,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w06235": {
+      "lang": "zh",
+      "text": "低落",
+      "file": "/audio/zh/4a958648da943438b4812d9fe055a0e8f4962d6f.mp3",
+      "bytes": 7776,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w06227": {
+      "lang": "zh",
+      "text": "登顶",
+      "file": "/audio/zh/96661770f07cae33f96a185ea5671ec182d46aba.mp3",
+      "bytes": 8064,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w06226": {
+      "lang": "zh",
+      "text": "登场",
+      "file": "/audio/zh/a6c55139945ff01b1ac726757ebb0d6cc928935b.mp3",
+      "bytes": 8064,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w06221": {
+      "lang": "zh",
+      "text": "得益",
+      "file": "/audio/zh/9874427d448391fd7b4d2a89df5dcbf7db83714e.mp3",
+      "bytes": 7920,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w06220": {
+      "lang": "zh",
+      "text": "得心应手",
+      "file": "/audio/zh/6d30dc95478477ac0b656db3af905d66da65ed7b.mp3",
+      "bytes": 10512,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w06518": {
+      "lang": "zh",
+      "text": "放肆",
+      "file": "/audio/zh/220ae2e2af9f65ef9a22dd53837f08d4c4de0ac0.mp3",
+      "bytes": 9216,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:这条独家今天就要递交，可来源只有一个电话。": {
+      "lang": "zh",
+      "text": "这条独家今天就要递交，可来源只有一个电话。",
+      "file": "/audio/zh/ef27e8b65906dc4ee5684d578cd4ef1e7ee8ad0a.mp3",
+      "bytes": 29520,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:三条独立信息源都指向同一家公司。": {
+      "lang": "zh",
+      "text": "三条独立信息源都指向同一家公司。",
+      "file": "/audio/zh/e15b76296e039852babbf59147d18858ec8e8295.mp3",
+      "bytes": 24768,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:那家公司的律师来电话了，说要告我们。": {
+      "lang": "zh",
+      "text": "那家公司的律师来电话了，说要告我们。",
+      "file": "/audio/zh/0af4fb2fcecd206e5fe211ac62e963c787b791a8.mp3",
+      "bytes": 24912,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:让他们告。我们写的是事实，底线不能退。": {
+      "lang": "zh",
+      "text": "让他们告。我们写的是事实，底线不能退。",
+      "file": "/audio/zh/6cc97513f8e6f7d68d594bc1b047b4db00af94c8.mp3",
+      "bytes": 30384,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:把这三个人约来，我要当面听各自说一遍。": {
+      "lang": "zh",
+      "text": "把这三个人约来，我要当面听各自说一遍。",
+      "file": "/audio/zh/2e9e53c790e664136527de3e824a13d617ff46a1.mp3",
+      "bytes": 27360,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w06312": {
+      "lang": "zh",
+      "text": "顶多",
+      "file": "/audio/zh/e7f4e1a46a24c15a11605570f718fd12c0d2cc19.mp3",
+      "bytes": 8352,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w06254": {
+      "lang": "zh",
+      "text": "底子",
+      "file": "/audio/zh/668ac5dcb857d30c9a5c826f78bc1190df412c1e.mp3",
+      "bytes": 8208,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w06368": {
+      "lang": "zh",
+      "text": "读物",
+      "file": "/audio/zh/46b2b0ca851853269e252b6f2f1e7c62826fe574.mp3",
+      "bytes": 7776,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w06360": {
+      "lang": "zh",
+      "text": "逗留",
+      "file": "/audio/zh/942b8b4ee3485966d9b8adf076b459545fe623e5.mp3",
+      "bytes": 7920,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w06317": {
+      "lang": "zh",
+      "text": "订阅",
+      "file": "/audio/zh/8c9dc5edc6ebb0a9403d8856bb535bc235c6fea2.mp3",
+      "bytes": 7920,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w06321": {
+      "lang": "zh",
+      "text": "定律",
+      "file": "/audio/zh/223f761c04e46235bc60eb6c2cd7332bc234c3d4.mp3",
+      "bytes": 7632,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w06494": {
+      "lang": "zh",
+      "text": "泛滥",
+      "file": "/audio/zh/94debb20a63d92ccd1df360f98670db084555caa.mp3",
+      "bytes": 8928,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w06512": {
+      "lang": "zh",
+      "text": "仿制",
+      "file": "/audio/zh/e0750d6473a88d801b858179d5a3fa32ac790b62.mp3",
+      "bytes": 10944,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w06584": {
+      "lang": "zh",
+      "text": "风采",
+      "file": "/audio/zh/36ccc75530fe50c924dc91c907644070d0a2742f.mp3",
+      "bytes": 9504,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w06537": {
+      "lang": "zh",
+      "text": "废除",
+      "file": "/audio/zh/93f7efefe1567e96e7d396667654b2a788f4d52f.mp3",
+      "bytes": 9360,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w06493": {
+      "lang": "zh",
+      "text": "饭碗",
+      "file": "/audio/zh/3c956fc10f2ac738a05532893953492c895225d2.mp3",
+      "bytes": 8784,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:那你拿出收款记录。没有，就等着上法庭。": {
+      "lang": "zh",
+      "text": "那你拿出收款记录。没有，就等着上法庭。",
+      "file": "/audio/zh/ad14060b5b8d3f6e07803d64d1dcc6c55ba25044.mp3",
+      "bytes": 30672,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:记录我有，但不想在这里给你看。": {
+      "lang": "zh",
+      "text": "记录我有，但不想在这里给你看。",
+      "file": "/audio/zh/1b6e89903f1bd4f8b780fc8ee93c7746797e949f.mp3",
+      "bytes": 20880,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:所以今天才来社区。记录交给工作人员。": {
+      "lang": "zh",
+      "text": "所以今天才来社区。记录交给工作人员。",
+      "file": "/audio/zh/17857ede1f63271a901ef2d91ff19bf411064dc7.mp3",
+      "bytes": 30672,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:公平。我会反省，但你也要在群里说清楚。": {
+      "lang": "zh",
+      "text": "公平。我会反省，但你也要在群里说清楚。",
+      "file": "/audio/zh/bed52d2d118230519e6ec4366a30412d76ca6050.mp3",
+      "bytes": 32832,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w06436": {
+      "lang": "zh",
+      "text": "发酵",
+      "file": "/audio/zh/36a88648e04bb5401a0e58fa2775b89189054564.mp3",
+      "bytes": 8496,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w06439": {
+      "lang": "zh",
+      "text": "发愣",
+      "file": "/audio/zh/0dacd4c7c26f2aa6f8540b27de952b8290f5dae0.mp3",
+      "bytes": 8352,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w06511": {
+      "lang": "zh",
+      "text": "仿真",
+      "file": "/audio/zh/95657bde7288d7c7d2c5cd3dc69688b91efc8883.mp3",
+      "bytes": 7920,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w06498": {
+      "lang": "zh",
+      "text": "方圆",
+      "file": "/audio/zh/3c526ea49d2948df0f2b546dce2480bf3cf26689.mp3",
+      "bytes": 8208,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w06515": {
+      "lang": "zh",
+      "text": "放宽",
+      "file": "/audio/zh/fed5fb91c64d06f624ac76b814ac44f9762fa2cd.mp3",
+      "bytes": 8208,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w06472": {
+      "lang": "zh",
+      "text": "繁衍",
+      "file": "/audio/zh/12fa419f0f1ec5716aa9241fd45f4a3a988e05e1.mp3",
+      "bytes": 8352,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w06473": {
+      "lang": "zh",
+      "text": "繁杂",
+      "file": "/audio/zh/27d914bdad7f2fad20cd9d3576150227f841ec4c.mp3",
+      "bytes": 8064,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w06653": {
+      "lang": "zh",
+      "text": "附带",
+      "file": "/audio/zh/59ab835e54e0bd90ca4156bf7904424ecc544eff.mp3",
+      "bytes": 8784,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我没说只算你一份。按月分担，比卖房更稳。": {
+      "lang": "zh",
+      "text": "我没说只算你一份。按月分担，比卖房更稳。",
+      "file": "/audio/zh/8c30693213d4a1e07dd22d1e3598be94769d4416.mp3",
+      "bytes": 32832,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:按月分担？你上个月出差三次，医院都是我在跑。": {
+      "lang": "zh",
+      "text": "按月分担？你上个月出差三次，医院都是我在跑。",
+      "file": "/audio/zh/c6646aad8b1a4c1d0fad919333c6fe950f60f4ab.mp3",
+      "bytes": 34560,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:请个护工，费用从房款出，份额按比例算。": {
+      "lang": "zh",
+      "text": "请个护工，费用从房款出，份额按比例算。",
+      "file": "/audio/zh/6f4d546d029c9ab7dd9fc73b561dbe2b619d1ad6.mp3",
+      "bytes": 28512,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:比例可以谈。但她一个人抚养我们长大。": {
+      "lang": "zh",
+      "text": "比例可以谈。但她一个人抚养我们长大。",
+      "file": "/audio/zh/ebacfe14157868b796b3a5530f85f2d24c8aaaff.mp3",
+      "bytes": 27360,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我同意。房子怎么分，护理不能停。": {
+      "lang": "zh",
+      "text": "我同意。房子怎么分，护理不能停。",
+      "file": "/audio/zh/22cb61deebd8c5ff9831b32a10d7487c88044045.mp3",
+      "bytes": 27072,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w06580": {
+      "lang": "zh",
+      "text": "丰盛",
+      "file": "/audio/zh/acc1ed1abeec49cc52976d7c6f098b975ce92f93.mp3",
+      "bytes": 8640,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w06654": {
+      "lang": "zh",
+      "text": "附和",
+      "file": "/audio/zh/418130fec6b37cd184a2c34d1661f25859a188aa.mp3",
+      "bytes": 8640,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w06651": {
+      "lang": "zh",
+      "text": "负重",
+      "file": "/audio/zh/41595fa33b32a6b51d8bb7892a63f3b414529cd2.mp3",
+      "bytes": 8064,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w06644": {
+      "lang": "zh",
+      "text": "俯视",
+      "file": "/audio/zh/5c2657e8f052b145db8d862a368d886942167d9c.mp3",
+      "bytes": 8352,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w06624": {
+      "lang": "zh",
+      "text": "肤浅",
+      "file": "/audio/zh/1b09712651edbd6d2ee4b12a12a565ab813fea68.mp3",
+      "bytes": 8352,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w06634": {
+      "lang": "zh",
+      "text": "浮动",
+      "file": "/audio/zh/84f9200d5d3dcd1ebf024c9bccdb5718c237de79.mp3",
+      "bytes": 8064,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w06683": {
+      "lang": "zh",
+      "text": "概况",
+      "file": "/audio/zh/f014e027bc36ffe331a704e9d131b342fa7bb6f1.mp3",
+      "bytes": 9072,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w06754": {
+      "lang": "zh",
+      "text": "根治",
+      "file": "/audio/zh/117dab345ec104f8cb97619f121683c3b483b61f.mp3",
+      "bytes": 10656,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w06913": {
+      "lang": "zh",
+      "text": "光泽",
+      "file": "/audio/zh/1137796fd5b0170f1e46da30181311605ad41c99.mp3",
+      "bytes": 8784,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w06886": {
+      "lang": "zh",
+      "text": "官僚",
+      "file": "/audio/zh/3775d4b6fd2dc8b8804a10753392850acca96d66.mp3",
+      "bytes": 8784,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:程序没问题，不等于居民知道。根源在哪里？": {
+      "lang": "zh",
+      "text": "程序没问题，不等于居民知道。根源在哪里？",
+      "file": "/audio/zh/97ca3c10357b43a4c91680a4453946c8b2da4c24.mp3",
+      "bytes": 31680,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:排放一直达标。停产一天的副作用，考虑过吗？": {
+      "lang": "zh",
+      "text": "排放一直达标。停产一天的副作用，考虑过吗？",
+      "file": "/audio/zh/dde80b2c136d9107adfbbbdaa36e6fb10542f455.mp3",
+      "bytes": 32832,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:公开可以，但标准不能变。企业怕政策干预。": {
+      "lang": "zh",
+      "text": "公开可以，但标准不能变。企业怕政策干预。",
+      "file": "/audio/zh/b6d05078a2dba21c7e06f43aa67156fbf6c1a39c.mp3",
+      "bytes": 32832,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:所以我们不停产，但排放数据每天公开一次。": {
+      "lang": "zh",
+      "text": "所以我们不停产，但排放数据每天公开一次。",
+      "file": "/audio/zh/247129535fd84138087bcc12c12daa8ee9721c5c.mp3",
+      "bytes": 30096,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w06746": {
+      "lang": "zh",
+      "text": "隔阂",
+      "file": "/audio/zh/b5916d63e4f67d8b111630a4588bd919f819b90e.mp3",
+      "bytes": 8208,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w06766": {
+      "lang": "zh",
+      "text": "工科",
+      "file": "/audio/zh/e8c38e226e0df7855070a81c014923838395a699.mp3",
+      "bytes": 8496,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w06921": {
+      "lang": "zh",
+      "text": "归于",
+      "file": "/audio/zh/e66e089a0d533df02d617979b115d50d0388f958.mp3",
+      "bytes": 7632,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w06798": {
+      "lang": "zh",
+      "text": "攻势",
+      "file": "/audio/zh/3696a55ab467fb19de61f7efc3012378e98f060c.mp3",
+      "bytes": 8352,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w06792": {
+      "lang": "zh",
+      "text": "功利",
+      "file": "/audio/zh/ee2a15ac187880cf8e459109bb2eb93a14fcdebc.mp3",
+      "bytes": 7632,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w06765": {
+      "lang": "zh",
+      "text": "工匠",
+      "file": "/audio/zh/976288474af7486abaa2318c768fc4977402d9a2.mp3",
+      "bytes": 7920,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w06898": {
+      "lang": "zh",
+      "text": "惯性",
+      "file": "/audio/zh/10739eefc545d6f82fcdebc00a5746d428cd4d61.mp3",
+      "bytes": 8928,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w06925": {
+      "lang": "zh",
+      "text": "闺女",
+      "file": "/audio/zh/69a9447960b028bdec269c4bcdaeb84eb62cbbad.mp3",
+      "bytes": 10368,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:这条比例是我们国内的共识，不针对你们。": {
+      "lang": "zh",
+      "text": "这条比例是我们国内的共识，不针对你们。",
+      "file": "/audio/zh/415d6a4287ddc70659148387436a8f3f9c7bff97.mp3",
+      "bytes": 26496,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我理解。但按惯例，这类条件不进主合同。": {
+      "lang": "zh",
+      "text": "我理解。但按惯例，这类条件不进主合同。",
+      "file": "/audio/zh/585ceb9987199830b77ed04ebcef673111dda627.mp3",
+      "bytes": 31680,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:单独写，就没有约束力。企业要看到明确数字。": {
+      "lang": "zh",
+      "text": "单独写，就没有约束力。企业要看到明确数字。",
+      "file": "/audio/zh/59e126d20fb2ca0608103f0adb66cef70bcaadee.mp3",
+      "bytes": 32544,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:数字可以给，但只作意向。请理解我们的顾虑。": {
+      "lang": "zh",
+      "text": "数字可以给，但只作意向。请理解我们的顾虑。",
+      "file": "/audio/zh/4b2975180b46bd072a6c9696b79defadd29e04f3.mp3",
+      "bytes": 32112,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:只作意向，我没法交代。比例降低，写进合同。": {
+      "lang": "zh",
+      "text": "只作意向，我没法交代。比例降低，写进合同。",
+      "file": "/audio/zh/b0cab4f3fa30736ef7a366ca2c170d2fb5d2ad7d.mp3",
+      "bytes": 34704,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w06882": {
+      "lang": "zh",
+      "text": "观摩",
+      "file": "/audio/zh/997d2db9aa2c81f70363cb65b135f1676c49e386.mp3",
+      "bytes": 8064,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w06914": {
+      "lang": "zh",
+      "text": "广义",
+      "file": "/audio/zh/651b280aceaf2be9674e6632c52c593eedd1b81e.mp3",
+      "bytes": 8352,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w07026": {
+      "lang": "zh",
+      "text": "何等",
+      "file": "/audio/zh/74ee29022cf35839cf9e2c4a1238776c6f438cad.mp3",
+      "bytes": 8064,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w06928": {
+      "lang": "zh",
+      "text": "诡计",
+      "file": "/audio/zh/29435990ce93d1b4d152691692a6908524a31d76.mp3",
+      "bytes": 8064,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w06876": {
+      "lang": "zh",
+      "text": "关切",
+      "file": "/audio/zh/79ec7bdec4d715aafd5d9f467050cde2549b6330.mp3",
+      "bytes": 8208,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w06864": {
+      "lang": "zh",
+      "text": "刮目相看",
+      "file": "/audio/zh/711b0d12a63dbd816634d53641ca75585b50d167.mp3",
+      "bytes": 10080,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w06838": {
+      "lang": "zh",
+      "text": "谷物",
+      "file": "/audio/zh/4e14d6b33d419d06e054c8c72c772a64f72e46da.mp3",
+      "bytes": 7488,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w07069": {
+      "lang": "zh",
+      "text": "弘扬",
+      "file": "/audio/zh/65f34a725f51a90b6bd803a863391270b177e1f1.mp3",
+      "bytes": 9072,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w06961": {
+      "lang": "zh",
+      "text": "过硬",
+      "file": "/audio/zh/55a099d9352d3029b1f27f561e9f0ffb14efff85.mp3",
+      "bytes": 10512,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:合约写得很清楚，退出要提前十二个月。": {
+      "lang": "zh",
+      "text": "合约写得很清楚，退出要提前十二个月。",
+      "file": "/audio/zh/6fc5bb0ba111bf233ca05bdeccd8d74cf9679d8e.mp3",
+      "bytes": 27072,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:违反合同我认。但继续投，亏损更大。": {
+      "lang": "zh",
+      "text": "违反合同我认。但继续投，亏损更大。",
+      "file": "/audio/zh/fbfb4f6617b71e3de57881aafff587bccb2357a6.mp3",
+      "bytes": 29088,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:市场可以争，账目先核实。把亏损数字对一对。": {
+      "lang": "zh",
+      "text": "市场可以争，账目先核实。把亏损数字对一对。",
+      "file": "/audio/zh/2123286505bf80be5a5dd02f1c5c484e06b536f7.mp3",
+      "bytes": 34416,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:核完账，如果确实过剩，我希望和解。": {
+      "lang": "zh",
+      "text": "核完账，如果确实过剩，我希望和解。",
+      "file": "/audio/zh/8015e1d29311d4846a2c8964ba83150fcaa74921.mp3",
+      "bytes": 26496,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w07159": {
+      "lang": "zh",
+      "text": "荒凉",
+      "file": "/audio/zh/8a5408b01112af4e4d881f247d3aa01ac493b7ac.mp3",
+      "bytes": 8496,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:和解可以，但先按合约赔。不是针对你。": {
+      "lang": "zh",
+      "text": "和解可以，但先按合约赔。不是针对你。",
+      "file": "/audio/zh/3211a287088bda4ff8be7fdef45918ee0c65b0f0.mp3",
+      "bytes": 31392,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w06950": {
+      "lang": "zh",
+      "text": "过奖",
+      "file": "/audio/zh/596d008c65adad72a7174b50498ec903f8936729.mp3",
+      "bytes": 8352,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w07071": {
+      "lang": "zh",
+      "text": "红利",
+      "file": "/audio/zh/2b79786a0b54c92c069d3b4daec1b81c2602274b.mp3",
+      "bytes": 7920,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w07066": {
+      "lang": "zh",
+      "text": "烘焙",
+      "file": "/audio/zh/38f0abbf5adf508eb4dba9f950b89c4dd3a114a7.mp3",
+      "bytes": 7776,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w07055": {
+      "lang": "zh",
+      "text": "黑名单",
+      "file": "/audio/zh/d1d93b1c8c246ab4d1377eaad3c772b8ab6c3a3c.mp3",
+      "bytes": 8928,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w07029": {
+      "lang": "zh",
+      "text": "何止",
+      "file": "/audio/zh/990ff6fea6714318dc893ca774ccccf4484978bf.mp3",
+      "bytes": 8352,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w07096": {
+      "lang": "zh",
+      "text": "呼声",
+      "file": "/audio/zh/b4c858e6b8fb8b0e2cc8195b6be032f1e3a6dfbb.mp3",
+      "bytes": 9072,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w07214": {
+      "lang": "zh",
+      "text": "豁",
+      "file": "/audio/zh/7c1b9842296820bb6389748977f73acca3365daa.mp3",
+      "bytes": 7776,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w07107": {
+      "lang": "zh",
+      "text": "湖泊",
+      "file": "/audio/zh/bdb20f824d9e6a8aad0ffbccb40af70f286b12f2.mp3",
+      "bytes": 11232,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w07177": {
+      "lang": "zh",
+      "text": "挥霍",
+      "file": "/audio/zh/460ee8f7fd941b6943d1d2c4c729d07dfed1b8af.mp3",
+      "bytes": 9216,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w07212": {
+      "lang": "zh",
+      "text": "混淆",
+      "file": "/audio/zh/699ad51744c01e6581662761fe356a6ed390dbc9.mp3",
+      "bytes": 9216,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我们没有回避。今天请您来，就是当面说明白。": {
+      "lang": "zh",
+      "text": "我们没有回避。今天请您来，就是当面说明白。",
+      "file": "/audio/zh/3e737b8b399390e90ac84a430f0eb07f1eef9916.mp3",
+      "bytes": 31392,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:那您说，两个病人的结果怎么混淆的？": {
+      "lang": "zh",
+      "text": "那您说，两个病人的结果怎么混淆的？",
+      "file": "/audio/zh/9a604b4af0290d3d093dc84c07ae342f00920bc9.mp3",
+      "bytes": 24624,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:同姓，床位很近，护士看错了。已经重新化验。": {
+      "lang": "zh",
+      "text": "同姓，床位很近，护士看错了。已经重新化验。",
+      "file": "/audio/zh/dd7b4dffe159568fb48871f29e7ce682ed4a6536.mp3",
+      "bytes": 34704,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:结果没问题，过程有问题。我要公开回应。": {
+      "lang": "zh",
+      "text": "结果没问题，过程有问题。我要公开回应。",
+      "file": "/audio/zh/6ce82fc9194d07c8000e7e0b9a6abcfad213c70b.mp3",
+      "bytes": 30816,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:公开可以，但别写护士的名字。": {
+      "lang": "zh",
+      "text": "公开可以，但别写护士的名字。",
+      "file": "/audio/zh/dd7aa85edc981b1194dccfe763543b1a4bc3c761.mp3",
+      "bytes": 21600,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w07196": {
+      "lang": "zh",
+      "text": "汇集",
+      "file": "/audio/zh/36ccf11efc179676b910b55497847666c00b069f.mp3",
+      "bytes": 8784,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w07142": {
+      "lang": "zh",
+      "text": "欢聚",
+      "file": "/audio/zh/bc0069d8755e5f910375f758b0faaeaf33f0b904.mp3",
+      "bytes": 8496,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w07303": {
+      "lang": "zh",
+      "text": "忌妒",
+      "file": "/audio/zh/714eb5086e80058a96dc25971c2d15ec76f3687c.mp3",
+      "bytes": 7920,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w07218": {
+      "lang": "zh",
+      "text": "火爆",
+      "file": "/audio/zh/46e5ce8f566c10f4b70efca0d51ddd4b68fe0e4e.mp3",
+      "bytes": 7920,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w07209": {
+      "lang": "zh",
+      "text": "荤",
+      "file": "/audio/zh/238ad42eb8e8790f18282de0aa507d930ebf9e0c.mp3",
+      "bytes": 6768,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w07205": {
+      "lang": "zh",
+      "text": "绘制",
+      "file": "/audio/zh/f687966690bc7b9e291545a3ba2a794e9d209225.mp3",
+      "bytes": 8208,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w07178": {
+      "lang": "zh",
+      "text": "挥舞",
+      "file": "/audio/zh/b7ccf36eb66d4b6cb75f54ffbc591def1bd51dae.mp3",
+      "bytes": 8208,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w07182": {
+      "lang": "zh",
+      "text": "回合",
+      "file": "/audio/zh/ce44f610f4a633bffa99e3c312ce6440f6358255.mp3",
+      "bytes": 8208,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w07297": {
+      "lang": "zh",
+      "text": "记性",
+      "file": "/audio/zh/8672e791dc62b2f8983e7acfcd49a6eea0abd663.mp3",
+      "bytes": 8928,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w07310": {
+      "lang": "zh",
+      "text": "继而",
+      "file": "/audio/zh/f4b5bd7d221a71dfbfd63bdc0f2bcaac0f8e4280.mp3",
+      "bytes": 8928,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:走廊可以，教室不行。孩子说的话很多是私下的。": {
+      "lang": "zh",
+      "text": "走廊可以，教室不行。孩子说的话很多是私下的。",
+      "file": "/audio/zh/24cd6ab8c1623c2c3fda1f26b808e2becb0db254.mp3",
+      "bytes": 35856,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:系统只录画面，不录声音。这是机密。": {
+      "lang": "zh",
+      "text": "系统只录画面，不录声音。这是机密。",
+      "file": "/audio/zh/6d49e1f856266fcadda45c9df724df3412058ede.mp3",
+      "bytes": 28944,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:问题不在谁能看，在能存多久。": {
+      "lang": "zh",
+      "text": "问题不在谁能看，在能存多久。",
+      "file": "/audio/zh/f605b33d167f0caf48168bcc677aea2681c44b40.mp3",
+      "bytes": 21456,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:这个质疑很尖锐，我接受。最多保存一年。": {
+      "lang": "zh",
+      "text": "这个质疑很尖锐，我接受。最多保存一年。",
+      "file": "/audio/zh/5c0f40758d28beefc1e9e0b6d08613a4c821bc76.mp3",
+      "bytes": 30384,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w07353": {
+      "lang": "zh",
+      "text": "坚韧",
+      "file": "/audio/zh/8ee3f0d23cb9d2f0b68861823870fedf0609618f.mp3",
+      "bytes": 8208,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w07359": {
+      "lang": "zh",
+      "text": "艰险",
+      "file": "/audio/zh/cae84ddee8bb9b9912d4648ca8166d31b2966738.mp3",
+      "bytes": 8640,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w07352": {
+      "lang": "zh",
+      "text": "坚果",
+      "file": "/audio/zh/c2d75c88359b46994217dc4a299cbc9bcc95c8ba.mp3",
+      "bytes": 8064,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w07331": {
+      "lang": "zh",
+      "text": "家世",
+      "file": "/audio/zh/98eef97e8276bc656ebd40468cb65f8f34cc6f75.mp3",
+      "bytes": 8352,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w07282": {
+      "lang": "zh",
+      "text": "急中生智",
+      "file": "/audio/zh/8cb0dbbfbe9ae1bce98fbf0ee90d0266603e211e.mp3",
+      "bytes": 10800,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w07260": {
+      "lang": "zh",
+      "text": "激增",
+      "file": "/audio/zh/ad755f7c5bdb76af9213b36a78af4d6168518c13.mp3",
+      "bytes": 7776,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w07246": {
+      "lang": "zh",
+      "text": "积攒",
+      "file": "/audio/zh/9904e5c28cfcb9bdf47c95a3db4face511f3db17.mp3",
+      "bytes": 7920,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w07395": {
+      "lang": "zh",
+      "text": "见效",
+      "file": "/audio/zh/be0c15fd0672882c31ded57d4af9443cb003f587.mp3",
+      "bytes": 9072,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w07463": {
+      "lang": "zh",
+      "text": "教条",
+      "file": "/audio/zh/5a802ce685c8cd22626328fa6ef0aa806460ba7d.mp3",
+      "bytes": 10944,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w07373": {
+      "lang": "zh",
+      "text": "检察",
+      "file": "/audio/zh/f6c7220cfffa3242f1db25041cc6d588a518558a.mp3",
+      "bytes": 8784,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:知道。但上个月那两起感染，你们只提了一句。": {
+      "lang": "zh",
+      "text": "知道。但上个月那两起感染，你们只提了一句。",
+      "file": "/audio/zh/6060c1a4136d4d3e97fa3103771e4208ec7e8552.mp3",
+      "bytes": 31968,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:内部通报不等于保密。你提前公开，影响调查。": {
+      "lang": "zh",
+      "text": "内部通报不等于保密。你提前公开，影响调查。",
+      "file": "/audio/zh/3eca1e2dc075f2f3514529f06b52a8342e265d41.mp3",
+      "bytes": 33408,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:调查了三个星期，病房还在满。我揭发。": {
+      "lang": "zh",
+      "text": "调查了三个星期，病房还在满。我揭发。",
+      "file": "/audio/zh/11404d0aff23fdf68ade8b7b80cf0a9dde3691b1.mp3",
+      "bytes": 29952,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我让你写检讨，是要你把时间线写清楚。": {
+      "lang": "zh",
+      "text": "我让你写检讨，是要你把时间线写清楚。",
+      "file": "/audio/zh/58c8e23b6e66f34af738fbc74a313a081efeaa66.mp3",
+      "bytes": 25776,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w07458": {
+      "lang": "zh",
+      "text": "叫好",
+      "file": "/audio/zh/65c1f046af43e2ac1f5587ff1bad2191261ccbbc.mp3",
+      "bytes": 8208,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w07474": {
+      "lang": "zh",
+      "text": "接济",
+      "file": "/audio/zh/3a766b23bbf3d618f839f2388d7729eb607d3b70.mp3",
+      "bytes": 8496,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w07596": {
+      "lang": "zh",
+      "text": "警示",
+      "file": "/audio/zh/b7f27f317fc1192fdc9eda09feb8d2cc15e2ba09.mp3",
+      "bytes": 8208,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w07592": {
+      "lang": "zh",
+      "text": "井底之蛙",
+      "file": "/audio/zh/68e77b8c099e15f3886286e3c62ac87a0c29940b.mp3",
+      "bytes": 10512,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w07489": {
+      "lang": "zh",
+      "text": "节制",
+      "file": "/audio/zh/8ecdb8c3969cc2e6416e787957dcc9143cd599b9.mp3",
+      "bytes": 8208,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w07498": {
+      "lang": "zh",
+      "text": "捷径",
+      "file": "/audio/zh/3f1569a566ae4583d9214c9f594fa832ab50da5d.mp3",
+      "bytes": 7920,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w07485": {
+      "lang": "zh",
+      "text": "街坊",
+      "file": "/audio/zh/407aa75f2ff6d54963482601f934648cedf28226.mp3",
+      "bytes": 7920,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w07614": {
+      "lang": "zh",
+      "text": "敬重",
+      "file": "/audio/zh/9929c1a3ef7cbf5366ad75180ff218ab5051dccc.mp3",
+      "bytes": 8784,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w07535": {
+      "lang": "zh",
+      "text": "紧缩",
+      "file": "/audio/zh/827201e3fdec63244838046512cec4dab59939c1.mp3",
+      "bytes": 10944,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我主张做重复实验。原结果没人验证过。": {
+      "lang": "zh",
+      "text": "我主张做重复实验。原结果没人验证过。",
+      "file": "/audio/zh/18bad769385b84d360d827a76ec7b4ccde4d9e59.mp3",
+      "bytes": 29808,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:下一步怎么界定？基础不够，下一步全建在沙子上。": {
+      "lang": "zh",
+      "text": "下一步怎么界定？基础不够，下一步全建在沙子上。",
+      "file": "/audio/zh/bd157d1d2e04c441d6b03338796f7008db4f7003.mp3",
+      "bytes": 33840,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我同意要警惕，但警惕不能变成停步。": {
+      "lang": "zh",
+      "text": "我同意要警惕，但警惕不能变成停步。",
+      "file": "/audio/zh/31f8b91ebc020e3865efb8469f362cfa21eb2907.mp3",
+      "bytes": 26208,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:局部验证也要钱。你把预算拆开，我们先做一部分。": {
+      "lang": "zh",
+      "text": "局部验证也要钱。你把预算拆开，我们先做一部分。",
+      "file": "/audio/zh/60e679a04cb4a83bdeef3968a7b3916f82b1b8f3.mp3",
+      "bytes": 33840,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w07636": {
+      "lang": "zh",
+      "text": "就医",
+      "file": "/audio/zh/8a2ec0c0b371ef3b8c05c062ed7f0af007f42a22.mp3",
+      "bytes": 8496,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w07536": {
+      "lang": "zh",
+      "text": "锦旗",
+      "file": "/audio/zh/9fb752039333d934a371ec38bed51e435ac53def.mp3",
+      "bytes": 8640,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w07643": {
+      "lang": "zh",
+      "text": "居高不下",
+      "file": "/audio/zh/85c97fcb6b41041b46586990373ef59459b9e71d.mp3",
+      "bytes": 9936,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w07642": {
+      "lang": "zh",
+      "text": "居安思危",
+      "file": "/audio/zh/1205f316689095e94d35ada1d83073c07fb8d00a.mp3",
+      "bytes": 9792,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w07635": {
+      "lang": "zh",
+      "text": "就绪",
+      "file": "/audio/zh/42f241624e3e2a0f13ef683d64459f82a9738076.mp3",
+      "bytes": 8208,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w07628": {
+      "lang": "zh",
+      "text": "救死扶伤",
+      "file": "/audio/zh/4dcc903b7c6a982af96a3391b782f6ef57029618.mp3",
+      "bytes": 10944,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w07631": {
+      "lang": "zh",
+      "text": "就此",
+      "file": "/audio/zh/cd7daf25122c13f06db693cee5a1998fbb0f19a9.mp3",
+      "bytes": 8352,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w07783": {
+      "lang": "zh",
+      "text": "空隙",
+      "file": "/audio/zh/8b11e51a56693ff55a1c1fb2d0d98456b5f56a1c.mp3",
+      "bytes": 9072,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w07738": {
+      "lang": "zh",
+      "text": "靠拢",
+      "file": "/audio/zh/017f090c898092661d9e954a3efec3a87f65c308.mp3",
+      "bytes": 10656,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w07712": {
+      "lang": "zh",
+      "text": "开拓",
+      "file": "/audio/zh/05d06118c10dd3f9ba05156043bbe1e947c66938.mp3",
+      "bytes": 9072,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我们只砍人工林，不碰天然林。文件写得很清楚。": {
+      "lang": "zh",
+      "text": "我们只砍人工林，不碰天然林。文件写得很清楚。",
+      "file": "/audio/zh/b406f93c40b59038b1c3b29624c8641586cbf908.mp3",
+      "bytes": 34848,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:人工林也要水。下游干了三个月，你们考量过吗？": {
+      "lang": "zh",
+      "text": "人工林也要水。下游干了三个月，你们考量过吗？",
+      "file": "/audio/zh/57f1507e2eaab0f9f1a644b6cace1d370be953fe.mp3",
+      "bytes": 33264,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:所以我们把砍伐量减了三成。这已是最大举措。": {
+      "lang": "zh",
+      "text": "所以我们把砍伐量减了三成。这已是最大举措。",
+      "file": "/audio/zh/ded12739494c0aa2af64cf661472d488e23e2056.mp3",
+      "bytes": 32688,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w07731": {
+      "lang": "zh",
+      "text": "抗衡",
+      "file": "/audio/zh/e2317e22d6d21624e45ef04256350b12d9948bd7.mp3",
+      "bytes": 8496,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w07771": {
+      "lang": "zh",
+      "text": "空间站",
+      "file": "/audio/zh/a8fbf5d7dd23f429021eda6fd31542926231dd52.mp3",
+      "bytes": 9072,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w07757": {
+      "lang": "zh",
+      "text": "刻画",
+      "file": "/audio/zh/f4f4f8f8bb9992897ca8deb97121d8e17798980a.mp3",
+      "bytes": 8208,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w07722": {
+      "lang": "zh",
+      "text": "看守",
+      "file": "/audio/zh/26cc11e56c1faa50c530097424c3b18b0b0d45db.mp3",
+      "bytes": 8208,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w07725": {
+      "lang": "zh",
+      "text": "坎坷",
+      "file": "/audio/zh/daa4f308b6fa0ae840e3bdfef2c38c2b6eba526e.mp3",
+      "bytes": 8208,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w07874": {
+      "lang": "zh",
+      "text": "来年",
+      "file": "/audio/zh/8ac34a1c66e9f77e01de4bbccb2f46908da9cc06.mp3",
+      "bytes": 9072,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w07854": {
+      "lang": "zh",
+      "text": "扩充",
+      "file": "/audio/zh/b79a6710ba25e4eb5a290165c85de04843254835.mp3",
+      "bytes": 10800,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w07847": {
+      "lang": "zh",
+      "text": "框架",
+      "file": "/audio/zh/b067e5fe1757caa36dc375fda9a8d8fc20fa7739.mp3",
+      "bytes": 8784,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w07924": {
+      "lang": "zh",
+      "text": "离奇",
+      "file": "/audio/zh/c878a74cda20ce8f24a2aa063194c6193c35d965.mp3",
+      "bytes": 9216,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:差的是奖金，公司年底才发。我写的是大概数。": {
+      "lang": "zh",
+      "text": "差的是奖金，公司年底才发。我写的是大概数。",
+      "file": "/audio/zh/c6b72130a3aadbd5c33d3014b35fc1704c3e4b49.mp3",
+      "bytes": 33264,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:写大概数就是夸大。这一栏要求精确到元。": {
+      "lang": "zh",
+      "text": "写大概数就是夸大。这一栏要求精确到元。",
+      "file": "/audio/zh/be76bb1b4bb4d2425c08542c39a55246fe9ccb91.mp3",
+      "bytes": 30960,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:精确到元，我可以补公司证明。请看整个框架。": {
+      "lang": "zh",
+      "text": "精确到元，我可以补公司证明。请看整个框架。",
+      "file": "/audio/zh/bd7bee1eb222cdd66ca9acc57082f868392bd34e.mp3",
+      "bytes": 31968,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我看了整个框架。这笔款项的来历要对得上。": {
+      "lang": "zh",
+      "text": "我看了整个框架。这笔款项的来历要对得上。",
+      "file": "/audio/zh/6e0464834220289043c2a8151ee706c51182d6ff.mp3",
+      "bytes": 31392,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:给我三天。我把奖金记录和税单一起交来。": {
+      "lang": "zh",
+      "text": "给我三天。我把奖金记录和税单一起交来。",
+      "file": "/audio/zh/cf5fe3b6708e932cdc2ee17b4ff62dd554af6d87.mp3",
+      "bytes": 30384,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w07860": {
+      "lang": "zh",
+      "text": "拉动",
+      "file": "/audio/zh/ab5542624e95c35bad04e397af5c24d4e6b31796.mp3",
+      "bytes": 8208,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w07907": {
+      "lang": "zh",
+      "text": "累赘",
+      "file": "/audio/zh/a97fb46ac2968f99f6b04596cc5be9fbd7cc38b8.mp3",
+      "bytes": 8208,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w07903": {
+      "lang": "zh",
+      "text": "乐此不疲",
+      "file": "/audio/zh/4d3589284915fc80d79dae421c76633611c3284a.mp3",
+      "bytes": 10512,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w07885": {
+      "lang": "zh",
+      "text": "狼吞虎咽",
+      "file": "/audio/zh/4cc6755597354610ed128ecd924fdede5fd1b922.mp3",
+      "bytes": 10512,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w07875": {
+      "lang": "zh",
+      "text": "来之不易",
+      "file": "/audio/zh/1cd9d9b569b1eb7c141c2ee52a4853566a02748a.mp3",
+      "bytes": 9936,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w07845": {
+      "lang": "zh",
+      "text": "矿产",
+      "file": "/audio/zh/751f84933902cb943c241da2688d202b2f823481.mp3",
+      "bytes": 8064,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w07980": {
+      "lang": "zh",
+      "text": "廉洁",
+      "file": "/audio/zh/56f49022b4937b1da649ced59e362b8ff448970b.mp3",
+      "bytes": 9072,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w07808": {
+      "lang": "zh",
+      "text": "窟窿",
+      "file": "/audio/zh/04dd5317f55895c99a640b71bba4cf585aaa046e.mp3",
+      "bytes": 10368,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:同一个流派，语言接近很正常。要看它想说什么。": {
+      "lang": "zh",
+      "text": "同一个流派，语言接近很正常。要看它想说什么。",
+      "file": "/audio/zh/151fcadbc87c5f97d179d384fbb8739a3781056d.mp3",
+      "bytes": 33264,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:它想说的是市场。尺寸统一，很适合挂在酒店。": {
+      "lang": "zh",
+      "text": "它想说的是市场。尺寸统一，很适合挂在酒店。",
+      "file": "/audio/zh/a329ef5e8313a664cc566fa604678b5d0a5d2ffc.mp3",
+      "bytes": 34416,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我们要生存。没有好卖的，实验展的钱从哪来？": {
+      "lang": "zh",
+      "text": "我们要生存。没有好卖的，实验展的钱从哪来？",
+      "file": "/audio/zh/ade85a296349d52638f26e79673e0f70cb6d8131.mp3",
+      "bytes": 32544,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我领会你的难处。但评论跟着卖画，批评就廉价。": {
+      "lang": "zh",
+      "text": "我领会你的难处。但评论跟着卖画，批评就廉价。",
+      "file": "/audio/zh/bbfdc857b282e17fb6c7de2b36587f2c6995dc37.mp3",
+      "bytes": 34128,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:那你就写：聪明但不动人。这比骂抄袭更有用。": {
+      "lang": "zh",
+      "text": "那你就写：聪明但不动人。这比骂抄袭更有用。",
+      "file": "/audio/zh/b19859a286c43d6779b333d1d1fae58c003782d8.mp3",
+      "bytes": 33264,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w07973": {
+      "lang": "zh",
+      "text": "莲子",
+      "file": "/audio/zh/025c18b12189d83589bd85b67cb67c49570046b7.mp3",
+      "bytes": 8784,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w08113": {
+      "lang": "zh",
+      "text": "裸体",
+      "file": "/audio/zh/7327e78ff5ccbb8160d376ab4d5efb16a1a6535a.mp3",
+      "bytes": 8208,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w08059": {
+      "lang": "zh",
+      "text": "流逝",
+      "file": "/audio/zh/0ab49d9f34be33f11d145449835b07860f7e6dd2.mp3",
+      "bytes": 8208,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w08057": {
+      "lang": "zh",
+      "text": "流派",
+      "file": "/audio/zh/f50132a8bf16cc008cdb3fa2e01fd75c82d374c7.mp3",
+      "bytes": 8064,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w08031": {
+      "lang": "zh",
+      "text": "聆听",
+      "file": "/audio/zh/96b6c5c14045af28ab7fb629c8ce606862598414.mp3",
+      "bytes": 7776,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w08034": {
+      "lang": "zh",
+      "text": "零碎",
+      "file": "/audio/zh/ff693a12e9e6a93bdea5bdd7b25d53391051bf52.mp3",
+      "bytes": 8064,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w08092": {
+      "lang": "zh",
+      "text": "缕",
+      "file": "/audio/zh/26a32287ece745a3587144e0d7e1a9593608d14a.mp3",
+      "bytes": 7200,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w08093": {
+      "lang": "zh",
+      "text": "绿地",
+      "file": "/audio/zh/0943532455f7949b5c9d12fd4e4a195bdabbf8c6.mp3",
+      "bytes": 8784,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w08116": {
+      "lang": "zh",
+      "text": "落成",
+      "file": "/audio/zh/5aa271cfdb9c97264d6ac32d023707f9c68737bf.mp3",
+      "bytes": 10800,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:不算。对照组本来就没有药，只免除了费用。": {
+      "lang": "zh",
+      "text": "不算。对照组本来就没有药，只免除了费用。",
+      "file": "/audio/zh/22272060562329439be5394b8728db8e7c3a6470.mp3",
+      "bytes": 31680,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:免除费用正是问题。穷人会为免费低估风险。": {
+      "lang": "zh",
+      "text": "免除费用正是问题。穷人会为免费低估风险。",
+      "file": "/audio/zh/cf4e7624fd982c5bbbb1d8c24573d24e20f18967.mp3",
+      "bytes": 32832,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:这个论证成立，但不足以否定试验。": {
+      "lang": "zh",
+      "text": "这个论证成立，但不足以否定试验。",
+      "file": "/audio/zh/d67f5fe0909e65bb0f552a3bdfa4f752641aaa4d.mp3",
+      "bytes": 23328,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:那就把门槛写高：只招有稳定收入的病人？": {
+      "lang": "zh",
+      "text": "那就把门槛写高：只招有稳定收入的病人？",
+      "file": "/audio/zh/9a51ac9a9b6caa2f047bfdbc19385f6caefa2a4e.mp3",
+      "bytes": 26928,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:这又成了新的门槛。伦理不是门，是一条线。": {
+      "lang": "zh",
+      "text": "这又成了新的门槛。伦理不是门，是一条线。",
+      "file": "/audio/zh/7d9d2b48829666b166ae6414fe689d6ca30d403f.mp3",
+      "bytes": 30672,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w08077": {
+      "lang": "zh",
+      "text": "炉子",
+      "file": "/audio/zh/2d8028c1b11b63deea5a02fd142c84c4e21ee54c.mp3",
+      "bytes": 8352,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w08115": {
+      "lang": "zh",
+      "text": "落差",
+      "file": "/audio/zh/78566abea4dabde74ee0ac22a31eb3a2c50944eb.mp3",
+      "bytes": 8208,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w08259": {
+      "lang": "zh",
+      "text": "磨炼",
+      "file": "/audio/zh/b9c6cc0bbefbc717830197c5559e569a78aa4a8b.mp3",
+      "bytes": 7776,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w08202": {
+      "lang": "zh",
+      "text": "密布",
+      "file": "/audio/zh/2b86a41a30572d23cd240928817f331e6ab0c970.mp3",
+      "bytes": 7776,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w08189": {
+      "lang": "zh",
+      "text": "梦寐以求",
+      "file": "/audio/zh/82b6909ec5191908a24ff658dc8f356f678910e8.mp3",
+      "bytes": 10080,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w08175": {
+      "lang": "zh",
+      "text": "闷热",
+      "file": "/audio/zh/99180161d97d3dd446d6f6ddee13b858499907a7.mp3",
+      "bytes": 7776,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w08171": {
+      "lang": "zh",
+      "text": "美誉",
+      "file": "/audio/zh/4120b85529c98bc0d41b9676dc8a7237c0d2e4aa.mp3",
+      "bytes": 7776,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w08268": {
+      "lang": "zh",
+      "text": "抹杀",
+      "file": "/audio/zh/ff55a58d9076469eca87df2460a93e2bb34cc4aa.mp3",
+      "bytes": 10656,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:不是清，是搬。新市场有灯有水电。": {
+      "lang": "zh",
+      "text": "不是清，是搬。新市场有灯有水电。",
+      "file": "/audio/zh/581e359a70d7987faf0505dcc59ab5211098ca2b.mp3",
+      "bytes": 28944,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:新市场离地铁两公里，客人不会来。搬去就失业。": {
+      "lang": "zh",
+      "text": "新市场离地铁两公里，客人不会来。搬去就失业。",
+      "file": "/audio/zh/b8f6723cd2e37f999f433f992b96e4a8ddea468e.mp3",
+      "bytes": 34848,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:城市要管理，路不能一直堵。这是民生问题。": {
+      "lang": "zh",
+      "text": "城市要管理，路不能一直堵。这是民生问题。",
+      "file": "/audio/zh/ae8675e57a58aaf1c059ac47b44b9e4b03ff8f70.mp3",
+      "bytes": 32256,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我们愿意配合，但要有一个过渡期。": {
+      "lang": "zh",
+      "text": "我们愿意配合，但要有一个过渡期。",
+      "file": "/audio/zh/4fc423a76cf5c553f590a56c8b15f7232bc976c1.mp3",
+      "bytes": 21888,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:过渡期可以谈。你们先拿方案，我们纳入会议。": {
+      "lang": "zh",
+      "text": "过渡期可以谈。你们先拿方案，我们纳入会议。",
+      "file": "/audio/zh/eb2c4fea66630f389735441f2b3b21f983eca4c9.mp3",
+      "bytes": 31392,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w08228": {
+      "lang": "zh",
+      "text": "蔑视",
+      "file": "/audio/zh/a209d639abcb5d63e2de922bbb90222ce4364930.mp3",
+      "bytes": 8640,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w08276": {
+      "lang": "zh",
+      "text": "漠然",
+      "file": "/audio/zh/70e0df78badb89ca0ef7ffdf0513b42b73483639.mp3",
+      "bytes": 8064,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w08479": {
+      "lang": "zh",
+      "text": "飘浮",
+      "file": "/audio/zh/9c236170f763da593b3ba9ec5ccb4fb364e65628.mp3",
+      "bytes": 8352,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w08344": {
+      "lang": "zh",
+      "text": "泥泞",
+      "file": "/audio/zh/b34713cb1abe0371d60303d13863a50b1f66ef89.mp3",
+      "bytes": 7776,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w08339": {
+      "lang": "zh",
+      "text": "内脏",
+      "file": "/audio/zh/a9e4dec3a284176b6e1ca4b09a5cc54c6fe4c7c0.mp3",
+      "bytes": 7920,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w08443": {
+      "lang": "zh",
+      "text": "蓬勃",
+      "file": "/audio/zh/b81a7d049e6382d9db4b6f58f5c6e7fa37303d80.mp3",
+      "bytes": 9072,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w08359": {
+      "lang": "zh",
+      "text": "年限",
+      "file": "/audio/zh/6cdfe328ea242cbddb33178392b4d46461ffcdd1.mp3",
+      "bytes": 10944,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w08420": {
+      "lang": "zh",
+      "text": "叛逆",
+      "file": "/audio/zh/7e72c64677ff2b6b6c3ac4e3e74615c2b38d28f1.mp3",
+      "bytes": 8640,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:视频里那个护工，已经连续上了十六个小时。": {
+      "lang": "zh",
+      "text": "视频里那个护工，已经连续上了十六个小时。",
+      "file": "/audio/zh/0a50d5cd4659aebd5781867176b1dd85215d8db3.mp3",
+      "bytes": 27216,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:这不改变她打人的事实。我们披露虐待。": {
+      "lang": "zh",
+      "text": "这不改变她打人的事实。我们披露虐待。",
+      "file": "/audio/zh/241f7bb15b3ebdfc660c6351c4e1fd901b5e4bfa.mp3",
+      "bytes": 28080,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:可镜头只拍了她一个。缺人是普遍问题。": {
+      "lang": "zh",
+      "text": "可镜头只拍了她一个。缺人是普遍问题。",
+      "file": "/audio/zh/c89023026542cba21265bda767cac828db58b6de.mp3",
+      "bytes": 29088,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:报可以，但标题不能写黑心养老院。这是偏见。": {
+      "lang": "zh",
+      "text": "报可以，但标题不能写黑心养老院。这是偏见。",
+      "file": "/audio/zh/5dfa4e00e3c3430d1b559be85c02fbdeb5e03ac5.mp3",
+      "bytes": 36288,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:标题可以改，事实不能删。你写你的顾虑。": {
+      "lang": "zh",
+      "text": "标题可以改，事实不能删。你写你的顾虑。",
+      "file": "/audio/zh/1dd01b1c2119973046011cccbd0b2f58130eead8.mp3",
+      "bytes": 30240,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w08447": {
+      "lang": "zh",
+      "text": "捧场",
+      "file": "/audio/zh/46008abb15f2d60c56d50d9d2de00a690ac91706.mp3",
+      "bytes": 8496,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w08385": {
+      "lang": "zh",
+      "text": "农历",
+      "file": "/audio/zh/b5f2e1e78458c9257e4e5ebcab20db3c5372647d.mp3",
+      "bytes": 8208,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w08484": {
+      "lang": "zh",
+      "text": "拼接",
+      "file": "/audio/zh/724c93991aadb162a572ad6a599869e470869298.mp3",
+      "bytes": 8064,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w08478": {
+      "lang": "zh",
+      "text": "漂流",
+      "file": "/audio/zh/3c7b449d39b8cbf705e1e19ae320b02a4342067d.mp3",
+      "bytes": 8208,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w08476": {
+      "lang": "zh",
+      "text": "漂泊",
+      "file": "/audio/zh/2e41bcebcb4a6179410d9adf7a6ad60562330ce4.mp3",
+      "bytes": 8064,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w08465": {
+      "lang": "zh",
+      "text": "偏爱",
+      "file": "/audio/zh/9924ff171af8bdea46c366584e1a6d281be2e88d.mp3",
+      "bytes": 7920,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w08469": {
+      "lang": "zh",
+      "text": "偏旁",
+      "file": "/audio/zh/103d8a116a89b9d5bc59521ffd9ab80d4cebd781.mp3",
+      "bytes": 8208,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w08530": {
+      "lang": "zh",
+      "text": "魄力",
+      "file": "/audio/zh/c734f037d682b5dacdcf9a6b740a35ecf9af7409.mp3",
+      "bytes": 8784,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w08512": {
+      "lang": "zh",
+      "text": "凭证",
+      "file": "/audio/zh/53862b6c8ff6e068065391d1a9250912cdf5fd38.mp3",
+      "bytes": 10800,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:签字那天，你们经理当面答应给我奖金。": {
+      "lang": "zh",
+      "text": "签字那天，你们经理当面答应给我奖金。",
+      "file": "/audio/zh/a469d862db0d4b49c02b3b843d1530c48e09ef1e.mp3",
+      "bytes": 24912,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:录音可以听，但要先确认没有剪过。": {
+      "lang": "zh",
+      "text": "录音可以听，但要先确认没有剪过。",
+      "file": "/audio/zh/cc9f7288773e115dfdb7b2de72beb6740e9353e9.mp3",
+      "bytes": 24624,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:可以。另外，请把这条承诺补签进合同。": {
+      "lang": "zh",
+      "text": "可以。另外，请把这条承诺补签进合同。",
+      "file": "/audio/zh/f2e2d1123e35634b973f802a6898115552e0ea6e.mp3",
+      "bytes": 31680,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w08588": {
+      "lang": "zh",
+      "text": "契机",
+      "file": "/audio/zh/c16570b2113e8b32245f59171f14257469366dd6.mp3",
+      "bytes": 8640,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w08604": {
+      "lang": "zh",
+      "text": "千钧一发",
+      "file": "/audio/zh/1a2dd4ca78d2992beea2621e3365e689c2e77a90.mp3",
+      "bytes": 10800,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w08605": {
+      "lang": "zh",
+      "text": "千姿百态",
+      "file": "/audio/zh/bc534451f54445ad3047587b1d4f3150061f2731.mp3",
+      "bytes": 10368,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w08620": {
+      "lang": "zh",
+      "text": "前程",
+      "file": "/audio/zh/a19d36d6674f750cf6ebe8a0c46e5b49289327ff.mp3",
+      "bytes": 8352,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w08594": {
+      "lang": "zh",
+      "text": "器重",
+      "file": "/audio/zh/d6377001a781bd16bdf6f73aa6753407c7c64c91.mp3",
+      "bytes": 7920,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w08564": {
+      "lang": "zh",
+      "text": "启用",
+      "file": "/audio/zh/f7d9bbb9f64228adf19e2e236fc5512a7461ea50.mp3",
+      "bytes": 7920,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w08717": {
+      "lang": "zh",
+      "text": "情怀",
+      "file": "/audio/zh/784b35721031b1d3603e775d0ca15e2d9ee34e6e.mp3",
+      "bytes": 9216,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w08869": {
+      "lang": "zh",
+      "text": "弱势",
+      "file": "/audio/zh/ca0563901ceb2b7e7297d8ebda882d0b8b9e8d43.mp3",
+      "bytes": 11232,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:那组数据是学生做的，名单里却没有他。": {
+      "lang": "zh",
+      "text": "那组数据是学生做的，名单里却没有他。",
+      "file": "/audio/zh/7caafca5a0baefb663dd1862c91cad789d201790.mp3",
+      "bytes": 26496,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:没有那组数据，你的思路站不住。这构成侵权。": {
+      "lang": "zh",
+      "text": "没有那组数据，你的思路站不住。这构成侵权。",
+      "file": "/audio/zh/a6efeb5a7dea474322476de8b11b1b36ae059f5f.mp3",
+      "bytes": 32544,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我承认处理得不好。但公开谴责会毁掉实验室。": {
+      "lang": "zh",
+      "text": "我承认处理得不好。但公开谴责会毁掉实验室。",
+      "file": "/audio/zh/675a35b3608ec24fb469469f19b4a0e15c869931.mp3",
+      "bytes": 34560,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:经费重要，规则更重要。先把他加进名单。": {
+      "lang": "zh",
+      "text": "经费重要，规则更重要。先把他加进名单。",
+      "file": "/audio/zh/e3719219ae02ccefbc0adcbf272a7205fafdd337.mp3",
+      "bytes": 32112,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:加名字可以。但我要权衡怎么改才不伤害别人。": {
+      "lang": "zh",
+      "text": "加名字可以。但我要权衡怎么改才不伤害别人。",
+      "file": "/audio/zh/0701c94ee58d6276fbeb46a48da023ce7691a9e6.mp3",
+      "bytes": 32112,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w08730": {
+      "lang": "zh",
+      "text": "庆贺",
+      "file": "/audio/zh/29b865ff555a9947b3764faf1e9a1d9ee9383827.mp3",
+      "bytes": 8640,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w08676": {
+      "lang": "zh",
+      "text": "锲而不舍",
+      "file": "/audio/zh/799e12042ccfe5afc9ea118c171373826a96d0b2.mp3",
+      "bytes": 10224,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w08883": {
+      "lang": "zh",
+      "text": "嗓音",
+      "file": "/audio/zh/8b3adae9addb87aa06dd1f45bde1787f8cd693eb.mp3",
+      "bytes": 8208,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w08762": {
+      "lang": "zh",
+      "text": "权限",
+      "file": "/audio/zh/46b1487f925f6f257a183504e2044da29cf506e8.mp3",
+      "bytes": 8352,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w08770": {
+      "lang": "zh",
+      "text": "诠释",
+      "file": "/audio/zh/5b0da23047806deacfac54469b3881fa2cfec3f7.mp3",
+      "bytes": 8352,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w08768": {
+      "lang": "zh",
+      "text": "全身心",
+      "file": "/audio/zh/9d6a0eadcb7099463f841be7a74483e8be6950cc.mp3",
+      "bytes": 9360,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w08746": {
+      "lang": "zh",
+      "text": "曲艺",
+      "file": "/audio/zh/070f661176c08340a194586b4dcc34e27f03beab.mp3",
+      "bytes": 8064,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w08812": {
+      "lang": "zh",
+      "text": "人文",
+      "file": "/audio/zh/b95b99f5e288b6ec2074559a19cf15a2bc821a58.mp3",
+      "bytes": 8928,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w08887": {
+      "lang": "zh",
+      "text": "扫除",
+      "file": "/audio/zh/1648c802fc2d6fb9c042836209c1f6cc41216dc5.mp3",
+      "bytes": 11232,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我在家照顾，已经两年了。我不同意送走。": {
+      "lang": "zh",
+      "text": "我在家照顾，已经两年了。我不同意送走。",
+      "file": "/audio/zh/719064d2c8ca335d06ffdcda5dd81b292da9678c.mp3",
+      "bytes": 29520,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:你一个人照顾，人手不够。上次他半夜出门。": {
+      "lang": "zh",
+      "text": "你一个人照顾，人手不够。上次他半夜出门。",
+      "file": "/audio/zh/0c15783855b8e87f1e14f8218bc89c892bd936c7.mp3",
+      "bytes": 30816,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:那是我的错。可养老院三个人管一层。": {
+      "lang": "zh",
+      "text": "那是我的错。可养老院三个人管一层。",
+      "file": "/audio/zh/ef3b7912e399aafd92e57f163758c69a2c7830ba.mp3",
+      "bytes": 26784,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:所以我们请一个全职护工，费用我出大头。": {
+      "lang": "zh",
+      "text": "所以我们请一个全职护工，费用我出大头。",
+      "file": "/audio/zh/8a6709be001ce472a2675359685010b3039550c3.mp3",
+      "bytes": 27072,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我让步。但赡养不是出钱，你每周回来两天。": {
+      "lang": "zh",
+      "text": "我让步。但赡养不是出钱，你每周回来两天。",
+      "file": "/audio/zh/99a808677a47e2c3a94e57101f6d4ff2528dfa6c.mp3",
+      "bytes": 32256,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w08859": {
+      "lang": "zh",
+      "text": "入场券",
+      "file": "/audio/zh/6585bf510d26e5ec50e08a5d8416e96ca5e68149.mp3",
+      "bytes": 9792,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w08829": {
+      "lang": "zh",
+      "text": "韧性",
+      "file": "/audio/zh/072ea444240ee13175e73b6f536a18a926ff0bd6.mp3",
+      "bytes": 8640,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w09051": {
+      "lang": "zh",
+      "text": "失事",
+      "file": "/audio/zh/8d48414eba3d3f29b83e7a00a5fbe7231a16fe12.mp3",
+      "bytes": 8640,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w08986": {
+      "lang": "zh",
+      "text": "深邃",
+      "file": "/audio/zh/6ca45a4a89f1ea3f92e8123abf97e94567b32088.mp3",
+      "bytes": 8640,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w08997": {
+      "lang": "zh",
+      "text": "审计",
+      "file": "/audio/zh/a9e8dab02220083278e323d51ffdb892925b0565.mp3",
+      "bytes": 8496,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w08901": {
+      "lang": "zh",
+      "text": "筛查",
+      "file": "/audio/zh/2d165618aaf02a9dd43879dd1b0366f3df44b7ac.mp3",
+      "bytes": 8640,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w08891": {
+      "lang": "zh",
+      "text": "扫帚",
+      "file": "/audio/zh/212966202b144a87baadd209d6de562474e7d843.mp3",
+      "bytes": 8064,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w08881": {
+      "lang": "zh",
+      "text": "散落",
+      "file": "/audio/zh/8a5abb18dce271984224bb14d1a91e0cffbf8784.mp3",
+      "bytes": 8064,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w08937": {
+      "lang": "zh",
+      "text": "上限",
+      "file": "/audio/zh/7261d06f224e8fcaddb9243fdde71929210eaa78.mp3",
+      "bytes": 9360,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w08978": {
+      "lang": "zh",
+      "text": "深奥",
+      "file": "/audio/zh/bfafe3ea395750f60ec2aabf84298082b7601fa1.mp3",
+      "bytes": 10800,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w09001": {
+      "lang": "zh",
+      "text": "审视",
+      "file": "/audio/zh/966a798c1f6953d99af3dabe09fbe60458c37cd3.mp3",
+      "bytes": 9648,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:施工是按图做的。图纸改过一次，没通知我们。": {
+      "lang": "zh",
+      "text": "施工是按图做的。图纸改过一次，没通知我们。",
+      "file": "/audio/zh/599efbf4c79fdc77ac7d820884977fc2af7ae583.mp3",
+      "bytes": 32976,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:改动经过审核。你们没按新版施工，这是失控。": {
+      "lang": "zh",
+      "text": "改动经过审核。你们没按新版施工，这是失控。",
+      "file": "/audio/zh/5bfe8d9a70c5a88d9fe9accc1df9840bc1cadc68.mp3",
+      "bytes": 33696,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:审核记录上只有设计院的章，这份文件不完整。": {
+      "lang": "zh",
+      "text": "审核记录上只有设计院的章，这份文件不完整。",
+      "file": "/audio/zh/20ff712b5181f86bd42269ef76dbb4893d461465.mp3",
+      "bytes": 30240,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:声明可以发，但要把变更未送达写进去。": {
+      "lang": "zh",
+      "text": "声明可以发，但要把变更未送达写进去。",
+      "file": "/audio/zh/05be5d97025467790f5ec970d701c0af85009901.mp3",
+      "bytes": 26496,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w09026": {
+      "lang": "zh",
+      "text": "牲畜",
+      "file": "/audio/zh/e62182eb4294354111fcfcb9e31fafff10ba98ff.mp3",
+      "bytes": 8928,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w09011": {
+      "lang": "zh",
+      "text": "生命线",
+      "file": "/audio/zh/08d2f093d3a7c7fc40221e3f46046cd3e2d08840.mp3",
+      "bytes": 10080,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w09052": {
+      "lang": "zh",
+      "text": "失态",
+      "file": "/audio/zh/3e9214d804d0000622aa691953543f16d7ae85ba.mp3",
+      "bytes": 8208,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w09046": {
+      "lang": "zh",
+      "text": "失礼",
+      "file": "/audio/zh/9f59d414922162fa4c92758f811b43d03fe09e7c.mp3",
+      "bytes": 8208,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w09092": {
+      "lang": "zh",
+      "text": "世间",
+      "file": "/audio/zh/a6515152ee7a2fa4bcbc6790dc154f0377af0b9b.mp3",
+      "bytes": 8208,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w09063": {
+      "lang": "zh",
+      "text": "湿地",
+      "file": "/audio/zh/d426007a45780712c62d2fbafad53a8d18b5386f.mp3",
+      "bytes": 8496,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w09042": {
+      "lang": "zh",
+      "text": "盛宴",
+      "file": "/audio/zh/6d2ccc9bbb5d59e1326854d4de511269018f4a69.mp3",
+      "bytes": 8352,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w09040": {
+      "lang": "zh",
+      "text": "盛夏",
+      "file": "/audio/zh/82df0979e6bc579b9458481fd90375199965ba37.mp3",
+      "bytes": 8352,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w09127": {
+      "lang": "zh",
+      "text": "收支",
+      "file": "/audio/zh/ad5ff5d3e4670eaff98fb1480cec5ee1f38a0d69.mp3",
+      "bytes": 9504,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w09173": {
+      "lang": "zh",
+      "text": "疏通",
+      "file": "/audio/zh/d793a5a73f20ff9da4ab0f7e484f8365e65aa8af.mp3",
+      "bytes": 9216,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:同一时段，两个城市的收视率差了四倍。": {
+      "lang": "zh",
+      "text": "同一时段，两个城市的收视率差了四倍。",
+      "file": "/audio/zh/d0a38d9073998d125b843ea3da5789d4d5866c12.mp3",
+      "bytes": 26064,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:样本不同，结果当然不同。方法经过授权。": {
+      "lang": "zh",
+      "text": "样本不同，结果当然不同。方法经过授权。",
+      "file": "/audio/zh/a7d276f0664225e45ea7774932d594bdaa5b31bf.mp3",
+      "bytes": 31824,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:样本只有八百户，却代表千万人。这说不通。": {
+      "lang": "zh",
+      "text": "样本只有八百户，却代表千万人。这说不通。",
+      "file": "/audio/zh/22e1eefc743cb86f20878535efe9c9d6e8c9e7a8.mp3",
+      "bytes": 32256,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我们按区域分层抽样，这是行业标准。": {
+      "lang": "zh",
+      "text": "我们按区域分层抽样，这是行业标准。",
+      "file": "/audio/zh/3aaeaabd959833f7cca66fce3ba47db71670dcba.mp3",
+      "bytes": 25344,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我查了。你们去年换过三次样本户。": {
+      "lang": "zh",
+      "text": "我查了。你们去年换过三次样本户。",
+      "file": "/audio/zh/bb005a6199ad30ef07670b9dbcd31d6e9ee8249c.mp3",
+      "bytes": 26496,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:换样本户是常规操作。把三年数据梳理一遍。": {
+      "lang": "zh",
+      "text": "换样本户是常规操作。把三年数据梳理一遍。",
+      "file": "/audio/zh/8b8d995d33a0ccd22ab0452b200384ec7abb106d.mp3",
+      "bytes": 32688,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w09064": {
+      "lang": "zh",
+      "text": "湿润",
+      "file": "/audio/zh/44818eff0c572a5f04e59ac059b1015bcf3fe8c7.mp3",
+      "bytes": 8496,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w09117": {
+      "lang": "zh",
+      "text": "收复",
+      "file": "/audio/zh/7a39d39fe368b49605cac5a47edc77f8e2bbcbbb.mp3",
+      "bytes": 8928,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w09274": {
+      "lang": "zh",
+      "text": "松懈",
+      "file": "/audio/zh/132aa269030eab5eba9e23a6e005cb5c9e05ffe0.mp3",
+      "bytes": 8352,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w09169": {
+      "lang": "zh",
+      "text": "舒展",
+      "file": "/audio/zh/f0a8cad48b36d2a3809baa078e895f49abe8bd40.mp3",
+      "bytes": 8352,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w09174": {
+      "lang": "zh",
+      "text": "疏远",
+      "file": "/audio/zh/c31e4d7aba48fecd2c4ee873bca9fce1aecf8be0.mp3",
+      "bytes": 8496,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w09180": {
+      "lang": "zh",
+      "text": "数一数二",
+      "file": "/audio/zh/7308d74adfc5f6d84ede4b2ea045d89ab2c1636b.mp3",
+      "bytes": 10224,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w09178": {
+      "lang": "zh",
+      "text": "属相",
+      "file": "/audio/zh/4b6699872977043cc262c3b62e1636ec1c04b070.mp3",
+      "bytes": 8496,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w09316": {
+      "lang": "zh",
+      "text": "缩影",
+      "file": "/audio/zh/564664f8476c7d7897b07e11c9c38ba29d4f2a92.mp3",
+      "bytes": 11376,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:删的是和事故无关的素材。完整数据已交警方。": {
+      "lang": "zh",
+      "text": "删的是和事故无关的素材。完整数据已交警方。",
+      "file": "/audio/zh/97e3893ac506ce5c310e1c0ac45c799f8b99d893.mp3",
+      "bytes": 34848,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:警方拿到的是删过的版本？我要看原始记录。": {
+      "lang": "zh",
+      "text": "警方拿到的是删过的版本？我要看原始记录。",
+      "file": "/audio/zh/21df2672c7e3b774126da3085fc8ad450c4fdbff.mp3",
+      "bytes": 31824,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:原始记录可以看，但不能复制。这是规定。": {
+      "lang": "zh",
+      "text": "原始记录可以看，但不能复制。这是规定。",
+      "file": "/audio/zh/697f06cadecdcd2eca152b1e97c918a95ea102ec.mp3",
+      "bytes": 30240,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:不能复制，我怎么请专家看？这是缩减证据。": {
+      "lang": "zh",
+      "text": "不能复制，我怎么请专家看？这是缩减证据。",
+      "file": "/audio/zh/d4964fc2a84013d362bac18654022dbab02d7aaa.mp3",
+      "bytes": 31536,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:你可以带专家来。真要索赔，走诉讼也可以。": {
+      "lang": "zh",
+      "text": "你可以带专家来。真要索赔，走诉讼也可以。",
+      "file": "/audio/zh/e1242137a21d2cffa7c5941799c11dbb93d9577e.mp3",
+      "bytes": 30816,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w09330": {
+      "lang": "zh",
+      "text": "太极",
+      "file": "/audio/zh/fa80a41238548148e740470216cd3b45f70d9d4d.mp3",
+      "bytes": 8784,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w09295": {
+      "lang": "zh",
+      "text": "素不相识",
+      "file": "/audio/zh/5c56edc828e7bb3103beaa9ca91ffc312198733b.mp3",
+      "bytes": 11232,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w09332": {
+      "lang": "zh",
+      "text": "态势",
+      "file": "/audio/zh/3867ba521c8f9fcb145bf61acfb82f58d734a421.mp3",
+      "bytes": 8496,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w09324": {
+      "lang": "zh",
+      "text": "琐碎",
+      "file": "/audio/zh/385f9f75fae0566ee4f9f6b0b7d087880385b933.mp3",
+      "bytes": 8352,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w09314": {
+      "lang": "zh",
+      "text": "缩减",
+      "file": "/audio/zh/8c836296d9cc131312df56e5f206d882ae375259.mp3",
+      "bytes": 8496,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w09293": {
+      "lang": "zh",
+      "text": "诉诸",
+      "file": "/audio/zh/72d5291b2438156d83d27bef0bb3bb752314407c.mp3",
+      "bytes": 8208,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w09290": {
+      "lang": "zh",
+      "text": "诉求",
+      "file": "/audio/zh/af32642769e714aecf415bb246b03944448abd7f.mp3",
+      "bytes": 8640,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w09437": {
+      "lang": "zh",
+      "text": "调和",
+      "file": "/audio/zh/09f6c782411bdc3c4a2509ed9659a5f93f696c01.mp3",
+      "bytes": 9072,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w09365": {
+      "lang": "zh",
+      "text": "滔滔不绝",
+      "file": "/audio/zh/c066dcc0357bdc170cad87cfc5f9878e2c3a3a7b.mp3",
+      "bytes": 13968,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w09380": {
+      "lang": "zh",
+      "text": "特制",
+      "file": "/audio/zh/07f4ad6937e82b01a761500d08dfcaa12016610e.mp3",
+      "bytes": 9072,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w09404": {
+      "lang": "zh",
+      "text": "剃",
+      "file": "/audio/zh/a4c7c625b8de768d95c7eb1544fcf33eb9db82d9.mp3",
+      "bytes": 7776,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w09469": {
+      "lang": "zh",
+      "text": "通缉",
+      "file": "/audio/zh/aeb950e26e38ae7ebd2ecacb05d8a43bbfb99fc7.mp3",
+      "bytes": 8928,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:那就对。这笔钱是共同预算，你们花了七成。": {
+      "lang": "zh",
+      "text": "那就对。这笔钱是共同预算，你们花了七成。",
+      "file": "/audio/zh/188cb5e9b0aa943eb27dcdeebbb06181eaabc7cb.mp3",
+      "bytes": 32256,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:花得多，是因为你们那部分临时加了三个。": {
+      "lang": "zh",
+      "text": "花得多，是因为你们那部分临时加了三个。",
+      "file": "/audio/zh/8459fc15366370937b5ba619836acec1ad3e5379.mp3",
+      "bytes": 27216,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:问过不等于同意。我说再商量，你们就付了。": {
+      "lang": "zh",
+      "text": "问过不等于同意。我说再商量，你们就付了。",
+      "file": "/audio/zh/073dbbe0fcd071086c61067d019ef720f7a97e2b.mp3",
+      "bytes": 30096,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我承认程序上急了。但钱都花在项目上。": {
+      "lang": "zh",
+      "text": "我承认程序上急了。但钱都花在项目上。",
+      "file": "/audio/zh/13cfd94e46ec746589fe74d28e30ac750abc9456.mp3",
+      "bytes": 32112,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我体谅你的难处。下季度超过五万要两人签。": {
+      "lang": "zh",
+      "text": "我体谅你的难处。下季度超过五万要两人签。",
+      "file": "/audio/zh/fc2c2a03d4c65cacea98ae445daf38ca4a88e420.mp3",
+      "bytes": 31392,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w09351": {
+      "lang": "zh",
+      "text": "叹气",
+      "file": "/audio/zh/b4603b5c390be2879298efe9f4f8cf52dea7917f.mp3",
+      "bytes": 8928,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w09462": {
+      "lang": "zh",
+      "text": "挺拔",
+      "file": "/audio/zh/b72407b72be0120b24701d9884e25a76ebf84f5f.mp3",
+      "bytes": 8208,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w09468": {
+      "lang": "zh",
+      "text": "通货膨胀",
+      "file": "/audio/zh/8d961e16fafcc764eb0c6161001bb6561487e8a7.mp3",
+      "bytes": 10368,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w09447": {
+      "lang": "zh",
+      "text": "眺望",
+      "file": "/audio/zh/960d175f44aa6c1587bcc9386d8c424fe341ea48.mp3",
+      "bytes": 7920,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w09426": {
+      "lang": "zh",
+      "text": "田园",
+      "file": "/audio/zh/1f94345638dfe35a1c73b0c9897f827db8f6f9ea.mp3",
+      "bytes": 8208,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w09423": {
+      "lang": "zh",
+      "text": "添加剂",
+      "file": "/audio/zh/c3f52c6e2a9ee2c9a1a52326ab3db2a7f3f34ba4.mp3",
+      "bytes": 9360,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w09491": {
+      "lang": "zh",
+      "text": "偷窥",
+      "file": "/audio/zh/bdbfddbeccd2aab98766a35732f76c6d2674136b.mp3",
+      "bytes": 8928,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w09541": {
+      "lang": "zh",
+      "text": "退却",
+      "file": "/audio/zh/84e9a541b82384f35087e2847f48b84caceaef48.mp3",
+      "bytes": 9072,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w09534": {
+      "lang": "zh",
+      "text": "推卸",
+      "file": "/audio/zh/93e6dbf737f01b609bf12ac123ff4760ef782ccb.mp3",
+      "bytes": 10800,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:工程停了，谁签字改的预算？别互相推卸。": {
+      "lang": "zh",
+      "text": "工程停了，谁签字改的预算？别互相推卸。",
+      "file": "/audio/zh/2f980bc2d63f2f1c9d1a3368f8433ef93056aac3.mp3",
+      "bytes": 30960,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:记录上没写超支由谁承担。施工方拖欠工资。": {
+      "lang": "zh",
+      "text": "记录上没写超支由谁承担。施工方拖欠工资。",
+      "file": "/audio/zh/09d0c851675f9005c265c201c9388675e37ae54c.mp3",
+      "bytes": 34128,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:工资的事，我们正在统筹。根源是你们加了两座桥。": {
+      "lang": "zh",
+      "text": "工资的事，我们正在统筹。根源是你们加了两座桥。",
+      "file": "/audio/zh/71b5d835f6091e1d55c2998d0473f55973083a42.mp3",
+      "bytes": 35856,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:加桥是市里的决定。预算不够，你们当时不提？": {
+      "lang": "zh",
+      "text": "加桥是市里的决定。预算不够，你们当时不提？",
+      "file": "/audio/zh/d2655fa4595fdb400f5a2b0742fd9b65c995c79e.mp3",
+      "bytes": 32400,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:提了，没被采纳。只有两个办法：追加或砍桥。": {
+      "lang": "zh",
+      "text": "提了，没被采纳。只有两个办法：追加或砍桥。",
+      "file": "/audio/zh/59a18f86c932c7dc67cab696d88d07d0933de09b.mp3",
+      "bytes": 34704,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w09607": {
+      "lang": "zh",
+      "text": "王朝",
+      "file": "/audio/zh/a25ddffb76acc753edd9c1f2566f2a891366c208.mp3",
+      "bytes": 8208,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w09585": {
+      "lang": "zh",
+      "text": "丸子",
+      "file": "/audio/zh/bf4fb8bde14f43371bc727770482c9240189fd96.mp3",
+      "bytes": 7920,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w09599": {
+      "lang": "zh",
+      "text": "晚霞",
+      "file": "/audio/zh/d455222d01d65ecfd88274fdb4fa673b8c9ad869.mp3",
+      "bytes": 8064,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w09582": {
+      "lang": "zh",
+      "text": "外在",
+      "file": "/audio/zh/cb447ccddedf9a4c6a6eeb7ffff52bba678c9d49.mp3",
+      "bytes": 7920,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w09545": {
+      "lang": "zh",
+      "text": "吞吞吐吐",
+      "file": "/audio/zh/ca9884e19b415696a3f2f2e91b4f87472664089e.mp3",
+      "bytes": 10512,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w09630": {
+      "lang": "zh",
+      "text": "微观",
+      "file": "/audio/zh/106fad97fce189660d85dde6735d8349f76ea0fb.mp3",
+      "bytes": 8784,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w09625": {
+      "lang": "zh",
+      "text": "威望",
+      "file": "/audio/zh/db08486dc2685dcdf3dbef663943f735507d6b5f.mp3",
+      "bytes": 10512,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:你们的排放数据和第三方报告不吻合。": {
+      "lang": "zh",
+      "text": "你们的排放数据和第三方报告不吻合。",
+      "file": "/audio/zh/7c26ba14a611b03d179de5e0c7339a425bc932e2.mp3",
+      "bytes": 24912,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:第三方用的是去年的数据，早就更新了。": {
+      "lang": "zh",
+      "text": "第三方用的是去年的数据，早就更新了。",
+      "file": "/audio/zh/d84f62c4dc9a916c536b52cd32c90a79ea4728f1.mp3",
+      "bytes": 25200,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:更新了，为什么还写零排放？这在法律上站不住。": {
+      "lang": "zh",
+      "text": "更新了，为什么还写零排放？这在法律上站不住。",
+      "file": "/audio/zh/bc474a177488d565c0725754dbabcef0330212f8.mp3",
+      "bytes": 33840,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我们买的是排放额度。按规则，买了就可以说中和。": {
+      "lang": "zh",
+      "text": "我们买的是排放额度。按规则，买了就可以说中和。",
+      "file": "/audio/zh/8edd480a25ea51b33813fa0c6800b98b77e836ab.mp3",
+      "bytes": 36720,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:如果你要告，我们奉陪。但消费者维权未必赢。": {
+      "lang": "zh",
+      "text": "如果你要告，我们奉陪。但消费者维权未必赢。",
+      "file": "/audio/zh/c8e33d87817f3e086c3d0f6c297082f87b3c43a4.mp3",
+      "bytes": 33408,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w09674": {
+      "lang": "zh",
+      "text": "瘟疫",
+      "file": "/audio/zh/c9d25c3ed6275581ba956c19fcf6c803ab4df76c.mp3",
+      "bytes": 8208,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w09669": {
+      "lang": "zh",
+      "text": "温度计",
+      "file": "/audio/zh/84b62ed69f1955b73db6b74b9d658625936724ac.mp3",
+      "bytes": 9504,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w09881": {
+      "lang": "zh",
+      "text": "享用",
+      "file": "/audio/zh/e6af3ef91f51b42d31282780b1dad51f8d1f6414.mp3",
+      "bytes": 8208,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w09700": {
+      "lang": "zh",
+      "text": "屋檐",
+      "file": "/audio/zh/ba6bfc2b267aef771d4a040303699eba8478bf9a.mp3",
+      "bytes": 7920,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w09753": {
+      "lang": "zh",
+      "text": "物力",
+      "file": "/audio/zh/09ea5faafa0440b2320f836eaacd4a61d48e1690.mp3",
+      "bytes": 7632,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w09716": {
+      "lang": "zh",
+      "text": "无价之宝",
+      "file": "/audio/zh/664c217ce6f4b47558ac6c7ea4e6adb0e00e13f1.mp3",
+      "bytes": 10224,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w09871": {
+      "lang": "zh",
+      "text": "相通",
+      "file": "/audio/zh/bdff94c28bcafea89f34d7e1eed5834231a1c6e2.mp3",
+      "bytes": 9216,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w09765": {
+      "lang": "zh",
+      "text": "吸纳",
+      "file": "/audio/zh/f6e5e196af6e745ab2cd331bf610c077d9173a32.mp3",
+      "bytes": 10944,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:你把千分之一的概率放头条，读者只会记住害怕。": {
+      "lang": "zh",
+      "text": "你把千分之一的概率放头条，读者只会记住害怕。",
+      "file": "/audio/zh/7032802188d9639ec3e5c36a5d2b69ab30ec65b7.mp3",
+      "bytes": 30672,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:千分之一落到一个人身上就是全部。他有权知道。": {
+      "lang": "zh",
+      "text": "千分之一落到一个人身上就是全部。他有权知道。",
+      "file": "/audio/zh/56180af425b4008f0fc31c885f1dd035cbd42ae3.mp3",
+      "bytes": 33552,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:知情不等于恐吓。报道里没提这个副作用可以治。": {
+      "lang": "zh",
+      "text": "知情不等于恐吓。报道里没提这个副作用可以治。",
+      "file": "/audio/zh/0a31dfc59806cfd040857b95b3be7a3f99cd762b.mp3",
+      "bytes": 32832,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我写了，被编辑删了。他说版面不够，要牺牲。": {
+      "lang": "zh",
+      "text": "我写了，被编辑删了。他说版面不够，要牺牲。",
+      "file": "/audio/zh/79c60477ad581c5714f18553ec9e5685f25f5537.mp3",
+      "bytes": 33696,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我承认处理得不好。但提醒风险不是狭隘。": {
+      "lang": "zh",
+      "text": "我承认处理得不好。但提醒风险不是狭隘。",
+      "file": "/audio/zh/db6e74e0c4f171744355fb0dd356ca2769e25669.mp3",
+      "bytes": 30096,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w09830": {
+      "lang": "zh",
+      "text": "先天",
+      "file": "/audio/zh/bd02d746f8517ad46ee20bab69c0b7e91bda7827.mp3",
+      "bytes": 8928,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w09875": {
+      "lang": "zh",
+      "text": "香油",
+      "file": "/audio/zh/40ff7ba18383c6ee291e1130526400d0c457d4f1.mp3",
+      "bytes": 8784,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w09889": {
+      "lang": "zh",
+      "text": "相貌",
+      "file": "/audio/zh/2fc36b1c32ca38beee88ab465152770143889fe1.mp3",
+      "bytes": 8064,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w09838": {
+      "lang": "zh",
+      "text": "闲置",
+      "file": "/audio/zh/0ff312b804e8de18ff1f3fd997519bfdfa96087f.mp3",
+      "bytes": 8640,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w09849": {
+      "lang": "zh",
+      "text": "显性",
+      "file": "/audio/zh/81423cf0b3457e09637f688af0a5f2a9c8e062be.mp3",
+      "bytes": 8352,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w09851": {
+      "lang": "zh",
+      "text": "鲜为人知",
+      "file": "/audio/zh/4d491d657256fdba0a2c1e187c117c9800e34703.mp3",
+      "bytes": 10512,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w09847": {
+      "lang": "zh",
+      "text": "显微镜",
+      "file": "/audio/zh/d1b0e8b119554f8ed631b521e99cd555a83036c2.mp3",
+      "bytes": 9504,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w09980": {
+      "lang": "zh",
+      "text": "猩猩",
+      "file": "/audio/zh/bd9574101ab08682ad3ee4b847c613d9098aafef.mp3",
+      "bytes": 9072,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w10162": {
+      "lang": "zh",
+      "text": "燕子",
+      "file": "/audio/zh/927fdad3a33552d6ee9c12b79beecac61cd9c9ea.mp3",
+      "bytes": 10512,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:结果还没公布，名字已经上了网，谁泄露的？": {
+      "lang": "zh",
+      "text": "结果还没公布，名字已经上了网，谁泄露的？",
+      "file": "/audio/zh/276f4a9cd454417a54ee58490ca4bbbec4ff69b0.mp3",
+      "bytes": 28368,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:协会正在查。但他两次拒绝取样，你要解释。": {
+      "lang": "zh",
+      "text": "协会正在查。但他两次拒绝取样，你要解释。",
+      "file": "/audio/zh/6c4c915d775abe8c8aad36a2741ad309b4ddb76f.mp3",
+      "bytes": 32544,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:他那天发烧，吃了药。队医写了说明。": {
+      "lang": "zh",
+      "text": "他那天发烧，吃了药。队医写了说明。",
+      "file": "/audio/zh/fbdbf3214accc97a2819c963df63638fb68da8ff.mp3",
+      "bytes": 28512,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:说明收到，但程序不能跳过。拒绝取样可以停赛。": {
+      "lang": "zh",
+      "text": "说明收到，但程序不能跳过。拒绝取样可以停赛。",
+      "file": "/audio/zh/39d8aeffbb363865354e594bbff961d34bf133a2.mp3",
+      "bytes": 36000,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:停赛可以，但要先协商。他的信誉已经毁了。": {
+      "lang": "zh",
+      "text": "停赛可以，但要先协商。他的信誉已经毁了。",
+      "file": "/audio/zh/850adc805ceb1c48887a0a1107ac362eb86ecc99.mp3",
+      "bytes": 31824,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:泄露的事我们认。但兴奋剂问题不能放过。": {
+      "lang": "zh",
+      "text": "泄露的事我们认。但兴奋剂问题不能放过。",
+      "file": "/audio/zh/7ec149c28f012ce24a980aec62ca267030491b3f.mp3",
+      "bytes": 29664,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w10016": {
+      "lang": "zh",
+      "text": "休想",
+      "file": "/audio/zh/08a8378491e5c02d9d125da004b5cb1531dc64a0.mp3",
+      "bytes": 8640,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w10024": {
+      "lang": "zh",
+      "text": "秀丽",
+      "file": "/audio/zh/de4c1a1ab3d846ecfed59384f3fc0b23f9624f09.mp3",
+      "bytes": 8640,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w10030": {
+      "lang": "zh",
+      "text": "嗅",
+      "file": "/audio/zh/15beb3e8b3a153ba9a270cfda8b3f57ced843236.mp3",
+      "bytes": 7344,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w09978": {
+      "lang": "zh",
+      "text": "星系",
+      "file": "/audio/zh/ca94de5c48524234bf80cb7572c524c6e2fb29bd.mp3",
+      "bytes": 8352,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w09974": {
+      "lang": "zh",
+      "text": "兴盛",
+      "file": "/audio/zh/0af9045904bbe0e985bce6e01c69f5b382224e43.mp3",
+      "bytes": 8352,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w09977": {
+      "lang": "zh",
+      "text": "星球",
+      "file": "/audio/zh/582415e0279985f661036bbd3f1412968a0fb2eb.mp3",
+      "bytes": 8496,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w10048": {
+      "lang": "zh",
+      "text": "序幕",
+      "file": "/audio/zh/7334f0cac70216a2d8fca9d86b664e682b6222e6.mp3",
+      "bytes": 9072,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w10110": {
+      "lang": "zh",
+      "text": "压榨",
+      "file": "/audio/zh/e1cc3d8a7958c9a619fe3005849af74497815b81.mp3",
+      "bytes": 10656,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:没写理由，是怕更麻烦。他宣扬的说法你听过吗？": {
+      "lang": "zh",
+      "text": "没写理由，是怕更麻烦。他宣扬的说法你听过吗？",
+      "file": "/audio/zh/b19983f3fb5d55e4c2c54609c41cb78c8c7056ef.mp3",
+      "bytes": 34416,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:可他言论一出去，学校会成他的舞台。": {
+      "lang": "zh",
+      "text": "可他言论一出去，学校会成他的舞台。",
+      "file": "/audio/zh/4db42e14a9077bf34d23378440fda04703bd4b95.mp3",
+      "bytes": 25776,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:舞台不是学校给的，是听众给的。": {
+      "lang": "zh",
+      "text": "舞台不是学校给的，是听众给的。",
+      "file": "/audio/zh/3b55cf43d00a0ffede2f94fff4feebef0d028f0b.mp3",
+      "bytes": 22176,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:那就投票。学生和教师各一半，票数悬殊也没关系。": {
+      "lang": "zh",
+      "text": "那就投票。学生和教师各一半，票数悬殊也没关系。",
+      "file": "/audio/zh/01925cac464743137b327259ac0fc8874c363ff1.mp3",
+      "bytes": 36576,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w10119": {
+      "lang": "zh",
+      "text": "烟囱",
+      "file": "/audio/zh/54564a4048d034bf5e2e18cf0657ea8a7417509f.mp3",
+      "bytes": 8496,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w10171": {
+      "lang": "zh",
+      "text": "养生",
+      "file": "/audio/zh/5a8ed3697cc388ccc9022f7eea56665c9c5ece63.mp3",
+      "bytes": 8640,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w10172": {
+      "lang": "zh",
+      "text": "养育",
+      "file": "/audio/zh/12cec3692884fa05b04e068999aaa4dacf371a44.mp3",
+      "bytes": 7920,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w10169": {
+      "lang": "zh",
+      "text": "仰望",
+      "file": "/audio/zh/dc2d2d0b8609d6f5226e8bc52b946d0515526720.mp3",
+      "bytes": 7776,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w10165": {
+      "lang": "zh",
+      "text": "阳历",
+      "file": "/audio/zh/0c8c8cb9afac6ecabc4d1877b6b584504a90fb52.mp3",
+      "bytes": 7920,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w10148": {
+      "lang": "zh",
+      "text": "演化",
+      "file": "/audio/zh/c76f7357bfe6a51b7d619f8001e1926fd9aedd17.mp3",
+      "bytes": 8064,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w10138": {
+      "lang": "zh",
+      "text": "掩耳盗铃",
+      "file": "/audio/zh/382c705b260d243ad5d320dc5eb5cccfd4c67604.mp3",
+      "bytes": 10368,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w10210": {
+      "lang": "zh",
+      "text": "一概",
+      "file": "/audio/zh/060ec543e3cd20602899fd6f167f756db229d5a2.mp3",
+      "bytes": 10512,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:遗嘱是父亲住院第三天签的，他刚吃完药。": {
+      "lang": "zh",
+      "text": "遗嘱是父亲住院第三天签的，他刚吃完药。",
+      "file": "/audio/zh/91273842641ccd6465b06ec9571acf7ca50fd9fe.mp3",
+      "bytes": 27936,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:律师在场，还录了像。你怀疑他不清醒？": {
+      "lang": "zh",
+      "text": "律师在场，还录了像。你怀疑他不清醒？",
+      "file": "/audio/zh/3b5c27653ed7f92d9f09b08f0464290a65cf51e4.mp3",
+      "bytes": 29088,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:叫错名字，不等于看不懂文件。医生也签了字。": {
+      "lang": "zh",
+      "text": "叫错名字，不等于看不懂文件。医生也签了字。",
+      "file": "/audio/zh/75ab6d2cb2d2529f170a0208afc2961b5e4e32d4.mp3",
+      "bytes": 32688,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:遗嘱把老房子全给他，我一分没有，合理吗？": {
+      "lang": "zh",
+      "text": "遗嘱把老房子全给他，我一分没有，合理吗？",
+      "file": "/audio/zh/5b1f46226c638590c2944965ac0e6df4a1869213.mp3",
+      "bytes": 28224,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:合不合法才是我能回答的。有异议可申请核对。": {
+      "lang": "zh",
+      "text": "合不合法才是我能回答的。有异议可申请核对。",
+      "file": "/audio/zh/1361954596b6a7006f5753b62887224cd294f19b.mp3",
+      "bytes": 33984,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w10203": {
+      "lang": "zh",
+      "text": "夜以继日",
+      "file": "/audio/zh/54f4531d3c0604ef6ffaf1f902f46a1bb9c440c1.mp3",
+      "bytes": 10656,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w10308": {
+      "lang": "zh",
+      "text": "阴历",
+      "file": "/audio/zh/f8538f37d89982b3f508ae5e9e8a7391b21af7e1.mp3",
+      "bytes": 7632,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w10305": {
+      "lang": "zh",
+      "text": "因地制宜",
+      "file": "/audio/zh/2beffaf1862239135fa307d1b05b277d41c61678.mp3",
+      "bytes": 10368,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w10247": {
+      "lang": "zh",
+      "text": "一针见血",
+      "file": "/audio/zh/b8b7e4c6c3c7b66ab38c6a6a7789864febb57d17.mp3",
+      "bytes": 10656,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w10297": {
+      "lang": "zh",
+      "text": "意味",
+      "file": "/audio/zh/ada7391d56881b9007f5e2ea70186ec7fa2a93ba.mp3",
+      "bytes": 7488,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w10278": {
+      "lang": "zh",
+      "text": "亿万",
+      "file": "/audio/zh/07f2cfcb5bead73e8de8c35195f25800dea8e7a1.mp3",
+      "bytes": 7632,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w10436": {
+      "lang": "zh",
+      "text": "冤",
+      "file": "/audio/zh/c1c6b4b2072aeb28736f188c4e2774ee0551a01b.mp3",
+      "bytes": 7488,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w10334": {
+      "lang": "zh",
+      "text": "应有尽有",
+      "file": "/audio/zh/ff11a1fc75bffef43d0abf9241652783de0b75dc.mp3",
+      "bytes": 14256,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w10448": {
+      "lang": "zh",
+      "text": "缘分",
+      "file": "/audio/zh/370cce4318109f7cd8697d72836657a1a959f78b.mp3",
+      "bytes": 8784,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:标准线是最低要求。这个隐患半年前就知道。": {
+      "lang": "zh",
+      "text": "标准线是最低要求。这个隐患半年前就知道。",
+      "file": "/audio/zh/05fed8d633a8edd7226d14ee4691c6f6bf0514fc.mp3",
+      "bytes": 31824,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我们知道，所以加了预警程序。但收回要几个亿。": {
+      "lang": "zh",
+      "text": "我们知道，所以加了预警程序。但收回要几个亿。",
+      "file": "/audio/zh/36f7ca649e3c8ef56956ba75246ca4c65faf6cbf.mp3",
+      "bytes": 33408,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:撑不住也要收回。等舆论起来，你们更被动。": {
+      "lang": "zh",
+      "text": "撑不住也要收回。等舆论起来，你们更被动。",
+      "file": "/audio/zh/12fed99c62c047b67f530955a108da9abc37b297.mp3",
+      "bytes": 30240,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:如果收回，报告里要写清楚：不是我们隐瞒。": {
+      "lang": "zh",
+      "text": "如果收回，报告里要写清楚：不是我们隐瞒。",
+      "file": "/audio/zh/a67f50c3ab692650cc4e176d459963309000a855.mp3",
+      "bytes": 28368,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w10372": {
+      "lang": "zh",
+      "text": "尤为",
+      "file": "/audio/zh/4a99c7b37956f81333f265dcb2574173bcfa9da6.mp3",
+      "bytes": 8352,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w10355": {
+      "lang": "zh",
+      "text": "硬朗",
+      "file": "/audio/zh/b7c63b365279cff842c1d295c74e99fa22d9afe3.mp3",
+      "bytes": 8208,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w10453": {
+      "lang": "zh",
+      "text": "源远流长",
+      "file": "/audio/zh/6d9e66c8517f4af28f5cc398a81db210d39fb9af.mp3",
+      "bytes": 10656,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w10403": {
+      "lang": "zh",
+      "text": "愉悦",
+      "file": "/audio/zh/5c841139be7107b01afa123b92bc24939862a5d8.mp3",
+      "bytes": 7920,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w10441": {
+      "lang": "zh",
+      "text": "园区",
+      "file": "/audio/zh/d0402edbd3e8a425d953d55001f50d128b5621a0.mp3",
+      "bytes": 8208,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w10397": {
+      "lang": "zh",
+      "text": "淤泥",
+      "file": "/audio/zh/d4fbdf31af0c5dd5e768c82c6122485017de50ac.mp3",
+      "bytes": 7920,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w10415": {
+      "lang": "zh",
+      "text": "郁闷",
+      "file": "/audio/zh/4172afb71e23175ace119119daeaafe96754a0fa.mp3",
+      "bytes": 7776,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w10420": {
+      "lang": "zh",
+      "text": "预警",
+      "file": "/audio/zh/7f0cdf3e942dd7ed23f0a0b603f0ec54210fe258.mp3",
+      "bytes": 7920,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w10637": {
+      "lang": "zh",
+      "text": "镇静",
+      "file": "/audio/zh/ded3a3b718cdca9977cdbaca234886b395fd610d.mp3",
+      "bytes": 8784,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w10650": {
+      "lang": "zh",
+      "text": "征收",
+      "file": "/audio/zh/1c1cfb013373ac219f660a70e5ad3a441cb2bf95.mp3",
+      "bytes": 8928,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w10532": {
+      "lang": "zh",
+      "text": "扎根",
+      "file": "/audio/zh/7a1d91b1c2573107d596b896819fe9ef44e05203.mp3",
+      "bytes": 10656,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:四成是周围的行情。我的房子也要还贷款。": {
+      "lang": "zh",
+      "text": "四成是周围的行情。我的房子也要还贷款。",
+      "file": "/audio/zh/5c613ce79b168b8a84d6a42c42fbaddd30d60e76.mp3",
+      "bytes": 31392,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:行情我认，但一年涨完，我连招揽新客都难。": {
+      "lang": "zh",
+      "text": "行情我认，但一年涨完，我连招揽新客都难。",
+      "file": "/audio/zh/fdfc059bef8ca85930c6e62e11c025e792767f71.mp3",
+      "bytes": 29520,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我可以分两次涨。但你要签三年，别再折腾。": {
+      "lang": "zh",
+      "text": "我可以分两次涨。但你要签三年，别再折腾。",
+      "file": "/audio/zh/e8ebce39ebc3596b95b9758b87e1f11fe9aa4119.mp3",
+      "bytes": 31392,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:三年可以，但我债务还没还完。第一年涨两成。": {
+      "lang": "zh",
+      "text": "三年可以，但我债务还没还完。第一年涨两成。",
+      "file": "/audio/zh/9370af49f5d091b6f9a4f5e3a1007b788042a5be.mp3",
+      "bytes": 33840,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w10620": {
+      "lang": "zh",
+      "text": "真挚",
+      "file": "/audio/zh/397e7e45215c2a7d8cdfcd5f5329cff3219b555b.mp3",
+      "bytes": 8640,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:两成太少。第一年两成五，第二年补齐。": {
+      "lang": "zh",
+      "text": "两成太少。第一年两成五，第二年补齐。",
+      "file": "/audio/zh/82a242e15d0494bf0085e783a6f100e0f8d84ca8.mp3",
+      "bytes": 30384,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w10521": {
+      "lang": "zh",
+      "text": "造价",
+      "file": "/audio/zh/bf2ab7c901754f6e663483fdcabc36055ac75e58.mp3",
+      "bytes": 8208,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w10726": {
+      "lang": "zh",
+      "text": "志向",
+      "file": "/audio/zh/bef39b5ef7c889461d4afb0e0f883608b0ddbf1d.mp3",
+      "bytes": 7920,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w10593": {
+      "lang": "zh",
+      "text": "照射",
+      "file": "/audio/zh/7dad2581cdce9b0d80c273ce6734b94fc79e33ed.mp3",
+      "bytes": 8208,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w10580": {
+      "lang": "zh",
+      "text": "招商",
+      "file": "/audio/zh/e220bc03a09190486028f8be8896807e62ccc1ed.mp3",
+      "bytes": 8064,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w10570": {
+      "lang": "zh",
+      "text": "涨幅",
+      "file": "/audio/zh/fb3ce17e56b2ed204300a31b14f16708ce6048e2.mp3",
+      "bytes": 8208,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w10571": {
+      "lang": "zh",
+      "text": "掌舵",
+      "file": "/audio/zh/4907902c2cbf03350335c6dac83809aa080f2304.mp3",
+      "bytes": 7920,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w10529": {
+      "lang": "zh",
+      "text": "增速",
+      "file": "/audio/zh/3409b35869aedcce5f0384e88ae1035a1532d36c.mp3",
+      "bytes": 8064,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w10615": {
+      "lang": "zh",
+      "text": "真空",
+      "file": "/audio/zh/e7a89c8cbaa6f855fb025aa301f4a6da05457e81.mp3",
+      "bytes": 9072,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w05991": {
+      "lang": "zh",
+      "text": "出息",
+      "file": "/audio/zh/e2e86a0734bfc3c512d30376a596557bba7b1981.mp3",
+      "bytes": 8784,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w10660": {
+      "lang": "zh",
+      "text": "整治",
+      "file": "/audio/zh/325c3110efb1b55a765d4e24d872d77fb12e06e3.mp3",
+      "bytes": 10800,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w10625": {
+      "lang": "zh",
+      "text": "阵容",
+      "file": "/audio/zh/f7d8bcfa8a56109909520f1861d5356492e0cfcc.mp3",
+      "bytes": 8640,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:证人说七点看见他，可店里的钟慢了二十分钟。": {
+      "lang": "zh",
+      "text": "证人说七点看见他，可店里的钟慢了二十分钟。",
+      "file": "/audio/zh/a7abb914bcfa1a58b96f1a412f5501d371ba754b.mp3",
+      "bytes": 29664,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:钟慢二十分钟，是你的推断，不是记录。": {
+      "lang": "zh",
+      "text": "钟慢二十分钟，是你的推断，不是记录。",
+      "file": "/audio/zh/4523e42000e37c0ca1905f6142d1965e535f21b2.mp3",
+      "bytes": 26352,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:店里的收款机时间可以核对，每一笔都有。": {
+      "lang": "zh",
+      "text": "店里的收款机时间可以核对，每一笔都有。",
+      "file": "/audio/zh/e2d924519a648f2201d15c39923ad6223ce7d4e7.mp3",
+      "bytes": 26208,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:收款机也可能出错。推翻证人要有更强证据。": {
+      "lang": "zh",
+      "text": "收款机也可能出错。推翻证人要有更强证据。",
+      "file": "/audio/zh/119b02beaafbc8698a92b723cc8695b408819969.mp3",
+      "bytes": 33552,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我不是要推翻，是要质疑。指控站不住。": {
+      "lang": "zh",
+      "text": "我不是要推翻，是要质疑。指控站不住。",
+      "file": "/audio/zh/7354a90deb4ce805bed8c90b027a91a19da6215c.mp3",
+      "bytes": 29664,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w10707": {
+      "lang": "zh",
+      "text": "只管",
+      "file": "/audio/zh/9832cbb98ff1456cd650fc5d5e82aa95de06abce.mp3",
+      "bytes": 8496,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w10644": {
+      "lang": "zh",
+      "text": "争先恐后",
+      "file": "/audio/zh/1bc8f6eaed5309af3691e7652afc223602d4e3d5.mp3",
+      "bytes": 11088,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w10700": {
+      "lang": "zh",
+      "text": "直辖市",
+      "file": "/audio/zh/070bb3968d6a2a20e9ea0fb94c4285fa46855f11.mp3",
+      "bytes": 9504,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w10721": {
+      "lang": "zh",
+      "text": "指纹",
+      "file": "/audio/zh/ac5caad8280092b9ab861f4a7f0f6d652d2816c1.mp3",
+      "bytes": 7632,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w10710": {
+      "lang": "zh",
+      "text": "纸上谈兵",
+      "file": "/audio/zh/0199148d820cb33bf348dfae143acc4b9a407930.mp3",
+      "bytes": 10512,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w10715": {
+      "lang": "zh",
+      "text": "指控",
+      "file": "/audio/zh/3ee5e45bf5333d7e3143717484b7d7efad288d29.mp3",
+      "bytes": 8208,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w10676": {
+      "lang": "zh",
+      "text": "支架",
+      "file": "/audio/zh/8d5333d3ef10aeaff04b5ffffc1dd4356a596162.mp3",
+      "bytes": 7776,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w10675": {
+      "lang": "zh",
+      "text": "之际",
+      "file": "/audio/zh/996d5cdd2cd79c74d7919e248ea9945a75a0e885.mp3",
+      "bytes": 8064,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w10794": {
+      "lang": "zh",
+      "text": "逐年",
+      "file": "/audio/zh/884bdbce29a5a83aa96a0bdd66e035c984796334.mp3",
+      "bytes": 8784,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w10840": {
+      "lang": "zh",
+      "text": "专著",
+      "file": "/audio/zh/88c29b46a708cd1a06235278588d9999f1223b5d.mp3",
+      "bytes": 10512,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:那三年材料太少，写了就是猜。": {
+      "lang": "zh",
+      "text": "那三年材料太少，写了就是猜。",
+      "file": "/audio/zh/a45c431c14b047723a3ea258e462f77dc2b8eb60.mp3",
+      "bytes": 21744,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:材料少，可以写材料不足。读者以为没有那三年。": {
+      "lang": "zh",
+      "text": "材料少，可以写材料不足。读者以为没有那三年。",
+      "file": "/audio/zh/9f2b6fd04562292f64458466ec421bf48a249ddf.mp3",
+      "bytes": 35136,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:序言里说明了为什么删。传记不是档案。": {
+      "lang": "zh",
+      "text": "序言里说明了为什么删。传记不是档案。",
+      "file": "/audio/zh/cedb31a30ba01c21f0436a7c05902193f49da9e9.mp3",
+      "bytes": 28800,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:选择不等于沉默。你自称中立，那正是他掌权时。": {
+      "lang": "zh",
+      "text": "选择不等于沉默。你自称中立，那正是他掌权时。",
+      "file": "/audio/zh/16f5f5ba88e7074b6749e88d5f38884069c6bce7.mp3",
+      "bytes": 35136,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我写的是他的思想。要追问权力，可以另写一本。": {
+      "lang": "zh",
+      "text": "我写的是他的思想。要追问权力，可以另写一本。",
+      "file": "/audio/zh/05cc40bd830330191fad0504b44494ea4aed1a49.mp3",
+      "bytes": 32832,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w10760": {
+      "lang": "zh",
+      "text": "忠心",
+      "file": "/audio/zh/e65862445e63c171574360a5dc0f2fa5ba10195e.mp3",
+      "bytes": 8352,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w10755": {
+      "lang": "zh",
+      "text": "中庸",
+      "file": "/audio/zh/0c358228a73218f109b46cabcfbf781fbe308b1c.mp3",
+      "bytes": 8496,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w10870": {
+      "lang": "zh",
+      "text": "追捧",
+      "file": "/audio/zh/435b528e43716a30930b85d58799a4b7fa42a673.mp3",
+      "bytes": 8208,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w10837": {
+      "lang": "zh",
+      "text": "专项",
+      "file": "/audio/zh/41ab52088b8272b9b821f72db31a8fede72193ad.mp3",
+      "bytes": 8064,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w10822": {
+      "lang": "zh",
+      "text": "驻足",
+      "file": "/audio/zh/d9810a80cbfd93b1338c34da682ed874a7fa17f0.mp3",
+      "bytes": 8352,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w10795": {
+      "lang": "zh",
+      "text": "逐一",
+      "file": "/audio/zh/cc5c5fa260555613cdc2bcf707acd5ab2e9e22cd.mp3",
+      "bytes": 7920,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w10912": {
+      "lang": "zh",
+      "text": "自费",
+      "file": "/audio/zh/f257d49477c18392786c2a9f0bd462839c285824.mp3",
+      "bytes": 8784,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w10997": {
+      "lang": "zh",
+      "text": "座谈",
+      "file": "/audio/zh/57eb1640cc8324111b63dce34fc109366ff46f7f.mp3",
+      "bytes": 10944,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w10936": {
+      "lang": "zh",
+      "text": "字体",
+      "file": "/audio/zh/926bdf2831f82857e48d9b7483772cbf47506c4d.mp3",
+      "bytes": 9216,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w10921": {
+      "lang": "zh",
+      "text": "自然界",
+      "file": "/audio/zh/848e7bce8634de05b0a54ccc7313b60dcae5c385.mp3",
+      "bytes": 10224,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:租金上限一公布，房东就会收回房子。": {
+      "lang": "zh",
+      "text": "租金上限一公布，房东就会收回房子。",
+      "file": "/audio/zh/3fbcb3fa04be22a4dad939160a9345a2db62d4f4.mp3",
+      "bytes": 25344,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:算过。所以上限只针对新签的租赁合同。": {
+      "lang": "zh",
+      "text": "算过。所以上限只针对新签的租赁合同。",
+      "file": "/audio/zh/7e167407ca6e113383d0d25be94ce3d595486b55.mp3",
+      "bytes": 31824,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:新合同也够呛。供应会缩，苦的是刚毕业的人。": {
+      "lang": "zh",
+      "text": "新合同也够呛。供应会缩，苦的是刚毕业的人。",
+      "file": "/audio/zh/b2e5fdf4f368228088a2966396975c2ce9ae5957.mp3",
+      "bytes": 32544,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:所以要同时放地。住宅用地供应增加两成。": {
+      "lang": "zh",
+      "text": "所以要同时放地。住宅用地供应增加两成。",
+      "file": "/audio/zh/6a9d47842b53c0a9d57038fb2d5dbf9aaff1829b.mp3",
+      "bytes": 32688,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:中央可以酌情补贴，但总额有限。建议分区试点。": {
+      "lang": "zh",
+      "text": "中央可以酌情补贴，但总额有限。建议分区试点。",
+      "file": "/audio/zh/4103aa6f6f1783fa7bbdf879263255c4d84e7dbe.mp3",
+      "bytes": 35280,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "w10950": {
+      "lang": "zh",
+      "text": "纵深",
+      "file": "/audio/zh/a8387a01730beaf2895becf4c3e17f88cdd2aa18.mp3",
+      "bytes": 8496,
       "voice": "zh-CN-XiaoxiaoNeural"
     }
   }
