@@ -7,6 +7,7 @@ import {
   pickTrials,
   toneName,
 } from "@/lib/drills/minimal-pairs";
+import { displaySerif } from "@/lib/fonts/display";
 
 const TRIAL_COUNT = 10;
 const BANDS = [1, 2, 3, 4, 5, 6, 7] as const;
@@ -69,7 +70,7 @@ export default async function ToneDrillPage({
   const sizeStats = stats.bySyllables[String(syllables)];
 
   return (
-    <main className="min-h-screen bg-background text-foreground">
+    <main className={`min-h-screen bg-background text-foreground ${displaySerif.variable}`}>
       <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
@@ -92,7 +93,7 @@ export default async function ToneDrillPage({
           <p className="text-xs font-semibold uppercase tracking-wide text-primary">
             Ear training
           </p>
-          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+          <h1 className="font-display text-display">
             Tone minimal pairs
           </h1>
           <p className="text-base leading-relaxed text-muted-foreground">

@@ -8,6 +8,7 @@ import { ShapeDay } from "@/components/planner/ShapeDay";
 import type { TodayPlanUnit } from "@/components/planner/TodayPlan";
 import { HSK_BANDS, type HskBand } from "@/content/schema";
 import { getUnits } from "@/lib/content/load";
+import { displaySerif } from "@/lib/fonts/display";
 
 export const metadata: Metadata = {
   title: "Planning | Dao",
@@ -30,14 +31,14 @@ export default function PlanPage() {
   }
 
   return (
-    <main className="min-h-screen bg-background text-foreground">
+    <main className={`min-h-screen bg-background text-foreground ${displaySerif.variable}`}>
       <MainNav />
       <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
         <header className="max-w-2xl space-y-2">
           <p className="text-xs font-semibold uppercase tracking-wide text-primary">
             Account-free
           </p>
-          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Planning</h1>
+          <h1 className="font-display text-display">Planning</h1>
           <p className="text-base leading-relaxed text-muted-foreground">
             This is the view that explains the day: the spine plan, the atlas
             frontier and the shape you committed to, each block with its reason.

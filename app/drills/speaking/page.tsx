@@ -5,6 +5,7 @@ import { MainNav } from '@/components/layout/main-nav';
 import { SpeakingDrill } from '@/components/drills/SpeakingDrill';
 import type { HskBand } from '@/content/schema';
 import { generateSpeaking, speakingCoverage } from '@/lib/drills/speaking-prompts';
+import { displaySerif } from "@/lib/fonts/display";
 
 export const metadata: Metadata = {
   title: 'Say it · Dao',
@@ -44,7 +45,7 @@ export default async function SpeakingPage({
   const coverage = speakingCoverage(band);
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className={`min-h-screen bg-background ${displaySerif.variable}`}>
       <MainNav />
       <main className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
         <nav aria-label="Breadcrumb">
@@ -65,7 +66,7 @@ export default async function SpeakingPage({
           <p className="text-xs font-semibold uppercase tracking-wide text-primary">
             Speaking · production
           </p>
-          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Say it</h1>
+          <h1 className="font-display text-display">Say it</h1>
           <p className="text-base leading-relaxed text-muted-foreground">
             Read a line from the course aloud. The browser transcribes you, and the transcript is
             compared with what you were reading. If the recogniser resolves your sentence into the

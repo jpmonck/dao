@@ -23,6 +23,7 @@ import {
   type LocalReviewCard,
 } from "@/lib/review/local";
 import { bandLabel } from "@/lib/placement/test";
+import { displaySerif } from "@/lib/fonts/display";
 
 const KIND_LABEL: Record<PracticeKind, string> = {
   tone: "Tone",
@@ -78,11 +79,11 @@ export function LocalProgress() {
 
   if (log === null) {
     return (
-      <main className="min-h-screen bg-background text-foreground">
+      <main className={`min-h-screen bg-background text-foreground ${displaySerif.variable}`}>
         <MainNav />
         <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
           <header className="max-w-2xl space-y-2">
-            <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Your progress</h1>
+            <h1 className="font-display text-display">Your progress</h1>
             <p className="text-base leading-relaxed text-muted-foreground">
               Reading this browser&apos;s practice log…
             </p>
@@ -107,11 +108,11 @@ export function LocalProgress() {
   const recent = [...log].reverse().slice(0, 8);
 
   return (
-    <main className="min-h-screen bg-background text-foreground">
+    <main className={`min-h-screen bg-background text-foreground ${displaySerif.variable}`}>
       <MainNav />
       <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
         <header className="max-w-2xl space-y-2">
-          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Your progress</h1>
+          <h1 className="font-display text-display">Your progress</h1>
           <p className="text-base leading-relaxed text-muted-foreground">
             {log.length === 0
               ? "Nothing recorded in this browser yet. Drills write here as you answer, with no account."

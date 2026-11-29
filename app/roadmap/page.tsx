@@ -12,6 +12,7 @@ import {
   type RoadmapBandInput,
   type RoadmapWeek,
 } from "@/lib/roadmap/plan";
+import { displaySerif } from "@/lib/fonts/display";
 
 export const metadata: Metadata = {
   title: "Ninety days · Dao",
@@ -94,14 +95,14 @@ export default function RoadmapPage() {
   );
 
   return (
-    <main className="min-h-screen bg-background text-foreground">
+    <main className={`min-h-screen bg-background text-foreground ${displaySerif.variable}`}>
       <MainNav />
       <div className="mx-auto w-full max-w-4xl px-4 py-8 sm:px-6 sm:py-12">
         <header className="max-w-2xl space-y-3">
           <p className="text-xs font-semibold uppercase tracking-wide text-primary">
             Ninety days
           </p>
-          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+          <h1 className="font-display text-display">
             What three months actually buys
           </h1>
           <p className="text-base leading-relaxed text-muted-foreground">

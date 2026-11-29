@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { BeiDrill } from "@/components/drills/BeiDrill";
 import { generateBeiItems } from "@/lib/drills/bei";
+import { displaySerif } from "@/lib/fonts/display";
 
 export const metadata: Metadata = {
   title: "把 / 被 transformations · Dao",
@@ -30,7 +31,7 @@ export default async function BeiDrillPage({
   const authoredItems = items.length - corpusItems;
 
   return (
-    <main className="min-h-screen bg-background text-foreground">
+    <main className={`min-h-screen bg-background text-foreground ${displaySerif.variable}`}>
       <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
@@ -53,7 +54,7 @@ export default async function BeiDrillPage({
           <p className="text-xs font-semibold uppercase tracking-wide text-primary">
             Milestone grammar.bei · point bei.transform
           </p>
-          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+          <h1 className="font-display text-display">
             把 and 被 transformations
           </h1>
           <p className="text-base leading-relaxed text-muted-foreground">

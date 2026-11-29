@@ -12,6 +12,7 @@ import { vocabCorpusSize, vocabCoverage } from "@/lib/drills/vocab";
 import { buildMinimalPairIndex, getMinimalPairStats } from "@/lib/drills/minimal-pairs";
 import { readingReadiness } from "@/lib/reading/passages";
 import { complementKindCounts } from "@/lib/drills/complements";
+import { displaySerif } from "@/lib/fonts/display";
 
 export const metadata: Metadata = {
   title: "Drills · Dao",
@@ -51,8 +52,8 @@ export default function DrillsPage() {
  const vocabTotal = vocabCoverage(9000).pool;
  const vocabCorpus = vocabCorpusSize();
  return (
- <main className="mx-auto max-w-4xl px-4 py-10">
- <h1 className="text-h2 font-semibold">Drills</h1>
+ <main className={`mx-auto max-w-4xl px-4 py-10 ${displaySerif.variable}`}>
+ <h1 className="font-display text-display">Drills</h1>
  <p className="mt-2 text-sm text-text-muted">
  Short sets you can finish in a few minutes. Every prompt comes from the HSK corpus, not from a
  generated example.

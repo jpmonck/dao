@@ -4,6 +4,7 @@ import Link from "next/link";
 import { SandhiDrill } from "@/components/drills/SandhiDrill";
 import { sandhiItems, sandhiMissing, sandhiComplete } from "@/lib/drills/sandhi";
 import { SANDHI_ITEMS, SANDHI_POINT } from "@/lib/drills/sandhi-grade";
+import { displaySerif } from "@/lib/fonts/display";
 
 export const metadata: Metadata = {
   title: "Connected-speech tones · Dao",
@@ -17,7 +18,7 @@ export default async function SandhiPage() {
   const complete = sandhiComplete();
 
   return (
-    <main className="min-h-screen bg-background text-foreground">
+    <main className={`min-h-screen bg-background text-foreground ${displaySerif.variable}`}>
       <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
@@ -40,7 +41,7 @@ export default async function SandhiPage() {
           <p className="text-xs font-semibold uppercase tracking-wide text-primary">
             Milestone sound.connected-speech · point {SANDHI_POINT}
           </p>
-          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Connected-speech tones</h1>
+          <h1 className="font-display text-display">Connected-speech tones</h1>
           <p className="text-base leading-relaxed text-muted-foreground">
             Twelve eight-syllable phrases at natural speed. Hear one, then pick the tone sequence you
             heard from four candidates. Each wrong candidate differs from the truth in exactly one

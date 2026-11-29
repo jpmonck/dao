@@ -9,6 +9,7 @@ import {
   resourcesByKind,
   type ImmersionLevel,
 } from "@/lib/immersion/catalog";
+import { displaySerif } from "@/lib/fonts/display";
 
 export const metadata = {
   title: "Immerse · Dao",
@@ -62,7 +63,7 @@ export default function ImmersePage() {
   const groups = resourcesByKind();
 
   return (
-    <main className="min-h-screen bg-background text-foreground">
+    <main className={`min-h-screen bg-background text-foreground ${displaySerif.variable}`}>
       <MainNav />
       <div className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
         <nav aria-label="Breadcrumb">
@@ -83,7 +84,7 @@ export default function ImmersePage() {
         </nav>
 
         <header className="mt-6 max-w-2xl space-y-3">
-          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+          <h1 className="font-display text-display">
             Immerse yourself, for free
           </h1>
           <p className="text-base leading-relaxed text-muted-foreground">

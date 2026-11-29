@@ -22,6 +22,7 @@ import {
   libraryPlan,
   usableFraction,
 } from "@/lib/atlas/corpus";
+import { displaySerif } from "@/lib/fonts/display";
 
 export const metadata: Metadata = {
   title: "The atlas | Dao",
@@ -77,7 +78,7 @@ export default function AtlasPage() {
   const listenFailure = repairPlan(MILESTONES, "listening.news");
 
   return (
-    <main className="min-h-screen bg-background text-foreground">
+    <main className={`min-h-screen bg-background text-foreground ${displaySerif.variable}`}>
       <MainNav />
       <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
         <nav aria-label="Breadcrumb">
@@ -98,7 +99,7 @@ export default function AtlasPage() {
         </nav>
 
         <header className="mt-6 max-w-3xl space-y-3">
-          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">The atlas</h1>
+          <h1 className="font-display text-display">The atlas</h1>
           <p className="text-base leading-relaxed text-muted-foreground">
             The lesson spine is a straight line because a syllabus has to be, not
             because anyone learns that way. This is the real shape: nine domains

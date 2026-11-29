@@ -6,6 +6,7 @@ import {
   TONE_VOICE_POINT,
   toneVoiceCoverage,
 } from "@/lib/drills/tone-voices";
+import { displaySerif } from "@/lib/fonts/display";
 
 const TRIAL_COUNT = 24;
 
@@ -28,7 +29,7 @@ export default async function ToneVoicesPage({
   const coverage = toneVoiceCoverage();
 
   return (
-    <main className="min-h-screen bg-background text-foreground">
+    <main className={`min-h-screen bg-background text-foreground ${displaySerif.variable}`}>
       <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
@@ -51,7 +52,7 @@ export default async function ToneVoicesPage({
           <p className="text-xs font-semibold uppercase tracking-wide text-primary">
             Unfamiliar voices
           </p>
-          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+          <h1 className="font-display text-display">
             Tone talkers
           </h1>
           <p className="text-base leading-relaxed text-muted-foreground">

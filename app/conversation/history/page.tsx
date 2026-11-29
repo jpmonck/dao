@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { MessageSquare, Clock } from 'lucide-react';
 import { MainNav } from "@/components/layout/main-nav";
+import { displaySerif } from "@/lib/fonts/display";
 
 export default async function ConversationHistoryPage() {
   if (!supabaseConfigured()) redirect("/conversation");
@@ -24,10 +25,10 @@ export default async function ConversationHistoryPage() {
     .order("created_at", { ascending: false });
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className={`min-h-screen bg-background ${displaySerif.variable}`}>
       <MainNav />
       <div className="container mx-auto max-w-4xl px-4 py-8">
-        <h1 className="mb-6 text-3xl font-bold text-text">
+        <h1 className="mb-6 font-display text-display text-text">
           Your Conversation History
         </h1>
 

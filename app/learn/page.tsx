@@ -4,17 +4,18 @@ import { PracticeArena } from '@/components/practice/PracticeArena';
 import { GameProgress } from '@/components/learning/GameProgress';
 import { AchievementToast } from '@/components/game/AchievementToast';
 import { MainNav } from '@/components/layout/main-nav';
+import { displaySerif } from "@/lib/fonts/display";
 
 export default function LearnPage() {
   return (
-    <div className="min-h-screen bg-brand/20">
+    <div className={`min-h-screen bg-brand/20 ${displaySerif.variable}`}>
       <MainNav />
       {/* Achievement Notifications */}
       <AchievementToast />
 
       <div className="container mx-auto p-4">
         <div className="mb-6">
-          <h1 className="text-4xl font-bold text-text mb-2">
+          <h1 className="font-display text-display text-text mb-2">
             Radical Learning
           </h1>
           <p className="text-text-muted">

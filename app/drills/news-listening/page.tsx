@@ -4,6 +4,7 @@ import Link from "next/link";
 import { NewsListeningDrill } from "@/components/drills/NewsListeningDrill";
 import { broadcastItems, broadcastMissing, broadcastItem } from "@/lib/listening/news";
 import { NEWS_LISTEN_POINT, NEWS_LISTEN_QUESTIONS } from "@/lib/listening/news-shared";
+import { displaySerif } from "@/lib/fonts/display";
 
 export const metadata: Metadata = {
   title: "News bulletin · Dao",
@@ -22,7 +23,7 @@ export default async function NewsListeningPage({
   const chosen = (params.bulletin ? broadcastItem(params.bulletin) : null) ?? items[0] ?? null;
 
   return (
-    <main className="min-h-screen bg-background text-foreground">
+    <main className={`min-h-screen bg-background text-foreground ${displaySerif.variable}`}>
       <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
@@ -45,7 +46,7 @@ export default async function NewsListeningPage({
           <p className="text-xs font-semibold uppercase tracking-wide text-primary">
             Milestone listening.news · point {NEWS_LISTEN_POINT}
           </p>
-          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">News bulletin</h1>
+          <h1 className="font-display text-display">News bulletin</h1>
           <p className="text-base leading-relaxed text-muted-foreground">
             A two-minute bulletin read straight through, then {NEWS_LISTEN_QUESTIONS} questions. No
             transcript while you listen, no vocabulary list, and the questions are in English so this

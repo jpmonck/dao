@@ -10,6 +10,7 @@ import {
   listCharacters,
   listRadicals,
 } from "@/lib/content/load";
+import { displaySerif } from "@/lib/fonts/display";
 
 const BANDS = [1, 2, 3, 4, 5, 6, 7] as const;
 const PAGE_SIZE = 120;
@@ -70,7 +71,7 @@ export default async function CharactersPage({
   };
 
   return (
-    <main className="min-h-screen bg-background text-foreground">
+    <main className={`min-h-screen bg-background text-foreground ${displaySerif.variable}`}>
       <MainNav />
       <div className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
         <nav aria-label="Breadcrumb">
@@ -91,7 +92,7 @@ export default async function CharactersPage({
         </nav>
 
         <header className="mt-6 max-w-2xl space-y-3">
-          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+          <h1 className="font-display text-display">
             Every character, most useful first
           </h1>
           <p className="text-base leading-relaxed text-muted-foreground">

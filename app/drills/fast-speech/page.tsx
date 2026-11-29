@@ -4,6 +4,7 @@ import Link from "next/link";
 import { SyllableCountDrill } from "@/components/drills/SyllableCountDrill";
 import { fastItems, fastItem, fastMissing } from "@/lib/listening/fast";
 import { FAST_POINT, FAST_SEGMENTS } from "@/lib/listening/fast-shared";
+import { displaySerif } from "@/lib/fonts/display";
 
 export const metadata: Metadata = {
   title: "Fast speech · Dao",
@@ -22,7 +23,7 @@ export default async function FastSpeechPage({
   const missing = fastMissing();
 
   return (
-    <main className="min-h-screen bg-background text-foreground">
+    <main className={`min-h-screen bg-background text-foreground ${displaySerif.variable}`}>
       <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
@@ -45,7 +46,7 @@ export default async function FastSpeechPage({
           <p className="text-xs font-semibold uppercase tracking-wide text-primary">
             Milestone sound.fast-speech · point {FAST_POINT}
           </p>
-          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Count the syllables</h1>
+          <h1 className="font-display text-display">Count the syllables</h1>
           <p className="text-base leading-relaxed text-muted-foreground">
             Half a minute of speech at natural speed, cut into {FAST_SEGMENTS} segments. Play each one
             as often as you like and type how many syllables you heard. No transcript, before or

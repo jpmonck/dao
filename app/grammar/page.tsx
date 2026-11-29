@@ -7,6 +7,7 @@ import { BAND_LABELS, HSK_BANDS, type HskBand } from "@/content/schema";
 import { getGrammarPoints } from "@/lib/content/load";
 import { grammarTitle } from "@/lib/grammar/display";
 import { cn } from "@/lib/utils";
+import { displaySerif } from "@/lib/fonts/display";
 
 export const metadata: Metadata = {
   title: "Grammar | Dao",
@@ -49,14 +50,14 @@ export default async function GrammarPage({
   const categories = Array.from(new Set(points.map((point) => point.categoryEnglish)));
 
   return (
-    <main className="min-h-screen bg-background text-foreground">
+    <main className={`min-h-screen bg-background text-foreground ${displaySerif.variable}`}>
       <MainNav />
       <div className="mx-auto w-full max-w-4xl px-4 py-8 sm:px-6 sm:py-12">
         <header className="max-w-2xl space-y-2">
           <p className="text-xs font-semibold uppercase tracking-wide text-primary">
             HSK 3.0 / 2025 syllabus
           </p>
-          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Grammar</h1>
+          <h1 className="font-display text-display">Grammar</h1>
           <p className="text-base leading-relaxed text-muted-foreground">
             Every grammar point in the spine, with the official pattern and example.
             Explanations marked as drafts are our plain-language reading, not an

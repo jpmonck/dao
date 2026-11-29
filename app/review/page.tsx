@@ -20,6 +20,7 @@ import {
   type ReviewContent,
 } from "@/lib/review/session";
 import { createClient } from "@/lib/supabase/server";
+import { displaySerif } from "@/lib/fonts/display";
 
 export const dynamic = "force-dynamic";
 
@@ -192,7 +193,7 @@ export default async function ReviewPage() {
 
 function Shell({ children }: { children: ReactNode }) {
   return (
-    <main className="min-h-screen bg-background text-foreground">
+    <main className={`min-h-screen bg-background text-foreground ${displaySerif.variable}`}>
       <MainNav />
       <div className="mx-auto w-full max-w-2xl px-4 py-8 sm:px-6 sm:py-12">
         <header className="mb-6 space-y-2">
@@ -204,7 +205,7 @@ function Shell({ children }: { children: ReactNode }) {
               Home
             </Link>
           </nav>
-          <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+          <h1 className="font-display text-display">
             Review
           </h1>
           <p className="text-sm leading-relaxed text-muted-foreground">

@@ -6,6 +6,7 @@ import { LocalBandProgress } from "@/components/hsk/LocalBandProgress";
 import { UnitCard } from "@/components/hsk/UnitCard";
 import type { HskBand } from "@/content/schema";
 import { getSpineStats, getUnitSummaries } from "@/lib/content/load";
+import { displaySerif } from "@/lib/fonts/display";
 
 const BAND_SLUGS = ["1", "2", "3", "4", "5", "6", "7-9"] as const;
 
@@ -76,7 +77,7 @@ export default async function HskBandPage({
   const nextBand = band < 7 ? ((band + 1) as HskBand) : null;
 
   return (
-    <main className="min-h-screen bg-background text-foreground">
+    <main className={`min-h-screen bg-background text-foreground ${displaySerif.variable}`}>
       <div className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
@@ -101,7 +102,7 @@ export default async function HskBandPage({
           <p className="text-xs font-semibold uppercase tracking-wide text-primary">
             Band {band === 7 ? "7-9" : band} of 7
           </p>
-          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+          <h1 className="font-display text-display">
             {bandStats.label}
           </h1>
           <p className="text-base leading-relaxed text-muted-foreground">

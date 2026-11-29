@@ -7,6 +7,7 @@ import { SpeakButton } from "@/components/vocabulary/SpeakButton";
 import { BAND_LABELS, type HskBand } from "@/content/schema";
 import { getGrammar, getGrammarPoints, getUnitsForGrammar } from "@/lib/content/load";
 import { grammarTitle } from "@/lib/grammar/display";
+import { displaySerif } from "@/lib/fonts/display";
 
 interface PageProps {
   params: Promise<{ pointId: string }>;
@@ -37,7 +38,7 @@ export default async function GrammarPointPage({ params }: PageProps) {
   const units = getUnitsForGrammar(point.id);
 
   return (
-    <main className="min-h-screen bg-background text-foreground">
+    <main className={`min-h-screen bg-background text-foreground ${displaySerif.variable}`}>
       <MainNav />
       <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
         <nav aria-label="Breadcrumb">
@@ -80,7 +81,7 @@ export default async function GrammarPointPage({ params }: PageProps) {
               </span>
             ) : null}
           </div>
-          <h1 lang="zh-CN" className="text-3xl font-semibold tracking-tight sm:text-4xl">
+          <h1 lang="zh-CN" className="font-display text-display">
             {grammarTitle(point.title)}
           </h1>
           {point.titleEnglish ? (

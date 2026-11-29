@@ -4,6 +4,7 @@ import Link from "next/link";
 import { NewsDrill } from "@/components/drills/NewsDrill";
 import { newsItems, askableNewsItems, newsItem } from "@/lib/reading/news";
 import { NEWS_POINT } from "@/lib/reading/news-shared";
+import { displaySerif } from "@/lib/fonts/display";
 
 export const metadata: Metadata = {
   title: "Unseen news · Dao",
@@ -22,7 +23,7 @@ export default async function NewsPage({
   const chosen = (params.item ? newsItem(params.item) : null) ?? askable[0] ?? null;
 
   return (
-    <main className="min-h-screen bg-background text-foreground">
+    <main className={`min-h-screen bg-background text-foreground ${displaySerif.variable}`}>
       <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
@@ -45,7 +46,7 @@ export default async function NewsPage({
           <p className="text-xs font-semibold uppercase tracking-wide text-primary">
             Milestone script.char-1800 · point {NEWS_POINT}
           </p>
-          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Unseen news</h1>
+          <h1 className="font-display text-display">Unseen news</h1>
           <p className="text-base leading-relaxed text-muted-foreground">
             A 150-character news report you have not met anywhere in the app. Read it once, then
             answer twenty questions about how its characters are pronounced and ten about what its

@@ -11,6 +11,7 @@ import {
   generateRead,
   readCoverage,
 } from "@/lib/drills/script";
+import { displaySerif } from "@/lib/fonts/display";
 
 export const metadata: Metadata = {
   title: "Characters · Dao",
@@ -69,7 +70,7 @@ export default async function CharactersDrillPage({
       : "inline-flex rounded-chip border border-border bg-card px-3 py-1.5 text-sm font-medium text-muted-foreground hover:bg-secondary hover:text-foreground";
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className={`min-h-screen bg-background ${displaySerif.variable}`}>
       <MainNav />
       <main className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
         <nav aria-label="Breadcrumb">
@@ -90,7 +91,7 @@ export default async function CharactersDrillPage({
           <p className="text-xs font-semibold uppercase tracking-wide text-primary">
             Recognise · take apart
           </p>
-          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Characters</h1>
+          <h1 className="font-display text-display">Characters</h1>
           <p className="text-base leading-relaxed text-muted-foreground">
             Twenty thousand characters are not learned one at a time. First you recognise a
             character by its sound and its sense; then you learn to see the parts, so the next one

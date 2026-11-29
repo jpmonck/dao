@@ -13,6 +13,7 @@ import {
   yearlyHours,
   yearsToProficiency,
 } from "@/lib/planner/shapes";
+import { displaySerif } from "@/lib/fonts/display";
 
 export const metadata: Metadata = {
   title: "Study shapes | Dao",
@@ -156,7 +157,7 @@ function ShapeCard({ shape }: { shape: StudyShape }) {
 
 export default function ShapesPage() {
   return (
-    <main className="min-h-screen bg-background text-foreground">
+    <main className={`min-h-screen bg-background text-foreground ${displaySerif.variable}`}>
       <MainNav />
       <div className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
         <nav aria-label="Breadcrumb">
@@ -177,7 +178,7 @@ export default function ShapesPage() {
         </nav>
 
         <header className="mt-6 max-w-2xl space-y-3">
-          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Study shapes</h1>
+          <h1 className="font-display text-display">Study shapes</h1>
           <p className="text-base leading-relaxed text-muted-foreground">
             &ldquo;How long until I&apos;m fluent?&rdquo; has no answer on its own,
             because it is not a property of Chinese. It is a property of how many

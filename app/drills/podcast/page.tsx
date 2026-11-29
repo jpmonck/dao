@@ -4,6 +4,7 @@ import Link from "next/link";
 import { PodcastDrill } from "@/components/drills/PodcastDrill";
 import { podcastItems, podcastItem, podcastMissing } from "@/lib/listening/podcast";
 import { PODCAST_POINT, PODCAST_QUESTIONS } from "@/lib/listening/podcast-shared";
+import { displaySerif } from "@/lib/fonts/display";
 
 export const metadata: Metadata = {
   title: "Conversation · Dao",
@@ -22,7 +23,7 @@ export default async function PodcastPage({
   const missing = podcastMissing();
 
   return (
-    <main className="min-h-screen bg-background text-foreground">
+    <main className={`min-h-screen bg-background text-foreground ${displaySerif.variable}`}>
       <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
@@ -45,7 +46,7 @@ export default async function PodcastPage({
           <p className="text-xs font-semibold uppercase tracking-wide text-primary">
             Milestone listening.dialogue · point {PODCAST_POINT}
           </p>
-          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Two people talking</h1>
+          <h1 className="font-display text-display">Two people talking</h1>
           <p className="text-base leading-relaxed text-muted-foreground">
             {chosen?.seconds
               ? `A ${Math.floor(chosen.seconds / 60)} minute ${Math.round(chosen.seconds % 60)} second conversation between two voices`

@@ -5,6 +5,7 @@ import { MainNav } from '@/components/layout/main-nav';
 import { ReadingQueue } from '@/components/reading/ReadingQueue';
 import { corpusSize, readingTable } from '@/lib/reading/corpus';
 import { READING_BANDS, bandLabel } from '@/lib/reading/shared';
+import { displaySerif } from "@/lib/fonts/display";
 
 export const metadata: Metadata = {
   title: 'Read · Dao',
@@ -17,7 +18,7 @@ export default function ReadPage() {
   const size = corpusSize();
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className={`min-h-screen bg-background ${displaySerif.variable}`}>
       <MainNav />
       <main className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
         <nav aria-label="Breadcrumb">
@@ -35,7 +36,7 @@ export default function ReadPage() {
         </nav>
 
         <header className="mt-6 max-w-2xl space-y-3">
-          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Reading at your level</h1>
+          <h1 className="font-display text-display">Reading at your level</h1>
           <p className="text-base leading-relaxed text-muted-foreground">
             {size.texts} dialogues, {size.characters.toLocaleString()} characters, written for this
             course. Each one is measured against the {size.words.toLocaleString()} words in the HSK

@@ -5,6 +5,7 @@ import { MainNav } from "@/components/layout/main-nav";
 import { LessonContent } from "@/components/lesson-content";
 import { supabaseConfigured } from "@/lib/supabase/configured";
 import { createClient } from "@/lib/supabase/server";
+import { displaySerif } from "@/lib/fonts/display";
 
 /**
  * A lesson is readable by anyone.
@@ -62,7 +63,7 @@ export default async function LessonPage({
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className={`min-h-screen bg-background ${displaySerif.variable}`}>
       <MainNav />
       <div className="container mx-auto max-w-4xl px-4 py-8">
         {/* Lesson Header */}
@@ -83,7 +84,7 @@ export default async function LessonPage({
               </span>
             )}
           </div>
-          <h1 className="mb-2 text-3xl font-bold text-text">
+          <h1 className="mb-2 font-display text-display text-text">
             {lesson.title}
           </h1>
           <p className="text-text-muted">{lesson.description}</p>

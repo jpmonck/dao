@@ -5,6 +5,7 @@ import { MainNav } from '@/components/layout/main-nav';
 import { PaperRunner } from '@/components/exam/PaperRunner';
 import type { HskBand } from '@/content/schema';
 import { buildPaper, paperItemCount, paperSeconds } from '@/lib/exam/paper';
+import { displaySerif } from "@/lib/fonts/display";
 
 export const metadata: Metadata = {
   title: 'Practice exam · Dao',
@@ -48,7 +49,7 @@ export default async function ExamPage({
   const seconds = paperSeconds(paper);
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className={`min-h-screen bg-background ${displaySerif.variable}`}>
       <MainNav />
       <main className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
         <nav aria-label="Breadcrumb">
@@ -69,7 +70,7 @@ export default async function ExamPage({
           <p className="text-xs font-semibold uppercase tracking-wide text-primary">
             Timed · scored · diagnosed
           </p>
-          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Practice paper</h1>
+          <h1 className="font-display text-display">Practice paper</h1>
           <p className="text-base leading-relaxed text-muted-foreground">
             A timed practice paper ({items} items, about {minutes(seconds)}) in the exam&apos;s
             three skills, assembled from material this course teaches: listening, reading, and

@@ -12,6 +12,7 @@ import {
   vocabOrderSource,
   type VocabLevel,
 } from "@/lib/drills/vocab";
+import { displaySerif } from "@/lib/fonts/display";
 
 export const metadata: Metadata = {
   title: "Vocabulary · Dao",
@@ -69,7 +70,7 @@ export default async function VocabularyPage({
       : "inline-flex rounded-chip border border-border bg-card px-3 py-1.5 text-sm font-medium text-muted-foreground hover:bg-secondary hover:text-foreground";
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className={`min-h-screen bg-background ${displaySerif.variable}`}>
       <MainNav />
       <main className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
         <nav aria-label="Breadcrumb">
@@ -88,7 +89,7 @@ export default async function VocabularyPage({
 
         <header className="mt-6 max-w-2xl space-y-2">
           <p className="text-xs font-semibold uppercase tracking-wide text-primary">How many words</p>
-          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Vocabulary</h1>
+          <h1 className="font-display text-display">Vocabulary</h1>
           <p className="text-base leading-relaxed text-muted-foreground">
             Word counts are the easiest claim to make and the hardest to check: nobody can be shown
             twenty thousand words, and a list you tick yourself measures confidence. This samples the

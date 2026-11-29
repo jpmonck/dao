@@ -8,6 +8,7 @@ import {
   findReadingPassage,
   readingReadiness,
 } from "@/lib/reading/passages";
+import { displaySerif } from "@/lib/fonts/display";
 
 export const metadata: Metadata = {
   title: "Timed reading · Dao",
@@ -43,7 +44,7 @@ export default async function ReadingPage({
     findReadingPassage(parsePassage(passageParam)) ?? readiness.usable[0] ?? null;
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className={`min-h-screen bg-background ${displaySerif.variable}`}>
       <MainNav />
       <main className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
         <nav aria-label="Breadcrumb">
@@ -64,7 +65,7 @@ export default async function ReadingPage({
           <p className="text-xs font-semibold uppercase tracking-wide text-primary">
             Against the clock
           </p>
-          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Timed reading</h1>
+          <h1 className="font-display text-display">Timed reading</h1>
           <p className="text-base leading-relaxed text-muted-foreground">
             Reading speed and comprehension are usually checked separately, which lets a
             slow, accurate reader and a fast, lost one both claim the same level. This

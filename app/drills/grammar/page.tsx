@@ -5,6 +5,7 @@ import type { HskBand } from "@/content/schema";
 import { getUnit, getUnits } from "@/lib/content/load";
 import { exampleCoverage, generateExercises } from "@/lib/drills/grammar";
 import { getUnitPractice } from "@/lib/drills/practice";
+import { displaySerif } from "@/lib/fonts/display";
 
 export const metadata = {
   title: "Grammar drills · Dao",
@@ -72,7 +73,7 @@ export default async function GrammarDrillPage({
     const unitLabel = BANDS.find((entry) => entry.band === requestedUnit.band)?.label ??
       `HSK ${requestedUnit.band}`;
     return (
-      <main className="min-h-screen bg-background text-foreground">
+      <main className={`min-h-screen bg-background text-foreground ${displaySerif.variable}`}>
         <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
           <nav aria-label="Breadcrumb">
             <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
@@ -104,7 +105,7 @@ export default async function GrammarDrillPage({
             <p className="text-xs font-semibold uppercase tracking-wide text-primary">
               {unitLabel} · unit {requestedUnit.index}
             </p>
-            <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+            <h1 className="font-display text-display">
               Sentence building
             </h1>
             <p className="text-base leading-relaxed text-muted-foreground">
@@ -176,7 +177,7 @@ export default async function GrammarDrillPage({
   }
 
   return (
-    <main className="min-h-screen bg-background text-foreground">
+    <main className={`min-h-screen bg-background text-foreground ${displaySerif.variable}`}>
       <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
@@ -199,7 +200,7 @@ export default async function GrammarDrillPage({
           <p className="text-xs font-semibold uppercase tracking-wide text-primary">
             Official examples only
           </p>
-          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Grammar drills</h1>
+          <h1 className="font-display text-display">Grammar drills</h1>
           <p className="text-base leading-relaxed text-muted-foreground">
             Cloze, word order and translation built only from the official HSK grammar example
             sentences. Every answer is an official sentence or a span of one; every wrong option is

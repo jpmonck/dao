@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ComplementDrill } from "@/components/drills/ComplementDrill";
 import { generateComplementItems, complementFailureCounts, complementKindCounts } from "@/lib/drills/complements";
 import { COMPLEMENT_FAILURE_LABELS, COMPLEMENTS_POINT } from "@/lib/drills/complements-grade";
+import { displaySerif } from "@/lib/fonts/display";
 
 export const metadata: Metadata = {
   title: "Complements of result, direction and possibility · Dao",
@@ -40,7 +41,7 @@ export default async function ComplementDrillPage({
   const failures = complementFailureCounts();
 
   return (
-    <main className="min-h-screen bg-background text-foreground">
+    <main className={`min-h-screen bg-background text-foreground ${displaySerif.variable}`}>
       <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
@@ -63,7 +64,7 @@ export default async function ComplementDrillPage({
           <p className="text-xs font-semibold uppercase tracking-wide text-primary">
             Milestone grammar.complements · point {COMPLEMENTS_POINT}
           </p>
-          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+          <h1 className="font-display text-display">
             Complements of result, direction and possibility
           </h1>
           <p className="text-base leading-relaxed text-muted-foreground">

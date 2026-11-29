@@ -5,6 +5,7 @@ import { PronunciationStudio } from "@/components/pronounce/PronunciationStudio"
 import type { HskBand } from "@/content/schema";
 import { getWords, getUnits } from "@/lib/content/load";
 import { pickPracticeWords } from "@/lib/pronunciation/coach";
+import { displaySerif } from "@/lib/fonts/display";
 
 export const metadata: Metadata = {
   title: "Pronunciation studio | Dao",
@@ -43,10 +44,10 @@ export default async function PronouncePage({
   const unitCount = getUnits(band).length;
 
   return (
-    <main className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
+    <main className={`mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-12 ${displaySerif.variable}`}>
       <header className="space-y-2">
         <p className="text-xs font-semibold uppercase tracking-wide text-primary">Voice coach</p>
-        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Pronunciation studio</h1>
+        <h1 className="font-display text-display">Pronunciation studio</h1>
         <p className="max-w-2xl text-base leading-relaxed text-muted-foreground">
           Listen to a word, say it, and see your own pitch contour against the tone it should have. Calibrate
           your voice once and single syllables are scored against your own pitch range; whole words are shown

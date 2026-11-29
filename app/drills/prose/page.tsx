@@ -9,6 +9,7 @@ import {
   PROSE_POINT,
   PROSE_WORD_QUESTIONS,
 } from "@/lib/reading/prose-shared";
+import { displaySerif } from "@/lib/fonts/display";
 
 export const metadata: Metadata = {
   title: "Literary page · Dao",
@@ -28,7 +29,7 @@ export default async function ProsePage({
   const dropped = all.filter((item) => !usable.includes(item));
 
   return (
-    <main className="min-h-screen bg-background text-foreground">
+    <main className={`min-h-screen bg-background text-foreground ${displaySerif.variable}`}>
       <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
@@ -51,7 +52,7 @@ export default async function ProsePage({
           <p className="text-xs font-semibold uppercase tracking-wide text-primary">
             Milestone script.char-3500 · point {PROSE_POINT}
           </p>
-          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">A page of prose</h1>
+          <h1 className="font-display text-display">A page of prose</h1>
           <p className="text-base leading-relaxed text-muted-foreground">
             The bar is a page of a modern novel read with under 3% unknown characters. This is a page
             written for the test, about its length, with no glossary — {PROSE_CHAR_QUESTIONS}{" "}

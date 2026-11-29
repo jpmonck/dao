@@ -4,6 +4,7 @@ import Link from "next/link";
 import { PlacementBanner } from "@/components/placement/PlacementBanner";
 import { getSpineStats } from "@/lib/content/load";
 import { cn } from "@/lib/utils";
+import { displaySerif } from "@/lib/fonts/display";
 
 export const metadata: Metadata = {
   title: "HSK spine | Dao",
@@ -44,13 +45,13 @@ export default function HskOverviewPage() {
   ];
 
   return (
-    <main className="min-h-screen bg-background text-foreground">
+    <main className={`min-h-screen bg-background text-foreground ${displaySerif.variable}`}>
       <div className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
         <header className="max-w-2xl space-y-3">
           <p className="text-xs font-semibold uppercase tracking-wide text-primary">
             HSK 3.0 / 2025 syllabus
           </p>
-          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+          <h1 className="font-display text-display">
             The HSK spine
           </h1>
           <p className="text-base leading-relaxed text-muted-foreground">

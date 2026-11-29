@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ReportDrill } from "@/components/drills/ReportDrill";
 import { reportItems, reportItem, reportsMissing } from "@/lib/reading/reports";
 import { REPORT_POINT, REPORT_QUESTIONS, REPORT_PASS } from "@/lib/reading/reports-shared";
+import { displaySerif } from "@/lib/fonts/display";
 
 export const metadata: Metadata = {
   title: "News report · Dao",
@@ -22,7 +23,7 @@ export default async function ReportPage({
   const missing = reportsMissing();
 
   return (
-    <main className="min-h-screen bg-background text-foreground">
+    <main className={`min-h-screen bg-background text-foreground ${displaySerif.variable}`}>
       <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
@@ -45,7 +46,7 @@ export default async function ReportPage({
           <p className="text-xs font-semibold uppercase tracking-wide text-primary">
             Milestone reading.news · point {REPORT_POINT}
           </p>
-          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">A news report</h1>
+          <h1 className="font-display text-display">A news report</h1>
           <p className="text-base leading-relaxed text-muted-foreground">
             Four hundred characters of reportage, read once, then {REPORT_QUESTIONS} questions on it
             with the text off the screen. No glossary, no pinyin, and nothing timed.

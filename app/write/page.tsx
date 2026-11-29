@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { MainNav } from "@/components/layout/main-nav";
 import { WritingSession } from "@/components/writing/WritingSession";
 import { listWritingCharacters } from "@/lib/content/load";
+import { displaySerif } from "@/lib/fonts/display";
 
 export const metadata: Metadata = {
   title: "Writing · Dao",
@@ -15,11 +16,11 @@ export default function WritePage() {
   const bands = [...new Set(items.map((item) => item.band))].sort((a, b) => a - b);
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className={`min-h-screen bg-background ${displaySerif.variable}`}>
       <MainNav />
       <main className="container mx-auto max-w-3xl px-4 py-8">
         <header className="mb-6">
-          <h1 className="text-3xl font-bold tracking-tight">Writing</h1>
+          <h1 className="font-display text-display">Writing</h1>
           <p className="mt-2 text-sm text-muted-foreground">
             The {items.length} characters the HSK syllabus requires by hand, across bands {bands[0]}–
             {bands[bands.length - 1]}. Each one is written from memory and checked against its shape. Stroke order is

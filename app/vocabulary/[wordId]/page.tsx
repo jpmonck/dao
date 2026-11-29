@@ -13,6 +13,7 @@ import {
   getWord,
 } from "@/lib/content/load";
 import { grammarTitle } from "@/lib/grammar/display";
+import { displaySerif } from "@/lib/fonts/display";
 
 const TONE_LABEL: Record<number, string> = {
   0: "neutral",
@@ -53,7 +54,7 @@ export default async function WordPage({ params }: PageProps) {
   const focus = toneFocus.length > 0 ? toneFocus.join(",") : "1,2,3,4";
 
   return (
-    <main className="min-h-screen bg-background text-foreground">
+    <main className={`min-h-screen bg-background text-foreground ${displaySerif.variable}`}>
       <MainNav />
       <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
         <nav aria-label="Breadcrumb">
@@ -81,7 +82,7 @@ export default async function WordPage({ params }: PageProps) {
 
         <header className="mt-6">
           <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2">
-            <h1 lang="zh-CN" className="text-5xl font-semibold tracking-tight">
+            <h1 lang="zh-CN" className="font-display text-display">
               {word.hanzi}
             </h1>
             <p className="text-xl text-muted-foreground">{word.pinyin}</p>

@@ -9,6 +9,7 @@ import {
   FLOOR_ACCURACY,
   PLACEMENT_DEFAULT_ITEMS,
 } from "@/lib/placement/test";
+import { displaySerif } from "@/lib/fonts/display";
 
 const BANDS = [1, 2, 3, 4, 5, 6, 7] as const;
 
@@ -40,7 +41,7 @@ export default async function PlacementPage({
   const highest = sampled[sampled.length - 1] ?? 1;
 
   return (
-    <main className="min-h-screen bg-background text-foreground">
+    <main className={`min-h-screen bg-background text-foreground ${displaySerif.variable}`}>
       <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
@@ -63,7 +64,7 @@ export default async function PlacementPage({
           <p className="text-xs font-semibold uppercase tracking-wide text-primary">
             Start here
           </p>
-          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+          <h1 className="font-display text-display">
             Find your HSK band
           </h1>
           <p className="text-base leading-relaxed text-muted-foreground">

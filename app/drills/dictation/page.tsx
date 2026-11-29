@@ -8,6 +8,7 @@ import {
   dictationCoverage,
   generateDictation,
 } from '@/lib/drills/dictation';
+import { displaySerif } from "@/lib/fonts/display";
 
 export const metadata: Metadata = {
   title: 'Dictation · Dao',
@@ -47,7 +48,7 @@ export default async function DictationPage({
   const coverage = dictationCoverage(band);
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className={`min-h-screen bg-background ${displaySerif.variable}`}>
       <MainNav />
       <main className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
         <nav aria-label="Breadcrumb">
@@ -68,7 +69,7 @@ export default async function DictationPage({
           <p className="text-xs font-semibold uppercase tracking-wide text-primary">
             Listen · write · correct
           </p>
-          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Dictation</h1>
+          <h1 className="font-display text-display">Dictation</h1>
           <p className="text-base leading-relaxed text-muted-foreground">
             One line of speech at a time, from the dialogues the course teaches. Write what you
             hear, and the grading separates the two things that go wrong: you heard something

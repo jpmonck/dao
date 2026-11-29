@@ -6,16 +6,17 @@ import { useLanguage } from "@/lib/i18n/language-context";
 import { LanguageSelector } from "@/components/i18n/LanguageSelector";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { Settings as SettingsIcon, Bell, Palette, User, Shield } from 'lucide-react';
+import { displaySerif } from "@/lib/fonts/display";
 
 export default function SettingsPage() {
   const { language } = useLanguage();
 
   return (
-    <div className="min-h-screen bg-background text-text">
+    <div className={`min-h-screen bg-background text-text ${displaySerif.variable}`}>
       <MainNav />
       <div className="container mx-auto px-4 py-8">
         <div className="mb-8">
-          <h1 className="text-4xl font-bold text-text mb-2">
+          <h1 className="font-display text-display text-text mb-2">
             Settings
           </h1>
           <p className="text-text-muted">

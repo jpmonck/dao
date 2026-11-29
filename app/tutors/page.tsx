@@ -7,6 +7,7 @@ import {
   nextOpenSlot,
 } from '@/lib/tutors/availability';
 import { TUTOR_ROSTER, disclaimer } from '@/lib/tutors/roster';
+import { displaySerif } from "@/lib/fonts/display";
 
 export const dynamic = 'force-dynamic';
 
@@ -27,7 +28,7 @@ export default function TutorsPage() {
   const dateLabel = dateFormat.format(now);
 
   return (
-    <main className="min-h-screen bg-background text-foreground">
+    <main className={`min-h-screen bg-background text-foreground ${displaySerif.variable}`}>
       <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
         <header className="max-w-2xl space-y-3">
           <nav aria-label="Breadcrumb">
@@ -41,7 +42,7 @@ export default function TutorsPage() {
           <p className="text-xs font-semibold text-primary">
             Simulated tutor roster
           </p>
-          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+          <h1 className="font-display text-display">
             Six tutors, six methods
           </h1>
           <p className="text-base leading-relaxed text-muted-foreground">
