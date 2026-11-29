@@ -2320,5 +2320,17 @@
       "always"
     ],
     "note": "Paired with 总."
+  },
+  "分担": {
+    "meanings": [
+      "to share out (a cost or duty)"
+    ],
+    "note": "Band 7: both 分担 and 份额 are taught in the sibling-care scene. 分担 is the act of dividing a cost; 份额 is a person's portion. The glosses must not both clean to 'share', or the recall prompt has two right answers."
+  },
+  "份额": {
+    "meanings": [
+      "share of a total"
+    ],
+    "note": "Band 7: see 分担. The portion someone holds, not the act of dividing."
   }
 }
