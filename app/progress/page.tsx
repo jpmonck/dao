@@ -3,6 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { MainNav } from "@/components/layout/main-nav";
 import { AchievementSystem } from "@/components/game/AchievementSystem";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { displaySerif } from "@/lib/fonts/display";
 import { Trophy, TrendingUp, Calendar, Target } from 'lucide-react';
 
 function supabaseConfigured(): boolean {
@@ -49,11 +50,11 @@ export default async function ProgressPage() {
  const currentLevel = gameProgress?.current_level || 1;
  const streak = gameProgress?.daily_streak || 0;
  return (
- <div className="min-h-screen bg-brand/20">
+ <div className={`min-h-screen bg-brand/20 ${displaySerif.variable}`}>
  <MainNav />
  <div className="container mx-auto px-4 py-8">
  <div className="mb-8">
- <h1 className="text-4xl font-bold text-text mb-2">
+ <h1 className="font-display text-display text-text mb-2">
  Progress & Achievements
  </h1>
  <p className="text-text-muted">
@@ -62,7 +63,7 @@ export default async function ProgressPage() {
  </div>
  {/* Stats Overview */}
  <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
- <Card className="border-0 shadow-panel">
+ <Card className="border border-border shadow-panel">
  <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
  <CardTitle className="text-sm font-medium">Level</CardTitle>
  <Trophy className="h-4 w-4 text-warning" />
@@ -71,7 +72,7 @@ export default async function ProgressPage() {
  <div className="text-3xl font-bold">{currentLevel}</div>
  </CardContent>
  </Card>
- <Card className="border-0 shadow-panel">
+ <Card className="border border-border shadow-panel">
  <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
  <CardTitle className="text-sm font-medium">Total XP</CardTitle>
  <TrendingUp className="h-4 w-4 text-brand" />
@@ -80,7 +81,7 @@ export default async function ProgressPage() {
  <div className="text-3xl font-bold">{totalXP.toLocaleString()}</div>
  </CardContent>
  </Card>
- <Card className="border-0 shadow-panel">
+ <Card className="border border-border shadow-panel">
  <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
  <CardTitle className="text-sm font-medium">Streak</CardTitle>
  <Calendar className="h-4 w-4 text-warning" />
@@ -89,7 +90,7 @@ export default async function ProgressPage() {
  <div className="text-3xl font-bold">{streak} 🔥</div>
  </CardContent>
  </Card>
- <Card className="border-0 shadow-panel">
+ <Card className="border border-border shadow-panel">
  <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
  <CardTitle className="text-sm font-medium">Achievements</CardTitle>
  <Target className="h-4 w-4 text-success" />
@@ -105,7 +106,7 @@ export default async function ProgressPage() {
  </div>
  {/* Recent Sessions */}
  {sessions && sessions.length > 0 && (
- <Card className="border-0 shadow-panel">
+ <Card className="border border-border shadow-panel">
  <CardHeader>
  <CardTitle>Recent Practice Sessions</CardTitle>
  </CardHeader>

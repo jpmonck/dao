@@ -5,6 +5,7 @@ import { MainNav } from "@/components/layout/main-nav";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { User, Mail, Calendar, Award } from 'lucide-react';
+import { displaySerif } from "@/lib/fonts/display";
 
 export default async function ProfilePage() {
   if (!supabaseConfigured()) redirect("/progress");
@@ -36,11 +37,11 @@ export default async function ProfilePage() {
   const displayName = profile?.display_name || profile?.full_name || data.user.email?.split('@')[0] || 'User';
 
   return (
-    <div className="min-h-screen bg-brand/20">
+    <div className={`min-h-screen bg-brand/20 ${displaySerif.variable}`}>
       <MainNav />
       <div className="container mx-auto px-4 py-8">
         <div className="mb-8">
-          <h1 className="text-4xl font-bold text-text mb-2">
+          <h1 className="font-display text-display text-text mb-2">
             Profile
           </h1>
           <p className="text-text-muted">
@@ -50,7 +51,7 @@ export default async function ProfilePage() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {/* Profile Card */}
-          <Card className="border-0 shadow-panel md:col-span-2">
+          <Card className="border border-border shadow-panel md:col-span-2">
             <CardHeader>
               <CardTitle>Profile Information</CardTitle>
             </CardHeader>
@@ -92,7 +93,7 @@ export default async function ProfilePage() {
           </Card>
 
           {/* Stats Card */}
-          <Card className="border-0 shadow-panel">
+          <Card className="border border-border shadow-panel">
             <CardHeader>
               <CardTitle>Quick Stats</CardTitle>
             </CardHeader>
