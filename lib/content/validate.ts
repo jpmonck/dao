@@ -22,6 +22,7 @@ import { splitSyllables, toNumeric } from "./pinyin";
 import { BAND1_SYLLABUS } from "./syllabus-band1";
 import { BAND2_SYLLABUS } from "./syllabus-band2";
 import { BAND3_SYLLABUS } from "./syllabus-band3";
+import { BAND4_SYLLABUS } from "./syllabus-band4";
 
 /**
  * Pure validation for the generated HSK spine.
@@ -368,15 +369,14 @@ export function validateSpine(packs: SpinePacks): ValidationReport {
 
   // 13. Units hold the number of words their band expects.
   //
-  // Bands 1-3 have authored unit sizes, not a chunker's: a scene can need
+  // Bands 1-4 have authored unit sizes, not a chunker's: a scene can need
   // eight words and the next one twelve. The check that matters there is that
   // the generated unit still matches the syllabus, which is what a drift
   // between the two would look like. Later bands still chunk evenly.
   const authoredSizes = new Map(
-    [...BAND1_SYLLABUS, ...BAND2_SYLLABUS, ...BAND3_SYLLABUS].map((unit) => [
-      unit.id,
-      unit.words.length,
-    ]),
+    [...BAND1_SYLLABUS, ...BAND2_SYLLABUS, ...BAND3_SYLLABUS, ...BAND4_SYLLABUS].map(
+      (unit) => [unit.id, unit.words.length],
+    ),
   );
   for (const band of HSK_BANDS) {
     const size = BAND_UNIT_SIZE[band];
@@ -385,7 +385,7 @@ export function validateSpine(packs: SpinePacks): ValidationReport {
     const lastIndex = Math.max(...inBand.map((unit) => unit.index));
     for (const unit of inBand) {
       const count = Array.isArray(unit.wordIds) ? unit.wordIds.length : 0;
-      if (band <= 3) {
+      if (band <= 4) {
         const expected = authoredSizes.get(unit.id);
         if (expected === undefined) {
           warnings.push(`unit "${unit.id}" is not in the authored band-${band} syllabus`);
