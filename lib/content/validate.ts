@@ -20,6 +20,7 @@ import {
 } from "../../content/schema";
 import { splitSyllables, toNumeric } from "./pinyin";
 import { BAND1_SYLLABUS } from "./syllabus-band1";
+import { BAND2_SYLLABUS } from "./syllabus-band2";
 
 /**
  * Pure validation for the generated HSK spine.
@@ -366,11 +367,13 @@ export function validateSpine(packs: SpinePacks): ValidationReport {
 
   // 13. Units hold the number of words their band expects.
   //
-  // Band 1's unit sizes are authored in the syllabus, not derived from a
-  // chunker: a scene can need fourteen words and the next one sixteen. The
-  // check that matters there is that the generated unit still matches the
-  // syllabus, which is what a drift between the two would look like.
-  const authoredSizes = new Map(BAND1_SYLLABUS.map((unit) => [unit.id, unit.words.length]));
+  // Bands 1 and 2 have authored unit sizes, not a chunker's: a scene can need
+  // eight words and the next one twelve. The check that matters there is that
+  // the generated unit still matches the syllabus, which is what a drift
+  // between the two would look like. Later bands still chunk evenly.
+  const authoredSizes = new Map(
+    [...BAND1_SYLLABUS, ...BAND2_SYLLABUS].map((unit) => [unit.id, unit.words.length]),
+  );
   for (const band of HSK_BANDS) {
     const size = BAND_UNIT_SIZE[band];
     const inBand = units.filter((unit) => unit.band === band);
@@ -378,10 +381,10 @@ export function validateSpine(packs: SpinePacks): ValidationReport {
     const lastIndex = Math.max(...inBand.map((unit) => unit.index));
     for (const unit of inBand) {
       const count = Array.isArray(unit.wordIds) ? unit.wordIds.length : 0;
-      if (band === 1) {
+      if (band === 1 || band === 2) {
         const expected = authoredSizes.get(unit.id);
         if (expected === undefined) {
-          warnings.push(`unit "${unit.id}" is not in the authored band-1 syllabus`);
+          warnings.push(`unit "${unit.id}" is not in the authored band-${band} syllabus`);
         } else if (count !== expected) {
           warnings.push(
             `unit "${unit.id}" has ${count} words; the syllabus gives it ${expected}`,

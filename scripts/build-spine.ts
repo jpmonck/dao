@@ -33,6 +33,7 @@ import { pinyin as hanziPinyin } from "pinyin-pro";
 
 import { analyzeSyllable, splitSyllables, toneSequence, toNumeric } from "../lib/content/pinyin";
 import { BAND1_SYLLABUS } from "../lib/content/syllabus-band1";
+import { BAND2_SYLLABUS } from "../lib/content/syllabus-band2";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const VENDOR = path.join(ROOT, "content", "vendor");
@@ -804,27 +805,66 @@ const units: Unit[] = [];
 const bandUnitCounters = new Map<HskBand, number>();
 
 /**
- * Band 1 follows the authored syllabus; every other band still chunks in the
- * generated order. `positionOf` turns the syllabus into a sort key, so the
+ * Bands 1 and 2 follow authored syllabuses; later bands still chunk in the
+ * generated order. The position maps turn a syllabus into a sort key, so the
  * chunking loop below produces exactly the authored sets and nothing else has
  * to know about the syllabus.
+ *
+ * A syllabus entry may name a homograph sense with `#2` (花#2 is the flower,
+ * 花 is the money spent, 点#2 is the restaurant verb). Without it the first
+ * sense is used, which is what a single-row word wants anyway.
  */
+function syllabusWordKey(hanzi: string, sense: number): string {
+  return `${hanzi}#${sense}`;
+}
+
+function parseSyllabusWord(entry: string): { hanzi: string; sense: number } {
+  const match = entry.match(/^(.*?)#(\d+)$/);
+  if (!match) return { hanzi: entry, sense: 1 };
+  return { hanzi: match[1]!, sense: parseInt(match[2]!, 10) };
+}
+
 const band1Position = new Map<string, number>(
-  BAND1_SYLLABUS.flatMap((unit) => unit.words).map((hanzi, index) => [hanzi, index]),
+  BAND1_SYLLABUS.flatMap((unit) => unit.words).map((entry, index) => {
+    const word = parseSyllabusWord(entry);
+    return [syllabusWordKey(word.hanzi, word.sense), index] as const;
+  }),
+);
+const band2Position = new Map<string, number>(
+  BAND2_SYLLABUS.flatMap((unit) => unit.words).map((entry, index) => {
+    const word = parseSyllabusWord(entry);
+    return [syllabusWordKey(word.hanzi, word.sense), index] as const;
+  }),
 );
 const band1GrammarPosition = new Map<string, number>(
   BAND1_SYLLABUS.flatMap((unit) => unit.grammar).map((id, index) => [id, index]),
 );
 
 function teachingOrder(band: HskBand) {
+  const positions = band === 1 ? band1Position : band === 2 ? band2Position : null;
   return (left: Word, right: Word): number => {
-    if (band !== 1) return 0;
-    const a = band1Position.get(left.hanzi) ?? Number.MAX_SAFE_INTEGER;
-    const b = band1Position.get(right.hanzi) ?? Number.MAX_SAFE_INTEGER;
+    if (!positions) return 0;
+    const a = positions.get(syllabusWordKey(left.hanzi, left.sense)) ?? Number.MAX_SAFE_INTEGER;
+    const b = positions.get(syllabusWordKey(right.hanzi, right.sense)) ?? Number.MAX_SAFE_INTEGER;
     if (a !== b) return a - b;
     // Two senses of one spelling keep the generated order between them.
     return left.hanzi.localeCompare(right.hanzi) || left.sense - right.sense;
   };
+}
+
+function authoredSlice(bandWords: Word[], entries: readonly string[]): Word[] {
+  const used = new Set<string>();
+  return entries
+    .map((entry) => {
+      const { hanzi, sense } = parseSyllabusWord(entry);
+      const word = bandWords.find(
+        (candidate) =>
+          candidate.hanzi === hanzi && candidate.sense === sense && !used.has(candidate.id),
+      );
+      if (word) used.add(word.id);
+      return word;
+    })
+    .filter((word): word is Word => Boolean(word));
 }
 
 for (const band of HSK_BANDS) {
@@ -835,19 +875,23 @@ for (const band of HSK_BANDS) {
   const bandTasks = tasks.filter((t) => t.band === band);
   const count = Math.ceil(bandWords.length / size);
   const grammarPerUnit = bandGrammar.length / Math.max(count, 1);
-  const authored = band === 1 ? BAND1_SYLLABUS : null;
+  const authored =
+    band === 1 ? BAND1_SYLLABUS : band === 2 ? BAND2_SYLLABUS : null;
+  if (authored && authored.length !== count) {
+    throw new Error(
+      `band ${band}: the authored syllabus has ${authored.length} units but the word count needs ${count}`,
+    );
+  }
 
   for (let i = 0; i < count; i += 1) {
     const authoredUnit = authored?.[i] ?? null;
     /**
-     * Band 1's unit sizes are the syllabus's, not the chunker's: a first unit can
-     * legitimately hold fourteen words and a politeness unit sixteen, and forcing
-     * fifteen is how words end up in units whose sentences cannot use them.
+     * Bands 1 and 2 take their unit sizes from the syllabus, not the chunker: a
+     * unit can legitimately hold eight words or twelve, and forcing ten is how
+     * words end up in units whose sentences cannot use them.
      */
     const slice = authoredUnit
-      ? authoredUnit.words
-          .map((hanzi) => bandWords.find((word) => word.hanzi === hanzi))
-          .filter((word): word is Word => Boolean(word))
+      ? authoredSlice(bandWords, authoredUnit.words)
       : bandWords.slice(i * size, (i + 1) * size);
     const unitIndex = i + 1;
     const unitId = `hsk${band}-u${pad(unitIndex, 3)}`;
@@ -855,8 +899,12 @@ for (const band of HSK_BANDS) {
     const topic = bandTopics[i % Math.max(bandTopics.length, 1)];
     const grammarFrom = Math.floor(i * grammarPerUnit);
     const grammarTo = Math.floor((i + 1) * grammarPerUnit);
-    const unitGrammar = authoredUnit
-      ? (authoredUnit.grammar
+    const authoredGrammar: readonly string[] | null =
+      authoredUnit && "grammar" in authoredUnit && Array.isArray(authoredUnit.grammar)
+        ? authoredUnit.grammar
+        : null;
+    const unitGrammar = authoredGrammar
+      ? (authoredGrammar
           .map((id) => grammar.find((point) => point.id === id))
           .filter((point): point is GrammarPoint => Boolean(point)))
       : bandGrammar.slice(grammarFrom, Math.max(grammarTo, grammarFrom + 1));
