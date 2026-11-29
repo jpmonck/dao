@@ -1,14 +1,54 @@
 {
-  "generatedAt": "2026-11-29T04:08:37.388Z",
+  "generatedAt": "2026-11-29T04:09:51.990Z",
   "provider": "azure",
   "talkers": {
+    "zh-CN-XiaoxiaoNeural": {
+      "gender": "female",
+      "label": "Xiaoxiao"
+    },
+    "zh-CN-XiaoyiNeural": {
+      "gender": "female",
+      "label": "Xiaoyi"
+    },
     "zh-CN-XiaochenNeural": {
       "gender": "female",
       "label": "Xiaochen"
     },
+    "zh-CN-XiaohanNeural": {
+      "gender": "female",
+      "label": "Xiaohan"
+    },
+    "zh-CN-XiaoqiuNeural": {
+      "gender": "female",
+      "label": "Xiaoqiu"
+    },
+    "zh-CN-XiaozhenNeural": {
+      "gender": "female",
+      "label": "Xiaozhen"
+    },
+    "zh-CN-YunxiNeural": {
+      "gender": "male",
+      "label": "Yunxi"
+    },
+    "zh-CN-YunyangNeural": {
+      "gender": "male",
+      "label": "Yunyang"
+    },
+    "zh-CN-YunjianNeural": {
+      "gender": "male",
+      "label": "Yunjian"
+    },
+    "zh-CN-YunyeNeural": {
+      "gender": "male",
+      "label": "Yunye"
+    },
     "zh-CN-YunfengNeural": {
       "gender": "male",
       "label": "Yunfeng"
+    },
+    "zh-CN-YunzeNeural": {
+      "gender": "male",
+      "label": "Yunze"
     }
   },
   "entries": {

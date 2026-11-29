@@ -670,13 +670,19 @@ async function main(): Promise<void> {
   }
 
   // Talkers: roster order first, then any voice a previous run left behind.
+  // The roster is derived from every entry the manifest keeps, not only from
+  // the turns a --unit/--band filter planned: a filtered run must not shrink
+  // the roster the rest of the corpus still needs.
+  const manifestVoices = new Set<string>(usedVoices);
+  for (const entry of Object.values(entries)) manifestVoices.add(entry.voice);
+
   const talkers: DialogueAudioManifest["talkers"] = {};
   for (const item of DIALOGUE_TALKERS) {
-    if (usedVoices.has(item.voice)) {
+    if (manifestVoices.has(item.voice)) {
       talkers[item.voice] = { gender: item.gender, label: item.label };
     }
   }
-  for (const voice of usedVoices) {
+  for (const voice of manifestVoices) {
     if (!talkers[voice]) talkers[voice] = talkerMetadata(voice, previous.talkers);
   }
 
