@@ -13,7 +13,7 @@
     "droppedWithoutGloss": 10011,
     "droppedUnreadable": 446,
     "droppedOutsideRange": 10,
-    "sharedGlosses": 3229
+    "sharedGlosses": 3228
   },
   "entries": [
     {
@@ -104803,7 +104803,7 @@
     {
       "hanzi": "分担",
       "pinyin": "fēn dān",
-      "gloss": "to share",
+      "gloss": "to share out",
       "count": 206,
       "rank": 13099,
       "band": 7
@@ -133675,7 +133675,7 @@
     {
       "hanzi": "份额",
       "pinyin": "fèn é",
-      "gloss": "share",
+      "gloss": "share of a total",
       "count": 136,
       "rank": 16708,
       "band": 7
