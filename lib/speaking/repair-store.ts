@@ -50,7 +50,8 @@ const MS_PER_DAY = 24 * 60 * 60 * 1000;
 /**
  * What the browser can honestly say about how the repair was produced.
  *
- * `spoken` is a measured failure, tied to a logged spoken attempt. `typed` is a
+ * `spoken` is a measured failure: either the payload records that the line was
+ * spoken, or a matching spoken attempt sits in the practice log. `typed` is a
  * rehearsal the payload itself marked as typed. `unrecorded` is now only for a
  * repair saved by an older build that did not record the flag and that has no
  * matching spoken row; it still says practice without claiming either a
@@ -145,9 +146,10 @@ function explicitOrigin(raw: string | null): RepairOrigin | null {
  * Is there a spoken attempt for this exact exchange in the practice log?
  *
  * The loop writes one row per spoken, non-empty first answer and none for a
- * typed one, so a matching row near the scorecard is the only positive proof
- * that the repair line was actually spoken. A row for another exchange does not
- * count: the repair must not claim a failure the learner did not have.
+ * typed one. For a repair saved before the writer recorded the flag, a matching
+ * row near the scorecard is the positive proof that the line was spoken. A row
+ * for another exchange does not count: the repair must not claim a failure the
+ * learner did not have.
  */
 export function spokenInLog(
   repair: Pick<SpeakingRepair, "at" | "exchangeId">,
