@@ -1,0 +1,90 @@
+import { NextRequest, NextResponse } from "next/server";
+
+import type { HskBand } from "@/content/schema";
+import { MAX_EXCHANGES } from "@/lib/speaking/plan";
+import { MAX_TRANSCRIPT, runTurn } from "@/lib/speaking/turn";
+
+/**
+ * One exchange of the speaking loop.
+ *
+ *   GET  /api/speaking/turn   -> whether a model is configured
+ *   POST /api/speaking/turn   -> grade one answer and choose the app's reply
+ *
+ * The body is only `{ band, seed, index, attempt, transcript }`. The expected
+ * answer is rebuilt from the authored corpus on the server, so a client cannot
+ * send itself an easy target. A missing model key is a normal `200` with
+ * `model.configured: false`; it is not an error page.
+ */
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
+export function GET() {
+  return NextResponse.json(
+    {
+      model: { configured: Boolean(process.env.DEEPSEEK_API_KEY) },
+      exchanges: MAX_EXCHANGES,
+    },
+    { headers: { "Cache-Control": "no-store" } },
+  );
+}
+
+function bad(message: string) {
+  return NextResponse.json({ error: message }, { status: 400 });
+}
+
+function integer(value: unknown, min: number, max: number): number | null {
+  if (typeof value !== "number" || !Number.isInteger(value)) return null;
+  if (value < min || value > max) return null;
+  return value;
+}
+
+export async function POST(req: NextRequest) {
+  let body: unknown;
+  try {
+    body = await req.json();
+  } catch {
+    return bad("body must be JSON");
+  }
+  if (typeof body !== "object" || body === null) return bad("body must be an object");
+
+  const record = body as Record<string, unknown>;
+
+  const band = integer(record.band, 1, 7);
+  if (band === null) return bad("band must be an integer from 1 to 7");
+
+  const seed = integer(record.seed, 0, 2_147_483_647);
+  if (seed === null) return bad("seed must be a non-negative integer");
+
+  const index = integer(record.index, 0, MAX_EXCHANGES - 1);
+  if (index === null) return bad(`index must be an integer from 0 to ${MAX_EXCHANGES - 1}`);
+
+  const attempt = integer(record.attempt, 1, 3);
+  if (attempt === null) return bad("attempt must be an integer from 1 to 3");
+
+  if (typeof record.transcript !== "string") return bad("transcript must be a string");
+  if (record.transcript.length > MAX_TRANSCRIPT) {
+    return bad(`transcript must be at most ${MAX_TRANSCRIPT} characters`);
+  }
+  if (record.typed !== undefined && typeof record.typed !== "boolean") {
+    return bad("typed must be a boolean when present");
+  }
+
+  const result = await runTurn({
+    band: band as HskBand,
+    seed,
+    index,
+    attempt,
+    transcript: record.transcript,
+    typed: record.typed === true,
+  });
+
+  if (!result.ok) {
+    return NextResponse.json({ error: result.error }, { status: result.status });
+  }
+
+  return NextResponse.json(
+    { evaluation: result.evaluation, turn: result.turn, model: result.model },
+    { headers: { "Cache-Control": "no-store" } },
+  );
+}
