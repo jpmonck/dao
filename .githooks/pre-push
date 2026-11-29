@@ -15,5 +15,60 @@ if [ "${DAO_SKIP_VERIFY:-0}" = "1" ]; then
   exit 0
 fi
 
+# The gate below reads the working tree. That is right when the tree matches the
+# commit, but a dirty tree can vouch for code that is not in the commit at all:
+# a file left out of a partial commit then fails `tsc` in CI while this hook
+# passes. When tracked files are modified, typecheck the commit being pushed in
+# a throwaway worktree first. Dirty trees are not rejected — work in flight
+# still pushes, it just stops being evidence about the commit.
+pushed_commit=""
+if [ ! -t 0 ]; then
+  while read -r local_ref local_sha _remote_ref _remote_sha; do
+    case "$local_sha" in
+      0000000000000000000000000000000000000000) continue ;;
+    esac
+    case "$local_ref" in
+      refs/heads/*) pushed_commit="$local_sha" ;;
+      *) [ -n "$pushed_commit" ] || pushed_commit="$local_sha" ;;
+    esac
+  done
+fi
+if [ -z "$pushed_commit" ]; then
+  pushed_commit="$(git rev-parse HEAD)"
+fi
+
+verify_worktree=""
+cleanup_verify_worktree() {
+  if [ -n "$verify_worktree" ] && [ -d "$verify_worktree" ]; then
+    git worktree remove --force "$verify_worktree" >/dev/null 2>&1 ||
+      rm -rf "$verify_worktree"
+  fi
+}
+trap cleanup_verify_worktree EXIT HUP INT TERM
+
+if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
+  root="$(git rev-parse --show-toplevel)"
+  verify_worktree="$(mktemp -d "${TMPDIR:-/tmp}/dao-prepush.XXXXXX")"
+  echo "pre-push: modified tracked files; typechecking $pushed_commit in a clean worktree"
+  if git worktree add --detach "$verify_worktree" "$pushed_commit" >/dev/null 2>&1; then
+    # Shared node_modules is read-only, and only for tsc. The build below still
+    # runs in this checkout, so Turbopack never sees node_modules outside it.
+    ln -s "$root/node_modules" "$verify_worktree/node_modules"
+    if ! ( cd "$verify_worktree" && ./node_modules/.bin/tsc --noEmit ); then
+      cleanup_verify_worktree
+      verify_worktree=""
+      echo "pre-push: the commit being pushed does not typecheck (the working tree may)." >&2
+      echo "pre-push: commit the missing change, or push with --no-verify if this is deliberate." >&2
+      exit 1
+    fi
+    cleanup_verify_worktree
+    verify_worktree=""
+  else
+    echo "pre-push: WARNING: could not create a worktree; the gate below tests the working tree only." >&2
+    rm -rf "$verify_worktree"
+    verify_worktree=""
+  fi
+fi
+
 echo "pre-push: running the CI gate (typecheck, spine, content, tests, build)"
 pnpm verify:ci
