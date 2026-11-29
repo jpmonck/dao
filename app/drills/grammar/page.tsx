@@ -122,7 +122,7 @@ export default async function GrammarDrillPage({
 
           <section aria-labelledby="unit-drill-heading" className="mt-8">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h2 id="unit-drill-heading" className="text-xl font-semibold">
+              <h2 id="unit-drill-heading" className="text-h3 font-semibold">
                 Practise Unit {requestedUnit.index}
               </h2>
               <p className="text-sm text-muted-foreground">
@@ -317,7 +317,7 @@ export default async function GrammarDrillPage({
 
         <section aria-labelledby="drill-heading" className="mt-8">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 id="drill-heading" className="text-xl font-semibold">
+            <h2 id="drill-heading" className="text-h3 font-semibold">
               Practise
             </h2>
             <p className="text-sm text-muted-foreground">
