@@ -4,7 +4,9 @@
  * Core game mechanics: XP calculation, leveling, achievements, streaks
  */
 
-import { createClient } from '@supabase/supabase-js';
+import { createClient as createSupabaseClient } from '@supabase/supabase-js';
+import { createOptionalClient } from '../supabase/client';
+import { readSupabaseConfig } from '../supabase/configured';
 import { GameProgressionEngine } from './progression';
 import { AchievementEngine } from './achievements';
 
@@ -30,29 +32,56 @@ export interface SessionResult {
 
 export class GameEngine {
   private userId: string;
+  /**
+   * Null when this deployment has no account system — which is a supported
+   * configuration, not an error. Every method below checks it and answers with
+   * an empty result rather than throwing, so practice still counts locally.
+   */
   private supabase: any;
 
   constructor(userId: string, supabaseUrl?: string, supabaseKey?: string) {
     this.userId = userId;
     if (supabaseUrl && supabaseKey) {
-      this.supabase = createClient(supabaseUrl, supabaseKey);
-    } else if (typeof window !== 'undefined') {
-      // Client-side: use client helper
-      const { createClient: createBrowserClient } = require('@/lib/supabase/client');
-      this.supabase = createBrowserClient();
-    } else {
-      // Server-side: use environment variables
-      this.supabase = createClient(
-        process.env.NEXT_PUBLIC_SUPABASE_URL!,
-        process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-      );
+      this.supabase = createSupabaseClient(supabaseUrl, supabaseKey);
+      return;
     }
+
+    const config = readSupabaseConfig();
+    if (!config) {
+      this.supabase = null;
+      return;
+    }
+
+    if (typeof window !== 'undefined') {
+      // Client-side: the optional browser client (null if it cannot be built).
+      this.supabase = createOptionalClient();
+    } else {
+      // Server-side: a plain client is enough; there is no session cookie to
+      // refresh here and the caller has already resolved the user.
+      this.supabase = createSupabaseClient(config.url, config.anonKey);
+    }
+  }
+
+  /** Whether game progress can be persisted to an account at all. */
+  get accountsAvailable(): boolean {
+    return this.supabase !== null;
   }
 
   /**
    * Complete a practice session and update all game state
    */
   async completePracticeSession(sessionData: PracticeSessionData): Promise<SessionResult> {
+    if (!this.supabase) {
+      // Nothing to persist and no account to persist it to. The browser's own
+      // progress stores already recorded the practice.
+      return {
+        xpEarned: 0,
+        newLevel: null,
+        unlockedAchievements: [],
+        streakUpdated: false,
+      };
+    }
+
     // Calculate XP
     const xpEarned = this.calculateXP(sessionData);
 
@@ -141,6 +170,8 @@ export class GameEngine {
    * Update daily streak
    */
   private async updateStreak(): Promise<boolean> {
+    if (!this.supabase) return false;
+
     const today = new Date().toISOString().split('T')[0];
 
     const { data: currentState } = await this.supabase
@@ -197,6 +228,8 @@ export class GameEngine {
     currentLevel: number,
     dailyStreak: number
   ): Promise<Array<{ id: string; name: string; tier: string }>> {
+    if (!this.supabase) return [];
+
     // Get existing achievements
     const { data: existingAchievements } = await this.supabase
       .from('user_achievements')
@@ -253,6 +286,8 @@ export class GameEngine {
    * Get current game state
    */
   async getGameState() {
+    if (!this.supabase) return null;
+
     const { data } = await this.supabase
       .from('user_game_progress')
       .select('*')

@@ -1,6 +1,7 @@
 "use client";
 
-import { createClient } from "@/lib/supabase/client";
+import { createOptionalClient } from "@/lib/supabase/client";
+import { AccountsUnavailable } from "../accounts-unavailable";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -16,6 +17,7 @@ import { useRouter } from 'next/navigation';
 import { useState } from "react";
 
 export default function SignUpPage() {
+  const [supabase] = useState(() => createOptionalClient());
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [displayName, setDisplayName] = useState("");
@@ -25,7 +27,7 @@ export default function SignUpPage() {
 
   const handleSignUp = async (e: React.FormEvent) => {
     e.preventDefault();
-    const supabase = createClient();
+    if (!supabase) return;
     setIsLoading(true);
     setError(null);
 
@@ -50,6 +52,10 @@ export default function SignUpPage() {
       setIsLoading(false);
     }
   };
+
+  if (!supabase) {
+    return <AccountsUnavailable title="Create Account" />;
+  }
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background p-4">

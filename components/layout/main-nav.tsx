@@ -30,6 +30,7 @@ import {
   Gauge,
   Network,
   Ellipsis,
+  HardDrive,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -42,7 +43,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { createClient } from "@/lib/supabase/client";
+import { createOptionalClient } from "@/lib/supabase/client";
 import { useLanguage } from "@/lib/i18n/language-context";
 import { LanguageSelector } from "@/components/i18n/LanguageSelector";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
@@ -179,8 +180,11 @@ export function MainNav() {
   const { t, tWithPinyin, language } = useLanguage();
   const [user, setUser] = useState<any>(null);
   const [userProfile, setUserProfile] = useState<any>(null);
-  const [loading, setLoading] = useState(true);
-  const supabase = createClient();
+  // Accounts are optional. `null` here means this deployment has no Supabase
+  // project at all (or its variables are malformed): the learner is anonymous
+  // by configuration, not by choice, and there is nothing to wait for.
+  const [supabase] = useState(() => createOptionalClient());
+  const [loading, setLoading] = useState(supabase !== null);
 
   // Whether the wide row fits is measured, not guessed: the bar renders a
   // hidden copy of the row at its natural width and compares that with the
@@ -235,8 +239,15 @@ export function MainNav() {
   }, [language, loading]);
 
   useEffect(() => {
+    // No account system: nobody can be signed in, so settle immediately rather
+    // than leaving an avatar skeleton on screen forever.
+    if (!supabase) {
+      setLoading(false);
+      return;
+    }
+
     loadUser();
-    
+
     // Listen for auth changes
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
       if (session?.user) {
@@ -252,9 +263,14 @@ export function MainNav() {
       subscription.unsubscribe();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [supabase]);
 
   async function loadUser() {
+    if (!supabase) {
+      setLoading(false);
+      return;
+    }
+
     try {
       const { data: { user: currentUser } } = await supabase.auth.getUser();
       if (currentUser) {
@@ -269,6 +285,8 @@ export function MainNav() {
   }
 
   async function loadUserProfile(userId: string) {
+    if (!supabase) return;
+
     try {
       const { data: profile } = await supabase
         .from('profiles')
@@ -285,6 +303,8 @@ export function MainNav() {
   }
 
   async function handleLogout() {
+    if (!supabase) return;
+
     try {
       await supabase.auth.signOut();
       router.push('/');
@@ -440,6 +460,15 @@ export function MainNav() {
                     </p>
                     <ThemeToggle variant="panel" />
                   </div>
+                  {supabase ? null : (
+                    <>
+                      <DropdownMenuSeparator />
+                      <p className="px-3 py-2 text-xs leading-relaxed text-text-muted">
+                        Progress is saved on this device. An account only
+                        carries it to other devices.
+                      </p>
+                    </>
+                  )}
                 </DropdownMenuContent>
               </DropdownMenu>
             </div>
@@ -570,7 +599,7 @@ export function MainNav() {
                 </DropdownMenuContent>
               </DropdownMenu>
             </>
-          ) : (
+          ) : supabase ? (
             <div className="flex items-center space-x-2">
               <Link href="/auth/login">
                 <Button variant="ghost" size="sm">
@@ -591,6 +620,24 @@ export function MainNav() {
                 </Button>
               </Link>
             </div>
+          ) : (
+            /*
+              No account system is installed. That is the anonymous state, not a
+              broken one: every lesson and drill is usable, progress is in this
+              browser, and an account would only carry it to another device.
+              A sign-in link here would be a dead end, so the account slot says
+              where progress lives instead.
+            */
+            <Link
+              href="/progress"
+              title="Progress is saved on this device. An account only carries it to other devices."
+              aria-label="Progress is saved on this device. An account only carries it to other devices."
+            >
+              <Button variant="ghost" size="sm" className="gap-1.5">
+                <HardDrive className="h-4 w-4" />
+                <span className="hidden lg:inline">On this device</span>
+              </Button>
+            </Link>
           )}
         </div>
       </div>
