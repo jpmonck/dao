@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T14:23:30.835Z",
+  "generatedAt": "2026-11-29T14:33:05.273Z",
   "provider": "azure",
   "entries": {
     "w00004": {
@@ -74410,6 +74410,13 @@
       "text": "灾害",
       "file": "/audio/zh/321488baee2cd8ebc19f70f5fe0c6dc3167b1eae.mp3",
       "bytes": 8496,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我住学校外边，天天坐车上班。": {
+      "lang": "zh",
+      "text": "我住学校外边，天天坐车上班。",
+      "file": "/audio/zh/4ab73ddeaa09bf21e51a1b052c6d388b355ab4ec.mp3",
+      "bytes": 22032,
       "voice": "zh-CN-XiaoxiaoNeural"
     }
   }

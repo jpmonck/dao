@@ -144,38 +144,29 @@ function taughtInBand(band: number, token: string): { index: number; as: string 
 }
 
 /**
- * One measured exception, named so a later reader can check it.
+ * No measured exception remains. Kept as an empty list rather than deleted so
+ * the reader of this file can see that the 每 gap was closed deliberately.
  *
- * Unit 9's line 我住学校外边，每天坐车上班。uses 每, which the vendor HSK 1 list
- * simply does not contain: it is a 507th-ranked character in the frequency
- * table but not one of the 300 Band 1 words, so 每天 cannot tokenise as a known
- * word. That is a character-level gap in the word list, not a sequencing fault,
- * and it is the only unknown token in Band 1 measured at `fd4c945`.
+ * History: unit 9's line 我住学校外边，每天坐车上班。used 每, which the vendor
+ * HSK 1 list does not contain (507th-ranked character but not one of the 300
+ * Band 1 words), so 每天 could not tokenise. It was allowlisted at 5/6 turns
+ * because adding 每 would break the 300-word band and lowering the bar would
+ * hide a regression.
  *
- * Do not fix this by adding 每 (the band is exactly 300 words) and do not fix
- * it by lowering the bar for everyone (that would hide a real regression).
+ * Closed the third way, by rewriting the line to 天天 — 天 is taught in the same
+ * unit, so the turn now reads without a gap and Band 1 measures 100%. Nothing
+ * was added to the word list and no floor was lowered.
  */
-const BAND1_ALLOWLISTED_GAPS: ReadonlyArray<{ unitId: string; token: string; reason: string }> = [
-  {
-    unitId: "hsk1-u009",
-    token: "每",
-    reason:
-      "每 is absent from the vendor HSK 1 word list, so 每天 is a character gap, not a later-unit word.",
-  },
-];
+const BAND1_ALLOWLISTED_GAPS: ReadonlyArray<{ unitId: string; token: string; reason: string }> = [];
 
-/** The strict (nothing forgiven) figure measured for an allowlisted unit. */
-const BAND1_STRICT_FLOOR: Readonly<Record<string, number>> = {
-  // hsk1-u009: 5 of 6 turns, the other blocked only by 每.
-  "hsk1-u009": 83.333,
-};
+/** Per-unit floors, where a unit needs one stricter than the shared bar. */
+const BAND1_STRICT_FLOOR: Readonly<Record<string, number>> = {};
 
 /**
- * Mean own-dialogue readability across Band 1, measured today as 19 units at
- * 100% and unit 9 at 5/6 (83.333…): 99.1666…%, the "99.2%" in the resequencing
- * commit. Ratchet only.
+ * Mean own-dialogue readability across Band 1. Measured 2026-11-30 at 100%:
+ * every unit 6/6 turns after unit 9's 每天 → 天天 rewrite. Ratchet only.
  */
-const BAND1_MEAN_READABLE_FLOOR = 99.16;
+const BAND1_MEAN_READABLE_FLOOR = 100;
 
 /**
  * How far ahead of its unit a dialogue may reach for a word. Measured: zero.
@@ -692,8 +683,8 @@ describe("Band 3 meets the same bar as Bands 1 and 2", () => {
     const band1 = measureBandSequencing(1);
     const band2 = measureBandSequencing(2);
     assert.ok(
-      band1.meanReadablePct + PCT_EPSILON >= 99.16,
-      `harness measures Band 1 at ${band1.meanReadablePct.toFixed(2)}%, not the measured 99.16%`,
+      band1.meanReadablePct + PCT_EPSILON >= 100,
+      `harness measures Band 1 at ${band1.meanReadablePct.toFixed(2)}%, not the measured 100%`,
     );
     assert.equal(band1.totalForwardReferences, 0, "harness disagrees with Band 1 on forward references");
     assert.ok(band1.totalOwnItems >= 97, `harness measures Band 1 at ${band1.totalOwnItems} own items`);

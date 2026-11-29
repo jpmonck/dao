@@ -1192,8 +1192,33 @@
           ]
         },
         {
-          "id": "hsk1-u009:t2:cloze",
+          "id": "hsk1-u009:t1:cloze",
           "kind": "cloze",
+          "grammarId": "d:hsk1-u009",
+          "grammarTitle": "Unit 9 dialogue",
+          "grammarPattern": null,
+          "band": 1,
+          "exampleIndex": 1,
+          "exampleZh": "我住学校外边，天天坐车上班。",
+          "prompt": "I live just outside the school and take the bus to work every day.",
+          "explanation": null,
+          "explanationSource": "none",
+          "openEnded": false,
+          "unitId": "hsk1-u009",
+          "source": "dialogue",
+          "originUnitId": "hsk1-u009",
+          "text": "我住＿＿外边，天天坐车上班。",
+          "answer": "学校",
+          "options": [
+            "上午",
+            "下午",
+            "学校",
+            "学生"
+          ]
+        },
+        {
+          "id": "hsk1-u009:t2:order",
+          "kind": "order",
           "grammarId": "d:hsk1-u009",
           "grammarTitle": "Unit 9 dialogue",
           "grammarPattern": null,
@@ -1207,18 +1232,26 @@
           "unitId": "hsk1-u009",
           "source": "dialogue",
           "originUnitId": "hsk1-u009",
-          "text": "坐什么车？＿＿吗？",
-          "answer": "出租车",
-          "options": [
-            "面条儿",
+          "granularity": "word",
+          "fragments": [
+            "什么",
+            "吗？",
+            "车？",
+            "坐",
+            "出租车"
+          ],
+          "solution": [
+            "坐",
+            "什么",
+            "车？",
             "出租车",
-            "电影院",
-            "对不起"
-          ]
+            "吗？"
+          ],
+          "answer": "坐什么车？出租车吗？"
         },
         {
-          "id": "hsk1-u009:t3:order",
-          "kind": "order",
+          "id": "hsk1-u009:t3:cloze",
+          "kind": "cloze",
           "grammarId": "d:hsk1-u009",
           "grammarTitle": "Unit 9 dialogue",
           "grammarPattern": null,
@@ -1232,22 +1265,18 @@
           "unitId": "hsk1-u009",
           "source": "dialogue",
           "originUnitId": "hsk1-u009",
-          "granularity": "clause",
-          "fragments": [
-            "七点十分到。",
-            "我坐火车，",
-            "不坐出租车。"
-          ],
-          "solution": [
-            "不坐出租车。",
-            "我坐火车，",
-            "七点十分到。"
-          ],
-          "answer": "不坐出租车。我坐火车，七点十分到。"
+          "text": "不坐出租车。我坐＿＿，七点十分到。",
+          "answer": "火车",
+          "options": [
+            "下午",
+            "上午",
+            "火车",
+            "东西"
+          ]
         },
         {
-          "id": "hsk1-u009:t4:cloze",
-          "kind": "cloze",
+          "id": "hsk1-u009:t4:order",
+          "kind": "order",
           "grammarId": "d:hsk1-u009",
           "grammarTitle": "Unit 9 dialogue",
           "grammarPattern": null,
@@ -1261,43 +1290,22 @@
           "unitId": "hsk1-u009",
           "source": "dialogue",
           "originUnitId": "hsk1-u009",
-          "text": "你＿＿去上学吗？",
-          "answer": "开车",
-          "options": [
-            "再见",
-            "上班",
-            "下班",
-            "开车"
-          ]
-        },
-        {
-          "id": "hsk1-u009:t5:order",
-          "kind": "order",
-          "grammarId": "d:hsk1-u009",
-          "grammarTitle": "Unit 9 dialogue",
-          "grammarPattern": null,
-          "band": 1,
-          "exampleIndex": 5,
-          "exampleZh": "不开车。下午五点下班，我坐飞机回中国。",
-          "prompt": "No. I finish at five, and then I fly home to China.",
-          "explanation": null,
-          "explanationSource": "none",
-          "openEnded": false,
-          "unitId": "hsk1-u009",
-          "source": "dialogue",
-          "originUnitId": "hsk1-u009",
-          "granularity": "clause",
+          "granularity": "word",
           "fragments": [
-            "下午五点下班，",
-            "我坐飞机回中国。",
-            "不开车。"
+            "吗？",
+            "你",
+            "上学",
+            "去",
+            "开车"
           ],
           "solution": [
-            "不开车。",
-            "下午五点下班，",
-            "我坐飞机回中国。"
+            "你",
+            "开车",
+            "去",
+            "上学",
+            "吗？"
           ],
-          "answer": "不开车。下午五点下班，我坐飞机回中国。"
+          "answer": "你开车去上学吗？"
         }
       ]
     },

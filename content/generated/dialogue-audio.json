@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T13:52:20.096Z",
+  "generatedAt": "2026-11-29T14:32:59.990Z",
   "provider": "azure",
   "talkers": {
     "zh-CN-XiaoxiaoNeural": {
@@ -414,9 +414,9 @@
     },
     "hsk1-u009#1": {
       "lang": "zh",
-      "text": "我住学校外边，每天坐车上班。",
-      "file": "/audio/dialogue/1c581818990d4beac1ef46720bbbd84349589016.mp3",
-      "bytes": 19296,
+      "text": "我住学校外边，天天坐车上班。",
+      "file": "/audio/dialogue/e94ba035bc503276a65c0cc650be730c11364aff.mp3",
+      "bytes": 20016,
       "voice": "zh-CN-YunfengNeural",
       "talker": "yunfeng",
       "speaker": "B"
