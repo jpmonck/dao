@@ -1,0 +1,123 @@
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+
+import { isSpeakableExample, toneAskingWords } from "@/lib/audio/build-lesson";
+import { getReviewGrammar, getReviewWords, getUnit, getUnits } from "@/lib/content/load";
+
+/**
+ * The lesson's opening review says "You have heard this before." That sentence
+ * has to be true, or a beginner's first minute is a guessing game: the first
+ * unit used to open by announcing 两点、七点零五、九点二十（分）、十点半.
+ */
+function taughtBefore(unitId: string): Set<string> {
+  const units = getUnits();
+  const self = units.find((unit) => unit.id === unitId);
+  assert.ok(self, `${unitId} exists`);
+  const ids = new Set<string>();
+  for (const unit of units) {
+    if (unit.band < self.band || (unit.band === self.band && unit.index < self.index)) {
+      for (const id of unit.grammarIds) ids.add(id);
+    }
+  }
+  return ids;
+}
+
+describe("lesson review", () => {
+  it("never reviews a grammar point from a unit not yet reached", () => {
+    for (const unit of getUnits()) {
+      const taught = taughtBefore(unit.id);
+      for (const point of getReviewGrammar(unit)) {
+        assert.ok(
+          taught.has(point.id),
+          `${unit.id} reviews ${point.id} (${point.title}), which no earlier unit teaches`,
+        );
+      }
+    }
+  });
+
+  it("gives the very first unit nothing to review", () => {
+    const unit = getUnit("hsk1-u001");
+    assert.ok(unit);
+    assert.deepEqual(getReviewGrammar(unit), []);
+    assert.deepEqual(getReviewWords(unit), []);
+  });
+
+  it("reaches back across a band boundary", () => {
+    // Band 2 unit 1 has no siblings; its review must still come from band 1.
+    const unit = getUnit("hsk2-u001");
+    assert.ok(unit);
+    const words = getReviewWords(unit);
+    assert.ok(words.length > 0, "a new band must still review the previous band");
+    assert.ok(words.every((word) => word.band === 1), "review must come from earlier bands");
+
+    const points = getReviewGrammar(unit);
+    assert.ok(points.length > 0, "a new band must still review earlier grammar");
+    assert.ok(points.every((point) => point.band === 1), "review must come from earlier bands");
+  });
+
+  it("speaks utterances, not tables", () => {
+    // Shapes taken from real syllabus entries.
+    assert.equal(isSpeakableExample("两点、七点零五、九点二十（分）、十点半"), false);
+    assert.equal(isSpeakableExample("2022年2月4日"), false);
+    assert.equal(isSpeakableExample("一个、两百、五十八、一百零六"), false);
+    assert.equal(isSpeakableExample("买东西、回学校、去公司"), false);
+    assert.equal(isSpeakableExample("我哥哥是大学生。"), true);
+    assert.equal(isSpeakableExample("他是中国人吗？"), true);
+    assert.equal(isSpeakableExample("谢谢"), true);
+  });
+
+  it("always finds a sentence to say, once there is anything to review", () => {
+    // Every unit past the first must offer the builder at least one example it
+    // can speak. A silent review block is worse than a short one.
+    for (const unit of getUnits()) {
+      const points = getReviewGrammar(unit);
+      if (points.length === 0) continue;
+      const speakable = points.some((point) =>
+        point.examples.some((example) => example.zh && isSpeakableExample(example.zh)),
+      );
+      assert.ok(speakable, `${unit.id} has taught grammar but nothing a narrator can say`);
+    }
+  });
+
+  it("varies the sentence across neighbouring units", () => {
+    // Three consecutive units opening on the same line reads as a bug to a
+    // learner even when each one is individually valid review.
+    const opening = ["hsk1-u002", "hsk1-u003", "hsk1-u004", "hsk1-u005"].map((unitId) => {
+      const unit = getUnit(unitId);
+      assert.ok(unit);
+      const points = getReviewGrammar(unit);
+      for (const point of points) {
+        const example = point.examples.find((entry) => entry.zh && isSpeakableExample(entry.zh));
+        if (example) return example.zh;
+      }
+      return null;
+    });
+    assert.ok(new Set(opening.filter(Boolean)).size >= 2, `openings: ${opening.join(" / ")}`);
+  });
+});
+
+describe("ear training items", () => {
+  const word = (hanzi: string, pinyin: string) =>
+    ({ hanzi, pinyin } as unknown as Parameters<typeof toneAskingWords>[0][number]);
+
+  it("never asks which tone a mixed-tone word is", () => {
+    const asked = toneAskingWords([
+      word("大家", "dà jiā"),
+      word("谢谢", "xiè xie"),
+      word("学生", "xué sheng"),
+      word("一", "yī"),
+    ]);
+    assert.deepEqual(
+      asked.map((entry) => entry.hanzi),
+      ["谢谢", "学生", "一"],
+    );
+  });
+
+  it("falls back to the unit's own words when nothing is askable", () => {
+    const asked = toneAskingWords([word("大家", "dà jiā")]);
+    assert.deepEqual(
+      asked.map((entry) => entry.hanzi),
+      ["大家"],
+    );
+  });
+});

@@ -31,7 +31,7 @@ import {
 } from "../content/schema";
 import { pinyin as hanziPinyin } from "pinyin-pro";
 
-import { splitSyllables, toneSequence, toNumeric } from "../lib/content/pinyin";
+import { analyzeSyllable, splitSyllables, toneSequence, toNumeric } from "../lib/content/pinyin";
 import { BAND1_SYLLABUS } from "../lib/content/syllabus-band1";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -408,10 +408,17 @@ const wordOverrides: Record<string, WordOverride | string> = fs.existsSync(overr
   ? (JSON.parse(fs.readFileSync(overridePath, "utf8")) as Record<string, WordOverride | string>)
   : {};
 
+const neutralTonePath = path.join(VENDOR, "neutral-tone.json");
+const neutralTone: Record<string, string> = fs.existsSync(neutralTonePath)
+  ? ((JSON.parse(fs.readFileSync(neutralTonePath, "utf8")) as { words?: Record<string, string> })
+      .words ?? {})
+  : {};
+
 
 const words: Word[] = [];
 const seenWords = new Set<string>();
 let repairedPinyin = 0;
+let neutralised = 0;
 
 vocabRows.forEach((row, index) => {
   const raw = row.Word;
@@ -437,6 +444,21 @@ vocabRows.forEach((row, index) => {
     const hanCharacters = Array.from(hanzi).filter((c) => /[\u4e00-\u9fff]/.test(c));
     if (overrideTones.length === hanCharacters.length) {
       analysed = { display: override.pinyin, tones: overrideTones, repaired: false };
+    }
+  }
+  // Citation forms from the syllabus keep a full tone on syllables that speech
+  // neutralises: 谢谢 is printed xiè xiè and said xiè xie. Correct only the
+  // tone, never the reading — the guard below rejects anything else.
+  const neutral = neutralTone[hanzi];
+  if (neutral && neutral !== analysed.display) {
+    const hanCharacters = Array.from(hanzi).filter((c) => /[\u4e00-\u9fff]/.test(c));
+    const neutralSyllables = splitSyllables(neutral);
+    const sameLetters =
+      neutralSyllables.map((s) => analyzeSyllable(s).plain).join("") ===
+      splitSyllables(analysed.display).map((s) => analyzeSyllable(s).plain).join("");
+    if (neutralSyllables.length === hanCharacters.length && sameLetters) {
+      analysed = { display: neutral, tones: toneSequence(neutral), repaired: false };
+      neutralised += 1;
     }
   }
   const pinyin = analysed.display;
@@ -995,4 +1017,5 @@ fs.writeFileSync(path.join(OUT, "review-queue.csv"), `${reviewCsv}\n`);
 console.log(`\nSyllabus: ${syllabusLabel}`);
 console.log(`Units:    ${units.length} (${HSK_BANDS.map((b) => `L${b}:${bandUnitCounters.get(b)}`).join(" ")})`);
 console.log(`Flagged:  ${words.filter((w) => w.reviewFlags.length > 0).length} words need review`);
-console.log(`Pinyin:   ${repairedPinyin} words re-syllabified from the syllabus spelling\n`);
+console.log(`Pinyin:   ${repairedPinyin} words re-syllabified from the syllabus spelling`);
+console.log(`Neutral:  ${neutralised} words given their spoken neutral tone\n`);

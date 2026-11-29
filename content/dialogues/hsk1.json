@@ -40,20 +40,32 @@
     },
     {
       "unitId": "hsk1-u002",
-      "title": "Who is that?",
-      "setting": "A student asks a classmate about the man standing at the front.",
+      "title": "Late again",
+      "setting": "You slip into class late. You apologise, the teacher waves it off, and you ask who the two people at the front are.",
       "turns": [
         {
           "speaker": "A",
-          "hanzi": "同学，你好！他是我们老师吗？",
-          "pinyin": "tóng xué，nǐ hǎo！tā shì wǒ men lǎo shī ma？",
-          "en": "Hello! Is he our teacher?"
+          "hanzi": "老师，对不起！",
+          "pinyin": "lǎo shī，duì bu qǐ！",
+          "en": "Teacher, I'm sorry!"
         },
         {
           "speaker": "B",
-          "hanzi": "是，他是我们老师。",
-          "pinyin": "shì，tā shì wǒ men lǎo shī。",
-          "en": "Yes, he's our teacher."
+          "hanzi": "没关系。同学们，请。",
+          "pinyin": "méi guān xi。tóng xué men，qǐng。",
+          "en": "It's all right. Everyone, please go ahead."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "请问，他们是您学生吗？",
+          "pinyin": "qǐng wèn，tā men shì nín xué sheng ma？",
+          "en": "Excuse me — are they your students?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "是，她是我们学生，他是朋友。",
+          "pinyin": "shì，tā shì wǒ men xué sheng，tā shì péng you。",
+          "en": "Yes. She's our student, and he's a friend."
         },
         {
           "speaker": "A",
@@ -63,109 +75,126 @@
         },
         {
           "speaker": "B",
-          "hanzi": "不客气。",
-          "pinyin": "bú kè qi。",
-          "en": "You're welcome."
-        },
-        {
-          "speaker": "A",
-          "hanzi": "对不起，再见！",
-          "pinyin": "duì bu qǐ，zài jiàn！",
-          "en": "Sorry, see you!"
+          "hanzi": "不客气。大家再见！",
+          "pinyin": "bú kè qi。dà jiā zài jiàn！",
+          "en": "You're welcome. Goodbye, everyone!"
         }
       ],
       "targetWords": [
-        "同学",
+        "对不起",
+        "没关系",
+        "请问",
+        "他们",
+        "朋友",
         "谢谢",
         "不客气"
       ],
-      "notes": "谢谢/不客气 arrive as a pair, because a thank-you with no reply teaches half a phrase."
+      "notes": "对不起 is an apology, never a farewell: the old version ended with 对不起，再见, which teaches a beginner to apologise when leaving. 请 here is the teacher letting the class continue, not 'please' as a request."
     },
     {
       "unitId": "hsk1-u003",
-      "title": "Counting out loud",
-      "setting": "A teacher asks a student to count to ten, then in hundreds.",
+      "title": "Numbers on the board",
+      "setting": "Roll call turns into a number drill: the class counts off, then reads a price off the board.",
       "turns": [
         {
           "speaker": "A",
-          "hanzi": "老师，一二三四五。",
-          "pinyin": "lǎo shī，yī èr sān sì wǔ。",
-          "en": "Teacher — one, two, three, four, five."
+          "hanzi": "同学们，一二三四五六七八九十。",
+          "pinyin": "tóng xué men，yī èr sān sì wǔ liù qī bā jiǔ shí。",
+          "en": "Everyone — one, two, three, four, five, six, seven, eight, nine, ten."
         },
         {
           "speaker": "B",
-          "hanzi": "六七八九十。",
-          "pinyin": "liù qī bā jiǔ shí。",
-          "en": "Six, seven, eight, nine, ten."
+          "hanzi": "老师，我们几个人？",
+          "pinyin": "lǎo shī，wǒ men jǐ ge rén？",
+          "en": "Teacher, how many of us are there?"
         },
         {
           "speaker": "A",
-          "hanzi": "一百，二百，三百。",
-          "pinyin": "yī bǎi，èr bǎi，sān bǎi。",
-          "en": "One hundred, two hundred, three hundred."
+          "hanzi": "你们十一个人。",
+          "pinyin": "nǐ men shí yī ge rén。",
+          "en": "There are eleven of you."
         },
         {
           "speaker": "B",
-          "hanzi": "很好！",
-          "pinyin": "hěn hǎo！",
-          "en": "Very good!"
+          "hanzi": "这个手机多少钱？",
+          "pinyin": "zhè ge shǒu jī duō shao qián？",
+          "en": "How much is this phone?"
         },
         {
           "speaker": "A",
-          "hanzi": "谢谢老师！再见！",
-          "pinyin": "xiè xie lǎo shī！zài jiàn！",
-          "en": "Thank you, teacher! See you!"
+          "hanzi": "一千二百。",
+          "pinyin": "yì qiān èr bǎi。",
+          "en": "One thousand two hundred."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "不是一千二百，是一千零二十。",
+          "pinyin": "bú shì yì qiān èr bǎi，shì yì qiān líng èr shí。",
+          "en": "Not one thousand two hundred — one thousand and twenty."
         }
       ],
       "targetWords": [
         "一",
-        "百",
-        "十"
+        "几",
+        "多少",
+        "千",
+        "零"
       ],
-      "notes": "Numbers are drilled in runs, not as isolated cards: 二十 and 二百 only make sense as patterns."
+      "notes": "Numbers are learned in runs: 一二三四五六七八九十 is how a class counts off, 十一个人 shows 十 + 一 with a measure word, and 一千零二十 shows why 零 exists — without it 1200 and 1020 look the same."
     },
     {
       "unitId": "hsk1-u004",
-      "title": "What time is it?",
-      "setting": "A student stops the teacher after class to ask the time and arrange tomorrow.",
+      "title": "Yesterday, today, tomorrow",
+      "setting": "Two classmates compare what time their classes start, then find a slot they both have free.",
       "turns": [
         {
           "speaker": "A",
-          "hanzi": "老师，现在几点？",
-          "pinyin": "lǎo shī，xiàn zài jǐ diǎn？",
-          "en": "Teacher, what time is it now?"
+          "hanzi": "昨天早上你几点来？",
+          "pinyin": "zuó tiān zǎo shang nǐ jǐ diǎn lái？",
+          "en": "What time did you come in yesterday morning?"
         },
         {
           "speaker": "B",
-          "hanzi": "现在十点。",
-          "pinyin": "xiàn zài shí diǎn。",
-          "en": "It's ten o'clock."
+          "hanzi": "八点。今天八点半。",
+          "pinyin": "bā diǎn。jīn tiān bā diǎn bàn。",
+          "en": "Eight. Today, half past eight."
         },
         {
           "speaker": "A",
-          "hanzi": "我上午有时间。",
-          "pinyin": "wǒ shàng wǔ yǒu shí jiān。",
-          "en": "I have time in the morning."
+          "hanzi": "明天呢？你什么时候有时间？",
+          "pinyin": "míng tiān ne？nǐ shén me shí hou yǒu shí jiān？",
+          "en": "And tomorrow? When do you have time?"
         },
         {
           "speaker": "B",
-          "hanzi": "好，明天上午再见！",
-          "pinyin": "hǎo，míng tiān shàng wǔ zài jiàn！",
-          "en": "Good — see you tomorrow morning!"
+          "hanzi": "明天上午十点。下午、晚上有时间。",
+          "pinyin": "míng tiān shàng wǔ shí diǎn。xià wǔ、wǎn shang yǒu shí jiān。",
+          "en": "Ten tomorrow morning. I am free in the afternoon and the evening."
         },
         {
           "speaker": "A",
-          "hanzi": "谢谢！再见！",
-          "pinyin": "xiè xie！zài jiàn！",
-          "en": "Thanks! See you!"
+          "hanzi": "中午我有时间。现在几点？",
+          "pinyin": "zhōng wǔ wǒ yǒu shí jiān。xiàn zài jǐ diǎn？",
+          "en": "I have time at noon. What time is it now?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "十一点二十分。十分钟后你来。",
+          "pinyin": "shí yī diǎn èr shí fēn。shí fēn zhōng hòu nǐ lái。",
+          "en": "Twenty past eleven. Come by in ten minutes."
         }
       ],
       "targetWords": [
-        "现在",
-        "点",
-        "时间"
+        "昨天",
+        "今天",
+        "明天",
+        "上午",
+        "下午",
+        "时间",
+        "分",
+        "分钟"
       ],
-      "notes": "The clock is the first place 有 does real work: 有时间 is a sentence a beginner will use daily."
+      "notes": "The old exchange answered 现在几点 with 我上午有时间, which is a non-sequitur. Time words are taught in the shape they are used: 昨天早上, 今天八点半, 明天上午十点, 十分钟后."
     },
     {
       "unitId": "hsk1-u005",

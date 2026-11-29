@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T02:30:41.520Z",
+  "generatedAt": "2026-11-29T03:43:15.095Z",
   "provider": "azure",
   "talkers": {
     "zh-CN-XiaoxiaoNeural": {
@@ -90,23 +90,41 @@
     },
     "hsk1-u002#0": {
       "lang": "zh",
-      "text": "同学，你好！他是我们老师吗？",
-      "file": "/audio/dialogue/825473f7da02b6808ea01bf2fdde2768b6af88e8.mp3",
-      "bytes": 20448,
+      "text": "老师，对不起！",
+      "file": "/audio/dialogue/e95f3933ee475a090d34f137bb4a65a51bfdec6e.mp3",
+      "bytes": 10800,
       "voice": "zh-CN-YunyangNeural",
       "talker": "yunyang",
       "speaker": "A"
     },
     "hsk1-u002#1": {
       "lang": "zh",
-      "text": "是，他是我们老师。",
-      "file": "/audio/dialogue/ef55358db1f79d5c9498b41c5d3246ab863b6d6f.mp3",
-      "bytes": 15408,
+      "text": "没关系。同学们，请。",
+      "file": "/audio/dialogue/529e74e127e00d43bb7421cb4b45c7fb2b5bdd0b.mp3",
+      "bytes": 19584,
       "voice": "zh-CN-XiaochenNeural",
       "talker": "xiaochen",
       "speaker": "B"
     },
     "hsk1-u002#2": {
+      "lang": "zh",
+      "text": "请问，他们是您学生吗？",
+      "file": "/audio/dialogue/b549c4556e48b2da93676bde60314754dbd1b841.mp3",
+      "bytes": 14256,
+      "voice": "zh-CN-YunyangNeural",
+      "talker": "yunyang",
+      "speaker": "A"
+    },
+    "hsk1-u002#3": {
+      "lang": "zh",
+      "text": "是，她是我们学生，他是朋友。",
+      "file": "/audio/dialogue/5c9f53f941200bc9f2ff1d40748754551260e69b.mp3",
+      "bytes": 19872,
+      "voice": "zh-CN-XiaochenNeural",
+      "talker": "xiaochen",
+      "speaker": "B"
+    },
+    "hsk1-u002#4": {
       "lang": "zh",
       "text": "谢谢您！",
       "file": "/audio/dialogue/9bfd55b997a6b7a3269a8bac07ed50335ae6a1d8.mp3",
@@ -115,101 +133,83 @@
       "talker": "yunyang",
       "speaker": "A"
     },
-    "hsk1-u002#3": {
-      "lang": "zh",
-      "text": "不客气。",
-      "file": "/audio/dialogue/16c198b98df526219334f23882eb203ac7c7f3d3.mp3",
-      "bytes": 11232,
-      "voice": "zh-CN-XiaochenNeural",
-      "talker": "xiaochen",
-      "speaker": "B"
-    },
-    "hsk1-u002#4": {
-      "lang": "zh",
-      "text": "对不起，再见！",
-      "file": "/audio/dialogue/73a64cd3fc690dbbdcdfef56c2c0158499e5d8ef.mp3",
-      "bytes": 10800,
-      "voice": "zh-CN-YunyangNeural",
-      "talker": "yunyang",
-      "speaker": "A"
-    },
     "hsk1-u003#0": {
       "lang": "zh",
-      "text": "老师，一二三四五。",
-      "file": "/audio/dialogue/8fb641e5596dd7d81ab775625622bc9d1453f18a.mp3",
-      "bytes": 18720,
+      "text": "同学们，一二三四五六七八九十。",
+      "file": "/audio/dialogue/e26d15846c4b423d7a81d201540fcce493642521.mp3",
+      "bytes": 26064,
       "voice": "zh-CN-XiaoqiuNeural",
       "talker": "xiaoqiu",
       "speaker": "A"
     },
     "hsk1-u003#1": {
       "lang": "zh",
-      "text": "六七八九十。",
-      "file": "/audio/dialogue/93fc5914199f8ce078520b806cc2e0420149ee44.mp3",
-      "bytes": 13104,
+      "text": "老师，我们几个人？",
+      "file": "/audio/dialogue/cd798d8f99528e5d170afe79bb2de67f852be4af.mp3",
+      "bytes": 15552,
       "voice": "zh-CN-XiaohanNeural",
       "talker": "xiaohan",
       "speaker": "B"
     },
     "hsk1-u003#2": {
       "lang": "zh",
-      "text": "一百，二百，三百。",
-      "file": "/audio/dialogue/fc6ac0bcaf2eead56c28577fefe4fec98c08b7cd.mp3",
-      "bytes": 20160,
+      "text": "你们十一个人。",
+      "file": "/audio/dialogue/0150a093ab9c36a9ea1d5d77700b0f05d6a6ba23.mp3",
+      "bytes": 12528,
       "voice": "zh-CN-XiaoqiuNeural",
       "talker": "xiaoqiu",
       "speaker": "A"
     },
     "hsk1-u003#3": {
       "lang": "zh",
-      "text": "很好！",
-      "file": "/audio/dialogue/5c701493c3cb610640182dc0484b3227d47df274.mp3",
-      "bytes": 9072,
+      "text": "这个手机多少钱？",
+      "file": "/audio/dialogue/82fe8c210a6ef0d093c562f0f298ae4c3d4c1496.mp3",
+      "bytes": 14400,
       "voice": "zh-CN-XiaohanNeural",
       "talker": "xiaohan",
       "speaker": "B"
     },
     "hsk1-u004#0": {
       "lang": "zh",
-      "text": "老师，现在几点？",
-      "file": "/audio/dialogue/d197f4a40c0112da217c08782d1feefaea174225.mp3",
-      "bytes": 13680,
+      "text": "昨天早上你几点来？",
+      "file": "/audio/dialogue/a3d6ce9a50b0d012d1b5c033447ee7ea5c08cad2.mp3",
+      "bytes": 12528,
       "voice": "zh-CN-YunzeNeural",
       "talker": "yunze",
       "speaker": "A"
     },
     "hsk1-u004#1": {
       "lang": "zh",
-      "text": "现在十点。",
-      "file": "/audio/dialogue/2e34a643acab5b775a156ef8bb1aa21df62b5c22.mp3",
-      "bytes": 11088,
+      "text": "八点。今天八点半。",
+      "file": "/audio/dialogue/536952ca68a7a6db9999ed67f9c357bd0f5255b4.mp3",
+      "bytes": 18144,
       "voice": "zh-CN-XiaoyiNeural",
       "talker": "xiaoyi",
       "speaker": "B"
     },
     "hsk1-u004#2": {
       "lang": "zh",
-      "text": "我上午有时间。",
-      "file": "/audio/dialogue/e7cfe7766e3d1c771f79a8b9b06070715e11354b.mp3",
-      "bytes": 12096,
+      "text": "明天呢？你什么时候有时间？",
+      "file": "/audio/dialogue/f0bf9302f29276a3280454ded3eb800472fcd473.mp3",
+      "bytes": 20016,
       "voice": "zh-CN-YunzeNeural",
       "talker": "yunze",
       "speaker": "A"
     },
     "hsk1-u004#3": {
       "lang": "zh",
-      "text": "好，明天上午再见！",
-      "file": "/audio/dialogue/14a97f25898d22c460b2fc7770f5808c185584df.mp3",
-      "bytes": 15696,
+      "text": "明天上午十点。下午、晚上有时间。",
+      "file": "/audio/dialogue/24e74ef1d4ca8def82c8f1626665da16858a0688.mp3",
+      "bytes": 26496,
       "voice": "zh-CN-XiaoyiNeural",
       "talker": "xiaoyi",
       "speaker": "B"
     },
     "hsk1-u004#4": {
       "lang": "zh",
-      "text": "谢谢！再见！",
-      "file": "/audio/dialogue/d7ff10d91b3d3c79bf7a43dbb8682bdef0c0732b.mp3",
-      "bytes": 15408,
+      "text": "中午我有时间。现在几点？",
+      "file": "/audio/dialogue/42fe52eeb91763d6389ff93184178050775d6cc8.mp3",
+      "bytes": 22608,
       "voice": "zh-CN-YunzeNeural",
       "talker": "yunze",
       "speaker": "A"
@@ -10413,9 +10413,9 @@
     },
     "hsk1-u003#4": {
       "lang": "zh",
-      "text": "谢谢老师！再见！",
-      "file": "/audio/dialogue/74edfcc0d83ddd3a10ab2c888fafbb950784cb6f.mp3",
-      "bytes": 17856,
+      "text": "一千二百。",
+      "file": "/audio/dialogue/05ef14dde18ef3126b1ed3eb6b9363e4e5f67cf2.mp3",
+      "bytes": 12096,
       "voice": "zh-CN-XiaoqiuNeural",
       "talker": "xiaoqiu",
       "speaker": "A"
@@ -10454,6 +10454,33 @@
       "bytes": 8064,
       "voice": "zh-CN-YunjianNeural",
       "talker": "yunjian",
+      "speaker": "B"
+    },
+    "hsk1-u002#5": {
+      "lang": "zh",
+      "text": "不客气。大家再见！",
+      "file": "/audio/dialogue/d1eda54959cc893933abb8bc77d1be3c26e3a9ff.mp3",
+      "bytes": 16416,
+      "voice": "zh-CN-XiaochenNeural",
+      "talker": "xiaochen",
+      "speaker": "B"
+    },
+    "hsk1-u003#5": {
+      "lang": "zh",
+      "text": "不是一千二百，是一千零二十。",
+      "file": "/audio/dialogue/01b043d43623b288c532a3d12c1bc3ccee9c7ebe.mp3",
+      "bytes": 21888,
+      "voice": "zh-CN-XiaohanNeural",
+      "talker": "xiaohan",
+      "speaker": "B"
+    },
+    "hsk1-u004#5": {
+      "lang": "zh",
+      "text": "十一点二十分。十分钟后你来。",
+      "file": "/audio/dialogue/c8827effb444e0ef16fceafdcc79c091a5a67c2f.mp3",
+      "bytes": 23328,
+      "voice": "zh-CN-XiaoyiNeural",
+      "talker": "xiaoyi",
       "speaker": "B"
     }
   }

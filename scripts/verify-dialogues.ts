@@ -231,8 +231,28 @@ interface Row {
   band: number;
   turns: number;
   targets: number;
+  words: string;
   unmatched: string[];
 }
+
+/**
+ * How much of a unit's own vocabulary the dialogue actually puts in a sentence.
+ *
+ * Measured on the day it was added, so these are floors, not goals: the number
+ * for a unit may only go up. A 140-word band 7 unit cannot fit its list into a
+ * six-turn exchange, which is why the floor falls with band; what it stops is
+ * the regression to zero, where a unit teaches fifteen words and the dialogue
+ * uses three of them.
+ */
+const COVERAGE_FLOOR: Record<number, number> = {
+  1: 0.2,
+  2: 0.1,
+  3: 0.12,
+  4: 0.075,
+  5: 0.046875,
+  6: 0.041666666666666664,
+  7: 0.02142857142857143,
+};
 
 const rows: Row[] = [];
 let totalTurns = 0;
@@ -241,7 +261,7 @@ for (const unit of expectedUnits) {
   const dialogue = byUnit.get(unit.id);
   if (!dialogue) {
     failures.push(`${unit.id}: missing dialogue`);
-    rows.push({ unitId: unit.id, band: unit.band, turns: 0, targets: 0, unmatched: [] });
+    rows.push({ unitId: unit.id, band: unit.band, turns: 0, targets: 0, words: "-", unmatched: [] });
     continue;
   }
 
@@ -338,21 +358,35 @@ for (const unit of expectedUnits) {
   }
 
   totalTurns += dialogue.turns.length;
+
+  const usedWords = [...unitWordIds].filter((hanzi) => allHanzi.includes(hanzi));
+  const coverage = unitWordIds.size === 0 ? 1 : usedWords.length / unitWordIds.size;
+  const floor = COVERAGE_FLOOR[unit.band];
+  if (floor !== undefined && coverage < floor) {
+    failures.push(
+      `${unit.id}: dialogue uses ${usedWords.length}/${unitWordIds.size} unit words (${Math.round(
+        coverage * 100,
+      )}%), below the band ${unit.band} floor of ${Math.round(floor * 100)}%`,
+    );
+  }
+
   rows.push({
     unitId: unit.id,
     band: unit.band,
     turns: dialogue.turns.length,
     targets: dialogue.targetWords.length,
+    words: `${usedWords.length}/${unitWordIds.size}`,
     unmatched,
   });
 }
 
-const header = ["unit", "turns", "targets", "unmatched"];
+const header = ["unit", "turns", "targets", "words", "unmatched"];
 const widths = [
   Math.max(header[0].length, ...rows.map((row) => row.unitId.length)),
   Math.max(header[1].length, 5),
   Math.max(header[2].length, 7),
-  Math.max(header[3].length, 9),
+  Math.max(header[3].length, 5),
+  Math.max(header[4].length, 9),
 ];
 
 function formatRow(cells: string[]): string {
@@ -367,6 +401,7 @@ for (const row of rows) {
       row.unitId,
       String(row.turns),
       String(row.targets),
+      row.words,
       row.unmatched.length > 0 ? row.unmatched.join(",") : "-",
     ]),
   );

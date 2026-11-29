@@ -186,33 +186,58 @@ export function getGrammarForWord(hanzi: string, band?: HskBand, limit = 4): Gra
 }
 
 /**
- * Review material for a unit: the most recent earlier units of the same band,
- * newest first. Cross-day review is what the lesson script leans on so a short
- * unit still has something to retrieve.
+ * Review material for a unit: the most recent earlier units, newest first,
+ * walking back across band boundaries.
+ *
+ * Prior bands matter. Band 2 unit 1 has no siblings, so a same-band-only rule
+ * silently gave it no review at all — the six words a learner had just spent a
+ * week on were ignored because they happened to be in band 1.
  */
 export function getReviewWords(unit: Unit, limit = 6): Word[] {
-  const { unitsByBand } = load();
-  const siblings = (unitsByBand.get(unit.band) ?? []).filter((u) => u.index < unit.index);
+  const { units } = load();
+  const earlier = units
+    .filter((candidate) => candidate.band < unit.band || (candidate.band === unit.band && candidate.index < unit.index))
+    .sort((a, b) => b.band - a.band || b.index - a.index);
+
   const out: Word[] = [];
-  for (let i = siblings.length - 1; i >= 0 && out.length < limit; i -= 1) {
-    const words = getWordsForUnit(siblings[i].id).slice().reverse();
+  for (const candidate of earlier) {
+    const words = getWordsForUnit(candidate.id).slice().reverse();
     for (const word of words) {
-      if (out.length >= limit) break;
+      if (out.length >= limit) return out;
       out.push(word);
     }
   }
   return out;
 }
 
-export function getReviewGrammar(unit: Unit, limit = 1): GrammarPoint[] {
-  const { grammar, grammarById } = load();
-  const unitGrammar = new Set(unit.grammarIds);
-  const earlier = grammar.filter((g) => g.band <= unit.band && !unitGrammar.has(g.id));
-  if (earlier.length === 0) return [];
-  // Deterministic pick: nearest previous order within the band, else last of prior band.
-  const sameBand = earlier.filter((g) => g.band === unit.band);
-  const pool = sameBand.length > 0 ? sameBand : earlier;
-  return pool.slice(-limit);
+/**
+ * Grammar already met, for the lesson's "you have heard this before" line.
+ *
+ * The old rule took any point in the same band, including ones scheduled later
+ * in the syllabus: the very first lesson opened by telling a beginner they had
+ * heard 两点、七点零五、九点二十（分）、十点半, a table of clock forms from unit 4.
+ * Review must mean *earlier units*, or the sentence is a false claim and the
+ * learner's first minute is a guessing game.
+ */
+export function getReviewGrammar(unit: Unit, limit = 8): GrammarPoint[] {
+  const { units, grammarById } = load();
+  const taught = new Set<string>();
+  for (const candidate of units) {
+    const earlier =
+      candidate.band < unit.band ||
+      (candidate.band === unit.band && candidate.index < unit.index);
+    if (!earlier) continue;
+    for (const id of candidate.grammarIds) taught.add(id);
+  }
+
+  const pool = [...taught]
+    .map((id) => grammarById.get(id))
+    .filter((point): point is GrammarPoint => Boolean(point))
+    .sort((a, b) => a.band - b.band || a.order - b.order);
+
+  // Newest first: the caller wants the most recently taught point that can be
+  // spoken aloud, and some points only have table-shaped examples.
+  return pool.slice(-limit).reverse();
 }
 
 export interface BuiltLesson {

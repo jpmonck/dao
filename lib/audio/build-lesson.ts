@@ -309,7 +309,7 @@ export function buildLessonScript(sources: LessonSources): LessonScript {
 
   // ---- Ear: tone identification ------------------------------------------
   t.begin("ear");
-  const earWords = pickEvenly(words, Math.min(4, words.length));
+  const earWords = pickEvenly(toneAskingWords(words), Math.min(4, words.length));
   t.add({
     kind: "narrate",
     speak: {
@@ -680,6 +680,23 @@ function pickEvenly<T>(items: T[], count: number): T[] {
   return out;
 }
 
+/**
+ * Words that can carry a "which tone did you hear?" question.
+ *
+ * A trial plays the whole word and accepts one answer, so 大家 (4-1) is not
+ * askable: the learner who hears a fall then a rise can honestly answer either
+ * four or one and be marked wrong. Only words whose syllables all share one
+ * tone, plus single syllables, are used; if a unit has none, the drills fall
+ * back to its own words rather than inventing an ambiguous item.
+ */
+export function toneAskingWords(words: Word[]): Word[] {
+  const same = words.filter((word) => {
+    const tones = toneSequence(word.pinyin).filter((tone) => tone !== 0);
+    return tones.length > 0 && tones.every((tone) => tone === tones[0]);
+  });
+  return same.length > 0 ? same : words;
+}
+
 function pickCoreWords(words: Word[], count: number): Word[] {
   // Prefer words whose gloss is short enough to prompt in English.
   const usable = words.filter((w) => glossOf(w).length > 0 && cleanGloss(glossOf(w)).length <= 28);
@@ -712,10 +729,32 @@ function chooseSentence(grammar: GrammarPoint[]): { zh: string; en: string | nul
   return null;
 }
 
+/**
+ * Is this grammar example something a person would actually say?
+ *
+ * The syllabus prints examples that are tables, not speech: 两点、七点零五、
+ * 九点二十（分）、十点半 and 2022年2月4日. Speaking one of those at a beginner and
+ * calling it review teaches nothing — there is no intonation to copy and no
+ * situation to attach it to. Only utterances qualify.
+ */
+export function isSpeakableExample(zh: string): boolean {
+  const text = zh.trim();
+  if (!text) return false;
+  // Parentheses mark alternatives in a reference table, never in speech.
+  if (/[（）()]/.test(text)) return false;
+  // Digits mean a date or figure lifted from a table: 2022年2月4日.
+  if (/[0-9０-９]/.test(text)) return false;
+  const isSentence = /[。！？!?]$/.test(text);
+  // A run of forms separated by 、 or many commas is a paradigm, not a line.
+  if (text.includes("、")) return isSentence;
+  if (!isSentence && (text.match(/，/g) ?? []).length > 0) return false;
+  return true;
+}
+
 function firstExample(grammar?: GrammarPoint[]): { zh: string; en: string | null } | null {
   if (!grammar) return null;
   for (const point of grammar) {
-    const example = point.examples.find((e) => e.zh);
+    const example = point.examples.find((e) => e.zh && isSpeakableExample(e.zh));
     if (example) return example;
   }
   return null;
