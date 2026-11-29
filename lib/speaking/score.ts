@@ -39,6 +39,12 @@ export interface SpeakingRepair {
   en: string;
   why: string;
   tones: number[];
+  /**
+   * How the failed line was produced: spoken or typed. Optional because a
+   * repair written before this field existed must still parse; its provenance
+   * then falls back to the practice log, and finally to `unrecorded`.
+   */
+  typed?: boolean;
 }
 
 export interface LoopLine {
@@ -131,6 +137,7 @@ function repairFor(
     en: outcome.expectedEn,
     why,
     tones: outcome.failedTones,
+    typed: outcome.typed,
   };
 }
 

@@ -19,6 +19,7 @@
 
 import { readPracticeLog, type PracticeAttempt } from "@/lib/drills/local-log";
 import { SPEAKING_CONVERSATION_POINT } from "./constants";
+import { normaliseExchangeId } from "./exchange-id";
 import { SPEAKING_REPAIR_KEY, readSpeakingRepair } from "./repair";
 import type { SpeakingRepair } from "./score";
 
@@ -50,10 +51,10 @@ const MS_PER_DAY = 24 * 60 * 60 * 1000;
  * What the browser can honestly say about how the repair was produced.
  *
  * `spoken` is a measured failure, tied to a logged spoken attempt. `typed` is a
- * rehearsal the payload itself marked as typed. `unrecorded` is the common case
- * today: the loop does not store the typed flag, and a spoken row cannot always
- * be tied back to the line, so the warm-up must say practice without claiming
- * either a measured failure or that the learner typed it.
+ * rehearsal the payload itself marked as typed. `unrecorded` is now only for a
+ * repair saved by an older build that did not record the flag and that has no
+ * matching spoken row; it still says practice without claiming either a
+ * measured failure or that the learner typed it.
  */
 export type RepairOrigin = "spoken" | "typed" | "unrecorded";
 
@@ -112,8 +113,9 @@ export function speakingRepairIsRecent(
 }
 
 /**
- * A future writer may record how the repair was produced. Today's loop does
- * not, so this is a forward-compatible hint rather than the main signal.
+ * The writer records how the repair was produced (`typed: true|false`), so this
+ * is the primary signal. A payload saved by an older build has no flag, and
+ * then the practice log decides.
  */
 function explicitOrigin(raw: string | null): RepairOrigin | null {
   if (!raw) return null;
@@ -157,7 +159,13 @@ export function spokenInLog(
   return log.some((attempt) => {
     if (attempt.kind !== "speaking") return false;
     if (attempt.point !== SPEAKING_CONVERSATION_POINT) return false;
-    if (attempt.exerciseId !== repair.exchangeId) return false;
+    if (!attempt.exerciseId) return false;
+    // Compare the normalised spelling: a repair still holding a legacy `#` id
+    // must match a row written with `.`. See `exchange-id.ts`; this tolerance is
+    // removable once no `#` id can still be in storage.
+    if (normaliseExchangeId(attempt.exerciseId) !== normaliseExchangeId(repair.exchangeId)) {
+      return false;
+    }
     const logged = Date.parse(attempt.at);
     if (!Number.isFinite(logged)) return false;
     const age = at - logged;

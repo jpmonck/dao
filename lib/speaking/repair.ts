@@ -11,6 +11,7 @@
  * learner, not a claim about them.
  */
 
+import { normaliseExchangeId } from "./exchange-id";
 import type { SpeakingRepair } from "./score";
 
 export const SPEAKING_REPAIR_KEY = "dao.speaking.repair.v1";
@@ -52,13 +53,17 @@ function parse(raw: string | null): SpeakingRepair | null {
 
   return {
     at: record.at,
-    exchangeId: record.exchangeId,
+    // Legacy repair: older builds used `#` as the sub-id separator, which the
+    // practice log never stored. Normalise it here so an outstanding warm-up
+    // still matches a spoken row written with the current `.` spelling.
+    exchangeId: normaliseExchangeId(record.exchangeId),
     unitId: record.unitId,
     hanzi: record.hanzi,
     pinyin: record.pinyin,
     en: record.en,
     why: record.why,
     tones,
+    ...(typeof record.typed === "boolean" ? { typed: record.typed } : {}),
   };
 }
 

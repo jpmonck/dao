@@ -30,7 +30,13 @@ export interface FailedCharacter {
  * yes or no. The learner is producing a reply, not reading the line.
  */
 export interface SpeakingExchange {
-  /** Stable id: `<unitId>#<turnIndex>`. Nine loops of the same line are one item. */
+  /**
+   * Stable id: `<unitId>.<turnIndex>`. Nine loops of the same line are one item.
+   *
+   * The separator is `.`, not `#`, so the id survives `isStorableId` in the
+   * practice log unchanged; that whitelist sanitises localStorage keys and is
+   * deliberately not widened.
+   */
   id: string;
   unitId: string;
   sceneTitle: string;

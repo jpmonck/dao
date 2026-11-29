@@ -87,6 +87,7 @@ describe("loop scorecard", () => {
     });
     assert.ok(card.repair);
     assert.equal(card.repair!.exchangeId, "a#1");
+    assert.equal(card.repair!.typed, false, "the scorecard must say the miss was spoken");
     assert.equal(card.repair!.tones[0], 3);
     assert.match(card.repair!.why, /今天天气/);
     assert.match(card.repair!.why, /老/);

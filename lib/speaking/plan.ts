@@ -136,7 +136,7 @@ function scenesFor(band: HskBand): Scene[] {
 function toExchange(scene: Scene, pair: Pair, position: number): SpeakingExchange {
   const expectedHanzi = pair.expected.hanzi;
   return {
-    id: `${scene.unitId}#${pair.promptIndex}`,
+    id: `${scene.unitId}.${pair.promptIndex}`,
     unitId: scene.unitId,
     sceneTitle: scene.title,
     sceneSetting: scene.setting,
@@ -186,7 +186,7 @@ export function buildSpeakingPlan(input: { band: HskBand; seed: number }): Speak
   for (const scene of ordered) {
     for (const pair of scene.pairs) {
       if (exchanges.length >= MAX_EXCHANGES) break;
-      const id = `${scene.unitId}#${pair.promptIndex}`;
+      const id = `${scene.unitId}.${pair.promptIndex}`;
       if (used.has(id)) continue;
       used.add(id);
       exchanges.push(toExchange(scene, pair, exchanges.length + 1));

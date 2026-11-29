@@ -33,7 +33,7 @@ class MemoryStorage implements Storage {
 
 const REPAIR: SpeakingRepair = {
   at: "2026-11-29T10:00:00.000Z",
-  exchangeId: "hsk1-u001#2",
+  exchangeId: "hsk1-u001.2",
   unitId: "hsk1-u001",
   hanzi: "是，我是学生。",
   pinyin: "shì，wǒ shì xué sheng。",
@@ -65,6 +65,27 @@ describe("speaking repair", () => {
     assert.equal(readSpeakingRepair(storage), null);
     storage.setItem(SPEAKING_REPAIR_KEY, JSON.stringify({ ...REPAIR, hanzi: "" }));
     assert.equal(readSpeakingRepair(storage), null);
+  });
+
+  it("normalises a legacy `#` exchange id on read", () => {
+    const storage = new MemoryStorage();
+    storage.setItem(
+      SPEAKING_REPAIR_KEY,
+      JSON.stringify({ ...REPAIR, exchangeId: "hsk1-u001#2" }),
+    );
+    assert.equal(readSpeakingRepair(storage)?.exchangeId, "hsk1-u001.2");
+  });
+
+  it("round-trips the typed marker and keeps older payloads without it", () => {
+    const storage = new MemoryStorage();
+    saveSpeakingRepair({ ...REPAIR, typed: false }, storage);
+    assert.equal(readSpeakingRepair(storage)?.typed, false);
+    saveSpeakingRepair({ ...REPAIR, typed: true }, storage);
+    assert.equal(readSpeakingRepair(storage)?.typed, true);
+
+    // An older payload has no field at all; parsing must not invent one.
+    storage.setItem(SPEAKING_REPAIR_KEY, JSON.stringify(REPAIR));
+    assert.equal(readSpeakingRepair(storage)?.typed, undefined);
   });
 
   it("drops tone numbers that are not tones", () => {

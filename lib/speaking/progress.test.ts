@@ -12,7 +12,7 @@ function conversationLog(total: number, right: number): PracticeAttempt[] {
     band: 1,
     correct: index < right,
     point: SPEAKING_CONVERSATION_POINT,
-    exerciseId: `hsk1-u00${index + 1}#0`,
+    exerciseId: `hsk1-u00${index + 1}.0`,
   }));
 }
 
@@ -45,7 +45,7 @@ describe("conversation progress", () => {
       band: 1,
       correct: true,
       point: SPEAKING_CONVERSATION_POINT,
-      exerciseId: "same-line#0",
+      exerciseId: "same-line.0",
     }));
     const progress = speakingProgress(repeated);
     assert.equal(progress.items, 1);
