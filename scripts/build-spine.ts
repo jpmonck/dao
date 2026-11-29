@@ -34,6 +34,7 @@ import { pinyin as hanziPinyin } from "pinyin-pro";
 import { analyzeSyllable, splitSyllables, toneSequence, toNumeric } from "../lib/content/pinyin";
 import { BAND1_SYLLABUS } from "../lib/content/syllabus-band1";
 import { BAND2_SYLLABUS } from "../lib/content/syllabus-band2";
+import { BAND3_SYLLABUS } from "../lib/content/syllabus-band3";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const VENDOR = path.join(ROOT, "content", "vendor");
@@ -836,12 +837,25 @@ const band2Position = new Map<string, number>(
     return [syllabusWordKey(word.hanzi, word.sense), index] as const;
   }),
 );
+const band3Position = new Map<string, number>(
+  BAND3_SYLLABUS.flatMap((unit) => unit.words).map((entry, index) => {
+    const word = parseSyllabusWord(entry);
+    return [syllabusWordKey(word.hanzi, word.sense), index] as const;
+  }),
+);
 const band1GrammarPosition = new Map<string, number>(
   BAND1_SYLLABUS.flatMap((unit) => unit.grammar).map((id, index) => [id, index]),
 );
 
 function teachingOrder(band: HskBand) {
-  const positions = band === 1 ? band1Position : band === 2 ? band2Position : null;
+  const positions =
+    band === 1
+      ? band1Position
+      : band === 2
+        ? band2Position
+        : band === 3
+          ? band3Position
+          : null;
   return (left: Word, right: Word): number => {
     if (!positions) return 0;
     const a = positions.get(syllabusWordKey(left.hanzi, left.sense)) ?? Number.MAX_SAFE_INTEGER;
@@ -876,7 +890,7 @@ for (const band of HSK_BANDS) {
   const count = Math.ceil(bandWords.length / size);
   const grammarPerUnit = bandGrammar.length / Math.max(count, 1);
   const authored =
-    band === 1 ? BAND1_SYLLABUS : band === 2 ? BAND2_SYLLABUS : null;
+    band === 1 ? BAND1_SYLLABUS : band === 2 ? BAND2_SYLLABUS : band === 3 ? BAND3_SYLLABUS : null;
   if (authored && authored.length !== count) {
     throw new Error(
       `band ${band}: the authored syllabus has ${authored.length} units but the word count needs ${count}`,
