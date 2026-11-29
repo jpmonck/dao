@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T03:59:35.687Z",
+  "generatedAt": "2026-11-29T04:00:13.905Z",
   "provider": "azure",
   "entries": {
     "w00004": {
@@ -13083,6 +13083,132 @@
       "text": "因为机票太贵了，所以我准备坐火车去。",
       "file": "/audio/zh/1f2d91e0ad981cae1abb46885fe187517e1c1a2b.mp3",
       "bytes": 26640,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我好像在哪儿见过她。": {
+      "lang": "zh",
+      "text": "我好像在哪儿见过她。",
+      "file": "/audio/zh/6e7cf8cc31737ebdb0c369e3a8945d9a5259d55c.mp3",
+      "bytes": 14544,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:从这儿过去，大概需要多长时间？": {
+      "lang": "zh",
+      "text": "从这儿过去，大概需要多长时间？",
+      "file": "/audio/zh/54d2cbb8ee21e9d2efba7b80b4aaada4e7ee72fa.mp3",
+      "bytes": 21600,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:他喝了一口茶，然后开始工作。": {
+      "lang": "zh",
+      "text": "他喝了一口茶，然后开始工作。",
+      "file": "/audio/zh/7d378c0278e746acb806173f27d7cc6848a24365.mp3",
+      "bytes": 21312,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:一到冬天，孩子就总生病。": {
+      "lang": "zh",
+      "text": "一到冬天，孩子就总生病。",
+      "file": "/audio/zh/a340a7abbf219cb8b605cceff52e53f4e9ba988c.mp3",
+      "bytes": 20016,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:在同事们看来，她对工作非常认真。": {
+      "lang": "zh",
+      "text": "在同事们看来，她对工作非常认真。",
+      "file": "/audio/zh/0bfb41f5b47377d8e295855ea60fca3873fb26d3.mp3",
+      "bytes": 24048,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:你喜欢的话，就送给你吧。": {
+      "lang": "zh",
+      "text": "你喜欢的话，就送给你吧。",
+      "file": "/audio/zh/2c9d74dddb1ee4a4c1985a31b9599517272eb3b6.mp3",
+      "bytes": 18000,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:生日快乐，这是我为你做的蛋糕。": {
+      "lang": "zh",
+      "text": "生日快乐，这是我为你做的蛋糕。",
+      "file": "/audio/zh/446373821bc60888959063525bec6608d808d810.mp3",
+      "bytes": 22896,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:大家可以根据兴趣选择自己喜欢的运动。": {
+      "lang": "zh",
+      "text": "大家可以根据兴趣选择自己喜欢的运动。",
+      "file": "/audio/zh/19b22798bc4f2b5e8c51be1c86a4eb0bd30d72be.mp3",
+      "bytes": 25632,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:八点了，该上课了。": {
+      "lang": "zh",
+      "text": "八点了，该上课了。",
+      "file": "/audio/zh/25c94860cf1bf9c8036c89345ed2e61254e9c89f.mp3",
+      "bytes": 15840,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我觉得这些照片照得不怎么样。": {
+      "lang": "zh",
+      "text": "我觉得这些照片照得不怎么样。",
+      "file": "/audio/zh/ff1f5cc47070fc11e7e5ef94aefae9b5912bbf6a.mp3",
+      "bytes": 19728,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:快要考试了，你怎么一点儿也不着急？": {
+      "lang": "zh",
+      "text": "快要考试了，你怎么一点儿也不着急？",
+      "file": "/audio/zh/018a3f9aa32613dc8ea84ae9f57f9b546457218c.mp3",
+      "bytes": 22032,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:火车票你买到了没有？": {
+      "lang": "zh",
+      "text": "火车票你买到了没有？",
+      "file": "/audio/zh/ed927d9779c6dfb074d17aead0cbd90cc95efb11.mp3",
+      "bytes": 15552,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:这里的环境好得很。": {
+      "lang": "zh",
+      "text": "这里的环境好得很。",
+      "file": "/audio/zh/a809809bc50413a3b8ec97961af2a23d306526c9.mp3",
+      "bytes": 14544,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:你把箱子放在这儿吧。": {
+      "lang": "zh",
+      "text": "你把箱子放在这儿吧。",
+      "file": "/audio/zh/cf5701ae5d13d3617f9189d8f75b9a8a18e627c2.mp3",
+      "bytes": 13968,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:这张画不比那张好看。": {
+      "lang": "zh",
+      "text": "这张画不比那张好看。",
+      "file": "/audio/zh/6136e411646ba757fbc6bc9d1505ff93e59e2bf4.mp3",
+      "bytes": 16848,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:老师总是笑着回答大家的问题。": {
+      "lang": "zh",
+      "text": "老师总是笑着回答大家的问题。",
+      "file": "/audio/zh/82836985a91e22926e8ecb573c9bcbd80762945c.mp3",
+      "bytes": 21312,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我们昨天打篮球打了一个下午。": {
+      "lang": "zh",
+      "text": "我们昨天打篮球打了一个下午。",
+      "file": "/audio/zh/9940d4c992d0268ead4774288825a4823f02c735.mp3",
+      "bytes": 20592,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:他一边工作，一边学习中文。": {
+      "lang": "zh",
+      "text": "他一边工作，一边学习中文。",
+      "file": "/audio/zh/637f9396c6d68cd5eda0868375901aee79747fc4.mp3",
+      "bytes": 20304,
       "voice": "zh-CN-XiaoxiaoNeural"
     }
   }

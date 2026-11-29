@@ -622,17 +622,15 @@
   },
   "东方": {
     "meanings": [
-      "east",
-      "the East"
+      "the east (region)"
     ],
-    "note": "Keep the direction before the cultural label."
+    "note": "Paired with 东."
   },
   "刚才": {
     "meanings": [
-      "just now",
-      "a moment ago"
+      "just now (a moment ago)"
     ],
-    "note": "Drop the variant-of note."
+    "note": "Paired with 刚."
   },
   "刮": {
     "meanings": [
@@ -744,7 +742,7 @@
     "meanings": [
       "to chat"
     ],
-    "note": "The raw entry only says 'erhua variant of 聊天'."
+    "note": "Paired with 聊."
   },
   "相机": {
     "meanings": [
@@ -1675,11 +1673,9 @@
   },
   "总": {
     "meanings": [
-      "always",
-      "total",
-      "chief"
+      "always (bound form)"
     ],
-    "note": "Drop the abbreviation note."
+    "note": "总 is bound; 总是 is the adverb."
   },
   "感冒": {
     "meanings": [
@@ -1848,11 +1844,9 @@
   },
   "地方": {
     "meanings": [
-      "place",
-      "region",
-      "local"
+      "place (an area)"
     ],
-    "note": "HSK 地方 is 'place'. The dictionary leads with the administrative 'region'."
+    "note": "Paired with 地点."
   },
   "行": {
     "meanings": [
@@ -1896,10 +1890,9 @@
   },
   "或": {
     "meanings": [
-      "or",
-      "perhaps"
+      "or (bound form)"
     ],
-    "note": "HSK 或 is the conjunction 'or'. The dictionary leads with 'maybe'."
+    "note": "或 is written style; 或者 is what people say."
   },
   "张": {
     "meanings": [
@@ -1934,11 +1927,9 @@
   },
   "刚": {
     "meanings": [
-      "just now",
-      "just",
-      "firm"
+      "just now (adverb)"
     ],
-    "note": "HSK 刚 is 'just now'. The dictionary leads with the adjective 'hard', which is 硬 in modern usage."
+    "note": "刚 sits before the verb; 刚才 is a time word."
   },
   "方面": {
     "meanings": [
@@ -2221,5 +2212,113 @@
       "the left side"
     ],
     "note": "Paired with 左."
+  },
+  "北": {
+    "meanings": [
+      "north (bound form)"
+    ],
+    "note": "北 is a bound direction; 北方 is the region."
+  },
+  "北方": {
+    "meanings": [
+      "the north (region)"
+    ],
+    "note": "Paired with 北."
+  },
+  "地点": {
+    "meanings": [
+      "place (a point)"
+    ],
+    "note": "地点 is a spot; 地方 is a general area."
+  },
+  "东": {
+    "meanings": [
+      "east (bound form)"
+    ],
+    "note": "东 is bound; 东方 is the direction as a noun."
+  },
+  "或者": {
+    "meanings": [
+      "or"
+    ],
+    "note": "Paired with 或."
+  },
+  "句": {
+    "meanings": [
+      "sentence (classifier)"
+    ],
+    "note": "句 counts sentences; 句子 is the thing counted."
+  },
+  "句子": {
+    "meanings": [
+      "sentence"
+    ],
+    "note": "Paired with 句."
+  },
+  "练": {
+    "meanings": [
+      "to practise (bound form)"
+    ],
+    "note": "练 is bound to its object; 练习 is the standalone verb."
+  },
+  "练习": {
+    "meanings": [
+      "to practise"
+    ],
+    "note": "Paired with 练."
+  },
+  "聊": {
+    "meanings": [
+      "to chat (bound form)"
+    ],
+    "note": "聊 is bound; 聊天儿 is the usable verb."
+  },
+  "南": {
+    "meanings": [
+      "south (bound form)"
+    ],
+    "note": "南 is bound; 南方 is the region."
+  },
+  "南方": {
+    "meanings": [
+      "the south (region)"
+    ],
+    "note": "Paired with 南."
+  },
+  "收": {
+    "meanings": [
+      "to receive (bound form)"
+    ],
+    "note": "收 is bound into compounds; 收到 is to receive something."
+  },
+  "收到": {
+    "meanings": [
+      "to receive (a thing)"
+    ],
+    "note": "Paired with 收."
+  },
+  "受": {
+    "meanings": [
+      "to suffer (a setback)"
+    ],
+    "note": "受 takes hardship and effects; 收 takes things."
+  },
+  "一般": {
+    "meanings": [
+      "ordinary (adjective)"
+    ],
+    "note": "一般 is \"ordinary\"; 一样 is \"the same\"."
+  },
+  "一样": {
+    "meanings": [
+      "the same"
+    ],
+    "note": "Paired with 一般."
+  },
+  "总是": {
+    "meanings": [
+      "always"
+    ],
+    "note": "Paired with 总."
   }
 }
