@@ -290,9 +290,9 @@
       "turns": [
         {
           "speaker": "A",
-          "hanzi": "我不是要吵架，可家务总是我在做。",
-          "pinyin": "wǒ bú shì yào chǎo jià， kě jiā wù zǒng shì wǒ zài zuò。",
-          "en": "I don't want to fight, but I'm always the one doing the housework."
+          "hanzi": "我不是要吵，可家务总是我在做。",
+          "pinyin": "wǒ bú shì yào chǎo， kě jiā wù zǒng shì wǒ zài zuò。",
+          "en": "I'm not trying to argue, but I'm always the one doing the housework."
         },
         {
           "speaker": "B",
