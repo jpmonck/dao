@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { MainNav } from "@/components/layout/main-nav";
-import type { HskBand } from "@/content/schema";
+import { BAND_LABELS, type HskBand } from "@/content/schema";
 import {
   measureMilestones,
   readEvidence,
@@ -144,6 +144,21 @@ export function TodayView({ unitsByBand, defaultBand }: TodayViewProps) {
     const units = unitsByBand[band] ?? [];
     return units.find((unit) => !completed.includes(unit.id)) ?? units[0] ?? null;
   }, [band, unitsByBand]);
+
+  // Where the learner actually stands: the band's next unit, and the same unit
+  // counted against the whole 175-unit spine.
+  const bandUnits = unitsByBand[band] ?? [];
+  const bandIndex = nextUnit
+    ? bandUnits.findIndex((unit) => unit.id === nextUnit.id)
+    : -1;
+  const unitsBefore = useMemo(
+    () =>
+      Object.entries(unitsByBand)
+        .filter(([entryBand]) => Number(entryBand) < band)
+        .reduce((sum, [, units]) => sum + units.length, 0),
+    [band, unitsByBand],
+  );
+  const curriculumPosition = bandIndex >= 0 ? unitsBefore + bandIndex + 1 : null;
 
   /** Compose without starting: the start screen shows the shape of the day. */
   const compose = useCallback(
@@ -313,6 +328,25 @@ export function TodayView({ unitsByBand, defaultBand }: TodayViewProps) {
               </>
             )}
           </p>
+          {nextUnit ? (
+            <p className="mt-1.5 text-small text-text-muted">
+              <span className="text-micro uppercase">Next up </span>
+              <Link
+                href={`/hsk/unit/${nextUnit.id}`}
+                className="text-text underline-offset-4 transition-colors duration-[160ms] hover:text-brand hover:underline"
+              >
+                {nextUnit.title}
+              </Link>
+              <span className="text-text-muted">
+                {" "}
+                · {BAND_LABELS[band]} · unit {bandIndex + 1} of{" "}
+                {bandUnits.length}
+                {curriculumPosition
+                  ? ` · ${curriculumPosition} of ${totalUnits} in the curriculum`
+                  : ""}
+              </span>
+            </p>
+          ) : null}
         </header>
 
         {/* Three facts, one strip: minutes today / units finished / cards due. */}
