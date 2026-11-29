@@ -33,6 +33,8 @@ interface WordRow {
   id: string;
   hanzi: string;
   band: number;
+  /** Homograph senses: 花 (to spend) and 花 (flower) are two rows. */
+  sense?: number;
   frequency?: number | null;
 }
 
@@ -367,90 +369,71 @@ describe("Band 1 dialogue is readable with the vocabulary already taught", () =>
 });
 
 /**
- * Band 2, under the same harness with measured floors.
+ * Band 2, under the same harness and the same standard as Band 1.
  *
- * Twenty of Band 2's units are authored alongside their dialogues, but the
- * band has never been resequenced. Nine units are already below the 90% bar
- * today (u002 80%, u004 66.7%, u005 50%, u006 83.3%, u007 80%, u010 66.7%,
- * u012 80%, u019 83.3%, u020 83.3%) and one (u003) has 2 own practice items
- * plus a borrowed review line. Those are content debt: this gate freezes the
- * measured numbers and fails on anything new, but it does not demand a fix.
+ * Band 2 used to run on this harness as a debt ledger: nine units below the
+ * 90% bar and one (u003) with two own practice items plus a borrowed review
+ * line, all frozen so nothing could get worse. It is now resequenced on the
+ * same principle as Band 1 — a word moves only when an authored dialogue needs
+ * it before its teaching point — and the dialogues are rewritten so no line
+ * reaches past its unit at all.
+ *
+ * Measured after the rewrite: every unit 6/6 turns, mean 100%, every unit five
+ * own practice items, zero borrowed review lines. These are floors, not goals:
+ * like BAND1_MEAN_READABLE_FLOOR they may only go up.
  */
 const BAND2_READABLE_FLOOR: Readonly<Record<number, number>> = {
   1: 100,
-  2: 80,
+  2: 100,
   3: 100,
-  4: 66.666,
-  5: 50,
-  6: 83.333,
-  7: 80,
+  4: 100,
+  5: 100,
+  6: 100,
+  7: 100,
   8: 100,
   9: 100,
-  10: 66.666,
+  10: 100,
   11: 100,
-  12: 80,
+  12: 100,
   13: 100,
   14: 100,
   15: 100,
   16: 100,
   17: 100,
   18: 100,
-  19: 83.333,
-  20: 83.333,
+  19: 100,
+  20: 100,
 };
 
-/** Measured mean: 88.666…%, the sum of the per-unit floors above. Ratchet only. */
-const BAND2_MEAN_READABLE_FLOOR = 88.66;
+/** Measured mean: 100.00% — twenty units at six of six turns. Ratchet only. */
+const BAND2_MEAN_READABLE_FLOOR = 100;
 
-/** Measured own-item counts; u003 is the one unit under 3 (content debt). */
+/** Measured own-item counts: every Band 2 unit has five. Never lower. */
 const BAND2_OWN_ITEM_FLOOR: Readonly<Record<number, number>> = {
   1: 5,
-  2: 4,
-  3: 2,
+  2: 5,
+  3: 5,
   4: 5,
   5: 5,
   6: 5,
-  7: 4,
+  7: 5,
   8: 5,
-  9: 3,
-  10: 3,
+  9: 5,
+  10: 5,
   11: 5,
   12: 5,
   13: 5,
   14: 5,
   15: 5,
-  16: 4,
+  16: 5,
   17: 5,
   18: 5,
   19: 5,
-  20: 3,
+  20: 5,
 };
 
-/** Measured borrowed-review counts; u003 already borrows one line. Never increase. */
-const BAND2_REVIEW_CAP: Readonly<Record<number, number>> = {
-  3: 1,
-};
-
-/**
- * The forward references already present, per unit. This is the debt ledger:
- * a token listed here may be forgiven because it predates the gate, but a new
- * token in any unit fails. Fixing the content is always allowed and never
- * requires touching this table (the check is a subset, not equality).
- */
-const BAND2_KNOWN_FORWARD_DEBT: Readonly<Record<number, readonly string[]>> = {
-  2: ["走"],
-  4: ["最"],
-  5: ["一起", "张"],
-  6: ["咱", "进去"],
-  7: ["走"],
-  10: ["张", "票"],
-  12: ["走"],
-  19: ["最"],
-  20: ["张"],
-};
-
-describe("Band 2 keeps its measured readability (content debt is frozen, not fixed)", () => {
-  it("has a measured readability floor for every unit and no unit regresses", () => {
+describe("Band 2 meets the Band 1 bar: every unit's own dialogue is met vocabulary", () => {
+  it("keeps every unit's own dialogue fully readable", () => {
     const failures: string[] = [];
     for (const row of BAND2) {
       const floor = BAND2_READABLE_FLOOR[row.unit.index];
@@ -473,7 +456,24 @@ describe("Band 2 keeps its measured readability (content debt is frozen, not fix
     );
   });
 
-  it("keeps mean readability at the measured 88.7% floor", () => {
+  it("never reaches past its unit for a word (measured forward distance: 0)", () => {
+    const failures: string[] = [];
+    for (const row of BAND2) {
+      for (const token of row.unknown) {
+        const distance = token.taught ? token.taught.index - row.unit.index : Number.POSITIVE_INFINITY;
+        if (distance > 0) {
+          failures.push(`${row.unit.id}: ${describeUnknown(token)} — ${distance} unit(s) ahead`);
+        }
+      }
+    }
+    assert.deepEqual(
+      failures,
+      [],
+      `Band 2 dialogue uses vocabulary before its unit teaches it:\n${failures.join("\n")}`,
+    );
+  });
+
+  it("keeps mean readability at the measured 100% floor", () => {
     const mean = BAND2.reduce((sum, row) => sum + row.strictPct, 0) / BAND2.length;
     assert.ok(
       mean + PCT_EPSILON >= BAND2_MEAN_READABLE_FLOOR,
@@ -481,38 +481,41 @@ describe("Band 2 keeps its measured readability (content debt is frozen, not fix
     );
   });
 
-  it("does not add a forward reference that was not already measured", () => {
-    const failures: string[] = [];
-    for (const row of BAND2) {
-      const known = new Set(BAND2_KNOWN_FORWARD_DEBT[row.unit.index] ?? []);
-      for (const token of row.unknown) {
-        if (known.has(token.text)) continue;
-        failures.push(`${row.unit.id}: new unknown token ${describeUnknown(token)}`);
-      }
-    }
-    assert.deepEqual(
-      failures,
-      [],
-      `Band 2 dialogue introduced a new word from a later unit:\n${failures.join("\n")}`,
+  it("is exactly 199 Band 2 rows, 199 placed and 198 distinct hanzi", () => {
+    const band2Words = WORDS.filter((word) => word.band === 2);
+    const taught = unitsOf(2).flatMap((unit) => unit.wordIds);
+    assert.equal(band2Words.length, 199, "the Band 2 word list must stay 199 rows");
+    assert.equal(
+      new Set(band2Words.map((word) => word.hanzi)).size,
+      198,
+      "花 is taught twice (to spend, flower), so the 199 rows are 198 distinct hanzi",
     );
+    assert.equal(taught.length, 199, "the Band 2 units must place exactly 199 words");
+    assert.equal(new Set(taught).size, 199, "no Band 2 row may be placed in two units");
+    const wordIds = new Set(band2Words.map((word) => word.id));
+    assert.deepEqual(
+      taught.filter((id) => !wordIds.has(id)),
+      [],
+      "a unit teaches a word that is not in the Band 2 list",
+    );
+    // 花's two senses are separate rows and must both be taught.
+    const flower = band2Words.filter((word) => word.hanzi === "花").map((word) => word.sense);
+    assert.deepEqual([...flower].sort(), [1, 2], "both senses of 花 are part of the band");
   });
 
-  it("does not drop own practice items or borrow more review lines", () => {
+  it("gives every unit at least 5 own practice items and borrows none", () => {
     const failures: string[] = [];
     for (const unit of unitsOf(2)) {
       const row = PRACTICE_BY_UNIT.get(unit.id);
       const own = row?.ownItems ?? 0;
       const review = row?.reviewItems ?? 0;
       const ownFloor = BAND2_OWN_ITEM_FLOOR[unit.index];
-      const reviewCap = BAND2_REVIEW_CAP[unit.index] ?? 0;
       if (ownFloor === undefined) {
         failures.push(`${unit.id}: no measured own-item floor for unit index ${unit.index}`);
       } else if (own < ownFloor) {
         failures.push(`${unit.id}: ${own} own practice item(s), measured floor is ${ownFloor}`);
       }
-      if (review > reviewCap) {
-        failures.push(`${unit.id}: ${review} borrowed review item(s), measured cap is ${reviewCap}`);
-      }
+      if (review > 0) failures.push(`${unit.id}: ${review} borrowed review item(s), expected 0`);
     }
     assert.deepEqual(failures, [], `Band 2 practice items drifted:\n${failures.join("\n")}`);
   });
