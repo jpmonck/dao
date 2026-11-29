@@ -87,7 +87,7 @@ export default function LandingPage() {
       <nav className="border-b border-border bg-surface/80 backdrop-blur-sm">
         <div className="container mx-auto flex h-16 flex-wrap items-center justify-between gap-3 px-4">
           <Link href="/" className="flex items-center gap-2" aria-label="Dao home">
-            <div className="text-2xl font-bold text-text">道</div>
+            <div className="text-2xl font-bold text-seal">道</div>
             <div className="text-sm text-text-muted">Dao</div>
           </Link>
           <div className="flex items-center gap-2 sm:gap-4">
@@ -114,37 +114,41 @@ export default function LandingPage() {
         </div>
       </nav>
 
-      <section className="container mx-auto px-4 py-20 text-center sm:py-24">
-        <p className="mx-auto mb-5 inline-flex rounded-full border border-brand/30 bg-brand/10 px-3 py-1 text-micro font-semibold uppercase text-brand">
-          HSK 1 → HSK 7–9, built end to end
-        </p>
-        <h1 className="mb-6 font-display text-display text-text">
-          Learn Mandarin the way
-          <br />
-          <span className="text-brand">ears and mouths actually learn</span>
-        </h1>
-        <p className="mx-auto mb-8 max-w-2xl text-lede text-text-muted">
-          Tone contrasts before vocabulary lists. Dialogue you can shadow before
-          grammar tables. A daily plan that says why each block is there. Every
-          word, example and line traced to the official HSK corpus.
-        </p>
-        <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
-          <Link href="/hsk/1">
-            <Button size="lg" className="w-full sm:w-auto">
-              Start HSK 1 free
-            </Button>
-          </Link>
-          <Link href="/drills/tone">
-            <Button size="lg" variant="outline" className="w-full sm:w-auto">
-              Try a tone drill
-            </Button>
-          </Link>
-        </div>
-        <p className="mt-4 text-sm text-text-muted">
-          No account needed to drill, place, or record your pitch. Free, forever
-          — no subscription, no paid tier, nothing locked.
-        </p>
-      </section>
+      {/* The one permitted gradient gesture in the product: a jade wash behind
+          the hero only. Painted from --hero-wash so low-sensory can turn it off. */}
+      <div className="hero-wash">
+        <section className="container mx-auto px-4 py-20 text-center sm:py-24">
+          <p className="mx-auto mb-5 inline-flex rounded-full border border-brand/30 bg-brand/10 px-3 py-1 text-micro font-semibold uppercase text-brand">
+            HSK 1 → HSK 7–9, built end to end
+          </p>
+          <h1 className="mb-6 font-display text-display text-text">
+            Learn Mandarin the way
+            <br />
+            <span className="text-brand">ears and mouths actually learn</span>
+          </h1>
+          <p className="mx-auto mb-8 max-w-2xl text-lede text-text-muted">
+            Tone contrasts before vocabulary lists. Dialogue you can shadow before
+            grammar tables. A daily plan that says why each block is there. Every
+            word, example and line traced to the official HSK corpus.
+          </p>
+          <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
+            <Link href="/hsk/1">
+              <Button size="lg" className="w-full sm:w-auto">
+                Start HSK 1 free
+              </Button>
+            </Link>
+            <Link href="/drills/tone">
+              <Button size="lg" variant="outline" className="w-full sm:w-auto">
+                Try a tone drill
+              </Button>
+            </Link>
+          </div>
+          <p className="mt-4 text-sm text-text-muted">
+            No account needed to drill, place, or record your pitch. Free, forever
+            — no subscription, no paid tier, nothing locked.
+          </p>
+        </section>
+      </div>
 
       <section className="container mx-auto px-4 pb-8">
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">

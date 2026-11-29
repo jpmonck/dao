@@ -26,7 +26,7 @@ export function UnitCard({
           className="group flex h-full flex-col gap-3 rounded-panel border border-border bg-card p-4 text-card-foreground transition-colors hover:bg-secondary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:p-5"
         >
           <div className="flex items-start justify-between gap-3">
-            <span className="rounded-full border border-border bg-secondary px-2 py-0.5 text-xs font-medium tabular-nums text-secondary-foreground">
+            <span className="rounded-full border border-border bg-secondary px-2 py-0.5 text-xs font-medium tabular-nums text-seal">
               Unit {unit.index}
             </span>
             <span className="shrink-0 text-xs tabular-nums text-muted-foreground">

@@ -46,7 +46,7 @@ export default function LoginPage() {
     <div className="flex min-h-screen items-center justify-center bg-background p-4">
       <div className="w-full max-w-md">
         <div className="mb-8 text-center">
-          <div className="mb-2 text-4xl font-bold text-text">道</div>
+          <div className="mb-2 text-4xl font-bold text-seal">道</div>
           <p className="text-text-muted">Welcome back to Dao</p>
         </div>
         <Card>

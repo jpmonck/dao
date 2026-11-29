@@ -260,7 +260,7 @@ export function ConversationInterface({ userId, userLevel }: ConversationInterfa
             Back to Dashboard
           </Link>
           <div className="flex items-center gap-2">
-            <div className="text-2xl font-bold text-text">道</div>
+            <div className="text-2xl font-bold text-seal">道</div>
             <div className="text-sm text-text-muted">Voice Practice</div>
           </div>
         </div>
