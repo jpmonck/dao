@@ -45,6 +45,7 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { createClient } from "@/lib/supabase/client";
 import { useLanguage } from "@/lib/i18n/language-context";
 import { LanguageSelector } from "@/components/i18n/LanguageSelector";
+import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { TextWithPinyinUnderneath } from "@/components/i18n/TextWithPinyin";
 
 const navigationItems = [
@@ -211,7 +212,7 @@ export function MainNav() {
   const displayName = userProfile?.full_name || user?.email?.split('@')[0] || 'User';
 
   return (
-    <nav className="sticky top-0 z-50 w-full border-b bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/60 dark:bg-slate-900/95 dark:border-slate-800">
+    <nav className="sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
       <div className="container mx-auto flex h-16 items-center justify-between px-4">
         {/* Logo */}
         <Link href="/" className="flex items-center space-x-2">
@@ -220,14 +221,14 @@ export function MainNav() {
             animate={{ opacity: 1, scale: 1 }}
             className="flex items-center space-x-2"
           >
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-blue-500 via-cyan-500 to-teal-500 shadow-lg">
-              <span className="text-xl font-bold text-white">道</span>
+            <div className="flex h-10 w-10 items-center justify-center rounded-chip bg-brand shadow-panel">
+              <span className="text-xl font-bold text-brand-contrast">道</span>
             </div>
             <div className="hidden sm:block">
-              <div className="text-lg font-bold bg-gradient-to-r from-gray-900 to-gray-600 bg-clip-text text-transparent dark:from-gray-100 dark:to-gray-300">
+              <div className="text-lg font-bold text-text">
                 Dao
               </div>
-              <div className="text-xs text-gray-500 dark:text-gray-400">华语指导</div>
+              <div className="text-xs text-text-muted">华语指导</div>
             </div>
           </motion.div>
         </Link>
@@ -243,10 +244,10 @@ export function MainNav() {
                   whileHover={{ y: -2 }}
                   whileTap={{ y: 0 }}
                   className={cn(
-                    "flex items-center space-x-2 px-2.5 py-2 rounded-lg transition-colors",
+                    "flex items-center space-x-2 px-2.5 py-2 rounded-chip transition-colors",
                     isActive
-                      ? "bg-blue-50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300"
-                      : "text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-slate-800 hover:text-gray-900 dark:hover:text-gray-100"
+                      ? "bg-surface text-brand"
+                      : "text-text-muted hover:bg-surface hover:text-text"
                   )}
                 >
                   <item.icon className="h-4 w-4" />
@@ -273,7 +274,7 @@ export function MainNav() {
                   <Menu className="h-5 w-5" />
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-56">
+              <DropdownMenuContent align="end" className="w-72">
                 {navigationItems.map((item) => (
                   <Link key={item.href} href={item.href}>
                     <DropdownMenuItem className="cursor-pointer">
@@ -282,15 +283,27 @@ export function MainNav() {
                     </DropdownMenuItem>
                   </Link>
                 ))}
+                <DropdownMenuSeparator />
+                <div className="px-2 py-2">
+                  <p className="mb-2 text-xs font-medium text-text-muted">
+                    Theme
+                  </p>
+                  <ThemeToggle variant="panel" />
+                </div>
               </DropdownMenuContent>
             </DropdownMenu>
+          </div>
+
+          {/* Appearance */}
+          <div className="hidden items-center sm:flex">
+            <ThemeToggle />
           </div>
 
           {/* Language Selector */}
           <LanguageSelector />
           
           {loading ? (
-            <div className="h-10 w-10 rounded-full bg-gray-200 dark:bg-slate-700 animate-pulse" />
+            <div className="h-10 w-10 rounded-full bg-surface" />
           ) : user ? (
             <>
               {/* Features Link */}
@@ -310,9 +323,9 @@ export function MainNav() {
               {/* User Dropdown */}
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button variant="ghost" className="relative h-10 w-10 rounded-full hover:ring-2 hover:ring-blue-500 transition-all">
-                    <Avatar className="h-10 w-10 border-2 border-blue-500">
-                      <AvatarFallback className="bg-gradient-to-r from-blue-500 to-purple-600 text-white font-semibold">
+                  <Button variant="ghost" className="relative h-10 w-10 rounded-full hover:ring-2 hover:ring-focus-ring transition-colors">
+                    <Avatar className="h-10 w-10 border-2 border-brand">
+                      <AvatarFallback className="bg-brand text-brand-contrast font-semibold">
                         {userInitials}
                       </AvatarFallback>
                     </Avatar>
@@ -322,7 +335,7 @@ export function MainNav() {
                   <DropdownMenuLabel className="font-normal">
                     <div className="flex flex-col space-y-1">
                       <p className="text-sm font-medium leading-none">{displayName}</p>
-                      <p className="text-xs leading-none text-gray-500 dark:text-gray-400">
+                      <p className="text-xs leading-none text-text-muted">
                         {user.email}
                       </p>
                     </div>
@@ -391,7 +404,7 @@ export function MainNav() {
                   </Link>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem 
-                    className="cursor-pointer text-red-600 dark:text-red-400 focus:text-red-600 dark:focus:text-red-400"
+                    className="cursor-pointer text-danger focus:text-danger"
                     onClick={handleLogout}
                   >
                     <LogOut className="mr-2 h-4 w-4" />

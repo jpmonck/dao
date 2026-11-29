@@ -1,32 +1,49 @@
 'use client';
 
-import { useState, useEffect } from 'react';
 import { MainNav } from "@/components/layout/main-nav";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/lib/i18n/language-context";
 import { LanguageSelector } from "@/components/i18n/LanguageSelector";
-import { Settings as SettingsIcon, Bell, User, Shield } from 'lucide-react';
+import { ThemeToggle } from "@/components/theme/theme-toggle";
+import { Settings as SettingsIcon, Bell, Palette, User, Shield } from 'lucide-react';
 
 export default function SettingsPage() {
   const { language } = useLanguage();
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-purple-100 dark:from-slate-900 dark:to-slate-800">
+    <div className="min-h-screen bg-background text-text">
       <MainNav />
       <div className="container mx-auto px-4 py-8">
         <div className="mb-8">
-          <h1 className="text-4xl font-bold text-gray-900 dark:text-gray-100 mb-2">
+          <h1 className="text-4xl font-bold text-text mb-2">
             Settings
           </h1>
-          <p className="text-gray-600 dark:text-gray-400">
+          <p className="text-text-muted">
             Manage your preferences and account settings
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {/* Appearance */}
+          <Card className="md:col-span-2">
+            <CardHeader>
+              <div className="flex items-center gap-2">
+                <Palette className="h-5 w-5" />
+                <CardTitle>Appearance</CardTitle>
+              </div>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <p className="text-sm text-text-muted">
+                Light and dark follow your device until you choose one. Low
+                sensory is a calmer third mode: warm paper, no shadows or
+                gradients, no motion, and a longer reading measure.
+              </p>
+              <ThemeToggle variant="panel" />
+            </CardContent>
+          </Card>
+
           {/* Language Settings */}
-          <Card className="border-0 shadow-lg">
+          <Card>
             <CardHeader>
               <div className="flex items-center gap-2">
                 <SettingsIcon className="h-5 w-5" />
@@ -35,11 +52,11 @@ export default function SettingsPage() {
             </CardHeader>
             <CardContent className="space-y-4">
               <div>
-                <label className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2 block">
+                <label className="text-sm font-medium text-text mb-2 block">
                   Interface Language
                 </label>
                 <LanguageSelector />
-                <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">
+                <p className="text-xs text-text-muted mt-2">
                   Current: {language === 'en' ? 'English' : language === 'zh' ? '中文' : '中文 (拼音)'}
                 </p>
               </div>
@@ -47,7 +64,7 @@ export default function SettingsPage() {
           </Card>
 
           {/* Notification Settings */}
-          <Card className="border-0 shadow-lg">
+          <Card>
             <CardHeader>
               <div className="flex items-center gap-2">
                 <Bell className="h-5 w-5" />
@@ -55,14 +72,14 @@ export default function SettingsPage() {
               </div>
             </CardHeader>
             <CardContent>
-              <p className="text-sm text-gray-600 dark:text-gray-400">
+              <p className="text-sm text-text-muted">
                 Notification preferences coming soon!
               </p>
             </CardContent>
           </Card>
 
           {/* Account Settings */}
-          <Card className="border-0 shadow-lg">
+          <Card>
             <CardHeader>
               <div className="flex items-center gap-2">
                 <User className="h-5 w-5" />
@@ -70,14 +87,14 @@ export default function SettingsPage() {
               </div>
             </CardHeader>
             <CardContent>
-              <p className="text-sm text-gray-600 dark:text-gray-400">
+              <p className="text-sm text-text-muted">
                 Account management features coming soon!
               </p>
             </CardContent>
           </Card>
 
           {/* Privacy Settings */}
-          <Card className="border-0 shadow-lg">
+          <Card>
             <CardHeader>
               <div className="flex items-center gap-2">
                 <Shield className="h-5 w-5" />
@@ -85,7 +102,7 @@ export default function SettingsPage() {
               </div>
             </CardHeader>
             <CardContent>
-              <p className="text-sm text-gray-600 dark:text-gray-400">
+              <p className="text-sm text-text-muted">
                 Privacy settings coming soon!
               </p>
             </CardContent>
@@ -95,4 +112,3 @@ export default function SettingsPage() {
     </div>
   );
 }
-
