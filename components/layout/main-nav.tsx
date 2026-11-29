@@ -378,8 +378,10 @@ export function MainNav() {
         {/* Logo */}
         <Link href="/" className="flex shrink-0 items-center space-x-2">
           <div className="flex items-center space-x-2">
-            <div className="flex h-10 w-10 items-center justify-center rounded-chip bg-brand shadow-panel">
-              <span className="text-xl font-bold text-brand-contrast">道</span>
+            {/* The 道 mark is the seal: paper tile, carved red glyph. Same
+                treatment as the landing nav, and the only seal in the chrome. */}
+            <div className="flex h-10 w-10 items-center justify-center rounded-chip border border-border bg-surface">
+              <span className="text-xl font-bold leading-none text-seal">道</span>
             </div>
             <div className="hidden sm:block">
               <div className="text-lg font-bold text-text">
