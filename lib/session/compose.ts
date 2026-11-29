@@ -16,6 +16,7 @@
 import type { HskBand } from "@/content/schema";
 import type { AtlasPlan } from "@/lib/planner/atlas-plan";
 import type { SessionPlan } from "@/lib/planner/compose";
+import { readSpeakingRepairWarmup, type SpeakingRepairWarmup } from "@/lib/speaking/repair-store";
 import type { SessionStage, StageKind } from "@/lib/session/model";
 
 /** Below this a stage is not worth opening, so it is dropped instead. */
@@ -25,6 +26,13 @@ const LESSON_CAP_RATIO = 0.45;
 const SCENE_MINUTES = 8;
 const IMMERSION_MINUTES = 5;
 
+/**
+ * The speaking repair is one line: hear it, say it, try it once more. Three
+ * minutes is the smallest honest block; a single minute would be a reminder
+ * rather than a warm-up.
+ */
+export const SPEAKING_WARMUP_MINUTES = 3;
+
 export interface ComposeSessionInput {
   /** The spine plan: review, lesson, tone repair, tutor. */
   spine: SessionPlan;
@@ -33,6 +41,14 @@ export interface ComposeSessionInput {
   minutesAvailable: number;
   /** Include the immersion stage. Off for very short sessions. */
   includeImmersion?: boolean;
+  /**
+   * The speaking line to open with, if any.
+   *
+   * Omitted (`undefined`) reads this browser's saved repair, which is how
+   * `/today` gets it without passing anything. `null` forces a plan with no
+   * warm-up and is the pure/test path: no storage is touched.
+   */
+  repair?: SpeakingRepairWarmup | null;
 }
 
 export interface ComposedSession {
@@ -81,14 +97,26 @@ function sceneFrom(atlas: AtlasPlan | null | undefined): SessionStage | null {
 }
 
 /**
- * Compose today's session from both planners.
+ * Compose today's session from both planners, opening with a recent speaking
+ * repair when one fits.
  *
  * Priority is the order a learner can defend: clear what is due, learn
  * something new, practise the day's scene, then get input. Tone repair slots
  * between the scene and immersion because it is optional in a way the others
  * are not — it repeats a weakness rather than introducing anything.
+ *
+ * The composition is a pure function of its input except for one browser-only
+ * default: when `repair` is omitted, the saved speaking repair is read from
+ * local storage (null on the server). Pass `repair: null` to compose without
+ * touching storage, which is what tests should do.
  */
 export function composeSession(input: ComposeSessionInput): ComposedSession {
+  const base = composeCore(input);
+  const repair = input.repair === undefined ? readSpeakingRepairWarmup() : input.repair;
+  return withSpeakingWarmup(base, repair);
+}
+
+function composeCore(input: ComposeSessionInput): ComposedSession {
   const budget = clamp(Math.round(input.minutesAvailable), 2, 240);
   const stages: SessionStage[] = [];
   const dropped: ComposedSession["dropped"] = [];
@@ -213,6 +241,88 @@ export function composeSession(input: ComposeSessionInput): ComposedSession {
   }
 
   return { stages, budgetMinutes: budget, fallback: false, dropped };
+}
+
+/**
+ * The one line that opens the day.
+ *
+ * `origin` is doing honesty work here. A spoken repair is a measured failure and
+ * the copy may name what the recogniser heard. A typed rehearsal is not
+ * measured at all, so the row says practice and deliberately does not repeat
+ * the repair's `why`, which is written in recogniser language. When the origin
+ * is unrecorded — the usual case today — it says practice without asserting
+ * either that the learner typed it or that they failed it aloud.
+ */
+function speakingWarmupStage(warmup: SpeakingRepairWarmup): SessionStage {
+  const { repair, origin, band } = warmup;
+  const href = band ? `/speaking?band=${band}` : "/speaking";
+  const line = `「${repair.hanzi}」`;
+
+  if (origin === "typed") {
+    return stage(
+      "speaking-repair",
+      "drill",
+      `Say aloud a line you only typed: ${line}`,
+      `You typed ${line} (${repair.pinyin}) in a rehearsal, so no speaking result was measured. Saying it aloud once is practice, not a correction.`,
+      SPEAKING_WARMUP_MINUTES,
+      href,
+    );
+  }
+
+  if (origin === "unrecorded") {
+    return stage(
+      "speaking-repair",
+      "drill",
+      `Practise a line with no spoken result: ${line}`,
+      `No spoken result is recorded for ${line} (${repair.pinyin}), so this is practice, not a correction. Saying it aloud once is the repair.`,
+      SPEAKING_WARMUP_MINUTES,
+      href,
+    );
+  }
+
+  return stage(
+    "speaking-repair",
+    "drill",
+    `Speak one line the last loop missed: ${line}`,
+    `Your last spoken loop did not resolve ${line} (${repair.pinyin}). ${repair.why} It opens the session because a line that failed once is the cheapest thing to fix today.`,
+    SPEAKING_WARMUP_MINUTES,
+    href,
+  );
+}
+
+/**
+ * Put the warm-up in front only when the composed day can afford it.
+ *
+ * The rule is deliberately conservative: the normal plan is composed first and
+ * the warm-up is added only out of slack. It never takes minutes from a stage,
+ * so a learner with no speaking history sees exactly the plan they saw before,
+ * and a learner with a repair never loses the lesson or the review because of
+ * it. When there is no slack the stage is skipped and said so in `dropped`.
+ */
+function withSpeakingWarmup(
+  base: ComposedSession,
+  repair: SpeakingRepairWarmup | null | undefined,
+): ComposedSession {
+  if (!repair || base.fallback) return base;
+
+  const warmup = speakingWarmupStage(repair);
+  const used = base.stages.reduce((sum, entry) => sum + entry.minutes, 0);
+
+  if (used + warmup.minutes > base.budgetMinutes) {
+    return {
+      ...base,
+      dropped: [
+        {
+          kind: warmup.kind,
+          title: warmup.title,
+          reason: `A ${warmup.minutes}-minute warm-up needs room the day does not have: ${used} of ${base.budgetMinutes} minutes are already planned. Skipped rather than pushing a stage out.`,
+        },
+        ...base.dropped,
+      ],
+    };
+  }
+
+  return { ...base, stages: [warmup, ...base.stages] };
 }
 
 export interface FallbackInput {

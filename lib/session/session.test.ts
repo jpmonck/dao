@@ -2,8 +2,20 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import type { HskBand } from "@/content/schema";
+import type { PracticeAttempt } from "@/lib/drills/local-log";
 import type { AtlasPlan } from "@/lib/planner/atlas-plan";
 import { composePlan } from "@/lib/planner/compose";
+import { SPEAKING_CONVERSATION_POINT } from "@/lib/speaking/constants";
+import { SPEAKING_REPAIR_KEY } from "@/lib/speaking/repair";
+import {
+  SPEAKING_REPAIR_WINDOW_DAYS,
+  bandOfUnit,
+  readSpeakingRepairWarmup,
+  speakingRepairIsRecent,
+  spokenInLog,
+  type SpeakingRepairWarmup,
+} from "@/lib/speaking/repair-store";
+import type { SpeakingRepair } from "@/lib/speaking/score";
 import { composeFallback, composeSession, endCardOf } from "@/lib/session/compose";
 import {
   advance,
@@ -548,5 +560,339 @@ describe("immersion and the short day", () => {
       minutesAvailable: 10,
     });
     assert.ok(!composed.stages.some((stage) => stage.kind === "immersion"));
+  });
+});
+
+// ---------------------------------------------------------------------------
+// The speaking repair, carried into the next day
+// ---------------------------------------------------------------------------
+
+const REPAIR_NOW = new Date("2026-11-30T09:00:00.000Z");
+
+const REPAIR: SpeakingRepair = {
+  at: "2026-11-29T10:00:00.000Z",
+  exchangeId: "hsk1-u001#2",
+  unitId: "hsk1-u001",
+  hanzi: "是，我是学生。",
+  pinyin: "shì，wǒ shì xué sheng。",
+  en: "Yes, I'm a student.",
+  why: "The recogniser heard 「今天我学生」 instead of 「是，我是学生。」",
+  tones: [2, 4],
+};
+
+function repairStorage(overrides: Record<string, unknown> = {}): Storage {
+  const storage = memoryStorage();
+  storage.setItem(SPEAKING_REPAIR_KEY, JSON.stringify({ ...REPAIR, ...overrides }));
+  return storage;
+}
+
+function spokenRow(overrides: Partial<PracticeAttempt> = {}): PracticeAttempt {
+  return {
+    at: "2026-11-29T09:58:00.000Z",
+    kind: "speaking",
+    band: 1,
+    correct: false,
+    point: SPEAKING_CONVERSATION_POINT,
+    exerciseId: REPAIR.exchangeId,
+    ...overrides,
+  };
+}
+
+function warmupOf(storage: Storage, log: PracticeAttempt[] = []): SpeakingRepairWarmup {
+  const warmup = readSpeakingRepairWarmup({ now: REPAIR_NOW, storage, log });
+  assert.ok(warmup, "expected a fresh repair");
+  return warmup;
+}
+
+/** A mid-course day with a short lesson, so there is slack at 10 and 25 minutes. */
+function slackSpine(minutes: number) {
+  return composePlan({
+    now: new Date("2026-03-02T09:00:00"),
+    band: BAND,
+    nextUnit: { id: "hsk1-u004", title: "Ordering at a noodle shop", targetMinutes: 4, band: BAND },
+    dueCount: 0,
+    minutesAvailable: minutes,
+    completedUnitCount: 1,
+  });
+}
+
+function totalMinutes(composed: { stages: Array<{ minutes: number }> }): number {
+  return composed.stages.reduce((sum, stage) => sum + stage.minutes, 0);
+}
+
+describe("the speaking repair in the daily session", () => {
+  it("is byte-identical to the old plan when no repair is stored", () => {
+    const input = {
+      spine: spineFor({ due: 20, minutes: 45 }),
+      atlas: atlasFor(),
+      minutesAvailable: 45,
+    };
+    const empty = readSpeakingRepairWarmup({
+      now: REPAIR_NOW,
+      storage: memoryStorage(),
+      log: [],
+    });
+    assert.equal(empty, null);
+    assert.deepEqual(composeSession({ ...input, repair: empty }), composeSession(input));
+  });
+
+  it("opens the day before review when the repair was spoken", () => {
+    const warmup = warmupOf(repairStorage(), [spokenRow()]);
+    const composed = composeSession({
+      spine: spineFor({ due: 20, minutes: 45 }),
+      atlas: atlasFor(),
+      minutesAvailable: 45,
+      repair: warmup,
+    });
+
+    assert.equal(composed.stages[0]?.id, "speaking-repair");
+    assert.equal(composed.stages[0]?.kind, "drill");
+    assert.equal(composed.stages[0]?.href, "/speaking?band=1");
+    assert.equal(composed.stages[0]?.minutes, 3);
+    assert.equal(composed.stages[1]?.kind, "review", "the warm-up runs before the review block");
+    assert.match(composed.stages[0]?.title ?? "", /是，我是学生。/);
+    assert.match(composed.stages[0]?.reason ?? "", /spoken loop/);
+    assert.match(composed.stages[0]?.reason ?? "", /recogniser/);
+    assert.ok(totalMinutes(composed) <= composed.budgetMinutes);
+  });
+
+  it("presents a typed rehearsal as practice, not as a measured failure", () => {
+    const warmup = warmupOf(repairStorage({ typed: true }), []);
+    assert.equal(warmup.origin, "typed");
+
+    const composed = composeSession({
+      spine: spineFor({ due: 20, minutes: 45 }),
+      atlas: atlasFor(),
+      minutesAvailable: 45,
+      repair: warmup,
+    });
+    const stage = composed.stages[0];
+    assert.equal(stage?.id, "speaking-repair");
+    assert.match(stage?.title ?? "", /typed/);
+    assert.match(stage?.reason ?? "", /You typed/);
+    assert.match(stage?.reason ?? "", /no speaking result was measured/);
+    assert.match(stage?.reason ?? "", /practice, not a correction/);
+    assert.doesNotMatch(
+      stage?.reason ?? "",
+      /recogniser/i,
+      "a rehearsal must not borrow the language of a measured speaking failure",
+    );
+  });
+
+  it("does not assert typing when the origin is simply unrecorded", () => {
+    const warmup = warmupOf(repairStorage(), []);
+    assert.equal(warmup.origin, "unrecorded");
+
+    const composed = composeSession({
+      spine: spineFor({ due: 20, minutes: 45 }),
+      atlas: atlasFor(),
+      minutesAvailable: 45,
+      repair: warmup,
+    });
+    const stage = composed.stages[0];
+    assert.match(stage?.title ?? "", /no spoken result/i);
+    assert.match(stage?.reason ?? "", /No spoken result is recorded/);
+    assert.match(stage?.reason ?? "", /practice, not a correction/);
+    assert.doesNotMatch(stage?.reason ?? "", /You typed/, "unknown is not the same as typed");
+    assert.doesNotMatch(stage?.reason ?? "", /recogniser/i);
+  });
+
+  it("keeps every stage when there is room for the warm-up", () => {
+    const input = {
+      spine: spineFor({ due: 20, minutes: 45 }),
+      atlas: atlasFor(),
+      minutesAvailable: 45,
+    };
+    const base = composeSession({ ...input, repair: null });
+    const composed = composeSession({ ...input, repair: warmupOf(repairStorage(), [spokenRow()]) });
+    assert.deepEqual(
+      composed.stages.slice(1).map((stage) => stage.id),
+      base.stages.map((stage) => stage.id),
+      "the warm-up is added, never swapped for another stage",
+    );
+  });
+
+  it("skips at ten minutes when the day has no slack", () => {
+    const input = {
+      spine: spineFor({ due: 20, minutes: 10 }),
+      atlas: atlasFor(),
+      minutesAvailable: 10,
+    };
+    const base = composeSession({ ...input, repair: null });
+    const composed = composeSession({ ...input, repair: warmupOf(repairStorage(), [spokenRow()]) });
+    assert.ok(!composed.stages.some((stage) => stage.id === "speaking-repair"));
+    assert.deepEqual(composed.stages.map((stage) => stage.id), base.stages.map((stage) => stage.id));
+    assert.equal(totalMinutes(composed), totalMinutes(base));
+    assert.ok(composed.dropped.some((entry) => /warm-up/.test(entry.reason)));
+  });
+
+  it("fits at ten minutes when there is real slack", () => {
+    const composed = composeSession({
+      spine: slackSpine(10),
+      atlas: atlasFor(),
+      minutesAvailable: 10,
+      repair: warmupOf(repairStorage(), [spokenRow()]),
+    });
+    assert.equal(composed.stages[0]?.id, "speaking-repair");
+    assert.ok(totalMinutes(composed) <= 10);
+    assert.ok(composed.stages.length >= 2, "the lesson is still there");
+  });
+
+  it("skips at twenty-five minutes when the day is already full", () => {
+    const input = {
+      spine: spineFor({ due: 20, minutes: 25 }),
+      atlas: atlasFor(),
+      minutesAvailable: 25,
+    };
+    const base = composeSession({ ...input, repair: null });
+    const composed = composeSession({ ...input, repair: warmupOf(repairStorage(), [spokenRow()]) });
+    assert.ok(!composed.stages.some((stage) => stage.id === "speaking-repair"));
+    assert.deepEqual(composed.stages.map((stage) => stage.id), base.stages.map((stage) => stage.id));
+    assert.ok(totalMinutes(composed) <= 25);
+  });
+
+  it("fits at twenty-five minutes when the day leaves room", () => {
+    const composed = composeSession({
+      spine: slackSpine(25),
+      atlas: atlasFor(),
+      minutesAvailable: 25,
+      repair: warmupOf(repairStorage(), [spokenRow()]),
+    });
+    assert.equal(composed.stages[0]?.id, "speaking-repair");
+    assert.ok(totalMinutes(composed) <= 25);
+  });
+
+  it("fits at forty-five minutes", () => {
+    const composed = composeSession({
+      spine: slackSpine(45),
+      atlas: atlasFor(),
+      minutesAvailable: 45,
+      repair: warmupOf(repairStorage(), [spokenRow()]),
+    });
+    assert.equal(composed.stages[0]?.id, "speaking-repair");
+    assert.ok(totalMinutes(composed) <= 45);
+  });
+
+  it("does not resurrect a stale repair", () => {
+    const staleStorage = repairStorage({ at: "2026-11-20T10:00:00.000Z" });
+    const stale = readSpeakingRepairWarmup({
+      now: REPAIR_NOW,
+      storage: staleStorage,
+      log: [spokenRow({ at: "2026-11-20T09:58:00.000Z" })],
+    });
+    assert.equal(stale, null);
+
+    const input = {
+      spine: spineFor({ due: 20, minutes: 45 }),
+      atlas: atlasFor(),
+      minutesAvailable: 45,
+    };
+    assert.deepEqual(
+      composeSession({ ...input, repair: stale }),
+      composeSession({ ...input, repair: null }),
+    );
+  });
+});
+
+describe("the repair reader", () => {
+  it("returns nothing when the key was never written", () => {
+    assert.equal(
+      readSpeakingRepairWarmup({ now: REPAIR_NOW, storage: memoryStorage(), log: [] }),
+      null,
+    );
+  });
+
+  it("does not throw without a browser store", () => {
+    assert.equal(readSpeakingRepairWarmup({ now: REPAIR_NOW }), null);
+    assert.doesNotThrow(() => readSpeakingRepairWarmup());
+  });
+
+  it("treats corrupt JSON and the wrong shape as no repair", () => {
+    const corrupt = memoryStorage();
+    corrupt.setItem(SPEAKING_REPAIR_KEY, "{not json");
+    assert.equal(readSpeakingRepairWarmup({ now: REPAIR_NOW, storage: corrupt, log: [] }), null);
+
+    const array = memoryStorage();
+    array.setItem(SPEAKING_REPAIR_KEY, JSON.stringify([REPAIR]));
+    assert.equal(readSpeakingRepairWarmup({ now: REPAIR_NOW, storage: array, log: [] }), null);
+
+    const noLine = repairStorage({ hanzi: "" });
+    assert.equal(readSpeakingRepairWarmup({ now: REPAIR_NOW, storage: noLine, log: [] }), null);
+  });
+
+  it("tolerates an older payload whose tones are missing or unusable", () => {
+    const warmup = readSpeakingRepairWarmup({
+      now: REPAIR_NOW,
+      storage: repairStorage({ tones: "not-an-array" }),
+      log: [],
+    });
+    assert.ok(warmup);
+    assert.deepEqual(warmup.repair.tones, []);
+  });
+
+  it("survives a storage that throws instead of returning the repair", () => {
+    const hostile = memoryStorage();
+    hostile.getItem = () => {
+      throw new Error("storage blocked");
+    };
+    assert.equal(readSpeakingRepairWarmup({ now: REPAIR_NOW, storage: hostile, log: [] }), null);
+  });
+
+  it("reports the band, the age, and a conservative origin", () => {
+    const warmup = readSpeakingRepairWarmup({
+      now: REPAIR_NOW,
+      storage: repairStorage(),
+      log: [],
+    });
+    assert.ok(warmup);
+    assert.equal(warmup.band, 1);
+    assert.equal(warmup.ageDays, 0, "less than 24 hours is day zero");
+    assert.equal(
+      warmup.origin,
+      "unrecorded",
+      "without positive spoken evidence it must not be presented as a measured failure",
+    );
+  });
+
+  it("keeps a repair inside three days and drops one outside", () => {
+    assert.equal(speakingRepairIsRecent({ at: "2026-11-27T09:00:01.000Z" }, REPAIR_NOW), true);
+    assert.equal(speakingRepairIsRecent({ at: "2026-11-27T08:59:59.000Z" }, REPAIR_NOW), false);
+    assert.equal(SPEAKING_REPAIR_WINDOW_DAYS, 3);
+  });
+
+  it("rejects a timestamp far in the future but tolerates a little skew", () => {
+    assert.equal(speakingRepairIsRecent({ at: "2026-12-02T09:00:00.000Z" }, REPAIR_NOW), false);
+    assert.equal(speakingRepairIsRecent({ at: "2026-11-30T09:01:00.000Z" }, REPAIR_NOW), true);
+  });
+
+  it("does not borrow another line's spoken attempt", () => {
+    const warmup = readSpeakingRepairWarmup({
+      now: REPAIR_NOW,
+      storage: repairStorage(),
+      log: [spokenRow({ exerciseId: "hsk1-u001#3" })],
+    });
+    assert.equal(warmup?.origin, "unrecorded");
+  });
+
+  it("does not match a spoken row from a different sitting", () => {
+    const warmup = readSpeakingRepairWarmup({
+      now: REPAIR_NOW,
+      storage: repairStorage(),
+      log: [spokenRow({ at: "2026-11-29T09:00:00.000Z" })],
+    });
+    assert.equal(warmup?.origin, "unrecorded");
+  });
+
+  it("matches the exact exchange and only the conversation point", () => {
+    assert.equal(spokenInLog(REPAIR, [spokenRow()]), true);
+    assert.equal(spokenInLog(REPAIR, [spokenRow({ exerciseId: "hsk1-u001#3" })]), false);
+    assert.equal(spokenInLog(REPAIR, [spokenRow({ point: "intelligibility" })]), false);
+  });
+
+  it("reads the band and refuses anything it cannot trust", () => {
+    assert.equal(bandOfUnit("hsk1-u001"), 1);
+    assert.equal(bandOfUnit("hsk7-u120"), 7);
+    assert.equal(bandOfUnit("hsk8-u001"), null);
+    assert.equal(bandOfUnit("hello"), null);
   });
 });
