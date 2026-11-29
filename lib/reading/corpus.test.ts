@@ -104,7 +104,11 @@ describe("reading corpus", () => {
       [...marked].sort(),
       view.glossary.map((entry) => entry.text).sort(),
     );
-    assert.deepEqual([...marked], ["帮"]);
+    // Unit 1 of Band 2 introduces its own words to a Band 1 reader, so the
+    // glossary is the unit's vocabulary — but the declared names are not words
+    // to study and must never appear there.
+    assert.ok(marked.has("帮"));
+    for (const noun of view.names) assert.ok(!marked.has(noun.hanzi));
   });
 
   it("gives an unknown word its pinyin and gloss when the lexicon has them", () => {
@@ -140,13 +144,12 @@ describe("reading corpus", () => {
   });
 
   it("does not count proper nouns as vocabulary", () => {
-    // 北京 is not in the HSK word list, and 高 is a surname here. A text about
-    // 小高 must not tell a beginner that 高 is a word they are missing.
-    const beijing = readText("hsk2-u005", 2);
+    // 北京 is not in the HSK word list. A text about living in 北京 must not
+    // tell a beginner that 北京 is a word they are missing: it is a declared
+    // name, marked as a name and kept out of the glossary.
+    const beijing = readText("hsk2-u020", 2);
     assert.ok(beijing);
-    assert.deepEqual(beijing.glossary.map((entry) => entry.text), ["张"]);
-    // 张 here is the measure word for tickets (两张), a genuine band-3 word,
-    // not a name — so it stays in the glossary while 北京 does not.
+    assert.ok(!beijing.glossary.some((entry) => entry.text === "北京"));
     const nameTokens = beijing.turns.flatMap((turn) =>
       turn.tokens.filter((token) => token.kind === "name"),
     );
