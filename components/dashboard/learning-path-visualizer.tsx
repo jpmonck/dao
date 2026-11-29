@@ -43,7 +43,7 @@ export function LearningPathVisualizer({
   return (
     <div className="relative">
       {/* Timeline line */}
-      <div className="absolute left-8 top-0 bottom-0 w-0.5 bg-gray-200" />
+      <div className="absolute left-8 top-0 bottom-0 w-0.5 bg-border" />
 
       {/* Levels */}
       <div className="relative space-y-6">
@@ -66,7 +66,7 @@ export function LearningPathVisualizer({
                   <motion.div
                     initial={{ scale: 0 }}
                     animate={{ scale: 1 }}
-                    className="flex h-16 w-16 items-center justify-center rounded-full bg-green-500 shadow-lg"
+                    className="flex h-16 w-16 items-center justify-center rounded-full bg-success shadow-panel"
                   >
                     <CheckCircle2 className="h-8 w-8 text-white" />
                   </motion.div>
@@ -74,17 +74,17 @@ export function LearningPathVisualizer({
                   <motion.div
                     animate={{ scale: [1, 1.1, 1] }}
                     transition={{ repeat: Infinity, duration: 2 }}
-                    className="flex h-16 w-16 items-center justify-center rounded-full bg-blue-500 shadow-lg ring-4 ring-blue-200"
+                    className="flex h-16 w-16 items-center justify-center rounded-full bg-brand shadow-panel ring-4 ring-focus-ring"
                   >
                     <Circle className="h-8 w-8 text-white fill-white" />
                   </motion.div>
                 ) : isLocked ? (
-                  <div className="flex h-16 w-16 items-center justify-center rounded-full bg-gray-300">
-                    <Lock className="h-8 w-8 text-gray-500" />
+                  <div className="flex h-16 w-16 items-center justify-center rounded-full bg-border">
+                    <Lock className="h-8 w-8 text-text-muted" />
                   </div>
                 ) : (
-                  <div className="flex h-16 w-16 items-center justify-center rounded-full border-2 border-gray-300 bg-white">
-                    <Circle className="h-8 w-8 text-gray-300" />
+                  <div className="flex h-16 w-16 items-center justify-center rounded-full border border-border bg-surface">
+                    <Circle className="h-8 w-8 text-text-muted" />
                   </div>
                 )}
               </div>
@@ -92,29 +92,29 @@ export function LearningPathVisualizer({
               {/* Content */}
               <div
                 className={cn(
-                  "flex-1 rounded-lg border p-4 transition-all",
+                  "flex-1 rounded-chip border p-4 transition-colors",
                   isCurrent
-                    ? "border-blue-500 bg-blue-50 shadow-md"
+                    ? "border-brand bg-brand/10 shadow-panel"
                     : isCompleted
-                    ? "border-green-200 bg-green-50"
+                    ? "border-success/30 bg-success/10"
                     : isLocked
-                    ? "border-gray-200 bg-gray-50 opacity-50"
-                    : "border-gray-200 bg-white hover:border-gray-300 hover:shadow-sm cursor-pointer"
+                    ? "border-border bg-background opacity-50"
+                    : "border-border bg-surface hover:border-border hover:shadow-panel cursor-pointer"
                 )}
                 onClick={() => !isLocked && onLevelClick?.(level)}
               >
                 <div className="flex items-center justify-between">
                   <div>
-                    <h3 className="text-lg font-semibold text-gray-900">
+                    <h3 className="text-lg font-semibold text-text">
                       {levelLabels[level].zh}
                     </h3>
-                    <p className="text-sm text-gray-600">{levelLabels[level].en}</p>
+                    <p className="text-sm text-text-muted">{levelLabels[level].en}</p>
                   </div>
                   {isCurrent && (
                     <motion.div
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
-                      className="rounded-full bg-blue-500 px-3 py-1 text-xs font-medium text-white"
+                      className="rounded-full bg-brand px-3 py-1 text-xs font-medium text-brand-contrast"
                     >
                       当前
                     </motion.div>

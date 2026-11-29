@@ -76,7 +76,7 @@ export default async function ToneDrillPage({
             <li>
               <Link
                 href="/hsk"
-                className="rounded-sm underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                className="rounded-chip underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >
                 HSK spine
               </Link>
@@ -127,8 +127,8 @@ export default async function ToneDrillPage({
                     aria-current={active ? "page" : undefined}
                     className={
                       active
-                        ? "inline-flex rounded-md border border-primary bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-                        : "inline-flex rounded-md border border-border bg-card px-3 py-1.5 text-sm font-medium text-muted-foreground hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                        ? "inline-flex rounded-chip border border-primary bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                        : "inline-flex rounded-chip border border-border bg-card px-3 py-1.5 text-sm font-medium text-muted-foreground hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                     }
                   >
                     {BAND_LABELS[entry]}
@@ -150,8 +150,8 @@ export default async function ToneDrillPage({
                   aria-current={size === syllables ? "page" : undefined}
                   className={
                     size === syllables
-                      ? "inline-flex rounded-md border border-primary bg-primary px-3 py-1.5 font-medium text-primary-foreground"
-                      : "inline-flex rounded-md border border-border bg-card px-3 py-1.5 font-medium text-muted-foreground hover:bg-secondary hover:text-foreground"
+                      ? "inline-flex rounded-chip border border-primary bg-primary px-3 py-1.5 font-medium text-primary-foreground"
+                      : "inline-flex rounded-chip border border-border bg-card px-3 py-1.5 font-medium text-muted-foreground hover:bg-secondary hover:text-foreground"
                   }
                 >
                   {size === 1 ? "One syllable" : "Two syllables"}
@@ -162,7 +162,7 @@ export default async function ToneDrillPage({
         </nav>
 
         {focus.length > 0 ? (
-          <p className="mt-3 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:border-amber-900/60 dark:bg-amber-950/40 dark:text-amber-200">
+          <p className="mt-3 rounded-chip border border-warning/40 bg-warning/10 px-3 py-2 text-sm text-warning">
             Focus set by your plan: {focus.map((tone) => toneName(tone)).join(" and ")}.
             New sets will bias toward those tones.
           </p>

@@ -36,7 +36,7 @@ export function BandRail({
                 href={band.href}
                 aria-current={isActive ? "page" : undefined}
                 className={cn(
-                  "flex min-w-32 flex-col gap-0.5 rounded-lg border px-3 py-2 transition-colors",
+                  "flex min-w-32 flex-col gap-0.5 rounded-chip border px-3 py-2 transition-colors",
                   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
                   isActive
                     ? "border-primary bg-primary text-primary-foreground"

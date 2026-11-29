@@ -78,7 +78,7 @@ export default async function CharactersPage({
             <li>
               <Link
                 href="/hsk"
-                className="rounded-sm underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                className="rounded-chip underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >
                 HSK spine
               </Link>
@@ -122,8 +122,8 @@ export default async function CharactersPage({
               aria-current={band === undefined ? "page" : undefined}
               className={
                 band === undefined
-                  ? "rounded-md border border-primary bg-primary px-2.5 py-1 text-sm font-medium text-primary-foreground"
-                  : "rounded-md border border-border bg-card px-2.5 py-1 text-sm text-muted-foreground hover:bg-secondary hover:text-foreground"
+                  ? "rounded-chip border border-primary bg-primary px-2.5 py-1 text-sm font-medium text-primary-foreground"
+                  : "rounded-chip border border-border bg-card px-2.5 py-1 text-sm text-muted-foreground hover:bg-secondary hover:text-foreground"
               }
             >
               All
@@ -135,8 +135,8 @@ export default async function CharactersPage({
                 aria-current={band === entry ? "page" : undefined}
                 className={
                   band === entry
-                    ? "rounded-md border border-primary bg-primary px-2.5 py-1 text-sm font-medium text-primary-foreground"
-                    : "rounded-md border border-border bg-card px-2.5 py-1 text-sm text-muted-foreground hover:bg-secondary hover:text-foreground"
+                    ? "rounded-chip border border-primary bg-primary px-2.5 py-1 text-sm font-medium text-primary-foreground"
+                    : "rounded-chip border border-border bg-card px-2.5 py-1 text-sm text-muted-foreground hover:bg-secondary hover:text-foreground"
                 }
               >
                 {BAND_LABELS[entry]}
@@ -145,14 +145,14 @@ export default async function CharactersPage({
             {radical ? (
               <Link
                 href={buildHref({ radical: "" })}
-                className="rounded-md border border-border bg-card px-2.5 py-1 text-sm text-muted-foreground hover:bg-secondary hover:text-foreground"
+                className="rounded-chip border border-border bg-card px-2.5 py-1 text-sm text-muted-foreground hover:bg-secondary hover:text-foreground"
               >
                 Clear radical {radical}
               </Link>
             ) : null}
           </div>
 
-          <details className="mt-4 rounded-lg border border-border bg-card">
+          <details className="mt-4 rounded-chip border border-border bg-card">
             <summary className="cursor-pointer select-none px-4 py-3 text-sm font-medium">
               Browse by radical ({radicals.length})
             </summary>
@@ -164,8 +164,8 @@ export default async function CharactersPage({
                     aria-current={radical === entry.radical ? "page" : undefined}
                     className={
                       radical === entry.radical
-                        ? "inline-flex items-baseline gap-1 rounded-md border border-primary bg-primary px-2 py-1 text-primary-foreground"
-                        : "inline-flex items-baseline gap-1 rounded-md border border-border px-2 py-1 hover:bg-secondary"
+                        ? "inline-flex items-baseline gap-1 rounded-chip border border-primary bg-primary px-2 py-1 text-primary-foreground"
+                        : "inline-flex items-baseline gap-1 rounded-chip border border-border px-2 py-1 hover:bg-secondary"
                     }
                   >
                     <span lang="zh-CN" className="text-base">
@@ -201,7 +201,7 @@ export default async function CharactersPage({
                 <li key={row.hanzi}>
                   <Link
                     href={`/characters/${encodeURIComponent(row.hanzi)}`}
-                    className="flex h-full flex-col items-center rounded-lg border border-border bg-card px-2 py-3 text-center transition-colors hover:border-primary/60 hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                    className="flex h-full flex-col items-center rounded-chip border border-border bg-card px-2 py-3 text-center transition-colors hover:border-primary/60 hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                   >
                     <span lang="zh-CN" className="text-3xl font-semibold leading-none">
                       {row.hanzi}
@@ -227,7 +227,7 @@ export default async function CharactersPage({
               {page > 1 ? (
                 <Link
                   href={buildHref({ page: page - 1 })}
-                  className="rounded-md border border-border px-3 py-1.5 text-sm hover:bg-secondary"
+                  className="rounded-chip border border-border px-3 py-1.5 text-sm hover:bg-secondary"
                 >
                   Previous
                 </Link>
@@ -238,7 +238,7 @@ export default async function CharactersPage({
               {page < pages ? (
                 <Link
                   href={buildHref({ page: page + 1 })}
-                  className="rounded-md border border-border px-3 py-1.5 text-sm hover:bg-secondary"
+                  className="rounded-chip border border-border px-3 py-1.5 text-sm hover:bg-secondary"
                 >
                   Next
                 </Link>

@@ -7,17 +7,17 @@ import { MainNav } from '@/components/layout/main-nav';
 
 export default function LearnPage() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-purple-100 dark:from-slate-900 dark:to-slate-800">
+    <div className="min-h-screen bg-brand/20">
       <MainNav />
       {/* Achievement Notifications */}
       <AchievementToast />
 
       <div className="container mx-auto p-4">
         <div className="mb-6">
-          <h1 className="text-4xl font-bold text-gray-900 dark:text-gray-100 mb-2">
+          <h1 className="text-4xl font-bold text-text mb-2">
             Radical Learning
           </h1>
-          <p className="text-gray-600 dark:text-gray-400">
+          <p className="text-text-muted">
             Master Chinese radicals through interactive practice and gamified progression
           </p>
         </div>

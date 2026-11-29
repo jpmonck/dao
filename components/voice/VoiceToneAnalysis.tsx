@@ -142,9 +142,9 @@ export function VoiceToneAnalysis() {
   }
 
   return (
-    <div className="bg-white dark:bg-slate-800 rounded-xl shadow-lg p-6">
-      <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mb-6 flex items-center gap-2">
-        <Waves className="w-6 h-6 text-blue-500" />
+    <div className="bg-surface rounded-panel shadow-panel p-6">
+      <h2 className="text-2xl font-bold text-text mb-6 flex items-center gap-2">
+        <Waves className="w-6 h-6 text-brand" />
         Voice & Tone Analysis
       </h2>
 
@@ -155,7 +155,7 @@ export function VoiceToneAnalysis() {
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             onClick={startRecording}
-            className="w-20 h-20 rounded-full bg-red-500 hover:bg-red-600 text-white flex items-center justify-center shadow-lg transition-colors"
+            className="w-20 h-20 rounded-full bg-danger hover:bg-danger/90 text-on-danger flex items-center justify-center shadow-panel transition-colors"
           >
             <Mic className="w-8 h-8" />
           </motion.button>
@@ -164,7 +164,7 @@ export function VoiceToneAnalysis() {
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             onClick={stopRecording}
-            className="w-20 h-20 rounded-full bg-red-600 text-white flex items-center justify-center shadow-lg animate-pulse"
+            className="w-20 h-20 rounded-full bg-danger text-on-danger flex items-center justify-center shadow-panel"
           >
             <Square className="w-8 h-8" />
           </motion.button>
@@ -176,7 +176,7 @@ export function VoiceToneAnalysis() {
             whileTap={{ scale: 0.95 }}
             onClick={playRecording}
             disabled={isPlaying}
-            className="w-16 h-16 rounded-full bg-blue-500 hover:bg-blue-600 text-white flex items-center justify-center shadow-lg transition-colors disabled:opacity-50"
+            className="w-16 h-16 rounded-full bg-brand hover:bg-brand/90 text-brand-contrast flex items-center justify-center shadow-panel transition-colors disabled:opacity-50"
           >
             <Play className="w-6 h-6" />
           </motion.button>
@@ -185,11 +185,11 @@ export function VoiceToneAnalysis() {
 
       {/* Waveform Visualization */}
       {isRecording && waveform.length > 0 && (
-        <div className="mb-6 h-32 bg-gray-100 dark:bg-slate-900 rounded-lg p-4 flex items-end gap-1">
+        <div className="mb-6 h-32 bg-surface rounded-chip p-4 flex items-end gap-1">
           {waveform.map((value, index) => (
             <motion.div
               key={index}
-              className="bg-blue-500 rounded-t"
+              className="bg-brand rounded-t"
               style={{ width: '2%' }}
               animate={{ height: `${value * 100}%` }}
               transition={{ duration: 0.1 }}
@@ -203,15 +203,15 @@ export function VoiceToneAnalysis() {
         <div className="space-y-4">
           {/* Scores */}
           <div className="grid grid-cols-2 gap-4">
-            <div className="bg-green-50 dark:bg-green-900/20 rounded-lg p-4">
-              <div className="text-sm text-green-800 dark:text-green-300 mb-1">Tone Accuracy</div>
-              <div className="text-3xl font-bold text-green-600 dark:text-green-400">
+            <div className="bg-success/10 rounded-chip p-4">
+              <div className="text-sm text-success mb-1">Tone Accuracy</div>
+              <div className="text-3xl font-bold text-success">
                 {analysis.toneAccuracy}%
               </div>
             </div>
-            <div className="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-4">
-              <div className="text-sm text-blue-800 dark:text-blue-300 mb-1">Pronunciation Score</div>
-              <div className="text-3xl font-bold text-blue-600 dark:text-blue-400">
+            <div className="bg-brand/10 rounded-chip p-4">
+              <div className="text-sm text-brand mb-1">Pronunciation Score</div>
+              <div className="text-3xl font-bold text-brand">
                 {analysis.pronunciationScore}%
               </div>
             </div>
@@ -219,16 +219,16 @@ export function VoiceToneAnalysis() {
 
           {/* Pitch Comparison */}
           {analysis.comparison && (
-            <div className="bg-gray-50 dark:bg-slate-900 rounded-lg p-4">
-              <h3 className="font-semibold text-gray-800 dark:text-gray-200 mb-3">Pitch Comparison</h3>
+            <div className="bg-background rounded-chip p-4">
+              <h3 className="font-semibold text-text mb-3">Pitch Comparison</h3>
               <div className="space-y-2">
                 <div>
-                  <div className="text-xs text-gray-600 dark:text-gray-400 mb-1">Your Pitch</div>
-                  <div className="h-8 bg-blue-200 dark:bg-blue-900 rounded flex items-end">
+                  <div className="text-xs text-text-muted mb-1">Your Pitch</div>
+                  <div className="h-8 bg-brand/10 rounded-chip flex items-end">
                     {analysis.comparison.user.map((pitch, i) => (
                       <motion.div
                         key={i}
-                        className="bg-blue-500 rounded-t"
+                        className="bg-brand rounded-t"
                         style={{ width: '20%', height: `${(pitch / 200) * 100}%` }}
                         initial={{ height: 0 }}
                         animate={{ height: `${(pitch / 200) * 100}%` }}
@@ -238,12 +238,12 @@ export function VoiceToneAnalysis() {
                   </div>
                 </div>
                 <div>
-                  <div className="text-xs text-gray-600 dark:text-gray-400 mb-1">Native Speaker</div>
-                  <div className="h-8 bg-green-200 dark:bg-green-900 rounded flex items-end">
+                  <div className="text-xs text-text-muted mb-1">Native Speaker</div>
+                  <div className="h-8 bg-success/10 rounded-chip flex items-end">
                     {analysis.comparison.native.map((pitch, i) => (
                       <motion.div
                         key={i}
-                        className="bg-green-500 rounded-t"
+                        className="bg-success rounded-t"
                         style={{ width: '20%', height: `${(pitch / 200) * 100}%` }}
                         initial={{ height: 0 }}
                         animate={{ height: `${(pitch / 200) * 100}%` }}
@@ -257,12 +257,12 @@ export function VoiceToneAnalysis() {
           )}
 
           {/* Feedback */}
-          <div className="bg-yellow-50 dark:bg-yellow-900/20 rounded-lg p-4">
-            <h3 className="font-semibold text-gray-800 dark:text-gray-200 mb-2">Feedback</h3>
+          <div className="bg-warning/10 rounded-chip p-4">
+            <h3 className="font-semibold text-text mb-2">Feedback</h3>
             <ul className="space-y-1">
               {analysis.feedback.map((item, index) => (
-                <li key={index} className="text-sm text-gray-700 dark:text-gray-300 flex items-start gap-2">
-                  <span className="text-yellow-500">•</span>
+                <li key={index} className="text-sm text-text flex items-start gap-2">
+                  <span className="text-warning">•</span>
                   <span>{item}</span>
                 </li>
               ))}
@@ -273,7 +273,7 @@ export function VoiceToneAnalysis() {
 
       {/* Instructions */}
       {!analysis && !isRecording && (
-        <div className="text-center text-gray-500 dark:text-gray-400 py-8">
+        <div className="text-center text-text-muted py-8">
           <p className="mb-2">Click the microphone to start recording</p>
           <p className="text-sm">Try saying: "你好" (nǐ hǎo)</p>
         </div>

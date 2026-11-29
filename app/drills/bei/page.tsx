@@ -37,7 +37,7 @@ export default async function BeiDrillPage({
             <li>
               <Link
                 href="/drills"
-                className="rounded-sm underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                className="rounded-chip underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >
                 Drills
               </Link>
@@ -66,7 +66,7 @@ export default async function BeiDrillPage({
 
         <section
           aria-labelledby="not-measured-heading"
-          className="mt-6 rounded-xl border border-amber-300 bg-amber-50 p-4 text-amber-950 dark:border-amber-900/60 dark:bg-amber-950/40 dark:text-amber-100"
+          className="mt-6 rounded-panel border border-warning/40 bg-warning/10 p-4 text-warning"
         >
           <h2 id="not-measured-heading" className="text-base font-semibold">
             What this does not measure
@@ -82,7 +82,7 @@ export default async function BeiDrillPage({
 
         <section
           aria-labelledby="bank-heading"
-          className="mt-6 rounded-xl border border-border bg-card p-4"
+          className="mt-6 rounded-panel border border-border bg-card p-4"
         >
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h2 id="bank-heading" className="text-base font-semibold">
@@ -110,8 +110,8 @@ export default async function BeiDrillPage({
                   aria-current={active ? "page" : undefined}
                   className={
                     active
-                      ? "rounded-md bg-primary px-2.5 py-1 text-sm font-medium text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-                      : "rounded-md border border-border bg-background px-2.5 py-1 text-sm font-medium text-muted-foreground hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                      ? "rounded-chip bg-primary px-2.5 py-1 text-sm font-medium text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                      : "rounded-chip border border-border bg-background px-2.5 py-1 text-sm font-medium text-muted-foreground hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                   }
                 >
                   {entry}

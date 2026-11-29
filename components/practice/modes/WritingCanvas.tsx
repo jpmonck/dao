@@ -221,7 +221,7 @@ export function WritingCanvas({ onAnswer, character: glyph, meaning, pinyin, rad
 
   if (!character) {
     return (
-      <div className="flex h-full items-center justify-center text-gray-500">
+      <div className="flex h-full items-center justify-center text-text-muted">
         Select a character to practise writing
       </div>
     );
@@ -232,14 +232,14 @@ export function WritingCanvas({ onAnswer, character: glyph, meaning, pinyin, rad
   return (
     <div className="flex h-full flex-col items-center justify-center space-y-5">
       <div className="text-center">
-        <h3 className="mb-1 text-2xl font-bold text-gray-800 dark:text-gray-200">Write the character</h3>
+        <h3 className="mb-1 text-2xl font-bold text-text">Write the character</h3>
         {label && (
-          <div className="text-sm text-gray-600 dark:text-gray-400">
+          <div className="text-sm text-text-muted">
             {label}
             {readAs ? ` · ${readAs}` : ''}
           </div>
         )}
-        <p className="mt-2 text-xs text-gray-500 dark:text-gray-500">
+        <p className="mt-2 text-xs text-text-muted">
           From memory. The character is checked against its shape, not stroke order.
         </p>
       </div>
@@ -253,13 +253,13 @@ export function WritingCanvas({ onAnswer, character: glyph, meaning, pinyin, rad
           onPointerMove={continueDrawing}
           onPointerUp={stopDrawing}
           onPointerCancel={stopDrawing}
-          className="touch-none rounded-lg border-2 border-gray-300 bg-white dark:border-gray-600 dark:bg-slate-900"
+          className="touch-none rounded-chip border border-border bg-surface"
           aria-label="Writing canvas"
         />
         {showReference && character && (
           <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
             <span
-              className="select-none font-serif text-[16rem] leading-none text-gray-300 opacity-25 dark:text-gray-500"
+              className="select-none font-serif text-[16rem] leading-none text-text-muted opacity-25"
               style={{ fontFamily: CJK_STACK }}
             >
               {character}
@@ -271,64 +271,64 @@ export function WritingCanvas({ onAnswer, character: glyph, meaning, pinyin, rad
       <div className="flex flex-wrap items-center justify-center gap-3">
         <button
           onClick={reset}
-          className="rounded-lg bg-gray-500 px-6 py-2 text-white hover:bg-gray-600 dark:bg-slate-600 dark:hover:bg-slate-500"
+          className="rounded-chip bg-text-muted px-6 py-2 text-white hover:bg-text-muted/90"
         >
           Clear
         </button>
         <button
           onClick={() => setReferenceVisible(true)}
           disabled={phase !== 'writing'}
-          className="rounded-lg border border-gray-300 px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 disabled:opacity-40 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-slate-700"
+          className="rounded-chip border border-border px-4 py-2 text-sm text-text hover:bg-surface disabled:opacity-40"
         >
           Show me
         </button>
         <button
           onClick={check}
           disabled={!hasInk || phase !== 'writing'}
-          className={`rounded-lg px-6 py-2 font-semibold transition-all ${
-            hasInk && phase === 'writing'
-              ? 'bg-green-500 text-white hover:bg-green-600'
-              : 'cursor-not-allowed bg-gray-300 text-gray-500 dark:bg-gray-700'
-          }`}
+          className={`rounded-chip px-6 py-2 font-semibold transition-colors ${
+ hasInk && phase === 'writing'
+ ? 'bg-success text-on-success hover:bg-success/90'
+ : 'cursor-not-allowed bg-border text-text-muted'
+ }`}
         >
           Check
         </button>
       </div>
 
       {phase === 'unscored' && unscored && (
-        <p className="max-w-md text-center text-sm text-amber-700 dark:text-amber-400">{unscored}</p>
+        <p className="max-w-md text-center text-sm text-warning">{unscored}</p>
       )}
 
       {phase === 'scored' && result && (
         <motion.div
           initial={{ opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
-          className="w-full max-w-md rounded-xl border border-gray-200 p-4 dark:border-gray-700"
+          className="w-full max-w-md rounded-panel border border-border p-4"
         >
           <div className="flex items-baseline justify-between">
             <span
               className={`font-bold ${
-                result.verdict === 'match'
-                  ? 'text-green-600 dark:text-green-400'
-                  : result.verdict === 'close'
-                    ? 'text-amber-600 dark:text-amber-400'
-                    : 'text-red-600 dark:text-red-400'
-              }`}
+ result.verdict === 'match'
+ ? 'text-success'
+ : result.verdict === 'close'
+ ? 'text-warning'
+ : 'text-danger'
+ }`}
             >
               {result.verdict === 'match' ? 'That is the character' : result.verdict === 'close' ? 'Nearly' : 'Not yet'}
             </span>
-            <span className="text-xs text-gray-500 dark:text-gray-400">
+            <span className="text-xs text-text-muted">
               {result.score}/100 · form only
             </span>
           </div>
-          <p className="mt-1 text-sm text-gray-700 dark:text-gray-300">{describeWriting(result)}</p>
+          <p className="mt-1 text-sm text-text">{describeWriting(result)}</p>
           {referenceVisible && (
-            <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
+            <p className="mt-1 text-xs text-text-muted">
               The character was showing, so this attempt was not counted.
             </p>
           )}
           {result.reasons.length > 0 && (
-            <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-gray-600 dark:text-gray-400">
+            <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-text-muted">
               {result.reasons.map((reason) => (
                 <li key={reason}>{reason}</li>
               ))}
@@ -336,17 +336,17 @@ export function WritingCanvas({ onAnswer, character: glyph, meaning, pinyin, rad
           )}
           <div className="mt-3 flex items-center gap-4">
             <figure className="text-center">
-              <MaskPreview mask={reference!.mask} className="h-16 w-16 rounded border border-gray-200 dark:border-gray-600" />
-              <figcaption className="mt-1 text-[10px] text-gray-500">the character</figcaption>
+              <MaskPreview mask={reference!.mask} className="h-16 w-16 rounded-chip border border-border" />
+              <figcaption className="mt-1 text-[10px] text-text-muted">the character</figcaption>
             </figure>
             <figure className="text-center">
-              <MaskPreview mask={result.ink} className="h-16 w-16 rounded border border-gray-200 dark:border-gray-600" />
-              <figcaption className="mt-1 text-[10px] text-gray-500">your writing</figcaption>
+              <MaskPreview mask={result.ink} className="h-16 w-16 rounded-chip border border-border" />
+              <figcaption className="mt-1 text-[10px] text-text-muted">your writing</figcaption>
             </figure>
           </div>
           <button
             onClick={reset}
-            className="mt-3 rounded-lg bg-blue-500 px-4 py-2 text-sm font-medium text-white hover:bg-blue-600"
+            className="mt-3 rounded-chip bg-brand px-4 py-2 text-sm font-medium text-brand-contrast hover:bg-brand/90"
           >
             Write it again from memory
           </button>

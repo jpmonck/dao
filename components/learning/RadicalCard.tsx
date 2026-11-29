@@ -1,6 +1,5 @@
 'use client';
 
-import { motion } from 'framer-motion';
 import { Lock, Unlock, Star, TrendingUp } from 'lucide-react';
 
 interface RadicalCardProps {
@@ -33,15 +32,13 @@ export function RadicalCard({ radical, onSelect, userLevel = 1 }: RadicalCardPro
   };
 
   return (
-    <motion.div
-      whileHover={isUnlocked ? { y: -4, scale: 1.02 } : {}}
+    <div
       className={`
-        relative p-4 rounded-xl border-2 cursor-pointer transition-all duration-200
-        ${isUnlocked
-          ? 'bg-white dark:bg-slate-800 border-blue-200 dark:border-blue-800 shadow-lg hover:shadow-xl'
-          : 'bg-gray-100 dark:bg-slate-900 border-gray-300 dark:border-gray-700 opacity-60 cursor-not-allowed'
-        }
-      `}
+ relative p-4 rounded-panel border cursor-pointer transition-colors
+ ${isUnlocked
+ ? 'bg-surface border-brand/30 shadow-panel hover:shadow-panel'
+ : 'bg-surface border-border opacity-60 cursor-not-allowed'
+ }`}
       onClick={handleClick}
     >
       {/* Mastery Indicator */}
@@ -49,17 +46,17 @@ export function RadicalCard({ radical, onSelect, userLevel = 1 }: RadicalCardPro
         <div className="absolute -top-2 -right-2 z-10">
           <div className="relative">
             <div className={`
-              w-10 h-10 rounded-full flex items-center justify-center text-white text-xs font-bold
-              ${mastery >= 90 ? 'bg-gradient-to-r from-green-500 to-emerald-600' :
-                mastery >= 70 ? 'bg-gradient-to-r from-blue-500 to-purple-600' :
-                mastery >= 50 ? 'bg-gradient-to-r from-yellow-500 to-orange-500' :
-                'bg-gradient-to-r from-gray-400 to-gray-500'
+              w-10 h-10 rounded-full flex items-center justify-center text-brand-contrast text-xs font-bold
+              ${mastery >= 90 ? 'bg-success' :
+                mastery >= 70 ? 'bg-brand' :
+                mastery >= 50 ? 'bg-warning' :
+                'bg-gradient-to-r from-border to-text-muted'
               }
             `}>
               {mastery}%
             </div>
             {mastery >= 90 && (
-              <Star className="absolute -top-1 -right-1 w-4 h-4 text-yellow-400 fill-yellow-400" />
+              <Star className="absolute -top-1 -right-1 w-4 h-4 text-warning fill-warning" />
             )}
           </div>
         </div>
@@ -68,44 +65,42 @@ export function RadicalCard({ radical, onSelect, userLevel = 1 }: RadicalCardPro
       {/* Lock/Unlock Icon */}
       <div className="absolute top-2 left-2">
         {isUnlocked ? (
-          <Unlock className="w-4 h-4 text-green-500" />
+          <Unlock className="w-4 h-4 text-success" />
         ) : (
-          <Lock className="w-4 h-4 text-gray-400" />
+          <Lock className="w-4 h-4 text-text-muted" />
         )}
       </div>
 
       {/* Level Requirement Badge */}
       {!isUnlocked && (
-        <div className="absolute top-2 right-2 bg-gray-200 dark:bg-gray-700 px-2 py-1 rounded text-xs font-semibold">
+        <div className="absolute top-2 right-2 bg-border px-2 py-1 rounded-chip text-xs font-semibold">
           Lv {radical.unlocked_at_level}
         </div>
       )}
 
       {/* Radical Character */}
       <div className="text-center mb-3 mt-6">
-        <div className="text-5xl font-serif text-gray-800 dark:text-gray-200 mb-2">
+        <div className="text-5xl font-serif text-text mb-2">
           {radical.character}
         </div>
-        <div className="text-sm text-gray-600 dark:text-gray-400 font-medium">
+        <div className="text-sm text-text-muted font-medium">
           {radical.meaning}
         </div>
       </div>
 
       {/* Progress Bar */}
       {isUnlocked && mastery > 0 && (
-        <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2 mb-2">
-          <motion.div
+        <div className="w-full bg-border rounded-full h-2 mb-2">
+          <div
             className={`
               h-2 rounded-full
-              ${mastery >= 90 ? 'bg-gradient-to-r from-green-400 to-emerald-500' :
-                mastery >= 70 ? 'bg-gradient-to-r from-blue-400 to-purple-500' :
-                mastery >= 50 ? 'bg-gradient-to-r from-yellow-400 to-orange-500' :
-                'bg-gradient-to-r from-gray-400 to-gray-500'
+              ${mastery >= 90 ? 'bg-gradient-to-r from-success/40 to-success' :
+                mastery >= 70 ? 'bg-gradient-to-r from-brand/40 to-brand' :
+                mastery >= 50 ? 'bg-gradient-to-r from-warning/40 to-warning' :
+                'bg-gradient-to-r from-border to-text-muted'
               }
             `}
-            initial={{ width: 0 }}
-            animate={{ width: `${mastery}%` }}
-            transition={{ duration: 1, ease: 'easeOut' }}
+            style={{ width: `${mastery}%` }}
           />
         </div>
       )}
@@ -116,21 +111,20 @@ export function RadicalCard({ radical, onSelect, userLevel = 1 }: RadicalCardPro
           <div
             key={i}
             className={`
-              w-1.5 h-1.5 rounded-full
-              ${i < radical.difficulty_level
-                ? 'bg-yellow-500'
-                : 'bg-gray-200 dark:bg-gray-700'
-              }
-            `}
+ w-1.5 h-1.5 rounded-full
+ ${i < radical.difficulty_level
+ ? 'bg-warning'
+ : 'bg-border'
+ }`}
           />
         ))}
       </div>
 
       {/* Quick Actions */}
       {isUnlocked && (
-        <div className="flex justify-between items-center text-xs text-gray-500 dark:text-gray-400 mt-2 pt-2 border-t border-gray-200 dark:border-gray-700">
+        <div className="flex justify-between items-center text-xs text-text-muted mt-2 pt-2 border-t border-border">
           <button
-            className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors font-medium"
+            className="hover:text-brand transition-colors font-medium"
             onClick={(e) => {
               e.stopPropagation();
               onSelect(radical);
@@ -139,11 +133,11 @@ export function RadicalCard({ radical, onSelect, userLevel = 1 }: RadicalCardPro
             Practice
           </button>
           {radical.story && (
-            <button className="hover:text-green-600 dark:hover:text-green-400 transition-colors font-medium">
+            <button className="hover:text-success transition-colors font-medium">
               Story
             </button>
           )}
-          <button className="hover:text-purple-600 dark:hover:text-purple-400 transition-colors font-medium">
+          <button className="hover:text-brand transition-colors font-medium">
             Characters
           </button>
         </div>
@@ -151,11 +145,11 @@ export function RadicalCard({ radical, onSelect, userLevel = 1 }: RadicalCardPro
 
       {/* Unlock Message */}
       {!isUnlocked && (
-        <div className="text-center text-xs text-gray-400 dark:text-gray-500 mt-2">
+        <div className="text-center text-xs text-text-muted mt-2">
           Unlock at Level {radical.unlocked_at_level}
         </div>
       )}
-    </motion.div>
+    </div>
   );
 }
 

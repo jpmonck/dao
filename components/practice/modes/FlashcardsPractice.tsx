@@ -41,7 +41,7 @@ export function FlashcardsPractice({ onAnswer, radical }: FlashcardsPracticeProp
 
   if (!radical) {
     return (
-      <div className="flex items-center justify-center h-full text-gray-500">
+      <div className="flex items-center justify-center h-full text-text-muted">
         Select a radical to start practicing
       </div>
     );
@@ -87,7 +87,7 @@ export function FlashcardsPractice({ onAnswer, radical }: FlashcardsPracticeProp
 
   if (!radicalChar) {
     return (
-      <div className="flex items-center justify-center h-full text-gray-500">
+      <div className="flex items-center justify-center h-full text-text-muted">
         <div className="text-center">
           <div className="text-2xl mb-2">⚠️</div>
           <div>Radical data not available</div>
@@ -113,7 +113,7 @@ export function FlashcardsPractice({ onAnswer, radical }: FlashcardsPracticeProp
           >
             {/* Front of card */}
             <div
-              className="absolute inset-0 bg-gradient-to-br from-blue-500 to-purple-600 rounded-2xl shadow-xl flex items-center justify-center text-white"
+              className="absolute inset-0 bg-brand rounded-panel shadow-panel flex items-center justify-center text-white"
               style={{ 
                 backfaceVisibility: 'hidden',
                 WebkitBackfaceVisibility: 'hidden',
@@ -129,7 +129,7 @@ export function FlashcardsPractice({ onAnswer, radical }: FlashcardsPracticeProp
 
             {/* Back of card */}
             <div
-              className="absolute inset-0 bg-gradient-to-br from-green-500 to-teal-600 rounded-2xl shadow-xl flex items-center justify-center text-white"
+              className="absolute inset-0 bg-success rounded-panel shadow-panel flex items-center justify-center text-white"
               style={{ 
                 backfaceVisibility: 'hidden',
                 WebkitBackfaceVisibility: 'hidden',
@@ -154,7 +154,7 @@ export function FlashcardsPractice({ onAnswer, radical }: FlashcardsPracticeProp
             animate={{ opacity: 1, y: 0 }}
             className="mt-6 space-y-2"
           >
-            <p className="text-center text-sm text-gray-600 dark:text-gray-400 mb-3">
+            <p className="text-center text-sm text-text-muted mb-3">
               What does <span className="font-semibold">{currentCard.back}</span> mean?
             </p>
             <div className="grid grid-cols-2 gap-3">
@@ -165,12 +165,11 @@ export function FlashcardsPractice({ onAnswer, radical }: FlashcardsPracticeProp
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                   className={`
-                    p-4 rounded-lg font-medium transition-all relative z-10
-                    ${option === correctAnswer
-                      ? 'bg-green-500 hover:bg-green-600 text-white'
-                      : 'bg-gray-200 dark:bg-slate-700 hover:bg-gray-300 dark:hover:bg-slate-600 text-gray-800 dark:text-gray-200'
-                    }
-                  `}
+ p-4 rounded-chip font-medium transition-colors relative z-10
+ ${option === correctAnswer
+ ? 'bg-success hover:bg-success/90 text-on-success'
+ : 'bg-border hover:bg-border text-text'
+ }`}
                 >
                   {option}
                 </motion.button>
@@ -187,45 +186,42 @@ export function FlashcardsPractice({ onAnswer, radical }: FlashcardsPracticeProp
             className="mt-6 text-center"
           >
             {isCorrect ? (
-              <div className="text-2xl font-bold text-green-600 dark:text-green-400">
+              <div className="text-2xl font-bold text-success">
                 ✓ Great job! That's correct!
-              </div>
-            ) : (
-              <div className="text-2xl font-bold text-red-600 dark:text-red-400">
-                ✗ Try again! The correct answer is "{correctAnswer}"
-              </div>
-            )}
-          </motion.div>
-        )}
-
-        {/* Simple Answer buttons (fallback) */}
-        {isFlipped && !showResult && options.length === 0 && (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="flex justify-center space-x-4 mt-6"
-          >
-            <button
-              onClick={() => handleAnswer(false)}
-              className="p-4 bg-red-500 hover:bg-red-600 text-white rounded-full shadow-lg transition-colors"
-            >
-              <X size={24} />
-            </button>
-            <button
-              onClick={() => handleAnswer(true)}
-              className="p-4 bg-green-500 hover:bg-green-600 text-white rounded-full shadow-lg transition-colors"
-            >
-              <Check size={24} />
-            </button>
-          </motion.div>
-        )}
-
-        {/* Progress indicator */}
-        <div className="mt-6 text-center text-sm text-gray-600 dark:text-gray-400">
-          Practice Mode: Recognition
-        </div>
-      </div>
-    </div>
-  );
+ </div>
+ ) : (
+ <div className="text-2xl font-bold text-danger">
+ ✗ Try again! The correct answer is "{correctAnswer}"
+ </div>
+ )}
+ </motion.div>
+ )}
+ {/* Simple Answer buttons (fallback) */}
+ {isFlipped && !showResult && options.length === 0 && (
+ <motion.div
+ initial={{ opacity: 0, y: 20 }}
+ animate={{ opacity: 1, y: 0 }}
+ className="flex justify-center space-x-4 mt-6"
+ >
+ <button
+ onClick={() => handleAnswer(false)}
+ className="p-4 bg-danger hover:bg-danger/90 text-on-success rounded-full shadow-panel transition-colors"
+ >
+ <X size={24} />
+ </button>
+ <button
+ onClick={() => handleAnswer(true)}
+ className="p-4 bg-success hover:bg-success/90 text-on-success rounded-full shadow-panel transition-colors"
+ >
+ <Check size={24} />
+ </button>
+ </motion.div>
+ )}
+ {/* Progress indicator */}
+ <div className="mt-6 text-center text-sm text-text-muted">
+ Practice Mode: Recognition
+ </div>
+ </div>
+ </div>
+ );
 }
-

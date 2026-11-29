@@ -29,7 +29,7 @@ export default async function NewsPage({
             <li>
               <Link
                 href="/drills"
-                className="rounded-sm underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                className="rounded-chip underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >
                 Drills
               </Link>
@@ -55,7 +55,7 @@ export default async function NewsPage({
 
         <section
           aria-labelledby="bar-heading"
-          className="mt-6 rounded-xl border border-border bg-card p-4"
+          className="mt-6 rounded-panel border border-border bg-card p-4"
         >
           <h2 id="bar-heading" className="text-base font-semibold">
             The bar, and what is sampled
@@ -95,8 +95,8 @@ export default async function NewsPage({
                   aria-current={active ? "page" : undefined}
                   className={
                     active
-                      ? "rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground"
-                      : "rounded-md border border-border bg-background px-3 py-1.5 text-sm font-medium text-muted-foreground hover:bg-secondary hover:text-foreground"
+                      ? "rounded-chip bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground"
+                      : "rounded-chip border border-border bg-background px-3 py-1.5 text-sm font-medium text-muted-foreground hover:bg-secondary hover:text-foreground"
                   }
                 >
                   {item.title}
@@ -104,7 +104,7 @@ export default async function NewsPage({
               ) : (
                 <span
                   key={item.id}
-                  className="rounded-md border border-dashed border-border px-3 py-1.5 text-sm text-muted-foreground"
+                  className="rounded-chip border border-dashed border-border px-3 py-1.5 text-sm text-muted-foreground"
                   title="This item cannot supply a full sample, so it is not asked"
                 >
                   {item.title} · not askable
@@ -121,7 +121,7 @@ export default async function NewsPage({
           {chosen ? (
             <NewsDrill item={chosen} />
           ) : (
-            <p className="rounded-xl border border-dashed border-border p-6 text-sm text-muted-foreground">
+            <p className="rounded-panel border border-dashed border-border p-6 text-sm text-muted-foreground">
               No news item can supply a full sample of twenty characters and ten compounds. The
               reason is in the item report, not in a paragraph that drifts out of date.
             </p>

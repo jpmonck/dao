@@ -65,8 +65,8 @@ export default async function VocabularyPage({
 
   const tab = (active: boolean) =>
     active
-      ? "inline-flex rounded-md border border-primary bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground"
-      : "inline-flex rounded-md border border-border bg-card px-3 py-1.5 text-sm font-medium text-muted-foreground hover:bg-secondary hover:text-foreground";
+      ? "inline-flex rounded-chip border border-primary bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground"
+      : "inline-flex rounded-chip border border-border bg-card px-3 py-1.5 text-sm font-medium text-muted-foreground hover:bg-secondary hover:text-foreground";
 
   return (
     <div className="min-h-screen bg-background">
@@ -129,7 +129,7 @@ export default async function VocabularyPage({
           {items.length > 0 ? (
             <VocabularyDrill items={items} level={level} seed={seed} />
           ) : (
-            <p className="rounded-lg border border-border bg-card p-4 text-sm text-muted-foreground">
+            <p className="rounded-chip border border-border bg-card p-4 text-sm text-muted-foreground">
               No words are available at this level yet.
             </p>
           )}
@@ -159,19 +159,19 @@ export default async function VocabularyPage({
           <nav aria-label="Related" className="mt-3 flex flex-wrap gap-2">
             <Link
               href="/drills/characters"
-              className="rounded-md border border-border px-3 py-1.5 text-sm hover:bg-muted"
+              className="rounded-chip border border-border px-3 py-1.5 text-sm hover:bg-muted"
             >
               Character drills
             </Link>
             <Link
               href="/read"
-              className="rounded-md border border-border px-3 py-1.5 text-sm hover:bg-muted"
+              className="rounded-chip border border-border px-3 py-1.5 text-sm hover:bg-muted"
             >
               Read with measured coverage
             </Link>
             <Link
               href="/atlas"
-              className="rounded-md border border-border px-3 py-1.5 text-sm hover:bg-muted"
+              className="rounded-chip border border-border px-3 py-1.5 text-sm hover:bg-muted"
             >
               See the atlas
             </Link>

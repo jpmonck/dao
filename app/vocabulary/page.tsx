@@ -96,14 +96,14 @@ export default async function VocabularyPage({
           </div>
 
           {words.length > 0 ? (
-            <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+            <ul className="list-section mt-4 grid gap-2 sm:grid-cols-2">
               {words.map((word) => {
                 const index = unitIndex.get(word.unitId);
                 return (
-                  <li key={word.id} className="rounded-lg border border-border bg-card p-3">
+                  <li key={word.id} className="rounded-chip border border-border bg-card p-3">
                     <Link
                       href={`/vocabulary/${word.id}`}
-                      className="block rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      className="block rounded-chip focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     >
                       <span className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
                         <span lang="zh-CN" className="text-lg font-medium">
@@ -132,7 +132,7 @@ export default async function VocabularyPage({
           {totalPages > 1 ? (
             <nav aria-label="Vocabulary pages" className="mt-6 flex items-center justify-between gap-3">
               {page > 1 ? (
-                <Link href={pageHref(band, page - 1)} className="rounded-lg border border-border px-3 py-1.5 text-sm font-medium hover:bg-secondary">
+                <Link href={pageHref(band, page - 1)} className="rounded-chip border border-border px-3 py-1.5 text-sm font-medium hover:bg-secondary">
                   Previous
                 </Link>
               ) : (
@@ -144,7 +144,7 @@ export default async function VocabularyPage({
                 {numberFormat.format(bandWords.length)}
               </span>
               {page < totalPages ? (
-                <Link href={pageHref(band, page + 1)} className="rounded-lg border border-border px-3 py-1.5 text-sm font-medium hover:bg-secondary">
+                <Link href={pageHref(band, page + 1)} className="rounded-chip border border-border px-3 py-1.5 text-sm font-medium hover:bg-secondary">
                   Next
                 </Link>
               ) : (

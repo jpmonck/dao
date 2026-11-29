@@ -22,15 +22,15 @@ function SignedOut() {
           key — they keep their memory in this browser.
         </p>
         <div className="mt-5 flex flex-wrap gap-2 text-sm">
-          <Link href="/tutors" className="rounded-lg bg-primary px-3 py-1.5 font-medium text-primary-foreground">
+          <Link href="/tutors" className="rounded-chip bg-primary px-3 py-1.5 font-medium text-primary-foreground">
             Open scripted tutors
           </Link>
           {supabaseConfigured() ? (
-            <Link href="/auth/login?next=/conversation" className="rounded-lg border border-border px-3 py-1.5 font-medium">
+            <Link href="/auth/login?next=/conversation" className="rounded-chip border border-border px-3 py-1.5 font-medium">
               Sign in
             </Link>
           ) : null}
-          <Link href="/pronounce" className="rounded-lg border border-border px-3 py-1.5 font-medium">
+          <Link href="/pronounce" className="rounded-chip border border-border px-3 py-1.5 font-medium">
             Tone studio
           </Link>
         </div>
@@ -60,7 +60,7 @@ export default async function ConversationPage() {
     .single();
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-background">
       <MainNav />
       <ConversationInterface
         userId={user.id}

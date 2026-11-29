@@ -20,7 +20,7 @@ export function StoryCreator({ onAnswer, radical }: StoryCreatorProps) {
 
   if (!radical) {
     return (
-      <div className="flex items-center justify-center h-full text-gray-500">
+      <div className="flex items-center justify-center h-full text-text-muted">
         Select a radical to create a story
       </div>
     );
@@ -79,28 +79,28 @@ export function StoryCreator({ onAnswer, radical }: StoryCreatorProps) {
   return (
     <div className="flex flex-col items-center justify-center h-full space-y-6 max-w-2xl mx-auto">
       <div className="text-center">
-        <h3 className="text-2xl font-bold mb-4 text-gray-800 dark:text-gray-200">
+        <h3 className="text-2xl font-bold mb-4 text-text">
           Create a Memory Story
         </h3>
-        <div className="text-6xl font-serif text-gray-900 dark:text-gray-100 mb-2">
+        <div className="text-6xl font-serif text-text mb-2">
           {radical.radical}
         </div>
-        <div className="text-lg text-gray-600 dark:text-gray-400 mb-1">
+        <div className="text-lg text-text-muted mb-1">
           Meaning: {radical.meaning}
         </div>
         {radical.pinyin && (
-          <div className="text-sm text-gray-500 dark:text-gray-500 mb-4">
+          <div className="text-sm text-text-muted mb-4">
             {radical.pinyin}
           </div>
         )}
       </div>
 
       {/* Example stories */}
-      <div className="w-full bg-blue-50 dark:bg-blue-900/20 rounded-lg p-4">
-        <div className="text-sm font-semibold mb-2 text-blue-800 dark:text-blue-300">
+      <div className="w-full bg-brand/10 rounded-chip p-4">
+        <div className="text-sm font-semibold mb-2 text-brand">
           Example Stories:
         </div>
-        <ul className="space-y-1 text-sm text-blue-700 dark:text-blue-400">
+        <ul className="space-y-1 text-sm text-brand">
           {sampleStories.map((s, i) => (
             <li key={i}>• {s}</li>
           ))}
@@ -113,9 +113,9 @@ export function StoryCreator({ onAnswer, radical }: StoryCreatorProps) {
           value={story}
           onChange={(e) => setStory(e.target.value)}
           placeholder="Write a memorable story to help remember this radical..."
-          className="w-full h-32 p-4 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-slate-900 text-gray-900 dark:text-gray-100 resize-none"
+          className="w-full h-32 p-4 border border-border rounded-chip focus:ring-2 focus:ring-focus-ring focus:border-transparent bg-surface text-text resize-none"
         />
-        <div className="text-sm text-gray-500 dark:text-gray-400 mt-2">
+        <div className="text-sm text-text-muted mt-2">
           {story.length} characters
         </div>
       </div>
@@ -125,7 +125,7 @@ export function StoryCreator({ onAnswer, radical }: StoryCreatorProps) {
         <motion.div
           initial={{ scale: 0.9 }}
           animate={{ scale: 1 }}
-          className="px-8 py-3 bg-green-500 text-white rounded-lg font-semibold text-center"
+          className="px-8 py-3 bg-success text-on-success rounded-chip font-semibold text-center"
         >
           ✓ Story Saved!
         </motion.div>
@@ -134,12 +134,11 @@ export function StoryCreator({ onAnswer, radical }: StoryCreatorProps) {
           onClick={handleSubmit}
           disabled={story.length < 10}
           className={`
-            px-8 py-3 rounded-lg font-semibold transition-all
-            ${story.length >= 10
-              ? 'bg-green-500 hover:bg-green-600 text-white shadow-lg'
-              : 'bg-gray-300 dark:bg-gray-700 text-gray-500 dark:text-gray-400 cursor-not-allowed'
-            }
-          `}
+ px-8 py-3 rounded-chip font-semibold transition-colors
+ ${story.length >= 10
+ ? 'bg-success hover:bg-success/90 text-on-success shadow-panel'
+ : 'bg-border text-text-muted cursor-not-allowed'
+ }`}
           whileHover={story.length >= 10 ? { scale: 1.05 } : {}}
           whileTap={story.length >= 10 ? { scale: 0.95 } : {}}
         >

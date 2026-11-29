@@ -71,7 +71,7 @@ export default async function SpeakingPage({
             compared with what you were reading. If the recogniser resolves your sentence into the
             right characters, a person probably would too.
           </p>
-          <div className="rounded-lg border border-border bg-card p-4">
+          <div className="rounded-chip border border-border bg-card p-4">
             <p className="text-sm font-medium">What this does and does not measure</p>
             <ul className="mt-2 space-y-1 text-sm leading-relaxed text-muted-foreground">
               <li>
@@ -111,8 +111,8 @@ export default async function SpeakingPage({
                     aria-current={active ? 'page' : undefined}
                     className={
                       active
-                        ? 'inline-flex rounded-md border border-primary bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground'
-                        : 'inline-flex rounded-md border border-border bg-card px-3 py-1.5 text-sm font-medium text-muted-foreground hover:bg-secondary hover:text-foreground'
+                        ? 'inline-flex rounded-chip border border-primary bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground'
+                        : 'inline-flex rounded-chip border border-border bg-card px-3 py-1.5 text-sm font-medium text-muted-foreground hover:bg-secondary hover:text-foreground'
                     }
                   >
                     {BAND_LABELS[entry]}
@@ -147,19 +147,19 @@ export default async function SpeakingPage({
           <nav aria-label="Related" className="mt-3 flex flex-wrap gap-2">
             <Link
               href="/tutors"
-              className="rounded-md border border-border px-3 py-1.5 text-sm hover:bg-muted"
+              className="rounded-chip border border-border px-3 py-1.5 text-sm hover:bg-muted"
             >
               Scripted tutors
             </Link>
             <Link
               href={`/drills/dictation?band=${band}`}
-              className="rounded-md border border-border px-3 py-1.5 text-sm hover:bg-muted"
+              className="rounded-chip border border-border px-3 py-1.5 text-sm hover:bg-muted"
             >
               Dictation
             </Link>
             <Link
               href="/pronounce"
-              className="rounded-md border border-border px-3 py-1.5 text-sm hover:bg-muted"
+              className="rounded-chip border border-border px-3 py-1.5 text-sm hover:bg-muted"
             >
               Pronunciation studio
             </Link>

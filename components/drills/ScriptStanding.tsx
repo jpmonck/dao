@@ -5,9 +5,9 @@ import type { ReactNode } from "react";
 import type { ScriptProgress } from "@/lib/drills/local-log";
 
 export const DRILL_PRIMARY =
-  "inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90 disabled:opacity-50";
+  "inline-flex items-center justify-center rounded-chip bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90 disabled:opacity-50";
 export const DRILL_SECONDARY =
-  "inline-flex items-center justify-center rounded-md border border-border bg-card px-4 py-2 text-sm font-medium hover:bg-secondary disabled:opacity-50";
+  "inline-flex items-center justify-center rounded-chip border border-border bg-card px-4 py-2 text-sm font-medium hover:bg-secondary disabled:opacity-50";
 
 /**
  * The persistent half of a character drill.
@@ -34,7 +34,7 @@ export function ScriptStanding({
 }) {
   if (!progress) {
     return (
-      <p className="rounded-lg border border-border bg-card p-3 text-xs text-muted-foreground">
+      <p className="rounded-chip border border-border bg-card p-3 text-xs text-muted-foreground">
         Reading your local practice log…
       </p>
     );
@@ -53,7 +53,7 @@ export function ScriptStanding({
   } before this can be judged. A character answered twice is counted once, at your latest answer.`;
 
   return (
-    <div className="rounded-lg border border-border bg-card p-3">
+    <div className="rounded-chip border border-border bg-card p-3">
       <p className="text-sm font-medium">{headline}</p>
       <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
         {met ? (

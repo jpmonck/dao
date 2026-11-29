@@ -93,16 +93,16 @@ export default async function GrammarPage({
         </p>
 
         {visible.length === 0 ? (
-          <p className="mt-8 rounded-lg border border-dashed border-border p-6 text-sm text-muted-foreground">
+          <p className="mt-8 rounded-chip border border-dashed border-border p-6 text-sm text-muted-foreground">
             This band has no grammar points.
           </p>
         ) : (
-          <ul className="mt-4 space-y-3">
+          <ul className="list-section mt-4 space-y-3">
             {visible.map((point) => (
               <li key={point.id}>
                 <Link
                   href={`/grammar/${point.id}`}
-                  className="block rounded-xl border border-border bg-card p-4 transition-colors hover:bg-secondary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="block rounded-panel border border-border bg-card p-4 transition-colors hover:bg-secondary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <div className="flex flex-wrap items-baseline gap-2">
@@ -143,7 +143,7 @@ export default async function GrammarPage({
             {page > 1 ? (
               <Link
                 href={pageHref(band, page - 1)}
-                className="rounded-lg border border-border px-3 py-1.5 text-sm font-medium hover:bg-secondary"
+                className="rounded-chip border border-border px-3 py-1.5 text-sm font-medium hover:bg-secondary"
               >
                 Previous
               </Link>
@@ -156,7 +156,7 @@ export default async function GrammarPage({
             {page < totalPages ? (
               <Link
                 href={pageHref(band, page + 1)}
-                className="rounded-lg border border-border px-3 py-1.5 text-sm font-medium hover:bg-secondary"
+                className="rounded-chip border border-border px-3 py-1.5 text-sm font-medium hover:bg-secondary"
               >
                 Next
               </Link>

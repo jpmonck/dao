@@ -41,13 +41,13 @@ export function TutorCard({
   return (
     <article
       aria-labelledby={titleId}
-      className="flex h-full flex-col gap-3 rounded-xl border border-border bg-card p-4 text-card-foreground sm:p-5"
+      className="flex h-full flex-col gap-3 rounded-panel border border-border bg-card p-4 text-card-foreground sm:p-5"
     >
       <header className="flex items-start gap-3">
         <span
           aria-hidden="true"
           style={avatarStyle}
-          className="flex size-11 shrink-0 items-center justify-center rounded-full border-2 text-base font-semibold"
+          className="flex size-11 shrink-0 items-center justify-center rounded-full border text-base font-semibold"
         >
           {tutor.avatar.initial}
         </span>
@@ -114,7 +114,7 @@ export function TutorCard({
         {tutor.speechHabits}
       </p>
 
-      <figure className="rounded-lg border border-border bg-secondary/60 p-3">
+      <figure className="rounded-chip border border-border bg-secondary/60 p-3">
         <blockquote
           lang="zh-Hans"
           className="text-base font-medium leading-snug"
@@ -139,7 +139,7 @@ export function TutorCard({
       <div className="flex flex-wrap items-center gap-2">
         <Link
           href={`/tutors/${tutor.id}/session`}
-          className="inline-flex items-center justify-center gap-1.5 rounded-md bg-primary px-3 py-2 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          className="inline-flex items-center justify-center gap-1.5 rounded-chip bg-primary px-3 py-2 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
           Start a session
           <span aria-hidden="true">→</span>

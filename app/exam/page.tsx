@@ -96,8 +96,8 @@ export default async function ExamPage({
                     aria-current={active ? 'page' : undefined}
                     className={
                       active
-                        ? 'inline-flex rounded-md border border-primary bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground'
-                        : 'inline-flex rounded-md border border-border bg-card px-3 py-1.5 text-sm font-medium text-muted-foreground hover:bg-secondary hover:text-foreground'
+                        ? 'inline-flex rounded-chip border border-primary bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground'
+                        : 'inline-flex rounded-chip border border-border bg-card px-3 py-1.5 text-sm font-medium text-muted-foreground hover:bg-secondary hover:text-foreground'
                     }
                   >
                     {BAND_LABELS[entry]}

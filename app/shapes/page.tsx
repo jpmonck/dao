@@ -21,10 +21,10 @@ export const metadata: Metadata = {
 };
 
 const KIND_STYLES: Record<string, string> = {
-  review: "border-sky-500/40 bg-sky-500/10 text-sky-700 dark:text-sky-300",
-  lesson: "border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
-  input: "border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-300",
-  output: "border-fuchsia-500/40 bg-fuchsia-500/10 text-fuchsia-700 dark:text-fuchsia-300",
+  review: "border-brand/40 bg-brand/10 text-brand",
+  lesson: "border-success/40 bg-success/10 text-success",
+  input: "border-warning/40 bg-warning/10 text-warning",
+  output: "border-brand bg-brand text-brand-contrast",
   break: "border-border bg-muted text-muted-foreground",
 };
 
@@ -47,13 +47,13 @@ function ShapeCard({ shape }: { shape: StudyShape }) {
   const weeks = weeksToFinishSpine(shape);
 
   return (
-    <article className="flex h-full flex-col rounded-lg border border-border bg-card p-5">
+    <article className="flex h-full flex-col rounded-chip border border-border bg-card p-5">
       <header className="flex flex-wrap items-baseline justify-between gap-2">
         <div>
           <h3 className="text-lg font-semibold leading-tight">{shape.name}</h3>
           <p className="mt-0.5 text-sm text-muted-foreground">{shape.tagline}</p>
         </div>
-        <span className="rounded-sm border border-border px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
+        <span className="rounded-chip border border-border px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
           {shape.sittings === 1 ? "1 sitting" : `${shape.sittings} sittings`}
         </span>
       </header>
@@ -67,7 +67,7 @@ function ShapeCard({ shape }: { shape: StudyShape }) {
           ["Proficiency", `${years < 10 ? years.toFixed(1) : Math.round(years)} yr`],
           ["Lesson spine", `${Math.round(weeks)} wk`],
         ].map(([label, value]) => (
-          <div key={label} className="rounded-md border border-border/70 bg-background/40 px-2.5 py-2">
+          <div key={label} className="rounded-chip border border-border/70 bg-background/40 px-2.5 py-2">
             <dt className="text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
               {label}
             </dt>
@@ -83,28 +83,28 @@ function ShapeCard({ shape }: { shape: StudyShape }) {
         <div className="mt-1.5 flex h-2 overflow-hidden rounded-full border border-border">
           {allocation.review > 0 ? (
             <span
-              className="bg-sky-500"
+              className="bg-brand"
               style={{ width: `${(allocation.review / shape.minutesPerDay) * 100}%` }}
               title={`Review ${allocation.review} min`}
             />
           ) : null}
           {allocation.lesson > 0 ? (
             <span
-              className="bg-emerald-500"
+              className="bg-success"
               style={{ width: `${(allocation.lesson / shape.minutesPerDay) * 100}%` }}
               title={`Lesson ${allocation.lesson} min`}
             />
           ) : null}
           {allocation.input > 0 ? (
             <span
-              className="bg-amber-500"
+              className="bg-warning"
               style={{ width: `${(allocation.input / shape.minutesPerDay) * 100}%` }}
               title={`Input ${allocation.input} min`}
             />
           ) : null}
           {allocation.output > 0 ? (
             <span
-              className="bg-fuchsia-500"
+              className="bg-brand"
               style={{ width: `${(allocation.output / shape.minutesPerDay) * 100}%` }}
               title={`Output ${allocation.output} min`}
             />
@@ -124,7 +124,7 @@ function ShapeCard({ shape }: { shape: StudyShape }) {
           {day.blocks.map((block) => (
             <li
               key={block.id}
-              className={`rounded-sm border px-1.5 py-0.5 text-[10px] font-medium ${KIND_STYLES[block.kind]}`}
+              className={`rounded-chip border px-1.5 py-0.5 text-[10px] font-medium ${KIND_STYLES[block.kind]}`}
               title={block.reason}
             >
               {KIND_LABEL[block.kind]} {block.minutes}′
@@ -132,7 +132,7 @@ function ShapeCard({ shape }: { shape: StudyShape }) {
           ))}
         </ol>
         {day.caution ? (
-          <p className="mt-2 text-xs leading-relaxed text-amber-700 dark:text-amber-300">
+          <p className="mt-2 text-xs leading-relaxed text-warning">
             {day.caution}
           </p>
         ) : null}
@@ -164,7 +164,7 @@ export default function ShapesPage() {
             <li>
               <Link
                 href="/plan"
-                className="rounded-sm underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                className="rounded-chip underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >
                 Today
               </Link>
@@ -193,7 +193,7 @@ export default function ShapesPage() {
           </p>
         </header>
 
-        <section aria-labelledby="premise-heading" className="mt-8 rounded-lg border border-border bg-card p-5">
+        <section aria-labelledby="premise-heading" className="mt-8 rounded-chip border border-border bg-card p-5">
           <h2 id="premise-heading" className="text-sm font-semibold">
             Two numbers that decide everything
           </h2>
@@ -248,7 +248,7 @@ export default function ShapesPage() {
           </ul>
         </section>
 
-        <section aria-labelledby="moving-heading" className="mt-10 rounded-lg border border-border bg-card p-5">
+        <section aria-labelledby="moving-heading" className="mt-10 rounded-chip border border-border bg-card p-5">
           <h2 id="moving-heading" className="text-lg font-semibold">
             Changing shape
           </h2>
@@ -274,7 +274,7 @@ export default function ShapesPage() {
           <p className="mt-4">
             <Link
               href="/plan"
-              className="inline-flex items-center rounded-md border border-border px-3 py-1.5 text-sm font-medium hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              className="inline-flex items-center rounded-chip border border-border px-3 py-1.5 text-sm font-medium hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
               See today&apos;s plan →
             </Link>

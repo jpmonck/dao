@@ -15,10 +15,10 @@ interface ProgressRingProps {
 }
 
 const colorClasses = {
-  blue: "stroke-blue-500",
-  green: "stroke-green-500",
-  orange: "stroke-orange-500",
-  purple: "stroke-purple-500",
+  blue: "stroke-brand",
+  green: "stroke-success",
+  orange: "stroke-warning",
+  purple: "stroke-brand",
 };
 
 export function ProgressRing({
@@ -67,13 +67,13 @@ export function ProgressRing({
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.3 }}
-            className="text-2xl font-bold text-gray-900"
+            className="text-2xl font-bold text-text"
           >
             {metric}
           </motion.span>
         </div>
       </div>
-      <span className="text-sm font-medium text-gray-600 text-center">{label}</span>
+      <span className="text-sm font-medium text-text-muted text-center">{label}</span>
     </div>
   );
 }

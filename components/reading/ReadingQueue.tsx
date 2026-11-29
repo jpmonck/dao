@@ -21,8 +21,8 @@ import { classifyCoverage } from '@/lib/reading/coverage';
  */
 
 const FIT_STYLES = {
-  extensive: 'border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300',
-  usable: 'border-sky-500/40 bg-sky-500/10 text-sky-700 dark:text-sky-300',
+  extensive: 'border-success/40 bg-success/10 text-success',
+  usable: 'border-brand/40 bg-brand/10 text-brand',
   study: 'border-border bg-muted text-muted-foreground',
 } as const;
 
@@ -68,7 +68,7 @@ export function ReadingQueue({ entries }: { entries: ReadingEntry[] }) {
               key={option}
               onClick={() => setBand(option)}
               aria-pressed={band === option}
-              className={`rounded-md border px-2.5 py-1 text-xs font-medium tabular-nums transition-colors ${
+              className={`rounded-chip border px-2.5 py-1 text-xs font-medium tabular-nums transition-colors ${
                 band === option
                   ? 'border-primary bg-primary text-primary-foreground'
                   : 'border-border bg-card hover:bg-muted'
@@ -80,14 +80,14 @@ export function ReadingQueue({ entries }: { entries: ReadingEntry[] }) {
         </div>
       </div>
 
-      <p className="mt-3 rounded-md border border-border bg-muted/40 px-3 py-2 text-xs leading-relaxed text-muted-foreground">
+      <p className="mt-3 rounded-chip border border-border bg-muted/40 px-3 py-2 text-xs leading-relaxed text-muted-foreground">
         <span className="font-medium text-foreground">Baseline:</span> knowing every word in{' '}
         {bandLabel(band)} and below. This is the syllabus list, not a claim about what you personally
         have learned. {queue.length} of {entries.length} dialogues clear 95% at this level.
       </p>
 
       {queue.length === 0 ? (
-        <p className="mt-4 rounded-lg border border-border bg-card p-4 text-sm text-muted-foreground">
+        <p className="mt-4 rounded-chip border border-border bg-card p-4 text-sm text-muted-foreground">
           Nothing in the library is readable at this band yet. That is honest, not broken: the
           dialogues were written to each unit&apos;s vocabulary, so the earliest ones come first.
           Choose a higher band to see what is coming.
@@ -100,7 +100,7 @@ export function ReadingQueue({ entries }: { entries: ReadingEntry[] }) {
               <li key={entry.id}>
                 <Link
                   href={`/read/${entry.id}?band=${band}`}
-                  className="block h-full rounded-lg border border-border bg-card p-4 transition-colors hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="block h-full rounded-chip border border-border bg-card p-4 transition-colors hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
@@ -110,7 +110,7 @@ export function ReadingQueue({ entries }: { entries: ReadingEntry[] }) {
                       </p>
                     </div>
                     <span
-                      className={`shrink-0 rounded-sm border px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wide ${FIT_STYLES[fit]}`}
+                      className={`shrink-0 rounded-chip border px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wide ${FIT_STYLES[fit]}`}
                     >
                       {COVERAGE_COPY[fit].label}
                     </span>
@@ -133,12 +133,12 @@ export function ReadingQueue({ entries }: { entries: ReadingEntry[] }) {
           <button
             onClick={() => setShowStudy((shown) => !shown)}
             aria-expanded={showStudy}
-            className="rounded-md border border-border px-3 py-1.5 text-xs font-medium hover:bg-muted"
+            className="rounded-chip border border-border px-3 py-1.5 text-xs font-medium hover:bg-muted"
           >
             {showStudy ? 'Hide' : 'Show'} {study.length} below 95% (study, not reading)
           </button>
           {showStudy && (
-            <ul className="mt-3 divide-y divide-border rounded-lg border border-border bg-card">
+            <ul className="mt-3 divide-y divide-border rounded-chip border border-border bg-card">
               {study.map(({ entry, ratio }) => (
                 <li key={entry.id} className="flex items-center justify-between gap-3 px-4 py-2">
                   <div className="min-w-0">

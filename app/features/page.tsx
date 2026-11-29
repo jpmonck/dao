@@ -18,14 +18,14 @@ export default function FeaturesPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-purple-100 dark:from-slate-900 dark:to-slate-800">
+    <div className="min-h-screen bg-brand/20">
       <MainNav />
       <div className="container mx-auto p-6">
         <div className="mb-8">
-          <h1 className="text-4xl font-bold text-gray-900 dark:text-gray-100 mb-2">
+          <h1 className="text-4xl font-bold text-text mb-2">
             Learning Features
           </h1>
-          <p className="text-gray-600 dark:text-gray-400">
+          <p className="text-text-muted">
             Explore all the powerful features designed to accelerate your Mandarin learning
           </p>
         </div>
@@ -39,12 +39,11 @@ export default function FeaturesPage() {
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id as any)}
                 className={`
-                  flex items-center gap-2 px-6 py-3 rounded-lg font-medium transition-all
-                  ${activeTab === tab.id
-                    ? 'bg-blue-500 text-white shadow-lg'
-                    : 'bg-white dark:bg-slate-800 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-slate-700'
-                  }
-                `}
+ flex items-center gap-2 px-6 py-3 rounded-chip font-medium transition-colors
+ ${activeTab === tab.id
+ ? 'bg-brand text-brand-contrast shadow-panel'
+ : 'bg-surface text-text hover:bg-surface'
+ }`}
               >
                 <Icon className="w-5 h-5" />
                 {tab.name}
@@ -54,10 +53,10 @@ export default function FeaturesPage() {
         </div>
 
         {/* Feature Content */}
-        <div className="bg-white dark:bg-slate-800 rounded-xl shadow-lg p-6">
+        <div className="bg-surface rounded-panel shadow-panel p-6">
           {activeTab === 'achievements' && (
             <div>
-              <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mb-4">
+              <h2 className="text-2xl font-bold text-text mb-4">
                 Achievement System
               </h2>
               <AchievementSystem />
@@ -66,7 +65,7 @@ export default function FeaturesPage() {
 
           {activeTab === 'tutor' && (
             <div>
-              <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mb-4">
+              <h2 className="text-2xl font-bold text-text mb-4">
                 AI Tutor Personalities
               </h2>
               <TutorPersonalitySystem />
@@ -75,7 +74,7 @@ export default function FeaturesPage() {
 
           {activeTab === 'voice' && (
             <div>
-              <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mb-4">
+              <h2 className="text-2xl font-bold text-text mb-4">
                 Voice & Tone Analysis
               </h2>
               <VoiceToneAnalysis />
@@ -84,33 +83,33 @@ export default function FeaturesPage() {
 
           {activeTab === 'srs' && (
             <div>
-              <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mb-4">
+              <h2 className="text-2xl font-bold text-text mb-4">
                 Spaced Repetition System
               </h2>
               <div className="space-y-4">
-                <div className="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-6">
-                  <h3 className="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">
+                <div className="bg-brand/10 rounded-chip p-6">
+                  <h3 className="text-xl font-semibold text-text mb-2">
                     Intelligent Review Scheduling
                   </h3>
-                  <p className="text-gray-600 dark:text-gray-400 mb-4">
+                  <p className="text-text-muted mb-4">
                     Our SRS engine uses the SM-2 algorithm to optimize your review schedule. Items you struggle with appear more frequently, while mastered items are scheduled for longer intervals.
                   </p>
                   <div className="grid grid-cols-2 gap-4">
                     <div>
-                      <div className="text-sm text-gray-600 dark:text-gray-400 mb-1">Retention Rate</div>
-                      <div className="text-2xl font-bold text-blue-600 dark:text-blue-400">87%</div>
+                      <div className="text-sm text-text-muted mb-1">Retention Rate</div>
+                      <div className="text-2xl font-bold text-brand">87%</div>
                     </div>
                     <div>
-                      <div className="text-sm text-gray-600 dark:text-gray-400 mb-1">Items Due Today</div>
-                      <div className="text-2xl font-bold text-green-600 dark:text-green-400">12</div>
+                      <div className="text-sm text-text-muted mb-1">Items Due Today</div>
+                      <div className="text-2xl font-bold text-success">12</div>
                     </div>
                   </div>
                 </div>
-                <div className="bg-green-50 dark:bg-green-900/20 rounded-lg p-6">
-                  <h3 className="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2">
+                <div className="bg-success/10 rounded-chip p-6">
+                  <h3 className="text-xl font-semibold text-text mb-2">
                     Mastery Tracking
                   </h3>
-                  <p className="text-gray-600 dark:text-gray-400">
+                  <p className="text-text-muted">
                     Each item has a mastery level (0-100) and strength score that adjusts based on your performance. The system automatically detects fatigue and suggests optimal break times.
                   </p>
                 </div>

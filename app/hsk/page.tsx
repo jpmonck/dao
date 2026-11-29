@@ -69,7 +69,7 @@ export default function HskOverviewPage() {
             {totals.map((total) => (
               <div
                 key={total.label}
-                className="rounded-lg border border-border bg-card p-3"
+                className="rounded-chip border border-border bg-card p-3"
               >
                 <dt className="text-xs text-muted-foreground">{total.label}</dt>
                 <dd className="mt-1 text-xl font-semibold tabular-nums">
@@ -83,7 +83,7 @@ export default function HskOverviewPage() {
             Unihan.
           </p>
 
-          <p className="mt-4 rounded-lg border border-border bg-card px-4 py-3 text-sm leading-relaxed">
+          <p className="mt-4 rounded-chip border border-border bg-card px-4 py-3 text-sm leading-relaxed">
             Aiming at a deadline?{" "}
             <Link
               href="/roadmap"
@@ -113,7 +113,7 @@ export default function HskOverviewPage() {
                 <li key={band.band}>
                   <article
                     className={cn(
-                      "flex h-full flex-col rounded-xl border bg-card p-5",
+                      "flex h-full flex-col rounded-panel border bg-card p-5",
                       isStartingPoint ? "border-primary" : "border-border",
                     )}
                   >
@@ -174,7 +174,7 @@ export default function HskOverviewPage() {
                       <Link
                         href={`/hsk/${BAND_SLUGS[band.band]}`}
                         className={cn(
-                          "inline-flex items-center rounded-md px-3 py-2 text-sm font-medium transition-colors",
+                          "inline-flex items-center rounded-chip px-3 py-2 text-sm font-medium transition-colors",
                           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
                           isStartingPoint
                             ? "bg-primary text-primary-foreground hover:bg-primary/90"

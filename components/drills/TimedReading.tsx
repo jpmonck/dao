@@ -15,9 +15,9 @@ import {
 import { cn } from "@/lib/utils";
 
 const BUTTON =
-  "inline-flex items-center justify-center rounded-md border border-border bg-background px-3 py-2 text-sm font-medium transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:opacity-50";
+  "inline-flex items-center justify-center rounded-chip border border-border bg-background px-3 py-2 text-sm font-medium transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:opacity-50";
 const PRIMARY =
-  "inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:opacity-60";
+  "inline-flex items-center justify-center rounded-chip bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:opacity-60";
 
 type Phase = "ready" | "reading" | "questions" | "done";
 
@@ -185,7 +185,7 @@ export function TimedReading({ passage, point = READING_SENTENCES_POINT }: Timed
       </div>
 
       {phase === "ready" ? (
-        <section aria-labelledby="timed-reading-ready" className="rounded-lg border border-border bg-card p-5">
+        <section aria-labelledby="timed-reading-ready" className="rounded-chip border border-border bg-card p-5">
           <h2 id="timed-reading-ready" className="text-base font-semibold">
             Read it once, on the clock
           </h2>
@@ -217,7 +217,7 @@ export function TimedReading({ passage, point = READING_SENTENCES_POINT }: Timed
       ) : null}
 
       {phase === "reading" ? (
-        <section aria-label="Passage" className="rounded-lg border border-border bg-card p-5">
+        <section aria-label="Passage" className="rounded-chip border border-border bg-card p-5">
           <div className="flex items-center justify-between gap-3 border-b border-border pb-3">
             <span className="text-xs font-semibold uppercase tracking-wide text-primary">
               Reading
@@ -244,7 +244,7 @@ export function TimedReading({ passage, point = READING_SENTENCES_POINT }: Timed
 
       {phase === "questions" || phase === "done" ? (
         <>
-          <section aria-label="Passage" className="rounded-lg border border-border bg-card p-5">
+          <section aria-label="Passage" className="rounded-chip border border-border bg-card p-5">
             <div className="flex items-center justify-between gap-3 border-b border-border pb-3">
               <span className="text-xs font-semibold uppercase tracking-wide text-primary">
                 The passage
@@ -273,7 +273,7 @@ export function TimedReading({ passage, point = READING_SENTENCES_POINT }: Timed
               {passage.questions.map((question, index) => {
                 const chosen = answers[index];
                 return (
-                  <li key={question.id} className="rounded-lg border border-border bg-card p-4">
+                  <li key={question.id} className="rounded-chip border border-border bg-card p-4">
                     <p className="text-sm font-medium">
                       <span className="mr-2 tabular-nums text-muted-foreground">{index + 1}.</span>
                       {question.prompt}
@@ -292,10 +292,10 @@ export function TimedReading({ passage, point = READING_SENTENCES_POINT }: Timed
                             disabled={submitted}
                             onClick={() => choose(index, optionIndex)}
                             className={cn(
-                              "rounded-md border px-3 py-2 text-left text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+                              "rounded-chip border px-3 py-2 text-left text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
                               !reveal && isChosen && "border-primary bg-primary/10 font-medium",
                               !reveal && !isChosen && "border-border bg-background hover:bg-secondary",
-                              reveal && isAnswer && "border-emerald-600 bg-emerald-500/10",
+                              reveal && isAnswer && "border-success bg-success/10",
                               reveal && isChosen && !isAnswer && "border-destructive bg-destructive/10",
                               reveal && !isAnswer && !isChosen && "border-border bg-background opacity-60",
                             )}
@@ -328,7 +328,7 @@ export function TimedReading({ passage, point = READING_SENTENCES_POINT }: Timed
       {phase === "done" ? (
         <section
           aria-labelledby="timed-reading-summary"
-          className="rounded-lg border border-border bg-card p-5"
+          className="rounded-chip border border-border bg-card p-5"
         >
           <h2 id="timed-reading-summary" className="text-base font-semibold">
             {correctCount} of {passage.questions.length} · read in {formatClock(readMs)}

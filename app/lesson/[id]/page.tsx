@@ -62,33 +62,33 @@ export default async function LessonPage({
   };
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-background">
       <MainNav />
       <div className="container mx-auto max-w-4xl px-4 py-8">
         {/* Lesson Header */}
         <div className="mb-8">
           <div className="mb-4 flex items-center gap-2">
-            <span className="rounded-full bg-slate-200 px-3 py-1 text-xs font-medium uppercase text-slate-700">
+            <span className="rounded-full bg-border px-3 py-1 text-xs font-medium uppercase text-text">
               {lesson.level}
             </span>
-            <span className="rounded-full bg-blue-100 px-3 py-1 text-xs font-medium text-blue-700">
+            <span className="rounded-full bg-brand/10 px-3 py-1 text-xs font-medium text-brand">
               {lesson.speaking_style}
             </span>
-            <span className="rounded-full bg-green-100 px-3 py-1 text-xs font-medium text-green-700">
+            <span className="rounded-full bg-success/10 px-3 py-1 text-xs font-medium text-success">
               {lesson.lesson_type}
             </span>
             {progress?.completed && (
-              <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-medium text-emerald-700">
+              <span className="rounded-full bg-success/10 px-3 py-1 text-xs font-medium text-success">
                 Completed
               </span>
             )}
           </div>
-          <h1 className="mb-2 text-3xl font-bold text-slate-900">
+          <h1 className="mb-2 text-3xl font-bold text-text">
             {lesson.title}
           </h1>
-          <p className="text-slate-600">{lesson.description}</p>
+          <p className="text-text-muted">{lesson.description}</p>
           {progress && (
-            <div className="mt-4 text-sm text-slate-500">
+            <div className="mt-4 text-sm text-text-muted">
               Attempts: {progress.attempts} | Last attempt:{" "}
               {progress.last_attempt_at
                 ? new Date(progress.last_attempt_at).toLocaleDateString()
@@ -96,10 +96,10 @@ export default async function LessonPage({
             </div>
           )}
           {!user && (
-            <p className="mt-4 text-sm text-slate-500">
+            <p className="mt-4 text-sm text-text-muted">
               You can read and practise this lesson without an account; the whole
               course is free.{" "}
-              <Link href="/auth/login" className="font-medium text-blue-700 underline underline-offset-4">
+              <Link href="/auth/login" className="font-medium text-brand underline underline-offset-4">
                 Sign in
               </Link>{" "}
               only if you want your attempts and completions to follow you to
@@ -114,7 +114,7 @@ export default async function LessonPage({
             <CardTitle>Context</CardTitle>
           </CardHeader>
           <CardContent>
-            <p className="text-slate-700">{content.context}</p>
+            <p className="text-text">{content.context}</p>
           </CardContent>
         </Card>
 

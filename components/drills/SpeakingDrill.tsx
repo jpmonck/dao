@@ -42,9 +42,9 @@ interface SpeechRecognitionLike {
 }
 
 const PRIMARY =
-  'inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90 disabled:opacity-50';
+  'inline-flex items-center justify-center rounded-chip bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90 disabled:opacity-50';
 const SECONDARY =
-  'inline-flex items-center justify-center rounded-md border border-border bg-card px-4 py-2 text-sm font-medium hover:bg-secondary disabled:opacity-50';
+  'inline-flex items-center justify-center rounded-chip border border-border bg-card px-4 py-2 text-sm font-medium hover:bg-secondary disabled:opacity-50';
 
 export function SpeakingDrill({
   prompts,
@@ -182,7 +182,7 @@ export function SpeakingDrill({
 
   if (prompts.length === 0) {
     return (
-      <p className="rounded-lg border border-border bg-card p-4 text-sm text-muted-foreground">
+      <p className="rounded-chip border border-border bg-card p-4 text-sm text-muted-foreground">
         This band does not have short enough lines to speak yet. Choose a higher band.
       </p>
     );
@@ -191,7 +191,7 @@ export function SpeakingDrill({
   const finished = index === prompts.length - 1 && phase === 'checked';
 
   return (
-    <div className="rounded-xl border border-border bg-card">
+    <div className="rounded-panel border border-border bg-card">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-4 py-3">
         <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
           {label} · line {index + 1} of {prompts.length}
@@ -202,7 +202,7 @@ export function SpeakingDrill({
             type="button"
             onClick={() => setShowPinyin((shown) => !shown)}
             aria-pressed={showPinyin}
-            className="rounded-sm border border-border px-1.5 py-0.5 hover:bg-secondary"
+            className="rounded-chip border border-border px-1.5 py-0.5 hover:bg-secondary"
           >
             {showPinyin ? 'Hide pinyin' : 'Show pinyin'}
           </button>
@@ -210,7 +210,7 @@ export function SpeakingDrill({
       </div>
 
       {support === 'missing' && (
-        <div className="border-b border-border bg-amber-50 px-4 py-3 text-xs leading-relaxed text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">
+        <div className="border-b border-border bg-warning/10 px-4 py-3 text-xs leading-relaxed text-warning">
           <p className="font-medium">This browser cannot transcribe speech.</p>
           <p className="mt-1">
             The speech recogniser used here exists only in Chromium browsers (Chrome, Edge). Safari
@@ -261,7 +261,7 @@ export function SpeakingDrill({
         )}
 
         {error && (
-          <p className="rounded-md border border-border bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">
+          <p className="rounded-chip border border-border bg-warning/10 px-3 py-2 text-xs leading-relaxed text-warning">
             {error}
           </p>
         )}
@@ -286,7 +286,7 @@ export function SpeakingDrill({
 
             <Alignment cells={check.alignment.cells} />
 
-            <div className="rounded-lg border border-border bg-background p-3">
+            <div className="rounded-chip border border-border bg-background p-3">
               <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
                 What a recogniser cannot judge — mark it yourself
               </p>
@@ -357,11 +357,11 @@ function Alignment({ cells }: { cells: DictationCell[] }) {
         {cells.map((cell, index) => {
           const style =
             cell.status === 'correct'
-              ? 'border-emerald-500/50 bg-emerald-500/10 text-emerald-800 dark:text-emerald-200'
-              : 'border-rose-500/60 bg-rose-500/10 text-rose-800 dark:text-rose-200';
+              ? 'border-success/50 bg-success/10 text-success'
+              : 'border-danger/60 bg-danger/10 text-danger';
           return (
             <div key={`${index}-${cell.target ?? cell.typed}`} className="text-center">
-              <div className={`min-w-9 rounded-md border px-2 py-1 text-xl ${style}`}>
+              <div className={`min-w-9 rounded-chip border px-2 py-1 text-xl ${style}`}>
                 {cell.target ?? cell.typed}
               </div>
               <div className="mt-0.5 text-[10px] leading-tight text-muted-foreground">

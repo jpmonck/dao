@@ -87,7 +87,7 @@ export function RatingBar({ card, enabled, busy, onRate }: RatingBarProps) {
               disabled={!interactive}
               onClick={() => onRate(rating)}
               aria-keyshortcuts={String(rating)}
-              className={`flex min-h-11 flex-col items-start justify-center gap-0.5 rounded-md border border-border bg-card px-3 py-2 text-left text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 ${RATING_STYLES[rating]}`}
+              className={`flex min-h-11 flex-col items-start justify-center gap-0.5 rounded-chip border border-border bg-card px-3 py-2 text-left text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 ${RATING_STYLES[rating]}`}
             >
               <span>{entry.label}</span>
               <span className="text-xs font-normal text-muted-foreground">

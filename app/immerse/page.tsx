@@ -18,9 +18,9 @@ export const metadata = {
 
 const LEVEL_STYLES: Record<ImmersionLevel, string> = {
   starter:
-    "border-emerald-300 bg-emerald-50 text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950 dark:text-emerald-100",
+    "border-success/40 bg-success/10 text-success",
   growing:
-    "border-amber-300 bg-amber-50 text-amber-900 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-100",
+    "border-warning/40 bg-warning/10 text-warning",
   native: "border-border bg-secondary text-foreground",
 };
 
@@ -70,7 +70,7 @@ export default function ImmersePage() {
             <li>
               <Link
                 href="/hsk"
-                className="rounded-sm underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                className="rounded-chip underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >
                 HSK spine
               </Link>
@@ -101,7 +101,7 @@ export default function ImmersePage() {
           </p>
         </header>
 
-        <section aria-labelledby="library-heading" className="mt-8 rounded-lg border border-border bg-card p-5">
+        <section aria-labelledby="library-heading" className="mt-8 rounded-chip border border-border bg-card p-5">
           <h2 id="library-heading" className="text-lg font-semibold">
             Not ready for native material yet?
           </h2>
@@ -112,7 +112,7 @@ export default function ImmersePage() {
           </p>
           <Link
             href="/read"
-            className="mt-3 inline-flex rounded-md border border-border px-3 py-1.5 text-sm font-medium hover:bg-secondary"
+            className="mt-3 inline-flex rounded-chip border border-border px-3 py-1.5 text-sm font-medium hover:bg-secondary"
           >
             Open the graded reader
           </Link>
@@ -131,7 +131,7 @@ export default function ImmersePage() {
             {LADDER.map((entry, index) => (
               <li
                 key={entry.step}
-                className="flex gap-4 rounded-lg border border-border bg-card p-4"
+                className="flex gap-4 rounded-chip border border-border bg-card p-4"
               >
                 <span
                   aria-hidden="true"
@@ -142,7 +142,7 @@ export default function ImmersePage() {
                 <div className="min-w-0">
                   <p className="flex flex-wrap items-baseline gap-2 font-medium">
                     {entry.step}
-                    <span className="rounded-sm border border-border px-1.5 py-0.5 text-[10px] font-normal uppercase tracking-wide text-muted-foreground">
+                    <span className="rounded-chip border border-border px-1.5 py-0.5 text-[10px] font-normal uppercase tracking-wide text-muted-foreground">
                       {entry.when}
                     </span>
                   </p>
@@ -155,13 +155,13 @@ export default function ImmersePage() {
           </ol>
         </section>
 
-        <section aria-labelledby="key-heading" className="mt-8 rounded-lg border border-border bg-card p-4">
+        <section aria-labelledby="key-heading" className="mt-8 rounded-chip border border-border bg-card p-4">
           <h2 id="key-heading" className="text-sm font-semibold">
             How to read the labels
           </h2>
           <dl className="mt-3 grid gap-2 sm:grid-cols-3">
             {(Object.keys(LEVEL_COPY) as ImmersionLevel[]).map((level) => (
-              <div key={level} className={`rounded-md border p-3 ${LEVEL_STYLES[level]}`}>
+              <div key={level} className={`rounded-chip border p-3 ${LEVEL_STYLES[level]}`}>
                 <dt className="text-xs font-semibold uppercase tracking-wide">
                   {LEVEL_COPY[level].label}
                 </dt>
@@ -181,7 +181,7 @@ export default function ImmersePage() {
             <ul className="mt-4 grid gap-3 md:grid-cols-2">
               {group.items.map((resource) => (
                 <li key={resource.id}>
-                  <article className="flex h-full flex-col rounded-lg border border-border bg-card p-4">
+                  <article className="flex h-full flex-col rounded-chip border border-border bg-card p-4">
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <div className="min-w-0">
                         <h3 className="font-medium leading-tight">
@@ -204,12 +204,12 @@ export default function ImmersePage() {
                       </div>
                       <div className="flex shrink-0 items-center gap-1.5">
                         <span
-                          className={`rounded-sm border px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wide ${LEVEL_STYLES[resource.level]}`}
+                          className={`rounded-chip border px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wide ${LEVEL_STYLES[resource.level]}`}
                         >
                           {LEVEL_COPY[resource.level].label}
                         </span>
                         {resource.cost === "freemium" ? (
-                          <span className="rounded-sm border border-border px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-muted-foreground">
+                          <span className="rounded-chip border border-border px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-muted-foreground">
                             Freemium
                           </span>
                         ) : null}
@@ -224,7 +224,7 @@ export default function ImmersePage() {
                     </p>
 
                     {resource.caution ? (
-                      <p className="mt-2 rounded-md border border-border px-2.5 py-2 text-xs leading-relaxed text-muted-foreground">
+                      <p className="mt-2 rounded-chip border border-border px-2.5 py-2 text-xs leading-relaxed text-muted-foreground">
                         {resource.caution}
                       </p>
                     ) : null}
@@ -233,7 +233,7 @@ export default function ImmersePage() {
                       href={resource.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-3 inline-flex items-center gap-1.5 self-start rounded-md border border-border px-2.5 py-1.5 text-sm font-medium hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                      className="mt-3 inline-flex items-center gap-1.5 self-start rounded-chip border border-border px-2.5 py-1.5 text-sm font-medium hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                     >
                       Open {resource.name}
                       <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -260,19 +260,19 @@ export default function ImmersePage() {
           <nav aria-label="Related" className="mt-4 flex flex-wrap gap-2">
             <Link
               href="/characters"
-              className="rounded-md border border-border px-3 py-1.5 text-sm hover:bg-secondary"
+              className="rounded-chip border border-border px-3 py-1.5 text-sm hover:bg-secondary"
             >
               Look up a character you met
             </Link>
             <Link
               href="/pronounce"
-              className="rounded-md border border-border px-3 py-1.5 text-sm hover:bg-secondary"
+              className="rounded-chip border border-border px-3 py-1.5 text-sm hover:bg-secondary"
             >
               Train the tones you cannot hear yet
             </Link>
             <Link
               href="/hsk"
-              className="rounded-md border border-border px-3 py-1.5 text-sm hover:bg-secondary"
+              className="rounded-chip border border-border px-3 py-1.5 text-sm hover:bg-secondary"
             >
               Back to the HSK spine
             </Link>

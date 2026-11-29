@@ -24,18 +24,18 @@ export default async function ConversationHistoryPage() {
     .order("created_at", { ascending: false });
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-background">
       <MainNav />
       <div className="container mx-auto max-w-4xl px-4 py-8">
-        <h1 className="mb-6 text-3xl font-bold text-slate-900">
+        <h1 className="mb-6 text-3xl font-bold text-text">
           Your Conversation History
         </h1>
 
         {!sessions || sessions.length === 0 ? (
           <Card>
             <CardContent className="pt-6 text-center">
-              <MessageSquare className="mx-auto mb-4 h-12 w-12 text-slate-400" />
-              <p className="mb-4 text-slate-600">
+              <MessageSquare className="mx-auto mb-4 h-12 w-12 text-text-muted" />
+              <p className="mb-4 text-text-muted">
                 No conversation sessions yet. Start practicing to see your history here!
               </p>
               <Link href="/conversation">
@@ -61,20 +61,20 @@ export default async function ConversationHistoryPage() {
                           {session.speaking_style.charAt(0).toUpperCase() + 
                            session.speaking_style.slice(1)} Conversation
                         </CardTitle>
-                        <p className="mt-1 text-sm text-slate-500">
+                        <p className="mt-1 text-sm text-text-muted">
                           {new Date(session.created_at).toLocaleDateString()} at{" "}
                           {new Date(session.created_at).toLocaleTimeString()}
                         </p>
                       </div>
                       {session.overall_score && (
-                        <div className="rounded-lg bg-blue-100 px-3 py-1 text-sm font-medium text-blue-700">
+                        <div className="rounded-chip bg-brand/10 px-3 py-1 text-sm font-medium text-brand">
                           Score: {session.overall_score}%
                         </div>
                       )}
                     </div>
                   </CardHeader>
                   <CardContent>
-                    <div className="mb-4 flex items-center gap-4 text-sm text-slate-600">
+                    <div className="mb-4 flex items-center gap-4 text-sm text-text-muted">
                       <div className="flex items-center gap-1">
                         <MessageSquare className="h-4 w-4" />
                         {messageCount} messages
@@ -88,17 +88,17 @@ export default async function ConversationHistoryPage() {
                       )}
                     </div>
                     
-                    <div className="max-h-40 space-y-2 overflow-y-auto rounded-lg bg-slate-50 p-3">
+                    <div className="max-h-40 space-y-2 overflow-y-auto rounded-chip bg-background p-3">
                       {conversationLog.slice(0, 3).map((msg, idx) => (
                         <div key={idx} className="text-sm">
-                          <span className="font-medium text-slate-700">
+                          <span className="font-medium text-text">
                             {msg.role === "user" ? "You" : "AI"}:
                           </span>{" "}
-                          <span className="text-slate-600">{msg.content}</span>
+                          <span className="text-text-muted">{msg.content}</span>
                         </div>
                       ))}
                       {messageCount > 3 && (
-                        <p className="text-xs text-slate-500">
+                        <p className="text-xs text-text-muted">
                           ... and {messageCount - 3} more messages
                         </p>
                       )}

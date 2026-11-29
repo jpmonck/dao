@@ -143,16 +143,16 @@ export function RadicalDetailView({ radical, onStartPractice, userLevel }: Radic
 
   if (!radical) {
     return (
-      <div className="bg-white dark:bg-slate-800 rounded-xl p-12 shadow-lg text-center">
+      <div className="bg-surface rounded-panel p-12 shadow-panel text-center">
         <div className="text-6xl mb-4">🎯</div>
-        <h2 className="text-2xl font-bold mb-2 text-gray-800 dark:text-gray-200">
+        <h2 className="text-2xl font-bold mb-2 text-text">
           {language === 'zh-pinyin' ? (
             <TextWithPinyinUnderneath>{t('learn.selectRadical')}</TextWithPinyinUnderneath>
           ) : (
             t('learn.selectRadical')
           )}
         </h2>
-        <p className="text-gray-600 dark:text-gray-400">
+        <p className="text-text-muted">
           {language === 'zh-pinyin' ? (
             <TextWithPinyinUnderneath>{t('learn.chooseRadical')}</TextWithPinyinUnderneath>
           ) : (
@@ -169,9 +169,9 @@ export function RadicalDetailView({ radical, onStartPractice, userLevel }: Radic
   const isUnlocked = userLevel >= radical.unlocked_at_level;
 
   return (
-    <div className="bg-white dark:bg-slate-800 rounded-xl shadow-lg overflow-hidden">
+    <div className="bg-surface rounded-panel shadow-panel overflow-hidden">
       {/* Header */}
-      <div className="bg-gradient-to-r from-blue-500 to-purple-600 p-6 text-white">
+      <div className="bg-brand p-6 text-white">
         <div className="flex items-center justify-between mb-4">
           <div>
             <div className="text-6xl font-serif mb-2">{radical.radical}</div>
@@ -197,54 +197,52 @@ export function RadicalDetailView({ radical, onStartPractice, userLevel }: Radic
       <div className="p-6 space-y-6">
         {/* Story Mnemonic */}
         {radical.story_mnemonic && (
-          <div className="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-4">
+          <div className="bg-brand/10 rounded-chip p-4">
             <div className="flex items-center gap-2 mb-2">
-              <Sparkles className="w-5 h-5 text-blue-600 dark:text-blue-400" />
-              <h3 className="font-semibold text-gray-800 dark:text-gray-200">Memory Story</h3>
+              <Sparkles className="w-5 h-5 text-brand" />
+              <h3 className="font-semibold text-text">Memory Story</h3>
             </div>
-            <p className="text-gray-700 dark:text-gray-300">{radical.story_mnemonic}</p>
+            <p className="text-text">{radical.story_mnemonic}</p>
           </div>
         )}
 
         {/* Visual Description */}
         {radical.visual_description && (
-          <div className="bg-purple-50 dark:bg-purple-900/20 rounded-lg p-4">
-            <h3 className="font-semibold mb-2 text-gray-800 dark:text-gray-200">Visual Description</h3>
-            <p className="text-gray-700 dark:text-gray-300">{radical.visual_description}</p>
+          <div className="bg-brand/10 rounded-chip p-4">
+            <h3 className="font-semibold mb-2 text-text">Visual Description</h3>
+            <p className="text-text">{radical.visual_description}</p>
           </div>
         )}
 
         {/* Stats */}
         <div className="grid grid-cols-3 gap-4">
           {radical.stroke_count && (
-            <div className="text-center p-3 bg-gray-50 dark:bg-slate-700 rounded-lg">
-              <div className="text-2xl font-bold text-gray-800 dark:text-gray-200">
+            <div className="text-center p-3 bg-background rounded-chip">
+              <div className="text-2xl font-bold text-text">
                 {radical.stroke_count}
               </div>
-              <div className="text-xs text-gray-600 dark:text-gray-400">Strokes</div>
+              <div className="text-xs text-text-muted">Strokes</div>
             </div>
           )}
-          <div className="text-center p-3 bg-gray-50 dark:bg-slate-700 rounded-lg">
-            <div className="text-2xl font-bold text-gray-800 dark:text-gray-200">
+          <div className="text-center p-3 bg-background rounded-chip">
+            <div className="text-2xl font-bold text-text">
               {radical.difficulty_level}/5
             </div>
-            <div className="text-xs text-gray-600 dark:text-gray-400">Difficulty</div>
+            <div className="text-xs text-text-muted">Difficulty</div>
           </div>
-          <div className="text-center p-3 bg-gray-50 dark:bg-slate-700 rounded-lg">
-            <div className="text-2xl font-bold text-gray-800 dark:text-gray-200">
+          <div className="text-center p-3 bg-background rounded-chip">
+            <div className="text-2xl font-bold text-text">
               {radical.common_characters?.length || 0}
             </div>
-            <div className="text-xs text-gray-600 dark:text-gray-400">Characters</div>
+            <div className="text-xs text-text-muted">Characters</div>
           </div>
         </div>
 
         {/* Practice Modes */}
         <div>
-          <h3 className="font-semibold mb-3 text-gray-800 dark:text-gray-200">Practice Modes</h3>
+          <h3 className="font-semibold mb-3 text-text">Practice Modes</h3>
           <div className="grid grid-cols-2 gap-3">
-            <motion.button
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
+            <button
               onClick={() => {
                 if (onStartPractice) onStartPractice('flashcards');
                 const event = new CustomEvent('practice-mode-selected', { detail: 'flashcards' });
@@ -252,20 +250,17 @@ export function RadicalDetailView({ radical, onStartPractice, userLevel }: Radic
               }}
               disabled={!isUnlocked}
               className={`
-                flex items-center gap-3 p-4 rounded-lg font-medium transition-all
-                ${isUnlocked
-                  ? 'bg-blue-500 hover:bg-blue-600 text-white shadow-md'
-                  : 'bg-gray-300 dark:bg-gray-700 text-gray-500 dark:text-gray-400 cursor-not-allowed'
-                }
-              `}
+ flex items-center gap-3 p-4 rounded-chip font-medium transition-colors
+ ${isUnlocked
+ ? 'bg-brand hover:bg-brand/90 text-brand-contrast shadow-panel'
+ : 'bg-border text-text-muted cursor-not-allowed'
+ }`}
             >
               <BookOpen className="w-5 h-5" />
               <span>Flashcards</span>
-            </motion.button>
+            </button>
 
-            <motion.button
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
+            <button
               onClick={() => {
                 if (onStartPractice) onStartPractice('builder');
                 const event = new CustomEvent('practice-mode-selected', { detail: 'builder' });
@@ -273,20 +268,17 @@ export function RadicalDetailView({ radical, onStartPractice, userLevel }: Radic
               }}
               disabled={!isUnlocked}
               className={`
-                flex items-center gap-3 p-4 rounded-lg font-medium transition-all
-                ${isUnlocked
-                  ? 'bg-green-500 hover:bg-green-600 text-white shadow-md'
-                  : 'bg-gray-300 dark:bg-gray-700 text-gray-500 dark:text-gray-400 cursor-not-allowed'
-                }
-              `}
+ flex items-center gap-3 p-4 rounded-chip font-medium transition-colors
+ ${isUnlocked
+ ? 'bg-success hover:bg-success/90 text-on-success shadow-panel'
+ : 'bg-border text-text-muted cursor-not-allowed'
+ }`}
             >
               <Sparkles className="w-5 h-5" />
               <span>Character Builder</span>
-            </motion.button>
+            </button>
 
-            <motion.button
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
+            <button
               onClick={() => {
                 if (onStartPractice) onStartPractice('writing');
                 const event = new CustomEvent('practice-mode-selected', { detail: 'writing' });
@@ -294,20 +286,17 @@ export function RadicalDetailView({ radical, onStartPractice, userLevel }: Radic
               }}
               disabled={!isUnlocked}
               className={`
-                flex items-center gap-3 p-4 rounded-lg font-medium transition-all
-                ${isUnlocked
-                  ? 'bg-purple-500 hover:bg-purple-600 text-white shadow-md'
-                  : 'bg-gray-300 dark:bg-gray-700 text-gray-500 dark:text-gray-400 cursor-not-allowed'
-                }
-              `}
+ flex items-center gap-3 p-4 rounded-chip font-medium transition-colors
+ ${isUnlocked
+ ? 'bg-brand hover:bg-brand/90 text-white shadow-panel'
+ : 'bg-border text-text-muted cursor-not-allowed'
+ }`}
             >
               <Play className="w-5 h-5" />
               <span>Writing Practice</span>
-            </motion.button>
+            </button>
 
-            <motion.button
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
+            <button
               onClick={() => {
                 if (onStartPractice) onStartPractice('stories');
                 const event = new CustomEvent('practice-mode-selected', { detail: 'stories' });
@@ -315,23 +304,22 @@ export function RadicalDetailView({ radical, onStartPractice, userLevel }: Radic
               }}
               disabled={!isUnlocked}
               className={`
-                flex items-center gap-3 p-4 rounded-lg font-medium transition-all
-                ${isUnlocked
-                  ? 'bg-orange-500 hover:bg-orange-600 text-white shadow-md'
-                  : 'bg-gray-300 dark:bg-gray-700 text-gray-500 dark:text-gray-400 cursor-not-allowed'
-                }
-              `}
+ flex items-center gap-3 p-4 rounded-chip font-medium transition-colors
+ ${isUnlocked
+ ? 'bg-warning hover:bg-warning/90 text-on-warning shadow-panel'
+ : 'bg-border text-text-muted cursor-not-allowed'
+ }`}
             >
               <Award className="w-5 h-5" />
               <span>Story Creator</span>
-            </motion.button>
+            </button>
           </div>
         </div>
 
         {/* Character Examples */}
         {characters.length > 0 && (
           <div>
-            <h3 className="font-semibold mb-3 text-gray-800 dark:text-gray-200">
+            <h3 className="font-semibold mb-3 text-text">
               Characters Using This Radical
             </h3>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -341,13 +329,13 @@ export function RadicalDetailView({ radical, onStartPractice, userLevel }: Radic
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: index * 0.05 }}
-                  className="bg-gray-50 dark:bg-slate-700 rounded-lg p-3 text-center hover:bg-gray-100 dark:hover:bg-slate-600 transition-colors cursor-pointer"
+                  className="bg-background rounded-chip p-3 text-center hover:bg-surface transition-colors cursor-pointer"
                 >
                   <div className="text-2xl font-serif mb-1">{char.simplified}</div>
-                  <div className="text-xs text-gray-600 dark:text-gray-400 mb-1">
+                  <div className="text-xs text-text-muted mb-1">
                     {char.pinyin_tones || char.pinyin}
                   </div>
-                  <div className="text-xs text-gray-700 dark:text-gray-300">
+                  <div className="text-xs text-text">
                     {char.english_definitions?.[0] || ''}
                   </div>
                 </motion.div>
@@ -359,12 +347,12 @@ export function RadicalDetailView({ radical, onStartPractice, userLevel }: Radic
         {/* Position Variants */}
         {radical.position_variants && Object.keys(radical.position_variants).length > 0 && (
           <div>
-            <h3 className="font-semibold mb-3 text-gray-800 dark:text-gray-200">Position Variants</h3>
+            <h3 className="font-semibold mb-3 text-text">Position Variants</h3>
             <div className="flex gap-4">
               {Object.entries(radical.position_variants).map(([position, variant]: [string, any]) => (
                 <div key={position} className="text-center">
                   <div className="text-3xl font-serif mb-1">{variant}</div>
-                  <div className="text-xs text-gray-600 dark:text-gray-400 capitalize">{position}</div>
+                  <div className="text-xs text-text-muted capitalize">{position}</div>
                 </div>
               ))}
             </div>
@@ -372,8 +360,8 @@ export function RadicalDetailView({ radical, onStartPractice, userLevel }: Radic
         )}
 
         {!isUnlocked && (
-          <div className="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg p-4">
-            <p className="text-sm text-yellow-800 dark:text-yellow-300">
+          <div className="bg-warning/10 border border-warning/30 rounded-chip p-4">
+            <p className="text-sm text-warning">
               🔒 Unlock at Level {radical.unlocked_at_level}
             </p>
           </div>

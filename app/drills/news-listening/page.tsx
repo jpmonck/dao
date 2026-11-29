@@ -29,7 +29,7 @@ export default async function NewsListeningPage({
             <li>
               <Link
                 href="/drills"
-                className="rounded-sm underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                className="rounded-chip underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >
                 Drills
               </Link>
@@ -55,7 +55,7 @@ export default async function NewsListeningPage({
 
         <section
           aria-labelledby="bar-heading"
-          className="mt-6 rounded-xl border border-border bg-card p-4"
+          className="mt-6 rounded-panel border border-border bg-card p-4"
         >
           <h2 id="bar-heading" className="text-base font-semibold">
             The bar, and what this is not
@@ -75,7 +75,7 @@ export default async function NewsListeningPage({
 
         <section
           aria-labelledby="bulletins-heading"
-          className="mt-6 rounded-xl border border-border bg-card p-4"
+          className="mt-6 rounded-panel border border-border bg-card p-4"
         >
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h2 id="bulletins-heading" className="text-base font-semibold">
@@ -91,8 +91,8 @@ export default async function NewsListeningPage({
                 aria-current={chosen?.id === item.id ? "page" : undefined}
                 className={
                   chosen?.id === item.id
-                    ? "rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground"
-                    : "rounded-md border border-border bg-background px-3 py-1.5 text-sm font-medium text-muted-foreground hover:bg-secondary hover:text-foreground"
+                    ? "rounded-chip bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground"
+                    : "rounded-chip border border-border bg-background px-3 py-1.5 text-sm font-medium text-muted-foreground hover:bg-secondary hover:text-foreground"
                 }
               >
                 {item.title}
@@ -100,7 +100,7 @@ export default async function NewsListeningPage({
             ))}
           </nav>
           {missing.length > 0 ? (
-            <p className="mt-2 rounded-lg border border-destructive/40 bg-destructive/5 p-3 text-xs">
+            <p className="mt-2 rounded-chip border border-destructive/40 bg-destructive/5 p-3 text-xs">
               Dropped for missing audio or an incomplete question set: {missing.join(", ")}. Run{" "}
               <code>pnpm audio:news</code>.
             </p>
@@ -114,7 +114,7 @@ export default async function NewsListeningPage({
           {chosen ? (
             <NewsListeningDrill item={chosen} />
           ) : (
-            <p className="rounded-xl border border-dashed border-border p-6 text-sm text-muted-foreground">
+            <p className="rounded-panel border border-dashed border-border p-6 text-sm text-muted-foreground">
               No bulletin has audio yet.
             </p>
           )}

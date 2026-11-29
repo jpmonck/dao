@@ -29,7 +29,7 @@ export default async function EssayPage({
             <li>
               <Link
                 href="/drills"
-                className="rounded-sm underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                className="rounded-chip underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >
                 Drills
               </Link>
@@ -54,7 +54,7 @@ export default async function EssayPage({
           </p>
         </header>
 
-        <section aria-labelledby="bar-heading" className="mt-6 rounded-xl border border-border bg-card p-4">
+        <section aria-labelledby="bar-heading" className="mt-6 rounded-panel border border-border bg-card p-4">
           <h2 id="bar-heading" className="text-base font-semibold">
             The bar, and why the wrong answers are plausible
           </h2>
@@ -73,7 +73,7 @@ export default async function EssayPage({
         </section>
 
         {missing.length > 0 ? (
-          <p className="mt-4 rounded-lg border border-destructive/40 bg-destructive/5 p-3 text-xs">
+          <p className="mt-4 rounded-chip border border-destructive/40 bg-destructive/5 p-3 text-xs">
             Dropped for being short or for quoting a phrase the essay does not contain:{" "}
             {missing.join(", ")}.
           </p>
@@ -86,7 +86,7 @@ export default async function EssayPage({
           {chosen ? (
             <EssayDrill item={chosen} />
           ) : (
-            <p className="rounded-xl border border-dashed border-border p-6 text-sm text-muted-foreground">
+            <p className="rounded-panel border border-dashed border-border p-6 text-sm text-muted-foreground">
               No essay is ready yet.
             </p>
           )}

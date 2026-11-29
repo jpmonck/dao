@@ -43,11 +43,11 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-50 p-4">
+    <div className="flex min-h-screen items-center justify-center bg-background p-4">
       <div className="w-full max-w-md">
         <div className="mb-8 text-center">
-          <div className="mb-2 text-4xl font-bold text-slate-900">道</div>
-          <p className="text-slate-600">Welcome back to Dao</p>
+          <div className="mb-2 text-4xl font-bold text-text">道</div>
+          <p className="text-text-muted">Welcome back to Dao</p>
         </div>
         <Card>
           <CardHeader>
@@ -80,7 +80,7 @@ export default function LoginPage() {
                     onChange={(e) => setPassword(e.target.value)}
                   />
                 </div>
-                {error && <p className="text-sm text-red-500">{error}</p>}
+                {error && <p className="text-sm text-danger">{error}</p>}
                 <Button type="submit" className="w-full" disabled={isLoading}>
                   {isLoading ? "Logging in..." : "Login"}
                 </Button>
@@ -89,7 +89,7 @@ export default function LoginPage() {
                 Don't have an account?{" "}
                 <Link
                   href="/auth/sign-up"
-                  className="text-blue-600 underline underline-offset-4"
+                  className="text-brand underline underline-offset-4"
                 >
                   Sign up
                 </Link>
@@ -97,9 +97,9 @@ export default function LoginPage() {
             </form>
           </CardContent>
         </Card>
-        <p className="mt-4 text-center text-sm leading-relaxed text-slate-600">
+        <p className="mt-4 text-center text-sm leading-relaxed text-text-muted">
           Or{" "}
-          <Link href="/plan" className="text-blue-600 underline underline-offset-4">
+          <Link href="/plan" className="text-brand underline underline-offset-4">
             continue without an account
           </Link>
           . The drills and daily plan keep their evidence in this browser.

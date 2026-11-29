@@ -29,7 +29,7 @@ export function LocalBandProgress({ units }: { units: BandUnit[] }) {
   const next = units.find((unit) => !completed.includes(unit.id)) ?? null;
 
   return (
-    <div className="mt-6 rounded-xl border border-border bg-card p-5">
+    <div className="mt-6 rounded-panel border border-border bg-card p-5">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="text-base font-semibold">
           {done.length} of {units.length} units complete
@@ -44,12 +44,12 @@ export function LocalBandProgress({ units }: { units: BandUnit[] }) {
       {next ? (
         <Link
           href={`/hsk/unit/${next.id}`}
-          className="mt-3 inline-flex rounded-lg bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground"
+          className="mt-3 inline-flex rounded-chip bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground"
         >
           Continue Unit {next.index}
         </Link>
       ) : (
-        <Link href="/plan" className="mt-3 inline-flex rounded-lg border border-border px-3 py-1.5 text-sm font-medium">
+        <Link href="/plan" className="mt-3 inline-flex rounded-chip border border-border px-3 py-1.5 text-sm font-medium">
           See today&apos;s plan
         </Link>
       )}

@@ -94,7 +94,7 @@ export function RecognitionDrill({
 
   if (!current) {
     return (
-      <p className="rounded-lg border border-border bg-card p-4 text-sm text-muted-foreground">
+      <p className="rounded-chip border border-border bg-card p-4 text-sm text-muted-foreground">
         No characters are available for this band yet.
       </p>
     );
@@ -115,7 +115,7 @@ export function RecognitionDrill({
         )}%+ with the right reading and sense. The milestone is recorded in the atlas.`}
       />
 
-      <div className="rounded-xl border border-border bg-card">
+      <div className="rounded-panel border border-border bg-card">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-4 py-3">
           <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
             {label} · character {index + 1} of {items.length}
@@ -160,7 +160,7 @@ export function RecognitionDrill({
               autoCorrect="off"
               spellCheck={false}
               placeholder="ma3 or mǎ"
-              className="mt-1 w-full rounded-md border border-border bg-background px-3 py-2 text-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="mt-1 w-full rounded-chip border border-border bg-background px-3 py-2 text-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             />
             <p className="mt-1 text-xs text-muted-foreground">
               Either notation. Any reading the syllabus gives this character counts.
@@ -169,8 +169,8 @@ export function RecognitionDrill({
               <p
                 className={
                   result.reading.verdict === "right"
-                    ? "mt-1 text-sm text-emerald-700 dark:text-emerald-300"
-                    : "mt-1 text-sm text-rose-700 dark:text-rose-300"
+                    ? "mt-1 text-sm text-success"
+                    : "mt-1 text-sm text-danger"
                 }
               >
                 {VERDICT_COPY[result.reading.verdict]}
@@ -190,9 +190,9 @@ export function RecognitionDrill({
                       ? "border-primary bg-primary/10"
                       : "border-border hover:bg-secondary"
                     : isAnswer
-                      ? "border-emerald-500/60 bg-emerald-500/10"
+                      ? "border-success/60 bg-success/10"
                       : isPicked
-                        ? "border-rose-500/60 bg-rose-500/10"
+                        ? "border-danger/60 bg-danger/10"
                         : "border-border opacity-60";
                 return (
                   <button
@@ -200,7 +200,7 @@ export function RecognitionDrill({
                     type="button"
                     disabled={result !== null}
                     onClick={() => setPicked(optionIndex)}
-                    className={`rounded-md border px-3 py-2 text-left text-sm ${style}`}
+                    className={`rounded-chip border px-3 py-2 text-left text-sm ${style}`}
                   >
                     {option}
                   </button>

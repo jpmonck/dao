@@ -41,19 +41,19 @@ export function LanguageSelector() {
             key={lang.code}
             onClick={() => setLanguage(lang.code)}
             className={`cursor-pointer ${
-              language === lang.code ? 'bg-blue-50 dark:bg-blue-900/30' : ''
-            }`}
+ language === lang.code ? 'bg-brand/10' : ''
+ }`}
           >
             <div className="flex flex-col">
               <span className="font-medium">{lang.name}</span>
               {lang.code === 'zh-pinyin' && (
-                <span className="text-xs text-gray-500 dark:text-gray-400">
+                <span className="text-xs text-text-muted">
                   Chinese with pinyin
                 </span>
               )}
             </div>
             {language === lang.code && (
-              <span className="ml-auto text-blue-600 dark:text-blue-400">✓</span>
+              <span className="ml-auto text-brand">✓</span>
             )}
           </DropdownMenuItem>
         ))}

@@ -24,7 +24,7 @@ export default async function SandhiPage() {
             <li>
               <Link
                 href="/drills"
-                className="rounded-sm underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                className="rounded-chip underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >
                 Drills
               </Link>
@@ -51,7 +51,7 @@ export default async function SandhiPage() {
 
         <section
           aria-labelledby="limit-heading"
-          className="mt-6 rounded-xl border border-amber-300 bg-amber-50 p-4 text-amber-950 dark:border-amber-900/60 dark:bg-amber-950/40 dark:text-amber-100"
+          className="mt-6 rounded-panel border border-warning/40 bg-warning/10 p-4 text-warning"
         >
           <h2 id="limit-heading" className="text-base font-semibold">
             What this does not measure, and why it can only rule out
@@ -74,7 +74,7 @@ export default async function SandhiPage() {
 
         <section
           aria-labelledby="set-heading"
-          className="mt-6 rounded-xl border border-border bg-card p-4"
+          className="mt-6 rounded-panel border border-border bg-card p-4"
         >
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h2 id="set-heading" className="text-base font-semibold">
@@ -91,7 +91,7 @@ export default async function SandhiPage() {
             dictation item.
           </p>
           {missing.length > 0 ? (
-            <p className="mt-2 rounded-lg border border-destructive/40 bg-destructive/5 p-3 text-xs">
+            <p className="mt-2 rounded-chip border border-destructive/40 bg-destructive/5 p-3 text-xs">
               Dropped for missing audio or the wrong syllable count: {missing.join(", ")}. Run{" "}
               <code>pnpm audio:sandhi</code>.
             </p>

@@ -23,75 +23,69 @@ function Token({ token, reveal }: { token: ReadingTokenView; reveal: boolean }) 
   if (token.kind === 'name') {
     // A name is not vocabulary. Marking it like an unknown word would send a
     // beginner off to memorise 高 as "high" when it is simply someone's name.
-    return (
-      <span className="relative inline-block">
-        <button
-          onClick={() => setOpen((shown) => !shown)}
-          className="rounded-sm border-b border-dashed border-muted-foreground/50 hover:bg-muted"
-        >
-          {token.text}
-        </button>
-        {(open || reveal) && (token.pinyin || token.gloss) && (
-          <span className="absolute left-0 top-full z-10 mt-1 w-max max-w-[16rem] rounded-md border border-border bg-card px-2 py-1 text-xs shadow-md">
-            {token.pinyin && <span className="block font-medium">{token.pinyin}</span>}
-            {token.gloss && <span className="block text-muted-foreground">{token.gloss}</span>}
-          </span>
-        )}
-      </span>
-    );
-  }
-  if (token.known) return <span>{token.text}</span>;
-
-  return (
-    <span className="relative inline-block">
-      <button
-        onClick={() => setOpen((shown) => !shown)}
-        className="rounded-sm bg-amber-200/60 px-0.5 text-foreground underline decoration-amber-500/60 decoration-dotted underline-offset-4 hover:bg-amber-200 dark:bg-amber-500/20 dark:hover:bg-amber-500/30"
-      >
-        {token.text}
-      </button>
-      {(open || reveal) && (token.pinyin || token.gloss) && (
-        <span className="absolute left-0 top-full z-10 mt-1 w-max max-w-[16rem] rounded-md border border-border bg-card px-2 py-1 text-xs shadow-md">
-          {token.pinyin && <span className="block font-medium">{token.pinyin}</span>}
-          {token.gloss && <span className="block text-muted-foreground">{token.gloss}</span>}
-        </span>
-      )}
-    </span>
-  );
+ return (
+ <span className="relative inline-block">
+ <button
+ onClick={() => setOpen((shown) => !shown)}
+ className="rounded-chip border-b border-dashed border-muted-foreground/50 hover:bg-muted"
+ >
+ {token.text}
+ </button>
+ {(open || reveal) && (token.pinyin || token.gloss) && (
+ <span className="absolute left-0 top-full z-10 mt-1 w-max max-w-[16rem] rounded-chip border border-border bg-card px-2 py-1 text-xs shadow-panel">
+ {token.pinyin && <span className="block font-medium">{token.pinyin}</span>}
+ {token.gloss && <span className="block text-muted-foreground">{token.gloss}</span>}
+ </span>
+ )}
+ </span>
+ );
+ }
+ if (token.known) return <span>{token.text}</span>;
+ return (
+ <span className="relative inline-block">
+ <button
+ onClick={() => setOpen((shown) => !shown)}
+ className="rounded-chip bg-warning/60 px-0.5 text-foreground underline decoration-warning decoration-dotted underline-offset-4 hover:bg-warning/10"
+ >
+ {token.text}
+ </button>
+ {(open || reveal) && (token.pinyin || token.gloss) && (
+ <span className="absolute left-0 top-full z-10 mt-1 w-max max-w-[16rem] rounded-chip border border-border bg-card px-2 py-1 text-xs shadow-panel">
+ {token.pinyin && <span className="block font-medium">{token.pinyin}</span>}
+ {token.gloss && <span className="block text-muted-foreground">{token.gloss}</span>}
+ </span>
+ )}
+ </span>
+ );
 }
-
 export function ReadingText({ view, band }: { view: ReadingView; band: number }) {
-  const [showPinyin, setShowPinyin] = useState(false);
-  const [showEnglish, setShowEnglish] = useState(false);
-  const [revealAll, setRevealAll] = useState(false);
-
-  const fit = view.coverage.fit;
-  const unknown = useMemo(() => view.glossary, [view.glossary]);
-  const percent = (view.coverage.ratio * 100).toFixed(1);
-
-  return (
-    <article className="rounded-xl border border-border bg-card">
-      <header className="border-b border-border p-5">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div>
-            <h1 className="text-2xl font-semibold tracking-tight">{view.text.title}</h1>
-            <p className="mt-1 max-w-xl text-sm leading-relaxed text-muted-foreground">
-              {view.text.setting}
-            </p>
-          </div>
-          <span className="rounded-sm border border-border px-2 py-1 text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
-            {percent}% known at HSK {band}
-          </span>
-        </div>
-
-        <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{COVERAGE_COPY[fit].note}</p>
-
-        <div className="mt-4 flex flex-wrap gap-2">
-          <button
-            onClick={() => setShowPinyin((shown) => !shown)}
-            aria-pressed={showPinyin}
-            className={`rounded-md border px-2.5 py-1 text-xs font-medium ${
-              showPinyin ? 'border-primary bg-primary text-primary-foreground' : 'border-border hover:bg-muted'
+ const [showPinyin, setShowPinyin] = useState(false);
+ const [showEnglish, setShowEnglish] = useState(false);
+ const [revealAll, setRevealAll] = useState(false);
+ const fit = view.coverage.fit;
+ const unknown = useMemo(() => view.glossary, [view.glossary]);
+ const percent = (view.coverage.ratio * 100).toFixed(1);
+ return (
+ <article className="rounded-panel border border-border bg-card">
+ <header className="border-b border-border p-5">
+ <div className="flex flex-wrap items-start justify-between gap-3">
+ <div>
+ <h1 className="text-2xl font-semibold tracking-tight">{view.text.title}</h1>
+ <p className="mt-1 max-w-xl text-sm leading-relaxed text-muted-foreground">
+ {view.text.setting}
+ </p>
+ </div>
+ <span className="rounded-chip border border-border px-2 py-1 text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
+ {percent}% known at HSK {band}
+ </span>
+ </div>
+ <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{COVERAGE_COPY[fit].note}</p>
+ <div className="mt-4 flex flex-wrap gap-2">
+ <button
+ onClick={() => setShowPinyin((shown) => !shown)}
+ aria-pressed={showPinyin}
+ className={`rounded-chip border px-2.5 py-1 text-xs font-medium ${
+ showPinyin ?'border-primary bg-primary text-primary-foreground' : 'border-border hover:bg-muted'
             }`}
           >
             Pinyin
@@ -99,7 +93,7 @@ export function ReadingText({ view, band }: { view: ReadingView; band: number })
           <button
             onClick={() => setShowEnglish((shown) => !shown)}
             aria-pressed={showEnglish}
-            className={`rounded-md border px-2.5 py-1 text-xs font-medium ${
+            className={`rounded-chip border px-2.5 py-1 text-xs font-medium ${
               showEnglish ? 'border-primary bg-primary text-primary-foreground' : 'border-border hover:bg-muted'
             }`}
           >
@@ -109,7 +103,7 @@ export function ReadingText({ view, band }: { view: ReadingView; band: number })
             <button
               onClick={() => setRevealAll((shown) => !shown)}
               aria-pressed={revealAll}
-              className={`rounded-md border px-2.5 py-1 text-xs font-medium ${
+              className={`rounded-chip border px-2.5 py-1 text-xs font-medium ${
                 revealAll ? 'border-primary bg-primary text-primary-foreground' : 'border-border hover:bg-muted'
               }`}
             >
@@ -195,14 +189,14 @@ export function ReadingText({ view, band }: { view: ReadingView; band: number })
       <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-border p-5">
         <Link
           href={`/read?band=${band}`}
-          className="rounded-md border border-border px-3 py-1.5 text-sm hover:bg-muted"
+          className="rounded-chip border border-border px-3 py-1.5 text-sm hover:bg-muted"
         >
           Back to the queue
         </Link>
         {unknown.length > 0 ? (
           <Link
             href={`/characters?q=${encodeURIComponent(unknown[0]!.text)}`}
-            className="rounded-md border border-border px-3 py-1.5 text-sm hover:bg-muted"
+            className="rounded-chip border border-border px-3 py-1.5 text-sm hover:bg-muted"
           >
             Look up {unknown[0]!.text}
           </Link>

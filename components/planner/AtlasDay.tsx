@@ -20,10 +20,10 @@ import { composeAtlasPlan } from "@/lib/planner/atlas-plan";
 import { dueLocalReviewCards, readLocalReviewCards } from "@/lib/review/local";
 
 const SLOT_STYLES: Record<string, string> = {
-  review: "border-sky-500/40 bg-sky-500/10 dark:border-sky-400/40",
-  repair: "border-amber-500/50 bg-amber-500/10 dark:border-amber-400/40",
-  primary: "border-emerald-500/40 bg-emerald-500/10 dark:border-emerald-400/40",
-  breadth: "border-fuchsia-500/40 bg-fuchsia-500/10 dark:border-fuchsia-400/40",
+  review: "border-brand/40 bg-brand/10",
+  repair: "border-warning/50 bg-warning/10",
+  primary: "border-success/40 bg-success/10",
+  breadth: "border-brand bg-brand",
 };
 
 const SLOT_LABEL: Record<string, string> = {
@@ -173,7 +173,7 @@ export function AtlasDay() {
         </fieldset>
       </div>
 
-      <p className="mt-4 rounded-md border border-border bg-muted/40 px-3 py-2 text-sm leading-relaxed">
+      <p className="mt-4 rounded-chip border border-border bg-muted/40 px-3 py-2 text-sm leading-relaxed">
         <span className="font-medium">{plan.summary}</span>
         <span className="block text-muted-foreground">{trail.goal}</span>
         <span className="mt-1 block text-xs text-muted-foreground">
@@ -185,22 +185,22 @@ export function AtlasDay() {
       </p>
 
       {plan.warning ? (
-        <p className="mt-2 rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-sm leading-relaxed text-amber-800 dark:text-amber-300">
+        <p className="mt-2 rounded-chip border border-warning/40 bg-warning/10 px-3 py-2 text-sm leading-relaxed text-warning">
           {plan.warning}
         </p>
       ) : null}
 
       {note ? (
-        <p className="mt-2 rounded-md border border-border bg-card px-3 py-2 text-xs leading-relaxed text-muted-foreground">
+        <p className="mt-2 rounded-chip border border-border bg-card px-3 py-2 text-xs leading-relaxed text-muted-foreground">
           {note}
         </p>
       ) : null}
 
       <ol className="mt-4 space-y-2">
         {plan.blocks.map((block) => (
-          <li key={block.id} className={`rounded-lg border p-3 ${SLOT_STYLES[block.slot]}`}>
+          <li key={block.id} className={`rounded-chip border p-3 ${SLOT_STYLES[block.slot]}`}>
             <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-              <span className="rounded-sm border border-current/30 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide opacity-80">
+              <span className="rounded-chip border border-current/30 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide opacity-80">
                 {SLOT_LABEL[block.slot]}
               </span>
               {block.domain ? (
@@ -220,7 +220,7 @@ export function AtlasDay() {
                 block.title
               )}
               {block.approximate ? (
-                <span className="ml-2 rounded-sm border border-border px-1.5 py-0.5 text-[10px] font-normal uppercase tracking-wide text-muted-foreground">
+                <span className="ml-2 rounded-chip border border-border px-1.5 py-0.5 text-[10px] font-normal uppercase tracking-wide text-muted-foreground">
                   provisional
                 </span>
               ) : null}
@@ -240,14 +240,14 @@ export function AtlasDay() {
                 <button
                   type="button"
                   onClick={() => mark(block.milestoneId!, "passed")}
-                  className="rounded-full border border-emerald-600/60 px-2.5 py-1 font-medium hover:bg-emerald-600 hover:text-white"
+                  className="rounded-full border border-success/60 px-2.5 py-1 font-medium hover:bg-success/90 hover:text-on-success"
                 >
                   I can do this
                 </button>
                 <button
                   type="button"
                   onClick={() => mark(block.milestoneId!, "failed")}
-                  className="rounded-full border border-amber-600/60 px-2.5 py-1 font-medium hover:bg-amber-600 hover:text-white"
+                  className="rounded-full border border-warning/60 px-2.5 py-1 font-medium hover:bg-warning/90 hover:text-on-warning"
                 >
                   Not yet
                 </button>
@@ -269,7 +269,7 @@ export function AtlasDay() {
         <button
           type="button"
           onClick={checkDrills}
-          className="rounded-md border border-border px-3 py-1.5 text-sm font-medium hover:bg-secondary"
+          className="rounded-chip border border-border px-3 py-1.5 text-sm font-medium hover:bg-secondary"
         >
           Check drills for measured evidence
         </button>
@@ -279,7 +279,7 @@ export function AtlasDay() {
         </span>
       </div>
 
-      <details className="mt-4 rounded-md border border-border bg-card p-3">
+      <details className="mt-4 rounded-chip border border-border bg-card p-3">
         <summary className="cursor-pointer text-sm font-medium">
           Blocked on something that failed elsewhere
         </summary>
@@ -300,7 +300,7 @@ export function AtlasDay() {
                   onClick={() => mark(milestone.id, active ? "passed" : "failed")}
                   className={
                     active
-                      ? "rounded-full border border-amber-600 bg-amber-600 px-2.5 py-1 text-xs font-medium text-white"
+                      ? "rounded-full border border-warning bg-warning px-2.5 py-1 text-xs font-medium text-on-warning"
                       : "rounded-full border border-border px-2.5 py-1 text-xs font-medium hover:bg-secondary"
                   }
                 >

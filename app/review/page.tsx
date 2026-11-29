@@ -199,7 +199,7 @@ function Shell({ children }: { children: ReactNode }) {
           <nav aria-label="Breadcrumb">
             <Link
               href="/"
-              className="rounded-sm text-sm text-muted-foreground underline-offset-4 hover:underline hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              className="rounded-chip text-sm text-muted-foreground underline-offset-4 hover:underline hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
               Home
             </Link>
@@ -227,14 +227,14 @@ function StorageNotice() {
       <CardContent className="space-y-3 text-sm leading-relaxed">
         <p>
           The review queue could not read{" "}
-          <code className="rounded bg-secondary px-1 py-0.5 text-xs">
+          <code className="rounded-chip bg-secondary px-1 py-0.5 text-xs">
             public.hsk_item_progress
           </code>
           .
         </p>
         <p className="text-muted-foreground">
           Apply{" "}
-          <code className="rounded bg-secondary px-1 py-0.5 text-xs">
+          <code className="rounded-chip bg-secondary px-1 py-0.5 text-xs">
             scripts/011_hsk_spine_schema.sql
           </code>{" "}
           to your Supabase project, then reload this page.

@@ -116,7 +116,7 @@ export function DecompositionDrill({
 
   if (!current) {
     return (
-      <p className="rounded-lg border border-border bg-card p-4 text-sm text-muted-foreground">
+      <p className="rounded-chip border border-border bg-card p-4 text-sm text-muted-foreground">
         No characters with a usable decomposition are available yet.
       </p>
     );
@@ -146,7 +146,7 @@ export function DecompositionDrill({
         </p>
       )}
 
-      <div className="rounded-xl border border-border bg-card">
+      <div className="rounded-panel border border-border bg-card">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-4 py-3">
           <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
             Unseen character {index + 1} of {items.length}
@@ -184,9 +184,9 @@ export function DecompositionDrill({
                         ? "border-primary bg-primary/10"
                         : "border-border hover:bg-secondary"
                       : isAnswer
-                        ? "border-emerald-500/60 bg-emerald-500/10"
+                        ? "border-success/60 bg-success/10"
                         : isPicked
-                          ? "border-rose-500/60 bg-rose-500/10"
+                          ? "border-danger/60 bg-danger/10"
                           : "border-border opacity-60";
                   return (
                     <button
@@ -195,7 +195,7 @@ export function DecompositionDrill({
                       lang="zh-CN"
                       disabled={result !== null}
                       onClick={() => setMeaningPicked(optionIndex)}
-                      className={`rounded-md border px-2 py-3 text-3xl ${style}`}
+                      className={`rounded-chip border px-2 py-3 text-3xl ${style}`}
                     >
                       {glyph}
                     </button>
@@ -206,8 +206,8 @@ export function DecompositionDrill({
                 <p
                   className={
                     result.meaningRight
-                      ? "mt-1 text-sm text-emerald-700 dark:text-emerald-300"
-                      : "mt-1 text-sm text-rose-700 dark:text-rose-300"
+                      ? "mt-1 text-sm text-success"
+                      : "mt-1 text-sm text-danger"
                   }
                 >
                   {result.meaningRight
@@ -231,9 +231,9 @@ export function DecompositionDrill({
                         ? "border-primary bg-primary/10"
                         : "border-border hover:bg-secondary"
                       : isAnswer
-                        ? "border-emerald-500/60 bg-emerald-500/10"
+                        ? "border-success/60 bg-success/10"
                         : isPicked
-                          ? "border-rose-500/60 bg-rose-500/10"
+                          ? "border-danger/60 bg-danger/10"
                           : "border-border opacity-60";
                   return (
                     <button
@@ -242,7 +242,7 @@ export function DecompositionDrill({
                       lang="zh-CN"
                       disabled={result !== null}
                       onClick={() => setSoundPicked(optionIndex)}
-                      className={`rounded-md border px-2 py-3 text-3xl ${style}`}
+                      className={`rounded-chip border px-2 py-3 text-3xl ${style}`}
                     >
                       {glyph}
                     </button>
@@ -258,7 +258,7 @@ export function DecompositionDrill({
           )}
 
           {result && (
-            <div className="rounded-lg border border-border bg-background p-3">
+            <div className="rounded-chip border border-border bg-background p-3">
               <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
                 The whole character
               </p>

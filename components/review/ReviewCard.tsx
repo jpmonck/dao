@@ -66,7 +66,7 @@ export function ReviewCard({ item, revealed, onReveal }: ReviewCardProps) {
         </div>
       </CardHeader>
       <CardContent className="space-y-5">
-        <div className="flex min-h-36 items-center justify-center rounded-lg border border-border bg-secondary/40 px-4 py-8">
+        <div className="flex min-h-36 items-center justify-center rounded-chip border border-border bg-secondary/40 px-4 py-8">
           <p
             id="review-prompt-hanzi"
             lang="zh-CN"
@@ -107,7 +107,7 @@ export function ReviewCard({ item, revealed, onReveal }: ReviewCardProps) {
                   {syllables.map((syllable, index) => (
                     <li
                       key={`${syllable.marked}-${index}`}
-                      className="rounded-md border border-border px-2 py-1 text-xs"
+                      className="rounded-chip border border-border px-2 py-1 text-xs"
                     >
                       <span className="font-medium">{syllable.marked}</span>{" "}
                       <span className="text-muted-foreground">
@@ -123,7 +123,7 @@ export function ReviewCard({ item, revealed, onReveal }: ReviewCardProps) {
               <p>
                 <Link
                   href={`/hsk/unit/${item.unitId}`}
-                  className="rounded-sm text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                  className="rounded-chip text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                 >
                   Open unit
                 </Link>

@@ -76,7 +76,7 @@ export default async function ReadingPage({
         </header>
 
         {readiness.usable.length === 0 ? (
-          <p className="mt-6 rounded-lg border border-border bg-card p-4 text-sm text-muted-foreground">
+          <p className="mt-6 rounded-chip border border-border bg-card p-4 text-sm text-muted-foreground">
             No passage in this checkout clears the 300-character bar. The corpus&rsquo;s
             longest is {readiness.longest} characters, so the drill would be a shorter,
             easier test wearing the milestone&rsquo;s name, and it is not offered.
@@ -97,8 +97,8 @@ export default async function ReadingPage({
                         aria-current={active ? "page" : undefined}
                         className={
                           active
-                            ? "inline-flex rounded-md border border-primary bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground"
-                            : "inline-flex rounded-md border border-border bg-card px-3 py-1.5 text-sm font-medium text-muted-foreground hover:bg-secondary hover:text-foreground"
+                            ? "inline-flex rounded-chip border border-primary bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground"
+                            : "inline-flex rounded-chip border border-border bg-card px-3 py-1.5 text-sm font-medium text-muted-foreground hover:bg-secondary hover:text-foreground"
                         }
                       >
                         <span lang="zh-CN">{entry.title}</span>
@@ -147,19 +147,19 @@ export default async function ReadingPage({
           <nav aria-label="Related" className="mt-3 flex flex-wrap gap-2">
             <Link
               href="/read"
-              className="rounded-md border border-border px-3 py-1.5 text-sm hover:bg-muted"
+              className="rounded-chip border border-border px-3 py-1.5 text-sm hover:bg-muted"
             >
               Read with measured coverage
             </Link>
             <Link
               href="/drills/vocabulary"
-              className="rounded-md border border-border px-3 py-1.5 text-sm hover:bg-muted"
+              className="rounded-chip border border-border px-3 py-1.5 text-sm hover:bg-muted"
             >
               Vocabulary size
             </Link>
             <Link
               href="/atlas"
-              className="rounded-md border border-border px-3 py-1.5 text-sm hover:bg-muted"
+              className="rounded-chip border border-border px-3 py-1.5 text-sm hover:bg-muted"
             >
               See the atlas
             </Link>

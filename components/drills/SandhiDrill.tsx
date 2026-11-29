@@ -29,9 +29,9 @@ export interface SandhiDrillProps {
 }
 
 const OPTION =
-  "flex w-full items-center justify-between gap-3 rounded-lg border px-3 py-2.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-default";
+  "flex w-full items-center justify-between gap-3 rounded-chip border px-3 py-2.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-default";
 const PRIMARY =
-  "inline-flex items-center justify-center rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+  "inline-flex items-center justify-center rounded-chip bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
 function useSaved(point: string, ids: ReadonlySet<string>): number {
   const [saved, setSaved] = useState(0);
@@ -107,7 +107,7 @@ export function SandhiDrill({ items }: SandhiDrillProps) {
 
   if (total === 0) {
     return (
-      <p className="rounded-xl border border-dashed border-border p-6 text-sm text-muted-foreground">
+      <p className="rounded-panel border border-dashed border-border p-6 text-sm text-muted-foreground">
         No phrase has audio yet. Run <code>pnpm audio:sandhi</code> to record the set.
       </p>
     );
@@ -117,7 +117,7 @@ export function SandhiDrill({ items }: SandhiDrillProps) {
     const rate = correctCount / Math.max(1, answered);
     return (
       <section aria-labelledby="sandhi-summary" className="w-full">
-        <div className="rounded-xl border border-border bg-card p-4 sm:p-6">
+        <div className="rounded-panel border border-border bg-card p-4 sm:p-6">
           <h2 id="sandhi-summary" tabIndex={-1} className="text-lg font-semibold outline-none">
             Set complete
           </h2>
@@ -164,7 +164,7 @@ export function SandhiDrill({ items }: SandhiDrillProps) {
         <p className="text-sm text-muted-foreground">{saved} of {total} transcribed before</p>
       </div>
 
-      <div className="mt-3 rounded-xl border border-border bg-card p-4 sm:p-6">
+      <div className="mt-3 rounded-panel border border-border bg-card p-4 sm:p-6">
         <audio ref={audioRef} src={item.audio} preload="auto" />
 
         <div className="flex flex-wrap items-center gap-3">
@@ -194,7 +194,7 @@ export function SandhiDrill({ items }: SandhiDrillProps) {
                   OPTION,
                   !result && "border-border bg-background hover:bg-secondary",
                   result && isAnswer
-                    ? "border-emerald-600/60 bg-emerald-50 text-emerald-950 dark:border-emerald-500/60 dark:bg-emerald-950/40 dark:text-emerald-100"
+                    ? "border-success/60 bg-success/10 text-success"
                     : null,
                   result && isChoice && !isAnswer ? "border-destructive/60 bg-destructive/10" : null,
                   result && !isAnswer && !isChoice && "opacity-60",
@@ -218,9 +218,9 @@ export function SandhiDrill({ items }: SandhiDrillProps) {
           {result ? (
             <div
               className={cn(
-                "mt-4 rounded-lg border p-3",
+                "mt-4 rounded-chip border p-3",
                 result.correct
-                  ? "border-emerald-600/40 bg-emerald-50 text-emerald-950 dark:border-emerald-500/40 dark:bg-emerald-950/30 dark:text-emerald-100"
+                  ? "border-success/40 bg-success/10 text-success"
                   : "border-destructive/40 bg-destructive/5",
               )}
             >

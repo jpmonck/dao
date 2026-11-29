@@ -68,9 +68,9 @@ export interface PassageQuestionsDrillProps {
 type Phase = "read" | "questions" | "done";
 
 const OPTION =
-  "flex w-full items-start justify-between gap-3 rounded-lg border px-3 py-2.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-default";
+  "flex w-full items-start justify-between gap-3 rounded-chip border px-3 py-2.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-default";
 const PRIMARY =
-  "inline-flex items-center justify-center rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+  "inline-flex items-center justify-center rounded-chip bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
 export function PassageQuestionsDrill({
   item,
@@ -145,7 +145,7 @@ export function PassageQuestionsDrill({
   if (phase === "read") {
     return (
       <section aria-label="Passage" className="w-full">
-        <article className="rounded-xl border border-border bg-card p-4 sm:p-6">
+        <article className="rounded-panel border border-border bg-card p-4 sm:p-6">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h2 className="text-lg font-semibold">{item.title}</h2>
             <span className="text-xs text-muted-foreground">{meta}</span>
@@ -170,7 +170,7 @@ export function PassageQuestionsDrill({
   if (phase === "questions" && question) {
     return (
       <section aria-label="Comprehension" className="w-full">
-        <article aria-labelledby="passage-question" className="rounded-xl border border-border bg-card p-4 sm:p-6">
+        <article aria-labelledby="passage-question" className="rounded-panel border border-border bg-card p-4 sm:p-6">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <p
               id="passage-question"
@@ -198,7 +198,7 @@ export function PassageQuestionsDrill({
                     OPTION,
                     choice === null && "border-border bg-background hover:bg-secondary",
                     choice !== null && isAnswer
-                      ? "border-emerald-600/60 bg-emerald-50 text-emerald-950 dark:border-emerald-500/60 dark:bg-emerald-950/40 dark:text-emerald-100"
+                      ? "border-success/60 bg-success/10 text-success"
                       : null,
                     choice !== null && isChoice && !isAnswer
                       ? "border-destructive/60 bg-destructive/10"
@@ -219,7 +219,7 @@ export function PassageQuestionsDrill({
 
           <div aria-live="polite" aria-atomic="true" role="status">
             {choice !== null ? (
-              <div className="mt-3 rounded-lg border border-border bg-secondary/50 p-3 text-sm">
+              <div className="mt-3 rounded-chip border border-border bg-secondary/50 p-3 text-sm">
                 <p lang="zh-Hans">{question.because}</p>
                 {question.note ? <p className="mt-1 text-xs">{question.note}</p> : null}
               </div>
@@ -240,7 +240,7 @@ export function PassageQuestionsDrill({
 
   return (
     <section aria-label="Result" className="w-full">
-      <article aria-labelledby="passage-result" className="rounded-xl border border-border bg-card p-4 sm:p-6">
+      <article aria-labelledby="passage-result" className="rounded-panel border border-border bg-card p-4 sm:p-6">
         <h2 id="passage-result" ref={resultRef} tabIndex={-1} className="text-lg font-semibold outline-none">
           {verdict === "pass"
             ? "Bar met"
@@ -262,7 +262,7 @@ export function PassageQuestionsDrill({
           </p>
           <ul className="mt-3 grid gap-2 text-sm">
             {item.questions.map((entry, position) => (
-              <li key={entry.prompt} className="rounded-lg border border-border p-2">
+              <li key={entry.prompt} className="rounded-chip border border-border p-2">
                 <p className="font-medium">{entry.prompt}</p>
                 <p className="text-xs text-muted-foreground">
                   {entry.options[entry.answer]}

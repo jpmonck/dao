@@ -26,9 +26,9 @@ export interface IdiomDrillProps {
 }
 
 const OPTION =
-  "rounded-md border px-2 py-1 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background disabled:cursor-default";
+  "rounded-chip border px-2 py-1 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background disabled:cursor-default";
 const PRIMARY =
-  "inline-flex items-center justify-center rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:opacity-50";
+  "inline-flex items-center justify-center rounded-chip bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:opacity-50";
 
 export function IdiomDrill({ questions }: IdiomDrillProps) {
   const [answers, setAnswers] = useState<Record<string, number>>({});
@@ -79,7 +79,7 @@ export function IdiomDrill({ questions }: IdiomDrillProps) {
 
   return (
     <section aria-label="Chengyu bank" className="w-full">
-      <article className="rounded-xl border border-border bg-card p-4 sm:p-6">
+      <article className="rounded-panel border border-border bg-card p-4 sm:p-6">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="text-lg font-semibold">Fifty idioms, fifty sentences</h2>
           <span className="text-xs text-muted-foreground">
@@ -106,9 +106,9 @@ export function IdiomDrill({ questions }: IdiomDrillProps) {
             <li
               key={question.id}
               className={cn(
-                "rounded-xl border bg-card p-3 sm:p-4",
+                "rounded-panel border bg-card p-3 sm:p-4",
                 locked && right
-                  ? "border-emerald-600/50 bg-emerald-50/40 dark:bg-emerald-950/20"
+                  ? "border-success/50 bg-success/40"
                   : locked
                     ? "border-destructive/40"
                     : "border-border",
@@ -130,7 +130,7 @@ export function IdiomDrill({ questions }: IdiomDrillProps) {
                       OPTION,
                       !locked && "border-border bg-background hover:bg-secondary",
                       locked && optionIndex === question.answerIndex
-                        ? "border-emerald-600/60 bg-emerald-100/60 font-medium dark:bg-emerald-900/40"
+                        ? "border-success/60 bg-success/60 font-medium"
                         : null,
                       locked && optionIndex === chosen && optionIndex !== question.answerIndex
                         ? "border-destructive/60 bg-destructive/10"
@@ -180,7 +180,7 @@ export function IdiomDrill({ questions }: IdiomDrillProps) {
       </div>
 
       {submitted ? (
-        <article aria-labelledby="idiom-result" className="mt-4 rounded-xl border border-border bg-card p-4 sm:p-6">
+        <article aria-labelledby="idiom-result" className="mt-4 rounded-panel border border-border bg-card p-4 sm:p-6">
           <h2 id="idiom-result" ref={resultRef} tabIndex={-1} className="text-lg font-semibold outline-none">
             {verdict === "fail" ? "Below chance — the idioms are not there yet" : "Not judged"}
           </h2>

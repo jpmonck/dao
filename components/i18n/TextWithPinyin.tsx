@@ -76,7 +76,7 @@ export function TextWithPinyin({ children, className = '' }: TextWithPinyinProps
           return (
             <span key={index} className="inline-block relative group">
               <span className="block">{segment.char}</span>
-              <span className="absolute -top-4 left-1/2 transform -translate-x-1/2 text-[10px] text-blue-600 dark:text-blue-400 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
+              <span className="absolute -top-4 left-1/2 transform -translate-x-1/2 text-[10px] text-brand opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
                 {segment.pinyin}
               </span>
             </span>
@@ -109,7 +109,7 @@ export function TextWithPinyinUnderneath({ children, className = '' }: TextWithP
         if (segment.isChinese && segment.pinyin) {
           return (
             <span key={index} className="inline-flex flex-col items-center leading-none relative">
-              <span className="text-[9px] text-blue-600 dark:text-blue-400 leading-none mb-0.5 font-normal">
+              <span className="text-[9px] text-brand leading-none mb-0.5 font-normal">
                 {segment.pinyin}
               </span>
               <span className="text-base leading-none">{segment.char}</span>

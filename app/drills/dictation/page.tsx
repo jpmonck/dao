@@ -91,8 +91,8 @@ export default async function DictationPage({
                     aria-current={active ? 'page' : undefined}
                     className={
                       active
-                        ? 'inline-flex rounded-md border border-primary bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground'
-                        : 'inline-flex rounded-md border border-border bg-card px-3 py-1.5 text-sm font-medium text-muted-foreground hover:bg-secondary hover:text-foreground'
+                        ? 'inline-flex rounded-chip border border-primary bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground'
+                        : 'inline-flex rounded-chip border border-border bg-card px-3 py-1.5 text-sm font-medium text-muted-foreground hover:bg-secondary hover:text-foreground'
                     }
                   >
                     {BAND_LABELS[entry]}
@@ -127,13 +127,13 @@ export default async function DictationPage({
           <nav aria-label="Related" className="mt-3 flex flex-wrap gap-2">
             <Link
               href={`/drills/listening?band=${band}`}
-              className="rounded-md border border-border px-3 py-1.5 text-sm hover:bg-muted"
+              className="rounded-chip border border-border px-3 py-1.5 text-sm hover:bg-muted"
             >
               Listening drill
             </Link>
             <Link
               href="/read"
-              className="rounded-md border border-border px-3 py-1.5 text-sm hover:bg-muted"
+              className="rounded-chip border border-border px-3 py-1.5 text-sm hover:bg-muted"
             >
               Read at your level
             </Link>

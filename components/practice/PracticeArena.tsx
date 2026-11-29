@@ -138,7 +138,7 @@ export function PracticeArena() {
     : 0;
 
   return (
-    <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-xl p-6 h-full flex flex-col">
+    <div className="bg-surface rounded-panel shadow-panel p-6 h-full flex flex-col">
       {/* Practice Mode Selector */}
       <div className="flex space-x-2 mb-6 overflow-x-auto pb-2 scrollbar-hide">
         {PRACTICE_MODES.map((mode) => (
@@ -146,12 +146,11 @@ export function PracticeArena() {
             key={mode.id}
             onClick={() => setCurrentMode(mode.id)}
             className={`
-              flex items-center space-x-2 px-4 py-2 rounded-lg font-medium whitespace-nowrap transition-all
-              ${currentMode === mode.id
-                ? 'bg-blue-500 text-white shadow-md'
-                : 'bg-gray-100 dark:bg-slate-700 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-slate-600'
-              }
-            `}
+ flex items-center space-x-2 px-4 py-2 rounded-chip font-medium whitespace-nowrap transition-colors
+ ${currentMode === mode.id
+ ? 'bg-brand text-brand-contrast shadow-panel'
+ : 'bg-surface text-text hover:bg-border'
+ }`}
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >
@@ -164,47 +163,47 @@ export function PracticeArena() {
       {/* Session Stats */}
       <div className="grid grid-cols-4 gap-4 mb-6">
         <motion.div
-          className="text-center p-3 bg-green-50 dark:bg-green-900/20 rounded-lg"
+          className="text-center p-3 bg-success/10 rounded-chip"
           initial={{ scale: 0.9 }}
           animate={{ scale: 1 }}
         >
-          <div className="text-2xl font-bold text-green-600 dark:text-green-400">
+          <div className="text-2xl font-bold text-success">
             {sessionStats.correct}
           </div>
-          <div className="text-sm text-green-800 dark:text-green-300">正确</div>
+          <div className="text-sm text-success">正确</div>
         </motion.div>
 
         <motion.div
-          className="text-center p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg"
+          className="text-center p-3 bg-brand/10 rounded-chip"
           initial={{ scale: 0.9 }}
           animate={{ scale: 1 }}
         >
-          <div className="text-2xl font-bold text-blue-600 dark:text-blue-400">
+          <div className="text-2xl font-bold text-brand">
             {sessionStats.total}
           </div>
-          <div className="text-sm text-blue-800 dark:text-blue-300">总数</div>
+          <div className="text-sm text-brand">总数</div>
         </motion.div>
 
         <motion.div
-          className="text-center p-3 bg-orange-50 dark:bg-orange-900/20 rounded-lg"
+          className="text-center p-3 bg-warning/10 rounded-chip"
           initial={{ scale: 0.9 }}
           animate={{ scale: 1 }}
         >
-          <div className="text-2xl font-bold text-orange-600 dark:text-orange-400">
+          <div className="text-2xl font-bold text-warning">
             {sessionStats.streak}
           </div>
-          <div className="text-sm text-orange-800 dark:text-orange-300">连胜</div>
+          <div className="text-sm text-warning">连胜</div>
         </motion.div>
 
         <motion.div
-          className="text-center p-3 bg-purple-50 dark:bg-purple-900/20 rounded-lg"
+          className="text-center p-3 bg-brand/10 rounded-chip"
           initial={{ scale: 0.9 }}
           animate={{ scale: 1 }}
         >
-          <div className="text-2xl font-bold text-purple-600 dark:text-purple-400">
+          <div className="text-2xl font-bold text-brand">
             {accuracy}%
           </div>
-          <div className="text-sm text-purple-800 dark:text-purple-300">准确率</div>
+          <div className="text-sm text-brand">准确率</div>
         </motion.div>
       </div>
 
@@ -217,19 +216,19 @@ export function PracticeArena() {
               radical={selectedRadical}
             />
           ) : (
-            <div className="flex items-center justify-center h-full text-gray-500 dark:text-gray-400">
+            <div className="flex items-center justify-center h-full text-text-muted">
               Practice mode not found: {currentMode}
             </div>
           )
         ) : (
-          <div className="flex flex-col items-center justify-center h-full text-gray-500 dark:text-gray-400 space-y-4">
+          <div className="flex flex-col items-center justify-center h-full text-text-muted space-y-4">
             <div className="text-4xl">🎯</div>
             <div className="text-lg font-medium">Select a radical to start practicing</div>
             <div className="text-sm">Choose a radical from the sidebar above</div>
             {currentMode === 'writing' && (
               <Link
                 href="/write"
-                className="rounded-lg bg-blue-500 px-4 py-2 text-sm font-medium text-white hover:bg-blue-600"
+                className="rounded-chip bg-brand px-4 py-2 text-sm font-medium text-brand-contrast hover:bg-brand/90"
               >
                 Or write the HSK handwriting list
               </Link>

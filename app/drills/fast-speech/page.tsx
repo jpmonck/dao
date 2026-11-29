@@ -29,7 +29,7 @@ export default async function FastSpeechPage({
             <li>
               <Link
                 href="/drills"
-                className="rounded-sm underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                className="rounded-chip underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >
                 Drills
               </Link>
@@ -53,12 +53,12 @@ export default async function FastSpeechPage({
           </p>
         </header>
 
-        <section aria-labelledby="bar-heading" className="mt-6 rounded-xl border border-border bg-card p-4">
+        <section aria-labelledby="bar-heading" className="mt-6 rounded-panel border border-border bg-card p-4">
           <h2 id="bar-heading" className="text-base font-semibold">
             Why counting syllables, and what it leaves out
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            <span className="font-medium text-foreground">sound.fast-speech</span> asks you to shadow a
+            <span className="font-medium text-foreground">sound.fast-speech</span> asks you to shadow-panel a
             thirty-second clip and match its syllable count within 10%. Nothing records your voice, so
             the shadowing half cannot be checked — the counting half can, and it is the half that
             fails first. If you cannot hear where the syllables are, shadowing is repetition of noise.
@@ -72,7 +72,7 @@ export default async function FastSpeechPage({
         </section>
 
         {missing.length > 0 ? (
-          <p className="mt-4 rounded-lg border border-destructive/40 bg-destructive/5 p-3 text-xs">
+          <p className="mt-4 rounded-chip border border-destructive/40 bg-destructive/5 p-3 text-xs">
             Dropped for missing segments or a short clip: {missing.join(", ")}. Run{" "}
             <code>pnpm audio:fast</code>.
           </p>
@@ -85,7 +85,7 @@ export default async function FastSpeechPage({
           {chosen ? (
             <SyllableCountDrill item={chosen} />
           ) : (
-            <p className="rounded-xl border border-dashed border-border p-6 text-sm text-muted-foreground">
+            <p className="rounded-panel border border-dashed border-border p-6 text-sm text-muted-foreground">
               No clip has audio yet.
             </p>
           )}

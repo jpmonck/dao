@@ -45,7 +45,7 @@ export default async function GrammarPointPage({ params }: PageProps) {
             <li>
               <Link
                 href="/grammar"
-                className="rounded-sm underline-offset-4 hover:underline hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                className="rounded-chip underline-offset-4 hover:underline hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >
                 Grammar
               </Link>
@@ -54,7 +54,7 @@ export default async function GrammarPointPage({ params }: PageProps) {
             <li>
               <Link
                 href={`/grammar?band=${band}`}
-                className="rounded-sm underline-offset-4 hover:underline hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                className="rounded-chip underline-offset-4 hover:underline hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >
                 {BAND_LABELS[band]}
               </Link>
@@ -89,7 +89,7 @@ export default async function GrammarPointPage({ params }: PageProps) {
         </header>
 
         {point.pattern ? (
-          <section aria-labelledby="pattern-heading" className="mt-6 rounded-xl border border-border bg-card p-5">
+          <section aria-labelledby="pattern-heading" className="mt-6 rounded-panel border border-border bg-card p-5">
             <h2 id="pattern-heading" className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
               Pattern
             </h2>
@@ -100,7 +100,7 @@ export default async function GrammarPointPage({ params }: PageProps) {
         ) : null}
 
         {point.explanation ? (
-          <section aria-labelledby="explanation-heading" className="mt-4 rounded-xl border border-border p-5">
+          <section aria-labelledby="explanation-heading" className="mt-4 rounded-panel border border-border p-5">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <h2 id="explanation-heading" className="text-base font-semibold">
                 What it does
@@ -127,7 +127,7 @@ export default async function GrammarPointPage({ params }: PageProps) {
           </p>
           <ol className="mt-3 space-y-3">
             {point.examples.map((example, i) => (
-              <li key={`${point.id}-${i}`} className="rounded-xl border border-border bg-card p-4">
+              <li key={`${point.id}-${i}`} className="rounded-panel border border-border bg-card p-4">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <p lang="zh-CN" className="text-lg leading-relaxed">
                     {example.zh}
@@ -147,7 +147,7 @@ export default async function GrammarPointPage({ params }: PageProps) {
         </section>
 
         {units.length > 0 ? (
-          <section aria-labelledby="units-heading" className="mt-8 rounded-xl border border-border p-5">
+          <section aria-labelledby="units-heading" className="mt-8 rounded-panel border border-border p-5">
             <h2 id="units-heading" className="text-base font-semibold">
               Taught in
             </h2>
@@ -166,7 +166,7 @@ export default async function GrammarPointPage({ params }: PageProps) {
           </section>
         ) : null}
 
-        <section aria-labelledby="practice-heading" className="mt-8 rounded-xl border border-primary/40 bg-primary/5 p-5">
+        <section aria-labelledby="practice-heading" className="mt-8 rounded-panel border border-primary/40 bg-primary/5 p-5">
           <h2 id="practice-heading" className="text-base font-semibold">
             Practice this pattern
           </h2>
@@ -177,13 +177,13 @@ export default async function GrammarPointPage({ params }: PageProps) {
           <div className="mt-3 flex flex-wrap gap-2">
             <Link
               href={`/drills/grammar?band=${band}`}
-              className="rounded-lg bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground"
+              className="rounded-chip bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground"
             >
               Open the grammar drill
             </Link>
             <Link
               href={`/hsk/${band === 7 ? "7-9" : band}`}
-              className="rounded-lg border border-border px-3 py-1.5 text-sm font-medium"
+              className="rounded-chip border border-border px-3 py-1.5 text-sm font-medium"
             >
               All {BAND_LABELS[band]} units
             </Link>

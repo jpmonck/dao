@@ -64,7 +64,7 @@ export default async function ReadTextPage({
             <Link
               key={option}
               href={`/read/${id}?band=${option}`}
-              className={`rounded-md border px-2 py-0.5 text-xs font-medium tabular-nums ${
+              className={`rounded-chip border px-2 py-0.5 text-xs font-medium tabular-nums ${
                 option === band
                   ? 'border-primary bg-primary text-primary-foreground'
                   : 'border-border hover:bg-muted'

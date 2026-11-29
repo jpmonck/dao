@@ -34,72 +34,67 @@ export function TodayPanel({
 
   // The client can upgrade the band from a placement result, so it needs the
   // first unfinished unit for every band, not only this render's band.
-  const nextUnitByBand: Record<number, TodayPlanUnit | null> = {};
-  for (const band of [1, 2, 3, 4, 5, 6, 7]) {
-    const unit = summaries.find(
-      (candidate) => candidate.band === band && !done.has(candidate.id),
-    );
-    nextUnitByBand[band] = unit
-      ? {
-          id: unit.id,
-          title: unit.title,
-          targetMinutes: unit.targetMinutes,
-          band: unit.band as HskBand,
-        }
-      : null;
-  }
-
-  const totalUnits = summaries.length;
-  const completedCount = summaries.filter((unit) => done.has(unit.id)).length;
-
-  return (
-    <section aria-labelledby="today-heading" className="space-y-4">
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 id="today-heading" className="text-lg font-semibold">
-          Today
-        </h2>
-        <p className="text-xs text-gray-500 dark:text-gray-400">
-          {dueCount === null ? "Review queue not connected" : `${dueCount} due`} ·{" "}
-          {completedCount} of {totalUnits} units finished
-        </p>
-      </div>
-
-      <TodayPlan
-        dueCount={dueCount ?? 0}
-        minutesAvailable={minutesAvailable}
-        completedUnitCount={completedCount}
-        defaultBand={startBand}
-        nextUnitByBand={nextUnitByBand}
-      />
-
-      {dueCount === null ? (
-        <p className="text-xs text-gray-500 dark:text-gray-400">
-          The review queue is running in this browser, so nothing is lost.
-          Signing in only moves it across devices.
-        </p>
-      ) : null}
-
-      <nav aria-label="Practice shortcuts" className="flex flex-wrap gap-2 pt-1">
-        <Link
-          href="/pronounce"
-          className="rounded-lg border px-3 py-1.5 text-sm font-medium transition-colors hover:bg-gray-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:border-slate-700 dark:hover:bg-slate-800"
-        >
-          Practise tones
-        </Link>
-        <Link
-          href="/drills"
-          className="rounded-lg border px-3 py-1.5 text-sm font-medium transition-colors hover:bg-gray-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:border-slate-700 dark:hover:bg-slate-800"
-        >
-          Drills
-        </Link>
-        <LevelChip />
-        <Link
-          href="/tutors"
-          className="rounded-lg border px-3 py-1.5 text-sm font-medium transition-colors hover:bg-gray-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:border-slate-700 dark:hover:bg-slate-800"
-        >
-          Book a tutor
-        </Link>
-      </nav>
-    </section>
-  );
+ const nextUnitByBand: Record<number, TodayPlanUnit | null> = {};
+ for (const band of [1, 2, 3, 4, 5, 6, 7]) {
+ const unit = summaries.find(
+ (candidate) => candidate.band === band && !done.has(candidate.id),
+ );
+ nextUnitByBand[band] = unit
+ ? {
+ id: unit.id,
+ title: unit.title,
+ targetMinutes: unit.targetMinutes,
+ band: unit.band as HskBand,
+ }
+ : null;
+ }
+ const totalUnits = summaries.length;
+ const completedCount = summaries.filter((unit) => done.has(unit.id)).length;
+ return (
+ <section aria-labelledby="today-heading" className="space-y-4">
+ <div className="flex flex-wrap items-baseline justify-between gap-2">
+ <h2 id="today-heading" className="text-lg font-semibold">
+ Today
+ </h2>
+ <p className="text-xs text-text-muted">
+ {dueCount === null ? "Review queue not connected" : `${dueCount} due`} ·{" "}
+ {completedCount} of {totalUnits} units finished
+ </p>
+ </div>
+ <TodayPlan
+ dueCount={dueCount ?? 0}
+ minutesAvailable={minutesAvailable}
+ completedUnitCount={completedCount}
+ defaultBand={startBand}
+ nextUnitByBand={nextUnitByBand}
+ />
+ {dueCount === null ? (
+ <p className="text-xs text-text-muted">
+ The review queue is running in this browser, so nothing is lost.
+ Signing in only moves it across devices.
+ </p>
+ ) : null}
+ <nav aria-label="Practice shortcuts" className="flex flex-wrap gap-2 pt-1">
+ <Link
+ href="/pronounce"
+ className="rounded-chip border px-3 py-1.5 text-sm font-medium transition-colors hover:bg-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+ >
+ Practise tones
+ </Link>
+ <Link
+ href="/drills"
+ className="rounded-chip border px-3 py-1.5 text-sm font-medium transition-colors hover:bg-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+ >
+ Drills
+ </Link>
+ <LevelChip />
+ <Link
+ href="/tutors"
+ className="rounded-chip border px-3 py-1.5 text-sm font-medium transition-colors hover:bg-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+ >
+ Book a tutor
+ </Link>
+ </nav>
+ </section>
+ );
 }

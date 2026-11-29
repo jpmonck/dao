@@ -47,7 +47,7 @@ export function CharacterDisplay({
   const [showMeaning, setShowMeaning] = useState(false);
 
   return (
-    <div className="flex flex-col items-center space-y-4 p-6 bg-gradient-to-br from-blue-50 to-cyan-50 rounded-2xl border border-blue-100">
+    <div className="flex flex-col items-center space-y-4 p-6 bg-brand/20 rounded-panel border border-brand/30">
       {/* Character */}
       <motion.div
         initial={{ opacity: 0, scale: 0.8 }}
@@ -57,7 +57,7 @@ export function CharacterDisplay({
       >
         <div
           className={cn(
-            "font-chinese font-bold text-gray-900 select-none cursor-pointer",
+            "font-chinese font-bold text-text select-none cursor-pointer",
             sizeClasses[size]
           )}
           onClick={() => {
@@ -77,7 +77,7 @@ export function CharacterDisplay({
               exit={{ opacity: 0, y: -10 }}
               className="absolute -top-8 left-1/2 transform -translate-x-1/2"
             >
-              <div className="bg-blue-600 text-white px-3 py-1 rounded-lg text-sm font-medium shadow-lg">
+              <div className="bg-brand text-brand-contrast px-3 py-1 rounded-chip text-sm font-medium shadow-panel">
                 {pinyin}
               </div>
             </motion.div>
@@ -141,14 +141,14 @@ export function CharacterDisplay({
             exit={{ opacity: 0 }}
             className="text-center"
           >
-            <div className="text-gray-700 font-medium">{meaning}</div>
+            <div className="text-text font-medium">{meaning}</div>
           </motion.div>
         )}
       </AnimatePresence>
 
       {/* Component breakdown */}
       {showComponents && decomposition && (
-        <div className="flex items-center justify-center space-x-4 text-sm text-gray-600">
+        <div className="flex items-center justify-center space-x-4 text-sm text-text-muted">
           {decomposition.radical && (
             <div className="flex items-center space-x-1">
               <span className="font-semibold">部首:</span>

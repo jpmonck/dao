@@ -83,7 +83,7 @@ export function AtlasStanding() {
   );
 
   return (
-    <section aria-labelledby="atlas-heading" className="mt-6 rounded-xl border border-border p-5">
+    <section aria-labelledby="atlas-heading" className="mt-6 rounded-panel border border-border p-5">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 id="atlas-heading" className="text-base font-semibold">
           Curriculum position
@@ -150,13 +150,13 @@ export function AtlasStanding() {
           </p>
           <ul className="mt-1.5 space-y-2">
             {latest.map((record) => (
-              <li key={`${record.milestoneId}-${record.at}`} className="border-l-2 border-border pl-2">
+              <li key={`${record.milestoneId}-${record.at}`} className="border-l border-border pl-2">
                 <p className="flex flex-wrap items-baseline gap-x-2 text-sm">
                   <span className="font-medium">{record.title}</span>
                   <span
                     className={
                       record.status === "passed"
-                        ? "text-xs font-medium text-emerald-700 dark:text-emerald-400"
+                        ? "text-xs font-medium text-success"
                         : "text-xs font-medium text-destructive"
                     }
                   >

@@ -46,7 +46,7 @@ export default function PlanPage() {
           <div className="flex flex-wrap gap-2 pt-2">
             <Link
               href="/today"
-              className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90"
+              className="rounded-chip bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90"
             >
               Start today&apos;s session
             </Link>
@@ -76,7 +76,7 @@ export default function PlanPage() {
             domain that is furthest behind. Tell it something failed and it
             answers with the cause instead of more of the same.
           </p>
-          <div className="mt-4 rounded-xl border border-border bg-card p-4">
+          <div className="mt-4 rounded-panel border border-border bg-card p-4">
             <AtlasDay />
           </div>
         </section>
@@ -92,7 +92,7 @@ export default function PlanPage() {
             day is available here — it composes four sittings with real breaks,
             because one eight-hour block does not work.
           </p>
-          <div className="mt-4 rounded-xl border border-border bg-card p-4">
+          <div className="mt-4 rounded-panel border border-border bg-card p-4">
             <ShapeDay
               nextUnit={
                 nextUnitByBand[1]
@@ -103,7 +103,7 @@ export default function PlanPage() {
           </div>
         </section>
 
-        <section className="mt-8 rounded-xl border border-dashed border-border p-4 text-sm text-muted-foreground">
+        <section className="mt-8 rounded-panel border border-dashed border-border p-4 text-sm text-muted-foreground">
           <p>
             Review is FSRS-scheduled in this browser, so due cards appear here
             once you have started a queue.{" "}
@@ -120,19 +120,19 @@ export default function PlanPage() {
         </section>
 
         <nav aria-label="Related pages" className="mt-6 flex flex-wrap gap-2 text-sm">
-          <Link href="/hsk" className="rounded-lg border border-border px-3 py-1.5 font-medium hover:bg-secondary">
+          <Link href="/hsk" className="rounded-chip border border-border px-3 py-1.5 font-medium hover:bg-secondary">
             Browse the spine
           </Link>
-          <Link href="/drills" className="rounded-lg border border-border px-3 py-1.5 font-medium hover:bg-secondary">
+          <Link href="/drills" className="rounded-chip border border-border px-3 py-1.5 font-medium hover:bg-secondary">
             All drills
           </Link>
-          <Link href="/exam" className="rounded-lg border border-border px-3 py-1.5 font-medium hover:bg-secondary">
+          <Link href="/exam" className="rounded-chip border border-border px-3 py-1.5 font-medium hover:bg-secondary">
             Sit a practice paper
           </Link>
-          <Link href="/progress" className="rounded-lg border border-border px-3 py-1.5 font-medium hover:bg-secondary">
+          <Link href="/progress" className="rounded-chip border border-border px-3 py-1.5 font-medium hover:bg-secondary">
             Your evidence
           </Link>
-          <Link href="/roadmap" className="rounded-lg border border-border px-3 py-1.5 font-medium hover:bg-secondary">
+          <Link href="/roadmap" className="rounded-chip border border-border px-3 py-1.5 font-medium hover:bg-secondary">
             The ninety-day arc
           </Link>
         </nav>

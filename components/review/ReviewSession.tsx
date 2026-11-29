@@ -145,7 +145,7 @@ export function ReviewSession({ initialQueue }: ReviewSessionProps) {
         </CardHeader>
         <CardContent className="space-y-5">
           <dl className="grid grid-cols-2 gap-3">
-            <div className="rounded-md border border-border p-3">
+            <div className="rounded-chip border border-border p-3">
               <dt className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                 Cards reviewed
               </dt>
@@ -153,7 +153,7 @@ export function ReviewSession({ initialQueue }: ReviewSessionProps) {
                 {reviewed}
               </dd>
             </div>
-            <div className="rounded-md border border-border p-3">
+            <div className="rounded-chip border border-border p-3">
               <dt className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                 Time
               </dt>
@@ -161,7 +161,7 @@ export function ReviewSession({ initialQueue }: ReviewSessionProps) {
                 {formatDuration(durationMs)}
               </dd>
             </div>
-            <div className="rounded-md border border-border p-3">
+            <div className="rounded-chip border border-border p-3">
               <dt className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                 Recall rate
               </dt>
@@ -169,7 +169,7 @@ export function ReviewSession({ initialQueue }: ReviewSessionProps) {
                 {recallRate}%
               </dd>
             </div>
-            <div className="rounded-md border border-border p-3">
+            <div className="rounded-chip border border-border p-3">
               <dt className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                 Not recalled
               </dt>
@@ -183,7 +183,7 @@ export function ReviewSession({ initialQueue }: ReviewSessionProps) {
             <h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
               Answers by rating
             </h3>
-            <ul className="mt-2 divide-y divide-border rounded-md border border-border">
+            <ul className="mt-2 divide-y divide-border rounded-chip border border-border">
               {RATING_ORDER.map((rating) => {
                 const count = counts[rating];
                 const share =
@@ -240,7 +240,7 @@ export function ReviewSession({ initialQueue }: ReviewSessionProps) {
           className="h-1.5 w-full overflow-hidden rounded-full bg-secondary"
         >
           <div
-            className="h-full bg-primary transition-[width] duration-300"
+            className="h-full bg-primary transition-[width]"
             style={{ width: `${(answers.length / total) * 100}%` }}
           />
         </div>
@@ -249,7 +249,7 @@ export function ReviewSession({ initialQueue }: ReviewSessionProps) {
       {error ? (
         <div
           role="alert"
-          className="rounded-md border border-destructive/40 bg-destructive/5 px-3 py-2 text-sm text-destructive"
+          className="rounded-chip border border-destructive/40 bg-destructive/5 px-3 py-2 text-sm text-destructive"
         >
           {error}
         </div>

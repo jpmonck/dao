@@ -30,7 +30,7 @@ export function WordChip({
   return (
     <span
       className={cn(
-        "flex h-full flex-col gap-0.5 rounded-md border border-border bg-secondary/60 px-2.5 py-2",
+        "flex h-full flex-col gap-0.5 rounded-chip border border-border bg-secondary/60 px-2.5 py-2",
         className,
       )}
     >

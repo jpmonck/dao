@@ -250,18 +250,18 @@ export function ConversationInterface({ userId, userLevel }: ConversationInterfa
   return (
     <>
       {/* Navigation */}
-      <nav className="border-b bg-white">
+      <nav className="border-b bg-surface">
         <div className="container mx-auto flex h-16 items-center justify-between px-4">
           <Link
             href="/dashboard"
-            className="flex items-center gap-2 text-slate-600 hover:text-slate-900"
+            className="flex items-center gap-2 text-text-muted hover:text-text"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to Dashboard
           </Link>
           <div className="flex items-center gap-2">
-            <div className="text-2xl font-bold text-slate-900">道</div>
-            <div className="text-sm text-slate-600">Voice Practice</div>
+            <div className="text-2xl font-bold text-text">道</div>
+            <div className="text-sm text-text-muted">Voice Practice</div>
           </div>
         </div>
       </nav>
@@ -275,7 +275,7 @@ export function ConversationInterface({ userId, userLevel }: ConversationInterfa
           <CardContent>
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
               <div className="flex-1">
-                <label className="mb-2 block text-sm font-medium text-slate-700">
+                <label className="mb-2 block text-sm font-medium text-text">
                   Speaking Style
                 </label>
                 <Select value={speakingStyle} onValueChange={setSpeakingStyle}>
@@ -292,10 +292,10 @@ export function ConversationInterface({ userId, userLevel }: ConversationInterfa
                 </Select>
               </div>
               <div className="flex-1">
-                <label className="mb-2 block text-sm font-medium text-slate-700">
+                <label className="mb-2 block text-sm font-medium text-text">
                   Your Level
                 </label>
-                <div className="flex h-10 items-center rounded-md border border-slate-200 bg-slate-50 px-3 text-sm capitalize text-slate-600">
+                <div className="flex h-10 items-center rounded-chip border border-border bg-background px-3 text-sm capitalize text-text-muted">
                   {userLevel}
                 </div>
               </div>
@@ -318,10 +318,10 @@ export function ConversationInterface({ userId, userLevel }: ConversationInterfa
                   }`}
                 >
                   <div
-                    className={`max-w-[80%] rounded-lg p-4 ${
+                    className={`max-w-[80%] rounded-chip p-4 ${
                       message.role === "user"
-                        ? "bg-blue-600 text-white"
-                        : "bg-slate-100 text-slate-900"
+                        ? "bg-brand text-brand-contrast"
+                        : "bg-surface text-text"
                     }`}
                   >
                     <div className="mb-1 font-medium">{message.content}</div>
@@ -338,7 +338,7 @@ export function ConversationInterface({ userId, userLevel }: ConversationInterfa
                             const audio = new Audio(message.audioUrl);
                             audio.play().catch(console.error);
                           }}
-                          className="ml-2 rounded-full p-1.5 hover:bg-slate-200 dark:hover:bg-slate-700"
+                          className="ml-2 rounded-full p-1.5 hover:bg-border"
                           title="Play audio"
                         >
                           <Volume2 className="h-4 w-4" />
@@ -350,11 +350,11 @@ export function ConversationInterface({ userId, userLevel }: ConversationInterfa
               ))}
               {interimTranscript && (
                 <div className="flex justify-end">
-                  <div className="max-w-[80%] rounded-lg border-2 border-blue-400 bg-blue-50 p-4">
-                    <div className="mb-1 font-medium text-blue-900">
+                  <div className="max-w-[80%] rounded-chip border border-brand/40 bg-brand/10 p-4">
+                    <div className="mb-1 font-medium text-brand">
                       {interimTranscript}
                     </div>
-                    <div className="text-xs text-blue-600">Speaking...</div>
+                    <div className="text-xs text-brand">Speaking...</div>
                   </div>
                 </div>
               )}
@@ -368,8 +368,8 @@ export function ConversationInterface({ userId, userLevel }: ConversationInterfa
           <CardContent className="pt-6">
             <div className="flex flex-col items-center gap-4">
               {isRecording && (
-                <div className="flex items-center gap-2 text-sm text-red-600">
-                  <div className="h-3 w-3 animate-pulse rounded-full bg-red-600" />
+                <div className="flex items-center gap-2 text-sm text-danger">
+                  <div className="h-3 w-3 rounded-full bg-danger" />
                   Listening...
                 </div>
               )}
@@ -380,7 +380,7 @@ export function ConversationInterface({ userId, userLevel }: ConversationInterfa
                 onClick={isRecording ? stopRecording : startRecording}
                 disabled={isProcessing}
                 className={`h-20 w-20 rounded-full ${
-                  isRecording ? "bg-red-600 hover:bg-red-700" : ""
+                  isRecording ? "bg-danger hover:bg-danger/90" : ""
                 }`}
               >
                 {isRecording ? (
@@ -390,7 +390,7 @@ export function ConversationInterface({ userId, userLevel }: ConversationInterfa
                 )}
               </Button>
 
-              <p className="text-center text-sm text-slate-600">
+              <p className="text-center text-sm text-text-muted">
                 {isRecording
                   ? "Speak in Mandarin... Click to stop"
                   : isProcessing
@@ -399,7 +399,7 @@ export function ConversationInterface({ userId, userLevel }: ConversationInterfa
               </p>
 
               {isProcessing && (
-                <Loader2 className="h-6 w-6 animate-spin text-blue-600" />
+                <Loader2 className="h-6 w-6 animate-spin text-brand" />
               )}
 
               {/* Action Buttons */}
@@ -421,12 +421,12 @@ export function ConversationInterface({ userId, userLevel }: ConversationInterfa
         </Card>
 
         {/* Info Card */}
-        <Card className="mt-6 border-blue-200 bg-blue-50">
+        <Card className="mt-6 border-brand/30 bg-brand/10">
           <CardContent className="pt-6">
-            <h3 className="mb-2 font-semibold text-blue-900">
+            <h3 className="mb-2 font-semibold text-brand">
               Tips for Better Practice
             </h3>
-            <ul className="space-y-1 text-sm text-blue-800">
+            <ul className="space-y-1 text-sm text-brand">
               <li>• Speak clearly and at a natural pace</li>
               <li>• Focus on tone accuracy - it's crucial in Mandarin</li>
               <li>• Try to mimic the AI's pronunciation patterns</li>

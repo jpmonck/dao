@@ -27,8 +27,8 @@ export function UnitCompleteButton({ unitId }: { unitId: string }) {
       }}
       className={
         complete
-          ? "rounded-lg border border-emerald-600/40 bg-emerald-500/10 px-3 py-1.5 text-sm font-medium text-emerald-700 dark:text-emerald-400"
-          : "rounded-lg border border-border px-3 py-1.5 text-sm font-medium hover:bg-secondary"
+          ? "rounded-chip border border-success/40 bg-success/10 px-3 py-1.5 text-sm font-medium text-success"
+          : "rounded-chip border border-border px-3 py-1.5 text-sm font-medium hover:bg-secondary"
       }
     >
       {complete ? "Unit complete ✓" : "Mark unit complete"}

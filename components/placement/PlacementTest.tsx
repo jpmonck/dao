@@ -234,7 +234,7 @@ export function PlacementTest({ test, band, count = test.maxItems }: PlacementTe
         </header>
 
         <dl className="grid gap-3 sm:grid-cols-3">
-          <div className="rounded-lg border border-border bg-card p-4">
+          <div className="rounded-chip border border-border bg-card p-4">
             <dt className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
               Confidence
             </dt>
@@ -245,7 +245,7 @@ export function PlacementTest({ test, band, count = test.maxItems }: PlacementTe
               {result.confidenceReason}
             </p>
           </div>
-          <div className="rounded-lg border border-border bg-card p-4">
+          <div className="rounded-chip border border-border bg-card p-4">
             <dt className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
               Estimated known words
             </dt>
@@ -256,7 +256,7 @@ export function PlacementTest({ test, band, count = test.maxItems }: PlacementTe
               Chance-corrected, so a guess is not counted as vocabulary.
             </p>
           </div>
-          <div className="rounded-lg border border-border bg-card p-4">
+          <div className="rounded-chip border border-border bg-card p-4">
             <dt className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
               Answered
             </dt>
@@ -315,7 +315,7 @@ export function PlacementTest({ test, band, count = test.maxItems }: PlacementTe
                           {/* Keeps the badge off the band's text run, for
                               screen readers and copy-paste. */}
                           <span className="sr-only"> — </span>
-                          <span className="ml-2 rounded-sm border border-border px-1.5 py-0.5 align-middle text-[11px] font-normal uppercase tracking-wide text-muted-foreground">
+                          <span className="ml-2 rounded-chip border border-border px-1.5 py-0.5 align-middle text-[11px] font-normal uppercase tracking-wide text-muted-foreground">
                             your estimate
                           </span>
                         </>
@@ -331,7 +331,7 @@ export function PlacementTest({ test, band, count = test.maxItems }: PlacementTe
                         </span>
                         <span
                           aria-hidden="true"
-                          className="h-2 flex-1 overflow-hidden rounded-full bg-secondary dark:bg-slate-800"
+                          className="h-2 flex-1 overflow-hidden rounded-full bg-secondary"
                         >
                           <span
                             className={cn(
@@ -352,7 +352,7 @@ export function PlacementTest({ test, band, count = test.maxItems }: PlacementTe
 
         <section
           aria-labelledby="placement-limits-heading"
-          className="rounded-lg border border-border bg-card p-4"
+          className="rounded-chip border border-border bg-card p-4"
         >
           <h3 id="placement-limits-heading" className="text-sm font-semibold">
             What this cannot measure
@@ -371,13 +371,13 @@ export function PlacementTest({ test, band, count = test.maxItems }: PlacementTe
             type="button"
             onClick={() => void restart()}
             disabled={loading}
-            className="inline-flex rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            className="inline-flex rounded-chip bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
             {loading ? "Loading a new test..." : "Take it again with new items"}
           </button>
           <Link
             href={`/hsk/${result.estimatedBand === 7 ? "7-9" : result.estimatedBand}`}
-            className="inline-flex rounded-md border border-border bg-background px-4 py-2 text-sm font-medium hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            className="inline-flex rounded-chip border border-border bg-background px-4 py-2 text-sm font-medium hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
             Browse {bandLabel(result.estimatedBand)}
           </Link>
@@ -432,17 +432,17 @@ export function PlacementTest({ test, band, count = test.maxItems }: PlacementTe
         aria-valuemin={0}
         aria-valuemax={total}
         aria-valuenow={itemIndex}
-        className="h-1 w-full overflow-hidden rounded-full bg-secondary dark:bg-slate-800"
+        className="h-1 w-full overflow-hidden rounded-full bg-secondary"
       >
         <div
-          className="h-full rounded-full bg-primary transition-[width] duration-200"
+          className="h-full rounded-full bg-primary transition-[width]"
           style={{ width: `${progress}%` }}
         />
       </div>
 
       <section
         aria-label="Prompt"
-        className="rounded-lg border border-border bg-card p-5 text-center"
+        className="rounded-chip border border-border bg-card p-5 text-center"
       >
         <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
           {bandLabel(current.band)}
@@ -478,7 +478,7 @@ export function PlacementTest({ test, band, count = test.maxItems }: PlacementTe
               aria-pressed={selected}
               aria-label={`Option ${index + 1}: ${option.gloss}`}
               className={cn(
-                "flex min-h-[3.5rem] w-full items-start gap-3 rounded-lg border px-4 py-3 text-left text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+                "flex min-h-[3.5rem] w-full items-start gap-3 rounded-chip border px-4 py-3 text-left text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
                 selected
                   ? "border-primary bg-primary/10"
                   : "border-border bg-background hover:border-primary/60 hover:bg-secondary",
@@ -501,14 +501,14 @@ export function PlacementTest({ test, band, count = test.maxItems }: PlacementTe
           type="button"
           onClick={() => advance(true)}
           disabled={!selectedId}
-          className="inline-flex rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          className="inline-flex rounded-chip bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
           {itemIndex >= total - 1 ? "Finish and see estimate" : "Next item"}
         </button>
         <button
           type="button"
           onClick={() => advance(false)}
-          className="inline-flex rounded-md border border-border bg-background px-4 py-2 text-sm font-medium hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          className="inline-flex rounded-chip border border-border bg-background px-4 py-2 text-sm font-medium hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
           I don&apos;t know
         </button>

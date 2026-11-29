@@ -22,9 +22,9 @@ export interface ListeningDrillProps {
 }
 
 const BUTTON =
-  "inline-flex items-center justify-center rounded-md border border-border bg-background px-3 py-2 text-sm font-medium transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:opacity-50";
+  "inline-flex items-center justify-center rounded-chip border border-border bg-background px-3 py-2 text-sm font-medium transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:opacity-50";
 const PRIMARY =
-  "inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:opacity-60";
+  "inline-flex items-center justify-center rounded-chip bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:opacity-60";
 
 const KIND_LABEL: Record<ListeningKind, string> = {
   audio: "Hear it, choose the meaning",
@@ -315,7 +315,7 @@ export function ListeningDrill({
             aria-pressed={mode === value}
             disabled={loading}
             className={cn(
-              "rounded-md border px-2.5 py-1 text-xs font-medium transition-colors disabled:opacity-60",
+              "rounded-chip border px-2.5 py-1 text-xs font-medium transition-colors disabled:opacity-60",
               mode === value
                 ? "border-primary bg-primary text-primary-foreground"
                 : "border-border hover:bg-secondary",
@@ -331,7 +331,7 @@ export function ListeningDrill({
 
   if (currentItems.length === 0) {
     return (
-      <div className="rounded-lg border border-border bg-card p-5">
+      <div className="rounded-chip border border-border bg-card p-5">
         <p className="text-sm">No listening items are available for this band yet.</p>
         <p className="mt-1 text-sm text-muted-foreground">
           A listening set needs at least three authored dialogue lines in the band.
@@ -347,7 +347,7 @@ export function ListeningDrill({
         <div aria-live="polite" className="sr-only">
           {announcement}
         </div>
-        <section className="rounded-lg border border-border bg-card p-5">
+        <section className="rounded-chip border border-border bg-card p-5">
           <h2 className="text-xl font-semibold">Set complete</h2>
           <p className="mt-1 text-sm text-muted-foreground">
             {correctCount} of {results.length} correct ({overall}%). {KIND_LABEL[mode]}.
@@ -382,7 +382,7 @@ export function ListeningDrill({
       </div>
 
       {voiceState === "missing" && mode === "audio" && !recordedCount ? (
-        <p role="status" className="text-xs text-amber-700 dark:text-amber-400">
+        <p role="status" className="text-xs text-warning">
           No Mandarin voice is installed. Install one to hear the line, or switch to
           meaning → Chinese, which needs no audio.
         </p>
@@ -394,7 +394,7 @@ export function ListeningDrill({
           your browser.
         </p>
       ) : (
-        <p role="status" className="text-xs text-amber-700 dark:text-amber-400">
+        <p role="status" className="text-xs text-warning">
           The recorded dialogue audio is not present in this build, so lines are read
           by browser speech synthesis instead. That is a fallback, and it is logged
           as one.
@@ -412,7 +412,7 @@ export function ListeningDrill({
       </div>
 
       <div
-        className="h-1 w-full overflow-hidden rounded-full bg-secondary dark:bg-slate-800"
+        className="h-1 w-full overflow-hidden rounded-full bg-secondary"
         role="progressbar"
         aria-label="Set progress"
         aria-valuemin={0}
@@ -420,12 +420,12 @@ export function ListeningDrill({
         aria-valuenow={itemIndex}
       >
         <div
-          className="h-full rounded-full bg-primary transition-[width] duration-200"
+          className="h-full rounded-full bg-primary transition-[width]"
           style={{ width: `${percent(itemIndex, total)}%` }}
         />
       </div>
 
-      <section aria-label="Prompt" className="rounded-lg border border-border bg-card p-5 text-center">
+      <section aria-label="Prompt" className="rounded-chip border border-border bg-card p-5 text-center">
         <p className="text-xs font-semibold uppercase tracking-wide text-primary">
           {KIND_LABEL[mode]}
         </p>
@@ -450,7 +450,7 @@ export function ListeningDrill({
                     }}
                     aria-pressed={rate === value}
                     className={cn(
-                      "rounded-md border px-2 py-1 text-xs font-medium tabular-nums transition-colors",
+                      "rounded-chip border px-2 py-1 text-xs font-medium tabular-nums transition-colors",
                       rate === value
                         ? "border-primary bg-primary text-primary-foreground"
                         : "border-border hover:bg-secondary",
@@ -483,9 +483,9 @@ export function ListeningDrill({
                 aria-pressed={chosenIndex === index}
                 lang={current.kind === "meaning" ? "zh-CN" : undefined}
                 className={cn(
-                  "flex-1 rounded-lg border px-3 py-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+                  "flex-1 rounded-chip border px-3 py-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
                   !answered && "border-border bg-background hover:border-primary/60 hover:bg-secondary",
-                  answered && isAnswer && "border-emerald-600 bg-emerald-500/10",
+                  answered && isAnswer && "border-success bg-success/10",
                   isWrongChoice && "border-destructive bg-destructive/10",
                   answered && !isAnswer && !isWrongChoice && "border-border bg-background opacity-60",
                 )}
@@ -500,7 +500,7 @@ export function ListeningDrill({
                   type="button"
                   onClick={() => sayViaSynth(option)}
                   aria-label={`Play option ${index + 1}`}
-                  className="inline-flex w-11 shrink-0 items-center justify-center rounded-lg border border-border bg-background text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                  className="inline-flex w-11 shrink-0 items-center justify-center rounded-chip border border-border bg-background text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                 >
                   <Volume2 className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -513,11 +513,11 @@ export function ListeningDrill({
       {answered ? (
         <section
           className={cn(
-            "rounded-lg border p-4",
-            isCorrect ? "border-emerald-600 bg-emerald-500/10" : "border-destructive bg-destructive/10",
+            "rounded-chip border p-4",
+            isCorrect ? "border-success bg-success/10" : "border-destructive bg-destructive/10",
           )}
         >
-          <p className={cn("font-medium", isCorrect ? "text-emerald-800 dark:text-emerald-300" : "text-destructive")}>
+          <p className={cn("font-medium", isCorrect ? "text-success" : "text-destructive")}>
             {isCorrect ? "Correct" : "Not quite"}
           </p>
           <p className="mt-1 text-sm">

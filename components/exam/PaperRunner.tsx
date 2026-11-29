@@ -23,9 +23,9 @@ import { gradeDictation } from '@/lib/drills/dictation-grade';
 type Phase = 'intro' | 'running' | 'reviewing' | 'done';
 
 const PRIMARY =
-  'inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90 disabled:opacity-50';
+  'inline-flex items-center justify-center rounded-chip bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90 disabled:opacity-50';
 const SECONDARY =
-  'inline-flex items-center justify-center rounded-md border border-border bg-card px-4 py-2 text-sm font-medium hover:bg-secondary';
+  'inline-flex items-center justify-center rounded-chip border border-border bg-card px-4 py-2 text-sm font-medium hover:bg-secondary';
 
 function formatClock(seconds: number): string {
   const safe = Math.max(0, Math.floor(seconds));
@@ -143,7 +143,7 @@ export function PaperRunner({ paper }: { paper: Paper }) {
 
   if (phase === 'intro') {
     return (
-      <div className="rounded-xl border border-border bg-card p-5">
+      <div className="rounded-panel border border-border bg-card p-5">
         <h2 className="text-lg font-semibold">{paper.label} practice paper</h2>
         <p className="mt-1 text-sm text-muted-foreground">
           {paper.sections.reduce((total, entry) => total + entry.items.length, 0)} items across{' '}
@@ -151,7 +151,7 @@ export function PaperRunner({ paper }: { paper: Paper }) {
         </p>
         <dl className="mt-4 grid gap-2 sm:grid-cols-3">
           {paper.sections.map((entry) => (
-            <div key={entry.kind} className="rounded-md border border-border px-3 py-2">
+            <div key={entry.kind} className="rounded-chip border border-border px-3 py-2">
               <dt className="text-sm font-medium">{entry.label}</dt>
               <dd className="text-xs text-muted-foreground">
                 {entry.items.length} items · {formatClock(entry.seconds)}
@@ -160,7 +160,7 @@ export function PaperRunner({ paper }: { paper: Paper }) {
           ))}
         </dl>
         {voiceState === 'missing' && (
-          <p className="mt-4 rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200">
+          <p className="mt-4 rounded-chip border border-warning/40 bg-warning/10 px-3 py-2 text-xs leading-relaxed text-warning">
             No Mandarin voice is installed, so the listening section will be silent. Add a Chinese
             voice in your system settings before starting, or the paper cannot measure listening.
           </p>
@@ -180,15 +180,15 @@ export function PaperRunner({ paper }: { paper: Paper }) {
   if (phase === 'running' && section && item) {
     const answer = answers[item.id];
     return (
-      <div className="rounded-xl border border-border bg-card">
+      <div className="rounded-panel border border-border bg-card">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-4 py-3">
           <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
             {section.label} · item {itemIndex + 1} of {section.items.length}
           </p>
           <p
             className={`text-sm tabular-nums ${
-              remaining <= 20 ? 'font-semibold text-rose-600 dark:text-rose-400' : 'text-muted-foreground'
-            }`}
+ remaining <= 20 ? 'font-semibold text-danger' : 'text-muted-foreground'
+ }`}
             aria-live="off"
           >
             {formatClock(remaining)} left
@@ -201,7 +201,7 @@ export function PaperRunner({ paper }: { paper: Paper }) {
           {item.kind === 'choice' ? (
             <>
               {item.audio && (
-                <div className="rounded-lg border border-border bg-background p-4">
+                <div className="rounded-chip border border-border bg-background p-4">
                   <p className="text-sm font-medium">Audio</p>
                   <p className="mt-1 text-xs text-muted-foreground">
                     Played once. {voiceState === 'missing' ? 'No voice installed.' : ''}
@@ -221,7 +221,7 @@ export function PaperRunner({ paper }: { paper: Paper }) {
                       type="button"
                       onClick={() => setAnswers((previous) => ({ ...previous, [item.id]: String(index) }))}
                       aria-pressed={answer === String(index)}
-                      className={`w-full rounded-md border px-3 py-2 text-left text-sm ${
+                      className={`w-full rounded-chip border px-3 py-2 text-left text-sm ${
                         answer === String(index)
                           ? 'border-primary bg-primary/10 font-medium'
                           : 'border-border hover:bg-secondary'
@@ -236,7 +236,7 @@ export function PaperRunner({ paper }: { paper: Paper }) {
             </>
           ) : (
             <>
-              <div className="rounded-lg border border-border bg-background p-4">
+              <div className="rounded-chip border border-border bg-background p-4">
                 <button type="button" onClick={() => speak(item.hanzi)} className={SECONDARY}>
                   Play the line
                 </button>
@@ -255,7 +255,7 @@ export function PaperRunner({ paper }: { paper: Paper }) {
                 lang="zh-CN"
                 autoComplete="off"
                 spellCheck={false}
-                className="w-full resize-none rounded-md border border-border bg-background px-3 py-2 text-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="w-full resize-none rounded-chip border border-border bg-background px-3 py-2 text-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               />
             </>
           )}
@@ -290,7 +290,7 @@ export function PaperRunner({ paper }: { paper: Paper }) {
 
   if (phase === 'reviewing') {
     return (
-      <div className="rounded-xl border border-border bg-card p-5">
+      <div className="rounded-panel border border-border bg-card p-5">
         <h2 className="text-lg font-semibold">Paper finished</h2>
         <p className="mt-1 text-sm text-muted-foreground">
           Nothing is scored until you ask, so a guess made in the last second costs what it should.
@@ -309,10 +309,10 @@ function Report({ paper, score }: { paper: Paper; score: PaperScore }) {
   return (
     <div className="space-y-5">
       <div
-        className={`rounded-xl border p-5 ${
+        className={`rounded-panel border p-5 ${
           score.passed
-            ? 'border-emerald-500/50 bg-emerald-500/5'
-            : 'border-rose-500/50 bg-rose-500/5'
+            ? 'border-success/50 bg-success/5'
+            : 'border-danger/50 bg-danger/5'
         }`}
       >
         <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
@@ -331,7 +331,7 @@ function Report({ paper, score }: { paper: Paper; score: PaperScore }) {
         </p>
       </div>
 
-      <div className="rounded-xl border border-border bg-card p-5">
+      <div className="rounded-panel border border-border bg-card p-5">
         <h3 className="text-sm font-semibold">By section</h3>
         <ul className="mt-3 space-y-3">
           {score.sections.map((section) => (
@@ -345,7 +345,7 @@ function Report({ paper, score }: { paper: Paper; score: PaperScore }) {
               <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-muted">
                 <div
                   className={`h-full ${
-                    section.share >= score.passShare ? 'bg-emerald-500' : 'bg-rose-500'
+                    section.share >= score.passShare ? 'bg-success' : 'bg-danger'
                   }`}
                   style={{ width: `${Math.round(section.share * 100)}%` }}
                 />
@@ -356,7 +356,7 @@ function Report({ paper, score }: { paper: Paper; score: PaperScore }) {
       </div>
 
       {score.weakest && (
-        <div className="rounded-xl border border-border bg-card p-5">
+        <div className="rounded-panel border border-border bg-card p-5">
           <h3 className="text-sm font-semibold">What to work on</h3>
           <p className="mt-1 text-sm">
             Weakest section: <span className="font-medium">{score.weakest.label}</span> at{' '}
@@ -374,7 +374,7 @@ function Report({ paper, score }: { paper: Paper; score: PaperScore }) {
         </div>
       )}
 
-      <div className="rounded-xl border border-border bg-card p-5">
+      <div className="rounded-panel border border-border bg-card p-5">
         <h3 className="text-sm font-semibold">Item review</h3>
         <ul className="mt-2 divide-y divide-border">
           {paper.sections.flatMap((section) =>
@@ -387,7 +387,7 @@ function Report({ paper, score }: { paper: Paper; score: PaperScore }) {
         </ul>
       </div>
 
-      <div className="rounded-xl border border-border bg-card p-5">
+      <div className="rounded-panel border border-border bg-card p-5">
         <h3 className="text-sm font-semibold">What this paper is not</h3>
         <ul className="mt-2 space-y-1 text-xs leading-relaxed text-muted-foreground">
           {paper.notes.map((note) => (

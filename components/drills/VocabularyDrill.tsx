@@ -35,7 +35,7 @@ const LEVEL_BAR: Record<VocabLevel, string> = {
 function VocabStanding({ estimate, level }: { estimate: VocabEstimate | null; level: VocabLevel }) {
   if (!estimate) {
     return (
-      <p className="rounded-lg border border-border bg-card p-3 text-xs text-muted-foreground">
+      <p className="rounded-chip border border-border bg-card p-3 text-xs text-muted-foreground">
         Reading your local practice log…
       </p>
     );
@@ -62,7 +62,7 @@ function VocabStanding({ estimate, level }: { estimate: VocabEstimate | null; le
       : `${Math.min(estimate.items, VOCAB_MIN_ITEMS)} of ${VOCAB_MIN_ITEMS} words answered at the ${level.toLocaleString("en")} level`;
 
   return (
-    <div className="rounded-lg border border-border bg-card p-3">
+    <div className="rounded-chip border border-border bg-card p-3">
       <p className="text-sm font-medium">{headline}</p>
       {estimate.judged ? (
         <>
@@ -166,7 +166,7 @@ export function VocabularyDrill({
 
   if (!current) {
     return (
-      <p className="rounded-lg border border-border bg-card p-4 text-sm text-muted-foreground">
+      <p className="rounded-chip border border-border bg-card p-4 text-sm text-muted-foreground">
         No words are available at this level yet.
       </p>
     );
@@ -180,7 +180,7 @@ export function VocabularyDrill({
     <div className="space-y-4">
       <VocabStanding estimate={estimate} level={level} />
 
-      <div className="rounded-xl border border-border bg-card">
+      <div className="rounded-panel border border-border bg-card">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-4 py-3">
           <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
             First {level.toLocaleString("en")} words · {index + 1} of {items.length}
@@ -221,9 +221,9 @@ export function VocabularyDrill({
                       ? "border-primary bg-primary/10"
                       : "border-border hover:bg-secondary"
                     : isAnswer
-                      ? "border-emerald-500/60 bg-emerald-500/10"
+                      ? "border-success/60 bg-success/10"
                       : isPicked
-                        ? "border-rose-500/60 bg-rose-500/10"
+                        ? "border-danger/60 bg-danger/10"
                         : "border-border opacity-60";
                 return (
                   <button
@@ -231,7 +231,7 @@ export function VocabularyDrill({
                     type="button"
                     disabled={result !== null}
                     onClick={() => setPicked(optionIndex)}
-                    className={`rounded-md border px-3 py-2 text-left text-sm ${style}`}
+                    className={`rounded-chip border px-3 py-2 text-left text-sm ${style}`}
                   >
                     {option}
                   </button>

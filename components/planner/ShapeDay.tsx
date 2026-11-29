@@ -12,10 +12,10 @@ import {
 import { dueLocalReviewCards, readLocalReviewCards } from "@/lib/review/local";
 
 const KIND_STYLES: Record<string, string> = {
-  review: "border-sky-500/40 bg-sky-500/10 text-sky-700 dark:text-sky-300",
-  lesson: "border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
-  input: "border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-300",
-  output: "border-fuchsia-500/40 bg-fuchsia-500/10 text-fuchsia-700 dark:text-fuchsia-300",
+  review: "border-brand/40 bg-brand/10 text-brand",
+  lesson: "border-success/40 bg-success/10 text-success",
+  input: "border-warning/40 bg-warning/10 text-warning",
+  output: "border-brand bg-brand text-brand-contrast",
   break: "border-border bg-muted text-muted-foreground",
 };
 
@@ -94,7 +94,7 @@ export function ShapeDay({
         {day.blocks.map((block) => (
           <li
             key={block.id}
-            className={`flex flex-wrap items-baseline gap-x-2 gap-y-1 rounded-md border px-3 py-2 ${KIND_STYLES[block.kind]}`}
+            className={`flex flex-wrap items-baseline gap-x-2 gap-y-1 rounded-chip border px-3 py-2 ${KIND_STYLES[block.kind]}`}
           >
             <span className="text-[10px] font-semibold uppercase tracking-wide">
               {KIND_LABEL[block.kind]}
@@ -119,7 +119,7 @@ export function ShapeDay({
       </ol>
 
       {day.caution ? (
-        <p className="mt-3 rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-sm leading-relaxed text-amber-800 dark:text-amber-300">
+        <p className="mt-3 rounded-chip border border-warning/40 bg-warning/10 px-3 py-2 text-sm leading-relaxed text-warning">
           {day.caution}
         </p>
       ) : null}

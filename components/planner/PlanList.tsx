@@ -23,11 +23,11 @@ const KIND_LABEL: Record<PlanBlock["kind"], string> = {
 export function PlanList({ plan }: { plan: SessionPlan }) {
   if (plan.blocks.length === 0) {
     return (
-      <div className="rounded-xl border border-dashed p-6 text-center">
-        <p className="text-sm text-gray-600 dark:text-gray-400">{plan.summary}</p>
+      <div className="rounded-panel border border-dashed p-6 text-center">
+        <p className="text-sm text-text-muted">{plan.summary}</p>
         <Link
           href="/hsk"
-          className="mt-3 inline-flex items-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+          className="mt-3 inline-flex items-center rounded-chip bg-brand px-4 py-2 text-sm font-medium text-brand-contrast transition-colors hover:bg-brand/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
         >
           Choose a band
         </Link>
@@ -37,10 +37,10 @@ export function PlanList({ plan }: { plan: SessionPlan }) {
 
   return (
     <div className="space-y-3">
-      <p className="text-sm text-gray-600 dark:text-gray-400">{plan.summary}</p>
+      <p className="text-sm text-text-muted">{plan.summary}</p>
 
       {plan.warning ? (
-        <p className="rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:border-amber-900/60 dark:bg-amber-950/40 dark:text-amber-200">
+        <p className="rounded-chip border border-warning/40 bg-warning/10 px-3 py-2 text-sm text-warning">
           {plan.warning}
         </p>
       ) : null}
@@ -50,33 +50,33 @@ export function PlanList({ plan }: { plan: SessionPlan }) {
           <li key={block.id}>
             <div
               className={cn(
-                "flex flex-col gap-1 rounded-xl border bg-white p-4 sm:flex-row sm:items-center sm:justify-between dark:border-slate-800 dark:bg-slate-900",
-                block.required && "border-l-4 border-l-blue-600",
+                "flex flex-col gap-1 rounded-panel border bg-surface p-4 sm:flex-row sm:items-center sm:justify-between",
+                block.required && "border-l border-l-brand",
               )}
             >
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-gray-100 text-xs font-semibold text-gray-700 dark:bg-slate-800 dark:text-gray-200">
+                  <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-surface text-xs font-semibold text-text">
                     {index + 1}
                   </span>
-                  <span className="text-xs font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400">
+                  <span className="text-xs font-medium uppercase tracking-wide text-text-muted">
                     {KIND_LABEL[block.kind]}
                   </span>
-                  <span className="text-xs text-gray-400 dark:text-gray-500">{block.minutes} min</span>
+                  <span className="text-xs text-text-muted">{block.minutes} min</span>
                   {block.required ? (
-                    <span className="rounded bg-blue-50 px-1.5 py-0.5 text-[11px] font-medium text-blue-700 dark:bg-blue-950/60 dark:text-blue-300">
+                    <span className="rounded-chip bg-brand/10 px-1.5 py-0.5 text-[11px] font-medium text-brand">
                       Required
                     </span>
                   ) : null}
                 </div>
                 <p className="mt-1 text-base font-medium">{block.title}</p>
-                <p className="mt-0.5 text-sm text-gray-600 dark:text-gray-400">{block.reason}</p>
+                <p className="mt-0.5 text-sm text-text-muted">{block.reason}</p>
               </div>
 
               {block.href ? (
                 <Link
                   href={block.href}
-                  className="mt-2 inline-flex shrink-0 items-center gap-1 rounded-lg border px-3 py-1.5 text-sm font-medium transition-colors hover:bg-gray-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 sm:mt-0 dark:border-slate-700 dark:hover:bg-slate-800"
+                  className="mt-2 inline-flex shrink-0 items-center gap-1 rounded-chip border px-3 py-1.5 text-sm font-medium transition-colors hover:bg-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring sm:mt-0"
                 >
                   Open
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -88,7 +88,7 @@ export function PlanList({ plan }: { plan: SessionPlan }) {
         ))}
       </ol>
 
-      <p className="text-xs text-gray-500 dark:text-gray-400">
+      <p className="text-xs text-text-muted">
         {plan.totalMinutes} of {plan.budgetMinutes} minutes planned.
       </p>
     </div>

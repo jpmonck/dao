@@ -65,8 +65,8 @@ export default async function CharactersDrillPage({
 
   const tab = (active: boolean) =>
     active
-      ? "inline-flex rounded-md border border-primary bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground"
-      : "inline-flex rounded-md border border-border bg-card px-3 py-1.5 text-sm font-medium text-muted-foreground hover:bg-secondary hover:text-foreground";
+      ? "inline-flex rounded-chip border border-primary bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground"
+      : "inline-flex rounded-chip border border-border bg-card px-3 py-1.5 text-sm font-medium text-muted-foreground hover:bg-secondary hover:text-foreground";
 
   return (
     <div className="min-h-screen bg-background">
@@ -133,8 +133,8 @@ export default async function CharactersDrillPage({
                         aria-current={active ? "page" : undefined}
                         className={
                           active
-                            ? "inline-flex rounded-md border border-primary bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground"
-                            : "inline-flex rounded-md border border-border bg-card px-3 py-1.5 text-sm font-medium text-muted-foreground hover:bg-secondary hover:text-foreground"
+                            ? "inline-flex rounded-chip border border-primary bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground"
+                            : "inline-flex rounded-chip border border-border bg-card px-3 py-1.5 text-sm font-medium text-muted-foreground hover:bg-secondary hover:text-foreground"
                         }
                       >
                         {BAND_LABELS[entry]}
@@ -161,7 +161,7 @@ export default async function CharactersDrillPage({
                   seed={seed}
                 />
               ) : (
-                <p className="rounded-lg border border-border bg-card p-4 text-sm text-muted-foreground">
+                <p className="rounded-chip border border-border bg-card p-4 text-sm text-muted-foreground">
                   No characters are available for this band yet.
                 </p>
               )}
@@ -183,7 +183,7 @@ export default async function CharactersDrillPage({
               {decomposeItems.length > 0 ? (
                 <DecompositionDrill items={decomposeItems} seed={seed} />
               ) : (
-                <p className="rounded-lg border border-border bg-card p-4 text-sm text-muted-foreground">
+                <p className="rounded-chip border border-border bg-card p-4 text-sm text-muted-foreground">
                   The decomposition data is not available yet.
                 </p>
               )}
@@ -202,19 +202,19 @@ export default async function CharactersDrillPage({
           <nav aria-label="Related" className="mt-3 flex flex-wrap gap-2">
             <Link
               href={`/drills/dictation?band=${band}`}
-              className="rounded-md border border-border px-3 py-1.5 text-sm hover:bg-muted"
+              className="rounded-chip border border-border px-3 py-1.5 text-sm hover:bg-muted"
             >
               Dictation
             </Link>
             <Link
               href={`/drills/listening?band=${band}`}
-              className="rounded-md border border-border px-3 py-1.5 text-sm hover:bg-muted"
+              className="rounded-chip border border-border px-3 py-1.5 text-sm hover:bg-muted"
             >
               Listening drill
             </Link>
             <Link
               href="/characters"
-              className="rounded-md border border-border px-3 py-1.5 text-sm hover:bg-muted"
+              className="rounded-chip border border-border px-3 py-1.5 text-sm hover:bg-muted"
             >
               Browse every character
             </Link>

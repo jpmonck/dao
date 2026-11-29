@@ -33,7 +33,7 @@ export default function TutorsPage() {
           <nav aria-label="Breadcrumb">
             <Link
               href="/dashboard"
-              className="rounded-sm text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              className="rounded-chip text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
               Dashboard
             </Link>
@@ -56,7 +56,7 @@ export default function TutorsPage() {
 
         <section
           aria-labelledby="disclaimer-heading"
-          className="mt-6 rounded-xl border border-border bg-secondary/50 p-4 sm:p-5"
+          className="mt-6 rounded-panel border border-border bg-secondary/50 p-4 sm:p-5"
         >
           <h2 id="disclaimer-heading" className="text-sm font-semibold">
             About these tutors

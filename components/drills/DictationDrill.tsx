@@ -30,9 +30,9 @@ import {
 type Phase = 'listen' | 'graded';
 
 const PRIMARY =
-  'inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90 disabled:opacity-50';
+  'inline-flex items-center justify-center rounded-chip bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90 disabled:opacity-50';
 const SECONDARY =
-  'inline-flex items-center justify-center rounded-md border border-border bg-card px-4 py-2 text-sm font-medium hover:bg-secondary disabled:opacity-50';
+  'inline-flex items-center justify-center rounded-chip border border-border bg-card px-4 py-2 text-sm font-medium hover:bg-secondary disabled:opacity-50';
 
 export function DictationDrill({
   items,
@@ -146,14 +146,14 @@ export function DictationDrill({
 
   if (items.length === 0) {
     return (
-      <p className="rounded-lg border border-border bg-card p-4 text-sm text-muted-foreground">
+      <p className="rounded-chip border border-border bg-card p-4 text-sm text-muted-foreground">
         This band does not have lines long enough to dictate yet. Choose a higher band.
       </p>
     );
   }
 
   return (
-    <div className="rounded-xl border border-border bg-card">
+    <div className="rounded-panel border border-border bg-card">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-4 py-3">
         <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
           {label} · line {index + 1} of {items.length}
@@ -165,7 +165,7 @@ export function DictationDrill({
       </div>
 
       {voiceState === 'missing' && (
-        <p className="border-b border-border bg-amber-50 px-4 py-2 text-xs leading-relaxed text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">
+        <p className="border-b border-border bg-warning/10 px-4 py-2 text-xs leading-relaxed text-warning">
           No Mandarin voice is installed in this browser, so nothing will play. Dictation cannot
           work without audio — on macOS add a Chinese voice under System Settings → Accessibility →
           Spoken Content.
@@ -203,7 +203,7 @@ export function DictationDrill({
             readOnly={phase === 'graded'}
             rows={3}
             autoFocus
-            className="mt-1 w-full resize-none rounded-md border border-border bg-background px-3 py-2 text-lg leading-relaxed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="mt-1 w-full resize-none rounded-chip border border-border bg-background px-3 py-2 text-lg leading-relaxed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             placeholder="用中文写下来…"
             lang="zh-CN"
             autoComplete="off"
@@ -239,7 +239,7 @@ export function DictationDrill({
 
             <Alignment cells={result!.cells} />
 
-            <div className="rounded-lg border border-border bg-background p-3">
+            <div className="rounded-chip border border-border bg-background p-3">
               <p className="text-sm font-medium">
                 {result!.correct} of {result!.total} characters right
                 {result!.exact ? ' — the whole line' : ''}
@@ -256,7 +256,7 @@ export function DictationDrill({
                   </li>
                 )}
                 {result!.homophones.length > 0 && (
-                  <li className="text-amber-700 dark:text-amber-300">
+                  <li className="text-warning">
                     {result!.homophones.length} wrong character
                     {result!.homophones.length === 1 ? '' : 's'} with the right sound (
                     {result!.homophones.map((cell) => `${cell.typed} for ${cell.target}`).join(', ')}
@@ -318,15 +318,15 @@ function Alignment({ cells }: { cells: DictationCell[] }) {
         {cells.map((cell, index) => {
           const style =
             cell.status === 'correct'
-              ? 'border-emerald-500/50 bg-emerald-500/10 text-emerald-800 dark:text-emerald-200'
+              ? 'border-success/50 bg-success/10 text-success'
               : cell.status === 'missing'
-                ? 'border-dashed border-rose-500/60 bg-rose-500/5 text-rose-700 dark:text-rose-300'
+                ? 'border-dashed border-danger/60 bg-danger/5 text-danger'
                 : cell.homophone
-                  ? 'border-amber-500/60 bg-amber-500/10 text-amber-800 dark:text-amber-200'
-                  : 'border-rose-500/60 bg-rose-500/10 text-rose-800 dark:text-rose-200';
+                  ? 'border-warning/60 bg-warning/10 text-warning'
+                  : 'border-danger/60 bg-danger/10 text-danger';
           return (
             <div key={`${index}-${cell.target ?? cell.typed}`} className="text-center">
-              <div className={`min-w-9 rounded-md border px-2 py-1 text-xl ${style}`}>
+              <div className={`min-w-9 rounded-chip border px-2 py-1 text-xl ${style}`}>
                 {cell.status === 'missing' ? (cell.target ?? '·') : (cell.typed ?? '·')}
               </div>
               <div className="mt-0.5 text-[10px] leading-tight text-muted-foreground">

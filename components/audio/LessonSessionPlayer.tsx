@@ -128,17 +128,17 @@ export function LessonSessionPlayer({ script }: { script: LessonScript }) {
     <div className="space-y-2">
       <AudioLessonPlayer script={script} onEvent={handleEvent} />
       {state === "unavailable" && (
-        <p className="text-xs text-gray-500 dark:text-gray-400">
+        <p className="text-xs text-text-muted">
           Progress is not being saved in this environment. The lesson works without it.
         </p>
       )}
       {state === "signed-out" && (
-        <p className="text-xs text-gray-500 dark:text-gray-400">
+        <p className="text-xs text-text-muted">
           This lesson is free and complete without an account, and your place is
           remembered in this browser.{" "}
           <Link
             href="/auth/login"
-            className="font-medium text-blue-700 underline underline-offset-4 dark:text-blue-400"
+            className="font-medium text-brand underline underline-offset-4"
           >
             Sign in
           </Link>{" "}
@@ -146,7 +146,7 @@ export function LessonSessionPlayer({ script }: { script: LessonScript }) {
         </p>
       )}
       {state === "error" && (
-        <p className="text-xs text-amber-700 dark:text-amber-400">
+        <p className="text-xs text-warning">
           Could not save progress for the last few minutes. The lesson is unaffected.
         </p>
       )}

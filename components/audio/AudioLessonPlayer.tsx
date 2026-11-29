@@ -117,7 +117,7 @@ function CountdownRing({
           r={radius}
           fill="none"
           strokeWidth={3}
-          className="stroke-border dark:stroke-slate-700"
+          className="stroke-border"
         />
         <circle
           cx={size / 2}
@@ -129,7 +129,7 @@ function CountdownRing({
           strokeDasharray={circumference}
           strokeDashoffset={circumference - visible}
           transform={`rotate(-90 ${size / 2} ${size / 2})`}
-          className="stroke-primary transition-[stroke-dashoffset] duration-100 ease-linear"
+          className="stroke-primary transition-[stroke-dashoffset] ease-linear"
         />
       </svg>
       <span className="text-xs tabular-nums text-muted-foreground">
@@ -754,7 +754,7 @@ export function AudioLessonPlayer({
   }, []);
 
   return (
-    <div className="mx-auto w-full max-w-3xl space-y-4 px-4 py-6 text-foreground dark:text-slate-100">
+    <div className="mx-auto w-full max-w-3xl space-y-4 px-4 py-6 text-foreground">
       <header className="space-y-2">
         <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1">
           <div className="min-w-0">
@@ -769,7 +769,7 @@ export function AudioLessonPlayer({
         </div>
 
         {voiceNotice ? (
-          <p role="status" className="text-xs text-amber-700 dark:text-amber-400">
+          <p role="status" className="text-xs text-warning">
             No Mandarin voice installed - text-only mode
           </p>
         ) : null}
@@ -794,7 +794,7 @@ export function AudioLessonPlayer({
                     "shrink-0 rounded-full px-2.5 py-1 text-xs transition-colors",
                     isActive
                       ? "bg-primary text-primary-foreground"
-                      : "text-muted-foreground hover:bg-primary/10 hover:text-foreground dark:hover:text-slate-100",
+                      : "text-muted-foreground hover:bg-primary/10 hover:text-foreground",
                   )}
                 >
                   {section.label}
@@ -805,7 +805,7 @@ export function AudioLessonPlayer({
         ) : null}
 
         <div
-          className="h-1 w-full overflow-hidden rounded-full bg-secondary dark:bg-slate-800"
+          className="h-1 w-full overflow-hidden rounded-full bg-secondary"
           role="progressbar"
           aria-label="Lesson progress"
           aria-valuemin={0}
@@ -813,7 +813,7 @@ export function AudioLessonPlayer({
           aria-valuenow={Math.round(progress * 100)}
         >
           <div
-            className="h-full rounded-full bg-primary transition-[width] duration-150 ease-linear"
+            className="h-full rounded-full bg-primary transition-[width] ease-linear"
             style={{ width: `${progress * 100}%` }}
           />
         </div>
@@ -832,7 +832,7 @@ export function AudioLessonPlayer({
       {active && expect ? (
         <section
           aria-label="Your turn to respond"
-          className="rounded-lg border border-border bg-card p-4 dark:border-slate-800 dark:bg-slate-900"
+          className="rounded-chip border border-border bg-card p-4"
         >
           <div className="flex items-start gap-3 sm:gap-4">
             <div className="min-w-0 flex-1 space-y-3">
@@ -853,9 +853,9 @@ export function AudioLessonPlayer({
                         onClick={() => choose(choice)}
                         aria-label={`Choice ${index + 1}: ${choice.label}`}
                         className={cn(
-                          "h-auto min-h-11 justify-start gap-2 whitespace-normal rounded-md px-3 py-2 text-left text-sm shadow-none",
+                          "h-auto min-h-11 justify-start gap-2 whitespace-normal rounded-chip px-3 py-2 text-left text-sm shadow-none",
                           correctSelected &&
-                            "border-emerald-600 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300",
+                            "border-success bg-success/10 text-success",
                           wrongSelected &&
                             "border-destructive bg-destructive/10 text-destructive",
                         )}
@@ -881,7 +881,7 @@ export function AudioLessonPlayer({
                   className={cn(
                     "text-sm",
                     activeResult.correct
-                      ? "text-emerald-700 dark:text-emerald-400"
+                      ? "text-success"
                       : "text-destructive",
                   )}
                 >
@@ -892,7 +892,7 @@ export function AudioLessonPlayer({
               {activeResult && !activeResult.correct && expect.answer ? (
                 <p className="text-sm text-muted-foreground">
                   Answer:{" "}
-                  <span lang="zh-CN" className="text-foreground dark:text-slate-100">
+                  <span lang="zh-CN" className="text-foreground">
                     {expect.answer}
                   </span>
                   {expect.pinyin ? <span> ({expect.pinyin})</span> : null}
@@ -925,7 +925,7 @@ export function AudioLessonPlayer({
       <div className="space-y-2">
         <section
           aria-label="Playback controls"
-          className="space-y-3 rounded-lg border border-border bg-card p-3 dark:border-slate-800 dark:bg-slate-900 sm:p-4"
+          className="space-y-3 rounded-chip border border-border bg-card p-3 sm:p-4"
         >
           <div className="flex flex-wrap items-center gap-2">
             <Button
@@ -1008,7 +1008,7 @@ export function AudioLessonPlayer({
               aria-pressed={showPinyin}
               onClick={() => setShowPinyin((value) => !value)}
               className={cn(
-                "border border-border shadow-none dark:border-slate-700",
+                "border border-border shadow-none",
                 showPinyin && "bg-primary/10 text-primary",
               )}
             >
@@ -1023,7 +1023,7 @@ export function AudioLessonPlayer({
               aria-pressed={showEnglish}
               onClick={() => setShowEnglish((value) => !value)}
               className={cn(
-                "border border-border shadow-none dark:border-slate-700",
+                "border border-border shadow-none",
                 showEnglish && "bg-primary/10 text-primary",
               )}
             >
@@ -1038,21 +1038,21 @@ export function AudioLessonPlayer({
               aria-expanded={transcriptOpen}
               aria-controls={transcriptId}
               onClick={() => setTranscriptOpen((value) => !value)}
-              className="border border-border shadow-none dark:border-slate-700"
+              className="border border-border shadow-none"
             >
               <List aria-hidden="true" />
               Transcript
               <ChevronDown
                 aria-hidden="true"
                 className={cn(
-                  "transition-transform duration-200",
+                  "transition-transform",
                   transcriptOpen && "rotate-180",
                 )}
               />
             </Button>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3 dark:border-slate-800">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3">
             <p className="text-xs text-muted-foreground">
               Record yourself, then compare with the model.
             </p>
@@ -1074,7 +1074,7 @@ export function AudioLessonPlayer({
               transition={{ duration: 0.18, ease: "easeOut" }}
               className="overflow-hidden"
             >
-              <div className="max-h-80 overflow-y-auto rounded-lg border border-border dark:border-slate-800">
+              <div className="max-h-80 overflow-y-auto rounded-chip border border-border">
                 {transcriptGroups.length === 0 ? (
                   <p className="px-3 py-4 text-sm text-muted-foreground">
                     No transcript for this lesson.
@@ -1082,7 +1082,7 @@ export function AudioLessonPlayer({
                 ) : (
                   transcriptGroups.map((group) => (
                     <div key={group.id}>
-                      <p className="sticky top-0 z-10 bg-secondary px-3 py-1.5 text-[11px] font-medium text-muted-foreground dark:bg-slate-800">
+                      <p className="sticky top-0 z-10 bg-secondary px-3 py-1.5 text-[11px] font-medium text-muted-foreground">
                         {group.label}
                       </p>
                       <ul>
@@ -1105,7 +1105,7 @@ export function AudioLessonPlayer({
                                   "flex w-full items-start gap-3 px-3 py-2 text-left text-sm transition-colors",
                                   isActive
                                     ? "bg-primary/10 text-primary"
-                                    : "hover:bg-secondary/60 dark:hover:bg-slate-800",
+                                    : "hover:bg-secondary/60",
                                 )}
                               >
                                 <span className="w-10 shrink-0 pt-0.5 text-[11px] tabular-nums text-muted-foreground">
@@ -1122,7 +1122,7 @@ export function AudioLessonPlayer({
                                   ) : null}
                                 </span>
                                 {segment.expect?.choices?.length ? (
-                                  <span className="shrink-0 rounded border border-border px-1 text-[10px] text-muted-foreground dark:border-slate-700">
+                                  <span className="shrink-0 rounded-chip border border-border px-1 text-[10px] text-muted-foreground">
                                     choice
                                   </span>
                                 ) : null}

@@ -409,7 +409,7 @@ export function TonePairDrill({
           aria-pressed={mode === value}
           disabled={loading}
           className={cn(
-            "rounded-md border px-2.5 py-1 text-xs font-medium transition-colors disabled:opacity-60",
+            "rounded-chip border px-2.5 py-1 text-xs font-medium transition-colors disabled:opacity-60",
             mode === value
               ? "border-primary bg-primary text-primary-foreground"
               : "border-border hover:bg-secondary",
@@ -427,7 +427,7 @@ export function TonePairDrill({
         <div aria-live="polite" className="sr-only">
           {announcement}
         </div>
-        <div className="rounded-lg border border-border bg-card p-5">
+        <div className="rounded-chip border border-border bg-card p-5">
           <p className="text-sm text-foreground">
             No tone pairs are available for this band yet.
           </p>
@@ -441,7 +441,7 @@ export function TonePairDrill({
             {modeToggle}
             <a
               href="/drills/tone?band=1"
-              className="inline-flex rounded-md border border-border bg-background px-3 py-2 text-sm font-medium hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              className="inline-flex rounded-chip border border-border bg-background px-3 py-2 text-sm font-medium hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
               Try HSK 1
             </a>
@@ -465,7 +465,7 @@ export function TonePairDrill({
         </div>
         <section
           aria-labelledby="tone-summary-heading"
-          className="rounded-lg border border-border bg-card p-5"
+          className="rounded-chip border border-border bg-card p-5"
         >
           <h2 id="tone-summary-heading" className="text-xl font-semibold">
             Drill complete
@@ -494,7 +494,7 @@ export function TonePairDrill({
               type="button"
               onClick={drillAgain}
               disabled={loading}
-              className="inline-flex rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              className="inline-flex rounded-chip bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
               {loading ? "Loading new drill..." : "Drill again"}
             </button>
@@ -523,7 +523,7 @@ export function TonePairDrill({
       </div>
 
       {voiceState === "missing" ? (
-        <p role="status" className="text-xs text-amber-700 dark:text-amber-400">
+        <p role="status" className="text-xs text-warning">
           No Mandarin voice is installed. Install a Mandarin system voice to
           hear the prompt; this drill cannot play audio until then.
         </p>
@@ -540,7 +540,7 @@ export function TonePairDrill({
       </div>
 
       <div
-        className="h-1 w-full overflow-hidden rounded-full bg-secondary dark:bg-slate-800"
+        className="h-1 w-full overflow-hidden rounded-full bg-secondary"
         role="progressbar"
         aria-label="Drill progress"
         aria-valuemin={0}
@@ -548,14 +548,14 @@ export function TonePairDrill({
         aria-valuenow={trialIndex}
       >
         <div
-          className="h-full rounded-full bg-primary transition-[width] duration-200"
+          className="h-full rounded-full bg-primary transition-[width]"
           style={{ width: `${percent(trialIndex, total)}%` }}
         />
       </div>
 
       <section
         aria-label="Prompt"
-        className="rounded-lg border border-border bg-card p-5 text-center"
+        className="rounded-chip border border-border bg-card p-5 text-center"
       >
         <p className="text-sm text-muted-foreground">
           {isSequence
@@ -565,7 +565,7 @@ export function TonePairDrill({
         <button
           type="button"
           onClick={replay}
-          className="mt-3 inline-flex rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          className="mt-3 inline-flex rounded-chip bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
           Play prompt
         </button>
@@ -595,12 +595,12 @@ export function TonePairDrill({
                 option.tones,
               )}${answered ? `, ${option.pinyin}` : ""}`}
               className={cn(
-                "flex min-h-[6rem] flex-col items-center justify-center rounded-lg border px-2 py-3 text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+                "flex min-h-[6rem] flex-col items-center justify-center rounded-chip border px-2 py-3 text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
                 !answered &&
                   "border-border bg-background hover:border-primary/60 hover:bg-secondary",
                 answered &&
                   isCorrectOption &&
-                  "border-emerald-600 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300",
+                  "border-success bg-success/10 text-success",
                 isWrongChoice && "border-destructive bg-destructive/10 text-destructive",
                 answered &&
                   !isCorrectOption &&
@@ -628,9 +628,9 @@ export function TonePairDrill({
       {score ? (
         <section
           className={cn(
-            "rounded-lg border p-4",
+            "rounded-chip border p-4",
             score.correct
-              ? "border-emerald-600 bg-emerald-500/10"
+              ? "border-success bg-success/10"
               : "border-destructive bg-destructive/10",
           )}
         >
@@ -638,7 +638,7 @@ export function TonePairDrill({
             className={cn(
               "font-medium",
               score.correct
-                ? "text-emerald-800 dark:text-emerald-300"
+                ? "text-success"
                 : "text-destructive",
             )}
           >
@@ -722,14 +722,14 @@ export function TonePairDrill({
           type="button"
           onClick={advance}
           disabled={!answered}
-          className="inline-flex rounded-md border border-border bg-background px-3 py-2 text-sm font-medium hover:bg-secondary disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          className="inline-flex rounded-chip border border-border bg-background px-3 py-2 text-sm font-medium hover:bg-secondary disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
           {trialIndex >= total - 1 ? "See summary" : "Next trial"}
         </button>
         <button
           type="button"
           onClick={replay}
-          className="inline-flex rounded-md border border-border bg-background px-3 py-2 text-sm font-medium hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          className="inline-flex rounded-chip border border-border bg-background px-3 py-2 text-sm font-medium hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
           Replay audio
         </button>

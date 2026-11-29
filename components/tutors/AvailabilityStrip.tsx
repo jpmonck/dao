@@ -94,7 +94,7 @@ export function AvailabilityStrip({
                   <div
                     aria-hidden="true"
                     className={cn(
-                      'flex h-6 items-center justify-center rounded-sm border px-1',
+                      'flex h-6 items-center justify-center rounded-chip border px-1',
                       KIND_STYLE[slot.kind],
                     )}
                   >

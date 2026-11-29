@@ -145,7 +145,7 @@ export function UnifiedLearningInterface() {
       {/* Radical Navigation Sidebar */}
       <div className="lg:col-span-1">
         <div className="sticky top-6">
-          <h2 className="text-xl font-bold mb-4 text-gray-800 dark:text-gray-200">
+          <h2 className="text-xl font-bold mb-4 text-text">
             Radicals
           </h2>
           <div className="space-y-3 max-h-[calc(100vh-200px)] overflow-y-auto">
@@ -188,12 +188,12 @@ export function UnifiedLearningInterface() {
             userLevel={gameState.currentLevel}
           />
         ) : (
-          <div className="bg-white dark:bg-slate-800 rounded-xl p-12 shadow-lg text-center">
+          <div className="bg-surface rounded-panel p-12 shadow-panel text-center">
             <div className="text-6xl mb-4">🎯</div>
-            <h2 className="text-2xl font-bold mb-2 text-gray-800 dark:text-gray-200">
+            <h2 className="text-2xl font-bold mb-2 text-text">
               Select a Radical
             </h2>
-            <p className="text-gray-600 dark:text-gray-400">
+            <p className="text-text-muted">
               Choose a radical from the sidebar to start learning
             </p>
           </div>

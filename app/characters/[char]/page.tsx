@@ -99,9 +99,9 @@ export default async function CharacterPage({
 
   const toneClass =
     cue?.tone === "good"
-      ? "border-emerald-300 bg-emerald-50 text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950 dark:text-emerald-100"
+      ? "border-success/40 bg-success/10 text-success"
       : cue?.tone === "warn"
-        ? "border-amber-300 bg-amber-50 text-amber-900 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-100"
+        ? "border-warning/40 bg-warning/10 text-warning"
         : "border-border bg-card text-foreground";
 
   return (
@@ -113,7 +113,7 @@ export default async function CharacterPage({
             <li>
               <Link
                 href="/hsk"
-                className="rounded-sm underline-offset-4 hover:text-foreground hover:underline"
+                className="rounded-chip underline-offset-4 hover:text-foreground hover:underline"
               >
                 HSK spine
               </Link>
@@ -122,7 +122,7 @@ export default async function CharacterPage({
             <li>
               <Link
                 href="/characters"
-                className="rounded-sm underline-offset-4 hover:text-foreground hover:underline"
+                className="rounded-chip underline-offset-4 hover:text-foreground hover:underline"
               >
                 Characters
               </Link>
@@ -187,7 +187,7 @@ export default async function CharacterPage({
                 {graph.components.map((component) => (
                   <li
                     key={component.char}
-                    className="rounded-lg border border-border bg-card p-4"
+                    className="rounded-chip border border-border bg-card p-4"
                   >
                     <div className="flex items-baseline gap-3">
                       <Link
@@ -222,14 +222,14 @@ export default async function CharacterPage({
 
         <section
           aria-labelledby="sound-heading"
-          className="mt-10 rounded-lg border border-border bg-card p-5"
+          className="mt-10 rounded-chip border border-border bg-card p-5"
         >
           <h2 id="sound-heading" className="text-lg font-semibold">
             Can you guess the sound?
           </h2>
           {row.phonetic && cue ? (
             <>
-              <p className={`mt-3 rounded-md border p-3 text-sm ${toneClass}`}>
+              <p className={`mt-3 rounded-chip border p-3 text-sm ${toneClass}`}>
                 <span className="font-semibold">{cue.label}.</span> {cue.verdict}
               </p>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
@@ -250,7 +250,7 @@ export default async function CharacterPage({
               </p>
             </>
           ) : (
-            <p className="mt-3 rounded-md border border-border p-3 text-sm leading-relaxed">
+            <p className="mt-3 rounded-chip border border-border p-3 text-sm leading-relaxed">
               <span className="font-semibold">No usable sound clue.</span>{" "}
               {cue?.verdict ??
                 "Nothing in this character predicts how it sounds, so it has to be memorised as a whole."}
@@ -278,8 +278,8 @@ export default async function CharacterPage({
                     href={`/characters/${encodeURIComponent(member.hanzi)}`}
                     className={
                       member.hanzi === hanzi
-                        ? "flex flex-col items-center rounded-lg border border-primary bg-primary/10 px-3 py-2"
-                        : "flex flex-col items-center rounded-lg border border-border px-3 py-2 hover:border-primary/60 hover:bg-secondary"
+                        ? "flex flex-col items-center rounded-chip border border-primary bg-primary/10 px-3 py-2"
+                        : "flex flex-col items-center rounded-chip border border-border px-3 py-2 hover:border-primary/60 hover:bg-secondary"
                     }
                   >
                     <span lang="zh-CN" className="text-2xl font-semibold leading-none">
@@ -312,7 +312,7 @@ export default async function CharacterPage({
                 <li key={word.id}>
                   <Link
                     href={`/vocabulary/${word.id}`}
-                    className="flex items-baseline justify-between gap-3 rounded-lg border border-border bg-card px-3 py-2 hover:border-primary/60 hover:bg-secondary"
+                    className="flex items-baseline justify-between gap-3 rounded-chip border border-border bg-card px-3 py-2 hover:border-primary/60 hover:bg-secondary"
                   >
                     <span lang="zh-CN" className="text-lg font-medium">
                       {word.hanzi}
@@ -330,21 +330,21 @@ export default async function CharacterPage({
         <nav aria-label="Related" className="mt-10 flex flex-wrap gap-2 border-t border-border pt-6">
           <Link
             href="/characters"
-            className="rounded-md border border-border px-3 py-1.5 text-sm hover:bg-secondary"
+            className="rounded-chip border border-border px-3 py-1.5 text-sm hover:bg-secondary"
           >
             All characters
           </Link>
           {row.radical ? (
             <Link
               href={`/characters?radical=${encodeURIComponent(row.radical)}`}
-              className="rounded-md border border-border px-3 py-1.5 text-sm hover:bg-secondary"
+              className="rounded-chip border border-border px-3 py-1.5 text-sm hover:bg-secondary"
             >
               Radical {row.radical}
             </Link>
           ) : null}
           <Link
             href="/pronounce"
-            className="rounded-md border border-border px-3 py-1.5 text-sm hover:bg-secondary"
+            className="rounded-chip border border-border px-3 py-1.5 text-sm hover:bg-secondary"
           >
             Practise the tone
           </Link>

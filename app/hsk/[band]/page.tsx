@@ -83,7 +83,7 @@ export default async function HskBandPage({
             <li>
               <Link
                 href="/hsk"
-                className="rounded-sm underline-offset-4 hover:underline hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                className="rounded-chip underline-offset-4 hover:underline hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >
                 HSK spine
               </Link>
@@ -110,25 +110,25 @@ export default async function HskBandPage({
         </header>
 
         <dl className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-4">
-          <div className="rounded-lg border border-border bg-card p-3">
+          <div className="rounded-chip border border-border bg-card p-3">
             <dt className="text-xs text-muted-foreground">Words</dt>
             <dd className="mt-1 text-lg font-semibold tabular-nums">
               {numberFormat.format(bandStats.words)}
             </dd>
           </div>
-          <div className="rounded-lg border border-border bg-card p-3">
+          <div className="rounded-chip border border-border bg-card p-3">
             <dt className="text-xs text-muted-foreground">Characters</dt>
             <dd className="mt-1 text-lg font-semibold tabular-nums">
               {numberFormat.format(bandStats.characters)}
             </dd>
           </div>
-          <div className="rounded-lg border border-border bg-card p-3">
+          <div className="rounded-chip border border-border bg-card p-3">
             <dt className="text-xs text-muted-foreground">Grammar points</dt>
             <dd className="mt-1 text-lg font-semibold tabular-nums">
               {numberFormat.format(bandStats.grammar)}
             </dd>
           </div>
-          <div className="rounded-lg border border-border bg-card p-3">
+          <div className="rounded-chip border border-border bg-card p-3">
             <dt className="text-xs text-muted-foreground">Units</dt>
             <dd className="mt-1 text-lg font-semibold tabular-nums">
               {numberFormat.format(bandStats.units)}
@@ -171,7 +171,7 @@ export default async function HskBandPage({
           {previousBand ? (
             <Link
               href={`/hsk/${bandSlug(previousBand)}`}
-              className="inline-flex items-center gap-2 rounded-md border border-border bg-card px-3 py-2 text-sm font-medium transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              className="inline-flex items-center gap-2 rounded-chip border border-border bg-card px-3 py-2 text-sm font-medium transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
               <span aria-hidden="true">&larr;</span>
               <span>
@@ -185,7 +185,7 @@ export default async function HskBandPage({
           {nextBand ? (
             <Link
               href={`/hsk/${bandSlug(nextBand)}`}
-              className="inline-flex items-center gap-2 rounded-md border border-border bg-card px-3 py-2 text-sm font-medium transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              className="inline-flex items-center gap-2 rounded-chip border border-border bg-card px-3 py-2 text-sm font-medium transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
               <span>
                 Next band: HSK {nextBand === 7 ? "7-9" : nextBand}

@@ -327,7 +327,7 @@ export function DialogueReader({ dialogue }: { dialogue: DialogueData }) {
           type="button"
           onClick={toggle}
           disabled={!supported}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3.5 py-2 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-50"
+          className="inline-flex items-center gap-1.5 rounded-chip bg-primary px-3.5 py-2 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-50"
         >
           {playing ? (
             <Pause className="h-4 w-4" aria-hidden="true" />
@@ -347,7 +347,7 @@ export function DialogueReader({ dialogue }: { dialogue: DialogueData }) {
           aria-pressed={shadow}
           disabled={!supported}
           className={cn(
-            "rounded-md border px-2.5 py-1 text-xs font-medium transition-colors",
+            "rounded-chip border px-2.5 py-1 text-xs font-medium transition-colors",
             shadow ? "border-primary bg-primary text-primary-foreground" : "border-border hover:bg-accent",
           )}
         >
@@ -367,119 +367,110 @@ export function DialogueReader({ dialogue }: { dialogue: DialogueData }) {
               aria-pressed={role === value}
               disabled={!supported}
               className={cn(
-                "rounded-md border px-2.5 py-1 text-xs font-medium transition-colors disabled:opacity-50",
+                "rounded-chip border px-2.5 py-1 text-xs font-medium transition-colors disabled:opacity-50",
                 role === value
                   ? "border-primary bg-primary text-primary-foreground"
                   : "border-border hover:bg-accent",
               )}
             >
               {value === "none" ? "Both voices" : `I'm ${value}`}
-            </button>
-          ))}
-        </div>
-
-        <button
-          type="button"
-          onClick={() => {
-            stop();
-            setActiveIndex(0);
-          }}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-2 text-sm font-medium transition-colors hover:bg-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-        >
-          <RotateCcw className="h-4 w-4" aria-hidden="true" />
-          Reset
-        </button>
-
-        <div className="flex items-center gap-1.5" role="group" aria-label="Playback speed">
-          {[0.7, 0.9, 1.1].map((value) => (
-            <button
-              key={value}
-              type="button"
-              onClick={() => setSpeed(value)}
-              aria-pressed={speed === value}
-              className={cn(
-                "rounded-md border px-2 py-1 text-xs font-medium tabular-nums transition-colors",
-                speed === value
-                  ? "border-primary bg-primary text-primary-foreground"
-                  : "border-border hover:bg-accent",
-              )}
-            >
-              {value.toFixed(1)}×
-            </button>
-          ))}
-        </div>
-
-        {shadow ? (
-          <div className="flex items-center gap-1.5" role="group" aria-label="Repeat pause length">
-            <span className="text-xs text-muted-foreground">Pause</span>
-            {[1, 1.5, 2].map((value) => (
-              <button
-                key={value}
-                type="button"
-                onClick={() => setGap(value)}
-                aria-pressed={gap === value}
-                className={cn(
-                  "rounded-md border px-2 py-1 text-xs font-medium tabular-nums transition-colors",
-                  gap === value
-                    ? "border-primary bg-primary text-primary-foreground"
-                    : "border-border hover:bg-accent",
-                )}
-              >
-                {value}×
-              </button>
-            ))}
-          </div>
-        ) : null}
-
-        <button
-          type="button"
-          onClick={() => setShowPinyin((value) => !value)}
-          aria-pressed={showPinyin}
-          className={cn(
-            "rounded-md border px-2.5 py-1 text-xs font-medium transition-colors",
-            showPinyin ? "border-primary bg-primary text-primary-foreground" : "border-border hover:bg-accent",
-          )}
-        >
-          Pinyin
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setShowEnglish((value) => !value)}
-          aria-pressed={showEnglish}
-          className={cn(
-            "rounded-md border px-2.5 py-1 text-xs font-medium transition-colors",
-            showEnglish ? "border-primary bg-primary text-primary-foreground" : "border-border hover:bg-accent",
-          )}
-        >
-          English
-        </button>
-      </div>
-
-      {shadow ? (
-        <p className="rounded-lg border border-border bg-muted/40 px-3 py-2 text-sm text-muted-foreground">
-          Shadowing: listen, then say the line out loud into the pause. The text of the line you are
-          hearing stays hidden until the scene moves on, so your ears do the work.
-        </p>
-      ) : null}
-
-      {role !== "none" ? (
-        <p className="rounded-lg border border-border bg-muted/40 px-3 py-2 text-sm text-muted-foreground">
-          Playing as {role}: your{" "}
-          {dialogue.turns.filter((turn) => turn.speaker === role).length} lines are not voiced. You
-          get a pause to say each one out loud; the other speaker is still voiced, so the scene keeps
-          its rhythm.
-        </p>
-      ) : null}
-
-      {!supported ? (
-        <p className="rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:border-amber-900/60 dark:bg-amber-950/40 dark:text-amber-200">
-          This browser cannot speak. Install a Mandarin system voice to hear the scene; the text still
-          works.
-        </p>
-      ) : null}
-
-      <ol className="space-y-2" aria-label={`Dialogue: ${dialogue.title}`}>
+ </button>
+ ))}
+ </div>
+ <button
+ type="button"
+ onClick={() => {
+ stop();
+ setActiveIndex(0);
+ }}
+ className="inline-flex items-center gap-1.5 rounded-chip border border-border px-3 py-2 text-sm font-medium transition-colors hover:bg-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+ >
+ <RotateCcw className="h-4 w-4" aria-hidden="true" />
+ Reset
+ </button>
+ <div className="flex items-center gap-1.5" role="group" aria-label="Playback speed">
+ {[0.7, 0.9, 1.1].map((value) => (
+ <button
+ key={value}
+ type="button"
+ onClick={() => setSpeed(value)}
+ aria-pressed={speed === value}
+ className={cn(
+ "rounded-chip border px-2 py-1 text-xs font-medium tabular-nums transition-colors",
+ speed === value
+ ? "border-primary bg-primary text-primary-foreground"
+ : "border-border hover:bg-accent",
+ )}
+ >
+ {value.toFixed(1)}×
+ </button>
+ ))}
+ </div>
+ {shadow ? (
+ <div className="flex items-center gap-1.5" role="group" aria-label="Repeat pause length">
+ <span className="text-xs text-muted-foreground">Pause</span>
+ {[1, 1.5, 2].map((value) => (
+ <button
+ key={value}
+ type="button"
+ onClick={() => setGap(value)}
+ aria-pressed={gap === value}
+ className={cn(
+ "rounded-chip border px-2 py-1 text-xs font-medium tabular-nums transition-colors",
+ gap === value
+ ? "border-primary bg-primary text-primary-foreground"
+ : "border-border hover:bg-accent",
+ )}
+ >
+ {value}×
+ </button>
+ ))}
+ </div>
+ ) : null}
+ <button
+ type="button"
+ onClick={() => setShowPinyin((value) => !value)}
+ aria-pressed={showPinyin}
+ className={cn(
+ "rounded-chip border px-2.5 py-1 text-xs font-medium transition-colors",
+ showPinyin ? "border-primary bg-primary text-primary-foreground" : "border-border hover:bg-accent",
+ )}
+ >
+ Pinyin
+ </button>
+ <button
+ type="button"
+ onClick={() => setShowEnglish((value) => !value)}
+ aria-pressed={showEnglish}
+ className={cn(
+ "rounded-chip border px-2.5 py-1 text-xs font-medium transition-colors",
+ showEnglish ? "border-primary bg-primary text-primary-foreground" : "border-border hover:bg-accent",
+ )}
+ >
+ English
+ </button>
+ </div>
+ {shadow ? (
+ <p className="rounded-chip border border-border bg-muted/40 px-3 py-2 text-sm text-muted-foreground">
+ Shadowing: listen, then say the line out loud into the pause. The text of the line you are
+ hearing stays hidden until the scene moves on, so your ears do the work.
+ </p>
+ ) : null}
+ {role !== "none" ? (
+ <p className="rounded-chip border border-border bg-muted/40 px-3 py-2 text-sm text-muted-foreground">
+ Playing as {role}: your{" "}
+ {dialogue.turns.filter((turn) => turn.speaker === role).length} lines are not voiced. You
+ get a pause to say each one out loud; the other speaker is still voiced, so the scene keeps
+ its rhythm.
+ </p>
+ ) : null}
+ {!supported ? (
+ <p className="rounded-chip border border-warning/40 bg-warning/10 px-3 py-2 text-sm text-warning">
+ This browser cannot speak. Install a Mandarin system voice to hear the scene; the text still
+ works.
+ </p>
+ ) : null}
+ <ol className="space-y-2" aria-label={`Dialogue: ${dialogue.title}`}>
         {dialogue.turns.map((turn, index) => {
           const isActive = activeIndex === index;
           const isA = turn.speaker === "A";
@@ -488,55 +479,53 @@ export function DialogueReader({ dialogue }: { dialogue: DialogueData }) {
           return (
             <li
               key={`${turn.speaker}-${index}`}
-              className={cn(
-                "flex gap-3 rounded-xl border p-3 transition-colors",
-                isActive ? "border-primary bg-accent" : "border-border bg-card",
-              )}
-            >
-              <span
-                className={cn(
-                  "mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold",
-                  isA
-                    ? "bg-blue-100 text-blue-800 dark:bg-blue-950/70 dark:text-blue-200"
-                    : "bg-rose-100 text-rose-800 dark:bg-rose-950/70 dark:text-rose-200",
-                )}
-                aria-hidden="true"
-              >
-                {turn.speaker}
-              </span>
-
-              <div className="min-w-0 flex-1">
-                {hidden ? (
-                  <p className="text-sm italic text-muted-foreground">
-                    {isAwaiting ? "Your turn — say it out loud." : "Listen…"}
-                  </p>
-                ) : (
-                  <>
-                    <p className="text-base leading-relaxed" lang="zh-CN">
-                      {turn.hanzi}
-                    </p>
-                    {showPinyin ? (
-                      <p className="mt-0.5 text-sm text-muted-foreground">{turn.pinyin}</p>
-                    ) : null}
-                    {showEnglish ? (
-                      <p className="mt-0.5 text-sm text-foreground/70">{turn.en}</p>
-                    ) : null}
-                  </>
-                )}
-                {isAwaiting ? (
-                  <span className="mt-1 inline-flex items-center rounded-full bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary">
-                    {role !== "none" && turn.speaker === role ? "Say your line" : "Repeat now"}
-                  </span>
-                ) : null}
-                <span className="sr-only">{speakers.get(turn.speaker)}</span>
-              </div>
-
-              {hidden ? (
-                <button
-                  type="button"
-                  onClick={() => reveal(index)}
-                  aria-label={`Reveal line ${index + 1}`}
-                  className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+ className={cn(
+ "flex gap-3 rounded-panel border p-3 transition-colors",
+ isActive ? "border-primary bg-accent" : "border-border bg-card",
+ )}
+ >
+ <span
+ className={cn(
+ "mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold",
+ isA
+ ? "bg-brand/10 text-brand"
+ : "bg-danger/10 text-danger",
+ )}
+ aria-hidden="true"
+ >
+ {turn.speaker}
+ </span>
+ <div className="min-w-0 flex-1">
+ {hidden ? (
+ <p className="text-sm italic text-muted-foreground">
+ {isAwaiting ? "Your turn — say it out loud." : "Listen…"}
+ </p>
+ ) : (
+ <>
+ <p className="text-base leading-relaxed" lang="zh-CN">
+ {turn.hanzi}
+ </p>
+ {showPinyin ? (
+ <p className="mt-0.5 text-sm text-muted-foreground">{turn.pinyin}</p>
+ ) : null}
+ {showEnglish ? (
+ <p className="mt-0.5 text-sm text-foreground/70">{turn.en}</p>
+ ) : null}
+ </>
+ )}
+ {isAwaiting ? (
+ <span className="mt-1 inline-flex items-center rounded-full bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary">
+ {role !== "none" && turn.speaker === role ? "Say your line" : "Repeat now"}
+ </span>
+ ) : null}
+ <span className="sr-only">{speakers.get(turn.speaker)}</span>
+ </div>
+ {hidden ? (
+ <button
+ type="button"
+ onClick={() => reveal(index)}
+ aria-label={`Reveal line ${index + 1}`}
+                  className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-chip border border-border text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
                   <Eye className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -546,7 +535,7 @@ export function DialogueReader({ dialogue }: { dialogue: DialogueData }) {
                   onClick={() => replayLine(index)}
                   disabled={!supported}
                   aria-label={`Play line ${index + 1}: ${turn.hanzi}`}
-                  className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-40"
+                  className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-chip border border-border text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-40"
                 >
                   <Volume2 className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -565,7 +554,7 @@ export function DialogueReader({ dialogue }: { dialogue: DialogueData }) {
       </p>
 
       {dialogue.notes ? (
-        <p className="rounded-lg border border-border bg-muted/40 px-3 py-2 text-sm text-muted-foreground">
+        <p className="rounded-chip border border-border bg-muted/40 px-3 py-2 text-sm text-muted-foreground">
           {dialogue.notes}
         </p>
       ) : null}

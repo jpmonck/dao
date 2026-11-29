@@ -10,10 +10,10 @@ import Link from "next/link";
 
 export default function SignUpSuccessPage() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-50 p-4">
+    <div className="flex min-h-screen items-center justify-center bg-background p-4">
       <div className="w-full max-w-md">
         <div className="mb-8 text-center">
-          <div className="mb-2 text-4xl font-bold text-slate-900">道</div>
+          <div className="mb-2 text-4xl font-bold text-text">道</div>
         </div>
         <Card>
           <CardHeader>
@@ -23,7 +23,7 @@ export default function SignUpSuccessPage() {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <p className="mb-6 text-sm text-slate-600">
+            <p className="mb-6 text-sm text-text-muted">
               Please check your email and click the confirmation link to activate
               your account. Once confirmed, you can log in and start learning.
             </p>

@@ -36,7 +36,7 @@ export function AchievementToast() {
             initial={{ opacity: 0, x: 300, scale: 0.8 }}
             animate={{ opacity: 1, x: 0, scale: 1 }}
             exit={{ opacity: 0, x: 300, scale: 0.8 }}
-            className="bg-gradient-to-r from-yellow-400 to-orange-500 rounded-xl shadow-2xl p-4 min-w-[320px] max-w-md"
+            className="bg-gradient-to-r from-warning/40 to-warning rounded-panel shadow-panel p-4 min-w-[320px] max-w-md"
           >
             <div className="flex items-start gap-3">
               <div className="text-4xl">{achievement.icon}</div>

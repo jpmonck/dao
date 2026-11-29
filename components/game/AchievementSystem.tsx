@@ -161,22 +161,22 @@ export function AchievementSystem({ userId, onAchievementUnlocked }: Achievement
 
   if (loading) {
     return (
-      <div className="bg-white dark:bg-slate-800 rounded-xl p-8 shadow-lg text-center">
-        <div className="text-gray-500">Loading achievements...</div>
+      <div className="bg-surface rounded-panel p-8 shadow-panel text-center">
+        <div className="text-text-muted">Loading achievements...</div>
       </div>
     );
   }
 
   return (
-    <div className="bg-white dark:bg-slate-800 rounded-xl shadow-lg p-6">
+    <div className="bg-surface rounded-panel shadow-panel p-6">
       {/* Header */}
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 flex items-center gap-2">
-            <Trophy className="w-6 h-6 text-yellow-500" />
+          <h2 className="text-2xl font-bold text-text flex items-center gap-2">
+            <Trophy className="w-6 h-6 text-warning" />
             Achievements
           </h2>
-          <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
+          <p className="text-sm text-text-muted mt-1">
             {unlockedCount} / {totalCount} unlocked
           </p>
         </div>
@@ -186,61 +186,61 @@ export function AchievementSystem({ userId, onAchievementUnlocked }: Achievement
       <div className="flex flex-wrap gap-2 mb-6">
         <button
           onClick={() => setFilter('all')}
-          className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-            filter === 'all'
-              ? 'bg-blue-500 text-white'
-              : 'bg-gray-100 dark:bg-slate-700 text-gray-700 dark:text-gray-300'
-          }`}
+          className={`px-4 py-2 rounded-chip text-sm font-medium transition-colors ${
+ filter === 'all'
+ ? 'bg-brand text-brand-contrast'
+ : 'bg-surface text-text'
+ }`}
         >
           All
         </button>
         <button
           onClick={() => setFilter('consistency')}
-          className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-            filter === 'consistency'
-              ? 'bg-blue-500 text-white'
-              : 'bg-gray-100 dark:bg-slate-700 text-gray-700 dark:text-gray-300'
-          }`}
+          className={`px-4 py-2 rounded-chip text-sm font-medium transition-colors ${
+ filter === 'consistency'
+ ? 'bg-brand text-brand-contrast'
+ : 'bg-surface text-text'
+ }`}
         >
           Consistency
         </button>
         <button
           onClick={() => setFilter('mastery')}
-          className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-            filter === 'mastery'
-              ? 'bg-blue-500 text-white'
-              : 'bg-gray-100 dark:bg-slate-700 text-gray-700 dark:text-gray-300'
-          }`}
+          className={`px-4 py-2 rounded-chip text-sm font-medium transition-colors ${
+ filter === 'mastery'
+ ? 'bg-brand text-brand-contrast'
+ : 'bg-surface text-text'
+ }`}
         >
           Mastery
         </button>
         <button
           onClick={() => setFilter('exploration')}
-          className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-            filter === 'exploration'
-              ? 'bg-blue-500 text-white'
-              : 'bg-gray-100 dark:bg-slate-700 text-gray-700 dark:text-gray-300'
-          }`}
+          className={`px-4 py-2 rounded-chip text-sm font-medium transition-colors ${
+ filter === 'exploration'
+ ? 'bg-brand text-brand-contrast'
+ : 'bg-surface text-text'
+ }`}
         >
           Exploration
         </button>
         <button
           onClick={() => setFilter('milestone')}
-          className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-            filter === 'milestone'
-              ? 'bg-blue-500 text-white'
-              : 'bg-gray-100 dark:bg-slate-700 text-gray-700 dark:text-gray-300'
-          }`}
+          className={`px-4 py-2 rounded-chip text-sm font-medium transition-colors ${
+ filter === 'milestone'
+ ? 'bg-brand text-brand-contrast'
+ : 'bg-surface text-text'
+ }`}
         >
           Milestones
         </button>
         <button
           onClick={() => setShowUnlockedOnly(!showUnlockedOnly)}
-          className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-            showUnlockedOnly
-              ? 'bg-green-500 text-white'
-              : 'bg-gray-100 dark:bg-slate-700 text-gray-700 dark:text-gray-300'
-          }`}
+          className={`px-4 py-2 rounded-chip text-sm font-medium transition-colors ${
+ showUnlockedOnly
+ ? 'bg-success text-on-success'
+ : 'bg-surface text-text'
+ }`}
         >
           Unlocked Only
         </button>
@@ -265,10 +265,10 @@ export function AchievementSystem({ userId, onAchievementUnlocked }: Achievement
 function AchievementCard({ achievement, onUnlock }: { achievement: Achievement; onUnlock?: (a: Achievement) => void }) {
   const isUnlocked = !!achievement.unlocked_at;
   const tierColors = {
-    bronze: 'from-orange-400 to-orange-600',
-    silver: 'from-gray-300 to-gray-500',
-    gold: 'from-yellow-400 to-yellow-600',
-    platinum: 'from-purple-400 to-purple-600',
+    bronze: 'from-warning/40 to-warning',
+    silver: 'from-border to-text-muted',
+    gold: 'from-warning/40 to-warning',
+    platinum: 'from-brand/40 to-brand',
   };
 
   return (
@@ -276,12 +276,12 @@ function AchievementCard({ achievement, onUnlock }: { achievement: Achievement; 
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       className={`
-        relative p-4 rounded-xl border-2 transition-all
+        relative p-4 rounded-panel border transition-colors
         ${isUnlocked
-          ? `bg-gradient-to-br ${tierColors[achievement.tier]} border-transparent text-white shadow-lg`
-          : 'bg-white dark:bg-slate-800 border-gray-200 dark:border-gray-700 text-gray-800 dark:text-gray-200 opacity-60'
-        }
-      `}
+          ? `bg-gradient-to-br ${tierColors[achievement.tier]} border-transparent text-white shadow-panel`
+ : 'bg-surface border-border text-text opacity-60'
+ }
+`}
     >
       {/* Icon */}
       <div className="text-4xl mb-3">{achievement.icon}</div>
@@ -290,7 +290,7 @@ function AchievementCard({ achievement, onUnlock }: { achievement: Achievement; 
       <h3 className="font-bold text-lg mb-1">{achievement.name}</h3>
 
       {/* Description */}
-      <p className={`text-sm mb-3 ${isUnlocked ? 'text-white/90' : 'text-gray-600 dark:text-gray-400'}`}>
+      <p className={`text-sm mb-3 ${isUnlocked ? 'text-white/90' : 'text-text-muted'}`}>
         {achievement.description}
       </p>
 
@@ -301,9 +301,9 @@ function AchievementCard({ achievement, onUnlock }: { achievement: Achievement; 
             <span>{achievement.progress.current} / {achievement.progress.required}</span>
             <span>{Math.round(achievement.progress.percentage)}%</span>
           </div>
-          <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+          <div className="w-full bg-border rounded-full h-2">
             <motion.div
-              className="bg-blue-500 h-2 rounded-full"
+              className="bg-brand h-2 rounded-full"
               initial={{ width: 0 }}
               animate={{ width: `${achievement.progress.percentage}%` }}
               transition={{ duration: 0.5 }}
@@ -313,7 +313,7 @@ function AchievementCard({ achievement, onUnlock }: { achievement: Achievement; 
       )}
 
       {/* XP Reward */}
-      <div className={`flex items-center gap-1 text-xs ${isUnlocked ? 'text-white/80' : 'text-gray-500'}`}>
+      <div className={`flex items-center gap-1 text-xs ${isUnlocked ? 'text-white/80' : 'text-text-muted'}`}>
         <Zap className="w-3 h-3" />
         <span>{achievement.xpReward} XP</span>
       </div>

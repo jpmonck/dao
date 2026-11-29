@@ -271,7 +271,7 @@ export function ShadowButton({
         onContextMenu={(event) => event.preventDefault()}
       >
         {recording ? <Square aria-hidden="true" /> : <Mic aria-hidden="true" />}
-        {recording ? "Recording" : "Hold to shadow"}
+        {recording ? "Recording" : "Hold to shadow-panel"}
       </Button>
 
       {clipUrl ? (

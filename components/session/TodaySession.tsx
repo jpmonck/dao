@@ -236,7 +236,7 @@ export function TodaySession({ unitsByBand, defaultBand }: TodaySessionProps) {
       <>
         <MainNav />
         <div className="mx-auto w-full max-w-3xl px-4 py-12 sm:px-6">
-          <div className="h-32 animate-pulse rounded-xl border border-border bg-muted/40" />
+          <div className="h-32 rounded-panel border border-border bg-muted/40" />
           <p className="sr-only">Loading your session</p>
         </div>
       </>
@@ -296,7 +296,7 @@ export function TodaySession({ unitsByBand, defaultBand }: TodaySessionProps) {
             </h2>
             <ol className="mt-3 space-y-2">
               {preview.stages.map((entry, index) => (
-                <li key={entry.id} className="rounded-xl border border-border bg-card p-3">
+                <li key={entry.id} className="rounded-panel border border-border bg-card p-3">
                   <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                     <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-muted text-[11px] font-semibold">
                       {index + 1}
@@ -311,7 +311,7 @@ export function TodaySession({ unitsByBand, defaultBand }: TodaySessionProps) {
             </ol>
 
             {preview.dropped.length > 0 ? (
-              <details className="mt-3 rounded-lg border border-border bg-muted/30 p-3 text-sm">
+              <details className="mt-3 rounded-chip border border-border bg-muted/30 p-3 text-sm">
                 <summary className="cursor-pointer font-medium">
                   {preview.dropped.length} block{preview.dropped.length === 1 ? "" : "s"} did not fit
                 </summary>
@@ -329,14 +329,14 @@ export function TodaySession({ unitsByBand, defaultBand }: TodaySessionProps) {
               <button
                 type="button"
                 onClick={() => start(budget)}
-                className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90"
+                className="rounded-chip bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90"
               >
                 Start session
               </button>
               <button
                 type="button"
                 onClick={() => start(3, true)}
-                className="rounded-lg border border-border px-3 py-2 text-sm font-medium hover:bg-secondary"
+                className="rounded-chip border border-border px-3 py-2 text-sm font-medium hover:bg-secondary"
               >
                 I only have two minutes
               </button>
@@ -346,7 +346,7 @@ export function TodaySession({ unitsByBand, defaultBand }: TodaySessionProps) {
               round — so a busy day does not cost the streak.
             </p>
             {note ? (
-              <p className="mt-3 rounded-lg border border-border bg-muted/40 px-3 py-2 text-sm text-muted-foreground">
+              <p className="mt-3 rounded-chip border border-border bg-muted/40 px-3 py-2 text-sm text-muted-foreground">
                 {note}
               </p>
             ) : null}
@@ -368,14 +368,14 @@ export function TodaySession({ unitsByBand, defaultBand }: TodaySessionProps) {
               </p>
             </div>
 
-            <div className="mt-4 rounded-2xl border border-primary/40 bg-primary/5 p-5">
+            <div className="mt-4 rounded-panel border border-primary/40 bg-primary/5 p-5">
               <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                 <span className="font-semibold uppercase tracking-wide text-primary">
                   {KIND_LABEL[stage.kind]}
                 </span>
                 <span>{stage.minutes} min</span>
                 {stage.required ? (
-                  <span className="rounded bg-primary/15 px-1.5 py-0.5 text-[11px] font-medium text-primary">
+                  <span className="rounded-chip bg-primary/15 px-1.5 py-0.5 text-[11px] font-medium text-primary">
                     Required
                   </span>
                 ) : null}
@@ -388,21 +388,21 @@ export function TodaySession({ unitsByBand, defaultBand }: TodaySessionProps) {
               <div className="mt-4 flex flex-wrap items-center gap-2">
                 <Link
                   href={stage.href}
-                  className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90"
+                  className="rounded-chip bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90"
                 >
                   Open
                 </Link>
                 <button
                   type="button"
                   onClick={() => complete("done")}
-                  className="rounded-lg border border-emerald-600/60 px-3 py-2 text-sm font-medium hover:bg-emerald-600 hover:text-white"
+                  className="rounded-chip border border-success/60 px-3 py-2 text-sm font-medium hover:bg-success/90 hover:text-on-success"
                 >
                   Mark done
                 </button>
                 <button
                   type="button"
                   onClick={() => complete("skipped")}
-                  className="rounded-lg border border-border px-3 py-2 text-sm font-medium hover:bg-secondary"
+                  className="rounded-chip border border-border px-3 py-2 text-sm font-medium hover:bg-secondary"
                 >
                   Skip this one
                 </button>
@@ -420,7 +420,7 @@ export function TodaySession({ unitsByBand, defaultBand }: TodaySessionProps) {
                   <li
                     key={entry.id}
                     className={cn(
-                      "flex items-center gap-2 rounded-lg border px-3 py-2 text-sm",
+                      "flex items-center gap-2 rounded-chip border px-3 py-2 text-sm",
                       active ? "border-primary/40 bg-primary/5" : "border-border",
                       record?.outcome === "skipped" && "opacity-60",
                     )}
@@ -429,7 +429,7 @@ export function TodaySession({ unitsByBand, defaultBand }: TodaySessionProps) {
                       aria-hidden="true"
                       className={cn(
                         "inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full border text-[10px]",
-                        record ? "border-emerald-600 bg-emerald-600 text-white" : "border-border",
+                        record ? "border-success bg-success text-on-success" : "border-border",
                       )}
                     >
                       {record ? (record.outcome === "done" ? "✓" : "–") : ""}
@@ -465,13 +465,13 @@ export function TodaySession({ unitsByBand, defaultBand }: TodaySessionProps) {
         ) : null}
 
         <nav aria-label="Related pages" className="mt-10 flex flex-wrap gap-2 text-sm">
-          <Link href="/plan" className="rounded-lg border border-border px-3 py-1.5 font-medium hover:bg-secondary">
+          <Link href="/plan" className="rounded-chip border border-border px-3 py-1.5 font-medium hover:bg-secondary">
             Plan the week
           </Link>
-          <Link href="/progress" className="rounded-lg border border-border px-3 py-1.5 font-medium hover:bg-secondary">
+          <Link href="/progress" className="rounded-chip border border-border px-3 py-1.5 font-medium hover:bg-secondary">
             Your evidence
           </Link>
-          <Link href="/hsk" className="rounded-lg border border-border px-3 py-1.5 font-medium hover:bg-secondary">
+          <Link href="/hsk" className="rounded-chip border border-border px-3 py-1.5 font-medium hover:bg-secondary">
             Browse the spine
           </Link>
         </nav>
@@ -489,7 +489,7 @@ function StreakBadge({
 }) {
   if (streak.days === 0) {
     return (
-      <p className="rounded-lg border border-border px-3 py-1.5 text-xs text-muted-foreground">
+      <p className="rounded-chip border border-border px-3 py-1.5 text-xs text-muted-foreground">
         No streak yet · <time dateTime={today}>{today}</time>
       </p>
     );
@@ -498,8 +498,8 @@ function StreakBadge({
   return (
     <p
       className={cn(
-        "rounded-lg border px-3 py-1.5 text-xs",
-        streak.atRisk ? "border-amber-500/50 bg-amber-500/10 text-amber-800 dark:text-amber-300" : "border-border",
+        "rounded-chip border px-3 py-1.5 text-xs",
+        streak.atRisk ? "border-warning/50 bg-warning/10 text-warning" : "border-border",
       )}
     >
       <span className="font-semibold tabular-nums">{streak.days}-day streak</span>
@@ -551,7 +551,7 @@ function EndCard({
 
   return (
     <section aria-labelledby="end-heading" className="mt-8">
-      <div className="rounded-2xl border border-emerald-600/40 bg-emerald-500/5 p-5">
+      <div className="rounded-panel border border-success/40 bg-success/5 p-5">
         <h2 id="end-heading" className="text-lg font-semibold">
           {card.headline}
         </h2>
@@ -583,13 +583,13 @@ function EndCard({
           <button
             type="button"
             onClick={onRestart}
-            className="rounded-lg border border-border px-3 py-1.5 text-sm font-medium hover:bg-secondary"
+            className="rounded-chip border border-border px-3 py-1.5 text-sm font-medium hover:bg-secondary"
           >
             Do a bit more
           </button>
           <Link
             href="/progress"
-            className="rounded-lg border border-border px-3 py-1.5 text-sm font-medium hover:bg-secondary"
+            className="rounded-chip border border-border px-3 py-1.5 text-sm font-medium hover:bg-secondary"
           >
             See what changed
           </Link>

@@ -52,11 +52,11 @@ export default function SignUpPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-50 p-4">
+    <div className="flex min-h-screen items-center justify-center bg-background p-4">
       <div className="w-full max-w-md">
         <div className="mb-8 text-center">
-          <div className="mb-2 text-4xl font-bold text-slate-900">道</div>
-          <p className="text-slate-600">Start your Mandarin journey</p>
+          <div className="mb-2 text-4xl font-bold text-text">道</div>
+          <p className="text-text-muted">Start your Mandarin journey</p>
         </div>
         <Card>
           <CardHeader>
@@ -98,11 +98,11 @@ export default function SignUpPage() {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                   />
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-text-muted">
                     Must be at least 6 characters
                   </p>
                 </div>
-                {error && <p className="text-sm text-red-500">{error}</p>}
+                {error && <p className="text-sm text-danger">{error}</p>}
                 <Button type="submit" className="w-full" disabled={isLoading}>
                   {isLoading ? "Creating account..." : "Sign Up"}
                 </Button>
@@ -111,7 +111,7 @@ export default function SignUpPage() {
                 Already have an account?{" "}
                 <Link
                   href="/auth/login"
-                  className="text-blue-600 underline underline-offset-4"
+                  className="text-brand underline underline-offset-4"
                 >
                   Login
                 </Link>

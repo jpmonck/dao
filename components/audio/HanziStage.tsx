@@ -81,7 +81,7 @@ export function HanziStage({
       "Ready when you are.";
     content = (
       <div className="space-y-2">
-        <h2 className="text-balance text-2xl font-semibold text-foreground dark:text-slate-100 sm:text-3xl">
+        <h2 className="text-balance text-2xl font-semibold text-foreground sm:text-3xl">
           {sceneTitle}
         </h2>
         {cue?.hint ? (
@@ -108,7 +108,7 @@ export function HanziStage({
         ) : null}
         <p
           lang="zh-CN"
-          className="text-7xl font-medium leading-none text-foreground dark:text-slate-100 sm:text-8xl"
+          className="text-7xl font-medium leading-none text-foreground sm:text-8xl"
         >
           {cue?.character ?? hanzi}
         </p>
@@ -145,7 +145,7 @@ export function HanziStage({
         <p
           lang="zh-CN"
           className={cn(
-            "text-balance font-medium leading-tight text-foreground dark:text-slate-100",
+            "text-balance font-medium leading-tight text-foreground",
             isLong ? "text-3xl sm:text-4xl" : "text-6xl sm:text-7xl",
           )}
         >
@@ -175,7 +175,7 @@ export function HanziStage({
       aria-live="polite"
       aria-atomic="true"
       className={cn(
-        "rounded-lg border border-border bg-card dark:border-slate-800 dark:bg-slate-900",
+        "rounded-chip border border-border bg-card",
         className,
       )}
     >

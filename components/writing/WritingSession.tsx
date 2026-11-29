@@ -97,7 +97,7 @@ export function WritingSession({ items }: WritingSessionProps) {
 
   if (empty) {
     return (
-      <div className="rounded-xl border border-border bg-card p-6 text-sm text-muted-foreground">
+      <div className="rounded-panel border border-border bg-card p-6 text-sm text-muted-foreground">
         <p className="font-medium text-foreground">Nothing to write right now.</p>
         <p className="mt-1">
           All {overall.total} characters in the handwriting list are learned and none are due. They come back on a
@@ -109,7 +109,7 @@ export function WritingSession({ items }: WritingSessionProps) {
 
   if (finished) {
     return (
-      <div className="rounded-xl border border-border bg-card p-6 text-sm text-muted-foreground">
+      <div className="rounded-panel border border-border bg-card p-6 text-sm text-muted-foreground">
         <p className="font-medium text-foreground">Session complete: {session.length} characters.</p>
         <p className="mt-1">
           {overall.learned} of {overall.total} in the handwriting list are learned. Learned characters return after two
@@ -117,7 +117,7 @@ export function WritingSession({ items }: WritingSessionProps) {
         </p>
         <button
           onClick={() => start(progress)}
-          className="mt-3 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
+          className="mt-3 rounded-chip bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
         >
           Start another session
         </button>
@@ -144,7 +144,7 @@ export function WritingSession({ items }: WritingSessionProps) {
 
       <div className="h-1 w-full overflow-hidden rounded-full bg-muted">
         <div
-          className="h-full rounded-full bg-primary transition-all"
+          className="h-full rounded-full bg-primary transition-colors"
           style={{ width: `${session.length === 0 ? 0 : (index / session.length) * 100}%` }}
         />
       </div>
@@ -166,7 +166,7 @@ export function WritingSession({ items }: WritingSessionProps) {
         <button
           onClick={advance}
           disabled={!answered}
-          className="rounded-lg border border-border px-4 py-2 text-sm font-medium hover:bg-muted disabled:opacity-40"
+          className="rounded-chip border border-border px-4 py-2 text-sm font-medium hover:bg-muted disabled:opacity-40"
         >
           Next character
         </button>

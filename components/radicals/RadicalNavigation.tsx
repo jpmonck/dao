@@ -128,21 +128,21 @@ export function RadicalNavigation() {
 
   if (loading) {
     return (
-      <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-lg p-4 h-full flex items-center justify-center">
-        <div className="text-gray-500">Loading radicals...</div>
+      <div className="bg-surface rounded-panel shadow-panel p-4 h-full flex items-center justify-center">
+        <div className="text-text-muted">Loading radicals...</div>
       </div>
     );
   }
 
   return (
-    <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-lg p-4 h-full flex flex-col">
+    <div className="bg-surface rounded-panel shadow-panel p-4 h-full flex flex-col">
       {/* Header */}
       <div className="flex items-center justify-between mb-6">
-        <h2 className="text-xl font-bold text-gray-800 dark:text-gray-200">部首导航</h2>
+        <h2 className="text-xl font-bold text-text">部首导航</h2>
         <div className="flex space-x-2">
           <button
             onClick={() => setView(view === 'grid' ? 'list' : 'grid')}
-            className="p-2 hover:bg-gray-100 dark:hover:bg-slate-700 rounded-lg transition-colors"
+            className="p-2 hover:bg-surface rounded-chip transition-colors"
             title={view === 'grid' ? 'List view' : 'Grid view'}
           >
             {view === 'grid' ? <List size={16} /> : <Grid size={16} />}
@@ -153,20 +153,20 @@ export function RadicalNavigation() {
       {/* Search and Filter */}
       <div className="space-y-3 mb-6">
         <div className="relative">
-          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-text-muted w-4 h-4" />
           <input
             type="text"
             placeholder="搜索部首..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-10 pr-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-slate-900 text-gray-900 dark:text-gray-100"
+            className="w-full pl-10 pr-4 py-2 border border-border rounded-chip focus:ring-2 focus:ring-focus-ring focus:border-transparent bg-surface text-text"
           />
         </div>
 
         <select
           value={filter}
           onChange={(e) => setFilter(e.target.value)}
-          className="w-full px-3 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-slate-900 text-gray-900 dark:text-gray-100"
+          className="w-full px-3 py-2 border border-border rounded-chip focus:ring-2 focus:ring-focus-ring focus:border-transparent bg-surface text-text"
         >
           <option value="all">全部部首</option>
           <option value="learned">已掌握</option>
@@ -238,7 +238,7 @@ export function RadicalNavigation() {
       </div>
 
       {/* Stats Footer */}
-      <div className="mt-4 pt-4 border-t border-gray-200 dark:border-gray-700 text-sm text-gray-600 dark:text-gray-400">
+      <div className="mt-4 pt-4 border-t border-border text-sm text-text-muted">
         <div className="flex justify-between">
           <span>总计: {radicals.length}</span>
           <span>已掌握: {Object.values(userProgress).filter(p => p.mastery_level >= 90).length}</span>

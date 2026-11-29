@@ -22,7 +22,7 @@ export function PlacementBanner() {
 
   if (!ready || !placement) {
     return (
-      <section className="mt-6 rounded-xl border border-dashed border-primary/50 bg-primary/5 px-4 py-3">
+      <section className="mt-6 rounded-panel border border-dashed border-primary/50 bg-primary/5 px-4 py-3">
         <p className="text-sm">
           Not sure where to start?{" "}
           <Link href="/placement" className="font-medium text-primary underline underline-offset-4">
@@ -35,7 +35,7 @@ export function PlacementBanner() {
   }
 
   return (
-    <section className="mt-6 rounded-xl border border-primary/40 bg-primary/5 px-4 py-3">
+    <section className="mt-6 rounded-panel border border-primary/40 bg-primary/5 px-4 py-3">
       <p className="text-sm">
         Your placement: <strong>{bandLabel(placement.band)}</strong>.{" "}
         <Link

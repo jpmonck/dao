@@ -124,7 +124,7 @@ export function LocalProgress() {
             Where you are
           </h2>
           {placement ? (
-            <div className="rounded-xl border border-primary/40 bg-primary/5 p-5">
+            <div className="rounded-panel border border-primary/40 bg-primary/5 p-5">
               <p className="text-xs font-semibold uppercase tracking-wide text-primary">
                 Placement
               </p>
@@ -136,20 +136,20 @@ export function LocalProgress() {
               <div className="mt-3 flex flex-wrap gap-2">
                 <Link
                   href={`/hsk/unit/${placement.unitId}`}
-                  className="rounded-lg bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground"
+                  className="rounded-chip bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground"
                 >
                   Continue {placement.unitTitle}
                 </Link>
                 <Link
                   href="/placement"
-                  className="rounded-lg border border-border px-3 py-1.5 text-sm font-medium"
+                  className="rounded-chip border border-border px-3 py-1.5 text-sm font-medium"
                 >
                   Retake
                 </Link>
               </div>
             </div>
           ) : (
-            <div className="rounded-xl border border-dashed border-border p-5">
+            <div className="rounded-panel border border-dashed border-border p-5">
               <p className="text-sm">
                 No placement recorded yet.{" "}
                 <Link href="/placement" className="font-medium text-primary underline underline-offset-4">
@@ -161,7 +161,7 @@ export function LocalProgress() {
           )}
         </section>
 
-        <section aria-labelledby="units-heading" className="mt-6 rounded-xl border border-border p-5">
+        <section aria-labelledby="units-heading" className="mt-6 rounded-panel border border-border p-5">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h2 id="units-heading" className="text-base font-semibold">
               Units
@@ -179,7 +179,7 @@ export function LocalProgress() {
 
         <AtlasStanding />
 
-        <section aria-labelledby="review-heading" className="mt-6 rounded-xl border border-border p-5">
+        <section aria-labelledby="review-heading" className="mt-6 rounded-panel border border-border p-5">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h2 id="review-heading" className="text-base font-semibold">
               Spaced review
@@ -196,18 +196,18 @@ export function LocalProgress() {
         </section>
 
         {log.length === 0 ? (
-          <section className="mt-6 rounded-xl border border-border bg-card p-5">
+          <section className="mt-6 rounded-panel border border-border bg-card p-5">
             <p className="text-sm text-muted-foreground">
               Start anywhere. Each drill is independent and takes a couple of minutes.
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
-              <Link href="/drills/tone" className="rounded-lg bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground">
+              <Link href="/drills/tone" className="rounded-chip bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground">
                 Tone drill
               </Link>
-              <Link href="/drills/grammar" className="rounded-lg border border-border px-3 py-1.5 text-sm font-medium">
+              <Link href="/drills/grammar" className="rounded-chip border border-border px-3 py-1.5 text-sm font-medium">
                 Sentence building
               </Link>
-              <Link href="/drills/listening" className="rounded-lg border border-border px-3 py-1.5 text-sm font-medium">
+              <Link href="/drills/listening" className="rounded-chip border border-border px-3 py-1.5 text-sm font-medium">
                 Listening
               </Link>
             </div>
@@ -225,7 +225,7 @@ export function LocalProgress() {
                   { label: "Accuracy", value: `${percent(correct, log.length)}%` },
                   { label: "Active days", value: String(activeDays) },
                 ].map((total) => (
-                  <div key={total.label} className="rounded-lg border border-border bg-card p-3">
+                  <div key={total.label} className="rounded-chip border border-border bg-card p-3">
                     <dt className="text-xs text-muted-foreground">{total.label}</dt>
                     <dd className="mt-1 text-xl font-semibold tabular-nums">{total.value}</dd>
                   </div>
@@ -234,7 +234,7 @@ export function LocalProgress() {
             </section>
 
             {tones.length > 0 ? (
-              <section aria-labelledby="tones-heading" className="mt-8 rounded-xl border border-border p-5">
+              <section aria-labelledby="tones-heading" className="mt-8 rounded-panel border border-border p-5">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <h2 id="tones-heading" className="text-base font-semibold">
                     Tone accuracy
@@ -255,10 +255,10 @@ export function LocalProgress() {
                           <span
                             className={
                               accuracy >= 80
-                                ? "block h-full rounded-full bg-emerald-500"
+                                ? "block h-full rounded-full bg-success"
                                 : accuracy >= 60
-                                  ? "block h-full rounded-full bg-amber-500"
-                                  : "block h-full rounded-full bg-rose-500"
+                                  ? "block h-full rounded-full bg-warning"
+                                  : "block h-full rounded-full bg-danger"
                             }
                             style={{ width: `${Math.max(2, accuracy)}%` }}
                           />
@@ -273,7 +273,7 @@ export function LocalProgress() {
                 {weak ? (
                   <Link
                     href={`/drills/tone?focus=${weak}`}
-                    className="mt-4 inline-flex rounded-lg bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground"
+                    className="mt-4 inline-flex rounded-chip bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground"
                   >
                     Repair {toneName(weak)}
                   </Link>
@@ -286,7 +286,7 @@ export function LocalProgress() {
             ) : null}
 
             {byKind.length > 0 ? (
-              <section aria-labelledby="kinds-heading" className="mt-8 rounded-xl border border-border p-5">
+              <section aria-labelledby="kinds-heading" className="mt-8 rounded-panel border border-border p-5">
                 <h2 id="kinds-heading" className="text-base font-semibold">
                   By drill
                 </h2>
@@ -303,7 +303,7 @@ export function LocalProgress() {
               </section>
             ) : null}
 
-            <section aria-labelledby="recent-heading" className="mt-8 rounded-xl border border-border p-5">
+            <section aria-labelledby="recent-heading" className="mt-8 rounded-panel border border-border p-5">
               <h2 id="recent-heading" className="text-base font-semibold">
                 Recent answers
               </h2>
@@ -314,7 +314,7 @@ export function LocalProgress() {
                     className="flex items-center justify-between gap-3 py-2 text-sm"
                   >
                     <span className="flex items-center gap-2">
-                      <span aria-hidden="true" className={attempt.correct ? "text-emerald-600" : "text-rose-600"}>
+                      <span aria-hidden="true" className={attempt.correct ? "text-success" : "text-danger"}>
                         {attempt.correct ? "✓" : "✗"}
                       </span>
                       <span>{KIND_LABEL[attempt.kind]}</span>
@@ -337,7 +337,7 @@ export function LocalProgress() {
                   clearPracticeLog();
                   setLog([]);
                 }}
-                className="mt-2 rounded-lg border border-border px-3 py-1.5 text-sm font-medium text-foreground hover:bg-secondary"
+                className="mt-2 rounded-chip border border-border px-3 py-1.5 text-sm font-medium text-foreground hover:bg-secondary"
               >
                 Delete practice history
               </button>

@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import {
   LayoutDashboard,
@@ -216,11 +215,7 @@ export function MainNav() {
       <div className="container mx-auto flex h-16 items-center justify-between px-4">
         {/* Logo */}
         <Link href="/" className="flex items-center space-x-2">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            className="flex items-center space-x-2"
-          >
+          <div className="flex items-center space-x-2">
             <div className="flex h-10 w-10 items-center justify-center rounded-chip bg-brand shadow-panel">
               <span className="text-xl font-bold text-brand-contrast">道</span>
             </div>
@@ -230,7 +225,7 @@ export function MainNav() {
               </div>
               <div className="text-xs text-text-muted">华语指导</div>
             </div>
-          </motion.div>
+          </div>
         </Link>
 
         {/* Navigation Items */}
@@ -240,9 +235,7 @@ export function MainNav() {
             const label = t(item.key);
             return (
               <Link key={item.href} href={item.href}>
-                <motion.div
-                  whileHover={{ y: -2 }}
-                  whileTap={{ y: 0 }}
+                <div
                   className={cn(
                     "flex items-center space-x-2 px-2.5 py-2 rounded-chip transition-colors",
                     isActive
@@ -258,7 +251,7 @@ export function MainNav() {
                       label
                     )}
                   </span>
-                </motion.div>
+                </div>
               </Link>
             );
           })}
@@ -324,7 +317,7 @@ export function MainNav() {
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button variant="ghost" className="relative h-10 w-10 rounded-full hover:ring-2 hover:ring-focus-ring transition-colors">
-                    <Avatar className="h-10 w-10 border-2 border-brand">
+                    <Avatar className="h-10 w-10 border border-brand">
                       <AvatarFallback className="bg-brand text-brand-contrast font-semibold">
                         {userInitials}
                       </AvatarFallback>

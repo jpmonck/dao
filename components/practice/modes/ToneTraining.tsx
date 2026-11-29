@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, useRef } from 'react';
-import { motion } from 'framer-motion';
 
 interface ToneTrainingProps {
   onAnswer: (isCorrect: boolean) => void;
@@ -69,23 +68,23 @@ export function ToneTraining({ onAnswer, radical }: ToneTrainingProps) {
   return (
     <div className="flex flex-col items-center justify-center h-full space-y-8">
       <div className="text-center">
-        <h3 className="text-2xl font-bold mb-4 text-gray-800 dark:text-gray-200">
+        <h3 className="text-2xl font-bold mb-4 text-text">
           Listen and select the correct tone
         </h3>
-        <div className="text-6xl font-serif text-gray-900 dark:text-gray-100 mb-2">
+        <div className="text-6xl font-serif text-text mb-2">
           {example.word}
         </div>
-        <div className="text-xl text-gray-600 dark:text-gray-400 mb-4">
+        <div className="text-xl text-text-muted mb-4">
           {example.meaning}
         </div>
         <button 
           onClick={playAudio}
           disabled={isPlaying}
-          className={`px-6 py-2 rounded-lg transition-all ${
+          className={`px-6 py-2 rounded-chip transition-colors ${
             isPlaying 
-              ? 'bg-gray-400 cursor-not-allowed' 
-              : 'bg-blue-500 hover:bg-blue-600'
-          } text-white`}
+              ? 'bg-border cursor-not-allowed' 
+              : 'bg-brand hover:bg-brand/90'
+          } text-brand-contrast`}
         >
           {isPlaying ? '🔊 Playing...' : '🔊 Play Audio'}
         </button>
@@ -93,20 +92,18 @@ export function ToneTraining({ onAnswer, radical }: ToneTrainingProps) {
 
       <div className="grid grid-cols-4 gap-4 w-full max-w-md">
         {[1, 2, 3, 4].map((tone) => (
-          <motion.button
+          <button
             key={tone}
             onClick={() => handleToneSelect(tone)}
             className={`
-              p-6 rounded-lg font-bold text-lg transition-all
-              ${selectedTone === tone
-                ? tone === example.tone
-                  ? 'bg-green-500 text-white scale-110'
-                  : 'bg-red-500 text-white scale-110'
-                : 'bg-gray-100 dark:bg-slate-700 text-gray-800 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-slate-600'
-              }
-            `}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
+ p-6 rounded-chip font-bold text-lg transition-colors
+ ${selectedTone === tone
+ ? tone === example.tone
+ ? 'bg-success text-on-success scale-110'
+ : 'bg-danger text-on-danger'
+ : 'bg-surface text-text hover:bg-border'
+ }
+`}
             disabled={selectedTone !== null}
           >
             Tone {tone}
@@ -116,7 +113,7 @@ export function ToneTraining({ onAnswer, radical }: ToneTrainingProps) {
               {tone === 3 && 'mǎ (falling-rising)'}
               {tone === 4 && 'mà (falling)'}
             </div>
-          </motion.button>
+          </button>
         ))}
       </div>
     </div>

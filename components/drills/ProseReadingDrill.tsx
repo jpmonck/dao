@@ -30,9 +30,9 @@ export interface ProseReadingDrillProps {
 }
 
 const OPTION =
-  "rounded-md border px-2 py-1 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background disabled:cursor-default";
+  "rounded-chip border px-2 py-1 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background disabled:cursor-default";
 const PRIMARY =
-  "inline-flex items-center justify-center rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:opacity-50";
+  "inline-flex items-center justify-center rounded-chip bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:opacity-50";
 
 export function ProseReadingDrill({ item }: ProseReadingDrillProps) {
   const [charAnswers, setCharAnswers] = useState<Record<string, number>>({});
@@ -92,7 +92,7 @@ export function ProseReadingDrill({ item }: ProseReadingDrillProps) {
 
   return (
     <section aria-label="Page of literary prose" className="w-full">
-      <article className="rounded-xl border border-border bg-card p-4 sm:p-6">
+      <article className="rounded-panel border border-border bg-card p-4 sm:p-6">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 id="prose-title" className="text-lg font-semibold">
             {item.title}
@@ -110,7 +110,7 @@ export function ProseReadingDrill({ item }: ProseReadingDrillProps) {
         </p>
       </article>
 
-      <article aria-labelledby="prose-chars" className="mt-4 rounded-xl border border-border bg-card p-4 sm:p-6">
+      <article aria-labelledby="prose-chars" className="mt-4 rounded-panel border border-border bg-card p-4 sm:p-6">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 id="prose-chars" className="text-base font-semibold">
             1. How does each character sound?
@@ -132,9 +132,9 @@ export function ProseReadingDrill({ item }: ProseReadingDrillProps) {
               <li
                 key={question.id}
                 className={cn(
-                  "rounded-lg border p-2",
+                  "rounded-chip border p-2",
                   locked && chosen === question.answerIndex
-                    ? "border-emerald-600/50 bg-emerald-50/60 dark:bg-emerald-950/30"
+                    ? "border-success/50 bg-success/60"
                     : locked
                       ? "border-destructive/50 bg-destructive/5"
                       : "border-border",
@@ -161,7 +161,7 @@ export function ProseReadingDrill({ item }: ProseReadingDrillProps) {
                         OPTION,
                         !locked && "border-border bg-background hover:bg-secondary",
                         locked && optionIndex === question.answerIndex
-                          ? "border-emerald-600/60 bg-emerald-100/60 font-medium dark:bg-emerald-900/40"
+                          ? "border-success/60 bg-success/60 font-medium"
                           : null,
                         locked && optionIndex === chosen && optionIndex !== question.answerIndex
                           ? "border-destructive/60 bg-destructive/10"
@@ -181,7 +181,7 @@ export function ProseReadingDrill({ item }: ProseReadingDrillProps) {
         </ul>
       </article>
 
-      <article aria-labelledby="prose-words" className="mt-4 rounded-xl border border-border bg-card p-4 sm:p-6">
+      <article aria-labelledby="prose-words" className="mt-4 rounded-panel border border-border bg-card p-4 sm:p-6">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 id="prose-words" className="text-base font-semibold">
             2. What does each word mean here?
@@ -217,10 +217,10 @@ export function ProseReadingDrill({ item }: ProseReadingDrillProps) {
                         answer("word", question.id, optionIndex, optionIndex === question.answerIndex, 4)
                       }
                       className={cn(
-                        "rounded-md border px-2 py-1.5 text-left text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background disabled:cursor-default",
+                        "rounded-chip border px-2 py-1.5 text-left text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background disabled:cursor-default",
                         !locked && "border-border bg-background hover:bg-secondary",
                         locked && optionIndex === question.answerIndex
-                          ? "border-emerald-600/60 bg-emerald-100/60 font-medium dark:bg-emerald-900/40"
+                          ? "border-success/60 bg-success/60 font-medium"
                           : null,
                         locked && optionIndex === chosen && optionIndex !== question.answerIndex
                           ? "border-destructive/60 bg-destructive/10"
@@ -250,7 +250,7 @@ export function ProseReadingDrill({ item }: ProseReadingDrillProps) {
       </div>
 
       {submitted ? (
-        <article aria-labelledby="prose-result" className="mt-4 rounded-xl border border-border bg-card p-4 sm:p-6">
+        <article aria-labelledby="prose-result" className="mt-4 rounded-panel border border-border bg-card p-4 sm:p-6">
           <h2 id="prose-result" ref={resultRef} tabIndex={-1} className="text-lg font-semibold outline-none">
             {verdict === "pass"
               ? "Page read — bar met"

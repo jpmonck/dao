@@ -87,7 +87,7 @@ export default async function GrammarDrillPage({
             <li>
               <Link
                 href="/hsk"
-                className="rounded-sm underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                className="rounded-chip underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >
                 HSK spine
               </Link>
@@ -122,8 +122,8 @@ export default async function GrammarDrillPage({
                 aria-current={active ? "page" : undefined}
                 className={
                   active
-                    ? "rounded-md bg-primary px-3 py-2 text-sm font-medium text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-                    : "rounded-md border border-border bg-card px-3 py-2 text-sm font-medium transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                    ? "rounded-chip bg-primary px-3 py-2 text-sm font-medium text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                    : "rounded-chip border border-border bg-card px-3 py-2 text-sm font-medium transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                 }
               >
                 {entry.label}
@@ -134,7 +134,7 @@ export default async function GrammarDrillPage({
 
         <section
           aria-labelledby="coverage-heading"
-          className="mt-6 rounded-xl border border-border bg-card p-4"
+          className="mt-6 rounded-panel border border-border bg-card p-4"
         >
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h2 id="coverage-heading" className="text-base font-semibold">
@@ -198,7 +198,7 @@ export default async function GrammarDrillPage({
             {exercises.length > 0 ? (
               <GrammarDrill exercises={exercises} />
             ) : (
-              <p className="rounded-xl border border-dashed border-border p-6 text-sm text-muted-foreground">
+              <p className="rounded-panel border border-dashed border-border p-6 text-sm text-muted-foreground">
                 No drill can be built for {label} with the current corpus. Try another band.
               </p>
             )}

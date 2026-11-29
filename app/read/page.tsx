@@ -60,7 +60,7 @@ export default function ReadPage() {
           </h2>
           <dl className="mt-3 grid gap-2 text-sm sm:grid-cols-2">
             {READING_BANDS.map((band) => (
-              <div key={band} className="rounded-md border border-border bg-card px-3 py-2">
+              <div key={band} className="rounded-chip border border-border bg-card px-3 py-2">
                 <dt className="font-medium">{bandLabel(band)}</dt>
                 <dd className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
                   {band === 1

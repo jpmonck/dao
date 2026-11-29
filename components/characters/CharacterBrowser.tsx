@@ -106,7 +106,7 @@ export function CharacterBrowser({
           placeholder="Character, pinyin, radical or meaning"
           autoComplete="off"
           spellCheck={false}
-          className="w-full max-w-md rounded-md border border-border bg-card px-3 py-2 text-base outline-none placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          className="w-full max-w-md rounded-chip border border-border bg-card px-3 py-2 text-base outline-none placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         />
         {busy ? (
           <span role="status" className="text-xs text-muted-foreground">
@@ -116,7 +116,7 @@ export function CharacterBrowser({
         {single ? (
           <Link
             href={`/characters/${encodeURIComponent(single)}`}
-            className="rounded-md bg-primary px-3 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90"
+            className="rounded-chip bg-primary px-3 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90"
           >
             Open {single}
           </Link>
@@ -144,7 +144,7 @@ export function CharacterBrowser({
               <li key={hit.hanzi}>
                 <Link
                   href={`/characters/${encodeURIComponent(hit.hanzi)}`}
-                  className="flex items-start gap-3 rounded-lg border border-border bg-card p-3 transition-colors hover:border-primary/60 hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                  className="flex items-start gap-3 rounded-chip border border-border bg-card p-3 transition-colors hover:border-primary/60 hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                 >
                   <span lang="zh-CN" className="text-3xl font-semibold leading-none">
                     {hit.hanzi}
@@ -153,7 +153,7 @@ export function CharacterBrowser({
                     <span className="flex flex-wrap items-baseline gap-2">
                       <span className="text-sm font-medium">{hit.pinyin ?? "—"}</span>
                       {hit.cue ? (
-                        <span className="rounded-sm border border-border px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-muted-foreground">
+                        <span className="rounded-chip border border-border px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-muted-foreground">
                           {CUE_LABEL[hit.cue]}
                         </span>
                       ) : null}

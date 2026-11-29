@@ -33,9 +33,9 @@ export interface NewsDrillProps {
 type Phase = "read" | "chars" | "words" | "done";
 
 const OPTION =
-  "flex w-full items-center justify-between gap-3 rounded-lg border px-3 py-2.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-default";
+  "flex w-full items-center justify-between gap-3 rounded-chip border px-3 py-2.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-default";
 const PRIMARY =
-  "inline-flex items-center justify-center rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+  "inline-flex items-center justify-center rounded-chip bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
 function countAnswers(log: ReturnType<typeof readPracticeLog>, prefix: string): number {
   const seen = new Set<string>();
@@ -127,7 +127,7 @@ export function NewsDrill({ item }: NewsDrillProps) {
   if (phase === "read") {
     return (
       <section aria-labelledby="news-read-heading" className="w-full">
-        <article className="rounded-xl border border-border bg-card p-4 sm:p-6">
+        <article className="rounded-panel border border-border bg-card p-4 sm:p-6">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h2 id="news-read-heading" tabIndex={-1} className="text-lg font-semibold outline-none">
               {item.title}
@@ -145,7 +145,7 @@ export function NewsDrill({ item }: NewsDrillProps) {
           <p className="mt-3 text-sm text-muted-foreground">{item.summary}</p>
 
           {priorSitting ? (
-            <p className="mt-4 rounded-lg border border-amber-300 bg-amber-50 p-3 text-xs text-amber-950 dark:border-amber-900/60 dark:bg-amber-950/40 dark:text-amber-100">
+            <p className="mt-4 rounded-chip border border-warning/40 bg-warning/10 p-3 text-xs text-warning">
               You have answered questions on this item before. Only the first sitting is judged, and
               the answers you saw then are on this page — a second sitting is practice, not evidence.
               Use another item for a clean measurement.
@@ -176,7 +176,7 @@ export function NewsDrill({ item }: NewsDrillProps) {
   if (phase === "done") {
     return (
       <section aria-labelledby="news-result-heading" className="w-full">
-        <div className="rounded-xl border border-border bg-card p-4 sm:p-6">
+        <div className="rounded-panel border border-border bg-card p-4 sm:p-6">
           <h2 id="news-result-heading" tabIndex={-1} className="text-lg font-semibold outline-none">
             {verdict === "pass"
               ? "Both bars met"
@@ -233,7 +233,7 @@ export function NewsDrill({ item }: NewsDrillProps) {
         <p className="text-sm text-muted-foreground">{item.title}</p>
       </div>
 
-      <div className="mt-3 rounded-xl border border-border bg-card p-4 sm:p-6">
+      <div className="mt-3 rounded-panel border border-border bg-card p-4 sm:p-6">
         <div ref={feedbackRef} aria-live="polite" aria-atomic="true" role="status">
           <p className="text-xs uppercase tracking-wide text-muted-foreground">
             {phase === "chars" ? "How is this character pronounced in the text?" : "What does this word mean here?"}
@@ -275,7 +275,7 @@ export function NewsDrill({ item }: NewsDrillProps) {
                   OPTION,
                   choice === null && "border-border bg-background hover:bg-secondary",
                   choice !== null && isAnswer
-                    ? "border-emerald-600/60 bg-emerald-50 text-emerald-950 dark:border-emerald-500/60 dark:bg-emerald-950/40 dark:text-emerald-100"
+                    ? "border-success/60 bg-success/10 text-success"
                     : null,
                   choice !== null && isChoice && !isAnswer
                     ? "border-destructive/60 bg-destructive/10"

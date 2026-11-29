@@ -59,7 +59,7 @@ export default async function WordPage({ params }: PageProps) {
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
             <li>
-              <Link href="/vocabulary" className="rounded-sm underline-offset-4 hover:text-foreground hover:underline">
+              <Link href="/vocabulary" className="rounded-chip underline-offset-4 hover:text-foreground hover:underline">
                 Vocabulary
               </Link>
             </li>
@@ -67,7 +67,7 @@ export default async function WordPage({ params }: PageProps) {
             <li>
               <Link
                 href={`/vocabulary?band=${word.band}`}
-                className="rounded-sm underline-offset-4 hover:text-foreground hover:underline"
+                className="rounded-chip underline-offset-4 hover:text-foreground hover:underline"
               >
                 {bandLabel}
               </Link>
@@ -111,7 +111,7 @@ export default async function WordPage({ params }: PageProps) {
               { label: "Frequency rank", value: word.frequency ? `#${word.frequency.toLocaleString()}` : "—" },
               { label: "Part of speech", value: word.pos.length > 0 ? word.pos.join(", ") : "—" },
             ].map((row) => (
-              <div key={row.label} className="rounded-lg border border-border bg-card p-3">
+              <div key={row.label} className="rounded-chip border border-border bg-card p-3">
                 <dt className="text-xs text-muted-foreground">{row.label}</dt>
                 <dd className="mt-1 text-sm font-medium">{row.value}</dd>
               </div>
@@ -127,7 +127,7 @@ export default async function WordPage({ params }: PageProps) {
             {word.chars.map((char) => {
               const entry = getCharacter(char);
               return (
-                <li key={char} className="rounded-lg border border-border bg-card p-4">
+                <li key={char} className="rounded-chip border border-border bg-card p-4">
                   <div className="flex items-baseline gap-3">
                     <span lang="zh-CN" className="text-3xl font-semibold">
                       {char}
@@ -157,7 +157,7 @@ export default async function WordPage({ params }: PageProps) {
             <h2 id="example-heading" className="text-xl font-semibold">
               In a sentence
             </h2>
-            <blockquote className="mt-3 rounded-lg border border-border bg-card p-4">
+            <blockquote className="mt-3 rounded-chip border border-border bg-card p-4">
               <p lang="zh-CN" className="text-lg leading-relaxed">
                 {example.zh}
               </p>
@@ -179,7 +179,7 @@ export default async function WordPage({ params }: PageProps) {
                 <li key={point.id}>
                   <Link
                     href={`/grammar/${point.id}`}
-                    className="block rounded-lg border border-border bg-card p-4 transition-colors hover:border-primary"
+                    className="block rounded-chip border border-border bg-card p-4 transition-colors hover:border-primary"
                   >
                     <span className="flex flex-wrap items-baseline justify-between gap-2">
                       <span lang="zh-CN" className="text-base font-medium">
@@ -221,7 +221,7 @@ export default async function WordPage({ params }: PageProps) {
           <div className="mt-4 grid gap-2 sm:grid-cols-3">
             <Link
               href={`/drills/tone?focus=${focus}`}
-              className="rounded-lg border border-border bg-card p-4 transition-colors hover:border-primary"
+              className="rounded-chip border border-border bg-card p-4 transition-colors hover:border-primary"
             >
               <span className="block text-sm font-medium">Tone drill</span>
               <span className="mt-1 block text-xs text-muted-foreground">
@@ -232,14 +232,14 @@ export default async function WordPage({ params }: PageProps) {
             </Link>
             <Link
               href={`/drills/grammar?band=${word.band}`}
-              className="rounded-lg border border-border bg-card p-4 transition-colors hover:border-primary"
+              className="rounded-chip border border-border bg-card p-4 transition-colors hover:border-primary"
             >
               <span className="block text-sm font-medium">Sentence building</span>
               <span className="mt-1 block text-xs text-muted-foreground">{bandLabel} word order</span>
             </Link>
             <Link
               href={`/drills/listening?band=${word.band}`}
-              className="rounded-lg border border-border bg-card p-4 transition-colors hover:border-primary"
+              className="rounded-chip border border-border bg-card p-4 transition-colors hover:border-primary"
             >
               <span className="block text-sm font-medium">Listening</span>
               <span className="mt-1 block text-xs text-muted-foreground">{bandLabel} dialogue lines</span>

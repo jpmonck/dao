@@ -68,7 +68,7 @@ export function AddToDeck({ entries }: { entries: GlossaryEntry[] }) {
     <div className="flex flex-wrap items-center gap-2">
       <button
         onClick={add}
-        className="rounded-md border border-border px-2.5 py-1 text-xs font-medium hover:bg-muted"
+        className="rounded-chip border border-border px-2.5 py-1 text-xs font-medium hover:bg-muted"
       >
         {state === 'added'
           ? `Added to your deck`

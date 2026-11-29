@@ -67,7 +67,7 @@ export function WordSearch() {
         onChange={(event) => setQuery(event.target.value)}
         placeholder="Hanzi, pinyin, or English — 你好, nihao, hello"
         autoComplete="off"
-        className="mt-1 w-full rounded-lg border border-border bg-background px-3 py-2 text-base outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="mt-1 w-full rounded-chip border border-border bg-background px-3 py-2 text-base outline-none focus-visible:ring-2 focus-visible:ring-ring"
       />
 
       <div aria-live="polite" className="mt-2 min-h-6 text-sm text-muted-foreground">
@@ -81,7 +81,7 @@ export function WordSearch() {
       </div>
 
       {hits && hits.length > 0 ? (
-        <ul className="mt-2 divide-y divide-border rounded-lg border border-border">
+        <ul className="mt-2 divide-y divide-border rounded-chip border border-border">
           {hits.map((hit) => (
             <li key={hit.id}>
               <Link

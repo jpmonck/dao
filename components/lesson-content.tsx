@@ -126,18 +126,18 @@ export function LessonContent({ lessonId, phrases, isCompleted, signedIn = true 
     <>
       {/* Phrases */}
       <div className="mb-8 space-y-4">
-        <h2 className="text-2xl font-bold text-slate-900">Phrases</h2>
+        <h2 className="text-2xl font-bold text-text">Phrases</h2>
         {phrases.map((phrase, index) => (
           <Card key={index}>
             <CardContent className="pt-6">
               <div className="mb-4">
-                <div className="mb-2 text-3xl font-bold text-slate-900">
+                <div className="mb-2 text-3xl font-bold text-text">
                   {phrase.chinese}
                 </div>
-                <div className="mb-1 text-lg text-slate-600">
+                <div className="mb-1 text-lg text-text-muted">
                   {phrase.pinyin}
                 </div>
-                <div className="text-slate-700">{phrase.english}</div>
+                <div className="text-text">{phrase.english}</div>
               </div>
               <div className="flex gap-2">
                 <Button variant="outline" size="sm" disabled>
@@ -154,7 +154,7 @@ export function LessonContent({ lessonId, phrases, isCompleted, signedIn = true 
 
       {/* Error Display */}
       {error && (
-        <div className="mb-4 rounded-lg bg-red-50 p-4 text-sm text-red-600">
+        <div className="mb-4 rounded-chip bg-danger/10 p-4 text-sm text-danger">
           {error}
         </div>
       )}
@@ -180,12 +180,12 @@ export function LessonContent({ lessonId, phrases, isCompleted, signedIn = true 
             </Button>
           </>
         ) : (
-          <div className="w-full rounded-lg border border-slate-200 bg-white p-4 text-sm text-slate-600">
+          <div className="w-full rounded-chip border border-border bg-surface p-4 text-sm text-text-muted">
             Reading is open to everyone. Saving attempts needs an account so the
             record can follow you.{" "}
             <Link
               href="/auth/login"
-              className="font-medium text-blue-700 underline underline-offset-4"
+              className="font-medium text-brand underline underline-offset-4"
             >
               Sign in to save progress
             </Link>

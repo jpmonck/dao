@@ -85,7 +85,7 @@ export default function AtlasPage() {
             <li>
               <Link
                 href="/hsk"
-                className="rounded-sm underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                className="rounded-chip underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >
                 HSK spine
               </Link>
@@ -118,7 +118,7 @@ export default function AtlasPage() {
             Two scales, not one
           </h2>
           <div className="mt-3 grid gap-3 sm:grid-cols-3">
-            <div className="rounded-lg border border-border bg-card p-4">
+            <div className="rounded-chip border border-border bg-card p-4">
               <p className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
                 Guided path
               </p>
@@ -131,7 +131,7 @@ export default function AtlasPage() {
                 spends.
               </p>
             </div>
-            <div className="rounded-lg border border-border bg-card p-4">
+            <div className="rounded-chip border border-border bg-card p-4">
               <p className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
                 Library needed
               </p>
@@ -143,7 +143,7 @@ export default function AtlasPage() {
                 coverage. This is what the platform has to have.
               </p>
             </div>
-            <div className="rounded-lg border border-border bg-card p-4">
+            <div className="rounded-chip border border-border bg-card p-4">
               <p className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
                 Native media per year
               </p>
@@ -191,7 +191,7 @@ export default function AtlasPage() {
                 0,
               );
               return (
-                <div key={domain} className="rounded-lg border border-border bg-card p-3">
+                <div key={domain} className="rounded-chip border border-border bg-card p-3">
                   <dt className="flex items-baseline justify-between gap-2 font-medium">
                     {DOMAIN_LABEL[domain]}
                     <span className="text-xs font-normal tabular-nums text-muted-foreground">
@@ -223,10 +223,10 @@ export default function AtlasPage() {
 
           <ol className="mt-4 space-y-4">
             {byTier.map(({ tier, definition, items }) => (
-              <li key={tier} className={`rounded-lg border p-4 ${TIER_TONE[tier]}`}>
+              <li key={tier} className={`rounded-chip border p-4 ${TIER_TONE[tier]}`}>
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <h3 className="font-semibold">
-                    <span className="mr-2 rounded-sm border border-border bg-background px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-muted-foreground">
+                    <span className="mr-2 rounded-chip border border-border bg-background px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-muted-foreground">
                       Tier {tier}
                     </span>
                     {definition.name}
@@ -244,7 +244,7 @@ export default function AtlasPage() {
                   {items.map((milestone) => (
                     <li
                       key={milestone.id}
-                      className="rounded-md border border-border/70 bg-background/70 p-3"
+                      className="rounded-chip border border-border/70 bg-background/70 p-3"
                     >
                       <p className="flex items-baseline justify-between gap-2 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
                         {DOMAIN_LABEL[milestone.domain]}
@@ -266,12 +266,12 @@ export default function AtlasPage() {
                             .join(", ")}
                         </p>
                       ) : (
-                        <p className="mt-2 text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">
+                        <p className="mt-2 text-[11px] font-semibold text-success">
                           entry point
                         </p>
                       )}
                       {milestone.remediate.length > 0 ? (
-                        <p className="mt-1 text-[11px] leading-snug text-amber-700 dark:text-amber-400">
+                        <p className="mt-1 text-[11px] leading-snug text-warning">
                           <span className="font-semibold">if it fails →</span>{" "}
                           {milestone.remediate
                             .map((entry) => MILESTONES.find((m) => m.id === entry.id)?.title ?? entry.id)
@@ -286,7 +286,7 @@ export default function AtlasPage() {
           </ol>
         </section>
 
-        <section aria-labelledby="failure-heading" className="mt-10 rounded-lg border border-border bg-card p-5">
+        <section aria-labelledby="failure-heading" className="mt-10 rounded-chip border border-border bg-card p-5">
           <h2 id="failure-heading" className="text-lg font-semibold">
             What a failure edge actually says
           </h2>
@@ -297,9 +297,9 @@ export default function AtlasPage() {
           </p>
           <div className="mt-3 space-y-2">
             {listenFailure.repairs.map((repair) => (
-              <div key={repair.id} className="rounded-md border border-amber-500/30 bg-amber-500/5 p-3">
+              <div key={repair.id} className="rounded-chip border border-warning/30 bg-warning/5 p-3">
                 <p className="text-sm font-medium">
-                  Not more news → <span className="text-amber-800 dark:text-amber-300">{repair.title}</span>
+                  Not more news → <span className="text-warning">{repair.title}</span>
                   <span className="ml-2 text-xs font-normal tabular-nums text-muted-foreground">
                     {repair.hours} h
                   </span>
@@ -324,10 +324,10 @@ export default function AtlasPage() {
           <ul className="mt-4 grid gap-4 lg:grid-cols-2">
             {trails.map(({ trail, plan: route, withDetours }) => (
               <li key={trail.id}>
-                <article className="flex h-full flex-col rounded-lg border border-border bg-card p-5">
+                <article className="flex h-full flex-col rounded-chip border border-border bg-card p-5">
                   <header className="flex flex-wrap items-baseline justify-between gap-2">
                     <h3 className="text-lg font-semibold leading-tight">{trail.name}</h3>
-                    <span className="rounded-sm border border-border px-2 py-0.5 text-xs font-semibold tabular-nums">
+                    <span className="rounded-chip border border-border px-2 py-0.5 text-xs font-semibold tabular-nums">
                       {Math.round(route.totalHours).toLocaleString()} h
                     </span>
                   </header>
@@ -337,13 +337,13 @@ export default function AtlasPage() {
                   </p>
 
                   <dl className="mt-3 grid grid-cols-2 gap-2 text-xs">
-                    <div className="rounded-md border border-border/70 bg-background/40 px-2.5 py-2">
+                    <div className="rounded-chip border border-border/70 bg-background/40 px-2.5 py-2">
                       <dt className="text-[10px] uppercase tracking-wide text-muted-foreground">
                         Milestones
                       </dt>
                       <dd className="mt-0.5 font-semibold tabular-nums">{route.steps.length}</dd>
                     </div>
-                    <div className="rounded-md border border-border/70 bg-background/40 px-2.5 py-2">
+                    <div className="rounded-chip border border-border/70 bg-background/40 px-2.5 py-2">
                       <dt className="text-[10px] uppercase tracking-wide text-muted-foreground">
                         With all detours
                       </dt>
@@ -392,7 +392,7 @@ export default function AtlasPage() {
 
                   {trail.shortcut ? (
                     <p className="mt-3 border-t border-border pt-3 text-sm leading-relaxed text-muted-foreground">
-                      <span className="font-semibold text-amber-800 dark:text-amber-300">
+                      <span className="font-semibold text-warning">
                         Shortcut, and its cost:
                       </span>{" "}
                       {trail.shortcut.cost}
@@ -415,7 +415,7 @@ export default function AtlasPage() {
             coverage literature, not measurements of a labelled corpus.
           </p>
 
-          <div className="mt-4 overflow-x-auto rounded-lg border border-border">
+          <div className="mt-4 overflow-x-auto rounded-chip border border-border">
             <table className="w-full min-w-[42rem] border-collapse text-sm">
               <caption className="sr-only">
                 Usable fraction of the native corpus and library hours required, by tier
@@ -452,8 +452,8 @@ export default function AtlasPage() {
                       <span
                         className={
                           requirement.source === "authored"
-                            ? "rounded-sm border border-emerald-500/40 bg-emerald-500/10 px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wide text-emerald-700 dark:text-emerald-300"
-                            : "rounded-sm border border-sky-500/40 bg-sky-500/10 px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wide text-sky-700 dark:text-sky-300"
+                            ? "rounded-chip border border-success/40 bg-success/10 px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wide text-success"
+                            : "rounded-chip border border-brand/40 bg-brand/10 px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wide text-brand"
                         }
                       >
                         {requirement.source}
@@ -466,7 +466,7 @@ export default function AtlasPage() {
           </div>
 
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
-            <div className="rounded-lg border border-border bg-card p-4">
+            <div className="rounded-chip border border-border bg-card p-4">
               <p className="text-sm font-semibold">What has to be made</p>
               <p className="mt-1 text-2xl font-semibold tabular-nums">
                 {Math.round(plan.authoredHours).toLocaleString()} h
@@ -482,7 +482,7 @@ export default function AtlasPage() {
                 ours to create.
               </p>
             </div>
-            <div className="rounded-lg border border-border bg-card p-4">
+            <div className="rounded-chip border border-border bg-card p-4">
               <p className="text-sm font-semibold">What has to be levelled</p>
               <p className="mt-1 text-2xl font-semibold tabular-nums">
                 {Math.round(plan.indexedHours).toLocaleString()} h
@@ -501,7 +501,7 @@ export default function AtlasPage() {
           </div>
         </section>
 
-        <section aria-labelledby="next-heading" className="mt-10 rounded-lg border border-border bg-card p-5">
+        <section aria-labelledby="next-heading" className="mt-10 rounded-chip border border-border bg-card p-5">
           <h2 id="next-heading" className="text-lg font-semibold">
             Where this goes next
           </h2>
@@ -529,19 +529,19 @@ export default function AtlasPage() {
           <p className="mt-4 flex flex-wrap gap-2 text-sm">
             <Link
               href="/plan"
-              className="rounded-md border border-border px-3 py-1.5 font-medium hover:bg-muted"
+              className="rounded-chip border border-border px-3 py-1.5 font-medium hover:bg-muted"
             >
               Today&apos;s plan
             </Link>
             <Link
               href="/shapes"
-              className="rounded-md border border-border px-3 py-1.5 font-medium hover:bg-muted"
+              className="rounded-chip border border-border px-3 py-1.5 font-medium hover:bg-muted"
             >
               Study shapes
             </Link>
             <Link
               href="/immerse"
-              className="rounded-md border border-border px-3 py-1.5 font-medium hover:bg-muted"
+              className="rounded-chip border border-border px-3 py-1.5 font-medium hover:bg-muted"
             >
               Immersion sources
             </Link>

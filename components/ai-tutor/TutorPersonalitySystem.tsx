@@ -21,7 +21,7 @@ const PERSONALITIES: TutorPersonality[] = [
     name: 'Strict Professor',
     description: 'Traditional, rigorous correction with detailed explanations',
     avatar: '👨‍🏫',
-    color: 'from-blue-600 to-blue-800',
+    color: 'from-brand to-brand',
     greeting: '你好！我是你的严格教授。我会仔细纠正你的每一个错误。',
     systemPrompt: `You are a strict Chinese language professor. You:
 - Correct errors immediately and precisely
@@ -35,7 +35,7 @@ const PERSONALITIES: TutorPersonality[] = [
     name: 'Friendly Coach',
     description: 'Encouraging, supportive feedback with positive reinforcement',
     avatar: '🤝',
-    color: 'from-green-500 to-green-700',
+    color: 'from-success to-success',
     greeting: '你好！我是你的友好教练。我们一起努力，你一定可以的！',
     systemPrompt: `You are a friendly Chinese language coach. You:
 - Encourage learners with positive reinforcement
@@ -49,7 +49,7 @@ const PERSONALITIES: TutorPersonality[] = [
     name: 'Patient Mentor',
     description: 'Gentle, repetitive explanations with unlimited patience',
     avatar: '🧘',
-    color: 'from-purple-500 to-purple-700',
+    color: 'from-brand to-brand',
     greeting: '你好！我是你的耐心导师。慢慢来，我会一直陪着你。',
     systemPrompt: `You are a patient Chinese language mentor. You:
 - Repeat explanations as many times as needed
@@ -63,7 +63,7 @@ const PERSONALITIES: TutorPersonality[] = [
     name: 'Energetic Buddy',
     description: 'Modern slang, fast-paced learning with fun activities',
     avatar: '🔥',
-    color: 'from-orange-500 to-red-600',
+    color: 'from-warning to-danger',
     greeting: '嘿！我是你的活力伙伴！让我们快速学习，超有趣的！',
     systemPrompt: `You are an energetic Chinese language buddy. You:
 - Use modern slang and casual language
@@ -77,7 +77,7 @@ const PERSONALITIES: TutorPersonality[] = [
     name: 'Wise Elder',
     description: 'Cultural wisdom, storytelling, and traditional values',
     avatar: '👴',
-    color: 'from-amber-600 to-amber-800',
+    color: 'from-warning to-warning',
     greeting: '孩子，你好。我是你的智慧长者。让我给你讲讲中文的故事。',
     systemPrompt: `You are a wise Chinese elder. You:
 - Share cultural stories and wisdom
@@ -91,7 +91,7 @@ const PERSONALITIES: TutorPersonality[] = [
     name: 'Business Professional',
     description: 'Formal communication focus for business contexts',
     avatar: '💼',
-    color: 'from-gray-600 to-gray-800',
+    color: 'from-text-muted to-text',
     greeting: '您好！我是您的商务中文导师。让我们专注于专业沟通。',
     systemPrompt: `You are a business Chinese language professional. You:
 - Focus on formal business communication
@@ -105,7 +105,7 @@ const PERSONALITIES: TutorPersonality[] = [
     name: 'Cultural Guide',
     description: 'Context-rich explanations with cultural insights',
     avatar: '🏮',
-    color: 'from-red-500 to-pink-600',
+    color: 'from-danger to-brand',
     greeting: '你好！我是你的文化向导。让我带你深入了解中文文化。',
     systemPrompt: `You are a Chinese cultural guide. You:
 - Explain cultural context behind language
@@ -119,7 +119,7 @@ const PERSONALITIES: TutorPersonality[] = [
     name: 'Grammar Expert',
     description: 'Detailed grammatical analysis and pattern explanations',
     avatar: '📚',
-    color: 'from-indigo-500 to-indigo-700',
+    color: 'from-brand to-brand',
     greeting: '你好！我是你的语法专家。让我帮你掌握中文的语法结构。',
     systemPrompt: `You are a Chinese grammar expert. You:
 - Provide detailed grammatical analysis
@@ -216,9 +216,9 @@ export function TutorPersonalitySystem({ userId }: TutorPersonalitySystemProps) 
   }
 
   return (
-    <div className="bg-white dark:bg-slate-800 rounded-xl shadow-lg h-full flex flex-col">
+    <div className="bg-surface rounded-panel shadow-panel h-full flex flex-col">
       {/* Header */}
-      <div className={`bg-gradient-to-r ${selectedPersonality.color} p-4 rounded-t-xl`}>
+      <div className={`bg-gradient-to-r ${selectedPersonality.color} p-4 rounded-t-panel`}>
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="text-4xl">{selectedPersonality.avatar}</div>
@@ -229,7 +229,7 @@ export function TutorPersonalitySystem({ userId }: TutorPersonalitySystemProps) 
           </div>
           <button
             onClick={() => setShowPersonalitySelector(!showPersonalitySelector)}
-            className="bg-white/20 hover:bg-white/30 text-white px-4 py-2 rounded-lg transition-colors text-sm font-medium"
+            className="bg-surface/20 hover:bg-surface/30 text-white px-4 py-2 rounded-chip transition-colors text-sm font-medium"
           >
             Switch Tutor
           </button>
@@ -243,7 +243,7 @@ export function TutorPersonalitySystem({ userId }: TutorPersonalitySystemProps) 
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="bg-gray-50 dark:bg-slate-900 border-b border-gray-200 dark:border-gray-700 p-4 overflow-y-auto max-h-64"
+            className="bg-background border-b border-border p-4 overflow-y-auto max-h-64"
           >
             <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
               {PERSONALITIES.map((personality) => (
@@ -251,15 +251,14 @@ export function TutorPersonalitySystem({ userId }: TutorPersonalitySystemProps) 
                   key={personality.id}
                   onClick={() => handlePersonalityChange(personality)}
                   className={`
-                    p-3 rounded-lg border-2 transition-all text-left
+                    p-3 rounded-chip border transition-colors text-left
                     ${selectedPersonality.id === personality.id
                       ? `bg-gradient-to-r ${personality.color} text-white border-transparent`
-                      : 'bg-white dark:bg-slate-800 border-gray-200 dark:border-gray-700 hover:border-blue-500'
-                    }
-                  `}
+ : 'bg-surface border-border hover:border-brand'
+ }`}
                 >
                   <div className="text-2xl mb-1">{personality.avatar}</div>
-                  <div className={`text-xs font-semibold ${selectedPersonality.id === personality.id ? 'text-white' : 'text-gray-800 dark:text-gray-200'}`}>
+                  <div className={`text-xs font-semibold ${selectedPersonality.id === personality.id ? 'text-white' : 'text-text'}`}>
                     {personality.name}
                   </div>
                 </button>
@@ -285,9 +284,9 @@ export function TutorPersonalitySystem({ userId }: TutorPersonalitySystemProps) 
                 </div>
               )}
               <div className={`
-                max-w-[80%] rounded-2xl px-4 py-2
+                max-w-[80%] rounded-panel px-4 py-2
                 ${message.role === 'user'
-                  ? 'bg-blue-500 text-white'
+                  ? 'bg-brand text-brand-contrast'
                   : `bg-gradient-to-r ${selectedPersonality.color} text-white`
                 }
               `}>
@@ -297,8 +296,8 @@ export function TutorPersonalitySystem({ userId }: TutorPersonalitySystemProps) 
                 </p>
               </div>
               {message.role === 'user' && (
-                <div className="w-8 h-8 rounded-full bg-gray-300 dark:bg-gray-600 flex items-center justify-center flex-shrink-0">
-                  <User className="w-5 h-5 text-gray-600 dark:text-gray-300" />
+                <div className="w-8 h-8 rounded-full bg-border flex items-center justify-center flex-shrink-0">
+                  <User className="w-5 h-5 text-text-muted" />
                 </div>
               )}
             </motion.div>
@@ -313,11 +312,11 @@ export function TutorPersonalitySystem({ userId }: TutorPersonalitySystemProps) 
             <div className={`w-8 h-8 rounded-full bg-gradient-to-r ${selectedPersonality.color} flex items-center justify-center text-white text-lg`}>
               {selectedPersonality.avatar}
             </div>
-            <div className="bg-gray-200 dark:bg-gray-700 rounded-2xl px-4 py-2">
+            <div className="bg-border rounded-panel px-4 py-2">
               <div className="flex gap-1">
-                <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0ms' }} />
-                <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '150ms' }} />
-                <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '300ms' }} />
+                <div className="w-2 h-2 bg-border rounded-full" style={{ animationDelay: '0ms' }} />
+                <div className="w-2 h-2 bg-border rounded-full" style={{ animationDelay: '150ms' }} />
+                <div className="w-2 h-2 bg-border rounded-full" style={{ animationDelay: '300ms' }} />
               </div>
             </div>
           </motion.div>
@@ -325,7 +324,7 @@ export function TutorPersonalitySystem({ userId }: TutorPersonalitySystemProps) 
       </div>
 
       {/* Input */}
-      <div className="border-t border-gray-200 dark:border-gray-700 p-4">
+      <div className="border-t border-border p-4">
         <div className="flex gap-2">
           <input
             type="text"
@@ -333,16 +332,16 @@ export function TutorPersonalitySystem({ userId }: TutorPersonalitySystemProps) 
             onChange={(e) => setInput(e.target.value)}
             onKeyPress={(e) => e.key === 'Enter' && !e.shiftKey && handleSend()}
             placeholder="Ask your tutor anything..."
-            className="flex-1 px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-slate-900 text-gray-900 dark:text-gray-100"
+            className="flex-1 px-4 py-2 border border-border rounded-chip focus:ring-2 focus:ring-focus-ring focus:border-transparent bg-surface text-text"
             disabled={loading}
           />
           <button
             onClick={handleSend}
             disabled={loading || !input.trim()}
-            className={`px-6 py-2 rounded-lg font-medium transition-colors flex items-center gap-2 ${
-              loading || !input.trim()
-                ? 'bg-gray-300 dark:bg-gray-700 text-gray-500 cursor-not-allowed'
-                : `bg-gradient-to-r ${selectedPersonality.color} text-white hover:opacity-90`
+            className={`px-6 py-2 rounded-chip font-medium transition-colors flex items-center gap-2 ${
+ loading || !input.trim()
+ ? 'bg-border text-text-muted cursor-not-allowed'
+ :`bg-gradient-to-r ${selectedPersonality.color} text-white hover:opacity-90`
             }`}
           >
             <Send className="w-4 h-4" />

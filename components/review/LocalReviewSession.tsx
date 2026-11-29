@@ -167,12 +167,12 @@ export function LocalReviewSession() {
 
   if (error) {
     return (
-      <div className="rounded-xl border border-border p-5 text-sm">
+      <div className="rounded-panel border border-border p-5 text-sm">
         <p>{error}</p>
         <button
           type="button"
           onClick={() => void seed(cards, band)}
-          className="mt-3 rounded-lg border border-border px-3 py-1.5 font-medium"
+          className="mt-3 rounded-chip border border-border px-3 py-1.5 font-medium"
         >
           Try again
         </button>
@@ -184,7 +184,7 @@ export function LocalReviewSession() {
     const next = nextLocalReviewDue(cards);
     return (
       <div className="space-y-5">
-        <div className="rounded-xl border border-border bg-card p-5">
+        <div className="rounded-panel border border-border bg-card p-5">
           <h2 className="text-base font-semibold">
             {reviewed > 0 ? "Done for today" : "Nothing due right now"}
           </h2>
@@ -199,14 +199,14 @@ export function LocalReviewSession() {
               type="button"
               disabled={busy}
               onClick={() => void seed(cards, band)}
-              className="rounded-lg bg-primary px-3 py-1.5 font-medium text-primary-foreground disabled:opacity-60"
+              className="rounded-chip bg-primary px-3 py-1.5 font-medium text-primary-foreground disabled:opacity-60"
             >
               {busy ? "Loading…" : `Add ${SEED_BATCH} new words`}
             </button>
-            <Link href="/drills" className="rounded-lg border border-border px-3 py-1.5 font-medium">
+            <Link href="/drills" className="rounded-chip border border-border px-3 py-1.5 font-medium">
               Drill instead
             </Link>
-            <Link href="/plan" className="rounded-lg border border-border px-3 py-1.5 font-medium">
+            <Link href="/plan" className="rounded-chip border border-border px-3 py-1.5 font-medium">
               Today&apos;s plan
             </Link>
           </div>
@@ -223,7 +223,7 @@ export function LocalReviewSession() {
               setQueue([]);
               setReviewed(0);
             }}
-            className="mt-2 rounded-lg border border-border px-3 py-1.5 font-medium text-foreground hover:bg-secondary"
+            className="mt-2 rounded-chip border border-border px-3 py-1.5 font-medium text-foreground hover:bg-secondary"
           >
             Delete review cards
           </button>
@@ -241,7 +241,7 @@ export function LocalReviewSession() {
         <p className="tabular-nums">{reviewed} reviewed</p>
       </div>
 
-      <article className="mt-3 rounded-xl border border-border bg-card p-6 text-center">
+      <article className="mt-3 rounded-panel border border-border bg-card p-6 text-center">
         <p lang="zh-CN" className="text-6xl font-semibold tracking-tight">
           {current.hanzi}
         </p>
@@ -258,7 +258,7 @@ export function LocalReviewSession() {
           <button
             type="button"
             onClick={() => setRevealed(true)}
-            className="mt-5 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
+            className="mt-5 rounded-chip bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
           >
             Show answer
           </button>
@@ -274,7 +274,7 @@ export function LocalReviewSession() {
                 key={rating}
                 type="button"
                 onClick={() => grade(rating)}
-                className="rounded-lg border border-border px-3 py-2 text-sm font-medium hover:bg-secondary"
+                className="rounded-chip border border-border px-3 py-2 text-sm font-medium hover:bg-secondary"
               >
                 <span className="block">{label}</span>
                 <span className="mt-0.5 block text-xs font-normal text-muted-foreground">

@@ -56,10 +56,10 @@ function normalize(value: string): string {
 }
 
 const OPTION_BASE =
-  "flex w-full items-start justify-between gap-2 rounded-lg border px-3 py-2.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-default";
+  "flex w-full items-start justify-between gap-2 rounded-chip border px-3 py-2.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-default";
 
 const PRIMARY_BUTTON =
-  "inline-flex items-center justify-center rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50";
+  "inline-flex items-center justify-center rounded-chip bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50";
 
 export function GrammarDrill({ exercises }: GrammarDrillProps) {
   const total = exercises.length;
@@ -194,7 +194,7 @@ export function GrammarDrill({ exercises }: GrammarDrillProps) {
 
   if (total === 0) {
     return (
-      <section className="rounded-xl border border-dashed border-border p-6 text-sm text-muted-foreground">
+      <section className="rounded-panel border border-dashed border-border p-6 text-sm text-muted-foreground">
         No exercises were generated for this band.
       </section>
     );
@@ -227,7 +227,7 @@ export function GrammarDrill({ exercises }: GrammarDrillProps) {
       {finished ? (
         <section
           aria-labelledby="grammar-drill-summary"
-          className="mt-4 rounded-xl border border-border bg-card p-4 sm:p-6"
+          className="mt-4 rounded-panel border border-border bg-card p-4 sm:p-6"
         >
           <h3
             id="grammar-drill-summary"
@@ -253,7 +253,7 @@ export function GrammarDrill({ exercises }: GrammarDrillProps) {
                     {point.correct}/{point.total}
                   </span>
                   {point.correct < point.total ? (
-                    <span className="rounded bg-secondary px-1.5 py-0.5 text-[11px] font-medium text-secondary-foreground">
+                    <span className="rounded-chip bg-secondary px-1.5 py-0.5 text-[11px] font-medium text-secondary-foreground">
                       needs review
                     </span>
                   ) : null}
@@ -272,7 +272,7 @@ export function GrammarDrill({ exercises }: GrammarDrillProps) {
         <article
           key={exercise.id}
           aria-labelledby={`${exercise.id}-instruction`}
-          className="mt-4 rounded-xl border border-border bg-card p-4 sm:p-6"
+          className="mt-4 rounded-panel border border-border bg-card p-4 sm:p-6"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-xs font-semibold uppercase tracking-wide text-primary">
@@ -337,9 +337,9 @@ export function GrammarDrill({ exercises }: GrammarDrillProps) {
             {result ? (
               <div
                 className={cn(
-                  "mt-4 rounded-lg border p-3",
+                  "mt-4 rounded-chip border p-3",
                   result.correct
-                    ? "border-emerald-600/40 bg-emerald-50 text-emerald-950 dark:border-emerald-500/40 dark:bg-emerald-950/30 dark:text-emerald-100"
+                    ? "border-success/40 bg-success/10 text-success"
                     : "border-destructive/40 bg-destructive/5 text-foreground",
                 )}
               >
@@ -369,7 +369,7 @@ export function GrammarDrill({ exercises }: GrammarDrillProps) {
                     ? `"${exercise.explanation}"`
                     : "No explanation is recorded for this point yet."}
                   {exercise.explanationSource === "auto-drafted" ? (
-                    <span className="ml-1 font-medium text-amber-700 dark:text-amber-300">
+                    <span className="ml-1 font-medium text-warning">
                       Auto-drafted explanation, needs review.
                     </span>
                   ) : null}
@@ -406,7 +406,7 @@ function ClozeQuestion({
     <div className="mt-4">
       <p
         lang="zh-Hans"
-        className="break-words rounded-lg border border-border bg-secondary/60 px-3 py-3 text-xl font-medium leading-relaxed sm:text-2xl"
+        className="break-words rounded-chip border border-border bg-secondary/60 px-3 py-3 text-xl font-medium leading-relaxed sm:text-2xl"
       >
         {exercise.text}
       </p>
@@ -424,7 +424,7 @@ function ClozeQuestion({
                 OPTION_BASE,
                 !answered && "border-border bg-background hover:bg-secondary",
                 answered && isAnswer
-                  ? "border-emerald-600/60 bg-emerald-50 text-emerald-950 dark:border-emerald-500/60 dark:bg-emerald-950/40 dark:text-emerald-100"
+                  ? "border-success/60 bg-success/10 text-success"
                   : null,
                 answered && isChoice && !isAnswer
                   ? "border-destructive/60 bg-destructive/10"
@@ -436,7 +436,7 @@ function ClozeQuestion({
                 {option}
               </span>
               {answered && isAnswer ? (
-                <span className="shrink-0 text-xs font-medium text-emerald-700 dark:text-emerald-300">
+                <span className="shrink-0 text-xs font-medium text-success">
                   Correct answer
                 </span>
               ) : null}
@@ -470,7 +470,7 @@ function OrderQuestion({
       <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
         Your order
       </p>
-      <ol className="mt-2 flex min-h-12 flex-wrap gap-2 rounded-lg border border-dashed border-border bg-secondary/40 p-2">
+      <ol className="mt-2 flex min-h-12 flex-wrap gap-2 rounded-chip border border-dashed border-border bg-secondary/40 p-2">
         {picks.length === 0 ? (
           <li className="px-1 py-1 text-sm text-muted-foreground">No fragments chosen yet.</li>
         ) : null}
@@ -481,7 +481,7 @@ function OrderQuestion({
               onClick={() => onRemove(fragmentIndex)}
               disabled={answered}
               aria-label={`Remove fragment ${position + 1}: ${exercise.fragments[fragmentIndex]}`}
-              className="max-w-full break-words rounded-md border border-border bg-background px-2.5 py-1.5 text-left text-base hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-default"
+              className="max-w-full break-words rounded-chip border border-border bg-background px-2.5 py-1.5 text-left text-base hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-default"
             >
               <span className="mr-1 text-xs tabular-nums text-muted-foreground">
                 {position + 1}.
@@ -508,7 +508,7 @@ function OrderQuestion({
               onClick={() => onAdd(fragmentIndex)}
               disabled={selected || answered}
               className={cn(
-                "max-w-full break-words rounded-md border border-border bg-background px-2.5 py-1.5 text-left text-base hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-default",
+                "max-w-full break-words rounded-chip border border-border bg-background px-2.5 py-1.5 text-left text-base hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-default",
                 selected && "opacity-40",
               )}
             >
@@ -549,7 +549,7 @@ function TranslateQuestion({
         autoComplete="off"
         spellCheck={false}
         placeholder="Type the sentence in Chinese."
-        className="mt-2 w-full resize-y rounded-lg border border-input bg-background px-3 py-2 text-base leading-relaxed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:opacity-70"
+        className="mt-2 w-full resize-y rounded-chip border border-input bg-background px-3 py-2 text-base leading-relaxed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:opacity-70"
       />
       {!answered ? (
         <div className="mt-2 flex justify-end">

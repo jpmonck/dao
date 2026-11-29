@@ -48,7 +48,7 @@ export function SpeakButton({ text, rate = 0.85, label, className }: SpeakButton
         type="button"
         onClick={speak}
         aria-label={label ?? `Hear ${text}`}
-        className="inline-flex items-center gap-1.5 rounded-lg border border-border px-2.5 py-1 text-xs font-medium hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="inline-flex items-center gap-1.5 rounded-chip border border-border px-2.5 py-1 text-xs font-medium hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
         {speaking ? "Speaking…" : "Listen"}
