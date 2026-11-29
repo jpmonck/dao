@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T04:00:13.905Z",
+  "generatedAt": "2026-11-29T04:08:08.108Z",
   "provider": "azure",
   "entries": {
     "w00004": {
@@ -13209,6 +13209,146 @@
       "text": "他一边工作，一边学习中文。",
       "file": "/audio/zh/637f9396c6d68cd5eda0868375901aee79747fc4.mp3",
       "bytes": 20304,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:有一个女儿，一个儿子。": {
+      "lang": "zh",
+      "text": "有一个女儿，一个儿子。",
+      "file": "/audio/zh/531c6984d98cb5a952f46bb740235d8248147669.mp3",
+      "bytes": 15840,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:妹妹有孩子吗？": {
+      "lang": "zh",
+      "text": "妹妹有孩子吗？",
+      "file": "/audio/zh/e6729da8d68587b09ade7722ffeda157cee548cd.mp3",
+      "bytes": 11520,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我家有六口人：爸爸、妈妈、哥哥、姐姐、妹妹、我。": {
+      "lang": "zh",
+      "text": "我家有六口人：爸爸、妈妈、哥哥、姐姐、妹妹、我。",
+      "file": "/audio/zh/acf2be543c8a0c84d63923becd5fd530bef80260.mp3",
+      "bytes": 38448,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:你家有几口人？": {
+      "lang": "zh",
+      "text": "你家有几口人？",
+      "file": "/audio/zh/fb0985567ba341614012b94f9feafd34ed19a866.mp3",
+      "bytes": 12240,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:不是。爸爸、妈妈是老师。": {
+      "lang": "zh",
+      "text": "不是。爸爸、妈妈是老师。",
+      "file": "/audio/zh/cae8fcdb615eee6aa1ad9ddfd19a7955ef830416.mp3",
+      "bytes": 23184,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:你家人都是学生吗？": {
+      "lang": "zh",
+      "text": "你家人都是学生吗？",
+      "file": "/audio/zh/d3b0f98a9e5c600ee28949679ee64e17c9258dbe.mp3",
+      "bytes": 13680,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我吃包子、饺子。": {
+      "lang": "zh",
+      "text": "我吃包子、饺子。",
+      "file": "/audio/zh/8fb8d2bf2b9b9cddda25b30447c535edc67e00b8.mp3",
+      "bytes": 14832,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我吃米饭、菜、鸡蛋。你呢？": {
+      "lang": "zh",
+      "text": "我吃米饭、菜、鸡蛋。你呢？",
+      "file": "/audio/zh/e03e2be00bcfc1e6d1b967a39a83ee5852cfdf6f.mp3",
+      "bytes": 25344,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我喝牛奶。": {
+      "lang": "zh",
+      "text": "我喝牛奶。",
+      "file": "/audio/zh/1b85e74803ca8a1680401b2c95784de2bc0d7676.mp3",
+      "bytes": 10368,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:你喝什么？": {
+      "lang": "zh",
+      "text": "你喝什么？",
+      "file": "/audio/zh/25e1f69133398390236fbf8c17a33944e9f1238d.mp3",
+      "bytes": 9792,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:好。茶、水果、面包都很好，我想吃苹果。": {
+      "lang": "zh",
+      "text": "好。茶、水果、面包都很好，我想吃苹果。",
+      "file": "/audio/zh/326ea6b655db5839a160f42d85e76cd61d4fe236.mp3",
+      "bytes": 33696,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:有，衣服都在超市里。": {
+      "lang": "zh",
+      "text": "有，衣服都在超市里。",
+      "file": "/audio/zh/624518749f175b334d8eae30d52693ebf7cb7446.mp3",
+      "bytes": 16560,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:请问，这个杯子多少钱？": {
+      "lang": "zh",
+      "text": "请问，这个杯子多少钱？",
+      "file": "/audio/zh/913e486e8671c9f1c328d74eeb9cf4f8dd73cb3e.mp3",
+      "bytes": 17856,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:贵了，便宜一点儿吧。": {
+      "lang": "zh",
+      "text": "贵了，便宜一点儿吧。",
+      "file": "/audio/zh/8f3210dd7009e3839a4c8581181ef745427a112a.mp3",
+      "bytes": 14544,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我要买两个，你们商店有衣服吗？": {
+      "lang": "zh",
+      "text": "我要买两个，你们商店有衣服吗？",
+      "file": "/audio/zh/681b43d2e8a9de13ef41cb154fd43503a309ee0f.mp3",
+      "bytes": 20592,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:你的房间在这儿。": {
+      "lang": "zh",
+      "text": "你的房间在这儿。",
+      "file": "/audio/zh/6ede9e7684540fd3cc75f3ba5d84c9974742c848.mp3",
+      "bytes": 11952,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:书店、饭店呢？": {
+      "lang": "zh",
+      "text": "书店、饭店呢？",
+      "file": "/audio/zh/d4809ab255204329dc27509db796fcf5261c9c20.mp3",
+      "bytes": 14112,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:请问，我的房间在哪儿？": {
+      "lang": "zh",
+      "text": "请问，我的房间在哪儿？",
+      "file": "/audio/zh/7b5a769dd0fcc3fd057006582494f9e47ee018a3.mp3",
+      "bytes": 15984,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:学校在那儿。大学、中学都在那儿。": {
+      "lang": "zh",
+      "text": "学校在那儿。大学、中学都在那儿。",
+      "file": "/audio/zh/69c503cbb677c248ad010c16e47171d69e49f21a.mp3",
+      "bytes": 25776,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:书店、饭店在学校里边。医院、电影院、公司都在那儿。": {
+      "lang": "zh",
+      "text": "书店、饭店在学校里边。医院、电影院、公司都在那儿。",
+      "file": "/audio/zh/f582671ce7d5794d4a4b82fe7b227f3b0eef8163.mp3",
+      "bytes": 41040,
       "voice": "zh-CN-XiaoxiaoNeural"
     }
   }

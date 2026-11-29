@@ -220,50 +220,56 @@
     {
       "unitId": "hsk1-u005",
       "title": "My family",
-      "setting": "Two classmates look at a family photo.",
+      "setting": "A new classmate asks about the family in B's photo.",
       "turns": [
         {
           "speaker": "A",
-          "hanzi": "你家有孩子吗？",
-          "pinyin": "nǐ jiā yǒu hái zi ma？",
-          "en": "Are there children in your family?"
+          "hanzi": "你家有几口人？",
+          "pinyin": "nǐ jiā yǒu jǐ kǒu rén？",
+          "en": "How many people are there in your family?"
         },
         {
           "speaker": "B",
-          "hanzi": "我家有爸爸、妈妈、哥哥、妹妹。",
-          "pinyin": "wǒ jiā yǒu bà ba、mā ma、gē ge、mèi mei。",
-          "en": "In my family there are my dad, mum, older brother and younger sister."
+          "hanzi": "我家有六口人：爸爸、妈妈、哥哥、姐姐、妹妹、我。",
+          "pinyin": "wǒ jiā yǒu liù kǒu rén：bà ba、mā ma、gē ge、jiě jie、mèi mei、wǒ。",
+          "en": "Six of us: my dad, mum, older brother, older sister, younger sister and me."
         },
         {
           "speaker": "A",
-          "hanzi": "你有儿子吗？",
-          "pinyin": "nǐ yǒu ér zi ma？",
-          "en": "Do you have a son?"
+          "hanzi": "妹妹有孩子吗？",
+          "pinyin": "mèi mei yǒu hái zi ma？",
+          "en": "Does your younger sister have children?"
         },
         {
           "speaker": "B",
-          "hanzi": "我有儿子，他是学生。",
-          "pinyin": "wǒ yǒu ér zi，tā shì xué shēng。",
-          "en": "I have a son; he's a student."
+          "hanzi": "有一个女儿，一个儿子。",
+          "pinyin": "yǒu yí ge nǚ ér，yí ge ér zi。",
+          "en": "She has a daughter and a son."
         },
         {
           "speaker": "A",
-          "hanzi": "很好！",
-          "pinyin": "hěn hǎo！",
-          "en": "Very good!"
+          "hanzi": "你家人都是学生吗？",
+          "pinyin": "nǐ jiā rén dōu shì xué sheng ma？",
+          "en": "Is everyone in your family a student?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "不是。爸爸、妈妈是老师。",
+          "pinyin": "bú shì。bà ba、mā ma shì lǎo shī。",
+          "en": "No. My dad and mum are teachers."
         }
       ],
       "targetWords": [
         "家",
         "孩子",
-        "儿子"
+        "家人"
       ],
-      "notes": "有 with a list is how family gets introduced: the list is the object, not a string of separate sentences."
+      "notes": "几口人 is the counting phrase for a household, and one 有 carries the whole list as its object: 我家有六口人：… The list then answers the question without repeating 有."
     },
     {
       "unitId": "hsk1-u006",
       "title": "Lunch",
-      "setting": "Two colleagues decide what to eat and what to drink.",
+      "setting": "Two colleagues work out what to eat and what to drink.",
       "turns": [
         {
           "speaker": "A",
@@ -273,52 +279,53 @@
         },
         {
           "speaker": "B",
-          "hanzi": "我吃包子。",
-          "pinyin": "wǒ chī bāo zi。",
-          "en": "I'm having baozi."
+          "hanzi": "我吃米饭、菜、鸡蛋。你呢？",
+          "pinyin": "wǒ chī mǐ fàn、cài、jī dàn。nǐ ne？",
+          "en": "Rice, a dish and egg. You?"
         },
         {
           "speaker": "A",
-          "hanzi": "我吃饺子。你喝什么？",
-          "pinyin": "wǒ chī jiǎo zi。nǐ hē shén me？",
-          "en": "I'm having dumplings. What are you drinking?"
+          "hanzi": "我吃包子、饺子。",
+          "pinyin": "wǒ chī bāo zi、jiǎo zi。",
+          "en": "I'm having baozi and dumplings."
         },
         {
           "speaker": "B",
-          "hanzi": "我喝茶，谢谢。",
-          "pinyin": "wǒ hē chá，xiè xie。",
-          "en": "I'm drinking tea, thanks."
+          "hanzi": "你喝什么？",
+          "pinyin": "nǐ hē shén me？",
+          "en": "What are you drinking?"
         },
         {
           "speaker": "A",
-          "hanzi": "好，我喝牛奶。",
-          "pinyin": "hǎo，wǒ hē niú nǎi。",
-          "en": "OK — I'll have milk."
+          "hanzi": "我喝牛奶。",
+          "pinyin": "wǒ hē niú nǎi。",
+          "en": "I'm having milk."
         },
         {
           "speaker": "B",
-          "hanzi": "谢谢！再见！",
-          "pinyin": "xiè xie！zài jiàn！",
-          "en": "Thanks! See you!"
+          "hanzi": "好。茶、水果、面包都很好，我想吃苹果。",
+          "pinyin": "hǎo。chá、shuǐ guǒ、miàn bāo dōu hěn hǎo，wǒ xiǎng chī píng guǒ。",
+          "en": "Good. The tea, fruit and bread are all nice — I think I'll have an apple."
         }
       ],
       "targetWords": [
         "吃",
         "喝",
-        "包子"
+        "饺子",
+        "面包"
       ],
-      "notes": "吃 and 喝 are kept apart on purpose: mixing them is the first collocation error a learner makes."
+      "notes": "吃 takes solid food and 喝 takes liquid: 吃饭、吃菜、吃鸡蛋 against 喝茶、喝水、喝牛奶. Mixing the two verbs is the first collocation error a learner makes, so every line here keeps them apart."
     },
     {
       "unitId": "hsk1-u007",
       "title": "Two cups",
-      "setting": "A customer asks the price of a cup in a small shop.",
+      "setting": "A customer haggles over a cup in a small shop, then asks what else they sell.",
       "turns": [
         {
           "speaker": "A",
-          "hanzi": "请问，杯子多少钱？",
-          "pinyin": "qǐng wèn，bēi zi duō shao qián？",
-          "en": "Excuse me, how much is a cup?"
+          "hanzi": "请问，这个杯子多少钱？",
+          "pinyin": "qǐng wèn，zhè ge bēi zi duō shao qián？",
+          "en": "Excuse me, how much is this cup?"
         },
         {
           "speaker": "B",
@@ -328,72 +335,86 @@
         },
         {
           "speaker": "A",
-          "hanzi": "我买两个杯子。",
-          "pinyin": "wǒ mǎi liǎng ge bēi zi。",
-          "en": "I'll take two cups."
+          "hanzi": "贵了，便宜一点儿吧。",
+          "pinyin": "guì le，pián yi yì diǎn ér ba。",
+          "en": "That's too dear — knock a bit off."
         },
         {
           "speaker": "B",
-          "hanzi": "好，二十块。",
-          "pinyin": "hǎo，èr shí kuài。",
-          "en": "OK — twenty yuan."
+          "hanzi": "好，八块。",
+          "pinyin": "hǎo，bā kuài。",
+          "en": "OK, eight."
         },
         {
           "speaker": "A",
-          "hanzi": "谢谢！",
-          "pinyin": "xiè xie！",
-          "en": "Thanks!"
+          "hanzi": "我要买两个，你们商店有衣服吗？",
+          "pinyin": "wǒ yào mǎi liǎng ge，nǐ men shāng diàn yǒu yī fu ma？",
+          "en": "I'll take two. Do you sell clothes here?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "有，衣服都在超市里。",
+          "pinyin": "yǒu，yī fu dōu zài chāo shì lǐ。",
+          "en": "Yes — the clothes are all in the supermarket."
         }
       ],
       "targetWords": [
         "杯子",
         "块",
-        "买"
+        "买",
+        "便宜"
       ],
-      "notes": "两个 rather than 二个, because 两 before a measure word is the first exception a beginner meets."
+      "notes": "贵了，便宜一点儿吧 is the whole haggling move: 了 marks the new state, 一点儿 softens the ask, 吧 turns it into a suggestion. 两个, never 二个, because 两 stands before a measure word."
     },
     {
       "unitId": "hsk1-u008",
       "title": "Where is it?",
-      "setting": "A new student asks where the school and the hospital are.",
+      "setting": "A new student is shown round campus with a map.",
       "turns": [
+        {
+          "speaker": "A",
+          "hanzi": "请问，我的房间在哪儿？",
+          "pinyin": "qǐng wèn，wǒ de fáng jiān zài nǎ ér？",
+          "en": "Excuse me, where is my room?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "你的房间在这儿。",
+          "pinyin": "nǐ de fáng jiān zài zhè ér。",
+          "en": "Your room is here."
+        },
         {
           "speaker": "A",
           "hanzi": "学校在哪儿？",
           "pinyin": "xué xiào zài nǎ ér？",
-          "en": "Where is the school?"
+          "en": "And where is the school?"
         },
         {
           "speaker": "B",
-          "hanzi": "学校在这儿。",
-          "pinyin": "xué xiào zài zhè ér。",
-          "en": "The school is here."
+          "hanzi": "学校在那儿。大学、中学都在那儿。",
+          "pinyin": "xué xiào zài nà ér。dà xué、zhōng xué dōu zài nà ér。",
+          "en": "The school is over there. The university and the middle school are both over there."
         },
         {
           "speaker": "A",
-          "hanzi": "医院在哪儿？",
-          "pinyin": "yī yuàn zài nǎ ér？",
-          "en": "Where is the hospital?"
+          "hanzi": "书店、饭店呢？",
+          "pinyin": "shū diàn、fàn diàn ne？",
+          "en": "And the bookshop and the restaurant?"
         },
         {
           "speaker": "B",
-          "hanzi": "医院在那儿。",
-          "pinyin": "yī yuàn zài nà ér。",
-          "en": "The hospital is over there."
-        },
-        {
-          "speaker": "A",
-          "hanzi": "谢谢！再见！",
-          "pinyin": "xiè xie！zài jiàn！",
-          "en": "Thanks! See you!"
+          "hanzi": "书店、饭店在学校里边。医院、电影院、公司都在那儿。",
+          "pinyin": "shū diàn、fàn diàn zài xué xiào lǐ bian。yī yuàn、diàn yǐng yuàn、gōng sī dōu zài nà ér。",
+          "en": "The bookshop and the restaurant are on campus. The hospital, the cinema and the company are all over there too."
         }
       ],
       "targetWords": [
         "在",
         "哪儿",
-        "学校"
+        "学校",
+        "房间"
       ],
-      "notes": "在 + place is the pattern; 这儿/那儿 only work once 在 is doing the work."
+      "notes": "在 is the verb of location, so 哪儿 is the question and 在这儿/在那儿/在学校里边 are the answers. 呢 repeats the question without repeating 在哪儿."
     },
     {
       "unitId": "hsk1-u009",

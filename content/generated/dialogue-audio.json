@@ -1,54 +1,14 @@
 {
-  "generatedAt": "2026-11-29T03:54:31.195Z",
+  "generatedAt": "2026-11-29T04:08:37.388Z",
   "provider": "azure",
   "talkers": {
-    "zh-CN-XiaoxiaoNeural": {
-      "gender": "female",
-      "label": "Xiaoxiao"
-    },
-    "zh-CN-XiaoyiNeural": {
-      "gender": "female",
-      "label": "Xiaoyi"
-    },
     "zh-CN-XiaochenNeural": {
       "gender": "female",
       "label": "Xiaochen"
     },
-    "zh-CN-XiaohanNeural": {
-      "gender": "female",
-      "label": "Xiaohan"
-    },
-    "zh-CN-XiaoqiuNeural": {
-      "gender": "female",
-      "label": "Xiaoqiu"
-    },
-    "zh-CN-XiaozhenNeural": {
-      "gender": "female",
-      "label": "Xiaozhen"
-    },
-    "zh-CN-YunxiNeural": {
-      "gender": "male",
-      "label": "Yunxi"
-    },
-    "zh-CN-YunyangNeural": {
-      "gender": "male",
-      "label": "Yunyang"
-    },
-    "zh-CN-YunjianNeural": {
-      "gender": "male",
-      "label": "Yunjian"
-    },
-    "zh-CN-YunyeNeural": {
-      "gender": "male",
-      "label": "Yunye"
-    },
     "zh-CN-YunfengNeural": {
       "gender": "male",
       "label": "Yunfeng"
-    },
-    "zh-CN-YunzeNeural": {
-      "gender": "male",
-      "label": "Yunze"
     }
   },
   "entries": {
@@ -216,36 +176,36 @@
     },
     "hsk1-u005#0": {
       "lang": "zh",
-      "text": "你家有孩子吗？",
-      "file": "/audio/dialogue/bfb4139e4abde11dd78babf7079764d03182e81d.mp3",
-      "bytes": 13392,
+      "text": "你家有几口人？",
+      "file": "/audio/dialogue/58ee5170d076ba699129eaf5940b0eae00b76978.mp3",
+      "bytes": 13104,
       "voice": "zh-CN-XiaozhenNeural",
       "talker": "xiaozhen",
       "speaker": "A"
     },
     "hsk1-u005#1": {
       "lang": "zh",
-      "text": "我家有爸爸、妈妈、哥哥、妹妹。",
-      "file": "/audio/dialogue/abb4b5575c9369c59efa9a7e94ea431e3b41e146.mp3",
-      "bytes": 20016,
+      "text": "我家有六口人：爸爸、妈妈、哥哥、姐姐、妹妹、我。",
+      "file": "/audio/dialogue/ce4080dd96704bdb58ef477a34bcce5fb80018b0.mp3",
+      "bytes": 30816,
       "voice": "zh-CN-YunyeNeural",
       "talker": "yunye",
       "speaker": "B"
     },
     "hsk1-u005#2": {
       "lang": "zh",
-      "text": "你有儿子吗？",
-      "file": "/audio/dialogue/9608c1dc5b40adc42caca0915a5bc1c71123c446.mp3",
-      "bytes": 11664,
+      "text": "妹妹有孩子吗？",
+      "file": "/audio/dialogue/2080a82a564bc91ae365b80eb6832957854ef5c8.mp3",
+      "bytes": 12528,
       "voice": "zh-CN-XiaozhenNeural",
       "talker": "xiaozhen",
       "speaker": "A"
     },
     "hsk1-u005#3": {
       "lang": "zh",
-      "text": "我有儿子，他是学生。",
-      "file": "/audio/dialogue/678bd77fd088046b983b80b27bf0238685929c44.mp3",
-      "bytes": 13824,
+      "text": "有一个女儿，一个儿子。",
+      "file": "/audio/dialogue/440091cb219941f5fbfee50390d76266eff4e447.mp3",
+      "bytes": 14544,
       "voice": "zh-CN-YunyeNeural",
       "talker": "yunye",
       "speaker": "B"
@@ -261,54 +221,54 @@
     },
     "hsk1-u006#1": {
       "lang": "zh",
-      "text": "我吃包子。",
-      "file": "/audio/dialogue/a7c4a252670b1af2e5e323e4ff71e0220f972038.mp3",
-      "bytes": 10080,
+      "text": "我吃米饭、菜、鸡蛋。你呢？",
+      "file": "/audio/dialogue/df598232fa7ce239dc3303a25bf3ffaad6fa7b3c.mp3",
+      "bytes": 23184,
       "voice": "zh-CN-XiaoyiNeural",
       "talker": "xiaoyi",
       "speaker": "B"
     },
     "hsk1-u006#2": {
       "lang": "zh",
-      "text": "我吃饺子。你喝什么？",
-      "file": "/audio/dialogue/730efc0fdf674916737d44ba26a9efb30a14fa57.mp3",
-      "bytes": 19440,
+      "text": "我吃包子、饺子。",
+      "file": "/audio/dialogue/52eb40783bbc5165f0b4a38a3bb5d17d1d8e75d9.mp3",
+      "bytes": 13680,
       "voice": "zh-CN-YunfengNeural",
       "talker": "yunfeng",
       "speaker": "A"
     },
     "hsk1-u006#3": {
       "lang": "zh",
-      "text": "我喝茶，谢谢。",
-      "file": "/audio/dialogue/fd1ddd0118ac702985009107900aad43fbb3e093.mp3",
-      "bytes": 13824,
+      "text": "你喝什么？",
+      "file": "/audio/dialogue/b5c54b3adf5a8febe45816f742f34a78a65d4bc2.mp3",
+      "bytes": 10512,
       "voice": "zh-CN-XiaoyiNeural",
       "talker": "xiaoyi",
       "speaker": "B"
     },
     "hsk1-u006#4": {
       "lang": "zh",
-      "text": "好，我喝牛奶。",
-      "file": "/audio/dialogue/f5f76e72007c7d04d01985de8a049f4e6bf04f7e.mp3",
-      "bytes": 13968,
+      "text": "我喝牛奶。",
+      "file": "/audio/dialogue/e0fb96a3d9f97972592426c090e2b41837a28947.mp3",
+      "bytes": 11376,
       "voice": "zh-CN-YunfengNeural",
       "talker": "yunfeng",
       "speaker": "A"
     },
     "hsk1-u006#5": {
       "lang": "zh",
-      "text": "谢谢！再见！",
-      "file": "/audio/dialogue/381fc4db3f3bc3e7df6655581bc5c4e9d8e91b5c.mp3",
-      "bytes": 14544,
+      "text": "好。茶、水果、面包都很好，我想吃苹果。",
+      "file": "/audio/dialogue/65c2c2cd8e349d37ac3d3e15f0203ca4e184449c.mp3",
+      "bytes": 32688,
       "voice": "zh-CN-XiaoyiNeural",
       "talker": "xiaoyi",
       "speaker": "B"
     },
     "hsk1-u007#0": {
       "lang": "zh",
-      "text": "请问，杯子多少钱？",
-      "file": "/audio/dialogue/0f8b8c011214c37fcf2a81d6d3f96997098d8f60.mp3",
-      "bytes": 13392,
+      "text": "请问，这个杯子多少钱？",
+      "file": "/audio/dialogue/7ae0f6ced2a89910cba180a05446ee651986996e.mp3",
+      "bytes": 14688,
       "voice": "zh-CN-YunyangNeural",
       "talker": "yunyang",
       "speaker": "A"
@@ -324,32 +284,50 @@
     },
     "hsk1-u007#2": {
       "lang": "zh",
-      "text": "我买两个杯子。",
-      "file": "/audio/dialogue/7d124d666b0031f828b62745a8be1a6f2191a09b.mp3",
-      "bytes": 10368,
+      "text": "贵了，便宜一点儿吧。",
+      "file": "/audio/dialogue/a6f21d2fd82561deb1a25241035104929e626d09.mp3",
+      "bytes": 12384,
       "voice": "zh-CN-YunyangNeural",
       "talker": "yunyang",
       "speaker": "A"
     },
     "hsk1-u007#3": {
       "lang": "zh",
-      "text": "好，二十块。",
-      "file": "/audio/dialogue/f42d0bbfc7c177f141bb01367dc918c26ee9d84c.mp3",
-      "bytes": 11520,
+      "text": "好，八块。",
+      "file": "/audio/dialogue/152ceb99b326921f6f4eb17bc0df41cd114f5054.mp3",
+      "bytes": 10656,
       "voice": "zh-CN-XiaoxiaoNeural",
       "talker": "xiaoxiao",
       "speaker": "B"
     },
     "hsk1-u007#4": {
       "lang": "zh",
-      "text": "谢谢！",
-      "file": "/audio/dialogue/fed5a9c802827021ad757201b963fda1bcfbdf87.mp3",
-      "bytes": 6768,
+      "text": "我要买两个，你们商店有衣服吗？",
+      "file": "/audio/dialogue/d70ecaed7e39b3f61d8e344e28fb3442e493ff7f.mp3",
+      "bytes": 17424,
       "voice": "zh-CN-YunyangNeural",
       "talker": "yunyang",
       "speaker": "A"
     },
     "hsk1-u008#0": {
+      "lang": "zh",
+      "text": "请问，我的房间在哪儿？",
+      "file": "/audio/dialogue/d91ee1abbf271f489c6c26f196b68f52f006896b.mp3",
+      "bytes": 16272,
+      "voice": "zh-CN-YunfengNeural",
+      "talker": "yunfeng",
+      "speaker": "A"
+    },
+    "hsk1-u008#1": {
+      "lang": "zh",
+      "text": "你的房间在这儿。",
+      "file": "/audio/dialogue/43d3fa4a15a642d1857ae7bb23e804156b3f472e.mp3",
+      "bytes": 11232,
+      "voice": "zh-CN-XiaochenNeural",
+      "talker": "xiaochen",
+      "speaker": "B"
+    },
+    "hsk1-u008#2": {
       "lang": "zh",
       "text": "学校在哪儿？",
       "file": "/audio/dialogue/51f7ab9408d003b03fc6ecca84a9c8bafe130a32.mp3",
@@ -358,47 +336,29 @@
       "talker": "yunfeng",
       "speaker": "A"
     },
-    "hsk1-u008#1": {
-      "lang": "zh",
-      "text": "学校在这儿。",
-      "file": "/audio/dialogue/0b538c0689d632ddb553b7dfcaec3303726ba05b.mp3",
-      "bytes": 10224,
-      "voice": "zh-CN-XiaochenNeural",
-      "talker": "xiaochen",
-      "speaker": "B"
-    },
-    "hsk1-u008#2": {
-      "lang": "zh",
-      "text": "医院在哪儿？",
-      "file": "/audio/dialogue/35861c0a53c663fd256bbc7d45cb765b2bb44260.mp3",
-      "bytes": 11520,
-      "voice": "zh-CN-YunfengNeural",
-      "talker": "yunfeng",
-      "speaker": "A"
-    },
     "hsk1-u008#3": {
       "lang": "zh",
-      "text": "医院在那儿。",
-      "file": "/audio/dialogue/a92d90a36018b27654d5df61332581258f42889b.mp3",
-      "bytes": 9648,
+      "text": "学校在那儿。大学、中学都在那儿。",
+      "file": "/audio/dialogue/7cc8d8bc4a4058d58c7f5164b152b426301c330c.mp3",
+      "bytes": 24624,
       "voice": "zh-CN-XiaochenNeural",
       "talker": "xiaochen",
       "speaker": "B"
     },
     "hsk1-u008#4": {
       "lang": "zh",
-      "text": "谢谢！再见！",
-      "file": "/audio/dialogue/8b7b42f69e710f441ffc685a375a8c753fbe31fd.mp3",
-      "bytes": 17568,
+      "text": "书店、饭店呢？",
+      "file": "/audio/dialogue/8bfdbaa6fc6c749d4b80c631f69eb8f82dac0610.mp3",
+      "bytes": 15120,
       "voice": "zh-CN-YunfengNeural",
       "talker": "yunfeng",
       "speaker": "A"
     },
     "hsk1-u008#5": {
       "lang": "zh",
-      "text": "好，谢谢！",
-      "file": "/audio/dialogue/654e01e543905b32099e9b92776c4f38dbad9518.mp3",
-      "bytes": 11232,
+      "text": "书店、饭店在学校里边。医院、电影院、公司都在那儿。",
+      "file": "/audio/dialogue/a358a3851de0512b8ed917772968b76ce569d48b.mp3",
+      "bytes": 37008,
       "voice": "zh-CN-XiaochenNeural",
       "talker": "xiaochen",
       "speaker": "B"
@@ -10422,9 +10382,9 @@
     },
     "hsk1-u005#4": {
       "lang": "zh",
-      "text": "很好！",
-      "file": "/audio/dialogue/c051da7bee7af4b68be336fda7da25315d395c9d.mp3",
-      "bytes": 8928,
+      "text": "你家人都是学生吗？",
+      "file": "/audio/dialogue/d1d5ad8d3c420c002183bc889d2413eda224a272.mp3",
+      "bytes": 16416,
       "voice": "zh-CN-XiaozhenNeural",
       "talker": "xiaozhen",
       "speaker": "A"
@@ -10499,6 +10459,24 @@
       "bytes": 8064,
       "voice": "zh-CN-YunzeNeural",
       "talker": "yunze",
+      "speaker": "B"
+    },
+    "hsk1-u005#5": {
+      "lang": "zh",
+      "text": "不是。爸爸、妈妈是老师。",
+      "file": "/audio/dialogue/6fb017ead43d61450fab0e7e31460dfd191f2bfd.mp3",
+      "bytes": 18144,
+      "voice": "zh-CN-YunyeNeural",
+      "talker": "yunye",
+      "speaker": "B"
+    },
+    "hsk1-u007#5": {
+      "lang": "zh",
+      "text": "有，衣服都在超市里。",
+      "file": "/audio/dialogue/a4eb18558b679c4cd74e21a3d94eb527825eb82f.mp3",
+      "bytes": 15264,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "talker": "xiaoxiao",
       "speaker": "B"
     }
   }
