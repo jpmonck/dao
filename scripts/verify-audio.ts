@@ -1,33 +1,41 @@
 #!/usr/bin/env node
 /**
- * Audio manifest integrity.
+ * Audio gate.
  *
  *   pnpm audio:verify
  *
- * Two different questions, deliberately graded differently:
+ * Two different questions, both fatal:
  *
- * - **Drift is an error.** A manifest entry whose bytes are neither on disk nor
- *   reachable at the recorded base means the runtime will hand the player a URL
- *   that 404s. That must fail the build.
- * - **Partial coverage is not.** Generating band 1 before band 9 is a valid
- *   state; the player falls back to browser speech for anything missing. So
- *   coverage is reported, never fatal.
+ * - **Drift.** A manifest entry whose bytes are neither on disk nor reachable
+ *   at the recorded base means the runtime will hand the player a URL that
+ *   404s. That must fail the build.
+ * - **Coverage.** Every lesson script names the clips it is built from
+ *   (`getLessonScript(...).audioKeys`). A required key with no manifest entry
+ *   was never generated; it is not "partial coverage", it is a lesson that
+ *   silently falls back to browser speech. That also fails.
  *
- * When the manifest carries a `base`, the clips live in object storage: checking
- * every URL on each build would be slow and flaky, so a small sample is fetched
- * and the rest is trusted. A same-origin manifest is checked file by file,
- * because that check is free.
+ * This second check is the one that was missing. The disk-drift check alone
+ * passes on a manifest that is internally consistent with an almost-empty
+ * `public/audio`, which is exactly how "manifest is consistent with disk"
+ * sat next to 16/60 complete lessons.
+ *
+ * When the manifest carries a `base`, the clips live in object storage:
+ * checking every URL on each build would be slow and flaky, so a small sample
+ * is fetched and entry presence is trusted. A same-origin manifest is checked
+ * file by file, because that check is free.
  */
 
 import fs from "node:fs";
 import path from "node:path";
 
-import { HSK_BANDS } from "@/content/schema";
+import { BAND_LABELS, type HskBand } from "@/content/schema";
+import { auditLessonCoverage, type CoverageLesson } from "@/lib/audio/coverage";
 import { audioIndex, resolveAudioUrl } from "@/lib/audio/manifest";
 import { getLessonScript, getUnits } from "@/lib/content/load";
 
 const AUDIO_DIR = path.join(process.cwd(), "public", "audio");
 const SAMPLE_SIZE = 5;
+const MAX_KEY_SAMPLES = 10;
 
 function fileFor(pathname: string): string {
   return path.join(AUDIO_DIR, pathname.replace(/^\/audio\//, ""));
@@ -60,64 +68,101 @@ async function sampleReachable(base: string, entries: Array<[string, string]>): 
   return true;
 }
 
+/** Build the exact key set each lesson script asks for. */
+function requiredLessons(): CoverageLesson[] {
+  const lessons: CoverageLesson[] = [];
+  for (const unit of getUnits()) {
+    const built = getLessonScript(unit.id);
+    if (!built) continue;
+    lessons.push({ unitId: unit.id, band: unit.band as HskBand, keys: built.audioKeys });
+  }
+  return lessons;
+}
+
 async function main(): Promise<void> {
   const index = audioIndex();
   const entries = Object.entries(index.entries);
-
-  if (entries.length === 0) {
-    console.log("audio: no manifest. Every lesson uses browser speech. Not an error.");
-    return;
-  }
+  let failed = false;
 
   // --- Drift -------------------------------------------------------------
   if (index.base) {
-    if (!(await sampleReachable(index.base, entries))) {
-      process.exitCode = 1;
-      return;
-    }
+    if (!(await sampleReachable(index.base, entries))) failed = true;
   } else {
-    const missing = entries.filter(([, pathname]) => !fs.existsSync(fileFor(pathname)));
-    if (missing.length > 0) {
+    const missingFiles = entries.filter(([, pathname]) => !fs.existsSync(fileFor(pathname)));
+    if (missingFiles.length > 0) {
       console.error(
-        `audio: ${missing.length} manifest entr${missing.length === 1 ? "y" : "ies"} point at missing files.`,
+        `audio: ${missingFiles.length} manifest entr${missingFiles.length === 1 ? "y" : "ies"} point at missing files.`,
       );
-      for (const [key, pathname] of missing.slice(0, 10)) console.error(`  ${key} -> ${pathname}`);
-      if (missing.length > 10) console.error(`  … and ${missing.length - 10} more`);
+      for (const [key, pathname] of missingFiles.slice(0, MAX_KEY_SAMPLES)) {
+        console.error(`  ${key} -> ${pathname}`);
+      }
+      if (missingFiles.length > MAX_KEY_SAMPLES) {
+        console.error(`  … and ${missingFiles.length - MAX_KEY_SAMPLES} more`);
+      }
       console.error("Re-run 'pnpm audio:generate' or restore the files before shipping.");
-      process.exitCode = 1;
-      return;
+      failed = true;
+    } else if (entries.length > 0) {
+      console.log("audio: manifest is consistent with disk.");
+    } else {
+      console.log("audio: no manifest entries. Checking required lesson clips next.");
     }
-    console.log("audio: manifest is consistent with disk.");
   }
 
   // --- Coverage ----------------------------------------------------------
-  const rows = HSK_BANDS.map((band) => {
-    let lessons = 0;
-    let covered = 0;
-    let total = 0;
-    let whole = 0;
-    for (const unit of getUnits()) {
-      if (unit.band !== band) continue;
-      const built = getLessonScript(unit.id);
-      if (!built) continue;
-      lessons += 1;
-      const attached = Object.keys(built.script.audio ?? {}).length;
-      covered += attached;
-      total += built.audioKeys.length;
-      if (attached === built.audioKeys.length) whole += 1;
-    }
-    return { band, lessons, whole, covered, total };
+  const lessons = requiredLessons();
+  const report = auditLessonCoverage(lessons, index.entries, {
+    // A storage base cannot be checked key by key here; the sample above is
+    // the reachability gate for those manifests.
+    checkFiles: !index.base,
+    exists: (pathname) => fs.existsSync(fileFor(pathname)),
   });
 
   console.log("");
   console.log("band    lessons  complete   keys");
   console.log("----------------------------------------");
-  for (const row of rows) {
-    const pct = row.total > 0 ? Math.round((row.covered / row.total) * 100) : 0;
+  for (const row of report.bands) {
+    const pct = row.required > 0 ? Math.round((row.covered / row.required) * 100) : 0;
     console.log(
-      `${String(row.band).padEnd(7)} ${String(row.lessons).padStart(7)} ${String(row.whole).padStart(9)}   ${row.covered}/${row.total} (${pct}%)`,
+      `${String(row.band).padEnd(7)} ${String(row.lessons).padStart(7)} ` +
+        `${String(row.complete).padStart(9)}   ${row.covered}/${row.required} (${pct}%)` +
+        (row.missingKeys.length > 0 ? ` · ${row.missingKeys.length} missing` : ""),
     );
   }
+  console.log(
+    `${"total".padEnd(7)} ${String(report.lessons).padStart(7)} ` +
+      `${String(report.complete).padStart(9)}   ${report.covered}/${report.required}`,
+  );
+
+  if (!report.ok) {
+    failed = true;
+    const clips = report.missingKeys.length;
+    console.error("");
+    console.error(
+      `audio: ${clips} required clip${clips === 1 ? " is" : "s are"} missing from the manifest or disk ` +
+        `across ${report.incompleteUnits.length} of ${report.lessons} lessons.`,
+    );
+    for (const key of report.missingKeys.slice(0, MAX_KEY_SAMPLES)) {
+      console.error(`  ${key}${index.entries[key] ? ` -> ${index.entries[key]} (file missing)` : " (not generated)"}`);
+    }
+    if (clips > MAX_KEY_SAMPLES) console.error(`  … and ${clips - MAX_KEY_SAMPLES} more`);
+
+    for (const row of report.bands) {
+      if (row.incompleteUnits.length === 0) continue;
+      console.error(
+        `  ${BAND_LABELS[row.band]}: ${row.complete}/${row.lessons} complete — ` +
+          `${row.incompleteUnits.join(", ")}`,
+      );
+    }
+
+    console.error("");
+    console.error(
+      "Run 'pnpm audio:generate' to fill every band, or " +
+        "'pnpm audio:generate --band N' for one band. " +
+        "'pnpm audio:report' shows the per-band budget first.",
+    );
+  }
+
+  if (failed) process.exitCode = 1;
 }
 
 main().catch((error: unknown) => {
