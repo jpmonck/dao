@@ -1044,3 +1044,274 @@ describe("Band 7 meets the same bar as Bands 1-3", () => {
     assert.deepEqual(failures, [], `Band 7 recall prompts are ambiguous:\n${failures.join("\n")}`);
   });
 });
+
+/**
+ * Band 5: 1,589 rows in twenty-five units.
+ *
+ * Measured before this work (2026-11-30): mean own-dialogue readability 97.4%,
+ * four units below the 90% bar, worst `hsk5-u016` at 75.0%; five forward
+ * references across five turns (约定 u4, 架 and 家务 u6, 老板 u10, 替 u16);
+ * 32 recall-prompt collisions in sixteen units; 125 own practice items.
+ *
+ * Measured after `syllabus-band5.ts` and the dialogue pass: all twenty-five
+ * units at 100%, zero forward references, five own practice items per unit,
+ * zero borrowed review lines, zero recall-prompt collisions. No gloss override
+ * was needed — every collision was separated by placement. These are floors,
+ * not goals: like the earlier bands' floors they may only go up.
+ */
+const BAND5 = measureBandSequencing(5);
+
+/** Measured 2026-11-30: all twenty-five units at 7/7 or 8/8 turns. Ratchet only. */
+const BAND5_READABLE_FLOOR = 100;
+
+/** Measured mean: 100.00% across twenty-five units. Ratchet only. */
+const BAND5_MEAN_READABLE_FLOOR = 100;
+
+/** Measured 2026-11-30: five own items in every unit. Never lower. */
+const BAND5_OWN_ITEM_FLOOR = 5;
+
+/** Measured forward references: zero, the same limit as Bands 1-4 and 7. */
+const BAND5_FORWARD_REFERENCE_LIMIT = 0;
+
+describe("Band 5 meets the same bar as Bands 1-4", () => {
+  it("is twenty-five units and 1,589 rows, every row placed exactly once", () => {
+    assert.equal(BAND5.units.length, 25, "the Band 5 spine must stay twenty-five units");
+    assert.equal(BAND5.words, 1589, "the Band 5 word list must stay 1,589 rows");
+
+    const band5Words = WORDS.filter((word) => word.band === 5);
+    const taught = unitsOf(5).flatMap((unit) => unit.wordIds);
+    assert.equal(taught.length, 1589, "the Band 5 units must place exactly 1,589 rows");
+    assert.equal(new Set(taught).size, 1589, "no Band 5 row may be placed in two units");
+    // 称/称#2 and 批/批#2 are duplicate senses of one spelling, so the rows are
+    // 1,586 distinct hanzi but 1,589 distinct ids.
+    assert.equal(new Set(band5Words.map((word) => word.hanzi)).size, 1586);
+    const wordIds = new Set(band5Words.map((word) => word.id));
+    assert.deepEqual(
+      taught.filter((id) => !wordIds.has(id)),
+      [],
+      "a unit teaches a word that is not in the Band 5 list",
+    );
+  });
+
+  it("keeps every unit's own dialogue fully readable", () => {
+    const failures: string[] = [];
+    for (const row of BAND5.units) {
+      if (row.readablePct + PCT_EPSILON < BAND5_READABLE_FLOOR) {
+        const blockers = [...row.forwardReferences, ...row.neverTaught]
+          .map((token) => `${token.token} (${token.kind})`)
+          .join("; ");
+        failures.push(
+          `${row.unitId}: ${row.readable}/${row.turns} turns readable (${row.readablePct.toFixed(
+            1,
+          )}%), below its measured ${BAND5_READABLE_FLOOR}% — ${blockers || "no unknown tokens"}`,
+        );
+      }
+    }
+    assert.deepEqual(failures, [], `Band 5 dialogue readability regressed:\n${failures.join("\n")}`);
+  });
+
+  it("never reaches past its unit for a word (measured forward references: 0)", () => {
+    const failures: string[] = [];
+    for (const row of BAND5.units) {
+      for (const reference of row.forwardReferences) {
+        failures.push(
+          `${row.unitId}: ${reference.token} (${reference.kind}) is taught in unit ${
+            reference.taught?.index ?? "?"
+          } as ${reference.taught?.as ?? "?"} — ${reference.distance ?? "?"} unit(s) ahead`,
+        );
+      }
+      for (const reference of row.neverTaught) {
+        failures.push(
+          `${row.unitId}: ${reference.token} (${reference.kind}) is never taught in Band 5`,
+        );
+      }
+    }
+    assert.equal(
+      BAND5.totalForwardReferences,
+      BAND5_FORWARD_REFERENCE_LIMIT,
+      `Band 5 uses vocabulary before its unit teaches it:\n${failures.join("\n")}`,
+    );
+    assert.equal(BAND5.turnsWithForwardReferences, 0, "no turn may need a later unit's word");
+    assert.deepEqual(failures, [], `Band 5 has unknown dialogue tokens:\n${failures.join("\n")}`);
+  });
+
+  it("keeps mean readability at the measured 100% floor", () => {
+    assert.equal(BAND5.unitsBelowBar, 0, "no Band 5 unit may sit below the 90% bar");
+    assert.ok(
+      BAND5.meanReadablePct + PCT_EPSILON >= BAND5_MEAN_READABLE_FLOOR,
+      `Band 5 mean own-dialogue readability is ${BAND5.meanReadablePct.toFixed(
+        2,
+      )}%, below the measured floor of ${BAND5_MEAN_READABLE_FLOOR}%`,
+    );
+  });
+
+  it("gives every unit at least 5 own practice items and borrows none", () => {
+    const failures: string[] = [];
+    for (const row of BAND5.units) {
+      if (row.ownItems < BAND5_OWN_ITEM_FLOOR) {
+        failures.push(
+          `${row.unitId}: ${row.ownItems} own practice item(s), measured floor is ${BAND5_OWN_ITEM_FLOOR}`,
+        );
+      }
+      if (row.reviewItems > 0) {
+        failures.push(`${row.unitId}: ${row.reviewItems} borrowed review item(s), expected 0`);
+      }
+    }
+    assert.deepEqual(failures, [], `Band 5 practice items drifted:\n${failures.join("\n")}`);
+  });
+
+  it("gives every word in a unit its own recall prompt", () => {
+    // The raw alphabetical chunks collided 32 times in sixteen units
+    // (保持/保留, 预报/预测/预计, and thirty others). The syllabus separates
+    // every one by placement; no gloss override was needed.
+    const failures: string[] = [];
+    for (const unit of unitsOf(5)) {
+      const words = getWordsForUnit(unit.id);
+      const prompts = promptGlosses(words);
+      const seen = new Map<string, string>();
+      for (const word of words) {
+        const prompt = prompts.get(word.id) ?? "";
+        const prior = seen.get(prompt.toLowerCase());
+        if (prior) {
+          failures.push(`${unit.id}: ${prior} and ${word.hanzi} both prompt "${prompt}"`);
+        }
+        seen.set(prompt.toLowerCase(), word.hanzi);
+      }
+    }
+    assert.deepEqual(failures, [], `Band 5 recall prompts are ambiguous:\n${failures.join("\n")}`);
+  });
+});
+
+/**
+ * Band 6: 1,786 rows in twenty-five units.
+ *
+ * Measured before this work (2026-11-30): mean own-dialogue readability 99.0%,
+ * two units below the 90% bar, worst `hsk6-u015` at 87.5%; two forward
+ * references across two turns (听话 u15, 学会 u16); 26 recall-prompt collisions
+ * in sixteen units; 125 own practice items.
+ *
+ * Measured after `syllabus-band6.ts` and the dialogue pass: all twenty-five
+ * units at 100%, zero forward references, five own practice items per unit,
+ * zero borrowed review lines, zero recall-prompt collisions. No gloss override
+ * was needed. Floors, not goals.
+ */
+const BAND6 = measureBandSequencing(6);
+
+/** Measured 2026-11-30: all twenty-five units fully readable. Ratchet only. */
+const BAND6_READABLE_FLOOR = 100;
+
+/** Measured mean: 100.00% across twenty-five units. Ratchet only. */
+const BAND6_MEAN_READABLE_FLOOR = 100;
+
+/** Measured 2026-11-30: five own items in every unit. Never lower. */
+const BAND6_OWN_ITEM_FLOOR = 5;
+
+/** Measured forward references: zero, the same limit as Bands 1-5 and 7. */
+const BAND6_FORWARD_REFERENCE_LIMIT = 0;
+
+describe("Band 6 meets the same bar as Bands 1-5", () => {
+  it("is twenty-five units and 1,786 rows, every row placed exactly once", () => {
+    assert.equal(BAND6.units.length, 25, "the Band 6 spine must stay twenty-five units");
+    assert.equal(BAND6.words, 1786, "the Band 6 word list must stay 1,786 rows");
+
+    const band6Words = WORDS.filter((word) => word.band === 6);
+    const taught = unitsOf(6).flatMap((unit) => unit.wordIds);
+    assert.equal(taught.length, 1786, "the Band 6 units must place exactly 1,786 rows");
+    assert.equal(new Set(taught).size, 1786, "no Band 6 row may be placed in two units");
+    // Three spellings carry two senses, so the rows are 1,783 distinct hanzi.
+    assert.equal(new Set(band6Words.map((word) => word.hanzi)).size, 1783);
+    const wordIds = new Set(band6Words.map((word) => word.id));
+    assert.deepEqual(
+      taught.filter((id) => !wordIds.has(id)),
+      [],
+      "a unit teaches a word that is not in the Band 6 list",
+    );
+  });
+
+  it("keeps every unit's own dialogue fully readable", () => {
+    const failures: string[] = [];
+    for (const row of BAND6.units) {
+      if (row.readablePct + PCT_EPSILON < BAND6_READABLE_FLOOR) {
+        const blockers = [...row.forwardReferences, ...row.neverTaught]
+          .map((token) => `${token.token} (${token.kind})`)
+          .join("; ");
+        failures.push(
+          `${row.unitId}: ${row.readable}/${row.turns} turns readable (${row.readablePct.toFixed(
+            1,
+          )}%), below its measured ${BAND6_READABLE_FLOOR}% — ${blockers || "no unknown tokens"}`,
+        );
+      }
+    }
+    assert.deepEqual(failures, [], `Band 6 dialogue readability regressed:\n${failures.join("\n")}`);
+  });
+
+  it("never reaches past its unit for a word (measured forward references: 0)", () => {
+    const failures: string[] = [];
+    for (const row of BAND6.units) {
+      for (const reference of row.forwardReferences) {
+        failures.push(
+          `${row.unitId}: ${reference.token} (${reference.kind}) is taught in unit ${
+            reference.taught?.index ?? "?"
+          } as ${reference.taught?.as ?? "?"} — ${reference.distance ?? "?"} unit(s) ahead`,
+        );
+      }
+      for (const reference of row.neverTaught) {
+        failures.push(
+          `${row.unitId}: ${reference.token} (${reference.kind}) is never taught in Band 6`,
+        );
+      }
+    }
+    assert.equal(
+      BAND6.totalForwardReferences,
+      BAND6_FORWARD_REFERENCE_LIMIT,
+      `Band 6 uses vocabulary before its unit teaches it:\n${failures.join("\n")}`,
+    );
+    assert.equal(BAND6.turnsWithForwardReferences, 0, "no turn may need a later unit's word");
+    assert.deepEqual(failures, [], `Band 6 has unknown dialogue tokens:\n${failures.join("\n")}`);
+  });
+
+  it("keeps mean readability at the measured 100% floor", () => {
+    assert.equal(BAND6.unitsBelowBar, 0, "no Band 6 unit may sit below the 90% bar");
+    assert.ok(
+      BAND6.meanReadablePct + PCT_EPSILON >= BAND6_MEAN_READABLE_FLOOR,
+      `Band 6 mean own-dialogue readability is ${BAND6.meanReadablePct.toFixed(
+        2,
+      )}%, below the measured floor of ${BAND6_MEAN_READABLE_FLOOR}%`,
+    );
+  });
+
+  it("gives every unit at least 5 own practice items and borrows none", () => {
+    const failures: string[] = [];
+    for (const row of BAND6.units) {
+      if (row.ownItems < BAND6_OWN_ITEM_FLOOR) {
+        failures.push(
+          `${row.unitId}: ${row.ownItems} own practice item(s), measured floor is ${BAND6_OWN_ITEM_FLOOR}`,
+        );
+      }
+      if (row.reviewItems > 0) {
+        failures.push(`${row.unitId}: ${row.reviewItems} borrowed review item(s), expected 0`);
+      }
+    }
+    assert.deepEqual(failures, [], `Band 6 practice items drifted:\n${failures.join("\n")}`);
+  });
+
+  it("gives every word in a unit its own recall prompt", () => {
+    // The raw chunks collided 26 times in sixteen units (才华/才能,
+    // 能量/能源/频道, and twenty-three others). Placement separates every one.
+    const failures: string[] = [];
+    for (const unit of unitsOf(6)) {
+      const words = getWordsForUnit(unit.id);
+      const prompts = promptGlosses(words);
+      const seen = new Map<string, string>();
+      for (const word of words) {
+        const prompt = prompts.get(word.id) ?? "";
+        const prior = seen.get(prompt.toLowerCase());
+        if (prior) {
+          failures.push(`${unit.id}: ${prior} and ${word.hanzi} both prompt "${prompt}"`);
+        }
+        seen.set(prompt.toLowerCase(), word.hanzi);
+      }
+    }
+    assert.deepEqual(failures, [], `Band 6 recall prompts are ambiguous:\n${failures.join("\n")}`);
+  });
+});
