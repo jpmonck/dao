@@ -33,9 +33,9 @@ export interface ExerciseBase {
   grammarTitle: string;
   grammarPattern: string | null;
   band: HskBand;
-  /** Index of the official example this item came from. */
+  /** Index of the source sentence within its point or dialogue. */
   exampleIndex: number;
-  /** The official example sentence, verbatim. */
+  /** The source sentence, verbatim. */
   exampleZh: string;
   /** The official English gloss, used as the prompt. */
   prompt: string;
@@ -43,6 +43,19 @@ export interface ExerciseBase {
   explanationSource: ExplanationSource;
   /** True only for kinds with no options. */
   openEnded: boolean;
+  /**
+   * Unit-scoped practice only: which unit the item is filed under, and where
+   * the sentence came from.
+   *
+   * `grammar` is an official example; `dialogue` is an authored line from the
+   * unit (or, when a unit is too thin to supply three items, from an earlier
+   * unit as review). Band-wide sets leave both undefined, because they are not
+   * scoped to a unit and their sentences are always official.
+   */
+  unitId?: string;
+  source?: "grammar" | "dialogue";
+  /** The unit whose dialogue supplied a `source: "dialogue"` sentence. */
+  originUnitId?: string;
 }
 
 export interface ClozeExercise extends ExerciseBase {
