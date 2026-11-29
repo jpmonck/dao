@@ -38,7 +38,7 @@ Audited 2026-11-28, from the repo rather than from memory.
 | Deploy | Vercel, `v0-mandarin-learning-app-steel.vercel.app` | Live site can regress unnoticed |
 | Content | 175 units, 10,940 words, 3,088 characters, 593 grammar points | HSK 1–9 spine complete and verified |
 | Dialogues | 175 dialogues / 1,162 turns, all seven bands | Verified by `pnpm content:dialogues` |
-| Audio | **10,097 clips committed, 142 MB; 175/175 lessons complete in every band** (measured 2026-11-29) | Every lesson plays static audio; no `speechSynthesis` on the lesson path |
+| Audio | **10,103 clips committed, 143 MB; 175/175 lessons complete in every band** (measured 2026-11-29) | Every lesson plays static audio; no `speechSynthesis` on the lesson path |
 | Pronunciation | Local pitch-contour scorer + Azure wrapper; DTW thresholds guessed | Tone score is a screening signal of unknown accuracy |
 | Database | Supabase URL and keys set; no DB-backed route has ever been exercised | Auth and sync are unproven code paths |
 | Atlas | 42 milestones, 9 domains, 7 trails, 38 remediation edges | The model is the best thing in the repo |
@@ -55,7 +55,7 @@ Audited 2026-11-28, from the repo rather than from memory.
    broken push is refused. It still has zero route tests and zero end-to-end
    tests, so the server routes are gated by typecheck and build rather than by
    behaviour.
-3. **The audio purchase is made.** All 9,746 clips are generated and committed
+3. **The audio purchase is made.** All 9,747 clips are generated and committed
    for about **$0.77** at $16 per million characters (`pnpm audio:report`).
    The remaining quality jumps are engineering, not purchases.
 
@@ -387,11 +387,11 @@ the test:
   normalisation was fixed and covered by a test.
 
 **Completed 2026-11-29: all seven bands, committed rather than uploaded.** The
-remaining 8,171 files were generated band by band (HSK 4: 1,307; HSK 5: 1,591;
-HSK 6: 1,759; HSK 7–9: 3,365; plus 149 that the reworked lesson builder and
+remaining 8,177 files were generated band by band (HSK 4: 1,307; HSK 5: 1,591;
+HSK 6: 1,759; HSK 7–9: 3,365; plus 155 that the reworked lesson builder and
 dialogue rewrites added afterwards). `pnpm audio:verify` now reports 175/175
-lessons complete and 10,670/10,670 required clip uses, across 10,097 files and
-142 MB in `public/audio/zh`. The pruning pass found zero files unreferenced by
+lessons complete and 10,670/10,670 required clip uses, across 10,103 files and
+143 MB in `public/audio/zh`. The pruning pass found zero files unreferenced by
 the manifest. Committing the binaries was the deliberate choice: it keeps the
 free, anonymous lesson path working from the repo alone. It also means a future
 voice change adds another large binary set to history, so object storage remains
@@ -1090,7 +1090,7 @@ move earlier if S3 is waiting on recordings.
 |---|---|---|
 | CI never runs | **Closed 2026-11-28** | S0; CI now calls `pnpm verify:ci` |
 | Evidence loop never closes | **Real, current** | S1 before any new surface |
-| Audio stays fake | **Closed 2026-11-29** | All 9,746 keys generated and committed; `audio:verify` gates them |
+| Audio stays fake | **Closed 2026-11-29** | All 9,747 keys generated and committed; `audio:verify` gates them |
 | Tone score is wrong | Uncalibrated | S3 golden set before more voice work |
 | Two maintainers, one calendar | Structural | Ships are ordered by dependency, not by appeal; S8 is the only parallel track |
 | Content licensing | Open | CC/own data only; provenance per sentence |
@@ -1117,7 +1117,7 @@ move earlier if S3 is waiting on recordings.
 ## 7. Change log
 
 - **2026-11-29** — Full lesson audio: all 175 lessons, 10,670/10,670 required
-  clips, 10,097 files committed. `audio:verify` now builds the required key set
+  clips, 10,103 files committed. `audio:verify` now builds the required key set
   from every lesson script and fails on a missing entry or file, closing the hole
   that let a consistent-with-itself manifest pass at 16/60 complete lessons.
   README and `/exam` copy corrected to match.

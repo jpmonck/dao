@@ -145,7 +145,7 @@ claims we refuse to make.
 ## Audio
 
 Narration is generated from the lesson scripts rather than recorded per request.
-All 175 lessons are generated and committed: 10,097 Azure clips, 142 MB in
+All 175 lessons are generated and committed: 10,103 Azure clips, 143 MB in
 `public/audio/zh`, covering 10,670 required clip uses across HSK 1–9 — 175/175
 lessons complete in every band as of 2026-11-29, so no lesson falls back to
 browser speech. `pnpm audio:verify` rebuilds the required key set from every
@@ -153,8 +153,8 @@ lesson script and fails if any required clip has no manifest entry or no file,
 printing per-band counts; `pnpm audio:check` tests the provider credentials with
 one two-character request.
 
-`pnpm audio:report` reports the whole-spine budget without network access (9,746
-keys, 48,150 unique characters, 3,721 audio minutes, roughly $0.77 at
+`pnpm audio:report` reports the whole-spine budget without network access (9,747
+keys, 48,205 unique characters, 3,721 audio minutes, roughly $0.77 at
 $16/1M characters).
 
 ## Honest limits

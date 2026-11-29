@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T10:26:41.021Z",
+  "generatedAt": "2026-11-29T10:33:05.778Z",
   "provider": "azure",
   "entries": {
     "w00004": {
@@ -70861,6 +70861,167 @@
       "text": "好。你什",
       "file": "/audio/zh/238ec933219fe293c90eaeb887ef8185d59addd9.mp3",
       "bytes": 16848,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:茶吗？": {
+      "lang": "zh",
+      "text": "茶吗？",
+      "file": "/audio/zh/1d5a2ff12f272bd657db44113394d578dd0eb619.mp3",
+      "bytes": 9792,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:几口人？": {
+      "lang": "zh",
+      "text": "几口人？",
+      "file": "/audio/zh/87e41e27bd8b4fbd00d30f43a4d79e8fb05f56dc.mp3",
+      "bytes": 10800,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:你家有": {
+      "lang": "zh",
+      "text": "你家有",
+      "file": "/audio/zh/b2f850c422bc722b456c11644edecce4ef7ab8b9.mp3",
+      "bytes": 10944,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:她是我的好朋友。": {
+      "lang": "zh",
+      "text": "她是我的好朋友。",
+      "file": "/audio/zh/7820d5305091378328ae74a982082bf811eb1a82.mp3",
+      "bytes": 12096,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我想喝茶。": {
+      "lang": "zh",
+      "text": "我想喝茶。",
+      "file": "/audio/zh/23a159e2e37f77ae45fe8c3a45e1724accb07bcf.mp3",
+      "bytes": 9792,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:一家饭店。": {
+      "lang": "zh",
+      "text": "一家饭店。",
+      "file": "/audio/zh/e03c87de1b5b9a7c50a316e4d9c3c13cbdf0793b.mp3",
+      "bytes": 12240,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:超市后边是": {
+      "lang": "zh",
+      "text": "超市后边是",
+      "file": "/audio/zh/545f57fbd11c4239eb50659c7b050e0bb0ff1c75.mp3",
+      "bytes": 14400,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:你想喝": {
+      "lang": "zh",
+      "text": "你想喝",
+      "file": "/audio/zh/45369c1df069a81d10062dd9eed0201708ffb60d.mp3",
+      "bytes": 10656,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:个面包。": {
+      "lang": "zh",
+      "text": "个面包。",
+      "file": "/audio/zh/97d0897bbc7731bc1232ec21c5f836983fe29fae.mp3",
+      "bytes": 10656,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我买了一": {
+      "lang": "zh",
+      "text": "我买了一",
+      "file": "/audio/zh/f3f516453cc8412e037d7c417ec8b086e1cfd27e.mp3",
+      "bytes": 11232,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我买了一个面包。": {
+      "lang": "zh",
+      "text": "我买了一个面包。",
+      "file": "/audio/zh/88b30605f39d3eea636279e7677cd4f466e27372.mp3",
+      "bytes": 10800,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:请写一下你的名字。": {
+      "lang": "zh",
+      "text": "请写一下你的名字。",
+      "file": "/audio/zh/b3a67ced8a0a3f7494a5002c5b2a66539b646d50.mp3",
+      "bytes": 12672,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:人很多。": {
+      "lang": "zh",
+      "text": "人很多。",
+      "file": "/audio/zh/cd7e73711a532efe9a102136e7a6e4137021cf89.mp3",
+      "bytes": 11376,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:书店里的": {
+      "lang": "zh",
+      "text": "书店里的",
+      "file": "/audio/zh/328f6fc87f5a2a335aa120e987a1a53bdad07748.mp3",
+      "bytes": 12240,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:中国学生。": {
+      "lang": "zh",
+      "text": "中国学生。",
+      "file": "/audio/zh/312774ab4f999b7f0033639abdc1cb0288ad8fef.mp3",
+      "bytes": 12240,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:他们都是": {
+      "lang": "zh",
+      "text": "他们都是",
+      "file": "/audio/zh/6a91af160d573c5b20a47dd069c788218326c3bd.mp3",
+      "bytes": 11520,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:她去超市了，我没有去。": {
+      "lang": "zh",
+      "text": "她去超市了，我没有去。",
+      "file": "/audio/zh/790777b1bc414cc2dd71b332caa68205c4c83eff.mp3",
+      "bytes": 15984,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:学校有多少学生？": {
+      "lang": "zh",
+      "text": "学校有多少学生？",
+      "file": "/audio/zh/533703ea1d8ac2b96c95c992ed95cda6eb415ccd.mp3",
+      "bytes": 13824,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:先生，您好！老师正在上课吗？": {
+      "lang": "zh",
+      "text": "先生，您好！老师正在上课吗？",
+      "file": "/audio/zh/1e531a784688076e54f53f0a7f4323a9d223add9.mp3",
+      "bytes": 24768,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:没有，老师不在。您请坐。": {
+      "lang": "zh",
+      "text": "没有，老师不在。您请坐。",
+      "file": "/audio/zh/b7c9c11ae24e9096b4832414cb2b79623f1269a2.mp3",
+      "bytes": 22896,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:一半是女的，一些是男的，还有一些女士。": {
+      "lang": "zh",
+      "text": "一半是女的，一些是男的，还有一些女士。",
+      "file": "/audio/zh/d61c05e469f01ba8aa2adb6fb5d6f9ecdf5f6726.mp3",
+      "bytes": 27216,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我女儿今年十八岁，她也想上课。": {
+      "lang": "zh",
+      "text": "我女儿今年十八岁，她也想上课。",
+      "file": "/audio/zh/8e91495af5f30c4c2df30f34929e0533470dcf14.mp3",
+      "bytes": 22032,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:好，请给她一本书，不要钱。": {
+      "lang": "zh",
+      "text": "好，请给她一本书，不要钱。",
+      "file": "/audio/zh/19b28c8999e4b6f9ac7b8df6866a69964873c68a.mp3",
+      "bytes": 21024,
       "voice": "zh-CN-XiaoxiaoNeural"
     }
   }
