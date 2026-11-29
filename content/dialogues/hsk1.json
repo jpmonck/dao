@@ -3,40 +3,61 @@
   "dialogues": [
     {
       "unitId": "hsk1-u001",
-      "title": "Before the first class",
-      "setting": "Two new classmates work out who is the teacher and who is the student.",
+      "title": "Two new students",
+      "setting": "You meet another new student before class. You swap names, work out that neither of you is the teacher, and say goodbye.",
       "turns": [
         {
           "speaker": "A",
-          "hanzi": "你好！你是学生吗？",
-          "pinyin": "nǐ hǎo！nǐ shì xué shēng ma？",
-          "en": "Hello! Are you a student?"
+          "hanzi": "您好！您叫什么名字？",
+          "pinyin": "nín hǎo！nín jiào shén me míng zi？",
+          "en": "Hello! What is your name?"
         },
         {
           "speaker": "B",
-          "hanzi": "是，我是学生。你是老师吗？",
-          "pinyin": "shì，wǒ shì xué shēng。nǐ shì lǎo shī ma？",
-          "en": "Yes, I'm a student. Are you the teacher?"
+          "hanzi": "我叫小明。您是老师吗？",
+          "pinyin": "wǒ jiào Xiǎo Míng。nín shì lǎo shī ma？",
+          "en": "My name is Xiaoming. Are you the teacher?"
         },
         {
           "speaker": "A",
-          "hanzi": "不是，我不是老师。",
-          "pinyin": "bú shì，wǒ bú shì lǎo shī。",
-          "en": "No, I'm not the teacher."
+          "hanzi": "不是，我是学生。你是学生吗？",
+          "pinyin": "bú shì，wǒ shì xué sheng。nǐ shì xué sheng ma？",
+          "en": "No, I'm a student. Are you a student?"
         },
         {
           "speaker": "B",
-          "hanzi": "很好！再见！",
-          "pinyin": "hěn hǎo！zài jiàn！",
-          "en": "Great! See you!"
+          "hanzi": "是，我是学生。你好！",
+          "pinyin": "shì，wǒ shì xué sheng。nǐ hǎo！",
+          "en": "Yes, I'm a student. Nice to meet you!"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "你好！再见！",
+          "pinyin": "nǐ hǎo！zài jiàn！",
+          "en": "Nice to meet you! Goodbye!"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "再见！",
+          "pinyin": "zài jiàn！",
+          "en": "Goodbye!"
         }
       ],
       "targetWords": [
-        "学生",
-        "老师",
-        "吗"
+        "名字",
+        "叫",
+        "什么",
+        "您",
+        "学生"
       ],
-      "notes": "Only 是/不/吗 and two role nouns, so the whole exchange is built from the first case of 不是."
+      "notes": "The unit is called 你叫什么名字, so the dialogue says it. 您 is used between strangers of the same age here, which is what a careful beginner does; switching to 你 on the second line is the point, not a mistake.",
+      "names": [
+        {
+          "hanzi": "小明",
+          "pinyin": "Xiǎo Míng",
+          "en": "Xiaoming"
+        }
+      ]
     },
     {
       "unitId": "hsk1-u002",

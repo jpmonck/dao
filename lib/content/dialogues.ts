@@ -1,6 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 
+import { contentSignature } from "@/lib/content/content-signature";
+
 /**
  * Authored mini-dialogues.
  *
@@ -49,9 +51,10 @@ export interface DialoguePack {
 const DIR = path.join(process.cwd(), "content", "dialogues");
 
 let cache: Map<string, Dialogue> | null = null;
+let cacheStamp = 0;
 
 function loadAll(): Map<string, Dialogue> {
-  if (cache) return cache;
+  if (cache && contentSignature() === cacheStamp) return cache;
   const map = new Map<string, Dialogue>();
   if (!fs.existsSync(DIR)) {
     cache = map;
@@ -68,6 +71,7 @@ function loadAll(): Map<string, Dialogue> {
       // A malformed dialogue pack must not take the whole app down.
     }
   }
+  cacheStamp = contentSignature();
   cache = map;
   return map;
 }

@@ -403,7 +403,10 @@ export function buildLessonScript(sources: LessonSources): LessonScript {
       kind: "summary",
       speaker: "narrator",
       speak: {
-        text: buildSentence.en ? `That means: ${buildSentence.en}.` : "That is the whole line.",
+        // Glosses usually end in their own full stop: "I am a student."
+        text: buildSentence.en
+          ? `That means: ${buildSentence.en.replace(/[.!?]+$/, "")}.`
+          : "That is the whole line.",
         lang: "en",
       },
       display: { kind: "sentence", hanzi: buildSentence.zh, gloss: buildSentence.en ?? undefined },

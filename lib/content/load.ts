@@ -14,6 +14,7 @@ import type {
 } from "@/content/schema";
 import { buildLessonScript, scriptAudioKeys, scriptCharacterCount } from "@/lib/audio/build-lesson";
 import { audioForKeys, audioIndex } from "@/lib/audio/manifest";
+import { contentSignature } from "@/lib/content/content-signature";
 import { getDialogue } from "@/lib/content/dialogues";
 
 export { getDialogue, hasDialogue, dialogueCount } from "@/lib/content/dialogues";
@@ -48,12 +49,15 @@ let cache: {
   unitsByBand: Map<number, Unit[]>;
 } | null = null;
 
+/** Content fingerprint the current cache was built from; dev-only reload. */
+let cacheStamp = 0;
+
 function readJson<T>(name: string): T {
   return JSON.parse(fs.readFileSync(path.join(GENERATED, name), "utf8")) as T;
 }
 
 function load() {
-  if (cache) return cache;
+  if (cache && contentSignature() === cacheStamp) return cache;
 
   const words = readJson<Word[]>("words.json");
   const characters = readJson<CharacterEntry[]>("characters.json");
@@ -96,6 +100,7 @@ function load() {
     unitsByBand.set(unit.band, list);
   }
 
+  cacheStamp = contentSignature();
   cache = {
     words,
     characters,

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T03:43:50.616Z",
+  "generatedAt": "2026-11-29T03:56:24.450Z",
   "provider": "azure",
   "entries": {
     "w00004": {
@@ -12054,6 +12054,923 @@
       "text": "你好！你是学生吗？",
       "file": "/audio/zh/fe966dc89a3958f4f618277de7345a9e77454c4f.mp3",
       "bytes": 17712,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:您好！您叫什么名字？": {
+      "lang": "zh",
+      "text": "您好！您叫什么名字？",
+      "file": "/audio/zh/c2cf92d5719177c258bf5e6e956549fa6aa080a8.mp3",
+      "bytes": 18864,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我叫小明。您是老师吗？": {
+      "lang": "zh",
+      "text": "我叫小明。您是老师吗？",
+      "file": "/audio/zh/08685ce25c0280652b982a02fd69014acba2f68c.mp3",
+      "bytes": 20736,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:不是，我是学生。你是学生吗？": {
+      "lang": "zh",
+      "text": "不是，我是学生。你是学生吗？",
+      "file": "/audio/zh/0d5b03d96f858175ecc669d56cfaf44767ebcc83.mp3",
+      "bytes": 24624,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:是，我是学生。你好！": {
+      "lang": "zh",
+      "text": "是，我是学生。你好！",
+      "file": "/audio/zh/631bc118b50ddbd082608c4fa36c6883c3e6ca2a.mp3",
+      "bytes": 20592,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:再见！": {
+      "lang": "zh",
+      "text": "再见！",
+      "file": "/audio/zh/74dacf5fa45c43b105e2b78dfdecd3c39bbc808d.mp3",
+      "bytes": 7920,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:你家有孩子吗？": {
+      "lang": "zh",
+      "text": "你家有孩子吗？",
+      "file": "/audio/zh/59452e7e11906e7abaf19903e96e2ac0bfe8cd19.mp3",
+      "bytes": 11808,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:你好！再见！": {
+      "lang": "zh",
+      "text": "你好！再见！",
+      "file": "/audio/zh/4ee8eb07ede19313ee162f2f7d295e48690c5670.mp3",
+      "bytes": 14688,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我家有爸爸、妈妈、哥哥、妹妹。": {
+      "lang": "zh",
+      "text": "我家有爸爸、妈妈、哥哥、妹妹。",
+      "file": "/audio/zh/5dd8f69434ec1fdd131d12c3bdfec3a53b843fe1.mp3",
+      "bytes": 24768,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:你有儿子吗？": {
+      "lang": "zh",
+      "text": "你有儿子吗？",
+      "file": "/audio/zh/dc0310c8ffa8ef394f54703bcd4b23c25e2dbe3b.mp3",
+      "bytes": 10368,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我有儿子，他是学生。": {
+      "lang": "zh",
+      "text": "我有儿子，他是学生。",
+      "file": "/audio/zh/8396e7426e7cd969fcf82bb533b28b88b0b0c5c9.mp3",
+      "bytes": 16704,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:喝杯茶吧。": {
+      "lang": "zh",
+      "text": "喝杯茶吧。",
+      "file": "/audio/zh/940dcedc30e9ade4e6d50c21e1f2aaa0283a20b7.mp3",
+      "bytes": 12672,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:桌子上有一本中文书。": {
+      "lang": "zh",
+      "text": "桌子上有一本中文书。",
+      "file": "/audio/zh/ed3fecee4f4bb69d3b1a830167370bdf9c18c37a.mp3",
+      "bytes": 14688,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:你吃什么？": {
+      "lang": "zh",
+      "text": "你吃什么？",
+      "file": "/audio/zh/a711597a6fcbfc2ccd82f4fc0afe05b3c272221d.mp3",
+      "bytes": 9792,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我吃包子。": {
+      "lang": "zh",
+      "text": "我吃包子。",
+      "file": "/audio/zh/5f969f500790a24af1729105e652fabb6e108ef3.mp3",
+      "bytes": 10080,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我吃饺子。你喝什么？": {
+      "lang": "zh",
+      "text": "我吃饺子。你喝什么？",
+      "file": "/audio/zh/47de52adc3d4c1f3e86914bfba34e964a8fa38d8.mp3",
+      "bytes": 19584,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我喝茶，谢谢。": {
+      "lang": "zh",
+      "text": "我喝茶，谢谢。",
+      "file": "/audio/zh/526f227f82a606d10d5051e14af23105acff8035.mp3",
+      "bytes": 13680,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:好，我喝牛奶。": {
+      "lang": "zh",
+      "text": "好，我喝牛奶。",
+      "file": "/audio/zh/ba82531cf550dafd26c5d45b4cf610e18fd38549.mp3",
+      "bytes": 13680,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:谢谢！再见！": {
+      "lang": "zh",
+      "text": "谢谢！再见！",
+      "file": "/audio/zh/eda27bf764fa19f4fc22e96a9918c72b3ac293d4.mp3",
+      "bytes": 15408,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:些水果。": {
+      "lang": "zh",
+      "text": "些水果。",
+      "file": "/audio/zh/1837dae6924fc0a6d6de6075b3190929c5b75de9.mp3",
+      "bytes": 11664,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我想买一": {
+      "lang": "zh",
+      "text": "我想买一",
+      "file": "/audio/zh/076c2c1212716f107fc8278db29a5467be3ce3d7.mp3",
+      "bytes": 11952,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我想买一些水果。": {
+      "lang": "zh",
+      "text": "我想买一些水果。",
+      "file": "/audio/zh/0dc936136ffbed393b4f53a4b867042b81619dd7.mp3",
+      "bytes": 12096,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:你想喝茶吗？": {
+      "lang": "zh",
+      "text": "你想喝茶吗？",
+      "file": "/audio/zh/41ac90e66981f777a715547b00e85163020625b3.mp3",
+      "bytes": 10368,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:他们要去书店。": {
+      "lang": "zh",
+      "text": "他们要去书店。",
+      "file": "/audio/zh/1898ee80549368465e4083c2cb01a1019b7d26cc.mp3",
+      "bytes": 10800,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我要学习汉语。": {
+      "lang": "zh",
+      "text": "我要学习汉语。",
+      "file": "/audio/zh/cbadc177160135e4b535d5288282f73fe1c1fd86.mp3",
+      "bytes": 11376,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:十块。": {
+      "lang": "zh",
+      "text": "十块。",
+      "file": "/audio/zh/9ab9b0437b5bd20e599242484210013b556831df.mp3",
+      "bytes": 8640,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:请问，杯子多少钱？": {
+      "lang": "zh",
+      "text": "请问，杯子多少钱？",
+      "file": "/audio/zh/4d651b1402083a9bbebda20188a6d430ded52843.mp3",
+      "bytes": 16128,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我买两个杯子。": {
+      "lang": "zh",
+      "text": "我买两个杯子。",
+      "file": "/audio/zh/b759fe5de3113dbf1771e5c41ceeb929428f75c8.mp3",
+      "bytes": 12096,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:好，二十块。": {
+      "lang": "zh",
+      "text": "好，二十块。",
+      "file": "/audio/zh/c7b002fbc93e981244836ee9758c5a343f784866.mp3",
+      "bytes": 12384,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:和朋友（说汉语）": {
+      "lang": "zh",
+      "text": "和朋友（说汉语）",
+      "file": "/audio/zh/ac1b82bc91a51a873bd6921bb97a81f7934cd0a1.mp3",
+      "bytes": 17136,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:、对老师（说）、": {
+      "lang": "zh",
+      "text": "、对老师（说）、",
+      "file": "/audio/zh/38968f93be902a311b4b26f86404acff9236e4ca.mp3",
+      "bytes": 13392,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:在学校（学习）": {
+      "lang": "zh",
+      "text": "在学校（学习）",
+      "file": "/audio/zh/a9be5809b16a5f3aee0e649c1e00b106d849a2ea.mp3",
+      "bytes": 15120,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:学校在哪儿？": {
+      "lang": "zh",
+      "text": "学校在哪儿？",
+      "file": "/audio/zh/5b957217ae757020eeea880ccc0941b292e00db1.mp3",
+      "bytes": 10656,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:学校在这儿。": {
+      "lang": "zh",
+      "text": "学校在这儿。",
+      "file": "/audio/zh/c4534fefc5726de13419471795ed7cb0ad4d114e.mp3",
+      "bytes": 10944,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:医院在哪儿？": {
+      "lang": "zh",
+      "text": "医院在哪儿？",
+      "file": "/audio/zh/06c2bd52b967092500de012aea05802c6685df67.mp3",
+      "bytes": 9792,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:医院在那儿。": {
+      "lang": "zh",
+      "text": "医院在那儿。",
+      "file": "/audio/zh/99ec939f5a3bdfacd8ea6271b25c362f2e52d34d.mp3",
+      "bytes": 9936,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:看病了。": {
+      "lang": "zh",
+      "text": "看病了。",
+      "file": "/audio/zh/109663e1e59009539614d4c865602685b7f5dacf.mp3",
+      "bytes": 10800,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:他去医院": {
+      "lang": "zh",
+      "text": "他去医院",
+      "file": "/audio/zh/f85fae3781981ea9efa54e70b838645392e04704.mp3",
+      "bytes": 11520,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:他去医院看病了。": {
+      "lang": "zh",
+      "text": "他去医院看病了。",
+      "file": "/audio/zh/296676ebd353f663cc7b946c0de134b167e0ccb1.mp3",
+      "bytes": 11952,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我想睡一觉，休息一下（儿）。": {
+      "lang": "zh",
+      "text": "我想睡一觉，休息一下（儿）。",
+      "file": "/audio/zh/763cbc3ae6a39e134cddd2f817d838c495580282.mp3",
+      "bytes": 15840,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:上课不要说话。": {
+      "lang": "zh",
+      "text": "上课不要说话。",
+      "file": "/audio/zh/82e527edcc3774e774c56c2de65ab4ae13f6e289.mp3",
+      "bytes": 11664,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:今天我上中文课。": {
+      "lang": "zh",
+      "text": "今天我上中文课。",
+      "file": "/audio/zh/b84962b2d3294f868cff547fb00e0ec75b088240.mp3",
+      "bytes": 12528,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:你坐车去学校吗？": {
+      "lang": "zh",
+      "text": "你坐车去学校吗？",
+      "file": "/audio/zh/a30d6facc9cb52acc8f5207ed96160501c9c91fe.mp3",
+      "bytes": 13392,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:不，我坐出租车。": {
+      "lang": "zh",
+      "text": "不，我坐出租车。",
+      "file": "/audio/zh/bae57cc0738f3029fd0c6eb80f994f40a1a3ffac.mp3",
+      "bytes": 14400,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:出租车贵吗？": {
+      "lang": "zh",
+      "text": "出租车贵吗？",
+      "file": "/audio/zh/206dcf5f37fc2f4526e4d6e3671814b8504b68f3.mp3",
+      "bytes": 11808,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:不贵，十块。": {
+      "lang": "zh",
+      "text": "不贵，十块。",
+      "file": "/audio/zh/b33288c433916fd2f2fdfc72636089fee08a6c2b.mp3",
+      "bytes": 12672,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:和明天、有没有": {
+      "lang": "zh",
+      "text": "和明天、有没有",
+      "file": "/audio/zh/5c8c9a41969f7265275f7850eb24d68b41f8a413.mp3",
+      "bytes": 18000,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:哥哥姐姐、今天": {
+      "lang": "zh",
+      "text": "哥哥姐姐、今天",
+      "file": "/audio/zh/175905bdc08e4ef4149b4c60f7665154fd35e5ac.mp3",
+      "bytes": 17280,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:哥哥姐姐、今天和明天、有没有": {
+      "lang": "zh",
+      "text": "哥哥姐姐、今天和明天、有没有",
+      "file": "/audio/zh/b3cdcd0e52c11c4fefbb5c22f9592bc30275cacf.mp3",
+      "bytes": 22176,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:明天我去找你。": {
+      "lang": "zh",
+      "text": "明天我去找你。",
+      "file": "/audio/zh/9c02b94072b7fa1f1b4e4e40238ccf2e3b7330d1.mp3",
+      "bytes": 11088,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我吃了二十个饺子。": {
+      "lang": "zh",
+      "text": "我吃了二十个饺子。",
+      "file": "/audio/zh/afdeb951edfcc62a16384996f425c19ae0401e6d.mp3",
+      "bytes": 12672,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:现在上课吗？": {
+      "lang": "zh",
+      "text": "现在上课吗？",
+      "file": "/audio/zh/97b0c2e9af842919d052d70a40ab64d387f11403.mp3",
+      "bytes": 11664,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:是，现在上课。": {
+      "lang": "zh",
+      "text": "是，现在上课。",
+      "file": "/audio/zh/5b53ae4d37fc3627caecc261311e26807fdb4cb9.mp3",
+      "bytes": 14688,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:你读汉语吗？": {
+      "lang": "zh",
+      "text": "你读汉语吗？",
+      "file": "/audio/zh/d95b758b15fe8c6da202a172729654ab4ed7fe34.mp3",
+      "bytes": 11376,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我读汉语，写汉字。": {
+      "lang": "zh",
+      "text": "我读汉语，写汉字。",
+      "file": "/audio/zh/10bad7d76645b6c862b069c2344f141167d384cf.mp3",
+      "bytes": 16128,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:很好！下课再见！": {
+      "lang": "zh",
+      "text": "很好！下课再见！",
+      "file": "/audio/zh/d554f9ddd4ed0796276c5a17337953a0c5491645.mp3",
+      "bytes": 18000,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:你喜欢吃什么？": {
+      "lang": "zh",
+      "text": "你喜欢吃什么？",
+      "file": "/audio/zh/b5159884402f01c38e0decd30bfd76dce7d34a5f.mp3",
+      "bytes": 11952,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我喜欢吃饺子，很好吃。": {
+      "lang": "zh",
+      "text": "我喜欢吃饺子，很好吃。",
+      "file": "/audio/zh/12062952f332367e43a6bf25fb4fc95c7a291d4f.mp3",
+      "bytes": 18288,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:你觉得茶怎么样？": {
+      "lang": "zh",
+      "text": "你觉得茶怎么样？",
+      "file": "/audio/zh/36ee6a34198496d3335fc3737fb3ab30e945a051.mp3",
+      "bytes": 12528,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:很好！我很喜欢喝茶。": {
+      "lang": "zh",
+      "text": "很好！我很喜欢喝茶。",
+      "file": "/audio/zh/ee25a3901ba88648c331384abcc69507bc1402f3.mp3",
+      "bytes": 19584,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:好，喝茶！": {
+      "lang": "zh",
+      "text": "好，喝茶！",
+      "file": "/audio/zh/a5c200af9b088a9998ef471de2453bc44b00884e.mp3",
+      "bytes": 11808,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:你会说汉语吗？": {
+      "lang": "zh",
+      "text": "你会说汉语吗？",
+      "file": "/audio/zh/73e586b6004e485489713dee52a8431adf008a1c.mp3",
+      "bytes": 12240,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我会说。": {
+      "lang": "zh",
+      "text": "我会说。",
+      "file": "/audio/zh/3ede88cf1221d8b334ca1332acf3ba0fbd3580f8.mp3",
+      "bytes": 9216,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:你能写汉字吗？": {
+      "lang": "zh",
+      "text": "你能写汉字吗？",
+      "file": "/audio/zh/973bf9b664c4829a315023213ba0bbeb84e43d73.mp3",
+      "bytes": 12240,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:不能，我可以读。": {
+      "lang": "zh",
+      "text": "不能，我可以读。",
+      "file": "/audio/zh/52acbc9ae09fe35625bac1ec06197e7e18036959.mp3",
+      "bytes": 13824,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:几本书？": {
+      "lang": "zh",
+      "text": "几本书？",
+      "file": "/audio/zh/ab2cec3d04a8d4a410aa7df35d868192d507edd4.mp3",
+      "bytes": 11088,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:桌子上有": {
+      "lang": "zh",
+      "text": "桌子上有",
+      "file": "/audio/zh/ee2c98749cb83a77d20b50ce98558cf171cef820.mp3",
+      "bytes": 11808,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:桌子上有几本书？": {
+      "lang": "zh",
+      "text": "桌子上有几本书？",
+      "file": "/audio/zh/8706dd96b919fcd572d6e0a9891ded7cf03f49e6.mp3",
+      "bytes": 12240,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:书店里的人很多。": {
+      "lang": "zh",
+      "text": "书店里的人很多。",
+      "file": "/audio/zh/5ab02f8450bae7ad57df0a1389726a126c2ce0ab.mp3",
+      "bytes": 12528,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:他们都在国外。": {
+      "lang": "zh",
+      "text": "他们都在国外。",
+      "file": "/audio/zh/f7b60ab6a26cbd012b9de83c1f07dc3d0d065586.mp3",
+      "bytes": 10800,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我的书在家里。": {
+      "lang": "zh",
+      "text": "我的书在家里。",
+      "file": "/audio/zh/a30f5e21e9310d4c6ac42b412488fe41c2d400a9.mp3",
+      "bytes": 11232,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:书在桌子上吗？": {
+      "lang": "zh",
+      "text": "书在桌子上吗？",
+      "file": "/audio/zh/b5c0d134a33c7a07073b9bcd7fac26a97e7408d7.mp3",
+      "bytes": 12528,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:是，书在桌子上。": {
+      "lang": "zh",
+      "text": "是，书在桌子上。",
+      "file": "/audio/zh/530d9684f3d57bc55353511ab51530abd78f7338.mp3",
+      "bytes": 15264,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:电脑在桌子上吗？": {
+      "lang": "zh",
+      "text": "电脑在桌子上吗？",
+      "file": "/audio/zh/e005b82f42dc57b91d2f1cf715bf7f05ce21e29c.mp3",
+      "bytes": 13104,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:不，电脑在椅子上。": {
+      "lang": "zh",
+      "text": "不，电脑在椅子上。",
+      "file": "/audio/zh/8c40fbffc9b26f1e2eda5d9248672adf237bbf73.mp3",
+      "bytes": 15264,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:习汉语。": {
+      "lang": "zh",
+      "text": "习汉语。",
+      "file": "/audio/zh/4a96420a1e7b0ae85a162006fbc077798c5e66f3.mp3",
+      "bytes": 11376,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我们都学": {
+      "lang": "zh",
+      "text": "我们都学",
+      "file": "/audio/zh/8f146e5196f68f9eafe6916cb9d52ff6021d18f7.mp3",
+      "bytes": 11952,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我们都学习汉语。": {
+      "lang": "zh",
+      "text": "我们都学习汉语。",
+      "file": "/audio/zh/5ea1ad4bd45ad17b84ebde76c41484e5763769b1.mp3",
+      "bytes": 11808,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:他们都是中国学生。": {
+      "lang": "zh",
+      "text": "他们都是中国学生。",
+      "file": "/audio/zh/42f63060a2178432e9a76d2a1785f2d26caa996c.mp3",
+      "bytes": 12816,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:今天天气很好。": {
+      "lang": "zh",
+      "text": "今天天气很好。",
+      "file": "/audio/zh/3740187cfe9389fcfe8a990b0729a72d74e65a22.mp3",
+      "bytes": 12960,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:是，今天不冷。": {
+      "lang": "zh",
+      "text": "是，今天不冷。",
+      "file": "/audio/zh/ecd29bd4428b412de9df721a0be2fce322f88313.mp3",
+      "bytes": 13824,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:明天下雨吗？": {
+      "lang": "zh",
+      "text": "明天下雨吗？",
+      "file": "/audio/zh/ae070a80718294d142eef02b69295ead1121358d.mp3",
+      "bytes": 11232,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:你忙吗？": {
+      "lang": "zh",
+      "text": "你忙吗？",
+      "file": "/audio/zh/e68ff1296b7b26658c165401852232a0c69e5fee.mp3",
+      "bytes": 8784,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:明天下雨。": {
+      "lang": "zh",
+      "text": "明天下雨。",
+      "file": "/audio/zh/f41d3bc92c0572ee509e3ddafc38beac6730dd56.mp3",
+      "bytes": 10656,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我很忙，再见！": {
+      "lang": "zh",
+      "text": "我很忙，再见！",
+      "file": "/audio/zh/40cc77a36615d1a99bf370185aff41ceb836b46d.mp3",
+      "bytes": 13104,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:第一本是我的书，第二本是她的书。": {
+      "lang": "zh",
+      "text": "第一本是我的书，第二本是她的书。",
+      "file": "/audio/zh/9222b971a6fb4e3f3acf0cf77e21099856ac8e69.mp3",
+      "bytes": 20448,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:今天几月几号？": {
+      "lang": "zh",
+      "text": "今天几月几号？",
+      "file": "/audio/zh/767cb419320149d8c4facaefc6c9e36cf32635c4.mp3",
+      "bytes": 12816,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:2022年2月4日": {
+      "lang": "zh",
+      "text": "2022年2月4日",
+      "file": "/audio/zh/e13f30a97b2025ca6356b541b05eebc0f24653a8.mp3",
+      "bytes": 14832,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:今天十一月二十九号。": {
+      "lang": "zh",
+      "text": "今天十一月二十九号。",
+      "file": "/audio/zh/58a61039236a8c55ea4371d3eb173069197d5263.mp3",
+      "bytes": 15840,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:星期几？": {
+      "lang": "zh",
+      "text": "星期几？",
+      "file": "/audio/zh/a3a21faf9d4df103876daca882a5d6ce05efc03c.mp3",
+      "bytes": 9936,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:星期天。": {
+      "lang": "zh",
+      "text": "星期天。",
+      "file": "/audio/zh/3bd87e44427143a85f7b80f4a18420f23ae7b0df.mp3",
+      "bytes": 9360,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:的书？": {
+      "lang": "zh",
+      "text": "的书？",
+      "file": "/audio/zh/a2c7c81ded3d03e9aa04de509f5b8c7b3142088c.mp3",
+      "bytes": 9504,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:这是谁": {
+      "lang": "zh",
+      "text": "这是谁",
+      "file": "/audio/zh/5f8becea0f221efee977205e81dd48b3b4553644.mp3",
+      "bytes": 10512,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:这是谁的书？": {
+      "lang": "zh",
+      "text": "这是谁的书？",
+      "file": "/audio/zh/21d9ac7796544cb880855aacb695b4e3555d5900.mp3",
+      "bytes": 10368,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:那个手机多少钱？": {
+      "lang": "zh",
+      "text": "那个手机多少钱？",
+      "file": "/audio/zh/a1934d0c187545948e737ff4d6d11e8cc2a1c2c9.mp3",
+      "bytes": 12384,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我在这儿学习中文。": {
+      "lang": "zh",
+      "text": "我在这儿学习中文。",
+      "file": "/audio/zh/03ae51beabb92c9c539a064d58f1c3d15a593e22.mp3",
+      "bytes": 12528,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:那儿有一家书店。": {
+      "lang": "zh",
+      "text": "那儿有一家书店。",
+      "file": "/audio/zh/29335d40dc084a73074555c6f746b65c67a5bbe1.mp3",
+      "bytes": 11088,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:这个多少钱？": {
+      "lang": "zh",
+      "text": "这个多少钱？",
+      "file": "/audio/zh/fecdc27ccc809b695772edf51baf026a6384efa8.mp3",
+      "bytes": 11376,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:五块。": {
+      "lang": "zh",
+      "text": "五块。",
+      "file": "/audio/zh/4892a391ccd349c478cbdef262931ed9efb7858f.mp3",
+      "bytes": 7920,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:那，哪个好？": {
+      "lang": "zh",
+      "text": "那，哪个好？",
+      "file": "/audio/zh/086e67bb86ca5a95895d52b2ade900ba2b4137df.mp3",
+      "bytes": 12240,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:那个十块。": {
+      "lang": "zh",
+      "text": "那个十块。",
+      "file": "/audio/zh/cf7666db873ce6e922e6c5e829fae3670ab450ad.mp3",
+      "bytes": 9936,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:做什么？": {
+      "lang": "zh",
+      "text": "做什么？",
+      "file": "/audio/zh/8efccba82bbcf925d23827f5354fd8a566a6518b.mp3",
+      "bytes": 10224,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我买这个。": {
+      "lang": "zh",
+      "text": "我买这个。",
+      "file": "/audio/zh/014401547a044f85047e1838733c1f77b50b8536.mp3",
+      "bytes": 10368,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:他们在": {
+      "lang": "zh",
+      "text": "他们在",
+      "file": "/audio/zh/7e3ca5012221b7f6f8af4746db3a9faea5ab5d6a.mp3",
+      "bytes": 9936,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:他们在做什么？": {
+      "lang": "zh",
+      "text": "他们在做什么？",
+      "file": "/audio/zh/2adbe494c6cc742f5e1fda12dc8dca62d13d5349.mp3",
+      "bytes": 10656,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:学生们正在上课。": {
+      "lang": "zh",
+      "text": "学生们正在上课。",
+      "file": "/audio/zh/0b1ed23eca1c3924b142fcfa7f7e800e35b1ed54.mp3",
+      "bytes": 13248,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:他在吃饭。": {
+      "lang": "zh",
+      "text": "他在吃饭。",
+      "file": "/audio/zh/ef2b91b8d734ff94e40d690133c6851fd0d2ae86.mp3",
+      "bytes": 9504,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我来中国学汉语。": {
+      "lang": "zh",
+      "text": "我来中国学汉语。",
+      "file": "/audio/zh/61645b0f72527aa50a3b466582cb843a2975cee1.mp3",
+      "bytes": 12384,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:你几点起床？": {
+      "lang": "zh",
+      "text": "你几点起床？",
+      "file": "/audio/zh/2337feec0b99b32a3db16c6730b8d0a9847d8a38.mp3",
+      "bytes": 11232,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我早上七点起床。": {
+      "lang": "zh",
+      "text": "我早上七点起床。",
+      "file": "/audio/zh/a1505344f1e9ca2bd448d02441dc8068c453ea70.mp3",
+      "bytes": 14256,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:你几点睡觉？": {
+      "lang": "zh",
+      "text": "你几点睡觉？",
+      "file": "/audio/zh/91af746437de062815cd9a7169bf6bc5af278498.mp3",
+      "bytes": 11376,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:晚上十一点。": {
+      "lang": "zh",
+      "text": "晚上十一点。",
+      "file": "/audio/zh/3436b5c02c9df749a60f9a63d84153d0033c8e25.mp3",
+      "bytes": 11376,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:你工作忙吗？": {
+      "lang": "zh",
+      "text": "你工作忙吗？",
+      "file": "/audio/zh/1659a0e93cdc762e539ab9df99a806eb98a3712d.mp3",
+      "bytes": 10944,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:对不起！": {
+      "lang": "zh",
+      "text": "对不起！",
+      "file": "/audio/zh/c377870f7600e7d16d16c3d77eee4b5e288d7f80.mp3",
+      "bytes": 10224,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:忙，我很忙！": {
+      "lang": "zh",
+      "text": "忙，我很忙！",
+      "file": "/audio/zh/94bef80f858aa32db055e916d8ac6e904a202e1e.mp3",
+      "bytes": 11952,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:下雨了。": {
+      "lang": "zh",
+      "text": "下雨了。",
+      "file": "/audio/zh/5b404502528739987f641bdb8aa691e01efc4b6d.mp3",
+      "bytes": 8640,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:请坐，请喝茶。": {
+      "lang": "zh",
+      "text": "请坐，请喝茶。",
+      "file": "/audio/zh/912465abbf84da455ee39bc4f0441c974228c69a.mp3",
+      "bytes": 12960,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:你学了多少个汉字？": {
+      "lang": "zh",
+      "text": "你学了多少个汉字？",
+      "file": "/audio/zh/9566f303a7c8a1142f6178107c566e29d21ff56c.mp3",
+      "bytes": 12816,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:你家有猫吗？": {
+      "lang": "zh",
+      "text": "你家有猫吗？",
+      "file": "/audio/zh/eb3113d5938bbc3a352e8caa79a30dd184c0a9e1.mp3",
+      "bytes": 10944,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:有，我家有一只猫。": {
+      "lang": "zh",
+      "text": "有，我家有一只猫。",
+      "file": "/audio/zh/09e23f2df004c43bf76933d1bc50d7441e13d361.mp3",
+      "bytes": 14688,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:你喜欢猫吗？": {
+      "lang": "zh",
+      "text": "你喜欢猫吗？",
+      "file": "/audio/zh/f6349294d4f7fb5fe4b3bda1dda63afd907f2197.mp3",
+      "bytes": 10944,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:喜欢，猫很漂亮。": {
+      "lang": "zh",
+      "text": "喜欢，猫很漂亮。",
+      "file": "/audio/zh/6544b53c1cd9973902360c7ae40cec563c1062b6.mp3",
+      "bytes": 14976,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我也喜欢猫。": {
+      "lang": "zh",
+      "text": "我也喜欢猫。",
+      "file": "/audio/zh/4af5aa5c0d1ae076871b2567001e54245e6b3d74.mp3",
+      "bytes": 10656,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:她病了，在家休息呢。": {
+      "lang": "zh",
+      "text": "她病了，在家休息呢。",
+      "file": "/audio/zh/730a6d19c2ec27b3eca45ccb157dae28876079cc.mp3",
+      "bytes": 15264,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:这是老师的书。": {
+      "lang": "zh",
+      "text": "这是老师的书。",
+      "file": "/audio/zh/bd50e7696e01811053648f2ee0e3ce1f15b11434.mp3",
+      "bytes": 11952,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:老师呢？": {
+      "lang": "zh",
+      "text": "老师呢？",
+      "file": "/audio/zh/f5412cadf9bd74a64948e7d61943303f7f1848c9.mp3",
+      "bytes": 9360,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:老师上课了。": {
+      "lang": "zh",
+      "text": "老师上课了。",
+      "file": "/audio/zh/80ac847c748fd34fd2b4c2e568a4732e9286a4cd.mp3",
+      "bytes": 11520,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我们去上课吧。": {
+      "lang": "zh",
+      "text": "我们去上课吧。",
+      "file": "/audio/zh/2a2e351d3d318585495253ea4420d2a650843430.mp3",
+      "bytes": 11664,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:你几岁？": {
+      "lang": "zh",
+      "text": "你几岁？",
+      "file": "/audio/zh/1ca170d7ebf35450175e6b82b7b57dfd6f6b5440.mp3",
+      "bytes": 9216,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我二十岁。": {
+      "lang": "zh",
+      "text": "我二十岁。",
+      "file": "/audio/zh/e89f66a12db1774b917dffa1912a1ad9d42a0efd.mp3",
+      "bytes": 10080,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:你学习汉语吗？": {
+      "lang": "zh",
+      "text": "你学习汉语吗？",
+      "file": "/audio/zh/ca15628e8fdd280a563453740e50ce5177126776.mp3",
+      "bytes": 12096,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我学习汉语，也看电影。": {
+      "lang": "zh",
+      "text": "我学习汉语，也看电影。",
+      "file": "/audio/zh/2e400b5cb92ec918f47dba3b96b9e1568c54db96.mp3",
+      "bytes": 18000,
       "voice": "zh-CN-XiaoxiaoNeural"
     }
   }

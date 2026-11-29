@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
+import { getDialogue } from "@/lib/content/dialogues";
 import { USABLE_COVERAGE } from "@/lib/reading/coverage";
 import { corpusSize, rankReading, readText, readingTable } from "@/lib/reading/corpus";
 import { READING_BANDS } from "@/lib/reading/shared";
@@ -152,17 +153,22 @@ describe("reading corpus", () => {
     assert.deepEqual(new Set(nameTokens.map((token) => token.text)), new Set(["北京"]));
     assert.ok(beijing.names.some((noun) => noun.hanzi === "北京"));
 
-    // Band 1 is written without proper nouns at all. A name cannot be segmented
-    // from the vocabulary taught in the first twenty units, so the dialogue
-    // verifier would reject it — and the reader must not invent one either.
+    // Band 1 is written without undeclared proper nouns. A name cannot be
+    // segmented from the vocabulary taught in the first twenty units, so it has
+    // to be declared on the dialogue to be readable at all — and even then it
+    // must stay out of the glossary, because a name is never a word to study.
     for (const unitId of ["hsk1-u001", "hsk1-u006", "hsk1-u011"]) {
       const text = readText(unitId, 1);
       assert.ok(text, `${unitId} should be readable at band 1`);
-      assert.deepEqual(
-        text.names.map((noun) => noun.hanzi),
-        [],
-        `${unitId} should not contain a proper noun`,
+      const declared = new Set(
+        (getDialogue(unitId)?.names ?? []).map((noun) => noun.hanzi),
       );
+      for (const noun of text.names) {
+        assert.ok(declared.has(noun.hanzi), `${unitId} invented the name ${noun.hanzi}`);
+      }
+      for (const entry of text.glossary) {
+        assert.ok(!declared.has(entry.text), `${unitId} glossed the name ${entry.text}`);
+      }
     }
   });
 });

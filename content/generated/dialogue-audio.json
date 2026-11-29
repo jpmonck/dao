@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T03:43:15.095Z",
+  "generatedAt": "2026-11-29T03:54:31.195Z",
   "provider": "azure",
   "talkers": {
     "zh-CN-XiaoxiaoNeural": {
@@ -54,36 +54,36 @@
   "entries": {
     "hsk1-u001#0": {
       "lang": "zh",
-      "text": "你好！你是学生吗？",
-      "file": "/audio/dialogue/5a4e2e6ae1276b63010aa2f26a0efcef166e9610.mp3",
-      "bytes": 18576,
+      "text": "您好！您叫什么名字？",
+      "file": "/audio/dialogue/8610a2aa0ea3eba2529e197270da5bdb148d9ace.mp3",
+      "bytes": 19728,
       "voice": "zh-CN-XiaoqiuNeural",
       "talker": "xiaoqiu",
       "speaker": "A"
     },
     "hsk1-u001#1": {
       "lang": "zh",
-      "text": "是，我是学生。你是老师吗？",
-      "file": "/audio/dialogue/d06bfd4ccc0ccdc6ffcbf89eede7cdc68660f336.mp3",
-      "bytes": 24336,
+      "text": "我叫小明。您是老师吗？",
+      "file": "/audio/dialogue/056e43b290c064f90fee8cf1e4916600da13d22d.mp3",
+      "bytes": 19584,
       "voice": "zh-CN-YunzeNeural",
       "talker": "yunze",
       "speaker": "B"
     },
     "hsk1-u001#2": {
       "lang": "zh",
-      "text": "不是，我不是老师。",
-      "file": "/audio/dialogue/ced5831d3085f664b5eed411a8df37fcf95eb187.mp3",
-      "bytes": 15840,
+      "text": "不是，我是学生。你是学生吗？",
+      "file": "/audio/dialogue/bc5f250e89f9a2228a1627b11ac773f1d04ccfd1.mp3",
+      "bytes": 24480,
       "voice": "zh-CN-XiaoqiuNeural",
       "talker": "xiaoqiu",
       "speaker": "A"
     },
     "hsk1-u001#3": {
       "lang": "zh",
-      "text": "很好！再见！",
-      "file": "/audio/dialogue/4ac7c10bf80e7f12618c73ec29ff9fe429c74a21.mp3",
-      "bytes": 15696,
+      "text": "是，我是学生。你好！",
+      "file": "/audio/dialogue/4d67d1185f61698d74670ae782138ddcb21e74e9.mp3",
+      "bytes": 21168,
       "voice": "zh-CN-YunzeNeural",
       "talker": "yunze",
       "speaker": "B"
@@ -10481,6 +10481,24 @@
       "bytes": 23328,
       "voice": "zh-CN-XiaoyiNeural",
       "talker": "xiaoyi",
+      "speaker": "B"
+    },
+    "hsk1-u001#4": {
+      "lang": "zh",
+      "text": "你好！再见！",
+      "file": "/audio/dialogue/606680904141046b0f435692c3ffb8e566a1de3e.mp3",
+      "bytes": 15696,
+      "voice": "zh-CN-XiaoqiuNeural",
+      "talker": "xiaoqiu",
+      "speaker": "A"
+    },
+    "hsk1-u001#5": {
+      "lang": "zh",
+      "text": "再见！",
+      "file": "/audio/dialogue/dd2cdcf912136801fb7e78649dc922b1a66d4e73.mp3",
+      "bytes": 8064,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze",
       "speaker": "B"
     }
   }

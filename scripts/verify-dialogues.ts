@@ -62,6 +62,7 @@ interface Dialogue {
   setting: string;
   turns: Turn[];
   targetWords: string[];
+  names?: Array<{ hanzi: string; pinyin: string; en: string }>;
   notes: string | null;
 }
 
@@ -272,6 +273,12 @@ for (const unit of expectedUnits) {
   );
   const allowed = allowedWordsFor(unit);
   const segmentDictionary = new Set([...allowed, ...singleCharAllowlist(allowed)]);
+  // Proper nouns are declared on the dialogue because HSK word lists leave them
+  // out: without this a line with 小明 fails as an unknown word the learner is
+  // expected to have studied.
+  for (const name of dialogue.names ?? []) {
+    if (name?.hanzi) segmentDictionary.add(name.hanzi);
+  }
   const allHanzi = dialogue.turns.map((turn) => turn.hanzi).join("");
   const unmatched: string[] = [];
 
