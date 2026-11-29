@@ -13,6 +13,8 @@ import {
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { ThemeToggle } from "@/components/theme/theme-toggle";
+import { displaySerif } from "@/lib/fonts/display";
 
 const STATS = [
   { value: "175", label: "units, HSK 1 through 7–9" },
@@ -81,26 +83,27 @@ const STEPS = [
 
 export default function LandingPage() {
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-50 to-slate-100">
-      <nav className="border-b bg-white/80 backdrop-blur-sm">
+    <div className={`min-h-screen bg-background ${displaySerif.variable}`}>
+      <nav className="border-b border-border bg-surface/80 backdrop-blur-sm">
         <div className="container mx-auto flex h-16 flex-wrap items-center justify-between gap-3 px-4">
           <Link href="/" className="flex items-center gap-2" aria-label="Dao home">
-            <div className="text-2xl font-bold text-slate-900">道</div>
-            <div className="text-sm text-slate-600">Dao</div>
+            <div className="text-2xl font-bold text-text">道</div>
+            <div className="text-sm text-text-muted">Dao</div>
           </Link>
           <div className="flex items-center gap-2 sm:gap-4">
-            <Link href="/today" className="hidden text-sm text-slate-600 hover:text-slate-900 sm:inline">
+            <Link href="/today" className="hidden text-sm text-text-muted hover:text-text sm:inline">
               Today
             </Link>
-            <Link href="/hsk" className="hidden text-sm text-slate-600 hover:text-slate-900 sm:inline">
+            <Link href="/hsk" className="hidden text-sm text-text-muted hover:text-text sm:inline">
               HSK path
             </Link>
-            <Link href="/drills" className="hidden text-sm text-slate-600 hover:text-slate-900 sm:inline">
+            <Link href="/drills" className="hidden text-sm text-text-muted hover:text-text sm:inline">
               Drills
             </Link>
-            <Link href="/tutors" className="hidden text-sm text-slate-600 hover:text-slate-900 sm:inline">
+            <Link href="/tutors" className="hidden text-sm text-text-muted hover:text-text sm:inline">
               Tutors
             </Link>
+            <ThemeToggle />
             <Link href="/auth/login">
               <Button variant="ghost">Login</Button>
             </Link>
@@ -112,15 +115,15 @@ export default function LandingPage() {
       </nav>
 
       <section className="container mx-auto px-4 py-20 text-center sm:py-24">
-        <p className="mx-auto mb-5 inline-flex rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-blue-700">
+        <p className="mx-auto mb-5 inline-flex rounded-full border border-brand/30 bg-brand/10 px-3 py-1 text-micro font-semibold uppercase text-brand">
           HSK 1 → HSK 7–9, built end to end
         </p>
-        <h1 className="mb-6 text-balance text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl md:text-6xl">
+        <h1 className="mb-6 font-display text-display text-text">
           Learn Mandarin the way
           <br />
-          <span className="text-blue-600">ears and mouths actually learn</span>
+          <span className="text-brand">ears and mouths actually learn</span>
         </h1>
-        <p className="mx-auto mb-8 max-w-2xl text-pretty text-lg text-slate-600">
+        <p className="mx-auto mb-8 max-w-2xl text-lede text-text-muted">
           Tone contrasts before vocabulary lists. Dialogue you can shadow before
           grammar tables. A daily plan that says why each block is there. Every
           word, example and line traced to the official HSK corpus.
@@ -137,7 +140,7 @@ export default function LandingPage() {
             </Button>
           </Link>
         </div>
-        <p className="mt-4 text-sm text-slate-500">
+        <p className="mt-4 text-sm text-text-muted">
           No account needed to drill, place, or record your pitch. Free, forever
           — no subscription, no paid tier, nothing locked.
         </p>
@@ -146,14 +149,14 @@ export default function LandingPage() {
       <section className="container mx-auto px-4 pb-8">
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {TRY.map((item) => (
-            <Card key={item.href} className="border-slate-200">
+            <Card key={item.href} className="border-border">
               <CardContent className="flex h-full flex-col pt-6">
-                <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-lg bg-blue-100">
-                  <item.icon className="h-5 w-5 text-blue-700" aria-hidden="true" />
+                <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-chip bg-brand/10">
+                  <item.icon className="h-5 w-5 text-brand" aria-hidden="true" />
                 </div>
-                <h3 className="mb-2 text-lg font-semibold text-slate-900">{item.title}</h3>
-                <p className="mb-4 flex-1 text-sm text-slate-600">{item.body}</p>
-                <Link href={item.href} className="text-sm font-medium text-blue-700 hover:underline">
+                <h3 className="mb-2 text-h3 text-text">{item.title}</h3>
+                <p className="mb-4 flex-1 text-sm text-text-muted">{item.body}</p>
+                <Link href={item.href} className="text-sm font-medium text-brand hover:underline">
                   {item.cta} →
                 </Link>
               </CardContent>
@@ -163,23 +166,23 @@ export default function LandingPage() {
       </section>
 
       <section className="container mx-auto px-4 py-16">
-        <h2 className="mb-10 text-center text-3xl font-bold text-slate-900">
+        <h2 className="mb-10 text-center text-h2 text-text">
           What is actually inside
         </h2>
         <dl className="mx-auto grid max-w-5xl gap-6 text-center sm:grid-cols-2 lg:grid-cols-4">
           {STATS.map((stat) => (
-            <div key={stat.label} className="rounded-xl border border-slate-200 bg-white p-6">
+            <div key={stat.label} className="rounded-panel border border-border bg-surface p-6">
               <dt className="sr-only">{stat.label}</dt>
               <dd>
-                <span className="block text-3xl font-bold tabular-nums text-slate-900">
+                <span className="block text-3xl font-bold tabular-nums text-text">
                   {stat.value}
                 </span>
-                <span className="mt-1 block text-sm text-slate-600">{stat.label}</span>
+                <span className="mt-1 block text-sm text-text-muted">{stat.label}</span>
               </dd>
             </div>
           ))}
         </dl>
-        <p className="mx-auto mt-6 max-w-2xl text-center text-sm text-slate-500">
+        <p className="mx-auto mt-6 max-w-2xl text-center text-sm text-text-muted">
           Words, characters and grammar come from the official HSK lists and a
           dictionary corpus. Nothing in a lesson is a generated sentence: the
           dialogue is authored under each unit&apos;s vocabulary, and the
@@ -188,21 +191,21 @@ export default function LandingPage() {
       </section>
 
       <section className="container mx-auto px-4 py-12">
-        <h2 className="mb-10 text-center text-3xl font-bold text-slate-900">
+        <h2 className="mb-10 text-center text-h2 text-text">
           A path, not a feed
         </h2>
         <ol className="mx-auto grid max-w-5xl gap-6 sm:grid-cols-2">
           {STEPS.map((step) => (
             <li key={step.title}>
               <Link href={step.href} className="group block h-full">
-                <Card className="h-full border-slate-200 transition-colors group-hover:border-blue-300">
+                <Card className="h-full border-border transition-colors group-hover:border-brand/40">
                   <CardContent className="flex gap-4 pt-6">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-slate-100">
-                      <step.icon className="h-5 w-5 text-slate-700" aria-hidden="true" />
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-chip bg-surface">
+                      <step.icon className="h-5 w-5 text-text" aria-hidden="true" />
                     </div>
                     <div>
-                      <h3 className="mb-1 font-semibold text-slate-900">{step.title}</h3>
-                      <p className="text-sm text-slate-600">{step.body}</p>
+                      <h3 className="mb-1 font-semibold text-text">{step.title}</h3>
+                      <p className="text-sm text-text-muted">{step.body}</p>
                     </div>
                   </CardContent>
                 </Card>
@@ -213,12 +216,12 @@ export default function LandingPage() {
       </section>
 
       <section className="container mx-auto px-4 py-8">
-        <div className="mx-auto max-w-3xl rounded-xl border border-slate-200 bg-white p-6">
+        <div className="mx-auto max-w-3xl rounded-panel border border-border bg-surface p-6">
           <div className="flex items-start gap-3">
-            <Compass className="mt-0.5 h-5 w-5 shrink-0 text-slate-500" aria-hidden="true" />
+            <Compass className="mt-0.5 h-5 w-5 shrink-0 text-text-muted" aria-hidden="true" />
             <div>
-              <h2 className="font-semibold text-slate-900">Free, forever</h2>
-              <p className="mt-1 text-sm text-slate-600">
+              <h2 className="text-h3 text-text">Free, forever</h2>
+              <p className="mt-1 text-sm text-text-muted">
                 Every unit, drill, dialogue, reading and practice paper on this
                 site is free, with no subscription and no paid tier. An account
                 does one thing: it carries your progress to another device. If
@@ -231,12 +234,12 @@ export default function LandingPage() {
       </section>
 
       <section className="container mx-auto px-4 py-8">
-        <div className="mx-auto max-w-3xl rounded-xl border border-slate-200 bg-white p-6">
+        <div className="mx-auto max-w-3xl rounded-panel border border-border bg-surface p-6">
           <div className="flex items-start gap-3">
-            <Route className="mt-0.5 h-5 w-5 shrink-0 text-slate-500" aria-hidden="true" />
+            <Route className="mt-0.5 h-5 w-5 shrink-0 text-text-muted" aria-hidden="true" />
             <div>
-              <h2 className="font-semibold text-slate-900">What we will not claim</h2>
-              <p className="mt-1 text-sm text-slate-600">
+              <h2 className="text-h3 text-text">What we will not claim</h2>
+              <p className="mt-1 text-sm text-text-muted">
                 Automatic pitch scoring is a screening signal, not a verdict: it
                 compares your contour with a template and explains the geometry,
                 but it is not a human rating of your accent. Placement is
@@ -250,9 +253,9 @@ export default function LandingPage() {
       </section>
 
       <section className="container mx-auto px-4 py-16 text-center">
-        <div className="mx-auto max-w-2xl rounded-2xl bg-gradient-to-r from-blue-600 to-blue-700 p-10 text-white sm:p-12">
-          <h2 className="mb-4 text-3xl font-bold">Start where you actually are</h2>
-          <p className="mb-8 text-blue-100">
+        <div className="mx-auto max-w-2xl rounded-panel bg-brand p-10 text-brand-contrast sm:p-12">
+          <h2 className="mb-4 text-h2">Start where you actually are</h2>
+          <p className="mb-8 text-brand-contrast/85">
             Take the placement ladder, then open the unit it points at. You can
             always go back; the plan will follow you. No account needed, and
             nothing here costs anything.
@@ -267,41 +270,41 @@ export default function LandingPage() {
               <Button
                 size="lg"
                 variant="outline"
-                className="w-full border-white/60 bg-transparent text-white hover:bg-white/10 sm:w-auto"
+                className="w-full border-brand-contrast/60 bg-transparent text-brand-contrast hover:bg-brand-contrast/10 sm:w-auto"
               >
                 Open HSK 1
               </Button>
             </Link>
           </div>
-          <p className="mt-4 text-sm text-blue-200">
+          <p className="mt-4 text-sm text-brand-contrast/70">
             An account is optional and does one thing: it carries your progress
             to another device.
           </p>
         </div>
       </section>
 
-      <footer className="border-t bg-white">
-        <div className="container mx-auto flex flex-wrap items-center justify-between gap-4 px-4 py-8 text-sm text-slate-600">
+      <footer className="border-t bg-surface">
+        <div className="container mx-auto flex flex-wrap items-center justify-between gap-4 px-4 py-8 text-sm text-text-muted">
           <div>
             <p>© 2026 Dao · 华语指导</p>
-            <p className="mt-1 text-slate-500">
+            <p className="mt-1 text-text-muted">
               Free forever. No subscription, no paid tier. A gift, not a funnel.
             </p>
           </div>
           <div className="flex flex-wrap gap-4">
-            <Link href="/today" className="hover:text-slate-900">
+            <Link href="/today" className="hover:text-text">
               Today&apos;s session
             </Link>
-            <Link href="/hsk" className="hover:text-slate-900">
+            <Link href="/hsk" className="hover:text-text">
               HSK spine
             </Link>
-            <Link href="/drills" className="hover:text-slate-900">
+            <Link href="/drills" className="hover:text-text">
               Drills
             </Link>
-            <Link href="/pronounce" className="hover:text-slate-900">
+            <Link href="/pronounce" className="hover:text-text">
               Speaking
             </Link>
-            <Link href="/placement" className="hover:text-slate-900">
+            <Link href="/placement" className="hover:text-text">
               Placement
             </Link>
           </div>

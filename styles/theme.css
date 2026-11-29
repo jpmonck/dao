@@ -51,6 +51,7 @@
   --reading-measure: 68ch;
   --space-unit: 0.25rem;
   --motion-duration: 160ms;
+  --motion-fade: 220ms;
 
   /* Shape. Panels are 10px, chips 8px, pills are fully round. No elevation in
      light: separation comes from a 1px border. */
@@ -124,11 +125,17 @@
   --reading-measure: 62ch;
   --space-unit: 0.3125rem;
   --motion-duration: 0ms;
+  --motion-fade: 0ms;
   --dao-shadow-panel: none;
 }
 
 @theme inline {
   --font-sans: var(--font-body);
+  /* Display type only. --font-display-web is set by the Instrument Serif
+     loader on the routes that import it; everywhere else the system serif
+     stack takes over, so nothing is fetched. */
+  --font-display: var(--font-display-web, ui-serif), Georgia, "Times New Roman", serif;
+
   /* No webfont: nothing in the app renders monospace, and preloading Geist
      Mono cost 68 KB on every page view. The system stack is the fallback. */
   --font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace;
@@ -179,6 +186,38 @@
   /* One motion budget for the whole app. Utilities pick this up, so low-sensory
      (which sets --motion-duration to 0ms) turns every transition off. */
   --default-transition-duration: var(--motion-duration);
+
+  /* Type scale. One family for body (Geist), one display face for display type.
+     Sizes are in px-equivalents so the scale reads the same in a review. */
+  --text-display: 2.5rem;
+  --text-display--line-height: 1.1;
+  --text-display--font-weight: 400;
+  --text-display--letter-spacing: -0.02em;
+
+  --text-h2: 1.75rem;
+  --text-h2--line-height: 1.2;
+  --text-h2--font-weight: 600;
+
+  --text-h3: 1.25rem;
+  --text-h3--line-height: 1.35;
+  --text-h3--font-weight: 600;
+
+  --text-lede: 1.125rem;
+  --text-lede--line-height: 1.6;
+
+  --text-body: 1rem;
+  --text-body--line-height: 1.625;
+
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.5;
+
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.5;
+  --text-caption--font-weight: 500;
+
+  --text-micro: 0.6875rem;
+  --text-micro--line-height: 1.4;
+  --text-micro--letter-spacing: 0.14em;
 }
 
 @layer base {
@@ -197,6 +236,15 @@
     font-family: var(--font-body);
     line-height: var(--body-line-height);
     letter-spacing: var(--body-letter-spacing);
+    /* Counts, minutes and tone numbers line up instead of jittering. */
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Headings balance their line lengths; long list rows opt into
+     content-visibility below. */
+  h1,
+  h2 {
+    text-wrap: balance;
   }
 
   /*
@@ -358,3 +406,37 @@ html.low-sensory .text-transparent,
 html.low-sensory .bg-clip-text {
   color: var(--text) !important;
 }
+
+/* --------------------------------------------------------- rendering wins */
+
+/*
+ * One route-level fade, 220ms, opacity 0->1 and a 4px lift. Nothing else in the
+ * app animates beyond its 160ms hover/press colour transition. A template
+ * remounts on navigation, so this needs no client JavaScript. Low-sensory and
+ * prefers-reduced-motion both pin the duration to zero in the rules above.
+ */
+@keyframes dao-route-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.route-fade {
+  animation: dao-route-in var(--motion-fade, 220ms) ease-out both;
+}
+
+/*
+ * Long list sections render only when they approach the viewport. The
+ * intrinsic size keeps the scrollbar stable. Applied to the Words and Grammar
+ * tables and other multi-hundred-row lists.
+ */
+.list-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 640px;
+}
+
