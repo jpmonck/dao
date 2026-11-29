@@ -38,8 +38,8 @@ const KIND_LABEL: Record<Exercise["kind"], string> = {
 const INSTRUCTION: Record<Exercise["kind"], string> = {
   cloze: "Choose the missing word or phrase.",
   order:
-    "Put the pieces back into the official sentence. Choose a piece to add it; choose it in your answer to remove it.",
-  translate: "Write the official Chinese sentence. Punctuation and spacing are not graded.",
+    "Put the pieces back into the sentence. Choose a piece to add it; choose it in your answer to remove it.",
+  translate: "Write the Chinese sentence. Punctuation and spacing are not graded.",
 };
 
 /**
@@ -355,7 +355,7 @@ export function GrammarDrill({ exercises }: GrammarDrillProps) {
                   </p>
                 ) : null}
                 <p className="mt-1 break-words text-sm">
-                  Official sentence:{" "}
+                  {exercise.source === "dialogue" ? "Full line: " : "Official sentence: "}
                   <span lang="zh-Hans" className="text-base">
                     {exercise.exampleZh}
                   </span>

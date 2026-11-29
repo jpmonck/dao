@@ -2,7 +2,9 @@ import Link from "next/link";
 
 import { GrammarDrill } from "@/components/drills/GrammarDrill";
 import type { HskBand } from "@/content/schema";
+import { getUnit, getUnits } from "@/lib/content/load";
 import { exampleCoverage, generateExercises } from "@/lib/drills/grammar";
+import { getUnitPractice } from "@/lib/drills/practice";
 
 export const metadata = {
   title: "Grammar drills · Dao",
@@ -22,6 +24,7 @@ const BANDS: Array<{ band: HskBand; label: string }> = [
 
 interface PageSearchParams {
   band?: string;
+  unit?: string;
   count?: string;
   seed?: string;
 }
@@ -57,6 +60,99 @@ export default async function GrammarDrillPage({
   const coverage = exampleCoverage(band);
   const exercises = generateExercises({ band, count, seed });
   const label = BANDS.find((entry) => entry.band === band)?.label ?? `HSK ${band}`;
+
+  // A unit-scoped set answers a different question from the band-wide drill:
+  // not "what grammar does HSK 1 cover" but "what can someone who has finished
+  // this unit read". The unit page links here with `?band=`, so the picker
+  // below is how a learner reaches their exact unit without a dead end.
+  const requestedUnit = params.unit ? getUnit(params.unit) : null;
+  const unitPractice = requestedUnit ? getUnitPractice(requestedUnit.id) : null;
+
+  if (requestedUnit && unitPractice && unitPractice.exercises.length > 0) {
+    const unitLabel = BANDS.find((entry) => entry.band === requestedUnit.band)?.label ??
+      `HSK ${requestedUnit.band}`;
+    return (
+      <main className="min-h-screen bg-background text-foreground">
+        <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
+          <nav aria-label="Breadcrumb">
+            <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
+              <li>
+                <Link
+                  href="/hsk"
+                  className="rounded-chip underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                >
+                  HSK spine
+                </Link>
+              </li>
+              <li aria-hidden="true">/</li>
+              <li>
+                <Link
+                  href={`/hsk/unit/${requestedUnit.id}`}
+                  className="rounded-chip underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                >
+                  Unit {requestedUnit.index}
+                </Link>
+              </li>
+              <li aria-hidden="true">/</li>
+              <li aria-current="page" className="font-medium text-foreground">
+                Sentence building
+              </li>
+            </ol>
+          </nav>
+
+          <header className="mt-6 max-w-2xl space-y-3">
+            <p className="text-xs font-semibold uppercase tracking-wide text-primary">
+              {unitLabel} · unit {requestedUnit.index}
+            </p>
+            <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+              Sentence building
+            </h1>
+            <p className="text-base leading-relaxed text-muted-foreground">
+              {`Every Chinese word here is from Unit ${requestedUnit.index} or earlier — ${
+                unitPractice.metWords
+              } words met so far. Items come from this unit’s own dialogue and grammar examples${
+                unitPractice.reviewItems > 0
+                  ? `, plus ${unitPractice.reviewItems} review line${
+                      unitPractice.reviewItems === 1 ? "" : "s"
+                    } from an earlier unit, each labelled with where it comes from`
+                  : ""
+              }. Nothing is invented to fill a quota.`}
+            </p>
+          </header>
+
+          <section aria-labelledby="unit-drill-heading" className="mt-8">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h2 id="unit-drill-heading" className="text-xl font-semibold">
+                Practise Unit {requestedUnit.index}
+              </h2>
+              <p className="text-sm text-muted-foreground">
+                {unitPractice.exercises.length} item
+                {unitPractice.exercises.length === 1 ? "" : "s"}
+              </p>
+            </div>
+            <div className="mt-4">
+              <GrammarDrill exercises={unitPractice.exercises} />
+            </div>
+          </section>
+
+          <nav className="mt-8 flex flex-wrap gap-4 border-t border-border pt-4 text-sm">
+            <Link
+              href={`/drills/grammar?band=${requestedUnit.band}`}
+              className="underline underline-offset-4 hover:text-foreground"
+            >
+              Band-wide {unitLabel} drills
+            </Link>
+            <Link
+              href={`/hsk/unit/${requestedUnit.id}`}
+              className="underline underline-offset-4 hover:text-foreground"
+            >
+              Back to Unit {requestedUnit.index}
+            </Link>
+          </nav>
+        </div>
+      </main>
+    );
+  }
 
   const available = [
     coverage.capable.cloze > 0 ? "cloze" : null,
@@ -131,6 +227,41 @@ export default async function GrammarDrillPage({
             );
           })}
         </nav>
+
+        <section aria-labelledby="unit-picker-heading" className="mt-6">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 id="unit-picker-heading" className="text-base font-semibold">
+              Practise one unit
+            </h2>
+            <p className="text-sm text-muted-foreground">Words met by the end of that unit</p>
+          </div>
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+            The band-wide set below quotes official examples, which sometimes use words from
+            later units. A unit set uses only words taught up to and including that unit, and
+            says so when a line is borrowed from an earlier unit as review.
+          </p>
+          <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+            {getUnits(band).map((unit) => {
+              const practice = getUnitPractice(unit.id);
+              return (
+                <li key={unit.id}>
+                  <Link
+                    href={`/drills/grammar?unit=${unit.id}`}
+                    className="flex items-baseline justify-between gap-3 rounded-chip border border-border bg-card px-3 py-2 text-sm transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                  >
+                    <span className="min-w-0">
+                      <span className="font-medium tabular-nums">Unit {unit.index}</span>
+                      <span className="ml-2 text-muted-foreground">{unit.subtitle}</span>
+                    </span>
+                    <span className="shrink-0 text-xs tabular-nums text-muted-foreground">
+                      {practice ? `${practice.exercises.length} item${practice.exercises.length === 1 ? "" : "s"}` : "none"}
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
 
         <section
           aria-labelledby="coverage-heading"
