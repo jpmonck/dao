@@ -132,6 +132,9 @@ export default function PlanPage() {
           <Link href="/progress" className="rounded-lg border border-border px-3 py-1.5 font-medium hover:bg-secondary">
             Your evidence
           </Link>
+          <Link href="/roadmap" className="rounded-lg border border-border px-3 py-1.5 font-medium hover:bg-secondary">
+            The ninety-day arc
+          </Link>
         </nav>
       </div>
     </main>

@@ -82,6 +82,18 @@ export default function HskOverviewPage() {
             Data comes from the official 2025 HSK syllabus plus CC-CEDICT and
             Unihan.
           </p>
+
+          <p className="mt-4 rounded-lg border border-border bg-card px-4 py-3 text-sm leading-relaxed">
+            Aiming at a deadline?{" "}
+            <Link
+              href="/roadmap"
+              className="font-medium text-primary underline underline-offset-4"
+            >
+              Ninety days, computed
+            </Link>{" "}
+            shows which bands an hour a day finishes, which are cut in the middle, and
+            what the calendar looks like week by week.
+          </p>
         </section>
 
         <section aria-labelledby="bands-heading" className="mt-10">
