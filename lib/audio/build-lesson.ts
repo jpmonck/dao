@@ -722,13 +722,33 @@ function pickEvenly<T>(items: T[], count: number): T[] {
  * four or one and be marked wrong. Only words whose syllables all share one
  * tone, plus single syllables, are used; if a unit has none, the drills fall
  * back to its own words rather than inventing an ambiguous item.
+ *
+ * Sandhi is the second way the same trap appears: 你好 is written 3-3 but the
+ * recording says ní hǎo, so the printed answer (3) is not the pitch the learner
+ * just heard. Any word whose spoken tones differ from its written tones is out,
+ * even when every written syllable agrees.
  */
 export function toneAskingWords(words: Word[]): Word[] {
-  const same = words.filter((word) => {
+  const askable = (word: Word): boolean => {
     const tones = toneSequence(word.pinyin).filter((tone) => tone !== 0);
-    return tones.length > 0 && tones.every((tone) => tone === tones[0]);
+    if (tones.length === 0) return false;
+    if (!tones.every((tone) => tone === tones[0])) return false;
+    const spoken = applyToneSandhi(toneSequence(word.pinyin)).filter((tone) => tone !== 0);
+    return spoken.length === tones.length && spoken.every((tone, index) => tone === tones[index]);
+  };
+
+  const same = words.filter(askable);
+  if (same.length > 0) return same;
+
+  // Falling back to the unit's own words is only safe while the words are
+  // sandhi-stable; a unit of nothing but 3-3 pairs still yields a single-answer
+  // trial from its single syllables.
+  const stable = words.filter((word) => {
+    const tones = toneSequence(word.pinyin);
+    const spoken = applyToneSandhi(tones);
+    return tones.length === spoken.length && tones.every((tone, index) => tone === spoken[index]);
   });
-  return same.length > 0 ? same : words;
+  return stable.length > 0 ? stable : words;
 }
 
 function pickCoreWords(words: Word[], count: number): Word[] {

@@ -120,6 +120,28 @@ describe("ear training items", () => {
       ["大家"],
     );
   });
+
+  it("never asks a tone that sandhi has already changed", () => {
+    // 你好 is written 3-3 and recorded ní hǎo. Marking "third tone" against a
+    // falling-rising-to-rising pair marks the honest listener wrong.
+    const asked = toneAskingWords([
+      word("你好", "nǐ hǎo"),
+      word("一", "yī"),
+      word("是", "shì"),
+    ]);
+    assert.deepEqual(
+      asked.map((entry) => entry.hanzi),
+      ["一", "是"],
+    );
+  });
+
+  it("keeps a sandhi-free single syllable even when a whole unit is 3-3 pairs", () => {
+    const asked = toneAskingWords([word("你好", "nǐ hǎo"), word("我", "wǒ")]);
+    assert.deepEqual(
+      asked.map((entry) => entry.hanzi),
+      ["我"],
+    );
+  });
 });
 
 /**
