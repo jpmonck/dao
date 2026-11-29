@@ -179,6 +179,35 @@ function cleanGloss(gloss: string): string {
 }
 
 /**
+ * English prompts for a set of words, unambiguous within that set.
+ *
+ * Cleaning turns 你 into "you" and 您 into "you", 元 into "yuan" and 块 into
+ * "yuan", 分 into "minute" and 分钟 into "minute". The learner then hears one
+ * English word, is asked to say it in Mandarin, and either answer is marked
+ * right — which teaches nothing. When two words in a lesson clean to the same
+ * gloss, both keep their parenthetical: "you (informal)" against "you (polite)"
+ * is answerable. Words whose glosses are identical even then are a curation
+ * problem, not a cleaning one.
+ */
+export function promptGlosses(words: Word[]): Map<string, string> {
+  const counts = new Map<string, number>();
+  for (const word of words) {
+    const key = cleanGloss(glossOf(word)).toLowerCase();
+    counts.set(key, (counts.get(key) ?? 0) + 1);
+  }
+  const out = new Map<string, string>();
+  for (const word of words) {
+    const key = cleanGloss(glossOf(word)).toLowerCase();
+    const prompt =
+      (counts.get(key) ?? 0) > 1
+        ? glossOf(word).replace(/^to\s+/i, "").trim()
+        : cleanGloss(glossOf(word));
+    out.set(word.id, prompt);
+  }
+  return out;
+}
+
+/**
  * Rebuild a sentence backwards: the last chunk is taught first, then extended
  * leftwards. Pimsleur's backwards build-up targets prosody and final particles,
  * which is where learners most often lose the tone contour.
@@ -229,6 +258,8 @@ export function buildLessonScript(sources: LessonSources): LessonScript {
     gloss: glossOf(w),
     tone: primaryTone(w.pinyin),
   }));
+
+  const prompts = promptGlosses([...words, ...(sources.reviewWords ?? [])]);
 
   const t = new Timeline(unit.id);
 
@@ -291,8 +322,8 @@ export function buildLessonScript(sources: LessonSources): LessonScript {
       t.add({
         kind: "recall",
         speaker: "narrator",
-        prompt: cleanGloss(glossOf(word)),
-        speak: { text: cleanGloss(glossOf(word)), lang: "en" },
+        prompt: prompts.get(word.id) ?? cleanGloss(glossOf(word)),
+        speak: { text: prompts.get(word.id) ?? cleanGloss(glossOf(word)), lang: "en" },
         display: { kind: "none" },
         expect: { responseMs: 3600, answer: word.hanzi, pinyin: word.pinyin, gloss: glossOf(word) },
       });
@@ -498,8 +529,8 @@ export function buildLessonScript(sources: LessonSources): LessonScript {
     t.add({
       kind: "prompt",
       speaker: "narrator",
-      prompt: `Say: ${cleanGloss(glossOf(word))}`,
-      speak: { text: `Say: ${cleanGloss(glossOf(word))}`, lang: "en" },
+      prompt: `Say: ${prompts.get(word.id) ?? cleanGloss(glossOf(word))}`,
+      speak: { text: `Say: ${prompts.get(word.id) ?? cleanGloss(glossOf(word))}`, lang: "en" },
       expect: { responseMs: 4200, answer: word.hanzi, pinyin: word.pinyin, gloss: glossOf(word) },
       display: { kind: "none" },
     });
@@ -523,8 +554,8 @@ export function buildLessonScript(sources: LessonSources): LessonScript {
       t.add({
         kind: "recall",
         speaker: "narrator",
-        prompt: `Earlier: ${cleanGloss(glossOf(target))}`,
-        speak: { text: `Again: ${cleanGloss(glossOf(target))}`, lang: "en" },
+        prompt: `Earlier: ${prompts.get(target.id) ?? cleanGloss(glossOf(target))}`,
+        speak: { text: `Again: ${prompts.get(target.id) ?? cleanGloss(glossOf(target))}`, lang: "en" },
         expect: { responseMs: 3600, answer: target.hanzi, pinyin: target.pinyin, gloss: glossOf(target) },
         display: { kind: "none" },
       });
@@ -537,8 +568,8 @@ export function buildLessonScript(sources: LessonSources): LessonScript {
     t.add({
       kind: "recall",
       speaker: "narrator",
-      prompt: `Once more: ${cleanGloss(glossOf(word))}`,
-      speak: { text: `Once more: ${cleanGloss(glossOf(word))}`, lang: "en" },
+      prompt: `Once more: ${prompts.get(word.id) ?? cleanGloss(glossOf(word))}`,
+      speak: { text: `Once more: ${prompts.get(word.id) ?? cleanGloss(glossOf(word))}`, lang: "en" },
       expect: { responseMs: 3600, answer: word.hanzi, pinyin: word.pinyin, gloss: glossOf(word) },
       display: { kind: "none" },
     });
@@ -618,8 +649,8 @@ export function buildLessonScript(sources: LessonSources): LessonScript {
     t.add({
       kind: "recall",
       speaker: "narrator",
-      prompt: cleanGloss(glossOf(word)),
-      speak: { text: cleanGloss(glossOf(word)), lang: "en" },
+      prompt: prompts.get(word.id) ?? cleanGloss(glossOf(word)),
+      speak: { text: prompts.get(word.id) ?? cleanGloss(glossOf(word)), lang: "en" },
       display: { kind: "none" },
       expect: { responseMs: 4000, answer: word.hanzi, pinyin: word.pinyin, gloss: glossOf(word) },
     });

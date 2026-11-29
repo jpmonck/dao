@@ -270,11 +270,9 @@
   },
   "日": {
     "meanings": [
-      "day",
-      "day of the month",
-      "sun"
+      "day (of the month)"
     ],
-    "note": "HSK 1 uses 日 for days and dates, not the astronomical sun."
+    "note": "日 and 天 both gloss as \"day\"; 日 is the written date, 天 a span of 24 hours."
   },
   "太": {
     "meanings": [
@@ -393,10 +391,9 @@
   },
   "哪": {
     "meanings": [
-      "which",
-      "where"
+      "which?"
     ],
-    "note": "HSK 1 哪 is the question word, not \"how\"."
+    "note": "Which of a set."
   },
   "面条儿": {
     "meanings": [
@@ -412,10 +409,9 @@
   },
   "天": {
     "meanings": [
-      "day",
-      "sky"
+      "day (24 hours)"
     ],
-    "note": "HSK 1 uses 天 for days and dates."
+    "note": "Paired with 日."
   },
   "上": {
     "meanings": [
@@ -495,10 +491,9 @@
   },
   "些": {
     "meanings": [
-      "some",
-      "a few"
+      "some (bound form)"
     ],
-    "note": "The raw entry is a grammatical definition."
+    "note": "些 cannot stand alone; 一些 is the usable form."
   },
   "本": {
     "meanings": [
@@ -2031,5 +2026,200 @@
       "to plant"
     ],
     "note": "HSK 种 is 'kind, sort'. The dictionary leads with the noun 'seed'."
+  },
+  "点": {
+    "meanings": [
+      "o'clock",
+      "point",
+      "to order (food)"
+    ],
+    "note": "HSK 1 unit 4 teaches 点 as the hour in 几点, not as a dot."
+  },
+  "分": {
+    "meanings": [
+      "minute (on a clock)",
+      "to divide"
+    ],
+    "note": "Unit 4 uses 分 for the minute in 十点二十分, against 分钟 for a duration."
+  },
+  "八": {
+    "meanings": [
+      "eight"
+    ],
+    "note": "The dictionary lists the digit as a second sense; a beginner needs one."
+  },
+  "时候": {
+    "meanings": [
+      "time (when)",
+      "moment"
+    ],
+    "note": "Two words in unit 4 gloss as \"time\": 什么时候 asks when, 有时间 asks whether there is any."
+  },
+  "时间": {
+    "meanings": [
+      "time (that can be spent)",
+      "period"
+    ],
+    "note": "Paired with 时候 so the English prompt names one word, not either."
+  },
+  "分钟": {
+    "meanings": [
+      "minute (of duration)",
+      "a few minutes"
+    ],
+    "note": "Paired with 分: 十分钟 is a length of time, not a clock reading."
+  },
+  "汉语": {
+    "meanings": [
+      "Chinese (the language)",
+      "Chinese language"
+    ],
+    "note": "汉语 and 中文 are both \"Chinese language\" in the dictionary; a beginner needs the split."
+  },
+  "中文": {
+    "meanings": [
+      "Chinese (in writing)",
+      "Chinese language"
+    ],
+    "note": "Paired with 汉语: 中文 is what you read, 汉语 is what you study."
+  },
+  "能": {
+    "meanings": [
+      "can (be able to)"
+    ],
+    "note": "能 and 可以 both gloss as \"can\"; 能 is ability, 可以 is permission."
+  },
+  "可以": {
+    "meanings": [
+      "can (be allowed to)",
+      "may"
+    ],
+    "note": "Paired with 能."
+  },
+  "外": {
+    "meanings": [
+      "outside (bound form)"
+    ],
+    "note": "外 is a bound form; 外边 is the standalone word for outside."
+  },
+  "外边": {
+    "meanings": [
+      "outside (the place)"
+    ],
+    "note": "Paired with 外."
+  },
+  "下雨": {
+    "meanings": [
+      "to rain"
+    ],
+    "note": "下雨 is the event; 雨 alone is the noun."
+  },
+  "雨": {
+    "meanings": [
+      "rain (the noun)"
+    ],
+    "note": "Paired with 下雨."
+  },
+  "星期天": {
+    "meanings": [
+      "Sunday (spoken)"
+    ],
+    "note": "星期天 and 星期日 are the same day; one is what people say."
+  },
+  "星期日": {
+    "meanings": [
+      "Sunday (written)"
+    ],
+    "note": "Paired with 星期天."
+  },
+  "哪个": {
+    "meanings": [
+      "which one?"
+    ],
+    "note": "Paired with 哪; the measure word is part of the question."
+  },
+  "一些": {
+    "meanings": [
+      "some (a few)"
+    ],
+    "note": "Paired with 些."
+  },
+  "学": {
+    "meanings": [
+      "to learn (a subject)"
+    ],
+    "note": "学 is bound to its object; 学习 is the standalone verb."
+  },
+  "学习": {
+    "meanings": [
+      "to study"
+    ],
+    "note": "Paired with 学."
+  },
+  "帮": {
+    "meanings": [
+      "to help (someone)"
+    ],
+    "note": "帮 is bound; 帮忙 is the standalone verb."
+  },
+  "帮忙": {
+    "meanings": [
+      "to help out"
+    ],
+    "note": "Paired with 帮."
+  },
+  "出": {
+    "meanings": [
+      "to go out (bound form)"
+    ],
+    "note": "出 is a direction bound into compounds; 出门 and 出去 are the usable words."
+  },
+  "出门": {
+    "meanings": [
+      "to leave the house"
+    ],
+    "note": "Paired with 出 and 出去."
+  },
+  "出去": {
+    "meanings": [
+      "to go out"
+    ],
+    "note": "Paired with 出 and 出门."
+  },
+  "跑": {
+    "meanings": [
+      "to run"
+    ],
+    "note": "跑 is the plain verb; 跑步 is the exercise."
+  },
+  "跑步": {
+    "meanings": [
+      "to jog"
+    ],
+    "note": "Paired with 跑."
+  },
+  "走": {
+    "meanings": [
+      "to walk"
+    ],
+    "note": "走 is the plain verb; 走路 is walking as an activity."
+  },
+  "走路": {
+    "meanings": [
+      "to walk (on foot)"
+    ],
+    "note": "Paired with 走."
+  },
+  "左": {
+    "meanings": [
+      "left (direction)"
+    ],
+    "note": "左 is the direction; 左边 is the side."
+  },
+  "左边": {
+    "meanings": [
+      "the left side"
+    ],
+    "note": "Paired with 左."
   }
 }

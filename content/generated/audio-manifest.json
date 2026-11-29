@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T03:56:24.450Z",
+  "generatedAt": "2026-11-29T03:59:35.687Z",
   "provider": "azure",
   "entries": {
     "w00004": {
@@ -12971,6 +12971,118 @@
       "text": "我学习汉语，也看电影。",
       "file": "/audio/zh/2e400b5cb92ec918f47dba3b96b9e1568c54db96.mp3",
       "bytes": 18000,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:下午我有事，你自己去，可以吗？": {
+      "lang": "zh",
+      "text": "下午我有事，你自己去，可以吗？",
+      "file": "/audio/zh/d60c866a497863737bd78e9567eb9c8274ceb346.mp3",
+      "bytes": 22752,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:那本书能给我看看吗？": {
+      "lang": "zh",
+      "text": "那本书能给我看看吗？",
+      "file": "/audio/zh/9d5723a46daa5fc602ff7403fb5bc12428e712e4.mp3",
+      "bytes": 15120,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:这个电脑一万块钱。": {
+      "lang": "zh",
+      "text": "这个电脑一万块钱。",
+      "file": "/audio/zh/91d0baa064ddcf55678f1c424e82c5b9a8816858.mp3",
+      "bytes": 15120,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:晚上我们一起吃饭吧。": {
+      "lang": "zh",
+      "text": "晚上我们一起吃饭吧。",
+      "file": "/audio/zh/f1477dd486b97a188ef362cb0f42d210c9726793.mp3",
+      "bytes": 15120,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:这路公交车不从学校门口过。": {
+      "lang": "zh",
+      "text": "这路公交车不从学校门口过。",
+      "file": "/audio/zh/3cb285e22d9c7717cdb4860c16719d7225717fda.mp3",
+      "bytes": 21600,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:因为中国电影，我开始学习中文。": {
+      "lang": "zh",
+      "text": "因为中国电影，我开始学习中文。",
+      "file": "/audio/zh/fbf749063d9bbc77b70321b7fc70a04d9ddcfd1c.mp3",
+      "bytes": 22176,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我先休息一会儿再工作。": {
+      "lang": "zh",
+      "text": "我先休息一会儿再工作。",
+      "file": "/audio/zh/6dd5cb1e775e4c7910a980da24b8290e4aae3f5b.mp3",
+      "bytes": 15120,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:她怎么不在家呢？": {
+      "lang": "zh",
+      "text": "她怎么不在家呢？",
+      "file": "/audio/zh/52feab264fcaa78e0467ee1687b6d759b370599f.mp3",
+      "bytes": 12960,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:这些菜我都没吃过，还是你点吧。": {
+      "lang": "zh",
+      "text": "这些菜我都没吃过，还是你点吧。",
+      "file": "/audio/zh/fcc1e0d84c38617089b35ebc5e65024b7331ac47.mp3",
+      "bytes": 22176,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:她高个子、大眼睛，很漂亮。": {
+      "lang": "zh",
+      "text": "她高个子、大眼睛，很漂亮。",
+      "file": "/audio/zh/07a5f0ea75c08cbedd67ae49fbcbe974d96a94de.mp3",
+      "bytes": 22320,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:飞机飞上天了。": {
+      "lang": "zh",
+      "text": "飞机飞上天了。",
+      "file": "/audio/zh/ff64e236640596f910852926936066b52ae8b0c8.mp3",
+      "bytes": 13392,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:坐地铁比坐公交车快一些。": {
+      "lang": "zh",
+      "text": "坐地铁比坐公交车快一些。",
+      "file": "/audio/zh/f974b39eebce73a3f3c24a8cca25bf8f58e7cba9.mp3",
+      "bytes": 20304,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:那件衣服是新的。": {
+      "lang": "zh",
+      "text": "那件衣服是新的。",
+      "file": "/audio/zh/c1f0eac2d0c7507e4810c7402309e229fc8fa08e.mp3",
+      "bytes": 13248,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:哥哥比我大两岁。": {
+      "lang": "zh",
+      "text": "哥哥比我大两岁。",
+      "file": "/audio/zh/a5278ac2486057052b3fa75ec85b2c7551dc32e0.mp3",
+      "bytes": 14400,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:妈妈叫我去超市买水果。": {
+      "lang": "zh",
+      "text": "妈妈叫我去超市买水果。",
+      "file": "/audio/zh/4b9d10841b586e7e6daf9e77b9d7768d8acd2f42.mp3",
+      "bytes": 17568,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:因为机票太贵了，所以我准备坐火车去。": {
+      "lang": "zh",
+      "text": "因为机票太贵了，所以我准备坐火车去。",
+      "file": "/audio/zh/1f2d91e0ad981cae1abb46885fe187517e1c1a2b.mp3",
+      "bytes": 26640,
       "voice": "zh-CN-XiaoxiaoNeural"
     }
   }

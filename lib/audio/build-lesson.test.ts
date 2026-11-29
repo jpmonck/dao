@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { isSpeakableExample, toneAskingWords } from "@/lib/audio/build-lesson";
-import { getReviewGrammar, getReviewWords, getUnit, getUnits } from "@/lib/content/load";
+import { isSpeakableExample, promptGlosses, toneAskingWords } from "@/lib/audio/build-lesson";
+import { getReviewGrammar, getReviewWords, getUnit, getUnits, getWord } from "@/lib/content/load";
 
 /**
  * The lesson's opening review says "You have heard this before." That sentence
@@ -119,5 +119,51 @@ describe("ear training items", () => {
       asked.map((entry) => entry.hanzi),
       ["大家"],
     );
+  });
+});
+
+/**
+ * "Say: time" with both 时候 and 时间 in the unit is not a question: either
+ * answer is right, so the drill measures nothing. The first two bands are
+ * curated so every word in a unit has its own prompt; later bands still have
+ * collisions and are the remaining work.
+ */
+describe("recall prompts", () => {
+  const unitWords = (unitId: string) => {
+    const unit = getUnit(unitId);
+    assert.ok(unit);
+    return unit.wordIds.map((id) => getWord(id)).filter((word): word is NonNullable<typeof word> => Boolean(word));
+  };
+
+  it("names one word, not two, in every band 1 and 2 unit", () => {
+    for (const unit of getUnits()) {
+      if (unit.band > 2) continue;
+      const prompts = promptGlosses(unitWords(unit.id));
+      const seen = new Map<string, string>();
+      for (const word of unitWords(unit.id)) {
+        const prompt = prompts.get(word.id) ?? "";
+        const prior = seen.get(prompt.toLowerCase());
+        assert.ok(
+          !prior,
+          `${unit.id}: ${prior} and ${word.hanzi} both prompt "${prompt}"`,
+        );
+        seen.set(prompt.toLowerCase(), word.hanzi);
+      }
+    }
+  });
+
+  it("keeps the parenthetical that tells two words apart", () => {
+    const prompts = promptGlosses(unitWords("hsk1-u001"));
+    const byHanzi = new Map(
+      unitWords("hsk1-u001").map((word) => [word.hanzi, prompts.get(word.id)]),
+    );
+    assert.notEqual(byHanzi.get("你"), byHanzi.get("您"));
+    assert.match(byHanzi.get("您") ?? "", /courteous|polite/i);
+  });
+
+  it("still says short prompts when nothing collides", () => {
+    const prompts = promptGlosses(unitWords("hsk1-u001"));
+    const hello = prompts.get(unitWords("hsk1-u001").find((word) => word.hanzi === "你好")!.id);
+    assert.equal(hello, "hello; hi");
   });
 });
