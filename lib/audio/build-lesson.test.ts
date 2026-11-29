@@ -281,9 +281,9 @@ describe("ear training items", () => {
 
 /**
  * "Say: time" with both 时候 and 时间 in the unit is not a question: either
- * answer is right, so the drill measures nothing. The first three bands are
- * curated so every word in a unit has its own prompt; bands 4-7 still have
- * collisions and are the remaining work.
+ * answer is right, so the drill measures nothing. Bands 1-3 and Band 7 are
+ * curated so every word in a unit has its own prompt; bands 4-6 are the
+ * remaining work.
  */
 describe("recall prompts", () => {
   const unitWords = (unitId: string) => {
@@ -292,9 +292,9 @@ describe("recall prompts", () => {
     return unit.wordIds.map((id) => getWord(id)).filter((word): word is NonNullable<typeof word> => Boolean(word));
   };
 
-  it("names one word, not two, in every band 1 to 3 unit", () => {
+  it("names one word, not two, in every band 1 to 3 and 7 unit", () => {
     for (const unit of getUnits()) {
-      if (unit.band > 3) continue;
+      if (unit.band > 3 && unit.band !== 7) continue;
       const prompts = promptGlosses(unitWords(unit.id));
       const seen = new Map<string, string>();
       for (const word of unitWords(unit.id)) {

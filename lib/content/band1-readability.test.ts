@@ -1,5 +1,5 @@
 /**
- * The gate that keeps Band 1, Band 2 and Band 3 teachable.
+ * The gate that keeps Band 1, Band 2, Band 3 and Band 7 teachable.
  *
  * `scripts/measure-band1.ts` is the diagnostic: it prints where a dialogue
  * reaches past its unit. This file is the enforcement. It runs under
@@ -26,7 +26,9 @@ import hsk2 from "@/content/dialogues/hsk2.json";
 import unitsJson from "@/content/generated/units.json";
 import wordsJson from "@/content/generated/words.json";
 import practice from "@/content/practice/units.json";
+import { promptGlosses } from "@/lib/audio/build-lesson";
 import { measureBandSequencing } from "@/lib/content/band-sequencing";
+import { getWordsForUnit } from "@/lib/content/load";
 import { measureCoverage, type KnownVocabulary } from "@/lib/reading/coverage";
 import { buildLexicon, segment, type Lexicon } from "@/lib/reading/segment";
 
@@ -701,5 +703,146 @@ describe("Band 3 meets the same bar as Bands 1 and 2", () => {
     );
     assert.equal(band2.totalForwardReferences, 0, "harness disagrees with Band 2 on forward references");
     assert.ok(band2.totalOwnItems >= 100, `harness measures Band 2 at ${band2.totalOwnItems} own items`);
+  });
+});
+
+/**
+ * Band 7, the corpus's largest band: 5,578 rows in forty units.
+ *
+ * Measured before this work (2026-11-30): mean own-dialogue readability 84.6%,
+ * nineteen of forty units below 90%, worst `hsk7-u009` at 33.3%, 31 forward
+ * references across 37 turns, 164 own practice items. The alphabetically
+ * chunked order meant each scene was written in vocabulary the learner would
+ * not meet for another ten or twenty units.
+ *
+ * Measured after `syllabus-band7.ts` and the dialogue rewrite: all forty units
+ * at 100%, zero forward references, 200 own practice items (five per unit),
+ * zero borrowed review lines, and zero recall-prompt collisions. These are
+ * floors, not goals: like the Band 1-3 floors they may only go up.
+ */
+const BAND7 = measureBandSequencing(7);
+
+/** Measured 2026-11-30: all forty units at 6/6 turns readable. Ratchet only. */
+const BAND7_READABLE_FLOOR = 100;
+
+/** Measured mean: 100.00% across forty units. Ratchet only. */
+const BAND7_MEAN_READABLE_FLOOR = 100;
+
+/** Measured 2026-11-30: five own items in every unit. Never lower. */
+const BAND7_OWN_ITEM_FLOOR = 5;
+
+/** Measured forward references: zero, the same limit as Bands 1-3. */
+const BAND7_FORWARD_REFERENCE_LIMIT = 0;
+
+describe("Band 7 meets the same bar as Bands 1-3", () => {
+  it("is forty units and 5,578 rows, every row placed exactly once", () => {
+    assert.equal(BAND7.units.length, 40, "the Band 7 spine must stay forty units");
+    assert.equal(BAND7.words, 5578, "the Band 7 word list must stay 5,578 rows");
+
+    const band7Words = WORDS.filter((word) => word.band === 7);
+    const taught = unitsOf(7).flatMap((unit) => unit.wordIds);
+    assert.equal(taught.length, 5578, "the Band 7 units must place exactly 5,578 rows");
+    assert.equal(new Set(taught).size, 5578, "no Band 7 row may be placed in two units");
+    // Five spellings carry two senses, so the 5,578 rows are 5,573 distinct hanzi.
+    assert.equal(new Set(band7Words.map((word) => word.hanzi)).size, 5573);
+    const wordIds = new Set(band7Words.map((word) => word.id));
+    assert.deepEqual(
+      taught.filter((id) => !wordIds.has(id)),
+      [],
+      "a unit teaches a word that is not in the Band 7 list",
+    );
+  });
+
+  it("keeps every unit's own dialogue fully readable", () => {
+    const failures: string[] = [];
+    for (const row of BAND7.units) {
+      if (row.readablePct + PCT_EPSILON < BAND7_READABLE_FLOOR) {
+        const blockers = [...row.forwardReferences, ...row.neverTaught]
+          .map((token) => `${token.token} (${token.kind})`)
+          .join("; ");
+        failures.push(
+          `${row.unitId}: ${row.readable}/${row.turns} turns readable (${row.readablePct.toFixed(
+            1,
+          )}%), below its measured ${BAND7_READABLE_FLOOR}% — ${blockers || "no unknown tokens"}`,
+        );
+      }
+    }
+    assert.deepEqual(
+      failures,
+      [],
+      `Band 7 dialogue readability regressed:\n${failures.join("\n")}`,
+    );
+  });
+
+  it("never reaches past its unit for a word (measured forward references: 0)", () => {
+    const failures: string[] = [];
+    for (const row of BAND7.units) {
+      for (const reference of row.forwardReferences) {
+        failures.push(
+          `${row.unitId}: ${reference.token} (${reference.kind}) is taught in unit ${
+            reference.taught?.index ?? "?"
+          } as ${reference.taught?.as ?? "?"} — ${reference.distance ?? "?"} unit(s) ahead`,
+        );
+      }
+      for (const reference of row.neverTaught) {
+        failures.push(
+          `${row.unitId}: ${reference.token} (${reference.kind}) is never taught in Band 7`,
+        );
+      }
+    }
+    assert.equal(
+      BAND7.totalForwardReferences,
+      BAND7_FORWARD_REFERENCE_LIMIT,
+      `Band 7 uses vocabulary before its unit teaches it:\n${failures.join("\n")}`,
+    );
+    assert.equal(BAND7.turnsWithForwardReferences, 0, "no turn may need a later unit's word");
+    assert.deepEqual(failures, [], `Band 7 has unknown dialogue tokens:\n${failures.join("\n")}`);
+  });
+
+  it("keeps mean readability at the measured 100% floor", () => {
+    assert.equal(BAND7.unitsBelowBar, 0, "no Band 7 unit may sit below the 90% bar");
+    assert.ok(
+      BAND7.meanReadablePct + PCT_EPSILON >= BAND7_MEAN_READABLE_FLOOR,
+      `Band 7 mean own-dialogue readability is ${BAND7.meanReadablePct.toFixed(
+        2,
+      )}%, below the measured floor of ${BAND7_MEAN_READABLE_FLOOR}%`,
+    );
+  });
+
+  it("gives every unit at least 5 own practice items and borrows none", () => {
+    const failures: string[] = [];
+    for (const row of BAND7.units) {
+      if (row.ownItems < BAND7_OWN_ITEM_FLOOR) {
+        failures.push(
+          `${row.unitId}: ${row.ownItems} own practice item(s), measured floor is ${BAND7_OWN_ITEM_FLOOR}`,
+        );
+      }
+      if (row.reviewItems > 0) {
+        failures.push(`${row.unitId}: ${row.reviewItems} borrowed review item(s), expected 0`);
+      }
+    }
+    assert.deepEqual(failures, [], `Band 7 practice items drifted:\n${failures.join("\n")}`);
+  });
+
+  it("gives every word in a unit its own recall prompt", () => {
+    // 5,578 rows at 140 per unit collided 156 times in the alphabetical order.
+    // The syllabus spreads those glosses across units; the one collision the
+    // scenes themselves force (分担 / 份额 in unit 9) is differentiated in
+    // content/vendor/word-overrides.json.
+    const failures: string[] = [];
+    for (const unit of unitsOf(7)) {
+      const words = getWordsForUnit(unit.id);
+      const prompts = promptGlosses(words);
+      const seen = new Map<string, string>();
+      for (const word of words) {
+        const prompt = prompts.get(word.id) ?? "";
+        const prior = seen.get(prompt.toLowerCase());
+        if (prior) {
+          failures.push(`${unit.id}: ${prior} and ${word.hanzi} both prompt "${prompt}"`);
+        }
+        seen.set(prompt.toLowerCase(), word.hanzi);
+      }
+    }
+    assert.deepEqual(failures, [], `Band 7 recall prompts are ambiguous:\n${failures.join("\n")}`);
   });
 });
