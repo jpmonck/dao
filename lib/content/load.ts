@@ -64,6 +64,23 @@ function load() {
   const manifest = readJson<SpineManifest>("manifest.json");
 
   const wordsById = new Map(words.map((w) => [w.id, w]));
+
+  // The spine's unit lists are the teaching order; words.json is not. Sorting
+  // here rather than rewriting the pack keeps the file diff small and makes the
+  // "syllabus order" promise in `getWords` true: unit 1 opens on 你好, not 爱.
+  const unitIndex = new Map(units.map((unit) => [unit.id, unit.index]));
+  const wordRank = new Map<string, number>();
+  for (const unit of units) {
+    unit.wordIds.forEach((id, position) => wordRank.set(id, position));
+  }
+  words.sort(
+    (a, b) =>
+      a.band - b.band ||
+      (unitIndex.get(a.unitId) ?? 0) - (unitIndex.get(b.unitId) ?? 0) ||
+      (wordRank.get(a.id) ?? 0) - (wordRank.get(b.id) ?? 0) ||
+      a.id.localeCompare(b.id),
+  );
+
   const wordsByUnit = new Map<string, Word[]>();
   for (const word of words) {
     const list = wordsByUnit.get(word.unitId) ?? [];
