@@ -26,21 +26,21 @@
         },
         {
           "speaker": "B",
-          "hanzi": "不告诉他，他连安排以后的时间都没有。这不是安抚，是替他做决定。",
-          "pinyin": "bú gào su tā， tā lián ān pái yǐ hòu de shí jiān dōu méi yǒu。 zhè bú shì ān fǔ， shì tì tā zuò jué dìng。",
-          "en": "If we don't tell him, he has no time even to arrange what comes next. That isn't comforting him, it's deciding for him."
+          "hanzi": "不告诉他，他连安排以后的时间都没有。",
+          "pinyin": "bú gào sù tā ， tā lián ān pái yǐ hòu de shí jiān dōu méi yǒu 。",
+          "en": "If we don't tell him, he has no time even to arrange what comes next."
         },
         {
           "speaker": "A",
           "hanzi": "那保密呢？他上周还让我别把病情告诉妹妹。",
           "pinyin": "nà bǎo mì ne？ tā shàng zhōu hái ràng wǒ bié bǎ bìng qíng gào su mèi mei。",
-          "en": "What about confidentiality, then? Last week he told me not to tell my sister about his condition."
+          "en": "What about confidentiality? Last week he told me not to tell my sister about his condition."
         },
         {
           "speaker": "B",
-          "hanzi": "家属的保密请求，不能代替病人自己知道的权利。今天我们一起进去说。",
-          "pinyin": "jiā shǔ de bǎo mì qǐng qiú， bù néng dài tì bìng rén zì jǐ zhī dào de quán lì。 jīn tiān wǒ men yì qǐ jìn qù shuō。",
-          "en": "A family request for secrecy cannot replace the patient's own right to know. Today we go in and tell him together."
+          "hanzi": "保密不是安抚，不能代替病人知道的权利。",
+          "pinyin": "bǎo mì bú shì ān fǔ ， bù néng dài tì bìng rén zhī dào de quán lì 。",
+          "en": "Secrecy is not comfort; it cannot replace the patient's right to know."
         }
       ],
       "targetWords": [
@@ -59,37 +59,37 @@
           "speaker": "A",
           "hanzi": "律师说，那一段必须删掉，否则我们就是被告。",
           "pinyin": "lǜ shī shuō， nà yí duàn bì xū shān diào， fǒu zé wǒ men jiù shì bèi gào。",
-          "en": "Legal says that passage has to go, or we'll be the ones in court."
+          "en": "The lawyer says that paragraph must go, or we are the defendants."
         },
         {
           "speaker": "B",
-          "hanzi": "删掉可以。但你要书面说明，为什么这个说法不能见报。",
-          "pinyin": "shān diào kě yǐ。 dàn nǐ yào shū miàn shuō míng， wèi shén me zhè ge shuō fǎ bù néng jiàn bào。",
-          "en": "We can cut it. But I want it in writing why this allegation can't be published."
+          "hanzi": "删掉可以。但你要书面说明，为什么不能见报。",
+          "pinyin": "shān diào kě yǐ 。 dàn nǐ yào shū miàn shuō míng ， wèi shén me bù néng jiàn bào 。",
+          "en": "We can cut it. But you must explain in writing why it cannot be published."
         },
         {
           "speaker": "A",
-          "hanzi": "因为那段话只有一个人肯作证，而且他随时可以否认。",
-          "pinyin": "yīn wèi nà duàn huà zhǐ yǒu yí gè rén kěn zuò zhèng， ér qiě tā suí shí kě yǐ fǒu rèn。",
-          "en": "Because only one person will testify to it, and he can change his mind at any time."
+          "hanzi": "因为那段话只有一个人肯作证，随时可以否认。",
+          "pinyin": "yīn wèi nà duàn huà zhǐ yǒu yí gè rén kěn zuò zhèng ， suí shí kě yǐ fǒu rèn 。",
+          "en": "Because only one person will testify to it, and he can deny it at any time."
         },
         {
           "speaker": "B",
           "hanzi": "他肯不肯公开姓名？不肯的话，报道就不能用。",
           "pinyin": "tā kěn bu kěn gōng kāi xìng míng？ bù kěn de huà， bào dào jiù bù néng yòng。",
-          "en": "Will he let us name him? If not, the story can't run."
+          "en": "Will he give his name? If not, the story cannot run."
         },
         {
           "speaker": "A",
-          "hanzi": "他不会。先把证据交给法院，等调查清楚再发。",
-          "pinyin": "tā bú huì。 xiān bǎ zhèng jù jiāo gěi fǎ yuàn， děng tiáo chá qīng chu zài fā。",
-          "en": "He won't. Hand the evidence to the court first and publish once the investigation is clear."
+          "hanzi": "先把证据交给法院，等调查清楚再发。",
+          "pinyin": "xiān bǎ zhèng jù jiāo gěi fǎ yuàn ， děng diào chá qīng chǔ zài fā 。",
+          "en": "Give the evidence to the court first, and publish once the inquiry is clear."
         },
         {
           "speaker": "B",
-          "hanzi": "法院一查就是半年。半年后，这家公司早就想好了说法。我们先表态，再表决吧。",
-          "pinyin": "fǎ yuàn yì chá jiù shì bàn nián。 bàn nián hòu， zhè jiā gōng sī zǎo jiù xiǎng hǎo le shuō fǎ。 wǒ men xiān biǎo tài， zài biǎo jué ba。",
-          "en": "A court inquiry takes half a year. Half a year from now this company will have squared the books. Let's state our positions, then vote."
+          "hanzi": "法院一查就是半年。我们先表态，再表决吧。",
+          "pinyin": "fǎ yuàn yì chá jiù shì bàn nián 。 wǒ men xiān biǎo tài ， zài biǎo jué ba 。",
+          "en": "A court inquiry takes half a year. Let us take a position first, then vote."
         }
       ],
       "targetWords": [
@@ -108,37 +108,37 @@
           "speaker": "A",
           "hanzi": "裁员名单贴出来了，工人事前一点都不知道。",
           "pinyin": "cái yuán míng dān tiē chū lái le， gōng rén shì qián yì diǎn dōu bù zhī dào。",
-          "en": "The redundancy list is up, and the union knew nothing about it beforehand."
+          "en": "The redundancy list is up, and the workers knew nothing beforehand."
         },
         {
           "speaker": "B",
-          "hanzi": "法律只要求提前三十天通知，没要求先跟工人谈。",
-          "pinyin": "fǎ lǜ zhǐ yāo qiú tí qián sān shí tiān tōng zhī， méi yāo qiú xiān gēn gōng rén tán。",
-          "en": "The law only requires thirty days' notice; it doesn't require talking to the union first."
+          "hanzi": "法律只要求提前三十天通知，没要求先谈。",
+          "pinyin": "fǎ lǜ zhī yāo qiú tí qián sān shí tiān tōng zhī ， méi yāo qiú xiān tán 。",
+          "en": "The law only requires thirty days' notice, not prior consultation."
         },
         {
           "speaker": "A",
-          "hanzi": "底线不是全部。两百多人里，一半四十岁以上。",
-          "pinyin": "dǐ xiàn bú shì quán bù。 liǎng bǎi duō rén lǐ， yí bàn sì shí suì yǐ shàng。",
-          "en": "The legal minimum isn't the whole story. Of over two hundred people, half are over forty."
+          "hanzi": "合法不等于公平。两百多人里，一半四十岁以上。",
+          "pinyin": "hé fǎ bù děng yú gōng píng 。 liǎng bǎi duō rén lǐ ， yí bàn sì shí suì yǐ shàng 。",
+          "en": "Legality is not fairness. Of two hundred people, half are over forty."
         },
         {
           "speaker": "B",
-          "hanzi": "所以公司给了补助，每人多三个月工资。公司只能批到这个数。",
-          "pinyin": "suǒ yǐ gōng sī gěi le bǔ zhù， měi rén duō sān gè yuè gōng zī。 gōng sī zhǐ néng pī dào zhè ge shù。",
-          "en": "So the company has offered a subsidy, three extra months' pay each. That's as far as the board will approve."
+          "hanzi": "所以公司给了补助，每人多三个月工资。",
+          "pinyin": "suǒ yǐ gōng sī gěi le bǔ zhù ， měi rén duō sān gè yuè gōng zī 。",
+          "en": "That is why the company offers compensation: three extra months of pay each."
         },
         {
           "speaker": "A",
           "hanzi": "钱解决一半。另一半是，四十岁的人去哪里找工作？",
           "pinyin": "qián jiě jué yí bàn。 lìng yí bàn shì， sì shí suì de rén qù nǎ lǐ zhǎo gōng zuò？",
-          "en": "Money solves half of it. The other half is: where do forty-year-olds find work?"
+          "en": "Money solves half. The other half is where a forty-year-old finds work."
         },
         {
           "speaker": "B",
-          "hanzi": "补助可以写进草案，再加一条优先招聘。这是我能让的最大一步。",
-          "pinyin": "bǔ zhù kě yǐ xiě jìn cǎo àn， zài jiā yì tiáo yōu xiān zhāo pìn。 zhè shì wǒ néng ràng de zuì dà yí bù。",
-          "en": "The subsidy can go into the draft, plus a clause giving them priority for rehiring. That's the furthest I can move."
+          "hanzi": "补助写进草案，再加优先招聘，这是我最大一步。",
+          "pinyin": "bǔ zhù xiě jìn cǎo àn ， zài jiā yōu xiān zhāo pìn ， zhè shì wǒ zuì dà yí bù 。",
+          "en": "Compensation in the draft, plus priority hiring: that is my biggest step."
         }
       ],
       "targetWords": [
@@ -157,37 +157,37 @@
           "speaker": "A",
           "hanzi": "这两段几乎一样，你还说不是抄袭？",
           "pinyin": "zhè liǎng duàn jī hū yí yàng， nǐ hái shuō bú shì chāo xí？",
-          "en": "These two passages are almost identical, and you still call it coincidence?"
+          "en": "These two passages are almost identical, and you say it is not plagiarism?"
         },
         {
           "speaker": "B",
-          "hanzi": "观点相近很常见。他引用了同一批数据，结论自然会接近。",
-          "pinyin": "guān diǎn xiāng jìn hěn cháng jiàn。 tā yǐn yòng le tóng yí pī shù jù， jié lùn zì rán huì jiē jìn。",
-          "en": "Similar arguments are common. He cited the same dataset, so of course the conclusions come out close."
+          "hanzi": "观点相近很常见。他引用同一批数据。",
+          "pinyin": "guān diǎn xiāng jìn hěn cháng jiàn 。 tā yǐn yòng tóng yì pī shù jù 。",
+          "en": "Similar conclusions are common. He cited the same data set."
         },
         {
           "speaker": "A",
-          "hanzi": "那为什么连标点都一样？我抽样比了十页，七页几乎重合。",
-          "pinyin": "nà wèi shén me lián biāo diǎn dōu yí yàng？ wǒ chōu yàng bǐ le shí yè， qī yè jī hū chóng hé。",
-          "en": "Then why is even the punctuation the same? I sampled ten pages; seven overlap almost completely."
+          "hanzi": "那为什么连标点都一样？我抽样比了十页。",
+          "pinyin": "nà wèi shén me lián biāo diǎn dōu yí yàng ？ wǒ chōu yàng bǐ le shí yè 。",
+          "en": "Then why is even the punctuation the same? I compared a sample of ten pages."
         },
         {
           "speaker": "B",
-          "hanzi": "抽样能说明问题，但不能裁定动机。你有没有当面问过他？",
-          "pinyin": "chōu yàng néng shuō míng wèn tí， dàn bù néng cái dìng dòng jī。 nǐ yǒu méi yǒu dāng miàn wèn guo tā？",
-          "en": "Sampling shows a problem, but it can't establish intent. Have you asked him face to face?"
+          "hanzi": "抽样能说明问题，但不能裁定动机。",
+          "pinyin": "chōu yàng néng shuō míng wèn tí ， dàn bù néng cái dìng dòng jī 。",
+          "en": "A sample shows the problem, but it cannot establish motive."
         },
         {
           "speaker": "A",
-          "hanzi": "问过了。他的陈述里说参考了前人研究，但没写名字。",
-          "pinyin": "wèn guo le。 tā de chén shù lǐ shuō cān kǎo le qián rén yán jiū， dàn méi xiě míng zì。",
-          "en": "I have. His statement says he 'drew on earlier research', but no names are given."
+          "hanzi": "他的陈述说参考了研究，但没写名字。",
+          "pinyin": "tā de chén shù shuō cān kǎo le yán jiū ， dàn méi xiě míng zì 。",
+          "en": "His statement says he consulted prior research, but no name is given."
         },
         {
           "speaker": "B",
-          "hanzi": "那就有问题，但还不是结论。先要求杂志检查，别在群里发。",
-          "pinyin": "nà jiù yǒu wèn tí， dàn hái bú shì jié lùn。 xiān yāo qiú zá zhì jiǎn chá， bié zài qún lǐ fā。",
-          "en": "Then there is a problem, but not yet a verdict. Ask the journal to check first; don't post it in the group."
+          "hanzi": "那就有问题。先要求杂志检查，别发群里。",
+          "pinyin": "nà jiù yǒu wèn tí 。 xiān yāo qiú zá zhì jiǎn chá ， bié fā qún lǐ 。",
+          "en": "Then there is a problem. Ask the journal to check it; do not post it in the group."
         }
       ],
       "targetWords": [
@@ -206,37 +206,37 @@
           "speaker": "A",
           "hanzi": "少了三十万，你先解释，别说初衷。",
           "pinyin": "shǎo le sān shí wàn， nǐ xiān jiě shì， bié shuō chū zhōng。",
-          "en": "Three hundred thousand is missing from the accounts. Explain that first, not your good intentions."
+          "en": "Three hundred thousand is missing. Explain first, and spare me your good intentions."
         },
         {
           "speaker": "B",
-          "hanzi": "三十万借给合作方周转，说好一个月还。我没走理事会。",
-          "pinyin": "sān shí wàn jiè gěi hé zuò fāng zhōu zhuǎn， shuō hǎo yí gè yuè huán。 wǒ méi zǒu lǐ shì huì。",
-          "en": "The three hundred thousand went to a partner for cash flow, promised back in a month. I didn't go through the board."
+          "hanzi": "三十万借给合作方周转，说好一个月还。",
+          "pinyin": "sān shí wàn jiè gěi hé zuò fāng zhōu zhuǎn ， shuō hǎo yí gè yuè hái 。",
+          "en": "I lent the three hundred thousand to a partner for cash flow; it was due back in a month."
         },
         {
           "speaker": "A",
-          "hanzi": "这不合规矩。丑闻一旦见报，明年一分钱都筹集不到。",
-          "pinyin": "zhè bù hé guī ju。 chǒu wén yí dàn jiàn bào， míng nián yì fēn qián dōu chóu jí bù dào。",
-          "en": "That breaks the rules. Once the scandal is in the papers, we won't raise a cent next year."
+          "hanzi": "这不合规矩。丑闻一旦见报，钱就筹集不到。",
+          "pinyin": "zhè bù hé guī jǔ 。 chǒu wén yī dàn jiàn bào ， qián jiù chóu jí bú dào 。",
+          "en": "That breaks the rules. Once the scandal is public, we will raise nothing."
         },
         {
           "speaker": "B",
-          "hanzi": "我认错，也愿意接受处分。但钱确实追得回来，项目也没停。",
-          "pinyin": "wǒ rèn cuò， yě yuàn yì jiē shòu chǔ fèn。 dàn qián què shí zhuī de huí lái， xiàng mù yě méi tíng。",
-          "en": "I was wrong and I'll accept disciplinary action. But the money really can be recovered, and the project never stopped."
+          "hanzi": "我认错，也愿意接受处分。但钱追得回来。",
+          "pinyin": "wǒ rèn cuò ， yě yuàn yì jiē shòu chǔ fèn 。 dàn qián zhuī dé huí lái 。",
+          "en": "I admit the error and accept discipline. But the money can be recovered."
         },
         {
           "speaker": "A",
-          "hanzi": "处分不是目的。我要的是，理事会能不能管住下一笔钱。",
-          "pinyin": "chǔ fèn bú shì mù dì。 wǒ yào de shì， lǐ shì huì néng bu néng guǎn zhù xià yì bǐ qián。",
-          "en": "Punishment isn't the point. What I want to know is whether the board can control the next payment."
+          "hanzi": "处分不是目的。理事会能不能管住下一笔钱？",
+          "pinyin": "chǔ fèn bú shì mù dì 。 lǐ shì huì néng bu néng guǎn zhù xià yì bǐ qián ？",
+          "en": "Discipline is not the point. Can the board control the next payment?"
         },
         {
           "speaker": "B",
-          "hanzi": "那就设一条规矩：超过五万，必须理事会同意。我先签。",
-          "pinyin": "nà jiù shè yì tiáo guī ju， chāo guò wǔ wàn， bì xū lǐ shì huì tóng yì。 wǒ xiān qiān。",
-          "en": "Then let's set a rule: anything over fifty thousand needs board approval. I'll sign first."
+          "hanzi": "那就设一条规矩：超过五万必须理事会同意。",
+          "pinyin": "nà jiù shè yì tiáo guī jǔ ： chāo guò wǔ wàn bì xū lǐ shì huì tóng yì 。",
+          "en": "Then set a rule: anything over fifty thousand needs board approval."
         }
       ],
       "targetWords": [
@@ -253,39 +253,39 @@
       "turns": [
         {
           "speaker": "A",
-          "hanzi": "测试报告我看了，你们把风险低估了至少一半。",
-          "pinyin": "cè shì bào gào wǒ kàn le， nǐ men bǎ fēng xiǎn dī gū le zhì shǎo yí bàn。",
-          "en": "I've read the test report. You underestimated the risk by at least half."
+          "hanzi": "测试报告我看了。你们把风险低估了至少一半。",
+          "pinyin": "cè shì bào gào wǒ kàn le 。 nǐ men bǎ fēng xiǎn dī gū le zhì shǎo yí bàn 。",
+          "en": "I read the test report. You underestimated the risk by at least half."
         },
         {
           "speaker": "B",
-          "hanzi": "不是低估，是标准没写清楚。你们只给了一种重量条件。",
-          "pinyin": "bú shì dī gū， shì biāo zhǔn méi xiě qīng chu。 nǐ men zhǐ gěi le yì zhǒng zhòng liàng tiáo jiàn。",
-          "en": "It wasn't underestimation; the specification was unclear. You gave only one load condition."
+          "hanzi": "不是低估，是标准没写清楚。条件只给了一种。",
+          "pinyin": "bú shì dī gū ， shì biāo zhǔn méi xiě qīng chǔ 。 tiáo jiàn zhī gěi le yì zhǒng 。",
+          "en": "Not underestimated: the standard was unclear. Only one load case was given."
         },
         {
           "speaker": "A",
           "hanzi": "现场照片里，连接处根本没有加强。",
           "pinyin": "xiàn chǎng zhào piàn lǐ， lián jiē chù gēn běn méi yǒu jiā qiáng。",
-          "en": "In the site photos, the joint wasn't reinforced at all."
+          "en": "In the site photographs, the joints were not reinforced at all."
         },
         {
           "speaker": "B",
-          "hanzi": "那是临时搭建的，交付前会拆。你们检查的是主体。",
-          "pinyin": "nà shì lín shí dā jiàn de， jiāo fù qián huì chāi。 nǐ men jiǎn chá de shì zhǔ tǐ。",
-          "en": "That was temporary scaffolding, removed before handover. You inspected the main structure."
+          "hanzi": "那是临时搭建的，交付前会拆。检查的是主体。",
+          "pinyin": "nà shì lín shí dā jiàn de ， jiāo fù qián huì chāi 。 jiǎn chá de shì zhǔ tǐ 。",
+          "en": "That was temporary scaffolding, removed before handover. The inspection covers the main structure."
         },
         {
           "speaker": "A",
-          "hanzi": "临时结构倒塌了，伤了两个人。当务之急是把同类平台全查一遍。",
-          "pinyin": "lín shí jié gòu dǎo tā le， shāng le liǎng gè rén。 dāng wù zhī jí shì bǎ tóng lèi píng tái quán chá yí biàn。",
-          "en": "The temporary structure collapsed and two people were hurt. The priority now is to inspect every platform of this type."
+          "hanzi": "临时结构倒了，伤了两个人。当务之急是全查。",
+          "pinyin": "lín shí jié gòu dǎo le ， shāng le liǎng gè rén 。 dāng wù zhī jí shì quán chá 。",
+          "en": "The temporary structure collapsed and injured two people. The priority is a full inspection."
         },
         {
           "speaker": "B",
-          "hanzi": "同意。今晚就搭排查小组，明天出清单。这次挫败的责任由我承担。",
-          "pinyin": "tóng yì。 jīn wǎn jiù dā pái chá xiǎo zǔ， míng tiān chū qīng dān。 zhè cì cuò bài de zé rèn yóu wǒ chéng dān。",
-          "en": "Agreed. We'll set up an inspection team tonight and have a list tomorrow. I take main responsibility for this failure."
+          "hanzi": "同意。今晚就成立小组，这次挫败由我承担。",
+          "pinyin": "tóng yì 。 jīn wǎn jiù chéng lì xiǎo zǔ ， zhè cì cuò bài yóu wǒ chéng dān 。",
+          "en": "Agreed. We will form a team tonight; I take responsibility for this failure."
         }
       ],
       "targetWords": [
@@ -303,39 +303,39 @@
       "turns": [
         {
           "speaker": "A",
-          "hanzi": "这条独家今天就要递交，可来源只有一个陌生电话。",
-          "pinyin": "zhè tiáo dú jiā jīn tiān jiù yào dì jiāo， kě lái yuán zhǐ yǒu yí gè mò shēng diàn huà。",
-          "en": "This exclusive has to be filed today, and the only source is one unknown caller."
+          "hanzi": "这条独家今天就要递交，可来源只有一个电话。",
+          "pinyin": "zhè tiáo dú jiā jīn tiān jiù yào dì jiāo ， kě lái yuán zhǐ yǒu yí gè diàn huà 。",
+          "en": "This exclusive goes to press today, and the only source is one phone call."
         },
         {
           "speaker": "B",
-          "hanzi": "三条独立信息源都指向同一家公司，我分别问过三个人。",
-          "pinyin": "sān tiáo dú lì xìn xī yuán dōu zhǐ xiàng tóng yì jiā gōng sī， wǒ fēn bié wèn guo sān gè rén。",
-          "en": "Three independent sources point to the same company. I questioned the three people separately."
+          "hanzi": "三条独立信息源都指向同一家公司。",
+          "pinyin": "sān tiáo dú lì xìn xī yuán dōu zhǐ xiàng tóng yì jiā gōng sī 。",
+          "en": "Three independent sources all point to the same company."
         },
         {
           "speaker": "A",
-          "hanzi": "那家公司的律师打电话来了，说要告我们。",
-          "pinyin": "nà jiā gōng sī de lǜ shī dǎ diàn huà lái le， shuō yào gào wǒ men。",
-          "en": "That company's lawyer has called. They say they'll sue us."
+          "hanzi": "那家公司的律师来电话了，说要告我们。",
+          "pinyin": "nà jiā gōng sī de lǜ shī lái diàn huà le ， shuō yào gào wǒ men 。",
+          "en": "The company's lawyer called and says they will sue us."
         },
         {
           "speaker": "B",
-          "hanzi": "让他们告。我们写的是事实，底线不能因为一封律师信就退。",
-          "pinyin": "ràng tā men gào。 wǒ men xiě de shì shì shí， dǐ xiàn bù néng yīn wèi yì fēng lǜ shī xìn jiù tuì。",
-          "en": "Let them sue. What we wrote is true, and the bottom line doesn't move because of a lawyer's letter."
+          "hanzi": "让他们告。我们写的是事实，底线不能退。",
+          "pinyin": "ràng tā men gào 。 wǒ men xiě de shì shì shí ， dǐ xiàn bù néng tuì 。",
+          "en": "Let them sue. We wrote facts, and the baseline cannot be given up."
         },
         {
           "speaker": "A",
-          "hanzi": "事实要清楚。把这三个人约来，我要当面听他们各自说一遍。",
-          "pinyin": "shì shí yào qīng chu。 bǎ zhè sān gè rén yuē lái， wǒ yào dāng miàn tīng tā men gè zì shuō yí biàn。",
-          "en": "The facts have to be clear. Bring the three in; I want to hear each of them say it to my face."
+          "hanzi": "把这三个人约来，我要当面听各自说一遍。",
+          "pinyin": "bǎ zhè sān gè rén yuē lái ， wǒ yào dāng miàn tīng gè zì shuō yí biàn 。",
+          "en": "Bring the three in; I want to hear each of them in person."
         },
         {
           "speaker": "B",
           "hanzi": "可以。可这次再退，以后没人敢给我们独家。",
           "pinyin": "kě yǐ。 kě zhè cì zài tuì， yǐ hòu méi rén gǎn gěi wǒ men dú jiā。",
-          "en": "Fine. But if we back down again this time, no one will dare give us an exclusive."
+          "en": "Fine. But if we retreat again, no one will give us an exclusive."
         }
       ],
       "targetWords": [
@@ -354,37 +354,37 @@
           "speaker": "A",
           "hanzi": "你在群里说我骗钱，转发过百。我反问：证据呢？",
           "pinyin": "nǐ zài qún lǐ shuō wǒ piàn qián， zhuǎn fā guò bǎi。 wǒ fǎn wèn： zhèng jù ne？",
-          "en": "You called me a swindler in the group chat, and it's been forwarded over a hundred times. My question back is: where's the evidence?"
+          "en": "You called me a fraud in the group and it was forwarded a hundred times. I ask again: where is the evidence?"
         },
         {
           "speaker": "B",
           "hanzi": "我说的是你收了钱没办事，不是骗钱。",
           "pinyin": "wǒ shuō de shì nǐ shōu le qián méi bàn shì， bú shì piàn qián。",
-          "en": "What I said was that you took the money and didn't do the work, not that you swindled anyone."
+          "en": "I said you took the money and did nothing, not that you defrauded anyone."
         },
         {
           "speaker": "A",
-          "hanzi": "那你拿出收款记录。有，就给我看；没有，就等着上法庭。",
-          "pinyin": "nà nǐ ná chū shōu kuǎn jì lù。 yǒu， jiù gěi wǒ kàn； méi yǒu， jiù děng zhe shàng fǎ tíng。",
-          "en": "Then produce the payment record. If you have it, show me. If not, expect to see me in court."
+          "hanzi": "那你拿出收款记录。没有，就等着上法庭。",
+          "pinyin": "nà nǐ ná chū shōu kuǎn jì lù 。 méi yǒu ， jiù děng zhe shàng fǎ tíng 。",
+          "en": "Then produce the payment record. If not, expect to go to court."
         },
         {
           "speaker": "B",
-          "hanzi": "记录我有，但不想在这里给你看。你已经在群里问过我一轮。",
-          "pinyin": "jì lù wǒ yǒu， dàn bù xiǎng zài zhè lǐ gěi nǐ kàn。 nǐ yǐ jīng zài qún lǐ wèn guo wǒ yì lún。",
-          "en": "I have the record, but I won't show it to you here. You've already put me on trial in that group once."
+          "hanzi": "记录我有，但不想在这里给你看。",
+          "pinyin": "jì lù wǒ yǒu ， dàn bù xiǎng zài zhè lǐ gěi nǐ kàn 。",
+          "en": "I have the record, but I will not show it to you here."
         },
         {
           "speaker": "A",
-          "hanzi": "所以今天才来社区。记录交给工作人员，我不看，这样公平吗？",
-          "pinyin": "suǒ yǐ jīn tiān cái lái shè qū。 jì lù jiāo gěi gōng zuò rén yuán， wǒ bù kàn， zhè yàng gōng píng ma？",
-          "en": "That's why we're at the community office today. Give the record to the staff, not to me. Is that fair?"
+          "hanzi": "所以今天才来社区。记录交给工作人员。",
+          "pinyin": "suǒ yǐ jīn tiān cái lái shè qū 。 jì lù jiāo gěi gōng zuò rén yuán 。",
+          "en": "That is why we are at the community office. Give the record to the staff."
         },
         {
           "speaker": "B",
-          "hanzi": "公平。我会反省，但你也要在群里说一句：还在调查，别说我骗钱。",
-          "pinyin": "gōng píng。 wǒ huì fǎn xǐng， dàn nǐ yě yào zài qún lǐ shuō yí jù： hái zài diào chá， bié shuō wǒ piàn qián。",
-          "en": "Fair. I'll reflect on my part, but you also need to post one line in the group: the matter is still under investigation, stop calling me a swindler."
+          "hanzi": "公平。我会反省，但你也要在群里说清楚。",
+          "pinyin": "gōng píng 。 wǒ huì fǎn xǐng ， dàn nǐ yě yào zài qún lǐ shuō qīng chǔ 。",
+          "en": "Fair. I will reflect on it, but you must also set the record straight in the group."
         }
       ],
       "targetWords": [
@@ -403,37 +403,37 @@
           "speaker": "A",
           "hanzi": "房子可以卖，但护理费不能只算我一份。",
           "pinyin": "fáng zi kě yǐ mài， dàn hù lǐ fèi bù néng zhǐ suàn wǒ yí fèn。",
-          "en": "The house can be sold, but I can't be the only one paying for her care."
+          "en": "The house can be sold, but the care costs cannot fall only on me."
         },
         {
           "speaker": "B",
-          "hanzi": "我没说只算你一份。我是说，按月分担，比一次卖房更稳。",
-          "pinyin": "wǒ méi shuō zhǐ suàn nǐ yí fèn。 wǒ shì shuō， àn yuè fēn dān， bǐ yí cì mài fáng gèng wěn。",
-          "en": "I never said you'd pay alone. I said sharing it monthly is steadier than selling the house in one go."
+          "hanzi": "我没说只算你一份。按月分担，比卖房更稳。",
+          "pinyin": "wǒ méi shuō zhī suàn nǐ yí fèn 。 àn yuè fēn dān ， bǐ mài fáng gèng wěn 。",
+          "en": "I never said they should. Sharing it monthly is steadier than selling."
         },
         {
           "speaker": "A",
-          "hanzi": "按月分担？你上个月出差三次，医院全是我在跑。",
-          "pinyin": "àn yuè fēn dān？ nǐ shàng gè yuè chū chāi sān cì， yī yuàn quán shì wǒ zài pǎo。",
-          "en": "Share it monthly? You were away on business three times last month. I was the one running to the hospital."
+          "hanzi": "按月分担？你上个月出差三次，医院都是我在跑。",
+          "pinyin": "àn yuè fēn dān ？ nǐ shàng gè yuè chū chāi sān cì ， yī yuàn dōu shì wǒ zài pǎo 。",
+          "en": "Monthly shares? You travelled three times last month; I was the one at the hospital."
         },
         {
           "speaker": "B",
-          "hanzi": "所以卖房不是办法。请个护工，费用从房款里出，份额按出钱比例算。",
-          "pinyin": "suǒ yǐ mài fáng bú shì bàn fǎ。 qǐng gè hù gōng， fèi yòng cóng fáng kuǎn lǐ chū， fèn é àn chū qián bǐ lì suàn。",
-          "en": "That's why selling isn't the answer. Hire a carer, pay from the house proceeds, and set each share by how much went in."
+          "hanzi": "请个护工，费用从房款出，份额按比例算。",
+          "pinyin": "qǐng gè hù gōng ， fèi yòng cóng fáng kuǎn chū ， fèn é àn bǐ lì suàn 。",
+          "en": "Hire a carer, pay from the house proceeds, and set each share by proportion."
         },
         {
           "speaker": "A",
-          "hanzi": "比例可以谈。但她一个人抚养我们长大，现在不能只谈钱。",
-          "pinyin": "bǐ lì kě yǐ tán。 dàn tā yí gè rén fǔ yǎng wǒ men zhǎng dà， xiàn zài bù néng zhǐ tán qián。",
-          "en": "We can negotiate the proportions. But she raised us on her own, and now we can't talk only about money."
+          "hanzi": "比例可以谈。但她一个人抚养我们长大。",
+          "pinyin": "bǐ lì kě yǐ tán 。 dàn tā yí gè rén fǔ yǎng wǒ men zhǎng dà 。",
+          "en": "The proportion is negotiable. But she raised us alone."
         },
         {
           "speaker": "B",
-          "hanzi": "我同意。先定一条：不管房子怎么分，母亲的护理不能停。",
-          "pinyin": "wǒ tóng yì。 xiān dìng yì tiáo： bù guǎn fáng zi zěn me fēn， mǔ qīn de hù lǐ bù néng tíng。",
-          "en": "Agreed. Let's settle one thing first: however the house is divided, her care doesn't stop."
+          "hanzi": "我同意。房子怎么分，护理不能停。",
+          "pinyin": "wǒ tóng yì 。 fáng zi zěn me fēn ， hù lǐ bù néng tíng 。",
+          "en": "Agreed. However the house is divided, the care cannot stop."
         }
       ],
       "targetWords": [
@@ -452,37 +452,37 @@
           "speaker": "A",
           "hanzi": "公示期只有七天，附近居民没看到。",
           "pinyin": "gōng shì qī zhǐ yǒu qī tiān， fù jìn jū mín méi kàn dào。",
-          "en": "The public notice was up for only seven days, and nearby residents never saw it."
+          "en": "The notice period was only seven days, and nearby residents never saw it."
         },
         {
           "speaker": "B",
           "hanzi": "公示贴在厂门口，程序上没有问题。",
           "pinyin": "gōng shì tiē zài chǎng mén kǒu， chéng xù shàng méi yǒu wèn tí。",
-          "en": "The notice was posted at the factory gate. Procedurally there's no problem."
+          "en": "The notice was posted at the factory gate; procedurally there is no problem."
         },
         {
           "speaker": "A",
-          "hanzi": "程序没问题，不等于居民知道。排放的根源在哪里，你们清楚。",
-          "pinyin": "chéng xù méi wèn tí， bù děng yú jū mín zhī dào。 pái fàng de gēn yuán zài nǎ lǐ， nǐ men qīng chu。",
-          "en": "No procedural problem doesn't mean residents knew. Where the emissions come from is something you know perfectly well."
+          "hanzi": "程序没问题，不等于居民知道。根源在哪里？",
+          "pinyin": "chéng xù méi wèn tí ， bù děng yú jū mín zhī dào 。 gēn yuán zài nǎ lǐ ？",
+          "en": "No procedural problem does not mean residents knew. Where is the root cause?"
         },
         {
           "speaker": "B",
-          "hanzi": "排放一直达标。停产一天，四百人要回家。这个副作用，你们考虑过吗？",
-          "pinyin": "pái fàng yì zhí dá biāo。 tíng chǎn yì tiān， sì bǎi rén yào huí jiā。 zhè ge fù zuò yòng， nǐ men kǎo lǜ guo ma？",
-          "en": "Emissions have always been within limits. Shut us down for a day and four hundred people go home. Have you considered that side effect?"
+          "hanzi": "排放一直达标。停产一天的副作用，考虑过吗？",
+          "pinyin": "pái fàng yì zhí dá biāo 。 tíng chǎn yì tiān de fù zuò yòng ， kǎo lǜ guò ma ？",
+          "en": "Emissions have always met the standard. Have you considered the side effect of one day's shutdown?"
         },
         {
           "speaker": "A",
-          "hanzi": "所以我们不停产，但要求你们把排放数据每天公开一次。",
-          "pinyin": "suǒ yǐ wǒ men bù tíng chǎn， dàn yāo qiú nǐ men bǎ pái fàng shù jù měi tiān gōng kāi yí cì。",
-          "en": "So we won't shut you down, but you'll publish your emissions data once a day."
+          "hanzi": "所以我们不停产，但排放数据每天公开一次。",
+          "pinyin": "suǒ yǐ wǒ men bù tíng chǎn ， dàn pái fàng shù jù měi tiān gōng kāi yí cì 。",
+          "en": "So we will not shut down, but the emissions data must be published daily."
         },
         {
           "speaker": "B",
-          "hanzi": "公开可以，但标准不能今天一个、明天一个。企业最怕政策干预太多。",
-          "pinyin": "gōng kāi kě yǐ， dàn biāo zhǔn bù néng jīn tiān yí gè、 míng tiān yí gè。 qǐ yè zuì pà zhèng cè gān yù tài duō。",
-          "en": "Publishing is fine, but the standard can't be one thing today and another tomorrow. What firms fear most is constant policy intervention."
+          "hanzi": "公开可以，但标准不能变。企业怕政策干预。",
+          "pinyin": "gōng kāi kě yǐ ， dàn biāo zhǔn bù néng biàn 。 qǐ yè pà zhèng cè gān yù 。",
+          "en": "Publication is fine, but the standard cannot keep changing. Firms fear policy intervention."
         }
       ],
       "targetWords": [
@@ -502,37 +502,37 @@
           "speaker": "A",
           "hanzi": "关税可以谈，本地采购比例不能进合同。",
           "pinyin": "guān shuì kě yǐ tán， běn dì cǎi gòu bǐ lì bù néng jìn hé tong。",
-          "en": "Tariffs are negotiable; the local-content ratio cannot go into the contract."
+          "en": "Tariffs are negotiable; the local-content ratio cannot enter the contract."
         },
         {
           "speaker": "B",
-          "hanzi": "这条比例是我们国内的共识，不是针对你们。",
-          "pinyin": "zhè tiáo bǐ lì shì wǒ men guó nèi de gòng shí， bú shì zhēn duì nǐ men。",
-          "en": "That ratio reflects a domestic consensus; it isn't aimed at you."
+          "hanzi": "这条比例是我们国内的共识，不针对你们。",
+          "pinyin": "zhè tiáo bǐ lì shì wǒ men guó nèi de gòng shí ， bù zhēn duì nǐ men 。",
+          "en": "That ratio is a domestic consensus, not aimed at you."
         },
         {
           "speaker": "A",
-          "hanzi": "我理解。但按惯例，这类条件不能进主合同。",
-          "pinyin": "wǒ lǐ jiě。 dàn àn guàn lì， zhè lèi tiáo jiàn bù néng jìn zhǔ hé tong。",
-          "en": "I understand. But by convention, conditions of this kind don't belong in the main contract."
+          "hanzi": "我理解。但按惯例，这类条件不进主合同。",
+          "pinyin": "wǒ lǐ jiě 。 dàn àn guàn lì ， zhè lèi tiáo jiàn bú jìn zhǔ hé tong 。",
+          "en": "I understand. But by convention such conditions do not enter the main contract."
         },
         {
           "speaker": "B",
-          "hanzi": "单独写，就没有约束力。我们的企业需要看到明确的数字。",
-          "pinyin": "dān dú xiě， jiù méi yǒu yuē shù lì。 wǒ men de qǐ yè xū yào kàn dào míng què de shù zì。",
-          "en": "Written separately, it has no binding force. Our firms need to see a firm number."
+          "hanzi": "单独写，就没有约束力。企业要看到明确数字。",
+          "pinyin": "dān dú xiě ， jiù méi yǒu yuē shù lì 。 qǐ yè yào kàn dào míng què shù zì 。",
+          "en": "Written separately, it has no binding force. Our firms need a clear number."
         },
         {
           "speaker": "A",
-          "hanzi": "数字可以给，但只能是意向，不能是义务。这一点请你们理解我们的顾虑。",
-          "pinyin": "shù zì kě yǐ gěi， dàn zhǐ néng shì yì xiàng， bù néng shì yì wù。 zhè yì diǎn qǐng nǐ men lǐ jiě wǒ men de gù lǜ。",
-          "en": "We can give a number, but only as an intention, not an obligation. Please understand our concern on this point."
+          "hanzi": "数字可以给，但只作意向。请理解我们的顾虑。",
+          "pinyin": "shù zì kě yǐ gěi ， dàn zhī zuò yì xiàng 。 qǐng lǐ jiě wǒ men de gù lǜ 。",
+          "en": "A number can be given, but only as intent. Please understand our concern."
         },
         {
           "speaker": "B",
-          "hanzi": "如果只是意向，我回去没法交代。各退一步：比例降低，写进主合同。",
-          "pinyin": "rú guǒ zhǐ shì yì xiàng， wǒ huí qù méi fǎ jiāo dài。 gè tuì yí bù： bǐ lì jiàng dī， xiě jìn zhǔ hé tong。",
-          "en": "If it's only an intention, I can't justify it at home. Let's each move: lower the ratio, but put it in the main contract."
+          "hanzi": "只作意向，我没法交代。比例降低，写进合同。",
+          "pinyin": "zhī zuò yì xiàng ， wǒ méi fǎ jiāo dài 。 bǐ lì jiàng dī ， xiě jìn hé tong 。",
+          "en": "Intent alone I cannot defend. Lower the ratio and put it in the contract."
         }
       ],
       "targetWords": [
@@ -552,37 +552,37 @@
           "speaker": "A",
           "hanzi": "产能已经过剩，再投一条线就是浪费钱。",
           "pinyin": "chǎn néng yǐ jīng guò shèng， zài tóu yì tiáo xiàn jiù shì làng fèi qián。",
-          "en": "Capacity is already in surplus; another line would just burn money."
+          "en": "Capacity is already in surplus; another line would waste money."
         },
         {
           "speaker": "B",
-          "hanzi": "合约写得很清楚，退出要提前十二个月通知。你现在走，就是违反合同。",
-          "pinyin": "hé yuē xiě de hěn qīng chu， tuì chū yào tí qián shí èr gè yuè tōng zhī。 nǐ xiàn zài zǒu， jiù shì wéi fǎn hé tong。",
-          "en": "The agreement is clear: exiting requires twelve months' notice. Leaving now would breach it."
+          "hanzi": "合约写得很清楚，退出要提前十二个月。",
+          "pinyin": "hé yuē xiě dé hěn qīng chǔ ， tuì chū yào tí qián shí èr gè yuè 。",
+          "en": "The contract is clear: exit requires twelve months' notice."
         },
         {
           "speaker": "A",
-          "hanzi": "违反合同我认。但继续投，亏损更大。合约是死的，市场是活的。",
-          "pinyin": "wéi fǎn hé tong wǒ rèn。 dàn jì xù tóu， kuī sǔn gèng dà。 hé yuē shì sǐ de， shì chǎng shì huó de。",
-          "en": "I accept that it's a breach. But investing further means bigger losses. Contracts are fixed; markets move."
+          "hanzi": "违反合同我认。但继续投，亏损更大。",
+          "pinyin": "wéi fǎn hé tong wǒ rèn 。 dàn jì xù tóu ， kuī sǔn gèng dà 。",
+          "en": "I accept breaching the contract. But continuing to invest means bigger losses."
         },
         {
           "speaker": "B",
-          "hanzi": "市场可以争，账目先核实。把亏损数字拿出来，一项项对。",
-          "pinyin": "shì chǎng kě yǐ zhēng， zhàng mù xiān hé shí。 bǎ kuī sǔn shù zì ná chū lái， yí xiàng xiàng duì。",
-          "en": "The market view is arguable; the accounts come first. Produce the loss figures and we'll go through them line by line."
+          "hanzi": "市场可以争，账目先核实。把亏损数字对一对。",
+          "pinyin": "shì chǎng kě yǐ zhēng ， zhàng mù xiān hé shí 。 bǎ kuī sǔn shù zì duì yi duì 。",
+          "en": "Argue the market later; verify the accounts first. Check the loss figures item by item."
         },
         {
           "speaker": "A",
-          "hanzi": "可以。核完账，如果确实过剩，我希望和解，不要上法庭。",
-          "pinyin": "kě yǐ。 hé wán zhàng， rú guǒ què shí guò shèng， wǒ xī wàng hé jiě， bú yào shàng fǎ tíng。",
-          "en": "Fine. Once the accounts are checked, if there really is overcapacity, I want a settlement, not a courtroom."
+          "hanzi": "核完账，如果确实过剩，我希望和解。",
+          "pinyin": "hé wán zhàng ， rú guǒ què shí guò shèng ， wǒ xī wàng hé jiě 。",
+          "en": "Once the accounts are checked, if there is real surplus, I want a settlement."
         },
         {
           "speaker": "B",
-          "hanzi": "和解可以，但先按合约赔。不是针对你，是规矩。",
-          "pinyin": "hé jiě kě yǐ， dàn xiān àn hé yuē péi。 bú shì zhēn duì nǐ， shì guī ju。",
-          "en": "Settlement is possible, but compensation comes first under the agreement. This isn't personal; it's the rule."
+          "hanzi": "和解可以，但先按合约赔。不是针对你。",
+          "pinyin": "hé jiě kě yǐ ， dàn xiān àn hé yuē péi 。 bú shì zhēn duì nǐ 。",
+          "en": "Settlement is possible, but compensate under the contract first. This is not personal."
         }
       ],
       "targetWords": [
@@ -602,37 +602,37 @@
           "speaker": "A",
           "hanzi": "化验单贴错了名字，你们还想自己解决？",
           "pinyin": "huà yàn dān tiē cuò le míng zì， nǐ men hái xiǎng zì jǐ jiě jué？",
-          "en": "The lab slip had the wrong name on it, and you still want to handle this in-house?"
+          "en": "A lab report was filed under the wrong name, and you want to settle it internally?"
         },
         {
           "speaker": "B",
-          "hanzi": "我们没有回避。今天请您来，就是要当面说明白。",
-          "pinyin": "wǒ men méi yǒu huí bì。 jīn tiān qǐng nín lái， jiù shì yào dāng miàn shuō míng bai。",
-          "en": "We haven't dodged it. We asked you here today precisely to explain it to your face."
+          "hanzi": "我们没有回避。今天请您来，就是当面说明白。",
+          "pinyin": "wǒ men méi yǒu huí bì 。 jīn tiān qǐng nín lái ， jiù shì dāng miàn shuō míng bái 。",
+          "en": "We are not avoiding it. We asked you here to explain face to face."
         },
         {
           "speaker": "A",
-          "hanzi": "那您说，两个病人的化验结果怎么混淆的？",
-          "pinyin": "nà nín shuō， liǎng gè bìng rén de huà yàn jié guǒ zěn me hùn xiáo de？",
-          "en": "Then tell me: how did two patients' results get mixed up?"
+          "hanzi": "那您说，两个病人的结果怎么混淆的？",
+          "pinyin": "nà nín shuō ， liǎng gè bìng rén de jié guǒ zěn me hùn xiáo de ？",
+          "en": "Then tell me how the results of two patients were mixed up."
         },
         {
           "speaker": "B",
-          "hanzi": "同姓，床位很近，护士看错了。已经重新化验，结果没问题。",
-          "pinyin": "tóng xìng， chuáng wèi hěn jìn， hù shi kàn cuò le。 yǐ jīng chóng xīn huà yàn， jié guǒ méi wèn tí。",
-          "en": "Same surname, beds close together, the nurse misread it. We've retested; the result is fine."
+          "hanzi": "同姓，床位很近，护士看错了。已经重新化验。",
+          "pinyin": "tóng xìng ， chuáng wèi hěn jìn ， hù shì kàn cuò le 。 yǐ jīng chóng xīn huà yàn 。",
+          "en": "Same surname, nearby beds, and the nurse misread it. We have retested."
         },
         {
           "speaker": "A",
-          "hanzi": "结果没问题，过程有问题。我要公开回应，不是一句道歉。",
-          "pinyin": "jié guǒ méi wèn tí， guò chéng yǒu wèn tí。 wǒ yào gōng kāi huí yìng， bú shì yí jù dào qiàn。",
-          "en": "The result being fine isn't the point; the process failed. I want a public response, not an apology."
+          "hanzi": "结果没问题，过程有问题。我要公开回应。",
+          "pinyin": "jié guǒ méi wèn tí ， guò chéng yǒu wèn tí 。 wǒ yào gōng kāi huí yìng 。",
+          "en": "The result is fine; the process is not. I want a public response."
         },
         {
           "speaker": "B",
-          "hanzi": "公开可以，但别写护士的名字。她刚工作两年，已经处分了。",
-          "pinyin": "gōng kāi kě yǐ， dàn bié xiě hù shi de míng zì。 tā gāng gōng zuò liǎng nián， yǐ jīng chǔ fèn le。",
-          "en": "We can go public, but don't name the nurse. She's only been working two years, and she's already been disciplined."
+          "hanzi": "公开可以，但别写护士的名字。",
+          "pinyin": "gōng kāi kě yǐ ， dàn bié xiě hù shì de míng zì 。",
+          "en": "A public response is fine, but do not name the nurse."
         }
       ],
       "targetWords": [
@@ -651,37 +651,37 @@
           "speaker": "A",
           "hanzi": "教室装监控，说是为了安全，你信吗？",
           "pinyin": "jiào shì zhuāng jiān kòng， shuō shì wèi le ān quán， nǐ xìn ma？",
-          "en": "Cameras in classrooms, justified in the name of safety — do you believe that?"
+          "en": "Cameras in classrooms, supposedly for safety. Do you believe that?"
         },
         {
           "speaker": "B",
           "hanzi": "我信。去年走廊里出过事，有录像才说得清。",
           "pinyin": "wǒ xìn。 qù nián zǒu láng lǐ chū guo shì， yǒu lù xiàng cái shuō de qīng。",
-          "en": "I do. Something happened in the corridor last year, and only footage settled it."
+          "en": "I do. Something happened in the corridor last year; only footage made it clear."
         },
         {
           "speaker": "A",
-          "hanzi": "走廊可以，教室不行。孩子在教室里说的话，很多是私下的。",
-          "pinyin": "zǒu láng kě yǐ， jiào shì bù xíng。 hái zi zài jiào shì lǐ shuō de huà， hěn duō shì sī xià de。",
-          "en": "Corridors are fine; classrooms are not. Much of what children say in class is private."
+          "hanzi": "走廊可以，教室不行。孩子说的话很多是私下的。",
+          "pinyin": "zǒu láng kě yǐ ， jiào shì bù xíng 。 hái zi shuō de huà hěn duō shì sī xià de 。",
+          "en": "Corridors are fine, classrooms are not. Much of what children say there is private."
         },
         {
           "speaker": "B",
-          "hanzi": "系统只录画面，不录声音。而且只有校长和我能看，这是机密。",
-          "pinyin": "xì tǒng zhǐ lù huà miàn， bù lù shēng yīn。 ér qiě zhǐ yǒu xiào zhǎng hé wǒ néng kàn， zhè shì jī mì。",
-          "en": "The system records images only, no audio. And only the principal and I can view it — it's confidential."
+          "hanzi": "系统只录画面，不录声音。这是机密。",
+          "pinyin": "xì tǒng zhī lù huà miàn ， bú lù shēng yīn 。 zhè shì jī mì 。",
+          "en": "The system records video only, not audio. It is confidential."
         },
         {
           "speaker": "A",
-          "hanzi": "问题不在谁能看，在能存多久。三年以后，这些画面在谁手里？",
-          "pinyin": "wèn tí bú zài shuí néng kàn， zài néng cún duō jiǔ。 sān nián yǐ hòu， zhè xiē huà miàn zài shuí shǒu lǐ？",
-          "en": "The issue isn't who can watch, but how long it's kept. Three years from now, who holds those images?"
+          "hanzi": "问题不在谁能看，在能存多久。",
+          "pinyin": "wèn tí bú zài shuí néng kàn ， zài néng cún duō jiǔ 。",
+          "en": "The question is not who can watch, but how long it is kept."
         },
         {
           "speaker": "B",
-          "hanzi": "这个质疑很尖锐，我接受。保存时间可以写进学校规定，最多一年。",
-          "pinyin": "zhè ge zhì yí hěn jiān ruì， wǒ jiē shòu。 bǎo cún shí jiān kě yǐ xiě jìn xué xiào guī dìng， zuì duō yì nián。",
-          "en": "That's a sharp objection, and I accept it. We can write a retention limit into the school rules: one year at most."
+          "hanzi": "这个质疑很尖锐，我接受。最多保存一年。",
+          "pinyin": "zhè ge zhì yí hěn jiān ruì ， wǒ jiē shòu 。 zuì duō bǎo cún yì nián 。",
+          "en": "That is a sharp challenge, and I accept it. One year at most."
         }
       ],
       "targetWords": [
@@ -700,37 +700,37 @@
           "speaker": "A",
           "hanzi": "那份记录是我发的，处分我一个人承担。",
           "pinyin": "nà fèn jì lù shì wǒ fā de， chǔ fèn wǒ yí gè rén chéng dān。",
-          "en": "I released that record. I'll take the disciplinary action alone."
+          "en": "I released that record. I will take the discipline alone."
         },
         {
           "speaker": "B",
           "hanzi": "你发之前，知道后果吗？院里准备解雇你。",
           "pinyin": "nǐ fā zhī qián， zhī dào hòu guǒ ma？ yuàn lǐ zhǔn bèi jiě gù nǐ。",
-          "en": "Did you know the consequences before you did it? The hospital is preparing to dismiss you."
+          "en": "Did you know the consequences before you released it? The hospital is preparing to dismiss you."
         },
         {
           "speaker": "A",
-          "hanzi": "知道。但上个月那两起感染，你们只在内部提了一句。",
-          "pinyin": "zhī dào。 dàn shàng gè yuè nà liǎng qǐ gǎn rǎn， nǐ men zhǐ zài nèi bù tí le yí jù。",
-          "en": "I did. But last month's two infections got one line internally, that's all."
+          "hanzi": "知道。但上个月那两起感染，你们只提了一句。",
+          "pinyin": "zhī dào 。 dàn shàng gè yuè nà liǎng qǐ gǎn rǎn ， nǐ men zhī tí le yí jù 。",
+          "en": "I knew. But last month's two infections got one sentence from you."
         },
         {
           "speaker": "B",
-          "hanzi": "内部通报不等于保密。我们正在查原因，你提前公开，影响了调查。",
-          "pinyin": "nèi bù tōng bào bù děng yú bǎo mì。 wǒ men zhèng zài chá yuán yīn， nǐ tí qián gōng kāi， yǐng xiǎng le diào chá。",
-          "en": "An internal notice isn't the same as secrecy. We were investigating the cause; going public early damaged the inquiry."
+          "hanzi": "内部通报不等于保密。你提前公开，影响调查。",
+          "pinyin": "nèi bù tōng bào bù děng yú bǎo mì 。 nǐ tí qián gōng kāi ， yǐng xiǎng diào chá 。",
+          "en": "An internal notice is not a secret. Publishing early damaged the inquiry."
         },
         {
           "speaker": "A",
-          "hanzi": "调查了三个星期，病房还在满。我揭发，是因为等不下去了。",
-          "pinyin": "diào chá le sān gè xīng qī， bìng fáng hái zài mǎn。 wǒ jiē fā， shì yīn wèi děng bu xià qù le。",
-          "en": "Three weeks of investigation and the wards are still full. I blew the whistle because I couldn't wait any longer."
+          "hanzi": "调查了三个星期，病房还在满。我揭发。",
+          "pinyin": "diào chá le sān gè xīng qī ， bìng fáng hái zài mǎn 。 wǒ jiē fā 。",
+          "en": "The inquiry ran three weeks and the ward stayed full. I exposed it."
         },
         {
           "speaker": "B",
-          "hanzi": "我让你写检讨，不是要你认错，是要你把时间线写清楚。",
-          "pinyin": "wǒ ràng nǐ xiě jiǎn tǎo， bú shì yào nǐ rèn cuò， shì yào nǐ bǎ shí jiān xiàn xiě qīng chu。",
-          "en": "I asked for a written self-review not to make you admit fault, but to get the timeline straight."
+          "hanzi": "我让你写检讨，是要你把时间线写清楚。",
+          "pinyin": "wǒ ràng nǐ xiě jiǎn tǎo ， shì yào nǐ bǎ shí jiān xiàn xiě qīng chǔ 。",
+          "en": "I asked for a self-criticism so that you would set out the timeline clearly."
         }
       ],
       "targetWords": [
@@ -749,37 +749,37 @@
           "speaker": "A",
           "hanzi": "经费只能投一个方向，今天必须定。",
           "pinyin": "jīng fèi zhǐ néng tóu yí gè fāng xiàng， jīn tiān bì xū dìng。",
-          "en": "The funding can only go one way, and we have to decide today."
+          "en": "The funding can go in only one direction; we must decide today."
         },
         {
           "speaker": "B",
-          "hanzi": "我主张做重复实验。原结果没人验证过，这本身就是警示。",
-          "pinyin": "wǒ zhǔ zhāng zuò chóng fù shí yàn。 yuán jié guǒ méi rén yàn zhèng guo， zhè běn shēn jiù shì jǐng shì。",
-          "en": "I argue for a replication. No one has verified the original result, and that itself is a warning."
+          "hanzi": "我主张做重复实验。原结果没人验证过。",
+          "pinyin": "wǒ zhǔ zhāng zuò chóng fù shí yàn 。 yuán jié guǒ méi rén yàn zhèng guò 。",
+          "en": "I argue for replication. No one has verified the original result."
         },
         {
           "speaker": "A",
           "hanzi": "重复实验花钱，出不了新东西。大家要看下一步。",
           "pinyin": "chóng fù shí yàn huā qián， chū bu liǎo xīn dōng xi。 dà jiā yào kàn xià yí bù。",
-          "en": "Replication costs money and produces nothing new. Reviewers want the next step."
+          "en": "Replication costs money and yields nothing new. People want the next step."
         },
         {
           "speaker": "B",
-          "hanzi": "下一步怎么界定？基础结果如果是假的，下一步全建在沙子上。",
-          "pinyin": "xià yí bù zěn me jiè dìng？ jī chǔ jié guǒ rú guǒ shì jiǎ de， xià yí bù quán jiàn zài shā zi shàng。",
-          "en": "How do you define the next step? If the underlying result is false, the next step is built on sand."
+          "hanzi": "下一步怎么界定？基础不够，下一步全建在沙子上。",
+          "pinyin": "xià yí bù zěn me jiè dìng ？ jī chǔ bú gòu ， xià yí bù quán jiàn zài shā zi shàng 。",
+          "en": "How do you define the next step? If the base is false, it is all built on sand."
         },
         {
           "speaker": "A",
-          "hanzi": "我同意要警惕，但警惕不能变成停步。可以先做局部验证。",
-          "pinyin": "wǒ tóng yì yào jǐng tì， dàn jǐng tì bù néng biàn chéng tíng bù。 kě yǐ xiān zuò jú bù yàn zhèng。",
-          "en": "I agree we should be wary, but wariness can't become paralysis. We can verify part of it first."
+          "hanzi": "我同意要警惕，但警惕不能变成停步。",
+          "pinyin": "wǒ tóng yì yào jǐng tì ， dàn jǐng tì bù néng biàn chéng tíng bù 。",
+          "en": "I agree we must be cautious, but caution cannot become paralysis."
         },
         {
           "speaker": "B",
-          "hanzi": "局部验证也要钱。你把预算拆开，我们看哪部分先做。",
-          "pinyin": "jú bù yàn zhèng yě yào qián。 nǐ bǎ yù suàn chāi kāi， wǒ men kàn nǎ bù fen xiān zuò。",
-          "en": "Partial verification still costs money. Break down the budget and we'll see which part goes first."
+          "hanzi": "局部验证也要钱。你把预算拆开，我们先做一部分。",
+          "pinyin": "jú bù yàn zhèng yě yào qián 。 nǐ bǎ yù suàn chāi kāi ， wǒ men xiān zuò yí bù fen 。",
+          "en": "Partial verification also costs money. Break up the budget and we start with one part."
         }
       ],
       "targetWords": [
@@ -799,13 +799,13 @@
           "speaker": "A",
           "hanzi": "路被树挡住了，运木头的车今天进不去。",
           "pinyin": "lù bèi shù dǎng zhù le， yùn mù tou de chē jīn tiān jìn bu qù。",
-          "en": "The road is blocked with felled trees; the logging trucks can't get in today."
+          "en": "The road is blocked by felled trees; the timber trucks cannot get in today."
         },
         {
           "speaker": "B",
           "hanzi": "这不是抗议，是堵路。你们已经违法了。",
           "pinyin": "zhè bú shì kàng yì， shì dǔ lù。 nǐ men yǐ jīng wéi fǎ le。",
-          "en": "This isn't a protest, it's blocking a road. You've already broken the law."
+          "en": "This is not a protest, it is a blockade. You have broken the law."
         },
         {
           "speaker": "A",
@@ -815,21 +815,21 @@
         },
         {
           "speaker": "B",
-          "hanzi": "我们只砍人工林，不碰天然林。文件里写得很清楚。",
-          "pinyin": "wǒ men zhǐ kǎn rén gōng lín， bù pèng tiān rán lín。 wén jiàn lǐ xiě de hěn qīng chu。",
-          "en": "We only cut plantation forest, never old-growth. It's spelled out in the documents."
+          "hanzi": "我们只砍人工林，不碰天然林。文件写得很清楚。",
+          "pinyin": "wǒ men zhī kǎn rén gōng lín ， bú pèng tiān rán lín 。 wén jiàn xiě dé hěn qīng chǔ 。",
+          "en": "We cut plantation only, not natural forest. The document is explicit."
         },
         {
           "speaker": "A",
-          "hanzi": "人工林也要水。去年下游干了三个月，这个考量你们做过没有？",
-          "pinyin": "rén gōng lín yě yào shuǐ。 qù nián xià yóu gān le sān gè yuè， zhè ge kǎo liáng nǐ men zuò guo méi yǒu？",
-          "en": "Plantations need water too. The river below ran dry for three months last year — did you factor that in?"
+          "hanzi": "人工林也要水。下游干了三个月，你们考量过吗？",
+          "pinyin": "rén gōng lín yě yào shuǐ 。 xià yóu gān le sān gè yuè ， nǐ men kǎo liáng guò ma ？",
+          "en": "Plantations need water too. The downstream ran dry for three months; did you weigh that?"
         },
         {
           "speaker": "B",
-          "hanzi": "做过。所以我们把砍伐量减了三成，还出钱修了路。这已经是最大的举措。",
-          "pinyin": "zuò guo。 suǒ yǐ wǒ men bǎ kǎn fá liàng jiǎn le sān chéng， hái chū qián xiū le lù。 zhè yǐ jīng shì zuì dà de jǔ cuò。",
-          "en": "We did. That's why we cut the harvest by thirty percent and paid for an irrigation channel. That's the biggest measure available."
+          "hanzi": "所以我们把砍伐量减了三成。这已是最大举措。",
+          "pinyin": "suǒ yǐ wǒ men bǎ kǎn fá liáng jiǎn le sān chéng 。 zhè yǐ shì zuì dà jǔ cuò 。",
+          "en": "So we cut the felling volume by thirty percent. That is the biggest measure we can take."
         }
       ],
       "targetWords": [
@@ -849,37 +849,37 @@
           "speaker": "A",
           "hanzi": "银行记录和申请表差两万，你先解释。",
           "pinyin": "yín háng jì lù hé shēn qǐng biǎo chà liǎng wàn， nǐ xiān jiě shì。",
-          "en": "The bank record and the application form differ by twenty thousand. Explain that first."
+          "en": "The bank record and the application differ by twenty thousand. Explain."
         },
         {
           "speaker": "B",
-          "hanzi": "差的是奖金，公司年底才发。我在表上写了大概数，不是骗人。",
-          "pinyin": "chà de shì jiǎng jīn， gōng sī nián dǐ cái fā。 wǒ zài biǎo shàng xiě le dà gài shù， bú shì piàn rén。",
-          "en": "The gap is a bonus the company pays at year end. I put an approximate figure on the form; it isn't a lie."
+          "hanzi": "差的是奖金，公司年底才发。我写的是大概数。",
+          "pinyin": "chà de shì jiǎng jīn ， gōng sī nián dǐ cái fā 。 wǒ xiě de shì dà gài shù 。",
+          "en": "The difference is a bonus paid at year end. I wrote an approximate figure."
         },
         {
           "speaker": "A",
-          "hanzi": "写了大概数，就是夸大。这一栏要求精确到元。",
-          "pinyin": "xiě le dà gài shù， jiù shì kuā dà。 zhè yì lán yāo qiú jīng què dào yuán。",
-          "en": "An approximate figure is an exaggeration. This field requires precision to the yuan."
+          "hanzi": "写大概数就是夸大。这一栏要求精确到元。",
+          "pinyin": "xiě dà gài shù jiù shì kuā dà 。 zhè yì lán yāo qiú jīng què dào yuán 。",
+          "en": "An approximate figure is an overstatement. This field must be exact to the yuan."
         },
         {
           "speaker": "B",
-          "hanzi": "精确到元，我可以补公司证明。但请看整个框架，不要只看这一栏。",
-          "pinyin": "jīng què dào yuán， wǒ kě yǐ bǔ gōng sī zhèng míng。 dàn qǐng kàn zhěng gè kuàng jià， bú yào zhǐ kàn zhè yì lán。",
-          "en": "To the yuan — I can supply a letter from my employer. But please look at the whole picture, not just this field."
+          "hanzi": "精确到元，我可以补公司证明。请看整个框架。",
+          "pinyin": "jīng què dào yuán ， wǒ kě yǐ bǔ gōng sī zhèng míng 。 qǐng kàn zhěng gè kuàng jià 。",
+          "en": "Exact to the yuan, I can add an employer's certificate. Please look at the whole framework."
         },
         {
           "speaker": "A",
-          "hanzi": "我看的就是整个框架。这笔款项的来历，必须每一笔都对得上。",
-          "pinyin": "wǒ kàn de jiù shì zhěng gè kuàng jià。 zhè bǐ kuǎn xiàng de lái lì， bì xū měi yì bǐ dōu duì de shàng。",
-          "en": "The whole picture is exactly what I'm looking at. The origin of this payment has to match, line by line."
+          "hanzi": "我看了整个框架。这笔款项的来历要对得上。",
+          "pinyin": "wǒ kàn le zhěng gè kuàng jià 。 zhè bǐ kuǎn xiàng de lái lì yào duì dé shàng 。",
+          "en": "I have looked at the whole framework. The origin of this payment must reconcile."
         },
         {
           "speaker": "B",
-          "hanzi": "给我三天。我把奖金入账记录和税单一起交来。",
-          "pinyin": "gěi wǒ sān tiān。 wǒ bǎ jiǎng jīn rù zhàng jì lù hé shuì dān yì qǐ jiāo lái。",
-          "en": "Give me three days. I'll bring the bonus deposit record and the tax slip together."
+          "hanzi": "给我三天。我把奖金记录和税单一起交来。",
+          "pinyin": "gěi wǒ sān tiān 。 wǒ bǎ jiǎng jīn jì lù hé shuì dān yī qǐ jiāo lái 。",
+          "en": "Give me three days. I will bring the bonus record and the tax slip together."
         }
       ],
       "targetWords": [
@@ -899,37 +899,37 @@
           "speaker": "A",
           "hanzi": "这幅画和十年前那位画家的作品，样子几乎一样。",
           "pinyin": "zhè fú huà hé shí nián qián nà wèi huà jiā de zuò pǐn， yàng zi jī hū yí yàng。",
-          "en": "This painting's composition is almost identical to that painter's work from ten years ago."
+          "en": "This painting looks almost identical to that painter's work from ten years ago."
         },
         {
           "speaker": "B",
-          "hanzi": "同一个流派，语言接近很正常。你要看它想说什么。",
-          "pinyin": "tóng yí gè liú pài， yǔ yán jiē jìn hěn zhèng cháng。 nǐ yào kàn tā xiǎng shuō shén me。",
-          "en": "In the same school, a similar language is normal. You have to see what it's trying to say."
+          "hanzi": "同一个流派，语言接近很正常。要看它想说什么。",
+          "pinyin": "tóng yí gè liú pài ， yǔ yán jiē jìn hěn zhèng cháng 。 yào kàn tā xiǎng shuō shén me 。",
+          "en": "Same school; a similar language is normal. Look at what it wants to say."
         },
         {
           "speaker": "A",
-          "hanzi": "它想说的是市场。画尺寸统一，颜色好看，很适合挂在酒店大堂。",
-          "pinyin": "tā xiǎng shuō de shì shì chǎng。 huà chǐ cùn tǒng yī， yán sè hǎo kàn， hěn shì hé guà zài jiǔ diàn dà táng。",
-          "en": "What it's trying to say is the market. Uniform sizes, pleasant colours, perfect for a hotel lobby."
+          "hanzi": "它想说的是市场。尺寸统一，很适合挂在酒店。",
+          "pinyin": "tā xiǎng shuō de shì shì chǎng 。 chǐ cùn tǒng yī ， hěn shì hé guà zài jiǔ diàn 。",
+          "en": "What it wants to say is the market. Uniform size, perfect for a hotel wall."
         },
         {
           "speaker": "B",
-          "hanzi": "我们要生存。没有这些好卖的，下一场实验展的钱从哪来？",
-          "pinyin": "wǒ men yào shēng cún。 méi yǒu zhè xiē hǎo mài de， xià yì chǎng shí yàn zhǎn de qián cóng nǎ lái？",
-          "en": "A gallery has to survive. Without these easy sellers, where does the money for the next experimental show come from?"
+          "hanzi": "我们要生存。没有好卖的，实验展的钱从哪来？",
+          "pinyin": "wǒ men yào shēng cún 。 méi yǒu hǎo mài de ， shí yàn zhǎn de qián cóng nǎ lái ？",
+          "en": "We have to survive. Without saleable work, where does the money for experimental shows come from?"
         },
         {
           "speaker": "A",
-          "hanzi": "我领会你的难处。但评论跟着卖画，批评就廉价了。",
-          "pinyin": "wǒ lǐng huì nǐ de nán chù。 dàn píng lùn gēn zhe mài huà， pī píng jiù lián jià le。",
-          "en": "I appreciate your difficulty. But when criticism follows sales, criticism becomes cheap."
+          "hanzi": "我领会你的难处。但评论跟着卖画，批评就廉价。",
+          "pinyin": "wǒ lǐng huì nǐ de nán chù 。 dàn píng lùn gēn zhe mài huà ， pī píng jiù lián jià 。",
+          "en": "I grasp your difficulty. But when criticism follows sales, it becomes cheap."
         },
         {
           "speaker": "B",
-          "hanzi": "那你就写：聪明但不动人。这句话，比骂它抄袭更有用。",
-          "pinyin": "nà nǐ jiù xiě： cōng míng dàn bú dòng rén。 zhè jù huà， bǐ mà tā chāo xí gèng yǒu yòng。",
-          "en": "Then write: clever but unmoving. That line is more useful than calling it plagiarism."
+          "hanzi": "那你就写：聪明但不动人。这比骂抄袭更有用。",
+          "pinyin": "nà nǐ jiù xiě ： cōng ming dàn bú dòng rén 。 zhè bǐ mà chāo xí gèng yǒu yòng 。",
+          "en": "Then write: clever but unmoving. That is more useful than calling it plagiarism."
         }
       ],
       "targetWords": [
@@ -948,37 +948,37 @@
           "speaker": "A",
           "hanzi": "同意书里写免费治疗，这算不算压力？",
           "pinyin": "tóng yì shū lǐ xiě miǎn fèi zhì liáo， zhè suàn bu suàn yā lì？",
-          "en": "The consent form says 'free treatment'. Does that count as inducement?"
+          "en": "The consent form offers free treatment. Is that pressure?"
         },
         {
           "speaker": "B",
-          "hanzi": "不算。对照组本来就没有药，我们只免除了费用。",
-          "pinyin": "bú suàn。 duì zhào zǔ běn lái jiù méi yǒu yào， wǒ men zhǐ miǎn chú le fèi yòng。",
+          "hanzi": "不算。对照组本来就没有药，只免除了费用。",
+          "pinyin": "bú suàn 。 duì zhào zǔ běn lái jiù méi yǒu yào ， zhī miǎn chú le fèi yòng 。",
           "en": "No. The control group gets no drug anyway; we only waived the cost."
         },
         {
           "speaker": "A",
-          "hanzi": "免除费用，正是问题。穷人为了免费治疗，会低估风险。",
-          "pinyin": "miǎn chú fèi yòng， zhèng shì wèn tí。 qióng rén wèi le miǎn fèi zhì liáo， huì dī gū fēng xiǎn。",
-          "en": "Waiving the cost is exactly the problem. Poor patients will underestimate the risk for the sake of free treatment."
+          "hanzi": "免除费用正是问题。穷人会为免费低估风险。",
+          "pinyin": "miǎn chú fèi yòng zhèng shì wèn tí 。 qióng rén huì wèi miǎn fèi dī gū fēng xiǎn 。",
+          "en": "Waiving the cost is the problem. Poor patients will underestimate risk for free care."
         },
         {
           "speaker": "B",
-          "hanzi": "这个论证成立，但不足以否定试验。没有对照，药效说不清。",
-          "pinyin": "zhè ge lùn zhèng chéng lì， dàn bù zú yǐ fǒu dìng shì yàn。 méi yǒu duì zhào， yào xiào shuō bu qīng。",
-          "en": "That argument holds, but it isn't enough to kill the trial. Without a control, efficacy can't be established."
+          "hanzi": "这个论证成立，但不足以否定试验。",
+          "pinyin": "zhè ge lùn zhèng chéng lì ， dàn bù zú yǐ fǒu dìng shì yàn 。",
+          "en": "The argument holds, but it does not defeat the trial."
         },
         {
           "speaker": "A",
-          "hanzi": "那就把门槛写高：只招有稳定收入的病人？这成了另一种偏见。",
-          "pinyin": "nà jiù bǎ mén kǎn xiě gāo： zhǐ zhāo yǒu wěn dìng shōu rù de bìng rén？ zhè chéng le lìng yì zhǒng piān jiàn。",
-          "en": "Then raise the threshold: only patients with stable incomes? That's just another bias."
+          "hanzi": "那就把门槛写高：只招有稳定收入的病人？",
+          "pinyin": "nà jiù bǎ mén kǎn xiě gāo ： zhī zhāo yǒu wěn dìng shōu rù de bìng rén ？",
+          "en": "Then raise the threshold: recruit only patients with stable income?"
         },
         {
           "speaker": "B",
-          "hanzi": "所以伦理不是一道门，是一条线。请社区医生帮助找人，行不行？",
-          "pinyin": "suǒ yǐ lún lǐ bú shì yí dào mén， shì yì tiáo xiàn。 qǐng shè qū yī shēng bāng zhù zhǎo rén， xíng bu xíng？",
-          "en": "So ethics isn't a gate, it's a line. Have community doctors take part in recruitment — would that work?"
+          "hanzi": "这又成了新的门槛。伦理不是门，是一条线。",
+          "pinyin": "zhè yòu chéng le xīn de mén kǎn 。 lún lǐ bú shì mén ， shì yì tiáo xiàn 。",
+          "en": "That creates a new threshold. Ethics is not a door; it is a line."
         }
       ],
       "targetWords": [
@@ -998,37 +998,37 @@
           "speaker": "A",
           "hanzi": "这条街要清，可三百多户就靠它谋生。",
           "pinyin": "zhè tiáo jiē yào qīng， kě sān bǎi duō hù jiù kào tā móu shēng。",
-          "en": "You want to clear this street, but three hundred families live off it."
+          "en": "This street is to be cleared, but three hundred households make their living here."
         },
         {
           "speaker": "B",
-          "hanzi": "不是清，是搬。新市场有灯有水电，为什么不去？",
-          "pinyin": "bú shì qīng， shì bān。 xīn shì chǎng yǒu dēng、 yǒu shuǐ diàn， wèi shén me bú qù？",
-          "en": "Not clear — relocate. The new market has lighting, water and power. Why not go?"
+          "hanzi": "不是清，是搬。新市场有灯有水电。",
+          "pinyin": "bú shì qīng ， shì bān 。 xīn shì chǎng yǒu dēng yǒu shuǐ diàn 。",
+          "en": "Not cleared, relocated. The new market has lighting, water and power."
         },
         {
           "speaker": "A",
-          "hanzi": "新市场离地铁两公里，客人不会来。搬过去就是让我们失业。",
-          "pinyin": "xīn shì chǎng lí dì tiě liǎng gōng lǐ， kè rén bú huì lái。 bān guò qù， jiù shì ràng wǒ men shī yè。",
-          "en": "The new market is two kilometres from the metro; customers won't come. Moving there means putting us out of work."
+          "hanzi": "新市场离地铁两公里，客人不会来。搬去就失业。",
+          "pinyin": "xīn shì chǎng lí dì tiě liǎng gōng lǐ ， kè rén bú huì lái 。 bān qù jiù shī yè 。",
+          "en": "It is two kilometres from the metro; customers will not come. Moving means unemployment."
         },
         {
           "speaker": "B",
-          "hanzi": "城市要管理，路不能一直堵。这是民生问题，不是跟你们过不去。",
-          "pinyin": "chéng shì yào guǎn lǐ， lù bù néng yì zhí dǔ。 zhè shì mín shēng wèn tí， bú shì gēn nǐ men guò bu qù。",
-          "en": "The city has to be managed; the road can't stay blocked. This is a public-welfare issue, not a grudge against you."
+          "hanzi": "城市要管理，路不能一直堵。这是民生问题。",
+          "pinyin": "chéng shì yào guǎn lǐ ， lù bù néng yì zhí dǔ 。 zhè shì mín shēng wèn tí 。",
+          "en": "The city must be managed; the road cannot stay blocked. This is a livelihood issue."
         },
         {
           "speaker": "A",
-          "hanzi": "我们愿意配合，但要有一个过渡期。先划线，再慢慢搬。",
-          "pinyin": "wǒ men yuàn yì pèi hé， dàn yào yǒu yí gè guò dù qī。 xiān huà xiàn， zài màn man bān。",
-          "en": "We're willing to cooperate, but we need a transition period. Mark the line first, then move gradually."
+          "hanzi": "我们愿意配合，但要有一个过渡期。",
+          "pinyin": "wǒ men yuàn yì pèi hé ， dàn yào yǒu yí gè guò dù qī 。",
+          "en": "We will cooperate, but there must be a transition period."
         },
         {
           "speaker": "B",
-          "hanzi": "过渡期可以谈。你们先拿一个方案，我们把意见纳入下一次会议。",
-          "pinyin": "guò dù qī kě yǐ tán。 nǐ men xiān ná yí gè fāng àn， wǒ men bǎ yì jiàn nà rù xià yí cì huì yì。",
-          "en": "A transition period is negotiable. Bring us a proposal, and we'll put your views into the next meeting."
+          "hanzi": "过渡期可以谈。你们先拿方案，我们纳入会议。",
+          "pinyin": "guò dù qī kě yǐ tán 。 nǐ men xiān ná fāng àn ， wǒ men nà rù huì yì 。",
+          "en": "A transition is negotiable. Bring a proposal and we will put it into the next meeting."
         }
       ],
       "targetWords": [
@@ -1045,39 +1045,39 @@
       "turns": [
         {
           "speaker": "A",
-          "hanzi": "视频里那个护工，已经连续上了十六个小时的班。",
-          "pinyin": "shì pín lǐ nà ge hù gōng， yǐ jīng lián xù shàng le shí liù gè xiǎo shí de bān。",
-          "en": "The carer in that video had already worked sixteen hours straight."
+          "hanzi": "视频里那个护工，已经连续上了十六个小时。",
+          "pinyin": "shì pín lǐ nà ge hù gōng ， yǐ jīng lián xù shàng le shí liù gè xiǎo shí 。",
+          "en": "The carer in the video had already worked sixteen hours straight."
         },
         {
           "speaker": "B",
-          "hanzi": "这不改变她打人的事实。我们披露虐待，不是排她的班。",
-          "pinyin": "zhè bù gǎi biàn tā dǎ rén de shì shí。 wǒ men pī lù nüè dài， bú shì pái tā de bān。",
-          "en": "That doesn't change the fact that she hit someone. We're exposing abuse, not rostering her."
+          "hanzi": "这不改变她打人的事实。我们披露虐待。",
+          "pinyin": "zhè bù gǎi biàn tā dǎ rén de shì shí 。 wǒ men pī lù nüè dài 。",
+          "en": "That does not change the fact that she hit someone. We are disclosing abuse."
         },
         {
           "speaker": "A",
-          "hanzi": "可镜头只拍了她一个。院里三十个护工，缺人是普遍问题。",
-          "pinyin": "kě jìng tóu zhǐ pāi le tā yí gè。 yuàn lǐ sān shí gè hù gōng， quē rén shì pǔ biàn wèn tí。",
-          "en": "But the camera caught only her. There are thirty carers in that home; understaffing is systemic."
+          "hanzi": "可镜头只拍了她一个。缺人是普遍问题。",
+          "pinyin": "kě jìng tóu zhī pāi le tā yí gè 。 quē rén shì pǔ biàn wèn tí 。",
+          "en": "But the camera caught only her. Understaffing is a systemic problem."
         },
         {
           "speaker": "B",
           "hanzi": "普遍问题更要报。报了，才会有人来排查。",
           "pinyin": "pǔ biàn wèn tí gèng yào bào。 bào le， cái huì yǒu rén lái pái chá。",
-          "en": "A systemic problem is all the more reason to publish. Only then will anyone come and investigate."
+          "en": "A systemic problem is all the more reason to report it. Once reported, someone will investigate."
         },
         {
           "speaker": "A",
-          "hanzi": "报可以，但标题不能写黑心养老院。这是偏见，会毁掉整个行业。",
-          "pinyin": "bào kě yǐ， dàn biāo tí bù néng xiě hēi xīn yǎng lǎo yuàn。 zhè shì piān jiàn， huì huǐ diào zhěng gè háng yè。",
-          "en": "Publish, yes, but the headline can't say 'heartless care home'. That's prejudice, and it will wreck the whole sector."
+          "hanzi": "报可以，但标题不能写黑心养老院。这是偏见。",
+          "pinyin": "bào kě yǐ ， dàn biāo tí bù néng xiě hēi xīn yǎng lǎo yuàn 。 zhè shì piān jiàn 。",
+          "en": "Report it, but the headline cannot say 'ruthless care home'. That is prejudice."
         },
         {
           "speaker": "B",
-          "hanzi": "标题可以改，事实不能删。你写你的顾虑，我写我的调查。",
-          "pinyin": "biāo tí kě yǐ gǎi， shì shí bù néng shān。 nǐ xiě nǐ de gù lǜ， wǒ xiě wǒ de diào chá。",
-          "en": "The headline can change; the facts can't be cut. You write your concern, I write my investigation."
+          "hanzi": "标题可以改，事实不能删。你写你的顾虑。",
+          "pinyin": "biāo tí kě yǐ gǎi ， shì shí bù néng shān 。 nǐ xiě nǐ de gù lǜ 。",
+          "en": "The headline can change; the facts cannot be cut. Write your concerns."
         }
       ],
       "targetWords": [
@@ -1097,37 +1097,37 @@
           "speaker": "A",
           "hanzi": "合同上只有你的签字，没有那条口头承诺。",
           "pinyin": "hé tong shàng zhǐ yǒu nǐ de qiān zì， méi yǒu nà tiáo kǒu tóu chéng nuò。",
-          "en": "The contract has only your signature; it doesn't contain that verbal promise."
+          "en": "The contract bears only your signature; the oral promise is not there."
         },
         {
           "speaker": "B",
-          "hanzi": "签字那天，你们经理当面答应给我百分之三的奖金。",
-          "pinyin": "qiān zì nà tiān， nǐ men jīng lǐ dāng miàn dā ying gěi wǒ bǎi fēn zhī sān de jiǎng jīn。",
-          "en": "On the day I signed, your manager promised me a three percent bonus to my face."
+          "hanzi": "签字那天，你们经理当面答应给我奖金。",
+          "pinyin": "qiān zì nà tiān ， nǐ men jīng lǐ dāng miàn dā ying gěi wǒ jiǎng jīn 。",
+          "en": "On the day I signed, your manager promised me the bonus in person."
         },
         {
           "speaker": "A",
           "hanzi": "口头答应不算契约。我们只认书面凭证。",
           "pinyin": "kǒu tóu dā ying bù suàn qì yuē。 wǒ men zhǐ rèn shū miàn píng zhèng。",
-          "en": "A verbal promise isn't a contract. We recognise only written evidence."
+          "en": "An oral promise is not a contract. We recognise written evidence only."
         },
         {
           "speaker": "B",
           "hanzi": "那天的洽谈有录音。要不要我现在放一遍？",
           "pinyin": "nà tiān de qià tán yǒu lù yīn。 yào bu yào wǒ xiàn zài fàng yí biàn？",
-          "en": "I recorded that day's discussion. Shall I play it now?"
+          "en": "The negotiation that day was recorded. Shall I play it now?"
         },
         {
           "speaker": "A",
-          "hanzi": "录音可以听，但要先确认没有剪过。我们不接受剪过的材料。",
-          "pinyin": "lù yīn kě yǐ tīng， dàn yào xiān què rèn méi yǒu jiǎn guo。 wǒ men bù jiē shòu jiǎn guo de cái liào。",
-          "en": "We can listen, but first confirm it hasn't been edited. We don't accept edited material."
+          "hanzi": "录音可以听，但要先确认没有剪过。",
+          "pinyin": "lù yīn kě yǐ tīng ， dàn yào xiān què rèn méi yǒu jiǎn guò 。",
+          "en": "We can listen, but first confirm it has not been edited."
         },
         {
           "speaker": "B",
-          "hanzi": "可以。另外，我要求公司把这条承诺补签进合同。",
-          "pinyin": "kě yǐ。 lìng wài， wǒ yāo qiú gōng sī bǎ zhè tiáo chéng nuò bǔ qiān jìn hé tong。",
-          "en": "Fine. Separately, I want the company to add that promise to the contract in writing."
+          "hanzi": "可以。另外，请把这条承诺补签进合同。",
+          "pinyin": "kě yǐ 。 lìng wài ， qǐng bǎ zhè tiáo chéng nuò bǔ qiān jìn hé tong 。",
+          "en": "Fine. Also, please add this promise to the contract by signature."
         }
       ],
       "targetWords": [
@@ -1144,39 +1144,39 @@
       "turns": [
         {
           "speaker": "A",
-          "hanzi": "那组数据是学生做的，作者名单里却没有他。",
-          "pinyin": "nà zǔ shù jù shì xué sheng zuò de， zuò zhě míng dān lǐ què méi yǒu tā。",
-          "en": "A student produced that dataset, and he isn't in the author list."
+          "hanzi": "那组数据是学生做的，名单里却没有他。",
+          "pinyin": "nà zǔ shù jù shì xué shēng zuò de ， míng dān lǐ què méi yǒu tā 。",
+          "en": "The student produced that data set, and he is not in the author list."
         },
         {
           "speaker": "B",
           "hanzi": "他做的是基础工作，思路和写作都是我的。",
           "pinyin": "tā zuò de shì jī chǔ gōng zuò， sī lù hé xiě zuò dōu shì wǒ de。",
-          "en": "He did the groundwork; the idea and the writing are mine."
+          "en": "He did the basic work; the ideas and the writing are mine."
         },
         {
           "speaker": "A",
-          "hanzi": "没有那组数据，你的思路站不住。这已经构成侵权。",
-          "pinyin": "méi yǒu nà zǔ shù jù， nǐ de sī lù zhàn bu zhù。 zhè yǐ jīng gòu chéng qīn quán。",
-          "en": "Without that dataset your argument doesn't stand. This now amounts to a rights violation."
+          "hanzi": "没有那组数据，你的思路站不住。这构成侵权。",
+          "pinyin": "méi yǒu nà zǔ shù jù ， nǐ de sī lù zhàn bú zhù 。 zhè gòu chéng qīn quán 。",
+          "en": "Without that data your argument collapses. This amounts to infringement."
         },
         {
           "speaker": "B",
-          "hanzi": "我承认处理得不好。但公开谴责我，会毁掉整个实验室的经费。",
-          "pinyin": "wǒ chéng rèn chǔ lǐ de bù hǎo。 dàn gōng kāi qiǎn zé wǒ， huì huǐ diào zhěng gè shí yàn shì de jīng fèi。",
-          "en": "I admit I handled it badly. But publicly condemning me would destroy the whole lab's funding."
+          "hanzi": "我承认处理得不好。但公开谴责会毁掉实验室。",
+          "pinyin": "wǒ chéng rèn chǔ lǐ dé bù hǎo 。 dàn gōng kāi qiǎn zé huì huǐ diào shí yàn shì 。",
+          "en": "I admit it was handled badly. But public condemnation would destroy the lab."
         },
         {
           "speaker": "A",
-          "hanzi": "经费重要，规则更重要。你先把他加进作者名单。",
-          "pinyin": "jīng fèi zhòng yào， guī zé gèng zhòng yào。 nǐ xiān bǎ tā jiā jìn zuò zhě míng dān。",
-          "en": "Funding matters; rules matter more. Start by adding him to the author list."
+          "hanzi": "经费重要，规则更重要。先把他加进名单。",
+          "pinyin": "jīng fèi zhòng yào ， guī zé gèng zhòng yào 。 xiān bǎ tā jiā jìn míng dān 。",
+          "en": "Funding matters; rules matter more. Add him to the list first."
         },
         {
           "speaker": "B",
-          "hanzi": "加名字可以。但我要权衡一下，怎么改才不伤害其他合作者。",
-          "pinyin": "jiā míng zì kě yǐ。 dàn wǒ yào quán héng yí xià， zěn me gǎi cái bù shāng hài qí tā hé zuò zhě。",
-          "en": "I can add his name. But I need to weigh how to do it without harming the other collaborators."
+          "hanzi": "加名字可以。但我要权衡怎么改才不伤害别人。",
+          "pinyin": "jiā míng zì kě yǐ 。 dàn wǒ yào quán héng zěn me gǎi cái bù shāng hài bié rén 。",
+          "en": "I can add his name. But I must weigh how to do it without harming others."
         }
       ],
       "targetWords": [
@@ -1195,37 +1195,37 @@
           "speaker": "A",
           "hanzi": "父亲昨晚又走丢了，这样下去谁受得了？",
           "pinyin": "fù qīn zuó wǎn yòu zǒu diū le， zhè yàng xià qù shuí shòu de liǎo？",
-          "en": "Father wandered off again last night. Who can keep this up?"
+          "en": "Father wandered off again last night. Who can keep bearing this?"
         },
         {
           "speaker": "B",
-          "hanzi": "我在家照顾，已经两年了。你说送走，我不同意。",
-          "pinyin": "wǒ zài jiā zhào gù， yǐ jīng liǎng nián le。 nǐ shuō sòng zǒu， wǒ bù tóng yì。",
-          "en": "I've cared for him at home for two years. You say send him away — I don't agree."
+          "hanzi": "我在家照顾，已经两年了。我不同意送走。",
+          "pinyin": "wǒ zài jiā zhào gù ， yǐ jīng liǎng nián le 。 wǒ bù tóng yì sòng zǒu 。",
+          "en": "I have cared for him at home for two years. I do not agree to send him away."
         },
         {
           "speaker": "A",
-          "hanzi": "你一个人照顾，人手不够。上次他半夜出门，你都没醒。",
-          "pinyin": "nǐ yí gè rén zhào gù， rén shǒu bù gòu。 shàng cì tā bàn yè chū mén， nǐ dōu méi xǐng。",
-          "en": "Caring alone, you don't have enough hands. Last time he went out at midnight and you didn't even wake."
+          "hanzi": "你一个人照顾，人手不够。上次他半夜出门。",
+          "pinyin": "nǐ yí gè rén zhào gù ， rén shǒu bú gòu 。 shàng cì tā bàn yè chū mén 。",
+          "en": "One person is not enough. Last time he went out in the middle of the night."
         },
         {
           "speaker": "B",
-          "hanzi": "那是我的错。但养老院的条件，你也看过，三个人管一层。",
-          "pinyin": "nà shì wǒ de cuò。 dàn yǎng lǎo yuàn de tiáo jiàn， nǐ yě kàn guo， sān gè rén guǎn yì céng。",
-          "en": "That was my fault. But you've seen the care home: three staff for a whole floor."
+          "hanzi": "那是我的错。可养老院三个人管一层。",
+          "pinyin": "nà shì wǒ de cuò 。 kě yǎng lǎo yuàn sān gè rén guǎn yì céng 。",
+          "en": "That was my fault. But the care home has three staff for a whole floor."
         },
         {
           "speaker": "A",
-          "hanzi": "所以我们请一个全职护工，在家照顾。费用我出大头。",
-          "pinyin": "suǒ yǐ wǒ men qǐng yí gè quán zhí hù gōng， zài jiā zhào gù。 fèi yòng wǒ chū dà tóu。",
-          "en": "So let's hire a full-time carer and keep him at home. I'll cover most of the cost."
+          "hanzi": "所以我们请一个全职护工，费用我出大头。",
+          "pinyin": "suǒ yǐ wǒ men qǐng yí gè quán zhí hù gōng ， fèi yòng wǒ chū dà tóu 。",
+          "en": "So let us hire a full-time carer, and I will cover most of the cost."
         },
         {
           "speaker": "B",
-          "hanzi": "你肯出钱，我当然让步。但赡养不是出钱就行，你每周得回来两天。",
-          "pinyin": "nǐ kěn chū qián， wǒ dāng rán ràng bù。 dàn shàn yǎng bú shì chū qián jiù xíng， nǐ měi zhōu děi huí lái liǎng tiān。",
-          "en": "If you'll pay, of course I'll compromise. But support isn't just money — you have to come back two days a week."
+          "hanzi": "我让步。但赡养不是出钱，你每周回来两天。",
+          "pinyin": "wǒ ràng bù 。 dàn shàn yǎng bú shì chū qián ， nǐ měi zhōu huí lái liǎng tiān 。",
+          "en": "I concede. But support is not just money: come back two days a week."
         }
       ],
       "targetWords": [
@@ -1244,37 +1244,37 @@
           "speaker": "A",
           "hanzi": "倒塌的那一面，材料比图纸少了三分之一。",
           "pinyin": "dǎo tā de nà yí miàn， cái liào bǐ tú zhǐ shǎo le sān fēn zhī yī。",
-          "en": "On the wall that collapsed, there was a third less rebar than the drawings specify."
+          "en": "The wall that collapsed used a third less material than the drawing."
         },
         {
           "speaker": "B",
-          "hanzi": "施工是按图做的。图纸改过一次，你们没通知我们。",
-          "pinyin": "shī gōng shì àn tú zuò de。 tú zhǐ gǎi guo yí cì， nǐ men méi tōng zhī wǒ men。",
-          "en": "We built to the drawings. They were revised once and you didn't tell us."
+          "hanzi": "施工是按图做的。图纸改过一次，没通知我们。",
+          "pinyin": "shī gōng shì àn tú zuò de 。 tú zhǐ gǎi guò yí cì ， méi tōng zhī wǒ men 。",
+          "en": "We built to the drawing. It was revised once without telling us."
         },
         {
           "speaker": "A",
-          "hanzi": "改动经过了审核，有记录。你们没有按新版施工，这是失控。",
-          "pinyin": "gǎi dòng jīng guò le shěn hé， yǒu jì lù。 nǐ men méi yǒu àn xīn bǎn shī gōng， zhè shì shī kòng。",
-          "en": "The change went through review; there's a record. You didn't build to the new version — that's a loss of control."
+          "hanzi": "改动经过审核。你们没按新版施工，这是失控。",
+          "pinyin": "gǎi dòng jīng guò shěn hé 。 nǐ men méi àn xīn bǎn shī gōng ， zhè shì shī kòng 。",
+          "en": "The revision was reviewed. You did not build to the new version; that is a loss of control."
         },
         {
           "speaker": "B",
-          "hanzi": "审核记录上只有设计院的章，没有别人的签字。这份文件不完整。",
-          "pinyin": "shěn hé jì lù shàng zhǐ yǒu shè jì yuàn de zhāng， méi yǒu bié rén de qiān zì。 zhè fèn wén jiàn bù wán zhěng。",
-          "en": "The review record bears only the design institute's stamp, no one else's signature. The document is incomplete."
+          "hanzi": "审核记录上只有设计院的章，这份文件不完整。",
+          "pinyin": "shěn hé jì lù shàng zhǐ yǒu shè jì yuàn de zhāng ， zhè fèn wén jiàn bù wán zhěng 。",
+          "en": "The review record bears only the institute's seal. The document is incomplete."
         },
         {
           "speaker": "A",
           "hanzi": "不完整也要先停工。你们今天必须发一个声明。",
           "pinyin": "bù wán zhěng yě yào xiān tíng gōng。 nǐ men jīn tiān bì xū fā yí gè shēng míng。",
-          "en": "Incomplete or not, work stops now. You have to issue a statement today."
+          "en": "Incomplete or not, work stops. You must issue a statement today."
         },
         {
           "speaker": "B",
-          "hanzi": "声明可以发，但要把设计变更未送达写进去。否则我不签。",
-          "pinyin": "shēng míng kě yǐ fā， dàn yào bǎ shè jì biàn gēng wèi sòng dá xiě jìn qù。 fǒu zé wǒ bù qiān。",
-          "en": "We can issue a statement, but it must say the design change was never delivered. Otherwise I won't sign."
+          "hanzi": "声明可以发，但要把变更未送达写进去。",
+          "pinyin": "shēng míng kě yǐ fā ， dàn yào bǎ biàn gēng wèi sòng dá xiě jìn qù 。",
+          "en": "A statement can be issued, but it must record that the change was never delivered."
         }
       ],
       "targetWords": [
@@ -1292,39 +1292,39 @@
       "turns": [
         {
           "speaker": "A",
-          "hanzi": "同一时段，两个城市的收视率差了四倍，你先解释。",
-          "pinyin": "tóng yí shí duàn， liǎng gè chéng shì de shōu shì lǜ chà le sì bèi， nǐ xiān jiě shì。",
-          "en": "In the same slot, ratings in two cities differ fourfold. Explain that first."
+          "hanzi": "同一时段，两个城市的收视率差了四倍。",
+          "pinyin": "tóng yì shí duàn ， liǎng gè chéng shì de shōu shì lǜ chà le sì bèi 。",
+          "en": "In the same slot, the ratings in two cities differ fourfold."
         },
         {
           "speaker": "B",
-          "hanzi": "样本不同，结果当然不同。我们的方法经过授权。",
-          "pinyin": "yàng běn bù tóng， jié guǒ dāng rán bù tóng。 wǒ men de fāng fǎ jīng guò shòu quán。",
-          "en": "Different samples produce different results. Our method is authorised."
+          "hanzi": "样本不同，结果当然不同。方法经过授权。",
+          "pinyin": "yàng běn bù tóng ， jié guǒ dāng rán bù tóng 。 fāng fǎ jīng guò shòu quán 。",
+          "en": "Different samples give different results. The method is authorised."
         },
         {
           "speaker": "A",
-          "hanzi": "样本只有八百户，却代表千万人的城市。这个比例说不通。",
-          "pinyin": "yàng běn zhǐ yǒu bā bǎi hù， què dài biǎo qiān wàn rén de chéng shì。 zhè ge bǐ lì shuō bu tōng。",
-          "en": "Eight hundred households standing in for a city of ten million. The ratio doesn't hold up."
+          "hanzi": "样本只有八百户，却代表千万人。这说不通。",
+          "pinyin": "yàng běn zhǐ yǒu bā bǎi hù ， què dài biǎo qiān wàn rén 。 zhè shuō bù tōng 。",
+          "en": "Eight hundred households standing for ten million people does not add up."
         },
         {
           "speaker": "B",
-          "hanzi": "我们按区域分层抽样，这是行业标准。不信可以查。",
-          "pinyin": "wǒ men àn qū yù fēn céng chōu yàng， zhè shì háng yè biāo zhǔn。 bú xìn kě yǐ chá。",
-          "en": "We sample by regional strata; that's the industry standard. Check it if you don't believe me."
+          "hanzi": "我们按区域分层抽样，这是行业标准。",
+          "pinyin": "wǒ men àn qū yù fēn céng chōu yàng ， zhè shì háng yè biāo zhǔn 。",
+          "en": "We sample by regional stratum; that is the industry standard."
         },
         {
           "speaker": "A",
-          "hanzi": "我查了。你们去年换过三次样本户，一次都没通知台里。",
-          "pinyin": "wǒ chá le。 nǐ men qù nián huàn guo sān cì yàng běn hù， yí cì dōu méi tōng zhī tái lǐ。",
-          "en": "I did. You replaced the sample households three times last year and never notified the station once."
+          "hanzi": "我查了。你们去年换过三次样本户。",
+          "pinyin": "wǒ chá le 。 nǐ men qù nián huàn guò sān cì yàng běn hù 。",
+          "en": "I checked. You replaced the sample households three times last year."
         },
         {
           "speaker": "B",
-          "hanzi": "换样本户是常规操作。我们把三年的数据梳理一遍，再谈责任。",
-          "pinyin": "huàn yàng běn hù shì cháng guī cāo zuò。 wǒ men bǎ sān nián de shù jù shū lǐ yí biàn， zài tán zé rèn。",
-          "en": "Replacing sample households is routine. Let's go through three years of data, then talk responsibility."
+          "hanzi": "换样本户是常规操作。把三年数据梳理一遍。",
+          "pinyin": "huàn yàng běn hù shì cháng guī cāo zuò 。 bǎ sān nián shù jù shū lǐ yí biàn 。",
+          "en": "Replacing households is routine. Let us go through three years of data."
         }
       ],
       "targetWords": [
@@ -1343,37 +1343,37 @@
           "speaker": "A",
           "hanzi": "行车数据只公开了一半，你们删了什么？",
           "pinyin": "xíng chē shù jù zhǐ gōng kāi le yí bàn， nǐ men shān le shén me？",
-          "en": "Only half the driving data has been released. What did you delete?"
+          "en": "Only half the driving data was released. What did you delete?"
         },
         {
           "speaker": "B",
-          "hanzi": "删的是和事故无关的素材。完整数据已经交给警方。",
-          "pinyin": "shān de shì hé shì gù wú guān de sù cái。 wán zhěng shù jù yǐ jīng jiāo gěi jǐng fāng。",
-          "en": "What we removed was material unrelated to the crash. The complete data has gone to the police."
+          "hanzi": "删的是和事故无关的素材。完整数据已交警方。",
+          "pinyin": "shān de shì hé shì gù wú guān de sù cái 。 wán zhěng shù jù yǐ jiāo jǐng fāng 。",
+          "en": "We deleted material unrelated to the crash. The full data went to the police."
         },
         {
           "speaker": "A",
-          "hanzi": "警方拿到的是删过的版本吧？我要看原始的刹车记录。",
-          "pinyin": "jǐng fāng ná dào de shì shān guo de bǎn běn ba？ wǒ yào kàn yuán shǐ de shā chē jì lù。",
-          "en": "The police got the edited version, didn't they? I want to see the original brake log."
+          "hanzi": "警方拿到的是删过的版本？我要看原始记录。",
+          "pinyin": "jǐng fāng ná dào de shì shān guò de bǎn běn ？ wǒ yào kàn yuán shǐ jì lù 。",
+          "en": "The police got the edited version? I want to see the original record."
         },
         {
           "speaker": "B",
-          "hanzi": "原始记录可以给你看，但不能复制。这是我们的规定。",
-          "pinyin": "yuán shǐ jì lù kě yǐ gěi nǐ kàn， dàn bù néng fù zhì。 zhè shì wǒ men de guī dìng。",
-          "en": "You can see the original log, but you can't copy it. That's our rule."
+          "hanzi": "原始记录可以看，但不能复制。这是规定。",
+          "pinyin": "yuán shǐ jì lù kě yǐ kàn ， dàn bù néng fù zhì 。 zhè shì guī dìng 。",
+          "en": "You may see the original, but not copy it. That is the rule."
         },
         {
           "speaker": "A",
-          "hanzi": "不能复制，我怎么请专家看？你们这是在缩减我的证据。",
-          "pinyin": "bù néng fù zhì， wǒ zěn me qǐng zhuān jiā kàn？ nǐ men zhè shì zài suō jiǎn wǒ de zhèng jù。",
-          "en": "No copies — how am I supposed to get an expert to examine it? You're shrinking my evidence."
+          "hanzi": "不能复制，我怎么请专家看？这是缩减证据。",
+          "pinyin": "bù néng fù zhì ， wǒ zěn me qǐng zhuān jiā kàn ？ zhè shì suō jiǎn zhèng jù 。",
+          "en": "Without a copy, how do I show an expert? This is reducing the evidence."
         },
         {
           "speaker": "B",
-          "hanzi": "你可以带专家来，在我们的会议室看。如果真要索赔，走诉讼也可以。",
-          "pinyin": "nǐ kě yǐ dài zhuān jiā lái， zài wǒ men de huì yì shì kàn。 rú guǒ zhēn yào suǒ péi， zǒu sù sòng yě kě yǐ。",
-          "en": "Bring your expert here and view it in our meeting room. If you really want compensation, litigation is also an option."
+          "hanzi": "你可以带专家来。真要索赔，走诉讼也可以。",
+          "pinyin": "nǐ kě yǐ dài zhuān jiā lái 。 zhēn yào suǒ péi ， zǒu sù sòng yě kě yǐ 。",
+          "en": "Bring your expert here. If you really want compensation, litigate."
         }
       ],
       "targetWords": [
@@ -1393,37 +1393,37 @@
           "speaker": "A",
           "hanzi": "调解不是让谁认错，是把条款一条条对清楚。",
           "pinyin": "tiáo jiě bú shì ràng shuí rèn cuò， shì bǎ tiáo kuǎn yì tiáo tiáo duì qīng chu。",
-          "en": "Mediation isn't about making someone admit fault; it's about going through the terms one by one."
+          "en": "Mediation is not about blaming anyone; it is about checking the terms one by one."
         },
         {
           "speaker": "B",
-          "hanzi": "那就对。这笔钱是共同预算，你们花了七成，还说是为我们好。",
-          "pinyin": "nà jiù duì。 zhè bǐ qián shì gòng tóng yù suàn， nǐ men huā le qī chéng， hái shuō shì wèi wǒ men hǎo。",
-          "en": "Then let's. This is a shared budget, you spent seventy percent of it, and called it doing us a favour."
+          "hanzi": "那就对。这笔钱是共同预算，你们花了七成。",
+          "pinyin": "nà jiù duì 。 zhè bǐ qián shì gòng tóng yù suàn ， nǐ men huā le qī chéng 。",
+          "en": "Then check. This money is a joint budget, and you spent seventy percent."
         },
         {
           "speaker": "A",
-          "hanzi": "花得多，是因为你们那部分临时加了三个。事先问过你。",
-          "pinyin": "huā de duō， shì yīn wèi nǐ men nà bù fen lín shí jiā le sān gè。 shì xiān wèn guo nǐ。",
-          "en": "We spent more because three people were added to your side at short notice. I asked you beforehand."
+          "hanzi": "花得多，是因为你们那部分临时加了三个。",
+          "pinyin": "huā dé duō ， shì yīn wèi nǐ men nà bù fen lín shí jiā le sān gè 。",
+          "en": "We spent more because three items were added to your part at short notice."
         },
         {
           "speaker": "B",
-          "hanzi": "问过不等于同意。我说再商量，你们第二天就付了。",
-          "pinyin": "wèn guo bù děng yú tóng yì。 wǒ shuō zài shāng liang， nǐ men dì èr tiān jiù fù le。",
-          "en": "Asking isn't the same as agreement. I said we'd discuss it further, and you paid the next day."
+          "hanzi": "问过不等于同意。我说再商量，你们就付了。",
+          "pinyin": "wèn guò bù děng yú tóng yì 。 wǒ shuō zài shāng liáng ， nǐ men jiù fù le 。",
+          "en": "Asking is not agreement. I said we would talk again, and you paid."
         },
         {
           "speaker": "A",
-          "hanzi": "我承认程序上急了。但钱都花在项目上，没进个人口袋。",
-          "pinyin": "wǒ chéng rèn chéng xù shàng jí le。 dàn qián dōu huā zài xiàng mù shàng， méi jìn gè rén kǒu dài。",
-          "en": "I admit the process was rushed. But every cent went to the project, not into anyone's pocket."
+          "hanzi": "我承认程序上急了。但钱都花在项目上。",
+          "pinyin": "wǒ chéng rèn chéng xù shàng jí le 。 dàn qián dōu huā zài xiàng mù shàng 。",
+          "en": "I admit the procedure was rushed. But the money went to the project."
         },
         {
           "speaker": "B",
-          "hanzi": "我体谅你的难处。但下季度超过五万，要两个人一起签。",
-          "pinyin": "wǒ tǐ liàng nǐ de nán chù。 dàn xià jì dù， chāo guò wǔ wàn， yào liǎng gè rén yì qǐ qiān。",
-          "en": "I appreciate your difficulty. But next quarter, anything over fifty thousand needs two signatures."
+          "hanzi": "我体谅你的难处。下季度超过五万要两人签。",
+          "pinyin": "wǒ tǐ liàng nǐ de nán chù 。 xià jì dù chāo guò wǔ wàn yào liǎng rén qiān 。",
+          "en": "I appreciate your difficulty. Next quarter, anything over fifty thousand needs two signatures."
         }
       ],
       "targetWords": [
@@ -1440,9 +1440,9 @@
       "turns": [
         {
           "speaker": "A",
-          "hanzi": "工程停了，你们现在互相推卸，谁签字改的预算？",
-          "pinyin": "gōng chéng tíng le， nǐ men xiàn zài hù xiāng tuī xiè， shuí qiān zì gǎi de yù suàn？",
-          "en": "The project has stopped and you're all shifting blame. Who signed off on the budget change?"
+          "hanzi": "工程停了，谁签字改的预算？别互相推卸。",
+          "pinyin": "gōng chéng tíng le ， shuí qiān zì gǎi de yù suàn ？ bié hù xiāng tuī xiè 。",
+          "en": "The project has stopped. Who signed the budget change? Stop shifting blame."
         },
         {
           "speaker": "B",
@@ -1452,27 +1452,27 @@
         },
         {
           "speaker": "A",
-          "hanzi": "记录上没写超支由谁承担。施工方拖欠工资，工人已经停工。",
-          "pinyin": "jì lù shàng méi xiě chāo zhī yóu shuí chéng dān。 shī gōng fāng tuō qiàn gōng zī， gōng rén yǐ jīng tíng gōng。",
-          "en": "The minutes don't say who bears the overrun. The contractor is behind on wages and the workers have downed tools."
+          "hanzi": "记录上没写超支由谁承担。施工方拖欠工资。",
+          "pinyin": "jì lù shàng méi xiě chāo zhī yóu shuí chéng dān 。 shī gōng fāng tuō qiàn gōng zī 。",
+          "en": "The minutes do not say who bears the overrun. The contractor is behind on wages."
         },
         {
           "speaker": "B",
-          "hanzi": "工资的事，我们正在统筹。但根源是你们后来加了两座桥。",
-          "pinyin": "gōng zī de shì， wǒ men zhèng zài tǒng chóu。 dàn gēn yuán shì nǐ men hòu lái jiā le liǎng zuò qiáo。",
-          "en": "We're coordinating on wages. But the root cause is that you added two bridges midway."
+          "hanzi": "工资的事，我们正在统筹。根源是你们加了两座桥。",
+          "pinyin": "gōng zī de shì ， wǒ men zhèng zài tǒng chóu 。 gēn yuán shì nǐ men jiā le liǎng zuò qiáo 。",
+          "en": "We are coordinating the wages. The root cause is the two bridges you added."
         },
         {
           "speaker": "A",
-          "hanzi": "加桥是市里的决定。预算不够，你们当时为什么不提？",
-          "pinyin": "jiā qiáo shì shì lǐ de jué dìng。 yù suàn bù gòu， nǐ men dāng shí wèi shén me bù tí？",
-          "en": "The bridges were a city decision. If the budget didn't cover them, why didn't you say so at the time?"
+          "hanzi": "加桥是市里的决定。预算不够，你们当时不提？",
+          "pinyin": "jiā qiáo shì shì lǐ de jué dìng 。 yù suàn bú gòu ， nǐ men dāng shí bù tí ？",
+          "en": "The bridges were the city's decision. If the budget was short, why not say so then?"
         },
         {
           "speaker": "B",
-          "hanzi": "提了，没被采纳。要解决只有两个办法：追加，或者砍掉一座桥。",
-          "pinyin": "tí le， méi bèi cǎi nà。 yào jiě jué zhǐ yǒu liǎng gè bàn fǎ： zhuī jiā， huò zhě kǎn diào yí zuò qiáo。",
-          "en": "I raised it and was overruled. There are only two ways out: more money, or cut one bridge."
+          "hanzi": "提了，没被采纳。只有两个办法：追加或砍桥。",
+          "pinyin": "tí le ， méi bèi cǎi nà 。 zhǐ yǒu liǎng gè bàn fǎ ： zhuī jiā huò kǎn qiáo 。",
+          "en": "We did; it was not adopted. There are two options: add funds or cut a bridge."
         }
       ],
       "targetWords": [
@@ -1489,39 +1489,39 @@
       "turns": [
         {
           "speaker": "A",
-          "hanzi": "你们的排放数据和第三方报告不吻合，差得很远。",
-          "pinyin": "nǐ men de pái fàng shù jù hé dì sān fāng bào gào bù wěn hé， chà de hěn yuǎn。",
-          "en": "Your emissions data doesn't match the third-party report — it's far off."
+          "hanzi": "你们的排放数据和第三方报告不吻合。",
+          "pinyin": "nǐ men de pái fàng shù jù hé dì sān fāng bào gào bù wěn hé 。",
+          "en": "Your emissions data does not match the third-party report."
         },
         {
           "speaker": "B",
-          "hanzi": "第三方用的是去年的数据，我们早就更新了。",
-          "pinyin": "dì sān fāng yòng de shì qù nián de shù jù， wǒ men zǎo jiù gēng xīn le。",
-          "en": "The third party used last year's data. We updated ours long ago."
+          "hanzi": "第三方用的是去年的数据，早就更新了。",
+          "pinyin": "dì sān fāng yòng de shì qù nián de shù jù ， zǎo jiù gēng xīn le 。",
+          "en": "The third party used last year's data; it was updated long ago."
         },
         {
           "speaker": "A",
-          "hanzi": "更新了，为什么广告上还写零排放？这在法律上站不住。",
-          "pinyin": "gēng xīn le， wèi shén me guǎng gào shàng hái xiě líng pái fàng？ zhè zài fǎ lǜ shàng zhàn bu zhù。",
-          "en": "Updated, so why does the advert still say zero emissions? That won't stand up in law."
+          "hanzi": "更新了，为什么还写零排放？这在法律上站不住。",
+          "pinyin": "gēng xīn le ， wèi shén me hái xiě líng pái fàng ？ zhè zài fǎ lǜ shàng zhàn bú zhù 。",
+          "en": "Updated, so why still claim zero emissions? That does not stand up in law."
         },
         {
           "speaker": "B",
-          "hanzi": "我们买的是排放额度。按国际规则，买了额度就可以说中和。",
-          "pinyin": "wǒ men mǎi de shì pái fàng é dù。 àn guó jì guī zé， mǎi le é dù jiù kě yǐ shuō zhōng hé。",
-          "en": "We buy emissions credits. Under international rules, buying credits lets you call it neutral."
+          "hanzi": "我们买的是排放额度。按规则，买了就可以说中和。",
+          "pinyin": "wǒ men mǎi de shì pái fàng é dù 。 àn guī zé ， mǎi le jiù kě yǐ shuō zhōng hé 。",
+          "en": "We buy emissions allowances. Under the rules, buying them permits a neutrality claim."
         },
         {
           "speaker": "A",
           "hanzi": "买额度不等于减排。温室气体还在增加，这是违约。",
           "pinyin": "mǎi é dù bù děng yú jiǎn pái。 wēn shì qì tǐ hái zài zēng jiā， zhè shì wéi yuē。",
-          "en": "Buying credits isn't reducing emissions. Greenhouse gases are still rising; that's a breach."
+          "en": "Buying allowances is not reducing emissions. Greenhouse gases are still rising; that is a breach."
         },
         {
           "speaker": "B",
-          "hanzi": "如果你要告，我们奉陪。但消费者维权，未必能证明我们说谎。",
-          "pinyin": "rú guǒ nǐ yào gào， wǒ men fèng péi。 dàn xiāo fèi zhě wéi quán， wèi bì néng zhèng míng wǒ men shuō huǎng。",
-          "en": "If you want to sue, we'll be there. But consumer action may not prove we lied."
+          "hanzi": "如果你要告，我们奉陪。但消费者维权未必赢。",
+          "pinyin": "rú guǒ nǐ yào gào ， wǒ men fèng péi 。 dàn xiāo fèi zhě wéi quán wèi bì yíng 。",
+          "en": "If you sue, we will respond. But consumer claims do not always win."
         }
       ],
       "targetWords": [
@@ -1539,39 +1539,39 @@
       "turns": [
         {
           "speaker": "A",
-          "hanzi": "你把千分之一的概率放在头条，读者只会记住害怕。",
-          "pinyin": "nǐ bǎ qiān fēn zhī yī de gài lǜ fàng zài tóu tiáo， dú zhě zhǐ huì jì zhù hài pà。",
-          "en": "You put a one-in-a-thousand probability on the front page; readers will remember only fear."
+          "hanzi": "你把千分之一的概率放头条，读者只会记住害怕。",
+          "pinyin": "nǐ bǎ qiān fēn zhī yī de gài lǜ fàng tóu tiáo ， dú zhě zhī huì jì zhù hài pà 。",
+          "en": "You put a one-in-a-thousand risk on the front page; readers will remember only fear."
         },
         {
           "speaker": "B",
-          "hanzi": "千分之一落到一个人身上，就是全部。他们有知道的权利。",
-          "pinyin": "qiān fēn zhī yī luò dào yí gè rén shēn shàng， jiù shì quán bù。 tā men yǒu zhī dào de quán lì。",
-          "en": "One in a thousand, for the person it lands on, is everything. They have a right to know."
+          "hanzi": "千分之一落到一个人身上就是全部。他有权知道。",
+          "pinyin": "qiān fēn zhī yī luò dào yí gè rén shēn shàng jiù shì quán bù 。 tā yǒu quán zhī dào 。",
+          "en": "One in a thousand is everything to the one person. He has a right to know."
         },
         {
           "speaker": "A",
-          "hanzi": "知情不等于恐吓。报道里没提，这个副作用可以治。",
-          "pinyin": "zhī qíng bù děng yú kǒng hè。 bào dào lǐ méi tí， zhè ge fù zuò yòng kě yǐ zhì。",
-          "en": "Knowing isn't the same as being frightened. The piece never mentions this side effect is treatable."
+          "hanzi": "知情不等于恐吓。报道里没提这个副作用可以治。",
+          "pinyin": "zhī qíng bù děng yú kǒng hè 。 bào dào lǐ méi tí zhè ge fù zuò yòng kě yǐ zhì 。",
+          "en": "Knowing is not scaring. The report does not say this side effect is treatable."
         },
         {
           "speaker": "B",
-          "hanzi": "我写了，被编辑删了。他说版面不够，要牺牲这一段。",
-          "pinyin": "wǒ xiě le， bèi biān jí shān le。 tā shuō bǎn miàn bù gòu， yào xī shēng zhè yí duàn。",
-          "en": "I wrote it and the editor cut it. He said there wasn't space and that paragraph had to be sacrificed."
+          "hanzi": "我写了，被编辑删了。他说版面不够，要牺牲。",
+          "pinyin": "wǒ xiě le ， bèi biān jí shān le 。 tā shuō bǎn miàn bú gòu ， yào xī shēng 。",
+          "en": "I wrote it; the editor cut it. He said there was no space and it had to be sacrificed."
         },
         {
           "speaker": "A",
           "hanzi": "你们放大风险，删掉解决办法，这是明显的误区。",
           "pinyin": "nǐ men fàng dà fēng xiǎn， shān diào jiě jué bàn fǎ， zhè shì míng xiǎn de wù qū。",
-          "en": "You magnify the risk and cut the remedy — that's a clear distortion."
+          "en": "You amplify the risk and cut the remedy; that is a clear misconception."
         },
         {
           "speaker": "B",
-          "hanzi": "我承认处理得不好。但你不能说，提醒风险本身就是狭隘。",
-          "pinyin": "wǒ chéng rèn chǔ lǐ de bù hǎo。 dàn nǐ bù néng shuō， tí xǐng fēng xiǎn běn shēn jiù shì xiá ài。",
-          "en": "I admit it was handled badly. But you can't say that flagging a risk is itself narrow-minded."
+          "hanzi": "我承认处理得不好。但提醒风险不是狭隘。",
+          "pinyin": "wǒ chéng rèn chǔ lǐ dé bù hǎo 。 dàn tí xǐng fēng xiǎn bú shì xiá ài 。",
+          "en": "I admit it was handled badly. But warning of risk is not narrow-minded."
         }
       ],
       "targetWords": [
@@ -1588,39 +1588,39 @@
       "turns": [
         {
           "speaker": "A",
-          "hanzi": "检测结果还没公布，名字已经上了网，谁泄露的？",
-          "pinyin": "jiǎn cè jié guǒ hái méi gōng bù， míng zì yǐ jīng shàng le wǎng， shuí xiè lù de？",
-          "en": "The test result hasn't been announced and his name is already online. Who leaked it?"
+          "hanzi": "结果还没公布，名字已经上了网，谁泄露的？",
+          "pinyin": "jié guǒ hái méi gōng bù ， míng zì yǐ jīng shàng le wǎng ， shuí xiè lòu de ？",
+          "en": "The result is not out, yet the name is online. Who leaked it?"
         },
         {
           "speaker": "B",
-          "hanzi": "协会正在查。但你要先解释，他为什么两次拒绝取样。",
-          "pinyin": "xié huì zhèng zài chá。 dàn nǐ yào xiān jiě shì， tā wèi shén me liǎng cì jù jué qǔ yàng。",
-          "en": "The federation is looking into it. But first explain why he refused sampling twice."
+          "hanzi": "协会正在查。但他两次拒绝取样，你要解释。",
+          "pinyin": "xié huì zhèng zài chá 。 dàn tā liǎng cì jù jué qǔ yàng ， nǐ yào jiě shì 。",
+          "en": "The association is investigating. But he refused sampling twice; explain that."
         },
         {
           "speaker": "A",
-          "hanzi": "他那天发烧，吃了药。队医写了说明，也提交了。",
-          "pinyin": "tā nà tiān fā shāo， chī le yào。 duì yī xiě le shuō míng， yě tí jiāo le。",
-          "en": "He had a fever that day and took medication. The team doctor wrote a note and submitted it."
+          "hanzi": "他那天发烧，吃了药。队医写了说明。",
+          "pinyin": "tā nà tiān fā shāo ， chī le yào 。 duì yī xiě le shuō míng 。",
+          "en": "He had a fever and took medicine. The team doctor wrote a note."
         },
         {
           "speaker": "B",
-          "hanzi": "说明收到，但程序不能跳过。拒绝取样，按规定可以停赛。",
-          "pinyin": "shuō míng shōu dào， dàn chéng xù bù néng tiào guò。 jù jué qǔ yàng， àn guī dìng kě yǐ tíng sài。",
-          "en": "We received the note, but procedure can't be skipped. Refusing a sample can mean suspension."
+          "hanzi": "说明收到，但程序不能跳过。拒绝取样可以停赛。",
+          "pinyin": "shuō míng shōu dào ， dàn chéng xù bù néng tiào guò 。 jù jué qǔ yàng kě yǐ tíng sài 。",
+          "en": "We received the note, but procedure cannot be skipped. Refusal can bring a suspension."
         },
         {
           "speaker": "A",
-          "hanzi": "停赛可以，但要先协商。现在信息泄露，他的信誉已经毁了。",
-          "pinyin": "tíng sài kě yǐ， dàn yào xiān xié shāng。 xiàn zài xìn xī xiè lù， tā de xìn yù yǐ jīng huǐ le。",
-          "en": "Suspension is possible, but only after consultation. Right now the leak has destroyed his reputation."
+          "hanzi": "停赛可以，但要先协商。他的信誉已经毁了。",
+          "pinyin": "tíng sài kě yǐ ， dàn yào xiān xié shāng 。 tā de xìn yù yǐ jīng huǐ le 。",
+          "en": "A suspension is possible, but negotiate first. His reputation is already damaged."
         },
         {
           "speaker": "B",
-          "hanzi": "泄露的事，我们认。但兴奋剂的问题，不能因为程序瑕疵就放过。",
-          "pinyin": "xiè lù de shì， wǒ men rèn。 dàn xīng fèn jì de wèn tí， bù néng yīn wèi chéng xù xiá cī jiù fàng guò。",
-          "en": "We accept responsibility for the leak. But a doping question can't be dropped because of a procedural flaw."
+          "hanzi": "泄露的事我们认。但兴奋剂问题不能放过。",
+          "pinyin": "xiè lòu de shì wǒ men rèn 。 dàn xīng fèn jì wèn tí bù néng fàng guò 。",
+          "en": "We accept the leak. But the doping question cannot be dropped."
         }
       ],
       "targetWords": [
@@ -1640,37 +1640,37 @@
           "speaker": "A",
           "hanzi": "海报贴了三天就被撤了，理由一个字也没写。",
           "pinyin": "hǎi bào tiē le sān tiān jiù bèi chè le， lǐ yóu yí gè zì yě méi xiě。",
-          "en": "The poster was up for three days and then taken down, with not one word of explanation."
+          "en": "The poster was taken down after three days, with not one word of explanation."
         },
         {
           "speaker": "B",
-          "hanzi": "没写理由，是怕写出来更麻烦。他在外面宣扬的说法，你听过吗？",
-          "pinyin": "méi xiě lǐ yóu， shì pà xiě chū lái gèng má fan。 tā zài wài miàn xuān yáng de shuō fǎ， nǐ tīng guo ma？",
-          "en": "No reason was given because writing one would cause more trouble. Have you heard what he preaches outside?"
+          "hanzi": "没写理由，是怕更麻烦。他宣扬的说法你听过吗？",
+          "pinyin": "méi xiě lǐ yóu ， shì pà gèng má fán 。 tā xuān yáng de shuō fǎ nǐ tīng guò ma ？",
+          "en": "No reason was written for fear of more trouble. Have you heard what he promotes?"
         },
         {
           "speaker": "A",
           "hanzi": "听过。我不赞成他，但大学不能只请赞成的人。",
           "pinyin": "tīng guo。 wǒ bù zàn chéng tā， dàn dà xué bù néng zhǐ qǐng zàn chéng de rén。",
-          "en": "I have. I don't agree with him, but a university can't invite only people we agree with."
+          "en": "I have. I do not agree with him, but a university cannot invite only those it agrees with."
         },
         {
           "speaker": "B",
-          "hanzi": "话是这么说。可他言论一出去，学校会成他的舞台。",
-          "pinyin": "huà shì zhè me shuō。 kě tā yán lùn yì chū qù， xué xiào huì chéng tā de wǔ tái。",
-          "en": "That's true in principle. But once his speech gets out, the university becomes his stage."
+          "hanzi": "可他言论一出去，学校会成他的舞台。",
+          "pinyin": "kě tā yán lùn yì chū qù ， xué xiào huì chéng tā de wǔ tái 。",
+          "en": "But once his speech is out, the school becomes his stage."
         },
         {
           "speaker": "A",
-          "hanzi": "舞台不是学校给的，是听众给的。你越不让他说，他越像受害者。",
-          "pinyin": "wǔ tái bú shì xué xiào gěi de， shì tīng zhòng gěi de。 nǐ yuè bù ràng tā shuō， tā yuè xiàng shòu hài zhě。",
-          "en": "The stage isn't given by the university but by the audience. The more you silence him, the more he looks like a victim."
+          "hanzi": "舞台不是学校给的，是听众给的。",
+          "pinyin": "wǔ tái bú shì xué xiào gěi de ， shì tīng zhòng gěi de 。",
+          "en": "The stage is not given by the school; it is given by the audience."
         },
         {
           "speaker": "B",
-          "hanzi": "那就投票。学生和教师代表各一半，票数悬殊也没关系。",
-          "pinyin": "nà jiù tóu piào。 xué sheng hé jiào shī dài biǎo gè yí bàn， piào shù xuán shū yě méi guān xi。",
-          "en": "Then let's vote. Half student representatives, half faculty, however lopsided the result."
+          "hanzi": "那就投票。学生和教师各一半，票数悬殊也没关系。",
+          "pinyin": "nà jiù tóu piào 。 xué shēng hé jiào shī gè yí bàn ， piào shù xuán shū yě méi guān xì 。",
+          "en": "Then vote. Half students, half faculty; a lopsided result is still a result."
         }
       ],
       "targetWords": [
@@ -1687,39 +1687,39 @@
       "turns": [
         {
           "speaker": "A",
-          "hanzi": "遗嘱是父亲住院第三天签的，他刚吃完止痛药。",
-          "pinyin": "yí zhǔ shì fù qīn zhù yuàn dì sān tiān qiān de， tā gāng chī wán zhǐ tòng yào。",
-          "en": "The will was signed on his third day in hospital, just after he'd taken painkillers."
+          "hanzi": "遗嘱是父亲住院第三天签的，他刚吃完药。",
+          "pinyin": "yí zhǔ shì fù qīn zhù yuàn dì sān tiān qiān de ， tā gāng chī wán yào 。",
+          "en": "The will was signed on his third day in hospital, just after his medication."
         },
         {
           "speaker": "B",
-          "hanzi": "律师在场，还录了像。你怀疑他不清醒，要拿出证据。",
-          "pinyin": "lǜ shī zài chǎng， hái lù le xiàng。 nǐ huái yí tā bù qīng xǐng， yào ná chū zhèng jù。",
-          "en": "A lawyer was present and it was filmed. If you doubt he was lucid, you need evidence."
+          "hanzi": "律师在场，还录了像。你怀疑他不清醒？",
+          "pinyin": "lǜ shī zài chǎng ， hái lù le xiàng 。 nǐ huái yí tā bù qīng xǐng ？",
+          "en": "A lawyer was present, and it was filmed. Do you doubt he was lucid?"
         },
         {
           "speaker": "A",
           "hanzi": "录像里他连妹妹的名字都叫错了。这不是疑点吗？",
           "pinyin": "lù xiàng lǐ tā lián mèi mei de míng zì dōu jiào cuò le。 zhè bú shì yí diǎn ma？",
-          "en": "In the video he even got our sister's name wrong. Isn't that a suspicious point?"
+          "en": "On the video he even got our sister's name wrong. Is that not a doubt?"
         },
         {
           "speaker": "B",
-          "hanzi": "叫错名字，不等于看不懂文件。医生也签了字，证明他清醒。",
-          "pinyin": "jiào cuò míng zì， bù děng yú kàn bu dǒng wén jiàn。 yī shēng yě qiān le zì， zhèng míng tā qīng xǐng。",
-          "en": "Getting a name wrong doesn't mean he couldn't understand a document. A doctor signed to confirm he was lucid."
+          "hanzi": "叫错名字，不等于看不懂文件。医生也签了字。",
+          "pinyin": "jiào cuò míng zì ， bù děng yú kàn bù dǒng wén jiàn 。 yī shēng yě qiān le zì 。",
+          "en": "A wrong name does not mean he could not read the document. The doctor signed too."
         },
         {
           "speaker": "A",
-          "hanzi": "遗嘱把老房子全给他，我一分没有，这合理吗？",
-          "pinyin": "yí zhǔ bǎ lǎo fáng zi quán gěi tā， wǒ yì fēn méi yǒu， zhè hé lǐ ma？",
-          "en": "The will leaves him the whole old house and me nothing. Is that reasonable?"
+          "hanzi": "遗嘱把老房子全给他，我一分没有，合理吗？",
+          "pinyin": "yí zhǔ bǎ lǎo fáng zi quán gěi tā ， wǒ yì fēn méi yǒu ， hé lǐ ma ？",
+          "en": "The will leaves him the old house and me nothing. Is that fair?"
         },
         {
           "speaker": "B",
-          "hanzi": "合不合理是另一回事，合不合法才是我能回答的。有异议，可以申请核对。",
-          "pinyin": "hé bu hé lǐ shì lìng yí huí shì， hé bu hé fǎ cái shì wǒ néng huí dá de。 yǒu yì yì， kě yǐ shēn qǐng hé duì。",
-          "en": "Whether it's fair is another question; whether it's lawful is what I can answer. If you object, you can apply for verification."
+          "hanzi": "合不合法才是我能回答的。有异议可申请核对。",
+          "pinyin": "hé bu hé fǎ cái shì wǒ néng huí dá de 。 yǒu yì yì kě shēn qǐng hé duì 。",
+          "en": "Legality is what I can answer. If you object, apply for a review."
         }
       ],
       "targetWords": [
@@ -1738,37 +1738,37 @@
           "speaker": "A",
           "hanzi": "三起起火事故，你们一份公告都没发。",
           "pinyin": "sān qǐ qǐ huǒ shì gù， nǐ men yí fèn gōng gào dōu méi fā。",
-          "en": "Three fires and you haven't issued a single notice."
+          "en": "Three fires, and you have not issued a single notice."
         },
         {
           "speaker": "B",
           "hanzi": "起火率低于标准线，发公告只会吓跑客户。",
           "pinyin": "qǐ huǒ lǜ dī yú biāo zhǔn xiàn， fā gōng gào zhǐ huì xià pǎo kè hù。",
-          "en": "The failure rate is below the standard threshold. A notice would only scare customers away."
+          "en": "The fire rate is below the standard line; a notice would only scare customers away."
         },
         {
           "speaker": "A",
-          "hanzi": "标准线是最低要求，不是免除责任。这个隐患，你们半年前就知道。",
-          "pinyin": "biāo zhǔn xiàn shì zuì dī yāo qiú， bú shì miǎn chú zé rèn。 zhè ge yǐn huàn， nǐ men bàn nián qián jiù zhī dào。",
-          "en": "The threshold is a minimum, not an exemption. You've known about this hazard for six months."
+          "hanzi": "标准线是最低要求。这个隐患半年前就知道。",
+          "pinyin": "biāo zhǔn xiàn shì zuì dī yāo qiú 。 zhè ge yǐn huàn bàn nián qián jiù zhī dào 。",
+          "en": "The standard line is a minimum. You knew of this hidden danger six months ago."
         },
         {
           "speaker": "B",
-          "hanzi": "我们知道，所以加了预警程序。但收回要几个亿，公司撑不住。",
-          "pinyin": "wǒ men zhī dào， suǒ yǐ jiā le yù jǐng chéng xù。 dàn shōu huí yào jǐ gè yì， gōng sī chēng bu zhù。",
-          "en": "We knew, so we added a warning procedure. But a recall costs hundreds of millions; the company can't survive it."
+          "hanzi": "我们知道，所以加了预警程序。但收回要几个亿。",
+          "pinyin": "wǒ men zhī dào ， suǒ yǐ jiā le yù jǐng chéng xù 。 dàn shōu huí yào jǐ gè yì 。",
+          "en": "We knew, so we added an early-warning procedure. But a recall costs hundreds of millions."
         },
         {
           "speaker": "A",
-          "hanzi": "撑不住也要收回。等舆论起来，你们连解释的机会都没有。",
-          "pinyin": "chēng bu zhù yě yào shōu huí。 děng yú lùn qǐ lái， nǐ men lián jiě shì de jī huì dōu méi yǒu。",
-          "en": "Survive it or not, you recall. Once public opinion turns, you won't even get a chance to explain."
+          "hanzi": "撑不住也要收回。等舆论起来，你们更被动。",
+          "pinyin": "chēng bú zhù yě yào shōu huí 。 děng yú lùn qǐ lái ， nǐ men gèng bèi dòng 。",
+          "en": "Even if you cannot bear it, recall. Once public opinion turns, you are worse off."
         },
         {
           "speaker": "B",
-          "hanzi": "如果收回，你得在报告里写清楚：是标准不够，不是我们隐瞒。",
-          "pinyin": "rú guǒ shōu huí， nǐ děi zài bào gào lǐ xiě qīng chu： shì biāo zhǔn bù gòu， bú shì wǒ men yǐn mán。",
-          "en": "If we recall, the report has to state clearly: the standard was inadequate, not that we covered it up."
+          "hanzi": "如果收回，报告里要写清楚：不是我们隐瞒。",
+          "pinyin": "rú guǒ shōu huí ， bào gào lǐ yào xiě qīng chǔ ： bú shì wǒ men yǐn mán 。",
+          "en": "If we recall, the report must state clearly that we did not conceal it."
         }
       ],
       "targetWords": [
@@ -1788,37 +1788,37 @@
           "speaker": "A",
           "hanzi": "房租一年涨了四成，你让我怎么撑？",
           "pinyin": "fáng zū yì nián zhǎng le sì chéng， nǐ ràng wǒ zěn me chēng？",
-          "en": "The rent went up forty percent in a year. How am I supposed to survive?"
+          "en": "The rent rose forty percent in a year. How do you expect me to survive?"
         },
         {
           "speaker": "B",
-          "hanzi": "四成是周围的行情。我的房子，我也要还贷款。",
-          "pinyin": "sì chéng shì zhōu wéi de háng qíng。 wǒ de fáng zi， wǒ yě yào huán dài kuǎn。",
-          "en": "Forty percent is the going rate around here. It's my property, and I have a mortgage to pay."
+          "hanzi": "四成是周围的行情。我的房子也要还贷款。",
+          "pinyin": "sì chéng shì zhōu wéi de háng qíng 。 wǒ de fáng zi yě yào hái dài kuǎn 。",
+          "en": "Forty percent is the local market. I have a mortgage on the building too."
         },
         {
           "speaker": "A",
-          "hanzi": "行情我认，但一年涨完，我连招揽新客的时间都没有。",
-          "pinyin": "háng qíng wǒ rèn， dàn yì nián zhǎng wán， wǒ lián zhāo lǎn xīn kè de shí jiān dōu méi yǒu。",
-          "en": "I accept the market rate, but raising it all at once leaves me no time to attract new customers."
+          "hanzi": "行情我认，但一年涨完，我连招揽新客都难。",
+          "pinyin": "háng qíng wǒ rèn ， dàn yì nián zhǎng wán ， wǒ lián zhāo lǎn xīn kè dōu nán 。",
+          "en": "I accept the market, but a one-year jump leaves me no room to attract new customers."
         },
         {
           "speaker": "B",
-          "hanzi": "我可以分两次涨。但你要签三年，不能再折腾。",
-          "pinyin": "wǒ kě yǐ fēn liǎng cì zhǎng。 dàn nǐ yào qiān sān nián， bù néng zài zhē teng。",
-          "en": "I can raise it in two stages, but you sign for three years. No more disruption."
+          "hanzi": "我可以分两次涨。但你要签三年，别再折腾。",
+          "pinyin": "wǒ kě yǐ fēn liǎng cì zhǎng 。 dàn nǐ yào qiān sān nián ， bié zài zhē teng 。",
+          "en": "I can raise it in two steps. But sign for three years and stop churning."
         },
         {
           "speaker": "A",
-          "hanzi": "三年可以，但我现在的债务还没还完。第一年只能先涨两成。",
-          "pinyin": "sān nián kě yǐ， dàn wǒ xiàn zài de zhài wù hái méi huán wán。 dì yī nián zhǐ néng xiān zhǎng liǎng chéng。",
-          "en": "Three years is fine, but I'm still paying off debts. The first year can only go up twenty percent."
+          "hanzi": "三年可以，但我债务还没还完。第一年涨两成。",
+          "pinyin": "sān nián kě yǐ ， dàn wǒ zhài wù hái méi hái wán 。 dì yī nián zhǎng liǎng chéng 。",
+          "en": "Three years is fine, but my debt is not paid off. Twenty percent in year one."
         },
         {
           "speaker": "B",
-          "hanzi": "两成太少。这样吧，第一年两成五，第二年补齐。写进合同。",
-          "pinyin": "liǎng chéng tài shǎo。 zhè yàng ba， dì yī nián liǎng chéng wǔ， dì èr nián bǔ qí。 xiě jìn hé tong。",
-          "en": "Twenty is too little. How about twenty-five the first year, the rest the second, written into the contract?"
+          "hanzi": "两成太少。第一年两成五，第二年补齐。",
+          "pinyin": "liǎng chéng tài shǎo 。 dì yī nián liǎng chéng wǔ ， dì èr nián bǔ qí 。",
+          "en": "Twenty is too little. Twenty-five in year one, the rest in year two."
         }
       ],
       "targetWords": [
@@ -1835,39 +1835,39 @@
       "turns": [
         {
           "speaker": "A",
-          "hanzi": "证人说七点看见他，可那家店的钟慢了二十分钟。",
-          "pinyin": "zhèng rén shuō qī diǎn kàn jiàn tā， kě nà jiā diàn de zhōng màn le èr shí fēn zhōng。",
-          "en": "The witness says he saw him at seven, but that shop's clock was twenty minutes slow."
+          "hanzi": "证人说七点看见他，可店里的钟慢了二十分钟。",
+          "pinyin": "zhèng rén shuō qī diǎn kàn jiàn tā ， kě diàn lǐ de zhōng màn le èr shí fēn zhōng 。",
+          "en": "The witness saw him at seven, but the shop clock was twenty minutes slow."
         },
         {
           "speaker": "B",
-          "hanzi": "钟慢二十分钟，是你的推断，不是记录。法庭只认记录。",
-          "pinyin": "zhōng màn èr shí fēn zhōng， shì nǐ de tuī duàn， bú shì jì lù。 fǎ tíng zhǐ rèn jì lù。",
-          "en": "The clock being slow is your inference, not a record. A court recognises records."
+          "hanzi": "钟慢二十分钟，是你的推断，不是记录。",
+          "pinyin": "zhōng màn èr shí fēn zhōng ， shì nǐ de tuī duàn ， bú shì jì lù 。",
+          "en": "The clock being slow is your inference, not a record."
         },
         {
           "speaker": "A",
-          "hanzi": "店里的收款机时间可以核对，每一笔都有时间。",
-          "pinyin": "diàn lǐ de shōu kuǎn jī shí jiān kě yǐ hé duì， měi yì bǐ dōu yǒu shí jiān。",
-          "en": "The till's timestamps can be checked; every transaction has a time."
+          "hanzi": "店里的收款机时间可以核对，每一笔都有。",
+          "pinyin": "diàn lǐ de shōu kuǎn jī shí jiān kě yǐ hé duì ， měi yì bǐ dōu yǒu 。",
+          "en": "The till records the time on every transaction; it can be checked."
         },
         {
           "speaker": "B",
-          "hanzi": "收款机也可能出错。想推翻证人的话，要有更强的证据。",
-          "pinyin": "shōu kuǎn jī yě kě néng chū cuò。 xiǎng tuī fān zhèng rén de huà， yào yǒu gèng qiáng de zhèng jù。",
-          "en": "The till can be wrong too. To overturn the witness, you need stronger evidence."
+          "hanzi": "收款机也可能出错。推翻证人要有更强证据。",
+          "pinyin": "shōu kuǎn jī yě kě néng chū cuò 。 tuī fān zhèng rén yào yǒu gèng qiáng zhèng jù 。",
+          "en": "A till can err. Overturning a witness needs stronger evidence."
         },
         {
           "speaker": "A",
-          "hanzi": "我不是要推翻，是要质疑。时间差二十分钟，指控站不住。",
-          "pinyin": "wǒ bú shì yào tuī fān， shì yào zhì yí。 shí jiān chà èr shí fēn zhōng， zhǐ kòng zhàn bu zhù。",
-          "en": "I'm not overturning it, I'm questioning it. A twenty-minute discrepancy and the charge doesn't hold."
+          "hanzi": "我不是要推翻，是要质疑。指控站不住。",
+          "pinyin": "wǒ bú shì yào tuī fān ， shì yào zhì yí 。 zhǐ kòng zhàn bú zhù 。",
+          "en": "I am not overturning, I am questioning. The charge does not hold."
         },
         {
           "speaker": "B",
           "hanzi": "质疑可以，但要在庭上问。程序制约，谁都一样。",
           "pinyin": "zhì yí kě yǐ， dàn yào zài tíng shàng wèn。 chéng xù zhì yuē， shuí dōu yí yàng。",
-          "en": "Question it, but do it in court. Procedural constraints apply to everyone."
+          "en": "You may question, but in court. Procedure binds everyone equally."
         }
       ],
       "targetWords": [
@@ -1886,37 +1886,37 @@
           "speaker": "A",
           "hanzi": "你写他的传记，却把他最争议的三年跳过去了。",
           "pinyin": "nǐ xiě tā de zhuàn jì， què bǎ tā zuì zhēng yì de sān nián tiào guò qù le。",
-          "en": "You wrote his biography but skipped the three most contested years."
+          "en": "You wrote his biography but skipped his most contested three years."
         },
         {
           "speaker": "B",
-          "hanzi": "那三年材料太少，写了就是猜。传记不能靠猜。",
-          "pinyin": "nà sān nián cái liào tài shǎo， xiě le jiù shì cāi。 zhuàn jì bù néng kào cāi。",
-          "en": "There's too little material for those years; writing them would be guesswork. Biography can't rest on guesswork."
+          "hanzi": "那三年材料太少，写了就是猜。",
+          "pinyin": "nà sān nián cái liào tài shǎo ， xiě le jiù shì cāi 。",
+          "en": "There is too little material on those years; writing them would be guesswork."
         },
         {
           "speaker": "A",
-          "hanzi": "材料少，可以写材料不足。跳过去，读者会以为那三年不存在。",
-          "pinyin": "cái liào shǎo， kě yǐ xiě cái liào bù zú。 tiào guò qù， dú zhě huì yǐ wéi nà sān nián bù cún zài。",
-          "en": "If material is thin, say the material is thin. Skipping it makes readers think those years didn't exist."
+          "hanzi": "材料少，可以写材料不足。读者以为没有那三年。",
+          "pinyin": "cái liào shǎo ， kě yǐ xiě cái liào bù zú 。 dú zhě yǐ wéi méi yǒu nà sān nián 。",
+          "en": "You could write that the material is thin. Readers will think those years did not exist."
         },
         {
           "speaker": "B",
-          "hanzi": "序言里说明了为什么删。传记不是档案，作者有选择权。",
-          "pinyin": "xù yán lǐ shuō míng le wèi shén me shān。 zhuàn jì bú shì dàng àn， zuò zhě yǒu xuǎn zé quán。",
-          "en": "The preface explains why it was cut. A biography isn't an archive; the author has choices."
+          "hanzi": "序言里说明了为什么删。传记不是档案。",
+          "pinyin": "xù yán lǐ shuō míng le wèi shén me shān 。 zhuàn jì bú shì dàng àn 。",
+          "en": "The preface explains why they were cut. A biography is not an archive."
         },
         {
           "speaker": "A",
-          "hanzi": "选择不等于沉默。你自称中立，可这三年正是他掌权时。",
-          "pinyin": "xuǎn zé bù děng yú chén mò。 nǐ zì chēng zhōng lì， kě zhè sān nián zhèng shì tā zhǎng quán shí。",
-          "en": "Choosing isn't the same as silence. You call yourself neutral, yet those are the years he held power."
+          "hanzi": "选择不等于沉默。你自称中立，那正是他掌权时。",
+          "pinyin": "xuǎn zé bù děng yú chén mò 。 nǐ zì chēng zhōng lì ， nà zhèng shì tā zhǎng quán shí 。",
+          "en": "Selection is not silence. You call yourself neutral, and those were his years in power."
         },
         {
           "speaker": "B",
-          "hanzi": "我写的是他的思想，不是权力。要追问权力，可以另写一本。",
-          "pinyin": "wǒ xiě de shì tā de sī xiǎng， bú shì quán lì。 yào zhuī wèn quán lì， kě yǐ lìng xiě yì běn。",
-          "en": "I wrote about his thought, not his power. If you want to interrogate power, write another book."
+          "hanzi": "我写的是他的思想。要追问权力，可以另写一本。",
+          "pinyin": "wǒ xiě de shì tā de sī xiǎng 。 yào zhuī wèn quán lì ， kě yǐ lìng xiě yì běn 。",
+          "en": "I wrote about his thought. If you want to press on power, write another book."
         }
       ],
       "targetWords": [
@@ -1933,39 +1933,39 @@
       "turns": [
         {
           "speaker": "A",
-          "hanzi": "租金上限一公布，房东就会收回房子，你们算过吗？",
-          "pinyin": "zū jīn shàng xiàn yì gōng bù， fáng dōng jiù huì shōu huí fáng zi， nǐ men suàn guo ma？",
-          "en": "Once the rent cap is announced, landlords will take their flats off the market. Have you modelled that?"
+          "hanzi": "租金上限一公布，房东就会收回房子。",
+          "pinyin": "zū jīn shàng xiàn yì gōng bù ， fáng dōng jiù huì shōu huí fáng zi 。",
+          "en": "Once the rent cap is announced, landlords will take their flats off the market."
         },
         {
           "speaker": "B",
-          "hanzi": "算过。所以上限只针对新签的租赁合同，老合同不动。",
-          "pinyin": "suàn guo。 suǒ yǐ shàng xiàn zhǐ zhēn duì xīn qiān de zū lìn hé tong， lǎo hé tong bú dòng。",
-          "en": "We have. That's why the cap applies only to new leases; existing contracts are untouched."
+          "hanzi": "算过。所以上限只针对新签的租赁合同。",
+          "pinyin": "suàn guò 。 suǒ yǐ shàng xiàn zhī zhēn duì xīn qiān de zū lìn hé tong 。",
+          "en": "We calculated that. So the cap applies only to new leases."
         },
         {
           "speaker": "A",
-          "hanzi": "新合同也够呛。供应会缩，最后租不到房的是刚毕业的人。",
-          "pinyin": "xīn hé tong yě gòu qiàng。 gōng yìng huì suō， zuì hòu zū bu dào fáng de shì gāng bì yè de rén。",
-          "en": "New leases are risky too. Supply shrinks, and the ones who can't find a flat are recent graduates."
+          "hanzi": "新合同也够呛。供应会缩，苦的是刚毕业的人。",
+          "pinyin": "xīn hé tong yě gòu qiàng 。 gōng yìng huì suō ， kǔ de shì gāng bì yè de rén 。",
+          "en": "New leases suffer too. Supply shrinks, and new graduates bear the cost."
         },
         {
           "speaker": "B",
-          "hanzi": "所以要同时放地。今年住宅用地供应增加两成，总量已定。",
-          "pinyin": "suǒ yǐ yào tóng shí fàng dì。 jīn nián zhù zhái yòng dì gōng yìng zēng jiā liǎng chéng， zǒng liàng yǐ dìng。",
-          "en": "That's why we release land at the same time. Residential land supply is up twenty percent this year; the total is set."
+          "hanzi": "所以要同时放地。住宅用地供应增加两成。",
+          "pinyin": "suǒ yǐ yào tóng shí fàng dì 。 zhù zhái yòng dì gōng yìng zēng jiā liǎng chéng 。",
+          "en": "So land must be released at the same time: residential land supply up twenty percent."
         },
         {
           "speaker": "A",
           "hanzi": "放地要三年才见效。这三年的阻力，谁来承担？",
           "pinyin": "fàng dì yào sān nián cái jiàn xiào。 zhè sān nián de zǔ lì， shuí lái chéng dān？",
-          "en": "Releasing land takes three years to bite. Who absorbs the pressure in the meantime?"
+          "en": "Land release takes three years to work. Who bears the resistance in the meantime?"
         },
         {
           "speaker": "B",
-          "hanzi": "中央可以酌情补贴，但总额有限。建议分区试点，不搞一刀切。",
-          "pinyin": "zhōng yāng kě yǐ zhuó qíng bǔ tiē， dàn zǒng é yǒu xiàn。 jiàn yì fēn qū shì diǎn， bù gǎo yì dāo qiē。",
-          "en": "The centre can subsidise at its discretion, but the total is limited. My proposal is pilot districts, not one blanket rule."
+          "hanzi": "中央可以酌情补贴，但总额有限。建议分区试点。",
+          "pinyin": "zhōng yāng kě yǐ zhuó qíng bǔ tiē ， dàn zǒng é yǒu xiàn 。 jiàn yì fēn qū shì diǎn 。",
+          "en": "The centre can subsidise as it sees fit, but the total is limited. Try pilot districts."
         }
       ],
       "targetWords": [
