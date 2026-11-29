@@ -127,7 +127,7 @@ export default async function DashboardPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-surface via-brand/20 to-brand/20">
+    <div className="min-h-screen bg-background">
       <MainNav />
       <div className="container mx-auto px-4 pt-6">
         <TodayPanel dueCount={dueCount} completedUnitIds={completedUnitIds} />

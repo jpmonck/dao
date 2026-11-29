@@ -36,7 +36,7 @@ export function RadicalCard({ radical, onSelect, userLevel = 1 }: RadicalCardPro
       className={`
  relative p-4 rounded-panel border cursor-pointer transition-colors
  ${isUnlocked
- ? 'bg-surface border-brand/30 shadow-panel hover:shadow-panel'
+ ? 'bg-surface border-brand/30 shadow-panel hover:border-brand'
  : 'bg-surface border-border opacity-60 cursor-not-allowed'
  }`}
       onClick={handleClick}

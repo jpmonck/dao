@@ -77,7 +77,7 @@ export function DashboardContent({
 
         {/* Progress Rings */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-          <Card className="border-0 shadow-panel">
+          <Card className="shadow-panel">
             <CardContent className="pt-6">
               <ProgressRing
                 progress={overallProgress.progressPercent}
@@ -92,7 +92,7 @@ export function DashboardContent({
             </CardContent>
           </Card>
 
-          <Card className="border-0 shadow-panel">
+          <Card className="shadow-panel">
             <CardContent className="pt-6">
               <ProgressRing
                 progress={levelProgress.progressPercentage}
@@ -107,7 +107,7 @@ export function DashboardContent({
             </CardContent>
           </Card>
 
-          <Card className="border-0 shadow-panel">
+          <Card className="shadow-panel">
             <CardContent className="pt-6">
               <ProgressRing
                 progress={(profile?.total_lessons_completed || 0) * 10}
@@ -122,7 +122,7 @@ export function DashboardContent({
             </CardContent>
           </Card>
 
-          <Card className="border-0 shadow-panel">
+          <Card className="shadow-panel">
             <CardContent className="pt-6">
               <ProgressRing
                 progress={Math.min((profile?.streak_days || 0) * 10, 100)}
@@ -140,7 +140,7 @@ export function DashboardContent({
       </div>
 
       {/* Learning Path Visualization */}
-      <Card className="mb-8 border-0 shadow-panel">
+      <Card className="mb-8 shadow-panel">
         <CardHeader>
           <CardTitle className="text-2xl font-bold">
             {language === 'zh-pinyin' ? (
@@ -167,7 +167,7 @@ export function DashboardContent({
 
       {/* Quick Stats */}
       <div className="mb-8 grid gap-4 md:grid-cols-4">
-        <Card className="border-0 shadow-panel hover:shadow-panel transition-shadow-panel">
+        <Card className="shadow-panel transition-colors hover:border-text-muted">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">
               {language === 'zh-pinyin' ? (
@@ -185,7 +185,7 @@ export function DashboardContent({
           </CardContent>
         </Card>
 
-        <Card className="border-0 shadow-panel hover:shadow-panel transition-shadow-panel">
+        <Card className="shadow-panel transition-colors hover:border-text-muted">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">
               {language === 'zh-pinyin' ? (
@@ -203,7 +203,7 @@ export function DashboardContent({
           </CardContent>
         </Card>
 
-        <Card className="border-0 shadow-panel hover:shadow-panel transition-shadow-panel">
+        <Card className="shadow-panel transition-colors hover:border-text-muted">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">
               {language === 'zh-pinyin' ? (
@@ -221,7 +221,7 @@ export function DashboardContent({
           </CardContent>
         </Card>
 
-        <Card className="border-0 shadow-panel hover:shadow-panel transition-shadow-panel">
+        <Card className="shadow-panel transition-colors hover:border-text-muted">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">
               {language === 'zh-pinyin' ? (
@@ -240,7 +240,7 @@ export function DashboardContent({
 
       {/* Available Lessons */}
       <div className="mb-8">
-        <h2 className="mb-4 text-2xl font-bold text-text">
+        <h2 className="mb-4 text-h2 font-bold text-text">
           {language === 'zh-pinyin' ? (
             <TextWithPinyinUnderneath>{t('dashboard.availableLessons')}</TextWithPinyinUnderneath>
           ) : (
@@ -251,7 +251,7 @@ export function DashboardContent({
           {lessons?.map((lesson) => {
             const isCompleted = progressMap.get(lesson.id) || false;
             return (
-              <Card key={lesson.id} className="hover:shadow-panel transition-shadow-panel">
+              <Card key={lesson.id} className="transition-colors hover:border-text-muted">
                 <CardHeader>
                   <div className="mb-2 flex items-center justify-between">
                     <span className="text-xs font-medium uppercase text-text-muted">

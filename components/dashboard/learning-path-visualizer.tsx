@@ -99,7 +99,7 @@ export function LearningPathVisualizer({
                     ? "border-success/30 bg-success/10"
                     : isLocked
                     ? "border-border bg-background opacity-50"
-                    : "border-border bg-surface hover:border-border hover:shadow-panel cursor-pointer"
+                    : "border-border bg-surface hover:border-text-muted cursor-pointer"
                 )}
                 onClick={() => !isLocked && onLevelClick?.(level)}
               >
