@@ -18,6 +18,9 @@
  *
  * The point is to make the sequencing defect visible as a number before
  * changing the order, then to re-run the same measurement after.
+ *
+ * This script is the diagnostic; the enforced version of the measurement is
+ * `lib/content/band1-readability.test.ts`, which runs under `pnpm test`.
  */
 
 import fs from "node:fs";
