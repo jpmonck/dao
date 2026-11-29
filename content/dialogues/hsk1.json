@@ -418,175 +418,203 @@
     },
     {
       "unitId": "hsk1-u009",
-      "title": "Taxi or bus",
-      "setting": "Two friends work out how to get to school.",
+      "title": "Taxi or train",
+      "setting": "Two colleagues work out how each of them gets to work, and one plans a trip home.",
       "turns": [
         {
           "speaker": "A",
-          "hanzi": "你坐车去学校吗？",
-          "pinyin": "nǐ zuò chē qù xué xiào ma？",
-          "en": "Are you taking the bus to school?"
+          "hanzi": "你住哪儿？",
+          "pinyin": "nǐ zhù nǎ ér？",
+          "en": "Where do you live?"
         },
         {
           "speaker": "B",
-          "hanzi": "不，我坐出租车。",
-          "pinyin": "bù，wǒ zuò chū zū chē。",
-          "en": "No, I'm taking a taxi."
+          "hanzi": "我住学校外边，每天坐车上班。",
+          "pinyin": "wǒ zhù xué xiào wài bian，měi tiān zuò chē shàng bān。",
+          "en": "I live just outside the school and take the bus to work every day."
         },
         {
           "speaker": "A",
-          "hanzi": "出租车贵吗？",
-          "pinyin": "chū zū chē guì ma？",
-          "en": "Is a taxi expensive?"
+          "hanzi": "坐什么车？出租车吗？",
+          "pinyin": "zuò shén me chē？chū zū chē ma？",
+          "en": "What do you take — a taxi?"
         },
         {
           "speaker": "B",
-          "hanzi": "不贵，十块。",
-          "pinyin": "bú guì，shí kuài。",
-          "en": "Not expensive — ten yuan."
+          "hanzi": "不坐出租车。我坐火车，七点十分到。",
+          "pinyin": "bù zuò chū zū chē。wǒ zuò huǒ chē，qī diǎn shí fēn dào。",
+          "en": "Not a taxi. I take the train and get there at ten past seven."
         },
         {
           "speaker": "A",
-          "hanzi": "谢谢！再见！",
-          "pinyin": "xiè xie！zài jiàn！",
-          "en": "Thanks! See you!"
+          "hanzi": "你开车去上学吗？",
+          "pinyin": "nǐ kāi chē qù shàng xué ma？",
+          "en": "Do you drive to school?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "不开车。下午五点下班，我坐飞机回中国。",
+          "pinyin": "bù kāi chē。xià wǔ wǔ diǎn xià bān，wǒ zuò fēi jī huí zhōng guó。",
+          "en": "No. I finish at five, and then I fly home to China."
         }
       ],
       "targetWords": [
         "坐",
         "出租车",
-        "去"
+        "去",
+        "火车"
       ],
-      "notes": "坐 + vehicle + 去 + place is a three-slot pattern; the dialogue keeps both ends so the middle is not abstract."
+      "notes": "坐 + vehicle + 去 + place is a three-slot pattern, and 到 closes the trip: 坐火车，七点十分到. 上班/下班 are the same frame with the direction reversed."
     },
     {
       "unitId": "hsk1-u010",
       "title": "In class",
-      "setting": "A teacher checks that the class is reading and writing characters.",
+      "setting": "A teacher walks the class through one page of a Chinese textbook.",
       "turns": [
         {
           "speaker": "A",
-          "hanzi": "现在上课吗？",
-          "pinyin": "xiàn zài shàng kè ma？",
-          "en": "Is class starting now?"
+          "hanzi": "现在上课，请读书。",
+          "pinyin": "xiàn zài shàng kè，qǐng dú shū。",
+          "en": "Class is starting — open your books and read, please."
         },
         {
           "speaker": "B",
-          "hanzi": "是，现在上课。",
-          "pinyin": "shì，xiàn zài shàng kè。",
-          "en": "Yes, class is starting now."
+          "hanzi": "好。我读中文书，写汉字。",
+          "pinyin": "hǎo。wǒ dú zhōng wén shū，xiě hàn zì。",
+          "en": "OK. I'll read the Chinese book and write the characters."
         },
         {
           "speaker": "A",
-          "hanzi": "你读汉语吗？",
-          "pinyin": "nǐ dú hàn yǔ ma？",
-          "en": "Do you read Chinese?"
+          "hanzi": "你听汉语，说汉语。",
+          "pinyin": "nǐ tīng hàn yǔ，shuō hàn yǔ。",
+          "en": "You listen to Chinese and you speak Chinese."
         },
         {
           "speaker": "B",
-          "hanzi": "我读汉语，写汉字。",
-          "pinyin": "wǒ dú hàn yǔ，xiě hàn zì。",
-          "en": "I read Chinese and write characters."
+          "hanzi": "老师，我不写这个字。",
+          "pinyin": "lǎo shī，wǒ bù xiě zhè ge zì。",
+          "en": "Teacher, I'm not writing this character."
         },
         {
           "speaker": "A",
-          "hanzi": "很好！下课再见！",
-          "pinyin": "hěn hǎo！xià kè zài jiàn！",
-          "en": "Very good — see you after class!"
+          "hanzi": "好，你看书，不说话。",
+          "pinyin": "hǎo，nǐ kàn shū，bù shuō huà。",
+          "en": "Fine — look at your book and don't talk."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "好，下课再见。",
+          "pinyin": "hǎo，xià kè zài jiàn。",
+          "en": "Alright — see you at the end of class."
         }
       ],
       "targetWords": [
         "上课",
         "汉字",
-        "读"
+        "读",
+        "说话"
       ],
-      "notes": "上课/下课 are a pair, and 读/写 are the two things a class actually asks for."
+      "notes": "上课 and 下课 are the two ends of the lesson, while 读/写/听/说 are the four things the class actually asks for. 看书 is silent reading, which is why 不说话 sits right next to it."
     },
     {
       "unitId": "hsk1-u011",
       "title": "What do you like?",
-      "setting": "Two friends talk about food and tea.",
+      "setting": "Two friends come out of a film and compare it with dinner.",
       "turns": [
         {
           "speaker": "A",
-          "hanzi": "你喜欢吃什么？",
-          "pinyin": "nǐ xǐ huan chī shén me？",
-          "en": "What do you like to eat?"
+          "hanzi": "你看这个电影了吗？",
+          "pinyin": "nǐ kàn zhè ge diàn yǐng le ma？",
+          "en": "Have you seen this film?"
         },
         {
           "speaker": "B",
-          "hanzi": "我喜欢吃饺子，很好吃。",
-          "pinyin": "wǒ xǐ huan chī jiǎo zi，hěn hǎo chī。",
-          "en": "I like dumplings — they're delicious."
+          "hanzi": "看了。非常好看，我太喜欢了。",
+          "pinyin": "kàn le。fēi cháng hǎo kàn，wǒ tài xǐ huan le。",
+          "en": "I have. It's really good — I love it."
         },
         {
           "speaker": "A",
-          "hanzi": "你觉得茶怎么样？",
-          "pinyin": "nǐ jué de chá zěn me yàng？",
-          "en": "What do you think of tea?"
+          "hanzi": "那个歌呢？好听吗？",
+          "pinyin": "nà ge gē ne？hǎo tīng ma？",
+          "en": "And the song? Does it sound good?"
         },
         {
           "speaker": "B",
-          "hanzi": "很好！我很喜欢喝茶。",
-          "pinyin": "hěn hǎo！wǒ hěn xǐ huan hē chá。",
-          "en": "It's good! I really like drinking tea."
+          "hanzi": "真好听！那个女的非常漂亮。",
+          "pinyin": "zhēn hǎo tīng！nà ge nǚ de fēi cháng piào liang。",
+          "en": "It's lovely. And the woman in it is very pretty too."
         },
         {
           "speaker": "A",
-          "hanzi": "好，喝茶！",
-          "pinyin": "hǎo，hē chá！",
-          "en": "Alright — tea it is!"
+          "hanzi": "你觉得那个饭店怎么样？",
+          "pinyin": "nǐ jué de nà ge fàn diàn zěn me yàng？",
+          "en": "What did you think of that restaurant?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "有点儿贵。饺子太好吃了，我爱吃。",
+          "pinyin": "yǒu diǎn er guì。jiǎo zi tài hǎo chī le，wǒ ài chī。",
+          "en": "A bit pricey. But the dumplings were so good — I love them."
         }
       ],
       "targetWords": [
         "喜欢",
         "觉得",
-        "好吃"
+        "好吃",
+        "好听"
       ],
-      "notes": "觉得 + 怎么样 is the first opinion frame; 好吃 shows an adjective built from two words already known."
+      "notes": "The opinion runs on one frame — 觉得 … 怎么样 asks, 太…了 / 非常 / 真 / 有点儿 answer — and each adjective keeps its own subject: a film is 好看, a song 好听, food 好吃, none of them interchangeable."
     },
     {
       "unitId": "hsk1-u012",
-      "title": "Can you?",
-      "setting": "A student is asked what they can do in Chinese.",
+      "title": "On the phone",
+      "setting": "A student phones a teacher about a character they could not catch.",
       "turns": [
         {
           "speaker": "A",
-          "hanzi": "你会说汉语吗？",
-          "pinyin": "nǐ huì shuō hàn yǔ ma？",
-          "en": "Can you speak Chinese?"
+          "hanzi": "喂，你好。我想找老师。",
+          "pinyin": "wèi，nǐ hǎo。wǒ xiǎng zhǎo lǎo shī。",
+          "en": "Hello? I'd like to speak to the teacher."
         },
         {
           "speaker": "B",
-          "hanzi": "我会说。",
-          "pinyin": "wǒ huì shuō。",
-          "en": "I can speak it."
+          "hanzi": "我是。你认识我吗？",
+          "pinyin": "wǒ shì。nǐ rèn shi wǒ ma？",
+          "en": "Speaking. Do you know who I am?"
         },
         {
           "speaker": "A",
-          "hanzi": "你能写汉字吗？",
-          "pinyin": "nǐ néng xiě hàn zì ma？",
-          "en": "Can you write characters?"
+          "hanzi": "不认识。我会说一点儿汉语，可以问一个问题吗？",
+          "pinyin": "bú rèn shi。wǒ huì shuō yì diǎn er hàn yǔ，kě yǐ wèn yí ge wèn tí ma？",
+          "en": "No. I can speak a little Chinese — may I ask a question?"
         },
         {
           "speaker": "B",
-          "hanzi": "不能，我可以读。",
-          "pinyin": "bù néng，wǒ kě yǐ dú。",
-          "en": "I can't, but I can read them."
+          "hanzi": "可以。你问吧。",
+          "pinyin": "kě yǐ。nǐ wèn ba。",
+          "en": "Go ahead, ask."
         },
         {
           "speaker": "A",
-          "hanzi": "很好！",
-          "pinyin": "hěn hǎo！",
-          "en": "Very good!"
+          "hanzi": "你能再说一下吗？我没听见，不知道怎么说。",
+          "pinyin": "nǐ néng zài shuō yí xià ma？wǒ méi tīng jiàn，bù zhī dào zěn me shuō。",
+          "en": "Could you say that again? I didn't hear it, and I don't know how to say it."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "好。你听，我再说一下。",
+          "pinyin": "hǎo。nǐ tīng，wǒ zài shuō yí xià。",
+          "en": "Sure. Listen — I'll say it once more."
         }
       ],
       "targetWords": [
         "会",
         "可以",
-        "能"
+        "能",
+        "听见"
       ],
-      "notes": "会 (learned ability) against 能 (circumstance) against 可以 (permission) — all three in one exchange, each in its own slot."
+      "notes": "会 is ability you learned, 能 is whether the situation allows it, 可以 is asking permission — and 一下 softens every request, so 再说一下 and 问一个问题 both land as polite rather than blunt."
     },
     {
       "unitId": "hsk1-u013",
