@@ -45,7 +45,7 @@ export function DashboardContent({
       <div className="mb-8">
         <div className="flex items-center justify-between mb-6">
           <div>
-            <h1 className="text-4xl font-bold text-text mb-2">
+            <h1 className="font-display text-display text-text mb-2">
               {language === 'zh-pinyin' ? (
                 <TextWithPinyinUnderneath>
                   {t('dashboard.welcome')}，{profile?.display_name || t('dashboard.learner')}！

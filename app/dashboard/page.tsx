@@ -6,6 +6,7 @@ import { getCurriculumStage, type ProficiencyLevel } from "@/lib/curriculum/stru
 import { MainNav } from "@/components/layout/main-nav";
 import { DashboardContent } from "@/components/dashboard/DashboardContent";
 import { TodayPanel } from "@/components/dashboard/TodayPanel";
+import { displaySerif } from "@/lib/fonts/display";
 
 export default async function DashboardPage() {
   // With no account system installed there is no login to complete, so send a
@@ -127,7 +128,7 @@ export default async function DashboardPage() {
   }
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className={`min-h-screen bg-background ${displaySerif.variable}`}>
       <MainNav />
       <div className="container mx-auto px-4 pt-6">
         <TodayPanel dueCount={dueCount} completedUnitIds={completedUnitIds} />

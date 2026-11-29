@@ -4,6 +4,7 @@ import Link from "next/link";
 import { MainNav } from "@/components/layout/main-nav";
 import type { HskBand } from "@/content/schema";
 import { buildSpeakingPlan } from "@/lib/speaking/plan";
+import { displaySerif } from "@/lib/fonts/display";
 import { SpeakingLoop } from "./SpeakingLoop";
 
 export const metadata: Metadata = {
@@ -47,7 +48,7 @@ export default async function SpeakingLoopPage({
   const modelConfigured = Boolean(process.env.DEEPSEEK_API_KEY);
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className={`min-h-screen bg-background ${displaySerif.variable}`}>
       <MainNav />
       <main className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
         <nav aria-label="Breadcrumb">
@@ -68,7 +69,7 @@ export default async function SpeakingLoopPage({
           <p className="text-xs font-semibold uppercase tracking-wide text-primary">
             Speaking · conversation
           </p>
-          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Speak back</h1>
+          <h1 className="font-display text-display">Speak back</h1>
           <p className="text-base leading-relaxed text-muted-foreground">
             Four exchanges from scenes you have already met. The app says its line, you answer
             without the answer printed, and what the app says next depends on whether you were
