@@ -245,6 +245,26 @@ export function getReviewGrammar(unit: Unit, limit = 8): GrammarPoint[] {
   return pool.slice(-limit).reverse();
 }
 
+/**
+ * Every word taught before `unit`, in syllabus order.
+ *
+ * Used by the lesson builder for two things it cannot guess: whether an
+ * English prompt collides with a word from an earlier unit, and whether a
+ * review sentence claims vocabulary the learner has not met.
+ */
+export function getWordsTaughtBefore(unit: Unit): Word[] {
+  const { units } = load();
+  const out: Word[] = [];
+  for (const candidate of units) {
+    const earlier =
+      candidate.band < unit.band ||
+      (candidate.band === unit.band && candidate.index < unit.index);
+    if (!earlier) continue;
+    out.push(...getWordsForUnit(candidate.id));
+  }
+  return out;
+}
+
 export interface BuiltLesson {
   script: LessonScript;
   audioKeys: string[];
@@ -263,6 +283,7 @@ export function getLessonScript(unitId: string): BuiltLesson | null {
     characters: load().characters,
     reviewWords: getReviewWords(unit),
     reviewGrammar: getReviewGrammar(unit),
+    earlierWords: getWordsTaughtBefore(unit),
     dialogue: getDialogue(unitId),
   });
   const audioKeys = scriptAudioKeys(script);

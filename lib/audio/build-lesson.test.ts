@@ -1,8 +1,21 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { isSpeakableExample, promptGlosses, toneAskingWords } from "@/lib/audio/build-lesson";
-import { getReviewGrammar, getReviewWords, getUnit, getUnits, getWord } from "@/lib/content/load";
+import {
+  isSpeakableExample,
+  promptGlosses,
+  toneAskingWords,
+  usesOnlyMetVocabulary,
+} from "@/lib/audio/build-lesson";
+import {
+  getLessonScript,
+  getReviewGrammar,
+  getReviewWords,
+  getUnit,
+  getUnits,
+  getWord,
+  getWordsTaughtBefore,
+} from "@/lib/content/load";
 
 /**
  * The lesson's opening review says "You have heard this before." That sentence
@@ -93,6 +106,87 @@ describe("lesson review", () => {
       return null;
     });
     assert.ok(new Set(opening.filter(Boolean)).size >= 2, `openings: ${opening.join(" / ")}`);
+  });
+});
+
+describe("lesson sentences", () => {
+  const wordsOf = (unitId: string) => {
+    const unit = getUnit(unitId);
+    assert.ok(unit);
+    return unit.wordIds
+      .map((id) => getWord(id))
+      .filter((word): word is NonNullable<typeof word> => Boolean(word));
+  };
+
+  // Band 1 is where a beginner actually starts, and every unit's lesson script
+  // costs real time to assemble, so the guard runs over the first band rather
+  // than all 175 units.
+  const bandOne = getUnits(1).map((unit) => {
+    const lesson = getLessonScript(unit.id);
+    return { unit, lesson, met: [...getWordsTaughtBefore(unit), ...wordsOf(unit.id)] };
+  });
+
+  it("shadows only lines the learner's vocabulary can read", () => {
+    // The syllabus files examples under a grammar point, not a unit, so a
+    // unit-1 page used to shadow 你是哪国人？ and 他会开车吗？ — words from units
+    // 9 and 12. Shadowing noise teaches nothing and wastes the block.
+    for (const { unit, lesson, met } of bandOne) {
+      assert.ok(lesson, `${unit.id} has a lesson`);
+      if (!lesson) continue;
+      const shadows = lesson.script.segments.filter(
+        (segment) => segment.section === "exchange" && segment.kind === "model" && segment.prompt === "Shadow.",
+      );
+      for (const segment of shadows) {
+        const text = segment.speak?.text ?? "";
+        assert.ok(
+          usesOnlyMetVocabulary(text, met),
+          `${unit.id} shadows "${text}" before its words are taught`,
+        );
+        assert.ok(isSpeakableExample(text), `${unit.id} shadows a table: "${text}"`);
+      }
+    }
+  });
+
+  it("never calls a sentence heard before when it teaches new words", () => {
+    for (const { unit, lesson } of bandOne) {
+      assert.ok(lesson, `${unit.id} has a lesson`);
+      if (!lesson) continue;
+      const earlier = getWordsTaughtBefore(unit);
+      for (const segment of lesson.script.segments) {
+        if (segment.section !== "warmup" || segment.prompt !== "You have heard this before. Say it with me.") {
+          continue;
+        }
+        const text = segment.speak?.text ?? "";
+        assert.ok(
+          usesOnlyMetVocabulary(text, earlier),
+          `${unit.id} reviews "${text}", which uses a word from this unit or later`,
+        );
+      }
+    }
+  });
+
+  it("does not build a table into a sentence", () => {
+    for (const { unit, lesson } of bandOne) {
+      assert.ok(lesson, `${unit.id} has a lesson`);
+      if (!lesson) continue;
+      for (const segment of lesson.script.segments) {
+        if (segment.section !== "mouth" || segment.kind !== "model") continue;
+        const text = segment.speak?.text ?? "";
+        assert.ok(!/[（）()、]/.test(text), `${unit.id} builds a table backwards: "${text}"`);
+      }
+    }
+  });
+
+  it("disambiguates a prompt against words taught earlier", () => {
+    // 你 (unit 1) and 你们 (unit 2) both clean to "you". A unit-2 learner who
+    // answers 你 to "Say: you" was right, but the drill marked them wrong.
+    const unit = getUnit("hsk1-u002");
+    assert.ok(unit);
+    const words = wordsOf(unit.id);
+    const prompts = promptGlosses([...words, ...getWordsTaughtBefore(unit)]);
+    const plural = words.find((word) => word.hanzi === "你们");
+    assert.ok(plural);
+    assert.match(prompts.get(plural.id) ?? "", /plural/i);
   });
 });
 

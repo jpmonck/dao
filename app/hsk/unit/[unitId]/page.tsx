@@ -6,6 +6,7 @@ import { DialogueReader } from "@/components/hsk/DialogueReader";
 import { UnitCompleteButton } from "@/components/hsk/UnitCompleteButton";
 import { WordChip } from "@/components/hsk/WordChip";
 import { BAND_LABELS, type HskBand } from "@/content/schema";
+import { usesOnlyMetVocabulary } from "@/lib/audio/build-lesson";
 import { grammarTitle } from "@/lib/grammar/display";
 import {
   getDialogue,
@@ -13,6 +14,7 @@ import {
   getLessonScript,
   getUnit,
   getWordsForUnit,
+  getWordsTaughtBefore,
 } from "@/lib/content/load";
 
 export const dynamic = "force-static";
@@ -40,6 +42,13 @@ export default async function HskUnitPage({
   const dialogue = getDialogue(unitId);
   const words = getWordsForUnit(unitId);
   const grammar = getGrammarForUnit(unitId);
+  /**
+   * Everything the learner can read by now. Grammar examples are filed under
+   * the point, not the unit, so the official example for a unit-1 point can be
+   * 我哥哥是大学生。 — words from units 5 and 18. Prefer an example this learner
+   * can actually read, and say so when none exists.
+   */
+  const metWords = [...getWordsTaughtBefore(unit), ...words];
   const bandLabel = BAND_LABELS[unit.band as HskBand];
   const unitTones = Array.from(
     new Set(
@@ -188,7 +197,11 @@ export default async function HskUnitPage({
           {grammar.length > 0 ? (
             <ul className="mt-4 space-y-3">
               {grammar.map((point) => {
-                const example = point.examples[0] ?? null;
+                const readable = point.examples.find(
+                  (candidate) => candidate.zh && usesOnlyMetVocabulary(candidate.zh, metWords),
+                );
+                const example = readable ?? point.examples[0] ?? null;
+                const exampleAhead = Boolean(example && !readable);
                 const name = grammarTitle(point.title);
                 const english = point.titleEnglish ?? null;
                 return (
@@ -232,18 +245,25 @@ export default async function HskUnitPage({
                     </p>
 
                     {example ? (
-                      <p className="mt-1.5 text-sm leading-relaxed">
-                        <span className="font-medium text-muted-foreground">
-                          Example:{" "}
-                        </span>
-                        <span lang="zh-CN">{example.zh}</span>
-                        {example.en ? (
-                          <span className="text-muted-foreground">
-                            {" "}
-                            ({example.en})
+                      <>
+                        <p className="mt-1.5 text-sm leading-relaxed">
+                          <span className="font-medium text-muted-foreground">
+                            Example:{" "}
                           </span>
+                          <span lang="zh-CN">{example.zh}</span>
+                          {example.en ? (
+                            <span className="text-muted-foreground">
+                              {" "}
+                              ({example.en})
+                            </span>
+                          ) : null}
+                        </p>
+                        {exampleAhead ? (
+                          <p className="mt-0.5 text-xs text-muted-foreground">
+                            This example uses words from later units.
+                          </p>
                         ) : null}
-                      </p>
+                      </>
                     ) : null}
 
                     <Link
@@ -271,8 +291,10 @@ export default async function HskUnitPage({
             Practice this unit
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            Drills stay inside {bandLabel} vocabulary, and the tone drill is
-            aimed at the tones that actually appear in these words.
+            Drills stay inside {bandLabel} vocabulary. The tone drill is aimed at
+            the tones that actually appear in these words; sentence building and
+            listening draw on the whole band, so they can include words from
+            units you have not reached yet — every prompt carries its English.
           </p>
           {unit.band === 1 && unit.index === 1 ? (
             <p className="mt-3 rounded-lg border border-primary/40 bg-primary/5 px-3 py-2 text-sm leading-relaxed">

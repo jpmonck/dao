@@ -40,6 +40,15 @@ export interface LessonSources {
   reviewGrammar?: GrammarPoint[];
   /** Words from earlier units of the same band, used for cross-day review. */
   reviewWords?: Word[];
+  /**
+   * Every word taught before this unit, in syllabus order.
+   *
+   * Two jobs. It keeps an English prompt unambiguous when a word taught
+   * earlier cleans to the same gloss (你 "you" against 你们 "you"), and it is
+   * the vocabulary a review sentence may use: "you have heard this before" is
+   * false if the line contains a word from a later unit.
+   */
+  earlierWords?: Word[];
   /** Authored mini-dialogue for this unit, when one exists. */
   dialogue?: DialogueInput | null;
 }
@@ -178,6 +187,33 @@ function cleanGloss(gloss: string): string {
   return gloss.replace(/^to\s+/i, "").replace(/\s*\(.*?\)\s*$/, "").trim();
 }
 
+const HAN = /[\u3400-\u9fff]/;
+
+/**
+ * True when every Han character in `zh` appears in a word the learner has met.
+ *
+ * The syllabus files grammar examples under a grammar point, not under a
+ * vocabulary level, so a unit-1 point ships 你是哪国人？ and 他会开车吗？ — lines
+ * whose words are taught in units 12 and 9. Shadowing or "building" one of
+ * those on day one is noise, and review copy that calls it something heard
+ * before is a false claim. Character coverage is the honest, cheap test: a
+ * word-level segmentation would reject nothing character coverage accepts
+ * except compounds whose characters were each met elsewhere, and those are
+ * readable enough to shadow.
+ */
+export function usesOnlyMetVocabulary(zh: string, words: Word[]): boolean {
+  const met = new Set<string>();
+  for (const word of words) {
+    for (const char of Array.from(word.hanzi)) {
+      if (HAN.test(char)) met.add(char);
+    }
+  }
+  for (const char of Array.from(zh)) {
+    if (HAN.test(char) && !met.has(char)) return false;
+  }
+  return true;
+}
+
 /**
  * English prompts for a set of words, unambiguous within that set.
  *
@@ -251,6 +287,9 @@ const TEACH_BUDGET: Record<HskBand, number> = {
 export function buildLessonScript(sources: LessonSources): LessonScript {
   const { unit, words, grammar } = sources;
   const band = unit.band as HskBand;
+  const earlierWords = sources.earlierWords ?? [];
+  /** Everything the learner could already have met by the end of this unit. */
+  const metWords = [...earlierWords, ...words];
   const targets: LessonTarget[] = words.map((w) => ({
     wordId: w.id,
     hanzi: w.hanzi,
@@ -259,7 +298,7 @@ export function buildLessonScript(sources: LessonSources): LessonScript {
     tone: primaryTone(w.pinyin),
   }));
 
-  const prompts = promptGlosses([...words, ...(sources.reviewWords ?? [])]);
+  const prompts = promptGlosses([...words, ...earlierWords]);
 
   const t = new Timeline(unit.id);
 
@@ -286,8 +325,9 @@ export function buildLessonScript(sources: LessonSources): LessonScript {
     durationMs: 9000,
   });
 
-  // Review: one sentence from an earlier band, if available.
-  const reviewSentence = firstExample(sources.reviewGrammar);
+  // Review: one sentence from an earlier band, if available. It may only use
+  // words from earlier units — the tutor says "you have heard this before".
+  const reviewSentence = firstExample(sources.reviewGrammar, earlierWords);
   if (reviewSentence) {
     t.add({
       kind: "recall",
@@ -400,7 +440,7 @@ export function buildLessonScript(sources: LessonSources): LessonScript {
 
   // ---- Mouth: backward build-up ------------------------------------------
   t.begin("mouth");
-  const buildSentence = chooseSentence(grammar);
+  const buildSentence = chooseSentence(grammar, metWords);
   t.add({
     kind: "narrate",
     speak: {
@@ -582,7 +622,13 @@ export function buildLessonScript(sources: LessonSources): LessonScript {
   // is a separate skill from word recognition, so it gets its own block.
   const shadowSentences = grammar
     .flatMap((g) => g.examples)
-    .filter((e) => e.zh && Array.from(e.zh).length >= 4)
+    .filter(
+      (e) =>
+        e.zh &&
+        isSpeakableExample(e.zh) &&
+        Array.from(e.zh).length >= 4 &&
+        usesOnlyMetVocabulary(e.zh, metWords),
+    )
     .slice(0, 4);
 
   if (shadowSentences.length > 0) {
@@ -615,7 +661,7 @@ export function buildLessonScript(sources: LessonSources): LessonScript {
     }
   }
 
-  const exchange = buildExchange(words, grammar, sources.dialogue);
+  const exchange = buildExchange(words, grammar, sources.dialogue, metWords);
   t.add({
     kind: "narrate",
     speak: {
@@ -775,9 +821,18 @@ function pickTonePairs(words: Word[], count: number): Word[] {
   return pickEvenly(pairs.length > 0 ? pairs : words, Math.min(count, (pairs.length > 0 ? pairs : words).length));
 }
 
-function chooseSentence(grammar: GrammarPoint[]): { zh: string; en: string | null } | null {
+function chooseSentence(
+  grammar: GrammarPoint[],
+  metWords: Word[] = [],
+): { zh: string; en: string | null } | null {
   for (const point of grammar) {
-    const example = point.examples.find((e) => e.zh && Array.from(e.zh).length >= 4);
+    const example = point.examples.find(
+      (e) =>
+        e.zh &&
+        Array.from(e.zh).length >= 4 &&
+        isSpeakableExample(e.zh) &&
+        usesOnlyMetVocabulary(e.zh, metWords),
+    );
     if (example) return example;
   }
   return null;
@@ -805,10 +860,15 @@ export function isSpeakableExample(zh: string): boolean {
   return true;
 }
 
-function firstExample(grammar?: GrammarPoint[]): { zh: string; en: string | null } | null {
+function firstExample(
+  grammar: GrammarPoint[] | undefined,
+  metWords: Word[],
+): { zh: string; en: string | null } | null {
   if (!grammar) return null;
   for (const point of grammar) {
-    const example = point.examples.find((e) => e.zh && isSpeakableExample(e.zh));
+    const example = point.examples.find(
+      (e) => e.zh && isSpeakableExample(e.zh) && usesOnlyMetVocabulary(e.zh, metWords),
+    );
     if (example) return example;
   }
   return null;
@@ -837,7 +897,8 @@ interface ExchangeTurn {
 function buildExchange(
   words: Word[],
   grammar: GrammarPoint[],
-  dialogue?: DialogueInput | null,
+  dialogue: DialogueInput | null | undefined,
+  metWords: Word[],
 ): ExchangeTurn[] {
   if (dialogue && dialogue.turns.length > 0) {
     const turns: ExchangeTurn[] = [];
@@ -869,7 +930,14 @@ function buildExchange(
   const questions: { zh: string; en: string | null }[] = [];
   for (const point of grammar) {
     for (const example of point.examples) {
-      if (example.zh && example.zh.includes("？")) questions.push(example);
+      if (
+        example.zh &&
+        example.zh.includes("？") &&
+        isSpeakableExample(example.zh) &&
+        usesOnlyMetVocabulary(example.zh, metWords)
+      ) {
+        questions.push(example);
+      }
     }
   }
 
