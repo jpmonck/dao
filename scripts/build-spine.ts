@@ -36,6 +36,8 @@ import { BAND1_SYLLABUS } from "../lib/content/syllabus-band1";
 import { BAND2_SYLLABUS } from "../lib/content/syllabus-band2";
 import { BAND3_SYLLABUS } from "../lib/content/syllabus-band3";
 import { BAND4_SYLLABUS } from "../lib/content/syllabus-band4";
+import { BAND5_SYLLABUS } from "../lib/content/syllabus-band5";
+import { BAND6_SYLLABUS } from "../lib/content/syllabus-band6";
 import { BAND7_SYLLABUS } from "../lib/content/syllabus-band7";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -851,6 +853,18 @@ const band4Position = new Map<string, number>(
     return [syllabusWordKey(word.hanzi, word.sense), index] as const;
   }),
 );
+const band5Position = new Map<string, number>(
+  BAND5_SYLLABUS.flatMap((unit) => unit.words).map((entry, index) => {
+    const word = parseSyllabusWord(entry);
+    return [syllabusWordKey(word.hanzi, word.sense), index] as const;
+  }),
+);
+const band6Position = new Map<string, number>(
+  BAND6_SYLLABUS.flatMap((unit) => unit.words).map((entry, index) => {
+    const word = parseSyllabusWord(entry);
+    return [syllabusWordKey(word.hanzi, word.sense), index] as const;
+  }),
+);
 const band7Position = new Map<string, number>(
   BAND7_SYLLABUS.flatMap((unit) => unit.words).map((entry, index) => {
     const word = parseSyllabusWord(entry);
@@ -871,9 +885,13 @@ function teachingOrder(band: HskBand) {
           ? band3Position
           : band === 4
             ? band4Position
-            : band === 7
-              ? band7Position
-              : null;
+            : band === 5
+              ? band5Position
+              : band === 6
+                ? band6Position
+                : band === 7
+                  ? band7Position
+                  : null;
   return (left: Word, right: Word): number => {
     if (!positions) return 0;
     const a = positions.get(syllabusWordKey(left.hanzi, left.sense)) ?? Number.MAX_SAFE_INTEGER;
@@ -884,8 +902,11 @@ function teachingOrder(band: HskBand) {
   };
 }
 
-function authoredSlice(bandWords: Word[], entries: readonly string[]): Word[] {
-  const used = new Set<string>();
+function authoredSlice(
+  bandWords: Word[],
+  entries: readonly string[],
+  used: Set<string> = new Set<string>(),
+): Word[] {
   return entries
     .map((entry) => {
       const { hanzi, sense } = parseSyllabusWord(entry);
@@ -916,15 +937,23 @@ for (const band of HSK_BANDS) {
           ? BAND3_SYLLABUS
           : band === 4
             ? BAND4_SYLLABUS
-            : band === 7
-              ? BAND7_SYLLABUS
-              : null;
+            : band === 5
+              ? BAND5_SYLLABUS
+              : band === 6
+                ? BAND6_SYLLABUS
+                : band === 7
+                  ? BAND7_SYLLABUS
+                  : null;
   if (authored && authored.length !== count) {
     throw new Error(
       `band ${band}: the authored syllabus has ${authored.length} units but the word count needs ${count}`,
     );
   }
 
+  // One `used` set per band: a syllabus may legitimately list two rows that
+  // share a written form (调 diào and 调 tiáo), and each must place a different
+  // row rather than the first match being chosen twice.
+  const bandUsed = new Set<string>();
   for (let i = 0; i < count; i += 1) {
     const authoredUnit = authored?.[i] ?? null;
     /**
@@ -933,7 +962,7 @@ for (const band of HSK_BANDS) {
      * words end up in units whose sentences cannot use them.
      */
     const slice = authoredUnit
-      ? authoredSlice(bandWords, authoredUnit.words)
+      ? authoredSlice(bandWords, authoredUnit.words, bandUsed)
       : bandWords.slice(i * size, (i + 1) * size);
     const unitIndex = i + 1;
     const unitId = `hsk${band}-u${pad(unitIndex, 3)}`;
