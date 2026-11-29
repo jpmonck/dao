@@ -1,20 +1,23 @@
 /**
- * Measure Band 1's teaching order against the material it must carry.
+ * Measure a band's teaching order against the material it must carry.
  *
- *   npx tsx scripts/measure-band1.ts [--json <path>] [--md <path>]
+ *   npx tsx scripts/measure-band1.ts                 # Band 1
+ *   npx tsx scripts/measure-band1.ts --band 2        # Band 2
+ *   npx tsx scripts/measure-band1.ts --band 2 --json /tmp/band2/before.json --md /tmp/band2/before.md
  *
  * Read-only: it never writes into `content/`. Three questions per unit:
  *
  *   1. How many of the unit's own authored dialogue lines are readable with
- *      the vocabulary taught in units 1..N, segmented by the repo's own
- *      minimum-cost segmenter (`lib/reading/segment.ts`)? A line is readable
- *      only when every word and character token is already met; character
- *      coverage is reported beside it because that is the lesson builder's
- *      looser rule.
+ *      the vocabulary taught in units 1..N (plus earlier bands), segmented by
+ *      the repo's own minimum-cost segmenter (`lib/reading/segment.ts`)? A
+ *      line is readable only when every word and character token is already
+ *      met; character coverage is reported beside it because that is the
+ *      lesson builder's looser rule.
  *   2. How many own practice items does `content/practice/units.json` contain,
  *      and how many are borrowed review lines from earlier units?
- *   3. Which tokens block the lines — high-frequency words the dialogue needs
- *      before the syllabus teaches them — ranked by how many units they block.
+ *   3. Which tokens block the lines — words the dialogue needs before the
+ *      syllabus teaches them — ranked by how many units they block, with the
+ *      unit each token is taught in.
  *
  * The point is to make the sequencing defect visible as a number before
  * changing the order, then to re-run the same measurement after.
@@ -79,6 +82,18 @@ function readJson<T>(file: string): T {
   return JSON.parse(fs.readFileSync(file, "utf8")) as T;
 }
 
+const args = process.argv.slice(2);
+function argValue(flag: string): string | null {
+  const index = args.indexOf(flag);
+  return index >= 0 ? (args[index + 1] ?? null) : null;
+}
+
+const BAND = Number(argValue("--band") ?? "1");
+if (!Number.isInteger(BAND) || BAND < 1) {
+  console.error(`--band must be a positive integer, got ${argValue("--band")}`);
+  process.exit(2);
+}
+
 const words = readJson<Word[]>(path.join(GENERATED, "words.json"));
 const units = readJson<Unit[]>(path.join(GENERATED, "units.json"));
 const practice = readJson<{ units: PracticeUnit[] }>(
@@ -86,12 +101,12 @@ const practice = readJson<{ units: PracticeUnit[] }>(
 );
 const vocabOrder = readJson<VocabOrder>(path.join(GENERATED, "vocab-order.json"));
 const dialoguePack = readJson<{ band: number; dialogues: Dialogue[] }>(
-  path.join(ROOT, "content", "dialogues", "hsk1.json"),
+  path.join(ROOT, "content", "dialogues", `hsk${BAND}.json`),
 );
 
-const band1Words = words.filter((word) => word.band === 1);
-const band1Units = units
-  .filter((unit) => unit.band === 1)
+const bandWords = words.filter((word) => word.band === BAND);
+const bandUnits = units
+  .filter((unit) => unit.band === BAND)
   .sort((a, b) => a.index - b.index);
 const wordById = new Map(words.map((word) => [word.id, word] as const));
 const dialogueByUnit = new Map(dialoguePack.dialogues.map((d) => [d.unitId, d] as const));
@@ -99,12 +114,13 @@ const practiceByUnit = new Map(practice.units.map((u) => [u.unitId, u] as const)
 const rankByHanzi = new Map(vocabOrder.entries.map((e) => [e.hanzi, e] as const));
 
 /**
- * Segment with the full Band 1 lexicon, so a three-character word is one token
- * even before the learner has met it. Measuring with only the met words would
- * hide the blocker: 手机 would become 手 + 机 and look like two unknown
- * characters rather than one unknown word.
+ * Segment with the whole band's lexicon plus earlier bands, so a three-character
+ * word is one token even before the learner has met it, and a Band-1 word like
+ * 时候 is not split into 时 + 候 by a Band-2-only lexicon. Measuring with only
+ * the met words would hide the blocker: 手机 would become 手 + 机 and look like
+ * two unknown characters rather than one unknown word.
  */
-const lexicon: Lexicon = buildLexicon(band1Words);
+const lexicon: Lexicon = buildLexicon(words.filter((word) => word.band <= BAND));
 
 // ---------------------------------------------------------------------------
 // Met-vocabulary snapshots
@@ -117,8 +133,9 @@ interface Met {
 
 function metThrough(index: number): Met {
   const snapshot: Met = { words: new Set(), characters: new Set() };
-  for (const unit of band1Units) {
-    if (unit.index > index) continue;
+  for (const unit of units) {
+    if (unit.band > BAND) continue;
+    if (unit.band === BAND && unit.index > index) continue;
     for (const id of unit.wordIds) {
       const word = wordById.get(id);
       if (!word) continue;
@@ -168,14 +185,14 @@ function characterClean(
 
 /** Unit index where this exact word is taught, or the first unit sharing a character. */
 function taughtAt(token: string): { unit: number; hanzi: string } | null {
-  for (const unit of band1Units) {
+  for (const unit of bandUnits) {
     for (const id of unit.wordIds) {
       const word = wordById.get(id);
       if (word?.hanzi === token) return { unit: unit.index, hanzi: word.hanzi };
     }
   }
   // A character that is not its own word: report the first word that contains it.
-  for (const unit of band1Units) {
+  for (const unit of bandUnits) {
     for (const id of unit.wordIds) {
       const word = wordById.get(id);
       if (word?.hanzi.includes(token)) return { unit: unit.index, hanzi: word.hanzi };
@@ -223,7 +240,7 @@ interface BlockerRow {
 const blockerMap = new Map<string, BlockerRow>();
 const rows: UnitRow[] = [];
 
-for (const unit of band1Units) {
+for (const unit of bandUnits) {
   const met = metThrough(unit.index);
   const dialogue = dialogueByUnit.get(unit.id);
   const turns = dialogue?.turns ?? [];
@@ -294,19 +311,20 @@ const blockers = [...blockerMap.values()].sort(
 // Output
 // ---------------------------------------------------------------------------
 
-const wordSet = new Set(band1Words.map((word) => word.hanzi));
+const wordSet = new Set(bandWords.map((word) => word.hanzi));
 const perUnitWordCounts = rows.map((row) => row.wordCount);
 const thinnest = rows.filter((row) => row.ownItems < 3);
-const worstReadability = [...rows].sort((a, b) => a.readablePct - b.readablePct).slice(0, 6);
+const worstReadability = [...rows].sort((a, b) => a.readablePct - b.readablePct).slice(0, 8);
 const totalOwnable = rows.reduce((sum, row) => sum + row.ownItems, 0);
 const totalReview = rows.reduce((sum, row) => sum + row.reviewItems, 0);
+const meanReadablePct = rows.reduce((sum, row) => sum + row.readablePct, 0) / rows.length;
 
 function pad(value: string, width: number): string {
   return value.padEnd(width);
 }
 
 const unitTable = [
-  ["unit", "words", "dialogue", "readable", "char-ok", "own", "review"],
+  ["unit", "words", "dialogue", "readable", "char-ok", "own", "review", "blockers"],
   ...rows.map((row) => [
     row.unitId,
     String(row.wordCount),
@@ -315,6 +333,7 @@ const unitTable = [
     `${row.characterCleanLines}/${row.lines}`,
     String(row.ownItems),
     String(row.reviewItems),
+    row.blockerTokens.length === 0 ? "-" : row.blockerTokens.join(" "),
   ]),
 ];
 
@@ -328,7 +347,7 @@ const tableText = unitTable
 
 const blockerTable = [
   ["blocker", "kind", "units", "first", "taught", "rank", "count"],
-  ...blockers.slice(0, 25).map((blocker) => [
+  ...blockers.slice(0, 40).map((blocker) => [
     blocker.token,
     blocker.kind,
     `${blocker.unitsBlocked} (u${blocker.units.join(",u")})`,
@@ -349,15 +368,15 @@ const blockerText = blockerTable
   .join("\n");
 
 const summary = {
-  band: 1,
+  band: BAND,
   units: rows.length,
-  words: band1Words.length,
+  words: bandWords.length,
   distinctWordSet: wordSet.size,
   perUnitWordCounts,
   totalOwnItems: totalOwnable,
   totalReviewItems: totalReview,
   unitsUnderThreeOwnItems: thinnest.map((row) => row.unitId),
-  meanReadablePct: rows.reduce((sum, row) => sum + row.readablePct, 0) / rows.length,
+  meanReadablePct,
   worstReadability: worstReadability.map((row) => ({
     unitId: row.unitId,
     readablePct: row.readablePct,
@@ -366,20 +385,14 @@ const summary = {
   blockers,
 };
 
-const args = process.argv.slice(2);
-function argValue(flag: string): string | null {
-  const index = args.indexOf(flag);
-  return index >= 0 ? (args[index + 1] ?? null) : null;
-}
-
 const jsonOut = argValue("--json");
 const mdOut = argValue("--md");
 
 const markdown = [
-  `# Band 1 sequencing measurement`,
+  `# Band ${BAND} sequencing measurement`,
   "",
-  `Units: ${rows.length} · words: ${band1Words.length} (distinct ${wordSet.size}) · own practice items: ${totalOwnable} · borrowed review items: ${totalReview}`,
-  `Mean own-dialogue readability: ${summary.meanReadablePct.toFixed(1)}% · units under 3 own practice items: ${thinnest.length ? thinnest.map((row) => row.unitId).join(", ") : "none"}`,
+  `Units: ${rows.length} · words: ${bandWords.length} (distinct ${wordSet.size}) · own practice items: ${totalOwnable} · borrowed review items: ${totalReview}`,
+  `Mean own-dialogue readability: ${meanReadablePct.toFixed(1)}% · units under 3 own practice items: ${thinnest.length ? thinnest.map((row) => row.unitId).join(", ") : "none"}`,
   "",
   "## Per unit",
   "",
