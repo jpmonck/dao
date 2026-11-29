@@ -1,5 +1,5 @@
 /**
- * The gate that keeps Band 1 (and Band 2) teachable.
+ * The gate that keeps Band 1, Band 2 and Band 3 teachable.
  *
  * `scripts/measure-band1.ts` is the diagnostic: it prints where a dialogue
  * reaches past its unit. This file is the enforcement. It runs under
@@ -26,6 +26,7 @@ import hsk2 from "@/content/dialogues/hsk2.json";
 import unitsJson from "@/content/generated/units.json";
 import wordsJson from "@/content/generated/words.json";
 import practice from "@/content/practice/units.json";
+import { measureBandSequencing } from "@/lib/content/band-sequencing";
 import { measureCoverage, type KnownVocabulary } from "@/lib/reading/coverage";
 import { buildLexicon, segment, type Lexicon } from "@/lib/reading/segment";
 
@@ -518,5 +519,187 @@ describe("Band 2 meets the Band 1 bar: every unit's own dialogue is met vocabula
       if (review > 0) failures.push(`${unit.id}: ${review} borrowed review item(s), expected 0`);
     }
     assert.deepEqual(failures, [], `Band 2 practice items drifted:\n${failures.join("\n")}`);
+  });
+});
+
+/**
+ * Band 3, measured by the reusable harness in `lib/content/band-sequencing.ts`.
+ *
+ * Before this work Band 3 had no authored syllabus and no gate: ten of its
+ * twenty units sat below the 90% bar, the worst (`hsk3-u002`) at 57.1%, and
+ * seventeen tokens were used before the band taught them. The resequencing
+ * (`syllabus-band3.ts`) moved function words and structural particles into the
+ * scenes that need them, and the dialogues were rewritten against that order.
+ *
+ * Measured after the rewrite, with the same coverage rule as Bands 1 and 2:
+ * every unit 100% readable, zero forward references, five own practice items
+ * per unit, zero borrowed review lines. These are floors, not goals.
+ */
+const BAND3 = measureBandSequencing(3);
+
+/** Measured readability per unit index: all twenty at 100%. Ratchet only. */
+const BAND3_READABLE_FLOOR: Readonly<Record<number, number>> = {
+  1: 100,
+  2: 100,
+  3: 100,
+  4: 100,
+  5: 100,
+  6: 100,
+  7: 100,
+  8: 100,
+  9: 100,
+  10: 100,
+  11: 100,
+  12: 100,
+  13: 100,
+  14: 100,
+  15: 100,
+  16: 100,
+  17: 100,
+  18: 100,
+  19: 100,
+  20: 100,
+};
+
+/** Measured mean: 100.00% across twenty units. Ratchet only. */
+const BAND3_MEAN_READABLE_FLOOR = 100;
+
+/** Measured own-item counts: every Band 3 unit has five. Never lower. */
+const BAND3_OWN_ITEM_FLOOR: Readonly<Record<number, number>> = {
+  1: 5,
+  2: 5,
+  3: 5,
+  4: 5,
+  5: 5,
+  6: 5,
+  7: 5,
+  8: 5,
+  9: 5,
+  10: 5,
+  11: 5,
+  12: 5,
+  13: 5,
+  14: 5,
+  15: 5,
+  16: 5,
+  17: 5,
+  18: 5,
+  19: 5,
+  20: 5,
+};
+
+describe("Band 3 meets the same bar as Bands 1 and 2", () => {
+  it("is twenty units and 494 words, every word placed exactly once", () => {
+    assert.equal(BAND3.units.length, 20, "the Band 3 spine must stay twenty units");
+    assert.equal(BAND3.words, 494, "the Band 3 word list must stay 494 rows");
+
+    const band3Words = WORDS.filter((word) => word.band === 3);
+    const taught = unitsOf(3).flatMap((unit) => unit.wordIds);
+    assert.equal(taught.length, 494, "the Band 3 units must place exactly 494 words");
+    assert.equal(new Set(taught).size, 494, "no Band 3 word may be placed in two units");
+    const wordIds = new Set(band3Words.map((word) => word.id));
+    assert.deepEqual(
+      taught.filter((id) => !wordIds.has(id)),
+      [],
+      "a unit teaches a word that is not in the Band 3 list",
+    );
+  });
+
+  it("keeps every unit's own dialogue fully readable", () => {
+    const failures: string[] = [];
+    for (const row of BAND3.units) {
+      const floor = BAND3_READABLE_FLOOR[row.index];
+      if (floor === undefined) {
+        failures.push(`${row.unitId}: no measured readability floor for unit index ${row.index}`);
+        continue;
+      }
+      if (row.readablePct + PCT_EPSILON < floor) {
+        failures.push(
+          `${row.unitId}: ${row.readable}/${row.turns} turns readable (${row.readablePct.toFixed(
+            1,
+          )}%), below its measured ${floor.toFixed(1)}% — ${
+            row.neverTaught.length === 0
+              ? "no unknown tokens"
+              : row.neverTaught.map((token) => `${token.token} (${token.kind})`).join("; ")
+          }`,
+        );
+      }
+    }
+    assert.deepEqual(
+      failures,
+      [],
+      `Band 3 dialogue readability regressed:\n${failures.join("\n")}`,
+    );
+  });
+
+  it("never reaches past its unit for a word (measured forward references: 0)", () => {
+    const failures: string[] = [];
+    for (const row of BAND3.units) {
+      for (const reference of row.forwardReferences) {
+        failures.push(
+          `${row.unitId}: ${reference.token} (${reference.kind}) is taught in unit ${
+            reference.taught?.index ?? "?"
+          } as ${reference.taught?.as ?? "?"} — ${reference.distance ?? "?"} unit(s) ahead`,
+        );
+      }
+      for (const reference of row.neverTaught) {
+        failures.push(
+          `${row.unitId}: ${reference.token} (${reference.kind}) is never taught in Band 3`,
+        );
+      }
+    }
+    assert.equal(
+      BAND3.totalForwardReferences,
+      0,
+      `Band 3 uses vocabulary before its unit teaches it:\n${failures.join("\n")}`,
+    );
+    assert.equal(BAND3.turnsWithForwardReferences, 0, "no turn may need a later unit's word");
+    assert.deepEqual(failures, [], `Band 3 has unknown dialogue tokens:\n${failures.join("\n")}`);
+  });
+
+  it("keeps mean readability at the measured 100% floor", () => {
+    assert.ok(
+      BAND3.meanReadablePct + PCT_EPSILON >= BAND3_MEAN_READABLE_FLOOR,
+      `Band 3 mean own-dialogue readability is ${BAND3.meanReadablePct.toFixed(
+        2,
+      )}%, below the measured floor of ${BAND3_MEAN_READABLE_FLOOR}%`,
+    );
+  });
+
+  it("gives every unit at least 5 own practice items and borrows none", () => {
+    const failures: string[] = [];
+    for (const row of BAND3.units) {
+      const ownFloor = BAND3_OWN_ITEM_FLOOR[row.index];
+      if (ownFloor === undefined) {
+        failures.push(`${row.unitId}: no measured own-item floor for unit index ${row.index}`);
+      } else if (row.ownItems < ownFloor) {
+        failures.push(`${row.unitId}: ${row.ownItems} own practice item(s), measured floor is ${ownFloor}`);
+      }
+      if (row.reviewItems > 0) {
+        failures.push(`${row.unitId}: ${row.reviewItems} borrowed review item(s), expected 0`);
+      }
+    }
+    assert.deepEqual(failures, [], `Band 3 practice items drifted:\n${failures.join("\n")}`);
+  });
+
+  it("reproduces the measured Band 1 and Band 2 calibration", () => {
+    // The harness is only trustworthy if it agrees with the bands it was
+    // generalised from: Band 1 measured 99.2% with 97 own items and no forward
+    // references, Band 2 measured 100% with 100 own items. If these drift, the
+    // Band 3 numbers above are not comparable to the earlier rework.
+    const band1 = measureBandSequencing(1);
+    const band2 = measureBandSequencing(2);
+    assert.ok(
+      band1.meanReadablePct + PCT_EPSILON >= 99.16,
+      `harness measures Band 1 at ${band1.meanReadablePct.toFixed(2)}%, not the measured 99.16%`,
+    );
+    assert.equal(band1.totalForwardReferences, 0, "harness disagrees with Band 1 on forward references");
+    assert.ok(band1.totalOwnItems >= 97, `harness measures Band 1 at ${band1.totalOwnItems} own items`);
+    assert.ok(
+      band2.meanReadablePct + PCT_EPSILON >= 100,
+      `harness measures Band 2 at ${band2.meanReadablePct.toFixed(2)}%, not the measured 100%`,
+    );
+    assert.equal(band2.totalForwardReferences, 0, "harness disagrees with Band 2 on forward references");
+    assert.ok(band2.totalOwnItems >= 100, `harness measures Band 2 at ${band2.totalOwnItems} own items`);
   });
 });
