@@ -138,7 +138,8 @@ export default function LandingPage() {
           </Link>
         </div>
         <p className="mt-4 text-sm text-slate-500">
-          No account needed to drill, place, or record your pitch.
+          No account needed to drill, place, or record your pitch. Free, forever
+          — no subscription, no paid tier, nothing locked.
         </p>
       </section>
 
@@ -214,6 +215,24 @@ export default function LandingPage() {
       <section className="container mx-auto px-4 py-8">
         <div className="mx-auto max-w-3xl rounded-xl border border-slate-200 bg-white p-6">
           <div className="flex items-start gap-3">
+            <Compass className="mt-0.5 h-5 w-5 shrink-0 text-slate-500" aria-hidden="true" />
+            <div>
+              <h2 className="font-semibold text-slate-900">Free, forever</h2>
+              <p className="mt-1 text-sm text-slate-600">
+                Every unit, drill, dialogue, reading and practice paper on this
+                site is free, with no subscription and no paid tier. An account
+                does one thing: it carries your progress to another device. If
+                you never make one, nothing you can learn here is missing —
+                your place is kept in this browser.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="container mx-auto px-4 py-8">
+        <div className="mx-auto max-w-3xl rounded-xl border border-slate-200 bg-white p-6">
+          <div className="flex items-start gap-3">
             <Route className="mt-0.5 h-5 w-5 shrink-0 text-slate-500" aria-hidden="true" />
             <div>
               <h2 className="font-semibold text-slate-900">What we will not claim</h2>
@@ -235,7 +254,8 @@ export default function LandingPage() {
           <h2 className="mb-4 text-3xl font-bold">Start where you actually are</h2>
           <p className="mb-8 text-blue-100">
             Take the placement ladder, then open the unit it points at. You can
-            always go back; the plan will follow you.
+            always go back; the plan will follow you. No account needed, and
+            nothing here costs anything.
           </p>
           <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link href="/placement">
@@ -243,22 +263,31 @@ export default function LandingPage() {
                 Check my level
               </Button>
             </Link>
-            <Link href="/auth/sign-up">
+            <Link href="/hsk/1">
               <Button
                 size="lg"
                 variant="outline"
                 className="w-full border-white/60 bg-transparent text-white hover:bg-white/10 sm:w-auto"
               >
-                Create an account
+                Open HSK 1
               </Button>
             </Link>
           </div>
+          <p className="mt-4 text-sm text-blue-200">
+            An account is optional and does one thing: it carries your progress
+            to another device.
+          </p>
         </div>
       </section>
 
       <footer className="border-t bg-white">
-        <div className="container mx-auto flex flex-wrap items-center justify-between gap-2 px-4 py-8 text-sm text-slate-600">
-          <p>© 2026 Dao · 华语指导</p>
+        <div className="container mx-auto flex flex-wrap items-center justify-between gap-4 px-4 py-8 text-sm text-slate-600">
+          <div>
+            <p>© 2026 Dao · 华语指导</p>
+            <p className="mt-1 text-slate-500">
+              Free forever. No subscription, no paid tier. A gift, not a funnel.
+            </p>
+          </div>
           <div className="flex flex-wrap gap-4">
             <Link href="/today" className="hover:text-slate-900">
               Today&apos;s session

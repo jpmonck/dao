@@ -61,7 +61,7 @@ export default function SignUpPage() {
         <Card>
           <CardHeader>
             <CardTitle className="text-2xl">Create Account</CardTitle>
-            <CardDescription>Sign up to start learning Mandarin</CardDescription>
+            <CardDescription>Carry your progress between devices</CardDescription>
           </CardHeader>
           <CardContent>
             <form onSubmit={handleSignUp}>

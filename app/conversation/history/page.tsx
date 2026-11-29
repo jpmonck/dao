@@ -1,5 +1,6 @@
 import { redirect } from 'next/navigation';
 import { createClient } from "@/lib/supabase/server";
+import { supabaseConfigured } from "@/lib/supabase/configured";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
@@ -7,6 +8,8 @@ import { MessageSquare, Clock } from 'lucide-react';
 import { MainNav } from "@/components/layout/main-nav";
 
 export default async function ConversationHistoryPage() {
+  if (!supabaseConfigured()) redirect("/conversation");
+
   const supabase = await createClient();
 
   const { data, error } = await supabase.auth.getUser();

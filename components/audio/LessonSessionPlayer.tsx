@@ -1,12 +1,13 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import type { LessonScript } from "@/lib/audio/types";
 import { markUnitComplete } from "@/lib/hsk/local-progress";
 import { AudioLessonPlayer, type LessonPlayerEvent } from "./AudioLessonPlayer";
 
-type SaveState = "idle" | "saving" | "saved" | "unavailable" | "error";
+type SaveState = "idle" | "saving" | "saved" | "unavailable" | "signed-out" | "error";
 
 const FLUSH_EVERY_MS = 20_000;
 
@@ -37,9 +38,18 @@ export function LessonSessionPlayer({ script }: { script: LessonScript }) {
         body: JSON.stringify({ unitId: script.unitId }),
       });
       if (!response.ok) {
-        // 401 and 503 are expected on a fresh clone; do not retry every event.
+        // 401 means "no account", which is a normal way to use this app rather
+        // than a failure: the lesson is free and progress is banked in the
+        // browser. 503 is a fresh clone with no telemetry table. Neither should
+        // retry on every event.
         disabledRef.current = true;
-        setState(response.status === 503 ? "unavailable" : "error");
+        setState(
+          response.status === 503
+            ? "unavailable"
+            : response.status === 401
+              ? "signed-out"
+              : "error",
+        );
         return null;
       }
       const data = (await response.json()) as { sessionId?: string };
@@ -120,6 +130,19 @@ export function LessonSessionPlayer({ script }: { script: LessonScript }) {
       {state === "unavailable" && (
         <p className="text-xs text-gray-500 dark:text-gray-400">
           Progress is not being saved in this environment. The lesson works without it.
+        </p>
+      )}
+      {state === "signed-out" && (
+        <p className="text-xs text-gray-500 dark:text-gray-400">
+          This lesson is free and complete without an account, and your place is
+          remembered in this browser.{" "}
+          <Link
+            href="/auth/login"
+            className="font-medium text-blue-700 underline underline-offset-4 dark:text-blue-400"
+          >
+            Sign in
+          </Link>{" "}
+          only to carry that progress to another device.
         </p>
       )}
       {state === "error" && (

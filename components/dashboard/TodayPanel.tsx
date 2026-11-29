@@ -74,7 +74,8 @@ export function TodayPanel({
 
       {dueCount === null ? (
         <p className="text-xs text-gray-500 dark:text-gray-400">
-          Sign in and apply the spine migration to see review debt here.
+          The review queue is running in this browser, so nothing is lost.
+          Signing in only moves it across devices.
         </p>
       ) : null}
 

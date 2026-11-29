@@ -67,7 +67,12 @@ export async function POST(req: NextRequest) {
   const supabase = await createClient();
   const { data: auth, error: authError } = await supabase.auth.getUser();
   if (authError || !auth?.user) {
-    return json({ error: "Sign in to start a lesson." }, 401);
+    // Not a wall: the lesson itself works without an account. This endpoint
+    // only records a session, and a record needs someone to belong to.
+    return json(
+      { error: "Not signed in. The lesson works without an account; sign-in only records it." },
+      401,
+    );
   }
 
   let body: unknown;

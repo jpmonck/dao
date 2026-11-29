@@ -1,11 +1,14 @@
 import { redirect } from 'next/navigation';
 import { createClient } from "@/lib/supabase/server";
+import { supabaseConfigured } from "@/lib/supabase/configured";
 import { MainNav } from "@/components/layout/main-nav";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { User, Mail, Calendar, Award } from 'lucide-react';
 
 export default async function ProfilePage() {
+  if (!supabaseConfigured()) redirect("/progress");
+
   const supabase = await createClient();
 
   const { data, error } = await supabase.auth.getUser();

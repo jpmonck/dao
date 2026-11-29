@@ -2,6 +2,7 @@
 
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import Link from "next/link";
 import { useState } from "react";
 import { useRouter } from 'next/navigation';
 import { createClient } from "@/lib/supabase/client";
@@ -17,9 +18,11 @@ interface LessonContentProps {
   lessonId: string;
   phrases: Phrase[];
   isCompleted: boolean;
+  /** Anonymous readers get the whole lesson; only saving needs an account. */
+  signedIn?: boolean;
 }
 
-export function LessonContent({ lessonId, phrases, isCompleted }: LessonContentProps) {
+export function LessonContent({ lessonId, phrases, isCompleted, signedIn = true }: LessonContentProps) {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [completed, setCompleted] = useState(isCompleted);
@@ -158,21 +161,37 @@ export function LessonContent({ lessonId, phrases, isCompleted }: LessonContentP
 
       {/* Actions */}
       <div className="flex gap-4">
-        <Button
-          variant="outline"
-          className="flex-1"
-          onClick={handlePracticeAgain}
-          disabled={isLoading}
-        >
-          {isLoading ? "Updating..." : "Practice Again"}
-        </Button>
-        <Button
-          className="flex-1"
-          onClick={handleCompleteLesson}
-          disabled={isLoading || completed}
-        >
-          {completed ? "Completed" : isLoading ? "Completing..." : "Complete Lesson"}
-        </Button>
+        {signedIn ? (
+          <>
+            <Button
+              variant="outline"
+              className="flex-1"
+              onClick={handlePracticeAgain}
+              disabled={isLoading}
+            >
+              {isLoading ? "Updating..." : "Practice Again"}
+            </Button>
+            <Button
+              className="flex-1"
+              onClick={handleCompleteLesson}
+              disabled={isLoading || completed}
+            >
+              {completed ? "Completed" : isLoading ? "Completing..." : "Complete Lesson"}
+            </Button>
+          </>
+        ) : (
+          <div className="w-full rounded-lg border border-slate-200 bg-white p-4 text-sm text-slate-600">
+            Reading is open to everyone. Saving attempts needs an account so the
+            record can follow you.{" "}
+            <Link
+              href="/auth/login"
+              className="font-medium text-blue-700 underline underline-offset-4"
+            >
+              Sign in to save progress
+            </Link>
+            .
+          </div>
+        )}
       </div>
     </>
   );

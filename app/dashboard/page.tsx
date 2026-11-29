@@ -1,5 +1,6 @@
 import { redirect } from 'next/navigation';
 import { createClient } from "@/lib/supabase/server";
+import { supabaseConfigured } from "@/lib/supabase/configured";
 import { LearningPathManager } from "@/lib/curriculum/path-manager";
 import { getCurriculumStage, type ProficiencyLevel } from "@/lib/curriculum/structure";
 import { MainNav } from "@/components/layout/main-nav";
@@ -7,6 +8,10 @@ import { DashboardContent } from "@/components/dashboard/DashboardContent";
 import { TodayPanel } from "@/components/dashboard/TodayPanel";
 
 export default async function DashboardPage() {
+  // With no account system installed there is no login to complete, so send a
+  // reader to the part of the product that needs no account at all.
+  if (!supabaseConfigured()) redirect("/today");
+
   const supabase = await createClient();
 
   const { data, error } = await supabase.auth.getUser();
