@@ -2332,5 +2332,502 @@
       "share of a total"
     ],
     "note": "Band 7: see 分担. The portion someone holds, not the act of dividing."
+  },
+  "哪里": {
+    "meanings": [
+      "where?",
+      "wherever",
+      "not at all (polite reply to praise)"
+    ],
+    "note": "HSK 1 哪里 asks where. Drop the dictionary's six-sense dump, including the humble reply as the only extra sense a beginner can use."
+  },
+  "那里": {
+    "meanings": [
+      "there",
+      "that place"
+    ],
+    "note": "The raw entry packed two glosses into one semicolon string."
+  },
+  "呢": {
+    "meanings": [
+      "particle: what about ...?; and ...?",
+      "particle marking an ongoing action"
+    ],
+    "note": "HSK 1 呢 asks 'what about ...?'. The dictionary lists six particles plus the unrelated noun 'woolen material'."
+  },
+  "你": {
+    "meanings": [
+      "you (informal)"
+    ],
+    "note": "HSK 1 你 is the ordinary second person. Drop the Taiwan orthography note; the parenthetical keeps the prompt distinct from 您."
+  },
+  "年": {
+    "meanings": [
+      "year"
+    ],
+    "note": "HSK 1 年 is the year in dates. 'Grain' and the archaic 'harvest' are not taught senses."
+  },
+  "千": {
+    "meanings": [
+      "thousand"
+    ],
+    "note": "HSK 1 千 is the number. 'See 秋千' is a cross-reference, not a sense."
+  },
+  "玩": {
+    "meanings": [
+      "to play",
+      "to have fun"
+    ],
+    "note": "HSK 1 玩 is play/enjoy oneself. Drop the Taiwan pronunciation notes and the noun 'curio'."
+  },
+  "出来": {
+    "meanings": [
+      "to come out",
+      "to appear"
+    ],
+    "note": "HSK 2 出来 is the directional verb. The parenthetical about verbal complements is grammar, not a gloss."
+  },
+  "过来": {
+    "meanings": [
+      "to come over",
+      "to manage"
+    ],
+    "note": "HSK 2 过来 is 'come over'. Drop the self-referential 'see 过来'."
+  },
+  "过去|1": {
+    "meanings": [
+      "to go over",
+      "to pass by"
+    ],
+    "note": "HSK 2 过去1 is the directional verb. The noun 'the past' is the separate HSK 3 sense, kept on 过去|2 so the homographs stay distinct."
+  },
+  "过去|2": {
+    "meanings": [
+      "the past",
+      "formerly"
+    ],
+    "note": "HSK 3 过去2 is the noun 'the past'. The directional verb is 过去|1."
+  },
+  "妻子": {
+    "meanings": [
+      "wife"
+    ],
+    "note": "HSK 2 妻子 is 'wife'. 'Wife and children' is the older collective sense."
+  },
+  "嗯": {
+    "meanings": [
+      "yeah; uh-huh",
+      "hmm (hesitation)"
+    ],
+    "note": "HSK 4 嗯 is the grunt of agreement. 'Groaning sound' describes the noise, not the meaning."
+  },
+  "暗": {
+    "meanings": [
+      "dark",
+      "secret; hidden",
+      "to turn dark"
+    ],
+    "note": "HSK 5 暗 is 'dark' before 'secret'. Drop the variant-of notes."
+  },
+  "发布": {
+    "meanings": [
+      "to release",
+      "to issue",
+      "to announce"
+    ],
+    "note": "HSK 5 发布 is to release or announce. Drop 'to distribute', which belongs to 分发."
+  },
+  "划": {
+    "meanings": [
+      "to row",
+      "to paddle",
+      "to scratch"
+    ],
+    "note": "HSK 5 huá is rowing and scratching. Drop the 'worth it' phrase senses, which need 得来."
+  },
+  "匹": {
+    "meanings": [
+      "classifier for horses, mules and bolts of cloth"
+    ],
+    "note": "The raw entry mixes two classifiers and a Taiwan pronunciation note."
+  },
+  "签|1": {
+    "meanings": [
+      "to sign one's name",
+      "visa",
+      "label; tag"
+    ],
+    "note": "HSK 5 签1 is the verb 'sign'. Keep the noun senses short; the longer list belongs to the dictionaries."
+  },
+  "绕": {
+    "meanings": [
+      "to wind",
+      "to go round (an obstacle)",
+      "to make a detour"
+    ],
+    "note": "HSK 5 绕 is to wind or go round. Drop the figurative 'confuse'."
+  },
+  "团": {
+    "meanings": [
+      "group; organization",
+      "to roll into a ball",
+      "classifier for lumps"
+    ],
+    "note": "HSK 5 团 is a group first; the ball and classifier senses follow."
+  },
+  "网络": {
+    "meanings": [
+      "the Internet",
+      "network"
+    ],
+    "note": "The raw entry buried 'Internet' under a long parenthetical. HSK 5 leads with the Internet sense."
+  },
+  "逼": {
+    "meanings": [
+      "to force",
+      "to pressure"
+    ],
+    "note": "HSK 6 逼 is to force or press. Drop the obscene variant note."
+  },
+  "得了": {
+    "meanings": [
+      "that's enough",
+      "all right"
+    ],
+    "note": "HSK 6 得了 is the spoken 'that's enough'. The rhetorical-question note is grammar, not a gloss."
+  },
+  "吊": {
+    "meanings": [
+      "to hang",
+      "to suspend"
+    ],
+    "note": "HSK 6 吊 is to hang. Drop the historical cash unit and the funeral senses."
+  },
+  "端": {
+    "meanings": [
+      "to hold level (with both hands)",
+      "end; extremity"
+    ],
+    "note": "HSK 6 端 is the verb 'hold level'. The dictionary leads with the noun 'end'."
+  },
+  "拐": {
+    "meanings": [
+      "to turn (a corner)",
+      "to abduct",
+      "cane; walking stick"
+    ],
+    "note": "HSK 6 拐 is to turn. Keep the everyday noun sense; drop 'seven' and the staff list."
+  },
+  "汇": {
+    "meanings": [
+      "to remit",
+      "to converge",
+      "to collect"
+    ],
+    "note": "HSK 6 汇 covers remitting money and converging. 'Class' is not a sense here."
+  },
+  "汇报": {
+    "meanings": [
+      "to report",
+      "to give an account of"
+    ],
+    "note": "HSK 6 汇报 is to report back. The redundant noun 'report' is dropped."
+  },
+  "机制": {
+    "meanings": [
+      "mechanism",
+      "system"
+    ],
+    "note": "HSK 6 机制 is a working mechanism. The machine-made sense is literal and rare."
+  },
+  "卷": {
+    "meanings": [
+      "to roll up",
+      "roll; scroll",
+      "classifier for rolls"
+    ],
+    "note": "HSK 6 juǎn is to roll up. Drop the duplicated classifier wordings."
+  },
+  "扣": {
+    "meanings": [
+      "to fasten",
+      "to deduct (money)",
+      "button"
+    ],
+    "note": "HSK 6 扣 is to fasten or deduct. Drop the sports and Taiwan-loanword senses."
+  },
+  "率": {
+    "meanings": [
+      "rate",
+      "ratio"
+    ],
+    "note": "HSK 6 率 here is lǜ, the suffix 'rate'. The shuài reading 'to lead' belongs to a different word."
+  },
+  "枪": {
+    "meanings": [
+      "gun",
+      "rifle"
+    ],
+    "note": "HSK 6 枪 is a firearm. Drop 'spear' and the test-substitute slang."
+  },
+  "神": {
+    "meanings": [
+      "god; deity",
+      "spirit; mind"
+    ],
+    "note": "HSK 6 神 is a god or the spirit. Drop the slang 'awesome' and the list of expressions."
+  },
+  "松": {
+    "meanings": [
+      "loose",
+      "to loosen",
+      "pine (tree)"
+    ],
+    "note": "HSK 6 松 is 'loose' before the tree. Drop the shredded-meat product sense."
+  },
+  "痒": {
+    "meanings": [
+      "to itch",
+      "to tickle"
+    ],
+    "note": "HSK 6 痒 is both itch and tickle. The raw entry is already minimal; keep it."
+  },
+  "赞同": {
+    "meanings": [
+      "to approve of",
+      "to endorse"
+    ],
+    "note": "HSK 6 赞同 is to approve. The voting parenthetical is one context, not a separate sense."
+  },
+  "扎": {
+    "meanings": [
+      "to prick",
+      "to plunge into"
+    ],
+    "note": "HSK 6 zhā is to prick. Drop the beer-jug loanword, the troop-station sense and the Taiwan pronunciation note."
+  },
+  "折": {
+    "meanings": [
+      "to break",
+      "to fold",
+      "discount"
+    ],
+    "note": "HSK 6 折 is to break or fold; discount is the useful third. Drop the account-book and theatre-classifier senses."
+  },
+  "制": {
+    "meanings": [
+      "to make",
+      "to manufacture",
+      "system"
+    ],
+    "note": "HSK 6 制 is to make or a system. The dictionary leads with the noun."
+  },
+  "众所周知": {
+    "meanings": [
+      "as everyone knows"
+    ],
+    "note": "The second sense was a self-reference, not a meaning."
+  },
+  "罢了": {
+    "meanings": [
+      "modal particle: that's all, nothing more"
+    ],
+    "note": "HSK 7-9 罢了 is the limiting particle. The second entry restated the same function."
+  },
+  "采": {
+    "meanings": [
+      "to pick",
+      "to gather",
+      "to select"
+    ],
+    "note": "HSK 7-9 采 is to pick or gather. 'Colour/complexion' is the separate 彩."
+  },
+  "铲": {
+    "meanings": [
+      "to shovel",
+      "spade; shovel"
+    ],
+    "note": "HSK 7-9 铲 is the tool and the act. 'To level off' and 'root up' are literal descriptions."
+  },
+  "扯": {
+    "meanings": [
+      "to pull",
+      "to tear",
+      "to chat"
+    ],
+    "note": "HSK 7-9 扯 is to pull. Keep the colloquial 'chat' sense; drop the Taiwan slang."
+  },
+  "蠢": {
+    "meanings": [
+      "stupid",
+      "clumsy"
+    ],
+    "note": "HSK 7-9 蠢 is stupid. The worm-wriggling verb is literal and rare."
+  },
+  "大陆": {
+    "meanings": [
+      "mainland; continent",
+      "mainland China"
+    ],
+    "note": "Keep the geographical sense first; the political reference is one use, not an essay."
+  },
+  "荡漾": {
+    "meanings": [
+      "to ripple",
+      "to undulate"
+    ],
+    "note": "HSK 7-9 荡漾 is water or light moving in waves."
+  },
+  "雕": {
+    "meanings": [
+      "to carve",
+      "to engrave"
+    ],
+    "note": "HSK 7-9 雕 is to carve. 'Bird of prey' is the eagle sense, unrelated to the taught word."
+  },
+  "法制": {
+    "meanings": [
+      "legal system"
+    ],
+    "note": "HSK 7-9 法制 is the legal system. 'Made in France' is a homograph joke, not a sense."
+  },
+  "帆": {
+    "meanings": [
+      "sail"
+    ],
+    "note": "HSK 7-9 帆 is a sail. Drop the pronunciation note and the unrelated 'gallop'."
+  },
+  "仿": {
+    "meanings": [
+      "to imitate",
+      "to copy"
+    ],
+    "note": "HSK 7-9 仿 is to imitate. 'Seemingly' is a bound-form use, not the word's meaning."
+  },
+  "废": {
+    "meanings": [
+      "to abolish",
+      "to abandon",
+      "useless"
+    ],
+    "note": "HSK 7-9 废 is to abolish or discard. Drop the disability label, which is not a taught sense."
+  },
+  "国徽": {
+    "meanings": [
+      "national emblem"
+    ],
+    "note": "The raw entry described the PRC emblem's design instead of glossing the word."
+  },
+  "毁": {
+    "meanings": [
+      "to destroy",
+      "to ruin",
+      "to slander"
+    ],
+    "note": "HSK 7-9 毁 is to destroy or defame. The fire and duplicate senses collapse into these three."
+  },
+  "汇集": {
+    "meanings": [
+      "to collect",
+      "to gather",
+      "to converge"
+    ],
+    "note": "HSK 7-9 汇集 is to gather together; 'compile' is the editing sense."
+  },
+  "冷战": {
+    "meanings": [
+      "cold war",
+      "strained relationship"
+    ],
+    "note": "HSK 7-9 冷战 is a cold war and, figuratively, a frosty relationship. Drop the history-lesson parenthetical."
+  },
+  "幕": {
+    "meanings": [
+      "curtain; screen",
+      "act (of a play)"
+    ],
+    "note": "HSK 7-9 幕 is a curtain and a stage act. Drop the general's-tent sense."
+  },
+  "内地": {
+    "meanings": [
+      "inland; interior",
+      "mainland China"
+    ],
+    "note": "HSK 7-9 内地 is the inland. The Taiwan colonial-use note is not a learner gloss."
+  },
+  "片子": {
+    "meanings": [
+      "film; movie",
+      "X-ray (image)"
+    ],
+    "note": "HSK 7-9 片子 is a film or an X-ray plate. Drop the record and flake senses."
+  },
+  "凄凉": {
+    "meanings": [
+      "desolate",
+      "dreary",
+      "miserable"
+    ],
+    "note": "HSK 7-9 凄凉 is bleak and desolate. The place restriction hid the emotional sense."
+  },
+  "签|2": {
+    "meanings": [
+      "label; tag",
+      "bamboo slip (for drawing lots)"
+    ],
+    "note": "HSK 7-9 签2 is the noun. The verb 'to sign' is 签|1, so the homographs stay distinct."
+  },
+  "剃": {
+    "meanings": [
+      "to shave"
+    ],
+    "note": "HSK 7-9 剃 is to shave hair. 'To weed' is a different character."
+  },
+  "凶残": {
+    "meanings": [
+      "savage",
+      "cruel"
+    ],
+    "note": "HSK 7-9 凶残 is savage. 'Fierce' belongs to the plainer 凶."
+  },
+  "凶恶": {
+    "meanings": [
+      "fierce",
+      "ferocious"
+    ],
+    "note": "HSK 7-9 凶恶 is fierce and menacing; keep both near-synonyms."
+  },
+  "须": {
+    "meanings": [
+      "must",
+      "to have to"
+    ],
+    "note": "HSK 7-9 须 is the written 'must'. The beard sense is the noun 胡须, not this adverb."
+  },
+  "一目了然": {
+    "meanings": [
+      "obvious at a glance"
+    ],
+    "note": "The parenthetical labelled the idiom instead of glossing it."
+  },
+  "悠闲": {
+    "meanings": [
+      "leisurely",
+      "carefree"
+    ],
+    "note": "HSK 7-9 悠闲 is unhurried. Keep the two useful adjectives."
+  },
+  "暂": {
+    "meanings": [
+      "temporary",
+      "for the time being"
+    ],
+    "note": "HSK 7-9 暂 is temporary. The Taiwan pronunciation and 'scurry' senses are not taught."
+  },
+  "赞不绝口": {
+    "meanings": [
+      "to praise without ceasing"
+    ],
+    "note": "Gloss the idiom directly instead of adding 'praise sb to high heaven'."
   }
 }
