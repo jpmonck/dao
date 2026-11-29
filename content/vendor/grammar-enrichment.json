@@ -1576,5 +1576,113 @@
     "pattern": "【】+ Verb ... Subject",
     "explanation": "The subject is omitted at first and supplied later in the sentence or paragraph.",
     "example_en": "Although Wang Changxu had not been given the chance to sacrifice himself for the country, he had always been ready; if that day came, he would not hesitate in the slightest."
+  },
+  "g003": {
+    "title_en": "Position words: 上, 下, 里, 外, 前, 后",
+    "pattern": "Noun + 上/下/里/外/前/后",
+    "explanation": "These six words follow a noun to say where something is: 桌子上 (on the table), 家里 (at home), 门外 (outside the door).",
+    "example_en": "There are some books on the table."
+  },
+  "g004": {
+    "title_en": "会 and 能: can",
+    "pattern": "会/能 + verb",
+    "explanation": "会 is a learned skill (我会说中文, I can speak Chinese); 能 is an ability or permission in a situation (今天不能去, I can not go today).",
+    "example_en": "I can speak Chinese."
+  },
+  "g005": {
+    "title_en": "想 and 要: want to",
+    "pattern": "想/要 + verb",
+    "explanation": "想 is a wish (我想买水果, I would like to buy fruit); 要 is firmer, closer to need to. 想 + a person means to miss them.",
+    "example_en": "I want to buy some fruit."
+  },
+  "g006": {
+    "title_en": "可以: may, it is allowed",
+    "pattern": "可以 + verb",
+    "explanation": "Asks for or grants permission (这儿不可以吃东西, you may not eat here), and also covers possibility.",
+    "example_en": "You may not eat here."
+  },
+  "g014": {
+    "title_en": "Time words: 年, 月, 日, 号, 点, 分, 岁",
+    "pattern": "Number + 年/月/日/号/点/分/岁",
+    "explanation": "These count dates, clock time and age directly, without a measure word: 2026年, 五月, 三号, 两点, 二十分, 二十岁.",
+    "example_en": "What is today date?"
+  },
+  "g017": {
+    "title_en": "在 / 正在: right now",
+    "pattern": "（正）在 + verb（+ 呢）",
+    "explanation": "Put 在 or 正在 before the verb for an action in progress, often closing with 呢: 他在打电话呢 (he is on the phone).",
+    "example_en": "What are they doing?"
+  },
+  "g021": {
+    "title_en": "在: at, in, on",
+    "pattern": "在 + place + verb",
+    "explanation": "The place phrase comes before the verb: 我在家吃饭 (I eat at home). Before a verb, 在 can instead mark progress: 他在打电话.",
+    "example_en": "I want to work in China."
+  },
+  "g027": {
+    "title_en": "喂: hello, on the phone",
+    "pattern": "喂，…",
+    "explanation": "Opens a phone call, or calls for attention. In person, greet with 你好 instead.",
+    "example_en": "Hello, is Teacher Li there, please?"
+  },
+  "g042": {
+    "title_en": "Verb-predicate sentences",
+    "pattern": "Subject + verb (+ object)",
+    "explanation": "The default sentence shape. The verb never changes form: 我喝茶, 他喝茶, 昨天我喝茶.",
+    "example_en": "I bought a loaf of bread."
+  },
+  "g043": {
+    "title_en": "Adjective-predicate sentences",
+    "pattern": "Subject + (adverb +) adjective",
+    "explanation": "An adjective can be the whole predicate, with no 是 before it: 今天很热, never 今天是热. A bare adjective sounds like a comparison, so 很 is the neutral default.",
+    "example_en": "The weather is very hot today."
+  },
+  "g044": {
+    "title_en": "Noun-predicate sentences",
+    "pattern": "Subject + noun phrase",
+    "explanation": "Dates, weekdays, ages, prices and identity can stand as the predicate without 是: 今天星期一, 我二十岁, 这本书二十块.",
+    "example_en": "Tomorrow is Monday."
+  },
+  "g045": {
+    "title_en": "Sentences with no subject",
+    "pattern": "—",
+    "explanation": "Chinese drops the subject when it is obvious, and many fixed expressions have none: 下雨了, 谢谢, 对不起.",
+    "example_en": "Sorry!"
+  },
+  "g049": {
+    "title_en": "Verb-not-verb questions",
+    "pattern": "verb + 不 + verb",
+    "explanation": "Ask a yes/no question by offering both answers: 你想不想学中文? It does the job of 吗 but leans on the listener to choose.",
+    "example_en": "Do you want to study Chinese?"
+  },
+  "g060": {
+    "title_en": "…, and … too (也)",
+    "pattern": "Clause, subject + 也 + verb",
+    "explanation": "也 means also and sits before the verb, after the subject: 我喜欢唱歌，我弟弟也喜欢唱歌.",
+    "example_en": "I like singing, and my younger brother likes singing too."
+  },
+  "g061": {
+    "title_en": "…, and also … (还)",
+    "pattern": "Clause, (subject +) 还 + adjective/verb",
+    "explanation": "还 adds a second quality or action (这个房间很大，还很漂亮). Before a verb it means still: 他还在睡.",
+    "example_en": "This room is big, and pretty too."
+  },
+  "g062": {
+    "title_en": "了 after a verb: completed action",
+    "pattern": "verb + 了 (+ object)",
+    "explanation": "了 marks an action as finished, not as past tense: 我买了两个包子. The past is often told without it, and 了 can even appear in the future.",
+    "example_en": "How many characters have you learned?"
+  },
+  "g066": {
+    "title_en": "呢: what about …?",
+    "pattern": "…呢？",
+    "explanation": "A short question that hands the same question back: 我很好，你呢? It also softens an action in progress: 我学习呢.",
+    "example_en": "I am not watching TV, I am studying."
+  },
+  "g067": {
+    "title_en": "Prices",
+    "pattern": "number + 块（钱）",
+    "explanation": "块 is the spoken unit for yuan and 元 the written one: 二十四块, and 两块五 for 2.50.",
+    "example_en": "This book is twenty-four yuan."
   }
 }

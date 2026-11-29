@@ -189,6 +189,8 @@ export default async function HskUnitPage({
             <ul className="mt-4 space-y-3">
               {grammar.map((point) => {
                 const example = point.examples[0] ?? null;
+                const name = grammarTitle(point.title);
+                const english = point.titleEnglish ?? null;
                 return (
                   <li
                     key={point.id}
@@ -200,13 +202,27 @@ export default async function HskUnitPage({
                           href={`/grammar/${point.id}`}
                           className="underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                         >
-                          {grammarTitle(point.title)}
+                          {english ?? name}
                         </Link>
+                        {english ? (
+                          <span
+                            lang="zh-CN"
+                            className="ml-2 text-sm font-normal text-muted-foreground"
+                          >
+                            {name}
+                          </span>
+                        ) : null}
                       </h3>
                       <span className="text-xs text-muted-foreground">
                         {point.categoryEnglish}
                       </span>
                     </div>
+
+                    {point.explanation ? (
+                      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                        {point.explanation}
+                      </p>
+                    ) : null}
 
                     <p className="mt-2 text-sm leading-relaxed">
                       <span className="font-medium text-muted-foreground">
