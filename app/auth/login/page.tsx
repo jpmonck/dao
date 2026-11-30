@@ -2,6 +2,10 @@
 
 import { createOptionalClient } from "@/lib/supabase/client";
 import { AccountsUnavailable } from "../accounts-unavailable";
+import {
+  describeAuthFailure,
+  withDeadline,
+} from "../auth-error";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -21,6 +25,7 @@ export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const [unavailable, setUnavailable] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
 
@@ -31,21 +36,34 @@ export default function LoginPage() {
     setError(null);
 
     try {
-      const { error } = await supabase.auth.signInWithPassword({
-        email,
-        password,
-      });
+      const { error } = await withDeadline(
+        supabase.auth.signInWithPassword({
+          email,
+          password,
+        }),
+      );
       if (error) throw error;
       router.push("/dashboard");
     } catch (error: unknown) {
-      setError(error instanceof Error ? error.message : "An error occurred");
+      const failure = describeAuthFailure(error, "login");
+      if (failure.unreachable) {
+        setUnavailable(true);
+      } else {
+        setError(failure.message);
+      }
     } finally {
       setIsLoading(false);
     }
   };
 
-  if (!supabase) {
-    return <AccountsUnavailable title="Login" />;
+  if (!supabase || unavailable) {
+    return (
+      <AccountsUnavailable
+        title="Login"
+        reason={unavailable ? "unreachable" : "unconfigured"}
+        surface="login"
+      />
+    );
   }
 
   return (

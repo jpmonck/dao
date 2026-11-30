@@ -2,6 +2,10 @@
 
 import { createOptionalClient } from "@/lib/supabase/client";
 import { AccountsUnavailable } from "../accounts-unavailable";
+import {
+  describeAuthFailure,
+  withDeadline,
+} from "../auth-error";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -22,6 +26,7 @@ export default function SignUpPage() {
   const [password, setPassword] = useState("");
   const [displayName, setDisplayName] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const [unavailable, setUnavailable] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
 
@@ -32,29 +37,42 @@ export default function SignUpPage() {
     setError(null);
 
     try {
-      const { error } = await supabase.auth.signUp({
-        email,
-        password,
-        options: {
-          emailRedirectTo:
-            process.env.NEXT_PUBLIC_DEV_SUPABASE_REDIRECT_URL ||
-            `${window.location.origin}/dashboard`,
-          data: {
-            display_name: displayName,
+      const { error } = await withDeadline(
+        supabase.auth.signUp({
+          email,
+          password,
+          options: {
+            emailRedirectTo:
+              process.env.NEXT_PUBLIC_DEV_SUPABASE_REDIRECT_URL ||
+              `${window.location.origin}/dashboard`,
+            data: {
+              display_name: displayName,
+            },
           },
-        },
-      });
+        }),
+      );
       if (error) throw error;
       router.push("/auth/sign-up-success");
     } catch (error: unknown) {
-      setError(error instanceof Error ? error.message : "An error occurred");
+      const failure = describeAuthFailure(error, "sign-up");
+      if (failure.unreachable) {
+        setUnavailable(true);
+      } else {
+        setError(failure.message);
+      }
     } finally {
       setIsLoading(false);
     }
   };
 
-  if (!supabase) {
-    return <AccountsUnavailable title="Create Account" />;
+  if (!supabase || unavailable) {
+    return (
+      <AccountsUnavailable
+        title="Create Account"
+        reason={unavailable ? "unreachable" : "unconfigured"}
+        surface="sign-up"
+      />
+    );
   }
 
   return (

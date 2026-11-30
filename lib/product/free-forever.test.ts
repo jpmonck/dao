@@ -3,6 +3,14 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, it } from "node:test";
 
+import {
+  ACCOUNTS_UNAVAILABLE,
+  AuthDeadlineError,
+  describeAuthFailure,
+  isUnreachableError,
+  withDeadline,
+} from "../../app/auth/auth-error";
+
 /**
  * Dao is free, forever, for everyone. That is a product decision, and product
  * decisions rot when only prose defends them: the next person to add a "sign in
@@ -107,5 +115,111 @@ describe("free forever", () => {
     // that a beginner touches must exist independently of the account system.
     assert.match(source("lib/hsk/local-progress.ts"), /localStorage|Storage/);
     assert.match(source("lib/review/local.ts"), /LOCAL_REVIEW_KEY/);
+  });
+});
+
+/**
+ * A rejected `fetch` used to reach the password field as its own words:
+ * WebKit says "Load failed", Chromium says "Failed to fetch". Neither is a
+ * sentence about the learner's account, and 1,175 passing tests did not
+ * notice — because none of them looked at what the auth pages render.
+ */
+const AUTH_PAGES = ["app/auth/sign-up/page.tsx", "app/auth/login/page.tsx"];
+
+describe("auth says what is true when accounts are unreachable", () => {
+  it("never copies a transport error's own message into the auth UI", () => {
+    for (const file of AUTH_PAGES) {
+      const text = withoutComments(file);
+      assert.doesNotMatch(
+        text,
+        /\b(?:error|err|cause)\.message\b/,
+        `${file} reads a raw error message; run it through describeAuthFailure so a transport string cannot reach JSX`,
+      );
+      assert.match(
+        text,
+        /describeAuthFailure\(/,
+        `${file} must classify auth failures rather than printing them`,
+      );
+    }
+  });
+
+  it("names where progress lives when accounts are temporarily unavailable", () => {
+    const copy = source("app/auth/auth-error.ts");
+    const message = ACCOUNTS_UNAVAILABLE["sign-up"];
+
+    assert.match(message, /Accounts are temporarily unavailable\./);
+    assert.match(message, /Your progress is saved in this browser/);
+    assert.match(message, /carry it to other devices/);
+    assert.ok(
+      copy.includes(message),
+      "the shipped copy must be the constant the panel renders, not a second draft",
+    );
+    assert.match(
+      source("app/auth/accounts-unavailable.tsx"),
+      /accountsUnavailableMessage\(surface\)/,
+      "the panel must render the shared sentence",
+    );
+    assert.doesNotMatch(
+      message,
+      /\b(?:paywall|premium|subscription|free trial|upgrade|pricing)\b/i,
+    );
+  });
+});
+
+describe("auth failure classification", () => {
+  const transportFailures: Array<[string, unknown]> = [
+    ["WebKit's Load failed", new TypeError("Load failed")],
+    ["Chromium's Failed to fetch", new TypeError("Failed to fetch")],
+    [
+      "a refused socket",
+      Object.assign(new Error("connect ECONNREFUSED 127.0.0.1:443"), {
+        code: "ECONNREFUSED",
+      }),
+    ],
+    [
+      "an axios-style NetworkError",
+      Object.assign(new Error("Network Error"), {
+        name: "NetworkError",
+        isAxiosError: true,
+      }),
+    ],
+    [
+      "a Node fetch failure with a DNS cause",
+      Object.assign(new TypeError("fetch failed"), {
+        cause: Object.assign(new Error("getaddrinfo ENOTFOUND"), {
+          code: "ENOTFOUND",
+        }),
+      }),
+    ],
+    ["a deadline", new AuthDeadlineError()],
+  ];
+
+  for (const [label, error] of transportFailures) {
+    it(`treats ${label} as unreachable`, () => {
+      assert.equal(isUnreachableError(error), true);
+      assert.equal(describeAuthFailure(error, "sign-up").unreachable, true);
+    });
+  }
+
+  it("does not mistake a wrong password for an unreachable host", () => {
+    const wrongPassword = Object.assign(new Error("Invalid login credentials"), {
+      name: "AuthApiError",
+      status: 400,
+      code: "invalid_credentials",
+    });
+
+    assert.equal(isUnreachableError(wrongPassword), false);
+
+    const failure = describeAuthFailure(wrongPassword, "login");
+    assert.equal(failure.unreachable, false);
+    assert.match(failure.message, /password/i);
+    assert.notEqual(failure.message, ACCOUNTS_UNAVAILABLE.login);
+  });
+
+  it("lets a hung request settle into the honest sentence", async () => {
+    await assert.rejects(
+      withDeadline(new Promise<never>(() => {}), 20),
+      (error: unknown) => error instanceof AuthDeadlineError,
+    );
   });
 });
