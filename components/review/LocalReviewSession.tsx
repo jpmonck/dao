@@ -42,12 +42,13 @@ function dueLabel(date: Date | null): string {
   const diff = date.getTime() - Date.now();
   if (diff <= 0) return "now";
   const days = diff / (24 * 60 * 60 * 1000);
-  return formatInterval(days);
+  return `in ${formatInterval(days)}`;
 }
 
 /**
- * Browser-only FSRS review. Cards never leave this device, and the queue is
- * seeded from the learner's placed band rather than from unit 1.
+ * Browser-only FSRS review. Cards never leave this device. New cards are added
+ * only when the learner asks for them, from their placed band; completed units
+ * and readings seed their own words.
  */
 export function LocalReviewSession() {
   const [cards, setCards] = useState<LocalReviewCard[] | null>(null);
@@ -98,13 +99,11 @@ export function LocalReviewSession() {
   useEffect(() => {
     const placedBand = readStoredPlacement()?.band ?? 1;
     setBand(placedBand);
-    const existing = readLocalReviewCards();
-    if (existing.length === 0) {
-      void seed([], placedBand);
-    } else {
-      start(existing);
-    }
-  }, [seed, start]);
+    // An empty queue is a real state, not a prompt to invent cards: a new
+    // learner has not met these words yet. Show the empty state and let them
+    // add new words deliberately, or let a completed unit seed its own.
+    start(readLocalReviewCards());
+  }, [start]);
 
   const current = useMemo(
     () => (cards ? cards.find((card) => card.wordId === queue[0]) ?? null : null),
@@ -182,17 +181,25 @@ export function LocalReviewSession() {
 
   if (!current) {
     const next = nextLocalReviewDue(cards);
+    const emptyQueue = cards.length === 0;
+    const reviewedNote =
+      reviewed > 0
+        ? `${reviewed} ${reviewed === 1 ? "card" : "cards"} reviewed in this browser. `
+        : "";
     return (
       <div className="space-y-5">
         <div className="rounded-panel border border-border bg-card p-5">
           <h2 className="text-base font-semibold">
-            {reviewed > 0 ? "Done for today" : "Nothing due right now"}
+            {reviewed > 0
+              ? "Done for today"
+              : emptyQueue
+                ? "No cards yet"
+                : "Nothing due right now"}
           </h2>
           <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-            {reviewed > 0
-              ? `${reviewed} ${reviewed === 1 ? "card" : "cards"} reviewed in this browser. `
-              : ""}
-            Next due in {dueLabel(next)}. This schedule lives only in this browser.
+            {emptyQueue
+              ? "The queue is empty. Finish a unit, add words from a reading, or add 20 new words now. Everything stays in this browser."
+              : `${reviewedNote}Next due ${dueLabel(next)}. This schedule lives only in this browser.`}
           </p>
           <div className="mt-4 flex flex-wrap gap-2 text-sm">
             <button

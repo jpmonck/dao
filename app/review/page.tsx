@@ -85,7 +85,8 @@ function BrowserReview({ configured }: { configured: boolean }) {
         <CardContent className="space-y-4">
           <p className="text-sm leading-relaxed text-muted-foreground">
             A real FSRS queue, scheduled and stored on this device. It starts
-            from your placement band. No account, no server call.
+            from your placement band. No account required, and the schedule
+            never leaves this device.
           </p>
           <LocalReviewSession />
           <p className="border-t border-border pt-3 text-xs leading-relaxed text-muted-foreground">
