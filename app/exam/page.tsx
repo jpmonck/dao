@@ -133,11 +133,13 @@ export default function ExamPage() {
             <li>The clock is per section. A finished section locks, and its leftover time is lost.</li>
             <li>
               There is no pause. Closing the tab keeps burning the clock; reopening resumes the
-              sitting where the clock left it, with the answers you had written.
+              sitting where the clock left it, with the answers you had written — that needs this
+              browser&apos;s storage to be enabled.
             </li>
             <li>
               The answer key never reaches the browser. The paper is marked on the server when you
-              finish, and the mark is kept in this browser.
+              finish, and the mark is kept in this browser — that needs this browser&apos;s storage
+              to be enabled.
             </li>
             <li>
               A result is one sample, not a verdict. The readiness panel states its sample size and

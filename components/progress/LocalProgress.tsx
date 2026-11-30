@@ -60,6 +60,11 @@ function dueLabel(date: Date | null): string {
   return days < 1 ? `${Math.max(1, Math.round(days * 24))} hr` : `${Math.round(days)} days`;
 }
 
+function duePhrase(date: Date | null): string {
+  const label = dueLabel(date);
+  return label === "now" || label === "—" ? label : `in ${label}`;
+}
+
 /**
  * Account-free progress. Everything here is evidence the learner produced in
  * this browser; nothing is inferred, synced, or padded with a fake streak.
@@ -115,7 +120,7 @@ export function LocalProgress() {
           <h1 className="font-display text-display">Your progress</h1>
           <p className="text-base leading-relaxed text-muted-foreground">
             {log.length === 0
-              ? "Nothing recorded in this browser yet. Drills write here as you answer, with no account."
+              ? "No drills answered in this browser yet. Drills write here as you answer, with no account."
               : `Evidence from this browser: ${log.length} answered ${log.length === 1 ? "item" : "items"} across ${activeDays} ${activeDays === 1 ? "day" : "days"}.`}
           </p>
         </header>
@@ -192,7 +197,7 @@ export function LocalProgress() {
           <p className="mt-1 text-sm text-muted-foreground">
             {reviewCards.length === 0
               ? "No FSRS cards in this browser yet. The queue is seeded from your placed band and never leaves this device."
-              : `${dueLocalReviewCards(reviewCards).length} due now · ${reviewCards.length} cards in this browser · next due in ${dueLabel(nextLocalReviewDue(reviewCards))}.`}
+              : `${dueLocalReviewCards(reviewCards).length} due now · ${reviewCards.length} cards in this browser · next due ${duePhrase(nextLocalReviewDue(reviewCards))}.`}
           </p>
         </section>
 

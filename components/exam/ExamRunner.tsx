@@ -300,7 +300,7 @@ export function ExamRunner({ paper }: { paper: ClientPaper }) {
           <li>
             There is no pause. Closing the tab does not stop the clock — it keeps burning, exactly
             as the real paper would. Answers are kept, and the sitting resumes where the clock left
-            it.
+            it, as long as this browser&apos;s storage is enabled.
           </li>
         </ul>
 

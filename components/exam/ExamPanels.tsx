@@ -286,8 +286,8 @@ export function HistoryPanel({ band }: { band: number }) {
 
       {rows.length === 0 ? (
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-          No completed paper at this band yet. Pick one above; the result is kept in this browser,
-          and nothing is sent to an account.
+          No completed paper at this band yet. Pick one above; the result is kept in this browser
+          when storage is enabled, and nothing is sent to an account.
         </p>
       ) : (
         <>
