@@ -1,6 +1,7 @@
 "use client";
 
 import { createOptionalClient } from "@/lib/supabase/client";
+import { pendingLabel, usePendingStatus } from "@/components/auth/pending";
 import { AccountsUnavailable } from "../accounts-unavailable";
 import {
   describeAuthFailure,
@@ -27,16 +28,19 @@ export default function SignUpPage() {
   const [password, setPassword] = useState("");
   const [displayName, setDisplayName] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const [mailerError, setMailerError] = useState(false);
   const [existingAccount, setExistingAccount] = useState(false);
   const [unavailable, setUnavailable] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
+  const status = usePendingStatus(isLoading, "sign-up");
 
   const handleSignUp = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!supabase) return;
     setIsLoading(true);
     setError(null);
+    setMailerError(false);
     setExistingAccount(false);
 
     try {
@@ -89,6 +93,9 @@ export default function SignUpPage() {
       if (failure.unreachable) {
         setUnavailable(true);
       } else {
+        // A broken mailer is not a red field error: the account service is up
+        // and the learner can keep studying. Say so in the calm notice style.
+        setMailerError(failure.mailer);
         setError(failure.message);
       }
     } finally {
@@ -170,10 +177,36 @@ export default function SignUpPage() {
                     .
                   </div>
                 )}
-                {error && <p className="text-sm text-danger">{error}</p>}
-                <Button type="submit" className="w-full" disabled={isLoading}>
-                  {isLoading ? "Creating account..." : "Sign Up"}
+                {error &&
+                  (mailerError ? (
+                    <div className="rounded-lg border border-border bg-muted p-3 text-sm leading-relaxed text-text-muted">
+                      {error}
+                    </div>
+                  ) : (
+                    <p className="text-sm text-danger">{error}</p>
+                  ))}
+                {/*
+                  Disabled + `aria-busy` while in flight, with a polite live
+                  region so the label change is announced instead of silently
+                  swapped. The live region only adds the "waking up" line after
+                  a few seconds (components/auth/pending.ts), so a normal
+                  sub-second request never reads as slow.
+                */}
+                <Button
+                  type="submit"
+                  className="w-full"
+                  disabled={isLoading}
+                  aria-busy={isLoading}
+                >
+                  {isLoading ? pendingLabel("sign-up") : "Sign Up"}
                 </Button>
+                <p
+                  role="status"
+                  aria-live="polite"
+                  className="min-h-5 text-sm leading-relaxed text-text-muted"
+                >
+                  {status}
+                </p>
               </div>
               <div className="mt-4 text-center text-sm">
                 Already have an account?{" "}

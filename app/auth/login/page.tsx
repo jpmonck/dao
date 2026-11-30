@@ -1,6 +1,7 @@
 "use client";
 
 import { createOptionalClient } from "@/lib/supabase/client";
+import { pendingLabel, usePendingStatus } from "@/components/auth/pending";
 import { AccountsUnavailable } from "../accounts-unavailable";
 import {
   describeAuthFailure,
@@ -28,6 +29,7 @@ export default function LoginPage() {
   const [unavailable, setUnavailable] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
+  const status = usePendingStatus(isLoading, "login");
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -105,9 +107,28 @@ export default function LoginPage() {
                   />
                 </div>
                 {error && <p className="text-sm text-danger">{error}</p>}
-                <Button type="submit" className="w-full" disabled={isLoading}>
-                  {isLoading ? "Logging in..." : "Login"}
+                {/*
+                  The button changes label and is disabled while the request is
+                  in flight; `aria-busy` tells assistive tech the control is
+                  working rather than inert. The live region below is what
+                  announces the change, since a silently swapped label is not
+                  read out.
+                */}
+                <Button
+                  type="submit"
+                  className="w-full"
+                  disabled={isLoading}
+                  aria-busy={isLoading}
+                >
+                  {isLoading ? pendingLabel("login") : "Login"}
                 </Button>
+                <p
+                  role="status"
+                  aria-live="polite"
+                  className="min-h-5 text-sm leading-relaxed text-text-muted"
+                >
+                  {status}
+                </p>
               </div>
               <div className="mt-4 text-center text-sm">
                 Don't have an account?{" "}

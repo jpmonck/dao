@@ -41,6 +41,7 @@ export default function SignUpSuccessPage() {
   const [sending, setSending] = useState(false);
   const [requested, setRequested] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [mailerError, setMailerError] = useState(false);
 
   // sessionStorage only exists in the browser. Reading it in an effect keeps
   // the server render and the first client render identical.
@@ -53,6 +54,7 @@ export default function SignUpSuccessPage() {
     if (!supabase) return;
     setSending(true);
     setError(null);
+    setMailerError(false);
     setRequested(null);
 
     try {
@@ -66,6 +68,7 @@ export default function SignUpSuccessPage() {
       // "email rate limit exceeded" into a sentence, and a rejected fetch into
       // the calm one; neither reaches JSX as the provider's own words.
       const failure = describeAuthFailure(caught, "sign-up");
+      setMailerError(failure.mailer);
       setError(failure.message);
     } finally {
       setSending(false);
@@ -148,7 +151,14 @@ export default function SignUpSuccessPage() {
                 {sending ? "Requesting another email..." : "Resend confirmation email"}
               </Button>
               {requested && <p className="text-sm text-text-muted">{requested}</p>}
-              {error && <p className="text-sm text-danger">{error}</p>}
+              {error &&
+                (mailerError ? (
+                  <div className="rounded-lg border border-border bg-muted p-3 text-sm leading-relaxed text-text-muted">
+                    {error}
+                  </div>
+                ) : (
+                  <p className="text-sm text-danger">{error}</p>
+                ))}
             </form>
 
             <Link href="/auth/login" className="block">

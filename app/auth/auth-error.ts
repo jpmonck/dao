@@ -32,11 +32,19 @@ export function accountsUnavailableMessage(surface: AuthSurface): string {
  * the configured project), and that rejection is what reaches the learner. But
  * a resolver that black-holes DNS can leave `fetch` pending for half a minute,
  * so the submit handler races the request against this deadline and treats
- * expiry as "no answer". Four seconds sits well above a healthy sign-up round
- * trip (so a slow-but-working account service is not mislabelled) and well
- * below the wait that a learner would read as a hang.
+ * expiry as "no answer".
+ *
+ * The number is set by the other slow case, which is not a failure at all: a
+ * Supabase project that was paused boots Postgres and GoTrue on the first
+ * request, and that cold start takes tens of seconds while every later request
+ * answers in ~50 ms. Four seconds was inside that boot window, so a login that
+ * would have succeeded was reported as "accounts are temporarily unavailable".
+ * Fifteen seconds leaves room for a cold project to finish without leaving a
+ * learner on a dead spinner: the pages now show a pending label immediately and
+ * a "waking up" line after `SLOW_HINT_MS` (4 s), and a genuinely dead host
+ * still rejects in ~0.1 s, so the fast-fail case stays fast.
  */
-export const AUTH_DEADLINE_MS = 4000;
+export const AUTH_DEADLINE_MS = 15000;
 
 export class AuthDeadlineError extends Error {
   constructor() {
@@ -170,9 +178,34 @@ const AUTH_MESSAGE_OVERRIDES: Array<[RegExp, string]> = [
   ],
 ];
 
+/**
+ * The site's own mailer is broken.
+ *
+ * A project with no SMTP configured does not fail the request softly: sign-up
+ * answers `500 {"error_code":"unexpected_failure","msg":"Error sending
+ * confirmation email"}`. Treating that as "accounts are temporarily
+ * unavailable" is a lie twice over — the account service answered, and the
+ * confirmation email will never arrive, not just late. The learner can still
+ * study; that is what the sentence says, and it promises no delivery.
+ */
+export const MAILER_UNAVAILABLE =
+  "This site can't send confirmation email right now. Your progress is still saved in this browser — you can keep studying and confirm your address later.";
+
+/**
+ * A 5xx whose message is about sending mail, and only that.
+ *
+ * "Error sending confirmation email" is the live shape; the others are the
+ * provider's neighbouring wordings. A bare "Internal server error" or a 5xx
+ * with no message stays "unavailable", because that is a different failure.
+ */
+const MAILER_FAILURE_MESSAGE =
+  /(?:error|failed|could not|unable)\s+(?:to\s+)?send[^.]*\be-?mail\b|e-?mail[^.]*\b(?:could not|failed to|cannot|can't)\s+be\s+sent|\bsmtp\b/i;
+
 export interface AuthFailure {
   /** True when there was no answer to show; the caller should say so calmly. */
   unreachable: boolean;
+  /** True when the site's mailer could not send, not the account service. */
+  mailer: boolean;
   /** Learner-facing text. Never the transport's own message. */
   message: string;
 }
@@ -181,9 +214,14 @@ export interface AuthFailure {
  * Turn anything thrown by an auth call into copy that is true.
  *
  * Only a 4xx answer from an auth endpoint — a real, server-authored rejection
- * such as a wrong password — is passed through. Everything else (a rejected
- * `fetch`, a timeout, a 5xx, a shapeless throw) becomes the calm
- * "temporarily unavailable" sentence, so no transport string can reach JSX.
+ * such as a wrong password — is passed through. A rejected `fetch`, a timeout
+ * and a shapeless throw become the calm "temporarily unavailable" sentence, so
+ * no transport string can reach JSX.
+ *
+ * A 5xx is normally also "unavailable", with one narrow exception: when its
+ * message is about sending mail, the account service is up and only the
+ * mailer is broken (`MAILER_UNAVAILABLE`). Everything else 5xx stays
+ * unavailable — this must not become "any 500 means the mailer".
  */
 export function describeAuthFailure(
   error: unknown,
@@ -192,21 +230,27 @@ export function describeAuthFailure(
   const unavailableMessage = accountsUnavailableMessage(surface);
 
   if (isUnreachableError(error)) {
-    return { unreachable: true, message: unavailableMessage };
+    return { unreachable: true, mailer: false, message: unavailableMessage };
   }
 
   const own = textOf(asErrorLike(error).message).trim();
   const status = statusOf(error);
   const isAuthRejection =
     own.length > 0 && status !== null && status >= 400 && status < 500;
+  const isServerError =
+    own.length > 0 && status !== null && status >= 500 && status < 600;
+
+  if (isServerError && MAILER_FAILURE_MESSAGE.test(own)) {
+    return { unreachable: false, mailer: true, message: MAILER_UNAVAILABLE };
+  }
 
   if (!isAuthRejection) {
-    return { unreachable: true, message: unavailableMessage };
+    return { unreachable: true, mailer: false, message: unavailableMessage };
   }
 
   for (const [pattern, copy] of AUTH_MESSAGE_OVERRIDES) {
-    if (pattern.test(own)) return { unreachable: false, message: copy };
+    if (pattern.test(own)) return { unreachable: false, mailer: false, message: copy };
   }
 
-  return { unreachable: false, message: own };
+  return { unreachable: false, mailer: false, message: own };
 }

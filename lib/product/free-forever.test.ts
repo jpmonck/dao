@@ -5,11 +5,20 @@ import { describe, it } from "node:test";
 
 import {
   ACCOUNTS_UNAVAILABLE,
+  AUTH_DEADLINE_MS,
   AuthDeadlineError,
+  MAILER_UNAVAILABLE,
   describeAuthFailure,
   isUnreachableError,
   withDeadline,
 } from "../../app/auth/auth-error";
+import {
+  SLOW_HINT,
+  SLOW_HINT_MS,
+  pendingLabel,
+  pendingStatus,
+  slowHintVisible,
+} from "../../components/auth/pending";
 import { DEFAULT_NEXT, safeNextPath } from "../../app/auth/callback/next-path";
 
 /**
@@ -240,6 +249,139 @@ describe("auth failure classification", () => {
     assert.doesNotMatch(failure.message, /email rate limit exceeded/i);
     assert.match(failure.message, /wait/i);
     assert.match(failure.message, /spam/i);
+  });
+
+  it("still reports a real credentials rejection as credentials", () => {
+    const wrongPassword = Object.assign(new Error("Invalid login credentials"), {
+      name: "AuthApiError",
+      status: 400,
+      code: "invalid_credentials",
+    });
+
+    const failure = describeAuthFailure(wrongPassword, "login");
+    assert.equal(failure.unreachable, false);
+    assert.equal(failure.mailer, false);
+    assert.equal(failure.message, "Email or password is incorrect.");
+    assert.notEqual(failure.message, ACCOUNTS_UNAVAILABLE.login);
+  });
+});
+
+/**
+ * The live shape of a project with no SMTP configured: sign-up answers
+ *
+ *   500 {"error_code":"unexpected_failure","msg":"Error sending confirmation email"}
+ *
+ * The old classifier funnelled every non-4xx into "accounts are temporarily
+ * unavailable", which is false in both halves — the account service answered,
+ * and the mail will never arrive, not merely late. It needs its own sentence,
+ * and the match must stay narrow: a bare 500 is still "unavailable".
+ */
+describe("a broken mailer is not an unreachable account service", () => {
+  it("names the mailer for the live 500, and promises no delivery", () => {
+    const noSmtp = Object.assign(new Error("Error sending confirmation email"), {
+      name: "AuthApiError",
+      status: 500,
+      code: "unexpected_failure",
+    });
+
+    const failure = describeAuthFailure(noSmtp, "sign-up");
+    assert.equal(failure.unreachable, false, "the account service answered");
+    assert.equal(failure.mailer, true);
+    assert.equal(failure.message, MAILER_UNAVAILABLE);
+    assert.notEqual(failure.message, ACCOUNTS_UNAVAILABLE["sign-up"]);
+    // The provider's own words must not reach the learner.
+    assert.doesNotMatch(failure.message, /error sending/i);
+    // No promise that the email will turn up.
+    assert.doesNotMatch(failure.message, /will (?:arrive|be delivered|send)/i);
+    assert.match(failure.message, /browser/i, "it must say where progress still lives");
+  });
+
+  it("keeps a bare 5xx as the unreachable sentence", () => {
+    const generic = Object.assign(new Error("Internal server error"), {
+      name: "AuthApiError",
+      status: 500,
+      code: "unexpected_failure",
+    });
+
+    const failure = describeAuthFailure(generic, "sign-up");
+    assert.equal(failure.unreachable, true);
+    assert.equal(failure.mailer, false);
+    assert.equal(failure.message, ACCOUNTS_UNAVAILABLE["sign-up"]);
+  });
+
+  it("does not read a mailer phrase on a 4xx as a mailer failure", () => {
+    const rejected = Object.assign(new Error("Email address is invalid"), {
+      name: "AuthApiError",
+      status: 422,
+    });
+
+    const failure = describeAuthFailure(rejected, "sign-up");
+    assert.equal(failure.mailer, false);
+    assert.notEqual(failure.message, MAILER_UNAVAILABLE);
+  });
+});
+
+/**
+ * The deadline used to be four seconds, which is inside the boot window of a
+ * Supabase project coming back from a pause: the first request boots Postgres
+ * and GoTrue and takes tens of seconds, while every later one answers in ~50 ms.
+ * A login that would have succeeded was being labelled "unavailable". The
+ * pending state below is what keeps the longer wait legible.
+ */
+describe("the auth deadline is outside the cold-start window", () => {
+  it("allows a paused project to finish booting", () => {
+    assert.equal(AUTH_DEADLINE_MS, 15000);
+    assert.ok(
+      AUTH_DEADLINE_MS >= 12000,
+      "four seconds sat inside the cold boot, so a successful login was mislabelled",
+    );
+    assert.ok(
+      AUTH_DEADLINE_MS <= 20000,
+      "beyond ~20 s a learner is staring at a spinner; a dead host must stay fast",
+    );
+  });
+
+  it("still settles a hung request", async () => {
+    await assert.rejects(
+      withDeadline(new Promise<never>(() => {}), 20),
+      (error: unknown) => error instanceof AuthDeadlineError,
+    );
+  });
+});
+
+describe("the pending state is honest and late", () => {
+  it("hides the wake-up line for a normal request", () => {
+    assert.equal(slowHintVisible(false, 0), false);
+    assert.equal(slowHintVisible(true, 0), false);
+    assert.equal(slowHintVisible(true, SLOW_HINT_MS - 1), false);
+    assert.equal(slowHintVisible(true, SLOW_HINT_MS), true);
+  });
+
+  it("shows the work immediately and the length of the wait only later", () => {
+    assert.equal(pendingStatus(false, 10000, "login"), "");
+    assert.equal(pendingStatus(true, 0, "login"), pendingLabel("login"));
+    assert.equal(pendingStatus(true, 0, "sign-up"), pendingLabel("sign-up"));
+    assert.equal(pendingStatus(true, SLOW_HINT_MS, "login"), SLOW_HINT);
+    assert.match(pendingLabel("login"), /signing you in/i);
+    assert.match(pendingLabel("sign-up"), /creating your account/i);
+    assert.match(SLOW_HINT, /wakes? up/i);
+  });
+
+  it("keeps the hint late enough that a normal login does not read as slow", () => {
+    assert.ok(SLOW_HINT_MS >= 3000, "the wake-up line must not appear on a 50 ms login");
+    assert.ok(SLOW_HINT_MS < AUTH_DEADLINE_MS, "the hint must arrive before the deadline gives up");
+  });
+
+  it("renders as a disabled, busy control announced through a live region", () => {
+    for (const file of ["app/auth/login/page.tsx", "app/auth/sign-up/page.tsx"]) {
+      const page = withoutComments(file);
+      assert.match(page, /aria-busy=\{isLoading\}/, `${file} must mark the control busy`);
+      assert.match(page, /disabled=\{isLoading\}/, `${file} must disable submit while in flight`);
+      assert.match(page, /role="status"/, `${file} needs a status region`);
+      assert.match(page, /aria-live="polite"/, `${file} must announce the change`);
+      assert.match(page, /pendingLabel\(/, `${file} must label the work, not just swap text`);
+      assert.match(page, /usePendingStatus\(isLoading/, `${file} must drive the state from the request`);
+    }
   });
 });
 
