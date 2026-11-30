@@ -33,7 +33,8 @@ export type Domain =
   | "listening"
   | "speaking"
   | "writing"
-  | "culture";
+  | "culture"
+  | "exam";
 
 export const DOMAINS: Domain[] = [
   "sound",
@@ -45,6 +46,7 @@ export const DOMAINS: Domain[] = [
   "speaking",
   "writing",
   "culture",
+  "exam",
 ];
 
 export const DOMAIN_LABEL: Record<Domain, string> = {
@@ -57,6 +59,7 @@ export const DOMAIN_LABEL: Record<Domain, string> = {
   speaking: "Speaking",
   writing: "Writing",
   culture: "Culture",
+  exam: "Exam",
 };
 
 export const DOMAIN_BLURB: Record<Domain, string> = {
@@ -69,6 +72,7 @@ export const DOMAIN_BLURB: Record<Domain, string> = {
   speaking: "Production with correction. It does not repair listening, so it is scheduled beside it.",
   writing: "Typing first for most goals. Handwriting is a separate, slower track.",
   culture: "Allusion, idiom and canon. This is where 'fluent' and 'educated' stop being the same word.",
+  exam: "Measurement, not a skill. A timed paper shows where the other domains actually stand — and its error bar is part of the answer.",
 };
 
 /**

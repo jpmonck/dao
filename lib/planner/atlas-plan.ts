@@ -121,6 +121,15 @@ export const ACTIVITIES: Record<Domain, Activity> = {
     // reader yet.
     approximate: true,
   },
+  exam: {
+    title: "Timed mock paper",
+    href: "/exam",
+    doing:
+      "One fixed paper under the real section clocks, then read where the minutes and the marks actually went.",
+    // Measurement is not training, so this never crowds out practice: the
+    // planner only reaches for it when the other domains have nothing due.
+    approximate: false,
+  },
 };
 
 export type AtlasBlockKind = "review" | "milestone" | "repair";

@@ -835,11 +835,10 @@ export const MILESTONES: Milestone[] = [
   // ------------------------------------------------------------------ exam ---
   {
     id: "exam.mock",
-    // The atlas has no separate assessment domain, and the planner test that
-    // every domain has an activity is not ours to change. The mock is filed
-    // under reading because that is the comprehension skill it measures most
-    // of, with the title and evidence saying plainly that it is a full paper.
-    domain: "reading",
+    // Assessment is its own domain rather than filed under reading: passing a
+    // paper measures comprehension across three skills, and counting it as
+    // reading progress would inflate a domain the paper does not train.
+    domain: "exam",
     tier: 2,
     title: "Pass a full, timed mock paper",
     can: "Sit a scaled three-skill paper in one session, keep to the section clocks, and reach the exam's 60% pass mark.",
