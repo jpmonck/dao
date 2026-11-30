@@ -99,57 +99,11 @@ export function RadicalDetailView({ radical, onStartPractice, userLevel }: Radic
     }
   }
 
-  async function loadUserProgress() {
-    if (!radical || !radical.id) {
-      console.warn('RadicalDetailView: No radical or radical.id provided');
-      return;
-    }
-    
-    // The browser record exists for every learner. Read it first so a
-    // signed-out practice answer is visible here too.
-    const localMastery = readLocalRadicals().radicals[radical.id]?.mastery ?? 0;
-    setMastery(localMastery);
-
-    const supabase = createClient();
-    const { data: { user }, error: userError } = await supabase.auth.getUser();
-    
-    if (userError) {
-      console.error('Error getting user:', userError);
-      return;
-    }
-    
-    if (!user) {
-      return;
-    }
-    
-    try {
-      const { data: progress, error: progressError } = await supabase
-        .from('user_radical_progress')
-        .select('mastery_level')
-        .eq('user_id', user.id)
-        .eq('radical_id', radical.id)
-        .maybeSingle(); // Use maybeSingle() to handle missing rows gracefully
-
-      if (progressError) {
-        // Only log if it's not a "not found" error (PGRST116)
-        if (progressError.code !== 'PGRST116') {
-          console.error('Error loading radical progress:', {
-            code: progressError.code,
-            message: progressError.message,
-            details: progressError.details,
-            hint: progressError.hint
-          });
-        }
-        // Don't set mastery if there's an error (will default to 0)
-        return;
-      }
-
-      if (progress) {
-        setMastery(Math.max(localMastery, progress.mastery_level));
-      }
-    } catch (error) {
-      console.error('Unexpected error loading radical progress:', error);
-    }
+  function loadUserProgress() {
+    if (!radical || !radical.id) return;
+    // The browser record is the record. There is no account read here: a
+    // radical is content, and mastery lives in `dao.radicals.v1`.
+    setMastery(readLocalRadicals().radicals[radical.id]?.mastery ?? 0);
   }
 
   if (!radical) {

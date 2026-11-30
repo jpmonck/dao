@@ -4,22 +4,13 @@ import { useState, useEffect } from 'react';
 import { RadicalCard } from './RadicalCard';
 import { GameProgress } from './GameProgress';
 import { RadicalDetailView } from '@/components/radicals/RadicalDetailView';
-import { createClient } from '@/lib/supabase/client';
 import {
   levelForXp,
   readLocalRadicals,
   RADICALS_CHANGED_EVENT,
 } from '@/lib/practice/local-progress';
-
-interface Radical {
-  id: string;
-  radical: string;
-  meaning: string;
-  pinyin?: string;
-  story_mnemonic?: string;
-  difficulty_level: number;
-  unlocked_at_level: number;
-}
+import { radicalsInPracticeOrder } from '@/lib/practice/radicals';
+import type { RadicalEntry } from '@/content/schema';
 
 interface UserProgress {
   radical_id: string;
@@ -28,7 +19,9 @@ interface UserProgress {
 }
 
 export function UnifiedLearningInterface() {
-  const [radicals, setRadicals] = useState<Radical[]>([]);
+  // Static corpus first (identical on the server and the client); the browser
+  // record is read after mount so hydration stays deterministic.
+  const [radicals] = useState<RadicalEntry[]>(() => radicalsInPracticeOrder());
   const [userProgress, setUserProgress] = useState<Record<string, UserProgress>>({});
   const [gameState, setGameState] = useState({
     currentLevel: 1,
@@ -36,16 +29,12 @@ export function UnifiedLearningInterface() {
     dailyStreak: 0,
     xpProgress: { current: 0, required: 100, percentage: 0 },
   });
-  const [selectedRadical, setSelectedRadical] = useState<Radical | null>(null);
+  const [selectedRadical, setSelectedRadical] = useState<RadicalEntry | null>(null);
   const [selectedPracticeMode, setSelectedPracticeMode] = useState<string | null>(null);
-  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    loadData();
-
     // Listen for radical selection from navigation
     const handleRadicalSelect = (event: CustomEvent) => {
-      console.log('UnifiedLearningInterface: Radical selected', event.detail);
       setSelectedRadical(event.detail);
       setSelectedPracticeMode(null);
     };
@@ -77,6 +66,7 @@ export function UnifiedLearningInterface() {
         },
       });
     };
+    onLocalChange();
     window.addEventListener(RADICALS_CHANGED_EVENT, onLocalChange);
 
     return () => {
@@ -84,98 +74,6 @@ export function UnifiedLearningInterface() {
       window.removeEventListener(RADICALS_CHANGED_EVENT, onLocalChange);
     };
   }, []);
-
-  async function loadData() {
-    const supabase = createClient();
-    
-    try {
-      // Load radicals
-      const { data: radicalsData } = await supabase
-        .from('learning_radicals')
-        .select('*')
-        .order('unlocked_at_level', { ascending: true })
-        .order('difficulty_level', { ascending: true });
-
-      if (radicalsData) {
-        setRadicals(radicalsData);
-      }
-
-      // Load this browser's progress first: it exists for every learner.
-      const local = readLocalRadicals();
-      const progressMap: Record<string, UserProgress> = {};
-      for (const [id, progress] of Object.entries(local.radicals)) {
-        progressMap[id] = {
-          radical_id: id,
-          mastery_level: progress.mastery,
-          unlocked: progress.mastery > 0,
-        };
-      }
-      let level = levelForXp(local.xp);
-      let totalXP = local.xp;
-      let streak = 0;
-
-      // The account copy is merged over it when available.
-      const { data: { user } } = await supabase.auth.getUser();
-      if (user) {
-        const { data: progressData, error: progressError } = await supabase
-          .from('user_radical_progress')
-          .select('*')
-          .eq('user_id', user.id);
-
-        if (progressError) {
-          console.error('Error loading radical progress:', progressError);
-        }
-
-        const { data: gameData, error: gameError } = await supabase
-          .from('user_game_progress')
-          .select('*')
-          .eq('user_id', user.id)
-          .maybeSingle(); // Use maybeSingle() instead of single() to handle missing rows gracefully
-
-        progressData?.forEach(p => {
-          progressMap[p.radical_id] = {
-            radical_id: p.radical_id,
-            mastery_level: p.mastery_level,
-            unlocked: p.mastery_level > 0,
-          };
-        });
-
-        if (gameError) {
-          console.error('Error loading game progress:', gameError);
-        }
-
-        if (gameData) {
-          level = Math.max(level, gameData.current_level || 1);
-          totalXP = Math.max(totalXP, gameData.total_xp || 0);
-          streak = gameData.daily_streak || 0;
-        }
-      }
-
-      setUserProgress(progressMap);
-      setGameState({
-        currentLevel: level,
-        totalXP,
-        dailyStreak: streak,
-        xpProgress: {
-          current: totalXP % 100,
-          required: 100,
-          percentage: ((totalXP % 100) / 100) * 100,
-        },
-      });
-    } catch (error) {
-      console.error('Error loading data:', error);
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  if (loading) {
-    return (
-      <div className="flex items-center justify-center h-screen">
-        <div className="text-lg">Loading...</div>
-      </div>
-    );
-  }
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 p-6 max-w-7xl mx-auto">

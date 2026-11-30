@@ -1,0 +1,1040 @@
+[
+  {
+    "id": "人",
+    "radical": "人",
+    "meaning": "person",
+    "pinyin": "rén",
+    "story_mnemonic": "Looks like a person walking with two legs",
+    "position_variants": {
+      "standalone": "人",
+      "left": "亻"
+    },
+    "common_characters": [
+      "你",
+      "他",
+      "们",
+      "好"
+    ],
+    "stroke_count": 2,
+    "difficulty_level": 1,
+    "unlocked_at_level": 1,
+    "radical_category": "body",
+    "visual_description": "Two legs walking"
+  },
+  {
+    "id": "口",
+    "radical": "口",
+    "meaning": "mouth",
+    "pinyin": "kǒu",
+    "story_mnemonic": "Square like an open mouth",
+    "position_variants": {
+      "standalone": "口"
+    },
+    "common_characters": [
+      "吃",
+      "叫",
+      "说",
+      "话"
+    ],
+    "stroke_count": 3,
+    "difficulty_level": 1,
+    "unlocked_at_level": 1,
+    "radical_category": "body",
+    "visual_description": "Square opening"
+  },
+  {
+    "id": "手",
+    "radical": "手",
+    "meaning": "hand",
+    "pinyin": "shǒu",
+    "story_mnemonic": "Fingers extending from palm",
+    "position_variants": {
+      "standalone": "手",
+      "left": "扌"
+    },
+    "common_characters": [
+      "打",
+      "拿",
+      "把",
+      "找"
+    ],
+    "stroke_count": 4,
+    "difficulty_level": 1,
+    "unlocked_at_level": 1,
+    "radical_category": "body",
+    "visual_description": "Hand with fingers"
+  },
+  {
+    "id": "日",
+    "radical": "日",
+    "meaning": "sun",
+    "pinyin": "rì",
+    "story_mnemonic": "Round sun with a dot inside",
+    "position_variants": {
+      "standalone": "日"
+    },
+    "common_characters": [
+      "明",
+      "早",
+      "晚",
+      "时"
+    ],
+    "stroke_count": 4,
+    "difficulty_level": 1,
+    "unlocked_at_level": 1,
+    "radical_category": "nature",
+    "visual_description": "Sun with center dot"
+  },
+  {
+    "id": "月",
+    "radical": "月",
+    "meaning": "moon",
+    "pinyin": "yuè",
+    "story_mnemonic": "Crescent moon shape",
+    "position_variants": {
+      "standalone": "月"
+    },
+    "common_characters": [
+      "明",
+      "朋",
+      "期",
+      "有"
+    ],
+    "stroke_count": 4,
+    "difficulty_level": 1,
+    "unlocked_at_level": 1,
+    "radical_category": "nature",
+    "visual_description": "Crescent moon"
+  },
+  {
+    "id": "水",
+    "radical": "水",
+    "meaning": "water",
+    "pinyin": "shuǐ",
+    "story_mnemonic": "Flowing water streams",
+    "position_variants": {
+      "standalone": "水",
+      "left": "氵"
+    },
+    "common_characters": [
+      "河",
+      "海",
+      "洗",
+      "流"
+    ],
+    "stroke_count": 4,
+    "difficulty_level": 1,
+    "unlocked_at_level": 1,
+    "radical_category": "nature",
+    "visual_description": "Flowing streams"
+  },
+  {
+    "id": "火",
+    "radical": "火",
+    "meaning": "fire",
+    "pinyin": "huǒ",
+    "story_mnemonic": "Flames rising upward",
+    "position_variants": {
+      "standalone": "火",
+      "bottom": "灬"
+    },
+    "common_characters": [
+      "热",
+      "烧",
+      "灯",
+      "烟"
+    ],
+    "stroke_count": 4,
+    "difficulty_level": 1,
+    "unlocked_at_level": 1,
+    "radical_category": "nature",
+    "visual_description": "Rising flames"
+  },
+  {
+    "id": "木",
+    "radical": "木",
+    "meaning": "tree",
+    "pinyin": "mù",
+    "story_mnemonic": "Tree with roots and branches",
+    "position_variants": {
+      "standalone": "木",
+      "left": "木"
+    },
+    "common_characters": [
+      "树",
+      "林",
+      "森",
+      "桌"
+    ],
+    "stroke_count": 4,
+    "difficulty_level": 1,
+    "unlocked_at_level": 1,
+    "radical_category": "nature",
+    "visual_description": "Tree structure"
+  },
+  {
+    "id": "金",
+    "radical": "金",
+    "meaning": "metal",
+    "pinyin": "jīn",
+    "story_mnemonic": "Ore in the ground with lid",
+    "position_variants": {
+      "standalone": "金",
+      "left": "钅"
+    },
+    "common_characters": [
+      "钱",
+      "银",
+      "铁",
+      "钢"
+    ],
+    "stroke_count": 8,
+    "difficulty_level": 1,
+    "unlocked_at_level": 1,
+    "radical_category": "nature",
+    "visual_description": "Metal ore"
+  },
+  {
+    "id": "土",
+    "radical": "土",
+    "meaning": "earth",
+    "pinyin": "tǔ",
+    "story_mnemonic": "Plant growing from soil",
+    "position_variants": {
+      "standalone": "土",
+      "left": "土"
+    },
+    "common_characters": [
+      "地",
+      "城",
+      "坐",
+      "在"
+    ],
+    "stroke_count": 3,
+    "difficulty_level": 1,
+    "unlocked_at_level": 1,
+    "radical_category": "nature",
+    "visual_description": "Soil mound"
+  },
+  {
+    "id": "心",
+    "radical": "心",
+    "meaning": "heart",
+    "pinyin": "xīn",
+    "story_mnemonic": "Heart shape with vessels",
+    "position_variants": {
+      "standalone": "心",
+      "left": "忄",
+      "bottom": "⺗"
+    },
+    "common_characters": [
+      "想",
+      "爱",
+      "情",
+      "快"
+    ],
+    "stroke_count": 4,
+    "difficulty_level": 2,
+    "unlocked_at_level": 2,
+    "radical_category": "body",
+    "visual_description": "Heart shape"
+  },
+  {
+    "id": "目",
+    "radical": "目",
+    "meaning": "eye",
+    "pinyin": "mù",
+    "story_mnemonic": "Eye with pupil",
+    "position_variants": {
+      "standalone": "目"
+    },
+    "common_characters": [
+      "看",
+      "眼",
+      "睛",
+      "睡"
+    ],
+    "stroke_count": 5,
+    "difficulty_level": 2,
+    "unlocked_at_level": 2,
+    "radical_category": "body",
+    "visual_description": "Eye shape"
+  },
+  {
+    "id": "耳",
+    "radical": "耳",
+    "meaning": "ear",
+    "pinyin": "ěr",
+    "story_mnemonic": "Ear shape",
+    "position_variants": {
+      "standalone": "耳"
+    },
+    "common_characters": [
+      "听",
+      "闻",
+      "声"
+    ],
+    "stroke_count": 6,
+    "difficulty_level": 2,
+    "unlocked_at_level": 2,
+    "radical_category": "body",
+    "visual_description": "Ear shape"
+  },
+  {
+    "id": "足",
+    "radical": "足",
+    "meaning": "foot",
+    "pinyin": "zú",
+    "story_mnemonic": "Foot with leg",
+    "position_variants": {
+      "standalone": "足",
+      "left": "⻊"
+    },
+    "common_characters": [
+      "跑",
+      "跳",
+      "路",
+      "跟"
+    ],
+    "stroke_count": 7,
+    "difficulty_level": 2,
+    "unlocked_at_level": 2,
+    "radical_category": "body",
+    "visual_description": "Foot and leg"
+  },
+  {
+    "id": "言",
+    "radical": "言",
+    "meaning": "speech",
+    "pinyin": "yán",
+    "story_mnemonic": "Words coming from mouth",
+    "position_variants": {
+      "standalone": "言",
+      "left": "讠"
+    },
+    "common_characters": [
+      "说",
+      "话",
+      "语",
+      "认"
+    ],
+    "stroke_count": 7,
+    "difficulty_level": 2,
+    "unlocked_at_level": 2,
+    "radical_category": "action",
+    "visual_description": "Speech symbol"
+  },
+  {
+    "id": "走",
+    "radical": "走",
+    "meaning": "walk",
+    "pinyin": "zǒu",
+    "story_mnemonic": "Person walking",
+    "position_variants": {
+      "standalone": "走",
+      "left": "辶"
+    },
+    "common_characters": [
+      "跑",
+      "赶",
+      "起",
+      "超"
+    ],
+    "stroke_count": 7,
+    "difficulty_level": 2,
+    "unlocked_at_level": 2,
+    "radical_category": "action",
+    "visual_description": "Walking person"
+  },
+  {
+    "id": "大",
+    "radical": "大",
+    "meaning": "big",
+    "pinyin": "dà",
+    "story_mnemonic": "Person with arms spread wide",
+    "position_variants": {
+      "standalone": "大"
+    },
+    "common_characters": [
+      "太",
+      "天",
+      "夫",
+      "头"
+    ],
+    "stroke_count": 3,
+    "difficulty_level": 2,
+    "unlocked_at_level": 2,
+    "radical_category": "concept",
+    "visual_description": "Big person"
+  },
+  {
+    "id": "小",
+    "radical": "小",
+    "meaning": "small",
+    "pinyin": "xiǎo",
+    "story_mnemonic": "Three small dots",
+    "position_variants": {
+      "standalone": "小"
+    },
+    "common_characters": [
+      "少",
+      "尖",
+      "尘"
+    ],
+    "stroke_count": 3,
+    "difficulty_level": 2,
+    "unlocked_at_level": 2,
+    "radical_category": "concept",
+    "visual_description": "Small dots"
+  },
+  {
+    "id": "女",
+    "radical": "女",
+    "meaning": "woman",
+    "pinyin": "nǚ",
+    "story_mnemonic": "Person kneeling",
+    "position_variants": {
+      "standalone": "女",
+      "left": "女"
+    },
+    "common_characters": [
+      "好",
+      "妈",
+      "她",
+      "姐"
+    ],
+    "stroke_count": 3,
+    "difficulty_level": 2,
+    "unlocked_at_level": 2,
+    "radical_category": "body",
+    "visual_description": "Kneeling person"
+  },
+  {
+    "id": "子",
+    "radical": "子",
+    "meaning": "child",
+    "pinyin": "zǐ",
+    "story_mnemonic": "Baby wrapped in blanket",
+    "position_variants": {
+      "standalone": "子"
+    },
+    "common_characters": [
+      "好",
+      "学",
+      "字",
+      "孩"
+    ],
+    "stroke_count": 3,
+    "difficulty_level": 2,
+    "unlocked_at_level": 2,
+    "radical_category": "body",
+    "visual_description": "Baby shape"
+  },
+  {
+    "id": "山",
+    "radical": "山",
+    "meaning": "mountain",
+    "pinyin": "shān",
+    "story_mnemonic": "Three peaks",
+    "position_variants": {
+      "standalone": "山",
+      "left": "山"
+    },
+    "common_characters": [
+      "出",
+      "高",
+      "峰",
+      "岛"
+    ],
+    "stroke_count": 3,
+    "difficulty_level": 3,
+    "unlocked_at_level": 3,
+    "radical_category": "nature",
+    "visual_description": "Mountain peaks"
+  },
+  {
+    "id": "石",
+    "radical": "石",
+    "meaning": "stone",
+    "pinyin": "shí",
+    "story_mnemonic": "Stone on ground",
+    "position_variants": {
+      "standalone": "石",
+      "left": "石"
+    },
+    "common_characters": [
+      "破",
+      "硬",
+      "研"
+    ],
+    "stroke_count": 5,
+    "difficulty_level": 3,
+    "unlocked_at_level": 3,
+    "radical_category": "nature",
+    "visual_description": "Stone shape"
+  },
+  {
+    "id": "田",
+    "radical": "田",
+    "meaning": "field",
+    "pinyin": "tián",
+    "story_mnemonic": "Divided farmland",
+    "position_variants": {
+      "standalone": "田"
+    },
+    "common_characters": [
+      "田",
+      "思",
+      "男"
+    ],
+    "stroke_count": 5,
+    "difficulty_level": 3,
+    "unlocked_at_level": 3,
+    "radical_category": "nature",
+    "visual_description": "Divided field"
+  },
+  {
+    "id": "车",
+    "radical": "车",
+    "meaning": "vehicle",
+    "pinyin": "chē",
+    "story_mnemonic": "Cart with wheels",
+    "position_variants": {
+      "standalone": "车",
+      "left": "车"
+    },
+    "common_characters": [
+      "车",
+      "转",
+      "轻"
+    ],
+    "stroke_count": 4,
+    "difficulty_level": 3,
+    "unlocked_at_level": 3,
+    "radical_category": "object",
+    "visual_description": "Cart shape"
+  },
+  {
+    "id": "马",
+    "radical": "马",
+    "meaning": "horse",
+    "pinyin": "mǎ",
+    "story_mnemonic": "Horse with mane",
+    "position_variants": {
+      "standalone": "马",
+      "left": "马"
+    },
+    "common_characters": [
+      "马",
+      "骑",
+      "驾"
+    ],
+    "stroke_count": 3,
+    "difficulty_level": 3,
+    "unlocked_at_level": 3,
+    "radical_category": "animal",
+    "visual_description": "Horse shape"
+  },
+  {
+    "id": "鸟",
+    "radical": "鸟",
+    "meaning": "bird",
+    "pinyin": "niǎo",
+    "story_mnemonic": "Bird with wings",
+    "position_variants": {
+      "standalone": "鸟",
+      "left": "鸟"
+    },
+    "common_characters": [
+      "鸟",
+      "鸡",
+      "鸭"
+    ],
+    "stroke_count": 5,
+    "difficulty_level": 3,
+    "unlocked_at_level": 3,
+    "radical_category": "animal",
+    "visual_description": "Bird shape"
+  },
+  {
+    "id": "鱼",
+    "radical": "鱼",
+    "meaning": "fish",
+    "pinyin": "yú",
+    "story_mnemonic": "Fish with scales",
+    "position_variants": {
+      "standalone": "鱼",
+      "left": "鱼"
+    },
+    "common_characters": [
+      "鱼",
+      "鲜"
+    ],
+    "stroke_count": 8,
+    "difficulty_level": 3,
+    "unlocked_at_level": 3,
+    "radical_category": "animal",
+    "visual_description": "Fish shape"
+  },
+  {
+    "id": "虫",
+    "radical": "虫",
+    "meaning": "insect",
+    "pinyin": "chóng",
+    "story_mnemonic": "Crawling insect",
+    "position_variants": {
+      "standalone": "虫",
+      "left": "虫"
+    },
+    "common_characters": [
+      "虫",
+      "蛇",
+      "虾"
+    ],
+    "stroke_count": 6,
+    "difficulty_level": 3,
+    "unlocked_at_level": 3,
+    "radical_category": "animal",
+    "visual_description": "Insect shape"
+  },
+  {
+    "id": "竹",
+    "radical": "竹",
+    "meaning": "bamboo",
+    "pinyin": "zhú",
+    "story_mnemonic": "Bamboo stalks",
+    "position_variants": {
+      "standalone": "竹",
+      "top": "⺮"
+    },
+    "common_characters": [
+      "笔",
+      "笑",
+      "等"
+    ],
+    "stroke_count": 6,
+    "difficulty_level": 3,
+    "unlocked_at_level": 3,
+    "radical_category": "nature",
+    "visual_description": "Bamboo stalks"
+  },
+  {
+    "id": "米",
+    "radical": "米",
+    "meaning": "rice",
+    "pinyin": "mǐ",
+    "story_mnemonic": "Rice grains",
+    "position_variants": {
+      "standalone": "米",
+      "left": "米"
+    },
+    "common_characters": [
+      "米",
+      "粉",
+      "粮"
+    ],
+    "stroke_count": 6,
+    "difficulty_level": 3,
+    "unlocked_at_level": 3,
+    "radical_category": "food",
+    "visual_description": "Rice grains"
+  },
+  {
+    "id": "门",
+    "radical": "门",
+    "meaning": "door",
+    "pinyin": "mén",
+    "story_mnemonic": "Double doors",
+    "position_variants": {
+      "standalone": "门"
+    },
+    "common_characters": [
+      "门",
+      "问",
+      "间"
+    ],
+    "stroke_count": 3,
+    "difficulty_level": 4,
+    "unlocked_at_level": 4,
+    "radical_category": "object",
+    "visual_description": "Double doors"
+  },
+  {
+    "id": "户",
+    "radical": "户",
+    "meaning": "door",
+    "pinyin": "hù",
+    "story_mnemonic": "Single door",
+    "position_variants": {
+      "standalone": "户"
+    },
+    "common_characters": [
+      "户",
+      "房"
+    ],
+    "stroke_count": 4,
+    "difficulty_level": 4,
+    "unlocked_at_level": 4,
+    "radical_category": "object",
+    "visual_description": "Single door"
+  },
+  {
+    "id": "衣",
+    "radical": "衣",
+    "meaning": "clothing",
+    "pinyin": "yī",
+    "story_mnemonic": "Clothing on hanger",
+    "position_variants": {
+      "standalone": "衣",
+      "left": "衤"
+    },
+    "common_characters": [
+      "衣",
+      "被",
+      "装"
+    ],
+    "stroke_count": 6,
+    "difficulty_level": 4,
+    "unlocked_at_level": 4,
+    "radical_category": "object",
+    "visual_description": "Clothing shape"
+  },
+  {
+    "id": "食",
+    "radical": "食",
+    "meaning": "food",
+    "pinyin": "shí",
+    "story_mnemonic": "Food in container",
+    "position_variants": {
+      "standalone": "食",
+      "left": "饣"
+    },
+    "common_characters": [
+      "饭",
+      "饮",
+      "餐"
+    ],
+    "stroke_count": 9,
+    "difficulty_level": 4,
+    "unlocked_at_level": 4,
+    "radical_category": "food",
+    "visual_description": "Food container"
+  },
+  {
+    "id": "刀",
+    "radical": "刀",
+    "meaning": "knife",
+    "pinyin": "dāo",
+    "story_mnemonic": "Blade shape",
+    "position_variants": {
+      "standalone": "刀",
+      "right": "刂"
+    },
+    "common_characters": [
+      "刀",
+      "分",
+      "切"
+    ],
+    "stroke_count": 2,
+    "difficulty_level": 4,
+    "unlocked_at_level": 4,
+    "radical_category": "object",
+    "visual_description": "Knife blade"
+  },
+  {
+    "id": "力",
+    "radical": "力",
+    "meaning": "power",
+    "pinyin": "lì",
+    "story_mnemonic": "Muscle flexing",
+    "position_variants": {
+      "standalone": "力"
+    },
+    "common_characters": [
+      "力",
+      "动",
+      "加"
+    ],
+    "stroke_count": 2,
+    "difficulty_level": 4,
+    "unlocked_at_level": 4,
+    "radical_category": "concept",
+    "visual_description": "Power symbol"
+  },
+  {
+    "id": "工",
+    "radical": "工",
+    "meaning": "work",
+    "pinyin": "gōng",
+    "story_mnemonic": "Tool for work",
+    "position_variants": {
+      "standalone": "工"
+    },
+    "common_characters": [
+      "工",
+      "左",
+      "功"
+    ],
+    "stroke_count": 3,
+    "difficulty_level": 4,
+    "unlocked_at_level": 4,
+    "radical_category": "action",
+    "visual_description": "Work tool"
+  },
+  {
+    "id": "王",
+    "radical": "王",
+    "meaning": "king",
+    "pinyin": "wáng",
+    "story_mnemonic": "Jade seal",
+    "position_variants": {
+      "standalone": "王",
+      "left": "王"
+    },
+    "common_characters": [
+      "王",
+      "玉",
+      "现"
+    ],
+    "stroke_count": 4,
+    "difficulty_level": 4,
+    "unlocked_at_level": 4,
+    "radical_category": "concept",
+    "visual_description": "Jade seal"
+  },
+  {
+    "id": "贝",
+    "radical": "贝",
+    "meaning": "shell",
+    "pinyin": "bèi",
+    "story_mnemonic": "Shell money",
+    "position_variants": {
+      "standalone": "贝",
+      "left": "贝"
+    },
+    "common_characters": [
+      "贝",
+      "钱",
+      "买"
+    ],
+    "stroke_count": 4,
+    "difficulty_level": 4,
+    "unlocked_at_level": 4,
+    "radical_category": "object",
+    "visual_description": "Shell shape"
+  },
+  {
+    "id": "见",
+    "radical": "见",
+    "meaning": "see",
+    "pinyin": "jiàn",
+    "story_mnemonic": "Eye on person",
+    "position_variants": {
+      "standalone": "见"
+    },
+    "common_characters": [
+      "见",
+      "现",
+      "观"
+    ],
+    "stroke_count": 4,
+    "difficulty_level": 4,
+    "unlocked_at_level": 4,
+    "radical_category": "action",
+    "visual_description": "Eye seeing"
+  },
+  {
+    "id": "雨",
+    "radical": "雨",
+    "meaning": "rain",
+    "pinyin": "yǔ",
+    "story_mnemonic": "Rain falling from clouds",
+    "position_variants": {
+      "standalone": "雨",
+      "top": "雨"
+    },
+    "common_characters": [
+      "雨",
+      "雪",
+      "雷"
+    ],
+    "stroke_count": 8,
+    "difficulty_level": 5,
+    "unlocked_at_level": 5,
+    "radical_category": "nature",
+    "visual_description": "Rain from clouds"
+  },
+  {
+    "id": "风",
+    "radical": "风",
+    "meaning": "wind",
+    "pinyin": "fēng",
+    "story_mnemonic": "Wind blowing",
+    "position_variants": {
+      "standalone": "风"
+    },
+    "common_characters": [
+      "风",
+      "飘"
+    ],
+    "stroke_count": 4,
+    "difficulty_level": 5,
+    "unlocked_at_level": 5,
+    "radical_category": "nature",
+    "visual_description": "Wind symbol"
+  },
+  {
+    "id": "电",
+    "radical": "电",
+    "meaning": "electricity",
+    "pinyin": "diàn",
+    "story_mnemonic": "Lightning bolt",
+    "position_variants": {
+      "standalone": "电"
+    },
+    "common_characters": [
+      "电",
+      "电",
+      "闪"
+    ],
+    "stroke_count": 5,
+    "difficulty_level": 5,
+    "unlocked_at_level": 5,
+    "radical_category": "nature",
+    "visual_description": "Lightning"
+  },
+  {
+    "id": "气",
+    "radical": "气",
+    "meaning": "air",
+    "pinyin": "qì",
+    "story_mnemonic": "Steam rising",
+    "position_variants": {
+      "standalone": "气"
+    },
+    "common_characters": [
+      "气",
+      "汽"
+    ],
+    "stroke_count": 4,
+    "difficulty_level": 5,
+    "unlocked_at_level": 5,
+    "radical_category": "nature",
+    "visual_description": "Steam"
+  },
+  {
+    "id": "光",
+    "radical": "光",
+    "meaning": "light",
+    "pinyin": "guāng",
+    "story_mnemonic": "Light rays",
+    "position_variants": {
+      "standalone": "光"
+    },
+    "common_characters": [
+      "光",
+      "亮"
+    ],
+    "stroke_count": 6,
+    "difficulty_level": 5,
+    "unlocked_at_level": 5,
+    "radical_category": "nature",
+    "visual_description": "Light rays"
+  },
+  {
+    "id": "白",
+    "radical": "白",
+    "meaning": "white",
+    "pinyin": "bái",
+    "story_mnemonic": "Sunrise light",
+    "position_variants": {
+      "standalone": "白"
+    },
+    "common_characters": [
+      "白",
+      "的",
+      "百"
+    ],
+    "stroke_count": 5,
+    "difficulty_level": 5,
+    "unlocked_at_level": 5,
+    "radical_category": "concept",
+    "visual_description": "White light"
+  },
+  {
+    "id": "黑",
+    "radical": "黑",
+    "meaning": "black",
+    "pinyin": "hēi",
+    "story_mnemonic": "Smoke and fire",
+    "position_variants": {
+      "standalone": "黑"
+    },
+    "common_characters": [
+      "黑",
+      "暗"
+    ],
+    "stroke_count": 12,
+    "difficulty_level": 5,
+    "unlocked_at_level": 5,
+    "radical_category": "concept",
+    "visual_description": "Dark smoke"
+  },
+  {
+    "id": "红",
+    "radical": "红",
+    "meaning": "red",
+    "pinyin": "hóng",
+    "story_mnemonic": "Red color",
+    "position_variants": {
+      "standalone": "红"
+    },
+    "common_characters": [
+      "红",
+      "线"
+    ],
+    "stroke_count": 6,
+    "difficulty_level": 5,
+    "unlocked_at_level": 5,
+    "radical_category": "concept",
+    "visual_description": "Red thread"
+  },
+  {
+    "id": "青",
+    "radical": "青",
+    "meaning": "blue-green",
+    "pinyin": "qīng",
+    "story_mnemonic": "Growing plant",
+    "position_variants": {
+      "standalone": "青"
+    },
+    "common_characters": [
+      "青",
+      "清"
+    ],
+    "stroke_count": 8,
+    "difficulty_level": 5,
+    "unlocked_at_level": 5,
+    "radical_category": "concept",
+    "visual_description": "Blue-green"
+  },
+  {
+    "id": "黄",
+    "radical": "黄",
+    "meaning": "yellow",
+    "pinyin": "huáng",
+    "story_mnemonic": "Yellow earth",
+    "position_variants": {
+      "standalone": "黄"
+    },
+    "common_characters": [
+      "黄",
+      "金"
+    ],
+    "stroke_count": 12,
+    "difficulty_level": 5,
+    "unlocked_at_level": 5,
+    "radical_category": "concept",
+    "visual_description": "Yellow earth"
+  }
+]

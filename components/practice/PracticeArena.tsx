@@ -8,9 +8,7 @@ import { CharacterBuilder } from './modes/CharacterBuilder';
 import { ToneTraining } from './modes/ToneTraining';
 import { WritingCanvas } from './modes/WritingCanvas';
 import { StoryCreator } from './modes/StoryCreator';
-import { createClient } from '@/lib/supabase/client';
 import { RadicalPracticeManager } from '@/components/radicals/RadicalPracticeManager';
-import { PracticeSessionManager } from '@/lib/practice/session-manager';
 
 const PRACTICE_MODES = [
   { id: 'flashcards', name: '闪卡练习', icon: '📚', component: FlashcardsPractice },
@@ -37,39 +35,20 @@ export function PracticeArena() {
     startTime: Date.now(),
   });
   const [practiceManager] = useState(new RadicalPracticeManager());
-  const [sessionManager] = useState(new PracticeSessionManager());
-  const [userId, setUserId] = useState<string | null>(null);
   const [sessionStarted, setSessionStarted] = useState(false);
+  /** Null until an answer has been written; then whether storage kept it. */
+  const [lastSaved, setLastSaved] = useState<boolean | null>(null);
 
   useEffect(() => {
-    // Get user ID
-    const supabase = createClient();
-    supabase.auth.getUser().then(({ data: { user } }) => {
-      if (user) {
-        setUserId(user.id);
-        console.log('PracticeArena: User ID set:', user.id);
-      }
-    });
-
     // Listen for radical selection
     const handleRadicalSelect = (event: Event) => {
       const customEvent = event as CustomEvent;
-      console.log('PracticeArena: Radical selected event received:', customEvent);
-      console.log('PracticeArena: Event detail:', customEvent.detail);
-      console.log('PracticeArena: Event type:', customEvent.type);
-      if (customEvent.detail) {
-        console.log('PracticeArena: Setting selected radical...');
-        setSelectedRadical(customEvent.detail);
-        console.log('PracticeArena: Selected radical set:', customEvent.detail);
-      } else {
-        console.warn('PracticeArena: Event detail is empty!');
-      }
+      if (customEvent.detail) setSelectedRadical(customEvent.detail);
     };
 
     // Listen for practice mode selection from radical detail view
     const handlePracticeModeSelect = (event: Event) => {
       const customEvent = event as CustomEvent;
-      console.log('PracticeArena: Practice mode selected:', customEvent.detail);
       setCurrentMode(customEvent.detail);
     };
 
@@ -77,39 +56,34 @@ export function PracticeArena() {
     window.addEventListener('practice-mode-selected', handlePracticeModeSelect);
 
     return () => {
-      console.log('PracticeArena: Cleaning up event listeners...');
       window.removeEventListener('radical-selected', handleRadicalSelect);
       window.removeEventListener('practice-mode-selected', handlePracticeModeSelect);
     };
   }, []);
 
   useEffect(() => {
-    console.log('PracticeArena: selectedRadical changed:', selectedRadical);
-    console.log('PracticeArena: userId:', userId);
-    
     // Reset session when radical changes. Practice does not require an
-    // account: the browser record is the learner's, and an account only adds
-    // the cross-device copy.
+    // account: the corpus and the record both live on this device.
     if (selectedRadical) {
-      console.log('PracticeArena: Starting session for radical:', selectedRadical);
       setSessionStarted(false);
+      setLastSaved(null);
       setSessionStats({
         correct: 0,
         total: 0,
         streak: 0,
         startTime: Date.now(),
       });
-      startSession();
+      void startSession();
     }
-  }, [selectedRadical, userId, currentMode]);
+  }, [selectedRadical, currentMode]);
 
   async function startSession() {
     if (!selectedRadical) return;
     try {
-      await practiceManager.startSession(selectedRadical.id, userId ?? '', currentMode);
+      await practiceManager.startSession(selectedRadical.id, currentMode);
       setSessionStarted(true);
     } catch (error) {
-    console.error('Error starting session:', error);
+      console.error('Error starting session:', error);
     }
   }
 
@@ -125,13 +99,15 @@ export function PracticeArena() {
       streak: isCorrect ? prev.streak + 1 : 0,
     }));
 
-    // Record the answer locally first; the account copy follows when there is
-    // an account and a reachable service.
+    // The browser is the record. Record the answer before anything else, and
+    // remember whether storage accepted it so the banner can tell the truth.
     if (selectedRadical) {
       try {
-        await practiceManager.recordAnswer(selectedRadical.id, userId ?? '', isCorrect);
+        const result = await practiceManager.recordAnswer(selectedRadical.id, isCorrect);
+        setLastSaved(result.saved);
       } catch (error) {
         console.error('Error recording answer:', error);
+        setLastSaved(false);
       }
     }
   };
@@ -211,8 +187,9 @@ export function PracticeArena() {
       </div>
 
       <p className="mb-4 text-xs leading-relaxed text-text-muted">
-        Practice counts and XP are saved in this browser. Signing in adds a copy
-        for your other devices; it never unlocks a drill.
+        {lastSaved === false
+          ? "This browser refused to keep your practice — storage is full or blocked. The counts above are for this visit only, and a reload will reset them."
+          : "Practice counts and XP are kept in this browser and survive a reload here. They stay on this device; no account is needed to practise."}
       </p>
 
       {/* Current Practice Component */}

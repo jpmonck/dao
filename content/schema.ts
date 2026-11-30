@@ -119,6 +119,34 @@ export const CharacterSchema = z.object({
 });
 export type CharacterEntry = z.infer<typeof CharacterSchema>;
 
+/**
+ * A radical-practice entry.
+ *
+ * `/learn` used to read these from `learning_radicals`, seeded by
+ * `scripts/007_seed_initial_radicals.sql`. That made a signed-out learner's
+ * practice depend on a network read of a table that is empty on the live
+ * project. The same seed now ships as `content/practice/radicals.json`, typed
+ * here and bundled with the page. The field names are the seed's column names
+ * so a row can be compared with the SQL without a translation step.
+ */
+export const RadicalEntrySchema = z.object({
+  /** Stable id: the radical character, which is what the seed is unique on. */
+  id: z.string().regex(/^[\p{L}]{1,4}$/u),
+  radical: z.string().min(1).max(4),
+  meaning: z.string().min(1),
+  pinyin: z.string().min(1),
+  story_mnemonic: z.string().min(1),
+  /** Drawn forms: standalone, left, right, top, bottom. */
+  position_variants: z.record(z.string(), z.string()),
+  common_characters: z.array(z.string().min(1)).min(1),
+  stroke_count: z.number().int().positive(),
+  difficulty_level: z.number().int().min(1).max(5),
+  unlocked_at_level: z.number().int().min(1),
+  radical_category: z.string().min(1),
+  visual_description: z.string().min(1),
+});
+export type RadicalEntry = z.infer<typeof RadicalEntrySchema>;
+
 export const GrammarPointSchema = z.object({
   id: z.string().regex(/^g\d{3}$/),
   band: z.number().int().min(1).max(7),
