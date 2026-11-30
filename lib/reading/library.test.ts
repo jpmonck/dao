@@ -11,9 +11,9 @@ import {
   readingSentences,
 } from "@/lib/audio/reading-audio";
 import type { HskBand } from "@/content/schema";
-import { USABLE_COVERAGE } from "@/lib/reading/coverage";
+import { EXTENSIVE_COVERAGE, USABLE_COVERAGE } from "@/lib/reading/coverage";
 import { rankReading, readText } from "@/lib/reading/corpus";
-import { libraryCount, libraryItems } from "@/lib/reading/library";
+import { libraryBandCounts, libraryCount, libraryItems } from "@/lib/reading/library";
 import { READING_BANDS } from "@/lib/reading/shared";
 
 /**
@@ -25,8 +25,23 @@ import { READING_BANDS } from "@/lib/reading/shared";
 
 const ROOT = process.cwd();
 
-/** The floor. Raising an item's band without rewriting it breaks this, by design. */
-const LIBRARY_FLOOR = 50;
+/**
+ * The floor. Raising an item's band without rewriting it breaks this, by design.
+ * 50 items were Bands 1–4; the top bands added 150 more (50 each at 5, 6, 7),
+ * because a learner climbing past Band 4 runs out of graded input first.
+ */
+const LIBRARY_FLOOR = 200;
+
+/** Per-band minimums. Growth is fine; losing a band is not. */
+const BAND_FLOORS: Record<number, number> = {
+  1: 18,
+  2: 14,
+  3: 12,
+  4: 6,
+  5: 50,
+  6: 50,
+  7: 50,
+};
 
 function source(relative: string): string {
   return readFileSync(join(ROOT, relative), "utf8");
@@ -69,19 +84,33 @@ describe("graded reading library", () => {
   });
 
   it("covers the bands it was authored for", () => {
-    const byBand = new Map<number, number>();
-    for (const item of libraryItems()) {
-      byBand.set(item.band, (byBand.get(item.band) ?? 0) + 1);
-    }
-    // Bands 1–4 are the graded library. Bands 5–7 are still the authored
-    // dialogues; adding graded items there is growth, not a test change.
-    for (const band of [1, 2, 3, 4]) {
+    const byBand = libraryBandCounts();
+    // Bands 1–4 were the first graded library. Bands 5–7 are authored now, so
+    // a band losing its items (or never gaining them) fails here rather than
+    // quietly leaving the top of the climb with unit dialogues only.
+    for (const band of [1, 2, 3, 4, 5, 6, 7]) {
       assert.ok(byBand.has(band), `no graded item at HSK ${band}`);
+      assert.ok(
+        (byBand.get(band) ?? 0) >= BAND_FLOORS[band]!,
+        `HSK ${band} has ${byBand.get(band) ?? 0} items, below its ${BAND_FLOORS[band]} floor`,
+      );
     }
-    assert.ok((byBand.get(1) ?? 0) >= 18);
-    assert.ok((byBand.get(2) ?? 0) >= 14);
-    assert.ok((byBand.get(3) ?? 0) >= 12);
-    assert.ok((byBand.get(4) ?? 0) >= 6);
+  });
+
+  it("keeps the top bands extensive, not merely usable", () => {
+    // The new bands were written to clear the syllabus outright. This does not
+    // demand 100% of every future item — it demands that the corpus a Band 5–7
+    // learner actually reads stays mostly extensive reading rather than drills.
+    for (const band of [5, 6, 7]) {
+      const { queue, study } = rankReading(band);
+      const extensive = [...queue, ...study].filter(
+        (text) => text.coverage.ratio >= EXTENSIVE_COVERAGE,
+      );
+      assert.ok(
+        extensive.length >= 45,
+        `HSK ${band} has only ${extensive.length} extensive items (floor 45)`,
+      );
+    }
   });
 
   it("clears 95% at the band every item declares", () => {
@@ -229,8 +258,8 @@ describe("reading audio", () => {
     assert.equal(report.items, items.length);
     assert.equal(report.sentences, total, "the gate must demand one key per sentence");
     assert.ok(
-      total >= 200,
-      `expected 200+ sentence clips across ${items.length} items, got ${total}`,
+      total >= 1_900,
+      `expected 1,900+ sentence clips across ${items.length} items, got ${total}`,
     );
   });
 
