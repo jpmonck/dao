@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
 import test from "node:test";
 
 const ROOT = new URL("../../", import.meta.url);
@@ -114,4 +115,54 @@ test("the conversation greeting is not stamped with a render-time clock", () => 
     /new Intl\.DateTimeFormat\("en-US"/.test(source),
     "message timestamps must be formatted with an explicit locale, not the browser's",
   );
+});
+
+/**
+ * The English UI formats its dates and numbers one way. `toLocaleDateString()`
+ * with no argument reads the runtime's default, which is `en-US` on Vercel and
+ * whatever the machine happens to be everywhere else — so a server component
+ * can serialise `30.11.2026` while its neighbour says `30 Nov 2026`. The fix is
+ * one argument, so the guard is one scan: every call must name a locale, and
+ * `undefined` is the runtime default wearing a hat. Doc-comment lines are
+ * skipped: prose that mentions a call is not a call.
+ */
+test("every toLocale* call names a locale", () => {
+  const root = new URL("../../", import.meta.url).pathname;
+  const files: string[] = [];
+
+  function walk(dir: string): void {
+    for (const entry of readdirSync(join(root, dir), { withFileTypes: true })) {
+      const path = join(dir, entry.name);
+      if (entry.isDirectory()) walk(path);
+      else if (/\.(ts|tsx)$/.test(entry.name)) files.push(path);
+    }
+  }
+
+  walk("app");
+  walk("components");
+
+  const CALL = /\.(?:toLocaleDateString|toLocaleString|toLocaleTimeString)\(/g;
+  const problems: string[] = [];
+
+  for (const path of files.sort()) {
+    const source = readFileSync(join(root, path), "utf8");
+    const lines = source.split("\n");
+
+    for (const match of source.matchAll(CALL)) {
+      const at = match.index ?? 0;
+      const line = source.slice(0, at).split("\n").length;
+      if (/^\s*(\*|\/\/)/.test(lines[line - 1] ?? "")) continue;
+
+      const argument = source.slice(at + match[0].length).replace(/^\s+/, "");
+      if (argument.startsWith(")")) {
+        problems.push(`${path}:${line} calls ${match[0].slice(1, -1)}() with no locale`);
+      } else if (/^undefined\b/.test(argument)) {
+        problems.push(
+          `${path}:${line} passes undefined as the locale, which is the runtime default again`,
+        );
+      }
+    }
+  }
+
+  assert.deepEqual(problems, [], problems.join("\n"));
 });
