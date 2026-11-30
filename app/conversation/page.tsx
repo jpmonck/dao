@@ -25,6 +25,9 @@ function SignedOut() {
           <Link href="/tutors" className="rounded-chip bg-primary px-3 py-1.5 font-medium text-primary-foreground">
             Open scripted tutors
           </Link>
+          <Link href="/speaking" className="rounded-chip border border-border px-3 py-1.5 font-medium">
+            Speaking loop · answer unseen lines
+          </Link>
           {supabaseConfigured() ? (
             <Link href="/auth/login?next=/conversation" className="rounded-chip border border-border px-3 py-1.5 font-medium">
               Sign in

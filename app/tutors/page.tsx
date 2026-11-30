@@ -62,6 +62,27 @@ export default function TutorsPage() {
         </header>
 
         <section
+          aria-labelledby="speaking-loop-heading"
+          className="mt-6 rounded-panel border border-border bg-card p-4 sm:p-5"
+        >
+          <h2 id="speaking-loop-heading" className="text-sm font-semibold">
+            Practise speaking today
+          </h2>
+          <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+            The tutors below run scripted sessions. The speaking loop is the other
+            half: four questions you answer without the line printed, and the
+            app&apos;s next line depends on whether you were understood.
+          </p>
+          <Link
+            href="/speaking"
+            className="mt-3 inline-flex items-center justify-center gap-1.5 rounded-chip bg-primary px-3 py-2 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          >
+            Start the speaking loop
+            <span aria-hidden="true">→</span>
+          </Link>
+        </section>
+
+        <section
           aria-labelledby="disclaimer-heading"
           className="mt-6 rounded-panel border border-border bg-secondary/50 p-4 sm:p-5"
         >
