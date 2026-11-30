@@ -396,6 +396,25 @@ export const MILESTONES: Milestone[] = [
     hooks: ["The first time reading feels like reading."],
   },
   {
+    id: "reading.input",
+    domain: "reading",
+    tier: 2,
+    title: "Finish graded reading at 95% coverage",
+    can: "Finish a ranked reading item without leaving the page for a dictionary, at the band being studied.",
+    evidence: "Finish one graded reading item measured at 95%+ known-word coverage for its band.",
+    hours: 12,
+    inputHours: 30,
+    requires: ["reading.sentences"],
+    remediate: [
+      {
+        id: "lexicon.500",
+        because:
+          "If a queued item still needs the dictionary, the queue is ahead of the vocabulary rather than the reader being lazy.",
+      },
+    ],
+    hooks: ["The queue says you are ready, and this time it is right."],
+  },
+  {
     id: "reading.news",
     domain: "reading",
     tier: 3,

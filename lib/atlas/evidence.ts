@@ -234,6 +234,84 @@ export function clearEvidence(storage?: Storage): void {
   }
 }
 
+// ---------------------------------------------------------------------------
+// Reading completion
+// ---------------------------------------------------------------------------
+
+/**
+ * Finishing a graded reading item is evidence of the input loop, and it is the
+ * one reading event the browser can honestly record without a comprehension
+ * question set: the learner opened a text measured at 95%+ coverage for their
+ * band and read it through.
+ *
+ * It is deliberately not filed under `reading.sentences`. That milestone's bar
+ * is 300 characters in four minutes with 90% comprehension, which the timed
+ * passage drill measures; letting a 70-character notice pass it would make the
+ * drill's evidence meaningless. `reading.input` states the smaller thing that
+ * actually happened.
+ *
+ * Idempotent by exact measurement: finishing the same item at the same band
+ * twice appends nothing the second time, so the record count is a count of
+ * reading, not of button presses.
+ */
+export const READING_INPUT_MILESTONE = "reading.input";
+
+export interface ReadingCompletion {
+  itemId: string;
+  title: string;
+  /** The band the item was read at. */
+  band: number;
+  /** Measured coverage ratio for that band, 0–1. */
+  coverage: number;
+  /** Chinese characters in the item. */
+  characters: number;
+}
+
+function readingMeasurement(completion: ReadingCompletion): string {
+  const percent = (completion.coverage * 100).toFixed(1);
+  return `Finished "${completion.title}" (${completion.itemId}): ${completion.characters} characters at ${percent}% measured coverage for HSK ${completion.band}.`;
+}
+
+/** The record for this item, if the learner has finished it before. */
+export function recordedReadingCompletion(
+  itemId: string,
+  storage?: Storage,
+): EvidenceRecord | null {
+  return (
+    readEvidence(storage).find(
+      (record) =>
+        record.milestoneId === READING_INPUT_MILESTONE &&
+        record.measurement.includes(`(${itemId})`),
+    ) ?? null
+  );
+}
+
+/** Record one finished reading item. Safe to call twice for the same sitting. */
+export function recordReadingCompletion(
+  completion: ReadingCompletion,
+  storage?: Storage,
+): EvidenceRecord[] {
+  const measurement = readingMeasurement(completion);
+  const existing = readEvidence(storage);
+  if (
+    existing.some(
+      (record) =>
+        record.milestoneId === READING_INPUT_MILESTONE && record.measurement === measurement,
+    )
+  ) {
+    return existing;
+  }
+  return recordEvidence(
+    {
+      milestoneId: "reading.input",
+      status: "passed",
+      source: "reading-drill",
+      measurement,
+    },
+    storage,
+  );
+}
+
 /** Latest record per milestone. Ties break towards the later entry. */
 export function resolveEvidence(
   records: ReadonlyArray<EvidenceRecord>,

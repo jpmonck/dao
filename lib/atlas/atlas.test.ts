@@ -94,7 +94,7 @@ describe("evidence coverage", () => {
   });
 
   it("covers a quarter of the graph but not all of it", () => {
-    // The doc says twenty-six of forty-two. Pinning both numbers means a rule
+    // The doc says twenty-seven of forty-three. Pinning both numbers means a rule
     // that disappears, or a milestone that is added without a way to measure it,
     // has to be a deliberate change rather than a silent one.
     const source = readFileSync(new URL("./evidence.ts", import.meta.url), "utf8");
@@ -104,8 +104,8 @@ describe("evidence coverage", () => {
     for (const level of [500, 1500, 4000, 9000, 20000]) {
       if (source.includes("milestoneId: `lexicon.${level}`")) literal.add(`lexicon.${level}`);
     }
-    assert.equal(MILESTONES.length, 42);
-    assert.equal(literal.size, 26, `evidence covers ${literal.size} milestones`);
+    assert.equal(MILESTONES.length, 43);
+    assert.equal(literal.size, 27, `evidence covers ${literal.size} milestones`);
   });
 });
 
