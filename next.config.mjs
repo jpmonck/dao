@@ -1,5 +1,28 @@
+import { execSync } from "node:child_process";
+
+/**
+ * The identifier a bug report prints. It must be the commit the learner is
+ * actually running, not an invented environment variable: use the deploy's
+ * commit when the host provides one, otherwise ask git, otherwise say so.
+ */
+
+function resolveBuildId() {
+  if (process.env.NEXT_PUBLIC_BUILD_ID) return process.env.NEXT_PUBLIC_BUILD_ID;
+  if (process.env.VERCEL_GIT_COMMIT_SHA) return process.env.VERCEL_GIT_COMMIT_SHA;
+  try {
+    return execSync("git rev-parse HEAD", { stdio: ["ignore", "pipe", "ignore"] })
+      .toString()
+      .trim();
+  } catch {
+    return "unknown";
+  }
+}
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  env: {
+    NEXT_PUBLIC_BUILD_ID: resolveBuildId(),
+  },
   images: {
     unoptimized: true,
   },
