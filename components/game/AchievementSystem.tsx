@@ -426,6 +426,12 @@ async function readAccountAchievementSnapshot(userId: string): Promise<{
       .eq('user_id', userId),
   ]);
 
+  // A failed read is not an empty account. Keep the local evidence and say the
+  // account copy was unavailable rather than claiming a merge that never ran.
+  if (game.error || sessions.error || unlocked.error) {
+    throw new Error('account progress unavailable');
+  }
+
   const rows = (sessions.data ?? []) as Array<Record<string, unknown>>;
   const drills = rows.reduce((sum, row) => sum + finite(row.items_practiced), 0);
   const correct = rows.reduce((sum, row) => sum + finite(row.correct_answers), 0);
@@ -578,6 +584,20 @@ export function AchievementSystem({ userId, progress }: AchievementSystemProps) 
   const achievements: Achievement[] = snapshot
     ? ACHIEVEMENT_DEFINITIONS.map((definition) => {
         const state = definitionProgress(definition, snapshot);
+        const unlockedAt = accountUnlocked.get(definition.id);
+        // An account row is a real unlock even if the browser's counters are
+        // behind (new device, cleared storage). Do not draw it at 0%.
+        const progress = unlockedAt
+          ? {
+              current: state.required,
+              required: state.required,
+              percentage: 100,
+            }
+          : {
+              current: Math.min(state.current, state.required),
+              required: state.required,
+              percentage: state.percentage,
+            };
         return {
           ...definition,
           name: localise(definition.nameKey, definition.name),
@@ -585,13 +605,9 @@ export function AchievementSystem({ userId, progress }: AchievementSystemProps) 
             definition.descriptionKey,
             definition.description,
           ),
-          progress: {
-            current: Math.min(state.current, state.required),
-            required: state.required,
-            percentage: state.percentage,
-          },
-          unlocked: state.unlocked,
-          unlocked_at: accountUnlocked.get(definition.id),
+          progress,
+          unlocked: Boolean(unlockedAt) || state.unlocked,
+          unlocked_at: unlockedAt,
         };
       })
     : [];
