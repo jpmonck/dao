@@ -1218,6 +1218,15 @@ record of what was next at that date.*
 
 ## 7. Change log
 
+- **2026-11-30 (latest)** — Render determinism. A hydration warning reported in
+  passing turned out to be the IDE browser annotating server HTML, but the sweep
+  behind it found the real thing: the date on `/today` was computed in a `useState`
+  initialiser, so the server evaluated it in its own timezone; `/characters`
+  printed a count through a null-locale `toLocaleString()`; and the conversation
+  greeting was stamped with `new Date()` and rendered to the second. Fixed, then
+  swept to completion: **0** of 41 remaining `toLocale*` calls lack a locale, and
+  a test now fails the build on the next one. The convention is written into
+  `AGENTS.md` so it does not have to be rediscovered.
 - **2026-11-30 (later)** — The loop a day-one learner actually walks, fixed and
   measured rather than assumed. A read-only audit replayed the real planner and
   found four things worth recording. **The daily plan never left band 1:**

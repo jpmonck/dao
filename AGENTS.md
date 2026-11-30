@@ -29,3 +29,42 @@ When you add a feature:
 - Never write sales copy: paywall, trial, plan, upgrade, premium, pricing.
 - `lib/product/free-forever.test.ts` enforces all three rules above. If it
   fails, the fix is the copy or the gate, not the test.
+
+## Rendering: the same bytes on every machine
+
+A page must render the same string in Node and in the browser, or React throws
+away the server's markup. The causes are narrow and they keep recurring, so they
+are conventions rather than review notes:
+
+- **Never call `toLocaleString`, `toLocaleDateString` or `toLocaleTimeString`
+  with no locale, or with `undefined`.** Those read the *runtime's* default,
+  which is Node's on the server and the learner's on the client. Name the locale
+  (`"en-US"` for the English UI) at module scope:
+  `const dateFormat = new Intl.DateTimeFormat("en-US", { … })`.
+  `lib/build/discoverability.test.ts` fails the build on a null-locale call.
+- **Never compute a clock in a `useState` initialiser that reaches JSX.** The
+  initialiser also runs during SSR, in the server's timezone. Start `null`, read
+  the clock in a mount effect, and gate the render on the `ready` flag — see
+  `components/study/today-view.tsx`. A clock in event handlers is fine; it never
+  runs on the server.
+- **A server component renders once.** Its string is serialised, so it cannot
+  mismatch — but it is still built in Node's locale, so the same rule applies to
+  what it prints.
+- Do not reach for `suppressHydrationWarning`. It silences the report and leaves
+  the disagreement; find which value differs and make it deterministic.
+
+## Curriculum content is measured, not asserted
+
+The syllabus ratchets in `lib/content/band1-readability.test.ts` and
+`lib/reading/library.test.ts` are the definition of "good enough", and they are
+raised, never lowered, when new material lands:
+
+- Every unit and graded reading must be readable at its declared band with zero
+  forward vocabulary dependencies. Bands 5–7 hold 100%; the low-band floor is
+  95%, and nine originals sit between 96% and 98% deliberately.
+- **Never file an item at a band it was not written for** to make a gate pass.
+  Rewrite the item, or report the shortfall. A misfiled reading is a lie the
+  learner pays for in comprehension.
+- Audio is part of the content, not an enhancement: `pnpm audio:verify` fails on
+  a missing clip, and a missing clip is labelled as missing rather than replaced
+  with a browser voice.
