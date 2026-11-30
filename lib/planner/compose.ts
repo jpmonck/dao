@@ -10,10 +10,20 @@
  *   1. Retrieval of items that are due. Skipping these is the only way to
  *      actually lose ground.
  *   2. New input at the learner's current level (the lesson).
- *   3. Targeted repair of a known weakness (tone, a specific confusion).
- *   4. Extra speaking time, which is the first thing to drop when time is short.
+ *   3. Production: the speaking block, scheduled right after the lesson so it
+ *      uses the words just met. It sits before reading and dictation on
+ *      purpose — those two are longer blocks that only make sense once a
+ *      learner has finished a unit, and if they are offered the slack first
+ *      they consume it, leaving the default day with no speaking at all.
+ *   4. Targeted repair of a known weakness (tone, a specific confusion).
+ *   5. Reading and dictation out of what is left.
  *
- * Pure functions only: pass `now`, get a plan, no I/O.
+ * Speaking used to be last and needed eight spare minutes, which meant a
+ * twenty-five-minute day never contained any. The north star is weekly speaking
+ * minutes, so a default day that cannot contain production is not a default
+ * day. The block is sized to what remains (three minutes at the floor, ten at
+ * most) rather than dropped, because one exchange said aloud is still
+ * production, while no exchange is the defect.
  */
 
 import type { HskBand } from "@/content/schema";
@@ -92,6 +102,14 @@ export interface SessionPlan {
 
 const REVIEW_SECONDS_PER_CARD = 11;
 const MIN_USEFUL_BLOCK = 3;
+/**
+ * The lesson never takes more than this share of the day, so the rest of the
+ * plan survives. The session composer applies the same cap; if the planner
+ * promises a longer lesson than the composer schedules, the minutes it thinks
+ * are spent never exist and speaking is dropped for arithmetic that is not
+ * true. Keep the two caps equal.
+ */
+const LESSON_CAP_RATIO = 0.45;
 
 function clamp(value: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, value));
@@ -189,8 +207,11 @@ export function composePlan(input: PlanInput): SessionPlan {
   if (nextUnit && remaining >= MIN_USEFUL_BLOCK) {
     const wanted = nextUnit.targetMinutes;
     // If the lesson does not fit, cut it rather than dropping it: a partial
-    // lesson still introduces words, and the learner can resume.
-    const minutes = clamp(wanted, MIN_USEFUL_BLOCK, Math.max(remaining, MIN_USEFUL_BLOCK));
+    // lesson still introduces words, and the learner can resume. The cap is
+    // the same share of the day the session composer uses, so the plan's
+    // arithmetic is the one the learner actually lives through.
+    const cap = Math.max(MIN_USEFUL_BLOCK, Math.floor(budget * LESSON_CAP_RATIO));
+    const minutes = clamp(wanted, MIN_USEFUL_BLOCK, Math.max(Math.min(remaining, cap), MIN_USEFUL_BLOCK));
     const truncated = minutes < wanted;
     lessonTruncated = truncated;
 
@@ -199,7 +220,7 @@ export function composePlan(input: PlanInput): SessionPlan {
       kind: "lesson",
       title: nextUnit.title,
       reason: truncated
-        ? `Next unit. You have ${remaining} minutes, so this is a partial session: warm-up, ear training and the first chunks.`
+        ? `Next unit. The day is short, so this is a partial session: warm-up, ear training and the first chunks. You can resume where you stop.`
         : `Next unit in HSK ${nextUnit.band === 7 ? "7-9" : nextUnit.band}. ${minutes} minutes covers the whole lesson.`,
       minutes,
       href: `/hsk/unit/${nextUnit.id}`,
@@ -208,7 +229,47 @@ export function composePlan(input: PlanInput): SessionPlan {
     remaining -= minutes;
   }
 
-  // --- 3. Reading ----------------------------------------------------------
+  // --- 3. Speaking ---------------------------------------------------------
+  // Immediately after the lesson, so the words are still fresh, and before
+  // reading and dictation, which would otherwise consume the slack. The block
+  // is sized to what is left rather than requiring eight spare minutes: a
+  // shorter speaking block is still production, and production is the goal.
+  if (remaining >= MIN_USEFUL_BLOCK && blocks.length > 0) {
+    const minutes = roundMinutes(Math.min(10, remaining));
+    blocks.push({
+      id: "tutor",
+      kind: "tutor",
+      title: "Speak back: the conversation loop",
+      reason:
+        input.sessionsToday && input.sessionsToday > 0
+          ? "You already studied today, so this is consolidation: say the lines again rather than meet new ones. Every first answer is recorded, and that record — not a page visit — is what moves the speaking milestone."
+          : "Production is the step most learners skip. The loop says a line, you answer it without the text, and every first answer is recorded; that record, not a page visit, is what moves the speaking milestone.",
+      minutes,
+      href: `/speaking?band=${input.band}`,
+      required: false,
+    });
+    remaining -= minutes;
+  }
+
+  // --- 4. Weakness repair --------------------------------------------------
+  // A measured weakness outranks extra reading: it is the highest-return six
+  // minutes in the plan, and it repeats something already known to be wrong.
+  const weakTone = input.weakTones?.[0];
+  if (weakTone !== undefined && remaining >= MIN_USEFUL_BLOCK) {
+    const minutes = roundMinutes(Math.min(6, remaining));
+    blocks.push({
+      id: "tone-drill",
+      kind: "drill",
+      title: `Tone drill: ${TONE_NAME[weakTone]}`,
+      reason: `You miss ${TONE_NAME[weakTone]} more than any other. Six minutes of minimal pairs is the highest-return repair we have.`,
+      minutes,
+      href: `/drills/tone?band=${input.band}&focus=${weakTone}`,
+      required: false,
+    });
+    remaining -= minutes;
+  }
+
+  // --- 5. Reading ----------------------------------------------------------
   // Only after a unit has been completed: reading a graded text before any
   // characters have been taught is decoding practice dressed up as input.
   if (input.completedUnitCount && input.completedUnitCount > 0 && remaining >= MIN_USEFUL_BLOCK) {
@@ -226,7 +287,7 @@ export function composePlan(input: PlanInput): SessionPlan {
     remaining -= minutes;
   }
 
-  // --- 4. Dictation --------------------------------------------------------
+  // --- 6. Dictation --------------------------------------------------------
   if (input.completedUnitCount && input.completedUnitCount > 0 && remaining >= MIN_USEFUL_BLOCK) {
     const minutes = roundMinutes(Math.min(6, remaining));
     blocks.push({
@@ -237,40 +298,6 @@ export function composePlan(input: PlanInput): SessionPlan {
         "Hearing a line and writing it is the only exercise that tells a listening problem apart from a spelling problem. Three lines is enough; it is dense.",
       minutes,
       href: `/drills/dictation?band=${input.band}`,
-      required: false,
-    });
-    remaining -= minutes;
-  }
-
-  // --- 5. Weakness repair --------------------------------------------------
-  const weakTone = input.weakTones?.[0];
-  if (weakTone !== undefined && remaining >= MIN_USEFUL_BLOCK) {
-    const minutes = roundMinutes(Math.min(6, remaining));
-    blocks.push({
-      id: "tone-drill",
-      kind: "drill",
-      title: `Tone drill: ${TONE_NAME[weakTone]}`,
-      reason: `You miss ${TONE_NAME[weakTone]} more than any other. Six minutes of minimal pairs is the highest-return repair we have.`,
-      minutes,
-      href: `/drills/tone?band=${input.band}&focus=${weakTone}`,
-      required: false,
-    });
-    remaining -= minutes;
-  }
-
-  // --- 6. Speaking ---------------------------------------------------------
-  if (remaining >= 8 && blocks.length > 0) {
-    const minutes = roundMinutes(Math.min(10, remaining));
-    blocks.push({
-      id: "tutor",
-      kind: "tutor",
-      title: "Tutor session",
-      reason:
-        input.sessionsToday && input.sessionsToday > 0
-          ? "You already studied today. This is consolidation, so it is optional."
-          : "Production is the step most learners skip. Use it on the words you just met.",
-      minutes,
-      href: "/tutors",
       required: false,
     });
     remaining -= minutes;
@@ -309,8 +336,8 @@ function summarise(
   const parts: string[] = [];
   if (has("review")) parts.push("clear reviews");
   if (has("lesson")) parts.push("one lesson");
-  if (has("drill")) parts.push("repair a tone");
   if (has("tutor")) parts.push("speak");
+  if (has("drill")) parts.push("repair a tone");
 
   const over = total > budget ? ` (${total - budget} min over)` : "";
   return `${parts.join(", ")} in ${total} of ${budget} minutes${over}. New cards available today: ${newCards}.`;
@@ -326,10 +353,10 @@ export function sortByPriority(blocks: PlanBlock[]): PlanBlock[] {
   const rank: Record<PlanBlockKind, number> = {
     review: 0,
     lesson: 1,
-    reading: 2,
-    dictation: 3,
-    drill: 4,
-    tutor: 5,
+    tutor: 2,
+    reading: 3,
+    dictation: 4,
+    drill: 5,
     break: 6,
   };
   return [...blocks].sort((a, b) => rank[a.kind] - rank[b.kind]);

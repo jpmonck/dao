@@ -4,7 +4,14 @@
  * `composePlan` and `composeAtlasPlan` answer "what should I do today"; this
  * module answers "in what order, and what happens when I tap Start". The
  * ordering is the pedagogy: retrieval first (the only work that is actually
- * lost if skipped), then new input, then the day's scene, then immersion.
+ * lost if skipped), then new input, then production, then the day's scene and
+ * immersion.
+ *
+ * Speaking sits third, before the scene and immersion, because it was last and
+ * required eight spare minutes: the default twenty-five-minute day had no
+ * speaking in it at any band. Production is the product's north star, so it is
+ * scheduled from what remains (three minutes at the floor) rather than dropped
+ * when the day is tight.
  *
  * The allocator is deliberately greedy and boring. Each stage asks for minutes;
  * it gets them in priority order while the budget lasts. If a stage cannot be
@@ -103,9 +110,9 @@ function sceneFrom(atlas: AtlasPlan | null | undefined): SessionStage | null {
  * repair when one fits.
  *
  * Priority is the order a learner can defend: clear what is due, learn
- * something new, practise the day's scene, then get input. Tone repair slots
- * between the scene and immersion because it is optional in a way the others
- * are not — it repeats a weakness rather than introducing anything.
+ * something new, say it aloud, practise the day's scene, then get input. Tone
+ * repair slots between the scene and immersion because it is optional in a way
+ * the others are not — it repeats a weakness rather than introducing anything.
  *
  * The composition is a pure function of its input except for one browser-only
  * default: when `repair` is omitted, the saved speaking repair is read from
@@ -185,7 +192,17 @@ function composeCore(input: ComposeSessionInput): ComposedSession {
     take(stage("lesson", "lesson", lesson.title, lesson.reason, wanted, lesson.href), { minutes: wanted });
   }
 
-  // 3. Today's scene, from the atlas.
+  // 3. Speaking. Third, not last: production is the point of the product, and
+  //    when it was scheduled last it never happened on a default day. It takes
+  //    at most eight minutes and never less than the stage floor, and it is
+  //    placed before the scene and immersion so those cannot consume its room.
+  const tutor = input.spine.blocks.find((block) => block.kind === "tutor");
+  if (tutor?.href && remaining >= MIN_STAGE_MINUTES) {
+    const minutes = Math.min(8, tutor.minutes, remaining);
+    take(stage("tutor", "tutor", tutor.title, tutor.reason, minutes, tutor.href));
+  }
+
+  // 4. Today's scene, from the atlas.
   //
   // Unless the day is already standing on that screen. On the first day the
   // atlas's scene is the tone drill, and "first sounds" is the tone lesson: one
@@ -203,7 +220,7 @@ function composeCore(input: ComposeSessionInput): ComposedSession {
     : false;
   if (!alreadyOpen) take(scene);
 
-  // 4. Tone repair, if the spine plan asked for one.
+  // 5. Tone repair, if the spine plan asked for one.
   const drill = input.spine.blocks.find(
     (block) => block.kind === "drill" && block.id !== "first-sounds",
   );
@@ -211,8 +228,8 @@ function composeCore(input: ComposeSessionInput): ComposedSession {
     take(stage("drill", "drill", drill.title, drill.reason, Math.min(6, drill.minutes), drill.href));
   }
 
-  // 5. Immersion. Last because it is the easiest to do elsewhere and the
-  //    easiest to fake; it should not displace retrieval or a lesson.
+  // 6. Immersion. Last because it is the easiest to do elsewhere and the
+  //    easiest to fake; it should not displace retrieval, a lesson or speaking.
   // A short day should deepen the lesson rather than tour; immersion starts
   // earning its place at twenty minutes.
   // Not on the first day: five minutes of native material a beginner understands
@@ -234,12 +251,6 @@ function composeCore(input: ComposeSessionInput): ComposedSession {
         "/immerse",
       ),
     );
-  }
-
-  // 6. Speaking, with whatever is left. First to go, by design.
-  const tutor = input.spine.blocks.find((block) => block.kind === "tutor");
-  if (tutor?.href && remaining >= 8) {
-    take(stage("tutor", "tutor", tutor.title, tutor.reason, Math.min(8, tutor.minutes), tutor.href));
   }
 
   if (stages.length === 0) {

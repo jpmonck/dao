@@ -72,11 +72,20 @@ test("a weak tone adds a targeted drill", () => {
   assert.match(drill.title, /third tone/);
 });
 
-test("speaking is only added when there is spare time", () => {
+test("speaking is in the day even when it is short", () => {
+  // The defect this guards: speaking was last and needed eight spare minutes,
+  // so a 12- or 25-minute day never contained any production at all.
   const tight = composePlan(base({ minutesAvailable: 12 }));
   const roomy = composePlan(base({ minutesAvailable: 45 }));
-  assert.equal(tight.blocks.some((b) => b.kind === "tutor"), false);
+  assert.equal(tight.blocks.some((b) => b.kind === "tutor"), true);
   assert.equal(roomy.blocks.some((b) => b.kind === "tutor"), true);
+  // And it is production, not a page view: the link is the loop that records
+  // spoken lines, not the tutor roster.
+  const tutor = tight.blocks.find((b) => b.kind === "tutor");
+  assert.match(tutor?.href ?? "", /^\/speaking\?band=/);
+  // Review still comes first when there is a backlog.
+  const loaded = composePlan(base({ minutesAvailable: 25, dueCount: 30 }));
+  assert.equal(loaded.blocks[0]?.kind, "review");
 });
 
 test("total never wildly exceeds the budget the learner stated", () => {
@@ -150,12 +159,14 @@ test("dictation is added as a short output block with a working link", () => {
   assert.match(dictation.reason, /listening problem apart from a spelling problem/);
 });
 
-test("reading comes before dictation and both come before the tutor", () => {
+test("speaking comes before reading and dictation", () => {
+  // Speaking uses the words just met, and when it was scheduled last it never
+  // happened on a default day: reading and dictation took the slack first.
   const plan = composePlan(base({ minutesAvailable: 120, completedUnitCount: 5 }));
   const order = plan.blocks.map((b) => b.kind).filter((kind) =>
     ["reading", "dictation", "tutor"].includes(kind),
   );
-  assert.deepEqual(order, ["reading", "dictation", "tutor"]);
+  assert.deepEqual(order, ["tutor", "reading", "dictation"]);
 });
 
 test("a tight budget spends itself on the lesson rather than adding four skills", () => {
