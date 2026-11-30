@@ -47,13 +47,20 @@ function read(): StoredAttempt[] {
   }
 }
 
-function write(attempts: StoredAttempt[]): void {
-  if (typeof window === "undefined") return;
+function write(attempts: StoredAttempt[]): boolean {
+  if (typeof window === "undefined") return false;
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(attempts.slice(-MAX_ATTEMPTS)));
+    return true;
   } catch {
     // A full or blocked localStorage must not break a session.
+    return false;
   }
+}
+
+export interface TutorMemoryWrite {
+  /** False when this browser refused to keep the attempt. */
+  saved: boolean;
 }
 
 /** Replay the attempt log into a memory, so the model only lives in one place. */
@@ -71,10 +78,10 @@ export function loadMemory(learnerId = "local-learner", level = 1): LearnerMemor
   return memory;
 }
 
-export function saveAttempt(attempt: Omit<StoredAttempt, "at">): void {
+export function saveAttempt(attempt: Omit<StoredAttempt, "at">): TutorMemoryWrite {
   const attempts = read();
   attempts.push({ ...attempt, at: Date.now() });
-  write(attempts);
+  return { saved: write(attempts) };
 }
 
 export function clearAttempts(): void {

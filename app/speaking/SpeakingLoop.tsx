@@ -117,6 +117,8 @@ export function SpeakingLoop({
   const [scorecard, setScorecard] = useState<LoopScorecard | null>(null);
   const [progress, setProgress] = useState<SpeakingProgress | null>(null);
   const [lastRepair, setLastRepair] = useState<SpeakingRepair | null>(null);
+  /** Null until the repair has been written; then whether storage kept it. */
+  const [repairSaved, setRepairSaved] = useState<boolean | null>(null);
 
   const recognitionRef = useRef<RecognitionLike | null>(null);
   const transcriptRef = useRef("");
@@ -392,8 +394,9 @@ export function SpeakingLoop({
     const card = scoreLoop({ exchanges: plan.exchanges, outcomes: spoken });
     setScorecard(card);
     if (card.repair) {
-      saveSpeakingRepair(card.repair);
+      const write = saveSpeakingRepair(card.repair);
       setLastRepair(card.repair);
+      setRepairSaved(write.saved);
     }
     setProgress(speakingProgress(readPracticeLog()));
     setPhase("done");
@@ -465,6 +468,7 @@ export function SpeakingLoop({
             seed={seed}
             bandLabel={bandLabel}
             progress={progress}
+            repairSaved={repairSaved}
           />
         ) : (
           <div className="space-y-5 p-4">
@@ -757,12 +761,14 @@ function Scorecard({
   seed,
   bandLabel,
   progress,
+  repairSaved,
 }: {
   card: LoopScorecard;
   band: number;
   seed: number;
   bandLabel: string;
   progress: SpeakingProgress | null;
+  repairSaved: boolean | null;
 }) {
   const typedOnly = card.spoken === false;
 
@@ -850,8 +856,9 @@ function Scorecard({
           <p className="text-xs text-muted-foreground">{card.repair.en}</p>
           <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{card.repair.why}</p>
           <p className="mt-2 text-[11px] leading-relaxed text-muted-foreground">
-            Saved in this browser. The next visit to this page puts it above the new loop as a
-            warm-up.
+            {repairSaved === false
+              ? "This browser refused to keep the repair — storage is full or blocked. It is on this screen only, so the next visit will not start from it."
+              : "Saved in this browser. The next visit to this page puts it above the new loop as a warm-up."}
           </p>
         </div>
       ) : (

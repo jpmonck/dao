@@ -36,9 +36,10 @@ export function readState(storage?: Storage): StoredState {
   }
 }
 
-export function writeState(state: StoredState, storage?: Storage): void {
+/** True only when storage accepted the write. A refusal must not look saved. */
+export function writeState(state: StoredState, storage?: Storage): boolean {
   const store = storageOf(storage);
-  if (!store) return;
+  if (!store) return false;
   try {
     store.setItem(
       SESSION_KEY,
@@ -47,21 +48,34 @@ export function writeState(state: StoredState, storage?: Storage): void {
         history: state.history.slice(-SESSION_HISTORY_LIMIT),
       }),
     );
+    return true;
   } catch {
     // Quota or a blocked store: the session still works for this page view.
+    return false;
   }
+}
+
+export interface SessionSave {
+  state: StoredState;
+  /** False when this browser refused to keep the session. */
+  saved: boolean;
 }
 
 /**
  * Put a session at the cursor.
  *
  * A finished session stays `current` until the day rolls over, so the end card
- * survives a reload and the same day cannot be started twice.
+ * survives a reload and the same day cannot be started twice. The caller gets
+ * `saved` so it can decide whether "recorded in this browser" is true.
  */
-export function saveCurrent(state: StoredState, session: SessionRecord | null, storage?: Storage): StoredState {
+export function saveCurrent(
+  state: StoredState,
+  session: SessionRecord | null,
+  storage?: Storage,
+): SessionSave {
   const next: StoredState = { current: session, history: state.history };
-  writeState(next, storage);
-  return next;
+  const saved = writeState(next, storage);
+  return { state: next, saved };
 }
 
 /**

@@ -88,6 +88,19 @@ test("stored placements round-trip through storage", () => {
   assert.equal(readStoredPlacement(storage), null);
 });
 
+test("reports whether the placement was kept", () => {
+  const stored = toStoredPlacement(result());
+  assert.equal(saveStoredPlacement(stored, new MemoryStorage()).saved, true);
+  const blocked = {
+    getItem: () => null,
+    setItem: () => {
+      throw new Error("QuotaExceededError");
+    },
+    removeItem: () => {},
+  } as unknown as Storage;
+  assert.equal(saveStoredPlacement(stored, blocked).saved, false);
+});
+
 test("corrupt or hand-edited records are rejected rather than trusted", () => {
   assert.equal(parseStoredPlacement(null), null);
   assert.equal(parseStoredPlacement(""), null);

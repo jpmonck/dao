@@ -112,16 +112,23 @@ export function readStoredPlacement(storage?: Storage): StoredPlacement | null {
   }
 }
 
+export interface PlacementWrite {
+  /** False when this browser refused to keep the result. */
+  saved: boolean;
+}
+
 export function saveStoredPlacement(
   placement: StoredPlacement,
   storage?: Storage,
-): void {
+): PlacementWrite {
   const store = storageOf(storage);
-  if (!store) return;
+  if (!store) return { saved: false };
   try {
     store.setItem(PLACEMENT_STORAGE_KEY, JSON.stringify(placement));
+    return { saved: true };
   } catch {
     // A full or blocked quota is not worth failing the report over.
+    return { saved: false };
   }
 }
 

@@ -72,7 +72,7 @@ export default async function PlacementPage({
             will see one word at a time and choose its English meaning. There is
             no feedback during the test: a placement test measures what you
             already know, so it does not teach the answers as it goes. Nothing
-            is saved; the result is computed in this browser.
+            is sent anywhere; the result is computed and kept in this browser.
           </p>
         </header>
 

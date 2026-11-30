@@ -101,4 +101,17 @@ describe("speaking repair", () => {
     assert.equal(readSpeakingRepair(), null);
     assert.doesNotThrow(() => saveSpeakingRepair(REPAIR));
   });
+
+  it("reports whether the repair was kept", () => {
+    assert.equal(saveSpeakingRepair(REPAIR, new MemoryStorage()).saved, true);
+    const blocked = {
+      getItem: () => null,
+      setItem: () => {
+        throw new Error("QuotaExceededError");
+      },
+      removeItem: () => {},
+    } as unknown as Storage;
+    assert.equal(saveSpeakingRepair(REPAIR, blocked).saved, false);
+    assert.equal(saveSpeakingRepair(REPAIR).saved, false);
+  });
 });

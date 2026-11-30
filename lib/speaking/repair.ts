@@ -77,13 +77,23 @@ export function readSpeakingRepair(storage?: Storage): SpeakingRepair | null {
   }
 }
 
-export function saveSpeakingRepair(repair: SpeakingRepair, storage?: Storage): void {
+export interface SpeakingRepairWrite {
+  /** False when this browser refused to keep the repair. */
+  saved: boolean;
+}
+
+export function saveSpeakingRepair(
+  repair: SpeakingRepair,
+  storage?: Storage,
+): SpeakingRepairWrite {
   const store = storageOf(storage);
-  if (!store) return;
+  if (!store) return { saved: false };
   try {
     store.setItem(SPEAKING_REPAIR_KEY, JSON.stringify(repair));
+    return { saved: true };
   } catch {
     // A blocked or full quota must not break the scorecard.
+    return { saved: false };
   }
 }
 

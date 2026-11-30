@@ -136,15 +136,22 @@ export function readVoiceCalibration(storage: Pick<Storage, "getItem"> | null): 
   }
 }
 
+export interface CalibrationWrite {
+  /** False when this browser refused to keep (or clear) the range. */
+  saved: boolean;
+}
+
 export function writeVoiceCalibration(
   storage: Pick<Storage, "setItem" | "removeItem"> | null,
   calibration: VoiceCalibration | null,
-): void {
-  if (!storage) return;
+): CalibrationWrite {
+  if (!storage) return { saved: false };
   try {
     if (calibration) storage.setItem(CALIBRATION_KEY, JSON.stringify(calibration));
     else storage.removeItem(CALIBRATION_KEY);
+    return { saved: true };
   } catch {
     // Private mode and quota errors are not worth failing a drill over.
+    return { saved: false };
   }
 }

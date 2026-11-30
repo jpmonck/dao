@@ -67,6 +67,8 @@ export function TutorSessionChat({
  const [draft, setDraft] = useState("");
  const [hintIndex, setHintIndex] = useState(0);
  const [finished, setFinished] = useState(false);
+ /** Null until an answered turn is written; then whether storage kept it. */
+ const [memorySaved, setMemorySaved] = useState<boolean | null>(null);
  const inputRef = useRef<HTMLInputElement>(null);
  const logRef = useRef<HTMLDivElement>(null);
  const turn: SessionTurn | undefined = session.turns[index];
@@ -119,13 +121,14 @@ export function TutorSessionChat({
  correctAnswer: turn.answer ? `${turn.answer.hanzi} · ${turn.answer.pinyin}` : null,
  };
  if (turn.answer) {
- saveAttempt({
+ const write = saveAttempt({
  tutorId: tutor.id,
  hanzi: turn.answer.hanzi,
  pinyin: turn.answer.pinyin,
  tones: turn.answer.tones,
  correct: graded.correct,
  });
+ setMemorySaved(write.saved);
  }
  setResponses((current) => [...current, answered]);
  setDraft("");
@@ -257,6 +260,13 @@ export function TutorSessionChat({
  </div>
  ))}
  </dl>
+ {memorySaved !== null ? (
+ <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+ {memorySaved
+ ? "Your answers are kept in this browser, so the next session can revisit them. Nothing was uploaded."
+ : "This browser refused to keep the session — storage is full or blocked. Your answers stay on this screen, but the next session will not revisit them."}
+ </p>
+ ) : null}
  <p className="mt-3 text-sm leading-relaxed">
  <span className="font-medium">{tutor.displayName}: </span>
  <span lang="zh-Hans">{result.verdict}</span>

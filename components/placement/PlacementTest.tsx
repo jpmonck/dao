@@ -48,6 +48,8 @@ export function PlacementTest({ test, band, count = test.maxItems }: PlacementTe
   const [error, setError] = useState<string | null>(null);
 
   const reportRef = useRef<HTMLHeadingElement | null>(null);
+  /** Null until the report tries to keep the result; then whether it landed. */
+  const [placementSaved, setPlacementSaved] = useState<boolean | null>(null);
 
   const items = activeTest.items;
   const total = items.length;
@@ -79,7 +81,8 @@ export function PlacementTest({ test, band, count = test.maxItems }: PlacementTe
   // placement and must not overwrite a real one.
   useEffect(() => {
     if (phase !== "report" || result.answered === 0) return;
-    saveStoredPlacement(toStoredPlacement(result));
+    const write = saveStoredPlacement(toStoredPlacement(result));
+    setPlacementSaved(write.saved);
   }, [phase, result]);
 
   const chooseOption = useCallback(
@@ -229,6 +232,13 @@ export function PlacementTest({ test, band, count = test.maxItems }: PlacementTe
           <p className="text-sm leading-relaxed text-muted-foreground">
             {result.rationale}
           </p>
+          {placementSaved !== null ? (
+            <p className="text-xs leading-relaxed text-muted-foreground">
+              {placementSaved
+                ? "Kept in this browser so the dashboard can offer this band next time. Nothing was sent anywhere."
+                : "This browser refused to keep the result — storage is full or blocked. It is on this screen only, so the dashboard will not offer this band next time."}
+            </p>
+          ) : null}
         </header>
 
         <dl className="grid gap-3 sm:grid-cols-3">

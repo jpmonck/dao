@@ -22,6 +22,7 @@ import { composeAtlasPlan } from "@/lib/planner/atlas-plan";
 import { composePlan } from "@/lib/planner/compose";
 import { composeFallback, composeSession, endCardOf } from "@/lib/session/compose";
 import { inferStage, watchRule } from "@/lib/session/inference";
+import { sessionLede } from "@/lib/session/lede";
 import {
   advance,
   attendanceOf,
@@ -117,6 +118,11 @@ export function TodayView({ unitsByBand, defaultBand }: TodayViewProps) {
    */
   const [today, setToday] = useState<string | null>(null);
   const [note, setNote] = useState<string | null>(null);
+  /**
+   * Whether the last write landed. Null until a write has been attempted; the
+   * end-card sentence is only allowed to claim a record when this is true.
+   */
+  const [sessionSaved, setSessionSaved] = useState<boolean | null>(null);
 
   // Everything local is read once, on mount, after hydration. The server has no
   // access to any of it, so the first paint must not pretend otherwise.
@@ -156,6 +162,8 @@ export function TodayView({ unitsByBand, defaultBand }: TodayViewProps) {
 
     const settled = settle(readState(), day);
     setSession(settled.current);
+    // A session read back from storage was, by definition, kept.
+    if (settled.current) setSessionSaved(true);
     setStreak(streakOf(attendanceOf(settled), day));
     setReady(true);
   }, []);
@@ -248,8 +256,9 @@ export function TodayView({ unitsByBand, defaultBand }: TodayViewProps) {
       if (!result.done) return;
       advancingRef.current = key;
       const next = advance(session, "done", new Date(), "evidence");
-      const settled = saveCurrent(readState(), next);
+      const { state: settled, saved } = saveCurrent(readState(), next);
       setSession(next);
+      setSessionSaved(saved);
       setStreak(streakOf(attendanceOf(settled), localDate(new Date())));
       setNote(`Checked off automatically — ${result.why}`);
       // The session is over, so the band may move now. Never before: a band
@@ -294,8 +303,9 @@ export function TodayView({ unitsByBand, defaultBand }: TodayViewProps) {
       budgetMinutes: composed.budgetMinutes,
       fallback,
     });
-    const settled = saveCurrent(readState(), record);
+    const { state: settled, saved } = saveCurrent(readState(), record);
     setSession(record);
+    setSessionSaved(saved);
     setStreak(streakOf(attendanceOf(settled), localDate(new Date())));
     setNote(null);
   }
@@ -303,8 +313,9 @@ export function TodayView({ unitsByBand, defaultBand }: TodayViewProps) {
   function complete(outcome: StageOutcome) {
     if (!session) return;
     const next = advance(session, outcome);
-    const settled = saveCurrent(readState(), next);
+    const { state: settled, saved } = saveCurrent(readState(), next);
     setSession(next);
+    setSessionSaved(saved);
     setStreak(streakOf(attendanceOf(settled), localDate(new Date())));
     if (next.finishedAt) refreshSpine();
   }
@@ -329,11 +340,11 @@ export function TodayView({ unitsByBand, defaultBand }: TodayViewProps) {
     : session
       ? "Today's session"
       : "Today's practice";
-  const lede = finished
-    ? "The session is recorded in this browser. Nothing was sent anywhere."
-    : session
-      ? "Close the tab and come back; it resumes where you left it."
-      : "Retrieval first, then something new, then you say it aloud, then the day's practice. About twelve minutes at the short end.";
+  const lede = sessionLede({
+    finished,
+    hasSession: Boolean(session),
+    saved: sessionSaved,
+  });
   const minutesToday = progress?.minutesDone ?? 0;
 
   return (
@@ -709,7 +720,8 @@ export function TodayView({ unitsByBand, defaultBand }: TodayViewProps) {
               // the finished session just unlocked.
               refreshSpine();
               setSession(null);
-              setNote("Today's session is recorded. Starting another is extra, not required.");
+              setSessionSaved(null);
+              setNote("Starting another session is extra, not required.");
             }}
           />
         ) : null}

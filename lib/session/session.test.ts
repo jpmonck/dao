@@ -403,7 +403,7 @@ describe("seven days", () => {
       assert.ok(composed.stages.length > 0, `day ${day + 1} composed an empty session`);
 
       let session = startSession({ stages: composed.stages, budgetMinutes: 25, now });
-      state = saveCurrent(state, session, storage);
+      state = saveCurrent(state, session, storage).state;
 
       // Reload before doing anything: the cursor has to survive it.
       state = readState(storage);
@@ -411,13 +411,13 @@ describe("seven days", () => {
 
       // Finish the first stage, reload again mid-session.
       session = advance(state.current!, "done", now);
-      state = saveCurrent(state, session, storage);
+      state = saveCurrent(state, session, storage).state;
       state = readState(storage);
       assert.equal(progressOf(state.current!).done, 1, `day ${day + 1} lost its progress`);
 
       // Finish the rest.
       while (currentStage(session)) session = advance(session, "done", now);
-      state = saveCurrent(state, session, storage);
+      state = saveCurrent(state, session, storage).state;
       assert.ok(session.finishedAt, `day ${day + 1} could not be finished`);
 
       const card = endCardOf({
@@ -453,7 +453,7 @@ describe("seven days", () => {
       const fallback = composeFallback({ band: BAND, dueCount: 4, minutesAvailable: 3 });
       let session = startSession({ stages: fallback.stages, budgetMinutes: 3, now, fallback: true });
       while (currentStage(session)) session = advance(session, "done", now);
-      state = saveCurrent(state, session, storage);
+      state = saveCurrent(state, session, storage).state;
     }
 
     // Day 3 missed entirely. Day 4 is the two-minute fallback.
@@ -463,7 +463,7 @@ describe("seven days", () => {
     const fallback = composeFallback({ band: BAND, dueCount: 4, minutesAvailable: 3 });
     let session = startSession({ stages: fallback.stages, budgetMinutes: 3, now: day4, fallback: true });
     while (currentStage(session)) session = advance(session, "done", day4);
-    state = saveCurrent(state, session, storage);
+    state = saveCurrent(state, session, storage).state;
 
     const streak = streakOf(attendanceOf(state), localDate(day4));
     assert.equal(streak.days, 3, "two done days plus today");
@@ -524,6 +524,25 @@ describe("storage", () => {
     const reloaded = readState(storage);
     assert.equal(reloaded.current?.date, session.date);
     assert.deepEqual(reloaded.current?.stages, session.stages);
+  });
+
+  it("reports a refused write instead of claiming the session was recorded", () => {
+    const refusing = {
+      ...memoryStorage(),
+      setItem: () => {
+        throw new Error("QuotaExceededError");
+      },
+    } as Storage;
+    const composed = composeSession({
+      spine: spineFor({ due: 3, minutes: 25 }),
+      atlas: atlasFor(),
+      minutesAvailable: 25,
+    });
+    const session = startSession({ stages: composed.stages, budgetMinutes: 25 });
+    const result = saveCurrent(readState(refusing), session, refusing);
+    assert.equal(result.saved, false);
+    assert.equal(result.state.current?.date, session.date, "the in-memory cursor still works");
+    assert.equal(readState(refusing).current, null, "nothing was persisted");
   });
 
   it("treats a corrupt store as no session rather than crashing", () => {

@@ -62,6 +62,8 @@ export function PronunciationStudio({ words }: { words: PracticeWord[] }) {
  const [calibration, setCalibration] = useState<VoiceCalibration | null>(null);
  const [calibrating, setCalibrating] = useState(false);
  const [calibrationError, setCalibrationError] = useState<string | null>(null);
+ /** Null until a calibration is written or cleared; then whether it landed. */
+ const [calibrationSaved, setCalibrationSaved] = useState<boolean | null>(null);
  const word = words[index] ?? null;
  const recorderRef = useRef<MediaRecorder | null>(null);
  const calibrationRecorderRef = useRef<MediaRecorder | null>(null);
@@ -298,7 +300,7 @@ export function PronunciationStudio({ words }: { words: PracticeWord[] }) {
  }
  calibrationRef.current = built;
  setCalibration(built);
- writeVoiceCalibration(window.localStorage, built);
+ setCalibrationSaved(writeVoiceCalibration(window.localStorage, built).saved);
  } catch {
  setCalibrationError("The calibration recording could not be decoded. Try again.");
  } finally {
@@ -340,7 +342,9 @@ export function PronunciationStudio({ words }: { words: PracticeWord[] }) {
  const forgetCalibration = useCallback(() => {
  calibrationRef.current = null;
  setCalibration(null);
+ // A clear is not a claim about keeping numbers; reset the note instead.
  writeVoiceCalibration(window.localStorage, null);
+ setCalibrationSaved(null);
  }, []);
  const next = useCallback(() => {
  setResult(null);
@@ -380,8 +384,10 @@ export function PronunciationStudio({ words }: { words: PracticeWord[] }) {
  </h2>
  <p className="mt-1 text-xs text-muted-foreground">
  {calibration
- ? `Measured from ${calibration.syllables} tones, ${calibrationSpanSt(calibration).toFixed(0)} semitones wide. One-syllable drills are scored in this range.`
- : "Say 妈麻马骂 once, in one breath. Four numbers are kept in this browser so a tone score can use your own range; the recording is not stored."}
+ ? `Measured from ${calibration.syllables} tones, ${calibrationSpanSt(calibration).toFixed(0)} semitones wide. One-syllable drills are scored in this range.${calibrationSaved === false ? " This browser refused to keep the range, so a reload will forget it." : ""}`
+ : calibrationSaved === false
+  ? "Say 妈麻马骂 once, in one breath. This browser refused to keep the four numbers — storage is full or blocked — so the range applies to this visit only; the recording is not stored."
+  : "Say 妈麻马骂 once, in one breath. Four numbers are kept in this browser so a tone score can use your own range; the recording is not stored."}
  </p>
  </div>
  <div className="flex items-center gap-2">

@@ -75,10 +75,21 @@ describe("voice calibration", () => {
     const calibration = buildVoiceCalibration(take());
     assert.ok(calibration);
     const storage = fakeStorage();
-    writeVoiceCalibration(storage, calibration);
+    assert.equal(writeVoiceCalibration(storage, calibration).saved, true);
     assert.deepEqual(readVoiceCalibration(storage), calibration);
     writeVoiceCalibration(storage, null);
     assert.equal(readVoiceCalibration(storage), null);
+  });
+
+  it("reports a refused write", () => {
+    const blocked = {
+      setItem: () => {
+        throw new Error("QuotaExceededError");
+      },
+      removeItem: () => {},
+    };
+    assert.equal(writeVoiceCalibration(blocked, buildVoiceCalibration(take())).saved, false);
+    assert.equal(writeVoiceCalibration(null, null).saved, false);
   });
 
   it("rejects stored values that cannot be a voice", () => {
