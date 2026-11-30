@@ -11,6 +11,22 @@ interface BandUnit {
   title: string;
 }
 
+const BAND_LABELS: Record<number, string> = {
+  1: "HSK 1",
+  2: "HSK 2",
+  3: "HSK 3",
+  4: "HSK 4",
+  5: "HSK 5",
+  6: "HSK 6",
+  7: "HSK 7-9",
+};
+
+/** `hsk2-u001` → 2. Null when the id is not a spine unit. */
+function bandOfUnit(unitId: string): number | null {
+  const match = /^hsk([1-7])-u\d{3}$/.exec(unitId);
+  return match ? Number(match[1]) : null;
+}
+
 /**
  * Completion is local, so the band page has to read it after hydration. The
  * server still renders the list; this only adds an honest count and a resume
@@ -27,6 +43,8 @@ export function LocalBandProgress({ units }: { units: BandUnit[] }) {
 
   const done = units.filter((unit) => completed.includes(unit.id));
   const next = units.find((unit) => !completed.includes(unit.id)) ?? null;
+  const band = bandOfUnit(units[0]?.id ?? "");
+  const nextBand = band !== null && band < 7 ? band + 1 : null;
 
   return (
     <div className="mt-6 rounded-panel border border-border bg-card p-5">
@@ -37,10 +55,28 @@ export function LocalBandProgress({ units }: { units: BandUnit[] }) {
         <p className="text-xs text-muted-foreground">This browser only</p>
       </div>
       <p className="mt-1 text-sm text-muted-foreground">
-        {next
-          ? `Next up: Unit ${next.index}, ${next.title}.`
-          : "Every unit in this band is marked complete."}
+        {next ? (
+          band !== null ? (
+            <>
+              Next up: Unit {next.index}, {next.title} ({BAND_LABELS[band]}).
+            </>
+          ) : (
+            <>Next up: Unit {next.index}, {next.title}.</>
+          )
+        ) : (
+          <>
+            Every unit in {band === null ? "this band" : BAND_LABELS[band]} is
+            marked complete.
+          </>
+        )}
       </p>
+      {!next && band !== null ? (
+        <p className="mt-1 text-sm text-muted-foreground">
+          {nextBand !== null
+            ? `You have completed ${BAND_LABELS[band]}. The daily plan now works at ${BAND_LABELS[nextBand]} — the next unit is waiting on Today.`
+            : "That is the top of the spine. What is left is retention and speaking, not another unit."}
+        </p>
+      ) : null}
       {next ? (
         <Link
           href={`/hsk/unit/${next.id}`}
@@ -49,8 +85,8 @@ export function LocalBandProgress({ units }: { units: BandUnit[] }) {
           Continue Unit {next.index}
         </Link>
       ) : (
-        <Link href="/plan" className="mt-3 inline-flex rounded-chip border border-border px-3 py-1.5 text-sm font-medium">
-          See today&apos;s plan
+        <Link href="/today" className="mt-3 inline-flex rounded-chip border border-border px-3 py-1.5 text-sm font-medium">
+          Continue on Today
         </Link>
       )}
     </div>

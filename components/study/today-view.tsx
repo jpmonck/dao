@@ -35,6 +35,7 @@ import {
   type SessionRecord,
   type StageOutcome,
 } from "@/lib/session/model";
+import { locateOnSpine, type SpinePosition } from "@/lib/session/spine";
 import { readState, saveCurrent, settle } from "@/lib/session/store";
 import { dueLocalReviewCards, readLocalReviewCards } from "@/lib/review/local";
 import { cn } from "@/lib/utils";
@@ -87,7 +88,17 @@ function rowNumber(index: number): string {
 export function TodayView({ unitsByBand, defaultBand }: TodayViewProps) {
   const [ready, setReady] = useState(false);
   const [session, setSession] = useState<SessionRecord | null>(null);
-  const [band, setBand] = useState<HskBand>(defaultBand);
+  /**
+   * Where the learner is on the spine.
+   *
+   * There is no stored "band": placement is a floor and `dao.units.v1` says
+   * what is finished, so the working band is derived from those two facts. It
+   * is held in state rather than recomputed every render so that finishing a
+   * unit mid-session cannot move the unit under the learner: the position is
+   * refreshed at Start and again when the session closes, never in between.
+   */
+  const [spine, setSpine] = useState<SpinePosition | null>(null);
+  const [floorBand, setFloorBand] = useState<HskBand>(defaultBand);
   const [budget, setBudget] = useState<number>(25);
   const [dueCount, setDueCount] = useState(0);
   const [unitsFinished, setUnitsFinished] = useState(0);
@@ -105,11 +116,17 @@ export function TodayView({ unitsByBand, defaultBand }: TodayViewProps) {
     setToday(day);
 
     const placement = readStoredPlacement();
-    if (placement) setBand(placement.band);
+    const floor = placement?.band ?? defaultBand;
+    setFloorBand(floor);
+
+    // The first honest position: every unit already finished in this browser,
+    // walked in syllabus order from the placement band.
+    const completed = readCompletedUnits();
+    setUnitsFinished(completed.length);
+    setSpine(locateOnSpine({ unitsByBand, completed, floorBand: floor }));
 
     const due = dueLocalReviewCards(readLocalReviewCards()).length;
     setDueCount(due);
-    setUnitsFinished(readCompletedUnits().length);
     setWeak(weakTones(readPracticeLog()));
 
     // Pull measured drill evidence the same way the plan page does, so a
@@ -133,59 +150,40 @@ export function TodayView({ unitsByBand, defaultBand }: TodayViewProps) {
     setReady(true);
   }, []);
 
-  const totalUnits = useMemo(
-    () =>
-      Object.values(unitsByBand).reduce((sum, units) => sum + units.length, 0),
-    [unitsByBand],
-  );
-
-  const nextUnit = useMemo(() => {
-    const completed = readCompletedUnits();
-    const units = unitsByBand[band] ?? [];
-    return units.find((unit) => !completed.includes(unit.id)) ?? units[0] ?? null;
-  }, [band, unitsByBand]);
-
+  const totalUnits = spine?.totalUnits ?? 0;
   /**
-   * The first four unfinished units in syllabus order. The composer schedules
-   * the first unconditionally and may pick up the rest only from genuine slack,
-   * so a 45-minute session can move two units when the learner is fast while a
-   * short one still shows a single lesson.
+   * The next unfinished unit anywhere on the spine, and the next four in
+   * syllabus order. Both cross bands: when a band is finished the next unit is
+   * the next band's first, never a repeat and never null.
    */
-  const nextUnits = useMemo(() => {
-    const completed = readCompletedUnits();
-    const units = unitsByBand[band] ?? [];
-    const start = units.findIndex((unit) => !completed.includes(unit.id));
-    if (start === -1) return nextUnit ? [nextUnit] : [];
-    return units
-      .slice(start)
-      .filter((unit) => !completed.includes(unit.id))
-      .slice(0, 4);
-  }, [band, nextUnit, unitsByBand]);
-
-  // Where the learner actually stands: the band's next unit, and the same unit
-  // counted against the whole 175-unit spine.
+  const nextUnit = spine?.unit ?? null;
+  const nextUnits = spine?.units ?? [];
+  /**
+   * The band the work is in — never the placement band once a band is
+   * finished. Every planner call below uses this one, so the composer and the
+   * screen cannot disagree about which band today belongs to.
+   */
+  const band = spine?.band ?? defaultBand;
   const bandUnits = unitsByBand[band] ?? [];
-  const bandIndex = nextUnit
-    ? bandUnits.findIndex((unit) => unit.id === nextUnit.id)
-    : -1;
-  const unitsBefore = useMemo(
-    () =>
-      Object.entries(unitsByBand)
-        .filter(([entryBand]) => Number(entryBand) < band)
-        .reduce((sum, [, units]) => sum + units.length, 0),
-    [band, unitsByBand],
-  );
-  const curriculumPosition = bandIndex >= 0 ? unitsBefore + bandIndex + 1 : null;
+  const bandIndex = spine?.bandIndex ?? -1;
+  const curriculumPosition = spine?.curriculumPosition ?? null;
+
+  /** Re-read the browser and recompute the position. Only ever called between sessions. */
+  const refreshSpine = useCallback(() => {
+    const completed = readCompletedUnits();
+    setUnitsFinished(completed.length);
+    setSpine(locateOnSpine({ unitsByBand, completed, floorBand }));
+  }, [unitsByBand, floorBand]);
 
   /** Compose without starting: the start screen shows the shape of the day. */
-  const compose = useCallback(
-    (minutes: number) => {
+  const composeFor = useCallback(
+    (position: SpinePosition, minutes: number) => {
       const now = new Date();
-      const spine = composePlan({
+      const spinePlan = composePlan({
         now,
-        band,
-        nextUnit,
-        nextUnits,
+        band: position.band,
+        nextUnit: position.unit,
+        nextUnits: position.units,
         dueCount,
         minutesAvailable: minutes,
         weakTones: weak,
@@ -201,12 +199,20 @@ export function TodayView({ unitsByBand, defaultBand }: TodayViewProps) {
         failed: standings.failed,
       });
 
-      return composeSession({ spine, atlas, minutesAvailable: minutes });
+      return composeSession({ spine: spinePlan, atlas, minutesAvailable: minutes });
     },
-    [band, dueCount, nextUnit, nextUnits, weak],
+    [dueCount, weak],
   );
 
-  const preview = useMemo(() => (ready && !session ? compose(budget) : null), [budget, compose, ready, session]);
+  const compose = useCallback(
+    (minutes: number) => (spine ? composeFor(spine, minutes) : null),
+    [composeFor, spine],
+  );
+
+  const preview = useMemo(
+    () => (ready && !session ? compose(budget) : null),
+    [budget, compose, ready, session],
+  );
 
   const advancingRef = useRef<string | null>(null);
 
@@ -236,6 +242,9 @@ export function TodayView({ unitsByBand, defaultBand }: TodayViewProps) {
       setSession(next);
       setStreak(streakOf(attendanceOf(settled), localDate(new Date())));
       setNote(`Checked off automatically — ${result.why}`);
+      // The session is over, so the band may move now. Never before: a band
+      // that advanced mid-session would swap the unit under the live cursor.
+      if (next.finishedAt) refreshSpine();
     };
 
     check();
@@ -252,17 +261,24 @@ export function TodayView({ unitsByBand, defaultBand }: TodayViewProps) {
       window.removeEventListener("focus", check);
       document.removeEventListener("visibilitychange", onVisible);
     };
-  }, [session]);
+  }, [refreshSpine, session]);
 
   function start(minutes: number, fallback = false) {
+    // A new session is the one moment the position is re-read. The learner may
+    // have finished a unit since the page loaded, or finished a whole band.
+    const completed = readCompletedUnits();
+    const position = locateOnSpine({ unitsByBand, completed, floorBand });
+    setSpine(position);
+    setUnitsFinished(completed.length);
+
     const composed = fallback
       ? composeFallback({
-          band,
+          band: position.band,
           dueCount,
           minutesAvailable: 3,
-          completedUnitCount: readCompletedUnits().length,
+          completedUnitCount: completed.length,
         })
-      : compose(minutes);
+      : composeFor(position, minutes);
     const record = startSession({
       stages: composed.stages,
       budgetMinutes: composed.budgetMinutes,
@@ -280,6 +296,7 @@ export function TodayView({ unitsByBand, defaultBand }: TodayViewProps) {
     const settled = saveCurrent(readState(), next);
     setSession(next);
     setStreak(streakOf(attendanceOf(settled), localDate(new Date())));
+    if (next.finishedAt) refreshSpine();
   }
 
   if (!ready) {
@@ -306,7 +323,7 @@ export function TodayView({ unitsByBand, defaultBand }: TodayViewProps) {
     ? "The session is recorded in this browser. Nothing was sent anywhere."
     : session
       ? "Close the tab and come back; it resumes where you left it."
-      : "Retrieval first, then something new, then the day's practice. About twelve minutes at the short end.";
+      : "Retrieval first, then something new, then you say it aloud, then the day's practice. About twelve minutes at the short end.";
   const minutesToday = progress?.minutesDone ?? 0;
 
   return (
@@ -363,6 +380,27 @@ export function TodayView({ unitsByBand, defaultBand }: TodayViewProps) {
                   ? ` · ${curriculumPosition} of ${totalUnits} in the curriculum`
                   : ""}
               </span>
+            </p>
+          ) : null}
+          {/*
+            The hand-off. A finished band used to swap the unit silently (or
+            not at all); this says what was finished and where the plan is now,
+            so a Band 1 learner who sees HSK 2 material knows why.
+          */}
+          {spine?.completedBand ? (
+            <p className="mt-1.5 max-w-[64ch] text-small leading-relaxed text-text-muted">
+              <span className="text-micro uppercase">Band complete </span>
+              You have completed {BAND_LABELS[spine.completedBand]}. The plan
+              now works at {BAND_LABELS[band]}
+              {nextUnit ? `, starting with ${nextUnit.title}.` : "."}
+            </p>
+          ) : null}
+          {spine?.complete ? (
+            <p className="mt-1.5 max-w-[64ch] text-small leading-relaxed text-text-muted">
+              <span className="text-micro uppercase">Spine complete </span>
+              Every unit from HSK 1 to HSK 7 is marked complete in this browser.
+              What is left is retention, speaking and the atlas — no new unit is
+              being withheld from you.
             </p>
           ) : null}
         </header>
@@ -612,6 +650,18 @@ export function TodayView({ unitsByBand, defaultBand }: TodayViewProps) {
                               <p className="mt-2 max-w-[64ch] text-small text-text-muted">
                                 {watchRule(stage)}
                               </p>
+                              {entry.kind === "tutor" && entry.href.startsWith("/speaking") ? (
+                                <p className="mt-1 max-w-[64ch] text-small text-text-muted">
+                                  Prefer a person-shaped practice?{" "}
+                                  <Link
+                                    href="/tutors"
+                                    className="text-text underline underline-offset-4 transition-colors duration-[160ms] hover:text-brand"
+                                  >
+                                    Sit with a tutor instead
+                                  </Link>
+                                  .
+                                </p>
+                              ) : null}
                             </div>
                           ) : null}
                         </div>
@@ -637,10 +687,13 @@ export function TodayView({ unitsByBand, defaultBand }: TodayViewProps) {
             streak={streak}
             failed={failed}
             weakTone={weak[0] ? String(weak[0]) : null}
-            tomorrowTitle={compose(budget).stages[0]?.title ?? null}
+            tomorrowTitle={compose(budget)?.stages[0]?.title ?? null}
             onRestart={() => {
               // A finished session stays on screen until the day rolls over;
-              // starting again is a deliberate choice, not an accident.
+              // starting again is a deliberate choice, not an accident. The
+              // position is re-read so "a bit more" continues at whatever band
+              // the finished session just unlocked.
+              refreshSpine();
               setSession(null);
               setNote("Today's session is recorded. Starting another is extra, not required.");
             }}
