@@ -25,6 +25,7 @@ import {
 } from "@/lib/speaking/repair-store";
 import type { SpeakingRepair } from "@/lib/speaking/score";
 import { composeFallback, composeSession, endCardOf } from "@/lib/session/compose";
+import { inferStage } from "@/lib/session/inference";
 import {
   advance,
   attendanceOf,
@@ -34,12 +35,14 @@ import {
   parseState,
   progressOf,
   shiftDate,
+  sinceOf,
   startSession,
   streakOf,
   verifiedCount,
   type SessionRecord,
 } from "@/lib/session/model";
 import { readState, saveCurrent, settle, writeState } from "@/lib/session/store";
+import { recordUnitCompletion } from "@/lib/session/unit-clock";
 
 /** A storage stub: the real thing is a browser global the tests do not have. */
 function memoryStorage(): Storage {
@@ -152,6 +155,54 @@ describe("session composition", () => {
     const composed = composeSession({ spine: empty, atlas: null, minutesAvailable: 10 });
     assert.ok(composed.stages.length >= 1, "an empty day is a dead end");
     assert.ok(composed.stages[0].href.startsWith("/"));
+  });
+});
+
+describe("the default day contains speaking", () => {
+  it("a Band 1 learner's 25-minute day has production and keeps retrieval", () => {
+    // The regression: the default budget never produced a speaking block at
+    // any band, because speaking was scheduled last and needed eight spare
+    // minutes. Review is the retention floor and must survive the fix.
+    const spine = composePlan({
+      now: new Date("2026-03-02T09:00:00"),
+      band: 1,
+      nextUnit: { id: "hsk1-u004", title: "Ordering at a noodle shop", targetMinutes: 10, band: 1 },
+      dueCount: NEW_CARDS_PER_DAY,
+      minutesAvailable: 25,
+      completedUnitCount: 3,
+    });
+    const composed = composeSession({ spine, atlas: atlasFor(), minutesAvailable: 25, repair: null });
+    const kinds = composed.stages.map((stage) => stage.kind);
+
+    assert.ok(kinds.includes("review"), "retention must not be starved by speaking");
+    assert.ok(kinds.includes("tutor"), "a default day must contain production");
+    assert.ok(kinds.indexOf("review") < kinds.indexOf("tutor"), "retrieval still opens the day");
+    assert.ok(totalMinutes(composed) <= 25);
+
+    const speaking = composed.stages.find((stage) => stage.kind === "tutor");
+    assert.match(
+      speaking?.href ?? "",
+      /^\/speaking\?band=1$/,
+      "speaking must open the loop that records evidence for speaking.survival",
+    );
+  });
+
+  it("even the first day, with a clean backlog, is not silent", () => {
+    const spine = composePlan({
+      now: new Date("2026-03-02T09:00:00"),
+      band: 1,
+      nextUnit: { id: "hsk1-u001", title: "First class", targetMinutes: 10, band: 1 },
+      dueCount: 0,
+      minutesAvailable: 25,
+      completedUnitCount: 0,
+    });
+    const composed = composeSession({ spine, atlas: atlasFor(), minutesAvailable: 25, repair: null });
+    assert.equal(composed.stages[0]?.id, "first-sounds");
+    assert.ok(
+      composed.stages.some((stage) => stage.kind === "tutor"),
+      "day one is where a learner's speaking habit either starts or does not",
+    );
+    assert.ok(totalMinutes(composed) <= 25);
   });
 });
 
@@ -533,7 +584,7 @@ describe("local dates", () => {
 });
 
 describe("immersion and the short day", () => {
-  it("includes immersion on a twenty-minute day, after the scene", () => {
+  it("includes immersion on a twenty-minute day, after the work", () => {
     const composed = composeSession({
       spine: spineFor({ due: 0, minutes: 25 }),
       atlas: atlasFor(),
@@ -541,7 +592,10 @@ describe("immersion and the short day", () => {
     });
     const kinds = composed.stages.map((stage) => stage.kind);
     assert.ok(kinds.includes("immersion"), "a 25-minute day can afford five minutes of input");
-    assert.ok(kinds.indexOf("immersion") > kinds.indexOf("drill"), "input comes after the scene");
+    const speaking = kinds.indexOf("tutor");
+    assert.ok(speaking >= 0, "the same day must contain production");
+    assert.ok(kinds.indexOf("immersion") > speaking, "input comes after the work");
+    assert.equal(kinds.at(-1), "immersion");
   });
 
   it("does not tour on the first day, even with time to spare", () => {
@@ -734,19 +788,35 @@ describe("the speaking repair in the daily session", () => {
     assert.ok(composed.dropped.some((entry) => /warm-up/.test(entry.reason)));
   });
 
-  it("fits at ten minutes when there is real slack", () => {
-    const composed = composeSession({
+  it("keeps the speaking block when a warm-up would displace it", () => {
+    // The warm-up is added only out of slack. Now that a ten-minute day has a
+    // speaking block, the slack is gone, and the warm-up says so instead of
+    // pushing production out.
+    const input = {
       spine: slackSpine(10),
       atlas: atlasFor(),
       minutesAvailable: 10,
+    };
+    const base = composeSession({ ...input, repair: null });
+    const composed = composeSession({ ...input, repair: warmupOf(repairStorage(), [spokenRow()]) });
+    assert.ok(base.stages.some((stage) => stage.kind === "tutor"), "the day has production");
+    assert.deepEqual(composed.stages.map((stage) => stage.id), base.stages.map((stage) => stage.id));
+    assert.equal(totalMinutes(composed), totalMinutes(base));
+    assert.ok(composed.dropped.some((entry) => /warm-up/.test(entry.reason)));
+  });
+
+  it("fits at twenty-five minutes when the day leaves room", () => {
+    const composed = composeSession({
+      spine: slackSpine(25),
+      atlas: null,
+      minutesAvailable: 25,
       repair: warmupOf(repairStorage(), [spokenRow()]),
     });
     assert.equal(composed.stages[0]?.id, "speaking-repair");
-    assert.ok(totalMinutes(composed) <= 10);
-    assert.ok(composed.stages.length >= 2, "the lesson is still there");
+    assert.ok(totalMinutes(composed) <= 25);
   });
 
-  it("skips at twenty-five minutes when the day is already full", () => {
+  it("does not fit when the day is full to the minute", () => {
     const input = {
       spine: spineFor({ due: 20, minutes: 25 }),
       atlas: atlasFor(),
@@ -756,17 +826,6 @@ describe("the speaking repair in the daily session", () => {
     const composed = composeSession({ ...input, repair: warmupOf(repairStorage(), [spokenRow()]) });
     assert.ok(!composed.stages.some((stage) => stage.id === "speaking-repair"));
     assert.deepEqual(composed.stages.map((stage) => stage.id), base.stages.map((stage) => stage.id));
-    assert.ok(totalMinutes(composed) <= 25);
-  });
-
-  it("fits at twenty-five minutes when the day leaves room", () => {
-    const composed = composeSession({
-      spine: slackSpine(25),
-      atlas: atlasFor(),
-      minutesAvailable: 25,
-      repair: warmupOf(repairStorage(), [spokenRow()]),
-    });
-    assert.equal(composed.stages[0]?.id, "speaking-repair");
     assert.ok(totalMinutes(composed) <= 25);
   });
 
@@ -979,6 +1038,58 @@ describe("lesson completion seeds review", () => {
     });
     assert.equal(composed.stages[0]?.kind, "review");
     assert.ok(totalMinutes(composed) <= 25);
+  });
+});
+
+describe("the lesson window", () => {
+  const today = new Date("2026-03-02T09:00:00.000Z");
+  const later = new Date("2026-03-02T09:10:00.000Z");
+
+  function lessonSession(storage: Storage) {
+    const composed = composeSession({
+      spine: composePlan({
+        now: today,
+        band: BAND,
+        nextUnit: { id: "hsk1-u004", title: "Unit four", targetMinutes: 10, band: BAND },
+        dueCount: 0,
+        minutesAvailable: 25,
+        completedUnitCount: 3,
+      }),
+      atlas: null,
+      minutesAvailable: 25,
+      repair: null,
+    });
+    return startSession({ stages: composed.stages, budgetMinutes: 25, now: today });
+  }
+
+  it("does not check today's lesson off from a unit finished before the session began", () => {
+    // Defect 1 re-offered a finished unit; the old lesson rule then read the
+    // unit id alone and closed the stage instantly. With the band hand-off
+    // fixed, that combination is gone — and the window closes it directly too.
+    const storage = memoryStorage();
+    storage.setItem("dao.units.v1", JSON.stringify(["hsk1-u004"]));
+    recordUnitCompletion("hsk1-u004", new Date("2026-02-27T09:00:00.000Z"), storage);
+
+    const session = lessonSession(storage);
+    const stage = session.stages.find((entry) => entry.kind === "lesson");
+    assert.ok(stage, "the day has a lesson");
+
+    const result = inferStage(stage, { since: sinceOf(session), now: later, storage });
+    assert.equal(result.done, false, "a unit finished last week is not today's work");
+  });
+
+  it("checks it off when the lesson is finished during the session", () => {
+    const storage = memoryStorage();
+    storage.setItem("dao.units.v1", JSON.stringify(["hsk1-u004"]));
+    const session = lessonSession(storage);
+
+    recordUnitCompletion("hsk1-u004", new Date("2026-03-02T09:04:00.000Z"), storage);
+
+    const stage = session.stages.find((entry) => entry.kind === "lesson");
+    assert.ok(stage);
+    const result = inferStage(stage, { since: sinceOf(session), now: later, storage });
+    assert.equal(result.done, true);
+    assert.match(result.why ?? "", /finished in this session/);
   });
 });
 
