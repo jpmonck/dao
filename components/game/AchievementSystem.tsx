@@ -1,330 +1,759 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Trophy, Award, Target, Zap, Flame, BookOpen, Star, TrendingUp, Users, Share2 } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Award, Trophy, Zap } from 'lucide-react';
+
+import { measureMilestones, readEvidence, standingOf } from '@/lib/atlas/evidence';
+import { readPracticeLog } from '@/lib/drills/local-log';
+import { readCompletedUnits } from '@/lib/hsk/local-progress';
+import { useLanguage } from '@/lib/i18n/language-context';
+import { isMastered, levelForXp, readLocalRadicals } from '@/lib/practice/local-progress';
+import { readLocalReviewCards } from '@/lib/review/local';
 import { createClient } from '@/lib/supabase/client';
+import { cn } from '@/lib/utils';
+
+export type AchievementCategory =
+  | 'consistency'
+  | 'mastery'
+  | 'exploration'
+  | 'milestone';
+
+export type AchievementTier = 'bronze' | 'silver' | 'gold' | 'platinum';
 
 export interface Achievement {
   id: string;
   name: string;
   description: string;
-  category: 'consistency' | 'mastery' | 'exploration' | 'milestone';
-  tier: 'bronze' | 'silver' | 'gold' | 'platinum';
+  category: AchievementCategory;
+  tier: AchievementTier;
   icon: string;
   xpReward: number;
+  /** Translation keys. The English `name` / `description` stay as a fallback. */
+  nameKey?: string;
+  descriptionKey?: string;
   progress?: {
     current: number;
     required: number;
     percentage: number;
   };
   unlocked_at?: string;
+  /** True when this browser's evidence satisfies the requirement. */
+  unlocked?: boolean;
 }
 
-const ACHIEVEMENT_DEFINITIONS: Omit<Achievement, 'progress' | 'unlocked_at'>[] = [
-  // Consistency Achievements
-  { id: 'streak-7', name: '7-Day Streak', description: 'Practice for 7 consecutive days', category: 'consistency', tier: 'bronze', icon: '🔥', xpReward: 100 },
-  { id: 'streak-30', name: 'Monthly Dedication', description: 'Practice for 30 consecutive days', category: 'consistency', tier: 'gold', icon: '🔥', xpReward: 500 },
-  { id: 'streak-100', name: 'Practice Marathon', description: 'Practice for 100 consecutive days', category: 'consistency', tier: 'platinum', icon: '🔥', xpReward: 2000 },
-  { id: 'daily-practice', name: 'Daily Habit', description: 'Complete practice session every day for a week', category: 'consistency', tier: 'silver', icon: '📅', xpReward: 200 },
-  
-  // Mastery Achievements
-  { id: 'radical-expert', name: 'Radical Expert', description: 'Master 50 radicals', category: 'mastery', tier: 'gold', icon: '⭐', xpReward: 1000 },
-  { id: 'perfect-session', name: 'Perfect Session', description: 'Get 100% accuracy in a practice session', category: 'mastery', tier: 'silver', icon: '🎯', xpReward: 300 },
-  { id: 'speed-demon', name: 'Speed Demon', description: 'Complete 50 items in under 5 minutes', category: 'mastery', tier: 'gold', icon: '⚡', xpReward: 500 },
-  { id: 'accuracy-master', name: 'Accuracy Master', description: 'Maintain 90%+ accuracy over 100 items', category: 'mastery', tier: 'platinum', icon: '🏆', xpReward: 1500 },
-  
-  // Exploration Achievements
-  { id: 'story-weaver', name: 'Story Weaver', description: 'Create 10 mnemonic stories', category: 'exploration', tier: 'silver', icon: '📖', xpReward: 400 },
-  { id: 'component-master', name: 'Component Master', description: 'Build 100 characters', category: 'exploration', tier: 'gold', icon: '🧩', xpReward: 800 },
-  { id: 'mode-explorer', name: 'Mode Explorer', description: 'Try all practice modes', category: 'exploration', tier: 'bronze', icon: '🎮', xpReward: 150 },
-  { id: 'writing-master', name: 'Writing Master', description: 'Practice writing 500 characters', category: 'exploration', tier: 'gold', icon: '✍️', xpReward: 1000 },
-  
-  // Milestone Achievements
-  { id: 'first-100', name: 'First 100 Words', description: 'Learn your first 100 words', category: 'milestone', tier: 'bronze', icon: '📚', xpReward: 200 },
-  { id: 'level-10', name: 'Level 10 Reached', description: 'Reach level 10', category: 'milestone', tier: 'silver', icon: '📈', xpReward: 500 },
-  { id: 'all-radicals', name: 'All Radicals Mastered', description: 'Master all 50 essential radicals', category: 'milestone', tier: 'platinum', icon: '🌟', xpReward: 3000 },
-  { id: 'xp-10000', name: 'XP Master', description: 'Earn 10,000 total XP', category: 'milestone', tier: 'gold', icon: '💎', xpReward: 2000 },
+/**
+ * Everything the achievement list reads. All of it is evidence the learner
+ * produced; none of it is inferred from a login.
+ */
+export interface AchievementSnapshot {
+  units: number;
+  drills: number;
+  correct: number;
+  accuracy: number;
+  longestRun: number;
+  activeDays: number;
+  longestDayStreak: number;
+  cards: number;
+  reviews: number;
+  radicalsPracticed: number;
+  radicalsMastered: number;
+  xp: number;
+  level: number;
+  atlasCleared: number;
+}
+
+type MetricKey = keyof AchievementSnapshot;
+
+interface AchievementDefinition
+  extends Omit<Achievement, 'progress' | 'unlocked_at' | 'unlocked'> {
+  metric: MetricKey;
+  required: number;
+  /**
+   * Evidence that must exist before the metric is meaningful. "90% accuracy"
+   * from one answer is not 90% accuracy.
+   */
+  gate?: { metric: MetricKey; required: number };
+}
+
+const EMPTY_SNAPSHOT: AchievementSnapshot = {
+  units: 0,
+  drills: 0,
+  correct: 0,
+  accuracy: 0,
+  longestRun: 0,
+  activeDays: 0,
+  longestDayStreak: 0,
+  cards: 0,
+  reviews: 0,
+  radicalsPracticed: 0,
+  radicalsMastered: 0,
+  xp: 0,
+  level: 1,
+  atlasCleared: 0,
+};
+
+const METRIC_KEYS: MetricKey[] = [
+  'units',
+  'drills',
+  'correct',
+  'accuracy',
+  'longestRun',
+  'activeDays',
+  'longestDayStreak',
+  'cards',
+  'reviews',
+  'radicalsPracticed',
+  'radicalsMastered',
+  'xp',
+  'level',
+  'atlasCleared',
+];
+
+/**
+ * One definition list for every caller. Local evidence and an account row are
+ * both reduced to `AchievementSnapshot`, so a badge means the same thing on
+ * `/features` and `/progress`.
+ */
+export const ACHIEVEMENT_DEFINITIONS: ReadonlyArray<AchievementDefinition> = [
+  {
+    id: 'first-unit',
+    name: 'First Unit',
+    description: 'Complete one HSK unit.',
+    nameKey: 'achievements.firstUnit.name',
+    descriptionKey: 'achievements.firstUnit.desc',
+    category: 'milestone',
+    tier: 'bronze',
+    icon: '📚',
+    xpReward: 100,
+    metric: 'units',
+    required: 1,
+  },
+  {
+    id: 'five-units',
+    name: 'Five Units',
+    description: 'Complete five HSK units.',
+    nameKey: 'achievements.fiveUnits.name',
+    descriptionKey: 'achievements.fiveUnits.desc',
+    category: 'milestone',
+    tier: 'silver',
+    icon: '📖',
+    xpReward: 300,
+    metric: 'units',
+    required: 5,
+  },
+  {
+    id: 'first-answer',
+    name: 'First Answer',
+    description: 'Answer one drill item.',
+    nameKey: 'achievements.firstAnswer.name',
+    descriptionKey: 'achievements.firstAnswer.desc',
+    category: 'consistency',
+    tier: 'bronze',
+    icon: '✏️',
+    xpReward: 50,
+    metric: 'drills',
+    required: 1,
+  },
+  {
+    id: 'fifty-answers',
+    name: 'Fifty Answers',
+    description: 'Answer fifty drill items.',
+    nameKey: 'achievements.fiftyAnswers.name',
+    descriptionKey: 'achievements.fiftyAnswers.desc',
+    category: 'consistency',
+    tier: 'silver',
+    icon: '🎯',
+    xpReward: 200,
+    metric: 'drills',
+    required: 50,
+  },
+  {
+    id: 'five-hundred-answers',
+    name: 'Five Hundred Answers',
+    description: 'Answer five hundred drill items.',
+    nameKey: 'achievements.fiveHundredAnswers.name',
+    descriptionKey: 'achievements.fiveHundredAnswers.desc',
+    category: 'consistency',
+    tier: 'gold',
+    icon: '🏅',
+    xpReward: 800,
+    metric: 'drills',
+    required: 500,
+  },
+  {
+    id: 'three-days',
+    name: 'Three Days',
+    description: 'Practise on three different days.',
+    nameKey: 'achievements.threeDays.name',
+    descriptionKey: 'achievements.threeDays.desc',
+    category: 'consistency',
+    tier: 'bronze',
+    icon: '📅',
+    xpReward: 100,
+    metric: 'activeDays',
+    required: 3,
+  },
+  {
+    id: 'weekly-habit',
+    name: 'Weekly Habit',
+    description: 'Practise on seven different days.',
+    nameKey: 'achievements.weeklyHabit.name',
+    descriptionKey: 'achievements.weeklyHabit.desc',
+    category: 'consistency',
+    tier: 'silver',
+    icon: '🗓️',
+    xpReward: 250,
+    metric: 'activeDays',
+    required: 7,
+  },
+  {
+    id: 'streak-seven',
+    name: 'Seven-Day Streak',
+    description: 'Practise on seven consecutive days.',
+    nameKey: 'achievements.streakSeven.name',
+    descriptionKey: 'achievements.streakSeven.desc',
+    category: 'consistency',
+    tier: 'gold',
+    icon: '🔥',
+    xpReward: 400,
+    metric: 'longestDayStreak',
+    required: 7,
+  },
+  {
+    id: 'clean-run',
+    name: 'Clean Run',
+    description: 'Answer ten items in a row correctly.',
+    nameKey: 'achievements.cleanRun.name',
+    descriptionKey: 'achievements.cleanRun.desc',
+    category: 'mastery',
+    tier: 'silver',
+    icon: '⚡',
+    xpReward: 250,
+    metric: 'longestRun',
+    required: 10,
+  },
+  {
+    id: 'steady-hand',
+    name: 'Steady Hand',
+    description: 'Keep 90% accuracy over at least one hundred answers.',
+    nameKey: 'achievements.steadyHand.name',
+    descriptionKey: 'achievements.steadyHand.desc',
+    category: 'mastery',
+    tier: 'platinum',
+    icon: '🎖️',
+    xpReward: 1000,
+    metric: 'accuracy',
+    required: 90,
+    gate: { metric: 'drills', required: 100 },
+  },
+  {
+    id: 'first-review',
+    name: 'First Review',
+    description: 'Rate one spaced-review card.',
+    nameKey: 'achievements.firstReview.name',
+    descriptionKey: 'achievements.firstReview.desc',
+    category: 'exploration',
+    tier: 'bronze',
+    icon: '🔁',
+    xpReward: 75,
+    metric: 'reviews',
+    required: 1,
+  },
+  {
+    id: 'hundred-cards',
+    name: 'Hundred Cards',
+    description: 'Keep one hundred review cards in this browser.',
+    nameKey: 'achievements.hundredCards.name',
+    descriptionKey: 'achievements.hundredCards.desc',
+    category: 'exploration',
+    tier: 'silver',
+    icon: '🗂️',
+    xpReward: 300,
+    metric: 'cards',
+    required: 100,
+  },
+  {
+    id: 'first-radical',
+    name: 'First Radical',
+    description: 'Practise one radical.',
+    nameKey: 'achievements.firstRadical.name',
+    descriptionKey: 'achievements.firstRadical.desc',
+    category: 'exploration',
+    tier: 'bronze',
+    icon: '🧩',
+    xpReward: 75,
+    metric: 'radicalsPracticed',
+    required: 1,
+  },
+  {
+    id: 'radical-expert',
+    name: 'Radical Expert',
+    description: 'Master ten radicals.',
+    nameKey: 'achievements.radicalExpert.name',
+    descriptionKey: 'achievements.radicalExpert.desc',
+    category: 'mastery',
+    tier: 'gold',
+    icon: '⭐',
+    xpReward: 600,
+    metric: 'radicalsMastered',
+    required: 10,
+  },
+  {
+    id: 'level-ten',
+    name: 'Level 10',
+    description: 'Reach level 10 in radical practice.',
+    nameKey: 'achievements.levelTen.name',
+    descriptionKey: 'achievements.levelTen.desc',
+    category: 'milestone',
+    tier: 'silver',
+    icon: '📈',
+    xpReward: 500,
+    metric: 'level',
+    required: 10,
+  },
+  {
+    id: 'atlas-five',
+    name: 'Five Capabilities',
+    description: 'Clear five atlas capabilities with measured evidence.',
+    nameKey: 'achievements.atlasFive.name',
+    descriptionKey: 'achievements.atlasFive.desc',
+    category: 'milestone',
+    tier: 'gold',
+    icon: '🌟',
+    xpReward: 750,
+    metric: 'atlasCleared',
+    required: 5,
+  },
 ];
 
 interface AchievementSystemProps {
   userId?: string;
-  onAchievementUnlocked?: (achievement: Achievement) => void;
+  /**
+   * Pre-computed evidence. `/progress` may one day pass its server rows here;
+   * when omitted the component reads this browser, and when `userId` is also
+   * present it merges the account copy in without making the browser wait.
+   */
+  progress?: AchievementSnapshot;
 }
 
-export function AchievementSystem({ userId, onAchievementUnlocked }: AchievementSystemProps) {
-  const [achievements, setAchievements] = useState<Achievement[]>([]);
-  const [filter, setFilter] = useState<'all' | Achievement['category']>('all');
+function finite(value: unknown): number {
+  return typeof value === 'number' && Number.isFinite(value) ? Math.max(0, value) : 0;
+}
+
+function longestCorrectRun(attempts: ReadonlyArray<{ correct: boolean }>): number {
+  let run = 0;
+  let longest = 0;
+  for (const attempt of attempts) {
+    if (attempt.correct) {
+      run += 1;
+      if (run > longest) longest = run;
+    } else {
+      run = 0;
+    }
+  }
+  return longest;
+}
+
+function dayStreak(days: ReadonlyArray<string>): number {
+  const sorted = [...new Set(days)].sort();
+  let longest = 0;
+  let current = 0;
+  let previous: number | null = null;
+  for (const day of sorted) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) continue;
+    const time = Date.parse(`${day}T00:00:00.000Z`);
+    if (!Number.isFinite(time)) continue;
+    current = previous !== null && time - previous === 86_400_000 ? current + 1 : 1;
+    if (current > longest) longest = current;
+    previous = time;
+  }
+  return longest;
+}
+
+/**
+ * Read the evidence this browser already holds. Pure with respect to the
+ * network, and safe under blocked storage: every store fails closed.
+ */
+export function readLocalAchievementSnapshot(storage?: Storage): AchievementSnapshot {
+  const log = readPracticeLog(storage);
+  const cards = readLocalReviewCards(storage);
+  const radicals = readLocalRadicals(storage);
+  const units = readCompletedUnits(storage).length;
+
+  const correct = log.filter((attempt) => attempt.correct).length;
+  const activeDays = new Set(log.map((attempt) => attempt.at.slice(0, 10))).size;
+  const reviews = cards.reduce((sum, card) => sum + finite(card.card.reps), 0);
+  const radicalRows = Object.values(radicals.radicals);
+  const radicalsMastered = radicalRows.filter((row) => isMastered(row)).length;
+
+  // Measure the drill log here as well as on /progress, so a capability the
+  // evidence already supports does not wait for another page to be visited.
+  const standing = standingOf([...readEvidence(storage), ...measureMilestones(log)]);
+
+  return {
+    units,
+    drills: log.length,
+    correct,
+    accuracy: log.length > 0 ? Math.round((correct / log.length) * 100) : 0,
+    longestRun: longestCorrectRun(log),
+    activeDays,
+    longestDayStreak: dayStreak(log.map((attempt) => attempt.at.slice(0, 10))),
+    cards: cards.length,
+    reviews,
+    radicalsPracticed: radicalRows.length,
+    radicalsMastered,
+    xp: finite(radicals.xp),
+    level: levelForXp(finite(radicals.xp)),
+    atlasCleared: standing.cleared,
+  };
+}
+
+async function readAccountAchievementSnapshot(userId: string): Promise<{
+  snapshot: AchievementSnapshot;
+  unlocked: Map<string, string>;
+}> {
+  const supabase = createClient();
+  const [game, sessions, unlocked] = await Promise.all([
+    supabase
+      .from('user_game_progress')
+      .select('*')
+      .eq('user_id', userId)
+      .maybeSingle(),
+    supabase.from('practice_sessions').select('*').eq('user_id', userId),
+    supabase
+      .from('user_achievements')
+      .select('achievement_id, unlocked_at')
+      .eq('user_id', userId),
+  ]);
+
+  const rows = (sessions.data ?? []) as Array<Record<string, unknown>>;
+  const drills = rows.reduce((sum, row) => sum + finite(row.items_practiced), 0);
+  const correct = rows.reduce((sum, row) => sum + finite(row.correct_answers), 0);
+  const days = rows
+    .map((row) => String(row.completed_at ?? row.started_at ?? '').slice(0, 10))
+    .filter((day) => /^\d{4}-\d{2}-\d{2}$/.test(day));
+  const gameRow = (game.data ?? {}) as Record<string, unknown>;
+  const xp = finite(gameRow.total_xp);
+  const level = finite(gameRow.current_level) || levelForXp(xp);
+
+  const unlockedRows = (unlocked.data ?? []) as Array<Record<string, unknown>>;
+  const unlockedMap = new Map<string, string>();
+  for (const row of unlockedRows) {
+    if (typeof row.achievement_id !== 'string') continue;
+    if (typeof row.unlocked_at === 'string') {
+      unlockedMap.set(row.achievement_id, row.unlocked_at);
+    }
+  }
+
+  return {
+    snapshot: {
+      ...EMPTY_SNAPSHOT,
+      drills,
+      correct,
+      accuracy: drills > 0 ? Math.round((correct / drills) * 100) : 0,
+      activeDays: new Set(days).size,
+      longestDayStreak: dayStreak(days),
+      xp,
+      level,
+    },
+    unlocked: unlockedMap,
+  };
+}
+
+/** Take the larger count from each source; accuracy follows the larger sample. */
+function mergeSnapshots(
+  local: AchievementSnapshot,
+  account: AchievementSnapshot,
+): AchievementSnapshot {
+  const primary = local.drills >= account.drills ? local : account;
+  const merged = { ...local };
+  for (const key of METRIC_KEYS) {
+    merged[key] = Math.max(local[key], account[key]);
+  }
+  merged.drills = primary.drills;
+  merged.correct = primary.correct;
+  merged.accuracy = primary.accuracy;
+  return merged;
+}
+
+function definitionProgress(
+  definition: AchievementDefinition,
+  snapshot: AchievementSnapshot,
+): { current: number; required: number; percentage: number; unlocked: boolean } {
+  const current = snapshot[definition.metric];
+  const gateMet =
+    !definition.gate ||
+    snapshot[definition.gate.metric] >= definition.gate.required;
+  const percentage = Math.max(
+    0,
+    Math.min(100, Math.round((current / Math.max(1, definition.required)) * 100)),
+  );
+  return {
+    current,
+    required: definition.required,
+    percentage,
+    unlocked: gateMet && current >= definition.required,
+  };
+}
+
+const FILTERS: ReadonlyArray<{
+  id: 'all' | AchievementCategory;
+  labelKey: string;
+}> = [
+  { id: 'all', labelKey: 'achievements.all' },
+  { id: 'consistency', labelKey: 'achievements.consistency' },
+  { id: 'mastery', labelKey: 'achievements.mastery' },
+  { id: 'exploration', labelKey: 'achievements.exploration' },
+  { id: 'milestone', labelKey: 'achievements.milestones' },
+];
+
+const TIER_LABEL: Record<AchievementTier, string> = {
+  bronze: 'bronze',
+  silver: 'silver',
+  gold: 'gold',
+  platinum: 'platinum',
+};
+
+export function AchievementSystem({ userId, progress }: AchievementSystemProps) {
+  const { t } = useLanguage();
+  const [snapshot, setSnapshot] = useState<AchievementSnapshot | null>(
+    progress ?? null,
+  );
+  const [accountUnlocked, setAccountUnlocked] = useState<Map<string, string>>(
+    () => new Map(),
+  );
+  const [source, setSource] = useState<'local' | 'account' | 'account-unavailable'>(
+    progress ? 'account' : 'local',
+  );
+  const [filter, setFilter] = useState<'all' | AchievementCategory>('all');
   const [showUnlockedOnly, setShowUnlockedOnly] = useState(false);
-  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    loadAchievements();
-  }, [userId]);
+    let cancelled = false;
 
-  async function loadAchievements() {
-    const supabase = createClient();
-    
-    try {
-      // Load user's unlocked achievements
-      const { data: { user } } = await supabase.auth.getUser();
-      if (!user) return;
+    if (progress) {
+      setSnapshot(progress);
+      setSource('account');
+      return () => {
+        cancelled = true;
+      };
+    }
 
-      const { data: unlockedAchievements } = await supabase
-        .from('user_achievements')
-        .select('*')
-        .eq('user_id', user.id);
+    // Synchronous and local: the tab renders real evidence on the first
+    // effect, not a spinner that waits for an account that may not exist.
+    setSnapshot(readLocalAchievementSnapshot());
+    setSource('local');
 
-      // Load user stats for progress calculation
-      const { data: gameProgress, error: gameError } = await supabase
-        .from('user_game_progress')
-        .select('*')
-        .eq('user_id', user.id)
-        .maybeSingle(); // Use maybeSingle() to handle missing rows gracefully
+    if (!userId) {
+      return () => {
+        cancelled = true;
+      };
+    }
 
-      if (gameError) {
-        console.error('Error loading game progress:', gameError);
+    void (async () => {
+      try {
+        const account = await readAccountAchievementSnapshot(userId);
+        if (cancelled) return;
+        setSnapshot((current) =>
+          current ? mergeSnapshots(current, account.snapshot) : account.snapshot,
+        );
+        setAccountUnlocked(account.unlocked);
+        setSource('account');
+      } catch {
+        if (!cancelled) setSource('account-unavailable');
       }
+    })();
 
-      const { data: radicalProgress, error: radicalError } = await supabase
-        .from('user_radical_progress')
-        .select('*')
-        .eq('user_id', user.id);
+    return () => {
+      cancelled = true;
+    };
+  }, [userId, progress]);
 
-      if (radicalError) {
-        console.error('Error loading radical progress:', radicalError);
-      }
+  const localise = (key: string | undefined, fallback: string): string => {
+    if (!key) return fallback;
+    const value = t(key);
+    return value === key ? fallback : value;
+  };
 
-      const { data: sessions } = await supabase
-        .from('practice_sessions')
-        .select('*')
-        .eq('user_id', user.id);
-
-      // Map achievements with progress
-      const achievementsWithProgress: Achievement[] = ACHIEVEMENT_DEFINITIONS.map(def => {
-        const unlocked = unlockedAchievements?.find(a => a.achievement_id === def.id);
-        const progress = calculateProgress(def.id, gameProgress, radicalProgress || [], sessions || []);
-        
+  const achievements: Achievement[] = snapshot
+    ? ACHIEVEMENT_DEFINITIONS.map((definition) => {
+        const state = definitionProgress(definition, snapshot);
         return {
-          ...def,
-          progress,
-          unlocked_at: unlocked?.unlocked_at,
+          ...definition,
+          name: localise(definition.nameKey, definition.name),
+          description: localise(
+            definition.descriptionKey,
+            definition.description,
+          ),
+          progress: {
+            current: Math.min(state.current, state.required),
+            required: state.required,
+            percentage: state.percentage,
+          },
+          unlocked: state.unlocked,
+          unlocked_at: accountUnlocked.get(definition.id),
         };
-      });
+      })
+    : [];
 
-      setAchievements(achievementsWithProgress);
-    } catch (error) {
-      console.error('Error loading achievements:', error);
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  function calculateProgress(
-    achievementId: string,
-    gameProgress: any,
-    radicalProgress: any[],
-    sessions: any[]
-  ): { current: number; required: number; percentage: number } {
-    // Implementation depends on achievement type
-    // This is a simplified version
-    switch (achievementId) {
-      case 'radical-expert':
-        const mastered = radicalProgress?.filter(r => r.mastery_level >= 90).length || 0;
-        return { current: mastered, required: 50, percentage: Math.min(100, (mastered / 50) * 100) };
-      
-      case 'level-10':
-        const level = gameProgress?.current_level || 1;
-        return { current: level, required: 10, percentage: Math.min(100, (level / 10) * 100) };
-      
-      case 'xp-10000':
-        const xp = gameProgress?.total_xp || 0;
-        return { current: xp, required: 10000, percentage: Math.min(100, (xp / 10000) * 100) };
-      
-      case 'streak-7':
-        const streak = gameProgress?.daily_streak || 0;
-        return { current: streak, required: 7, percentage: Math.min(100, (streak / 7) * 100) };
-      
-      default:
-        return { current: 0, required: 1, percentage: 0 };
-    }
-  }
-
-  const filteredAchievements = achievements.filter(ach => {
-    if (filter !== 'all' && ach.category !== filter) return false;
-    if (showUnlockedOnly && !ach.unlocked_at) return false;
+  const filtered = achievements.filter((achievement) => {
+    const unlocked = achievement.unlocked === true || Boolean(achievement.unlocked_at);
+    if (filter !== 'all' && achievement.category !== filter) return false;
+    if (showUnlockedOnly && !unlocked) return false;
     return true;
   });
 
-  const unlockedCount = achievements.filter(a => a.unlocked_at).length;
-  const totalCount = achievements.length;
+  const unlockedCount = achievements.filter(
+    (achievement) => achievement.unlocked === true || Boolean(achievement.unlocked_at),
+  ).length;
 
-  if (loading) {
+  if (!snapshot) {
     return (
-      <div className="bg-surface rounded-panel border border-border p-8 shadow-panel text-center">
-        <div className="text-text-muted">Loading achievements...</div>
+      <div
+        role="status"
+        className="rounded-panel border border-border bg-surface p-5 text-sm text-text-muted"
+      >
+        {t('features.achievements.loading')}
       </div>
     );
   }
 
+  const sourceLabel =
+    source === 'account'
+      ? t('features.achievements.sourceAccount')
+      : source === 'account-unavailable'
+        ? t('features.achievements.sourceUnavailable')
+        : t('features.achievements.sourceLocal');
+
   return (
-    <div className="bg-surface rounded-panel border border-border shadow-panel p-6">
-      {/* Header */}
-      <div className="flex items-center justify-between mb-6">
+    <section aria-labelledby="achievements-heading" className="space-y-5">
+      <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="text-2xl font-bold text-text flex items-center gap-2">
-            <Trophy className="w-6 h-6 text-warning" />
-            Achievements
+          <h2
+            id="achievements-heading"
+            className="flex items-center gap-2 text-xl font-semibold text-text"
+          >
+            <Trophy className="h-5 w-5 text-warning" aria-hidden="true" />
+            {t('achievements.title')}
           </h2>
-          <p className="text-sm text-text-muted mt-1">
-            {unlockedCount} / {totalCount} unlocked
+          <p className="mt-1 text-sm text-text-muted">
+            {unlockedCount} / {achievements.length} {t('achievements.unlocked')}
+          </p>
+          <p className="mt-1 text-xs text-text-muted">{sourceLabel}</p>
+        </div>
+      </div>
+
+      <div className="flex flex-wrap gap-2" role="group" aria-label={t('achievements.title')}>
+        {FILTERS.map((entry) => (
+          <button
+            key={entry.id}
+            type="button"
+            aria-pressed={filter === entry.id}
+            onClick={() => setFilter(entry.id)}
+            className={cn(
+              'rounded-chip border px-3 py-1.5 text-sm font-medium transition-colors',
+              filter === entry.id
+                ? 'border-transparent bg-brand text-brand-contrast'
+                : 'border-border bg-surface text-text-muted hover:bg-accent hover:text-text',
+            )}
+          >
+            {t(entry.labelKey)}
+          </button>
+        ))}
+        <button
+          type="button"
+          aria-pressed={showUnlockedOnly}
+          onClick={() => setShowUnlockedOnly((current) => !current)}
+          className={cn(
+            'rounded-chip border px-3 py-1.5 text-sm font-medium transition-colors',
+            showUnlockedOnly
+              ? 'border-transparent bg-success text-on-success'
+              : 'border-border bg-surface text-text-muted hover:bg-accent hover:text-text',
+          )}
+        >
+          {t('achievements.unlockedOnly')}
+        </button>
+      </div>
+
+      {filtered.length === 0 ? (
+        <p className="rounded-panel border border-dashed border-border p-5 text-sm text-text-muted">
+          {t('achievements.unlockedOnly')}: 0
+        </p>
+      ) : (
+        <ul className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
+          {filtered.map((achievement) => (
+            <AchievementCard key={achievement.id} achievement={achievement} />
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+}
+
+function AchievementCard({ achievement }: { achievement: Achievement }) {
+  const { t } = useLanguage();
+  const isUnlocked =
+    achievement.unlocked === true || Boolean(achievement.unlocked_at);
+  const progress = achievement.progress;
+
+  return (
+    <li
+      className={cn(
+        'rounded-panel border p-4',
+        isUnlocked
+          ? 'border-success/40 bg-success/10'
+          : 'border-border bg-surface',
+      )}
+    >
+      <div className="flex items-start gap-3">
+        <span className="text-3xl" aria-hidden="true">
+          {achievement.icon}
+        </span>
+        <div className="min-w-0 flex-1">
+          <h3 className="text-base font-semibold text-text">{achievement.name}</h3>
+          <p className="mt-0.5 text-sm leading-relaxed text-text-muted">
+            {achievement.description}
           </p>
         </div>
+        {isUnlocked ? (
+          <Award className="h-5 w-5 shrink-0 text-success" aria-label={t('achievements.unlocked')} />
+        ) : null}
       </div>
 
-      {/* Filters */}
-      <div className="flex flex-wrap gap-2 mb-6">
-        <button
-          onClick={() => setFilter('all')}
-          className={`px-4 py-2 rounded-chip text-sm font-medium transition-colors ${
- filter === 'all'
- ? 'bg-brand text-brand-contrast'
- : 'bg-surface text-text'
- }`}
-        >
-          All
-        </button>
-        <button
-          onClick={() => setFilter('consistency')}
-          className={`px-4 py-2 rounded-chip text-sm font-medium transition-colors ${
- filter === 'consistency'
- ? 'bg-brand text-brand-contrast'
- : 'bg-surface text-text'
- }`}
-        >
-          Consistency
-        </button>
-        <button
-          onClick={() => setFilter('mastery')}
-          className={`px-4 py-2 rounded-chip text-sm font-medium transition-colors ${
- filter === 'mastery'
- ? 'bg-brand text-brand-contrast'
- : 'bg-surface text-text'
- }`}
-        >
-          Mastery
-        </button>
-        <button
-          onClick={() => setFilter('exploration')}
-          className={`px-4 py-2 rounded-chip text-sm font-medium transition-colors ${
- filter === 'exploration'
- ? 'bg-brand text-brand-contrast'
- : 'bg-surface text-text'
- }`}
-        >
-          Exploration
-        </button>
-        <button
-          onClick={() => setFilter('milestone')}
-          className={`px-4 py-2 rounded-chip text-sm font-medium transition-colors ${
- filter === 'milestone'
- ? 'bg-brand text-brand-contrast'
- : 'bg-surface text-text'
- }`}
-        >
-          Milestones
-        </button>
-        <button
-          onClick={() => setShowUnlockedOnly(!showUnlockedOnly)}
-          className={`px-4 py-2 rounded-chip text-sm font-medium transition-colors ${
- showUnlockedOnly
- ? 'bg-success text-on-success'
- : 'bg-surface text-text'
- }`}
-        >
-          Unlocked Only
-        </button>
-      </div>
-
-      {/* Achievement Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        <AnimatePresence>
-          {filteredAchievements.map((achievement) => (
-            <AchievementCard
-              key={achievement.id}
-              achievement={achievement}
-              onUnlock={onAchievementUnlocked}
-            />
-          ))}
-        </AnimatePresence>
-      </div>
-    </div>
-  );
-}
-
-function AchievementCard({ achievement, onUnlock }: { achievement: Achievement; onUnlock?: (a: Achievement) => void }) {
-  const isUnlocked = !!achievement.unlocked_at;
-  const tierColors = {
-    bronze: 'from-warning/40 to-warning',
-    silver: 'from-border to-text-muted',
-    gold: 'from-warning/40 to-warning',
-    platinum: 'from-brand/40 to-brand',
-  };
-
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      className={`
-        relative p-4 rounded-panel border transition-colors
-        ${isUnlocked
-          ? `bg-gradient-to-br ${tierColors[achievement.tier]} border-transparent text-brand-contrast shadow-panel`
- : 'bg-surface border-border text-text opacity-60'
- }
-`}
-    >
-      {/* Icon */}
-      <div className="text-4xl mb-3">{achievement.icon}</div>
-
-      {/* Name */}
-      <h3 className="font-bold text-lg mb-1">{achievement.name}</h3>
-
-      {/* Description */}
-      <p className={`text-sm mb-3 ${isUnlocked ? 'text-brand-contrast/90' : 'text-text-muted'}`}>
-        {achievement.description}
-      </p>
-
-      {/* Progress Bar */}
-      {!isUnlocked && achievement.progress && (
-        <div className="mb-2">
-          <div className="flex justify-between text-xs mb-1">
-            <span>{achievement.progress.current} / {achievement.progress.required}</span>
-            <span>{Math.round(achievement.progress.percentage)}%</span>
+      {progress ? (
+        <div className="mt-3">
+          <div className="flex items-center justify-between text-xs text-text-muted">
+            <span className="tabular-nums">
+              {progress.current} / {progress.required}
+            </span>
+            <span className="tabular-nums">{progress.percentage}%</span>
           </div>
-          <div className="w-full bg-border rounded-full h-2">
-            <motion.div
-              className="bg-brand h-2 rounded-full"
-              initial={{ width: 0 }}
-              animate={{ width: `${achievement.progress.percentage}%` }}
-              transition={{ duration: 0.5 }}
+          <div
+            className="mt-1 h-2 w-full overflow-hidden rounded-full bg-border"
+            role="progressbar"
+            aria-valuemin={0}
+            aria-valuemax={progress.required}
+            aria-valuenow={progress.current}
+            aria-label={achievement.name}
+          >
+            <div
+              className={cn(
+                'h-full rounded-full',
+                isUnlocked ? 'bg-success' : 'bg-brand',
+              )}
+              style={{ width: `${Math.max(2, progress.percentage)}%` }}
             />
           </div>
         </div>
-      )}
+      ) : null}
 
-      {/* XP Reward */}
-      <div className={`flex items-center gap-1 text-xs ${isUnlocked ? 'text-brand-contrast/80' : 'text-text-muted'}`}>
-        <Zap className="w-3 h-3" />
-        <span>{achievement.xpReward} XP</span>
+      <div className="mt-3 flex items-center justify-between text-xs text-text-muted">
+        <span className="inline-flex items-center gap-1">
+          <Zap className="h-3 w-3" aria-hidden="true" />
+          {achievement.xpReward} XP
+        </span>
+        <span className="capitalize">{TIER_LABEL[achievement.tier]}</span>
       </div>
-
-      {/* Unlocked Badge */}
-      {isUnlocked && (
-        <div className="absolute top-2 right-2">
-          <Award className="w-5 h-5 text-brand-contrast" />
-        </div>
-      )}
-    </motion.div>
+    </li>
   );
 }
-

@@ -94,6 +94,74 @@ test("today-view reads the local date on mount, not in a state initialiser", () 
  * and the browser's on the other, so a German learner would hydrate `10,785`
  * against `10.785`. The count is English copy; pin the locale.
  */
+/**
+ * The features page once showed "Retention Rate 87%" and "Items Due Today 12"
+ * beside an SM-2 paragraph. Both numbers were invented. A metric on a public
+ * page must be read from the learner's own store or not rendered at all.
+ */
+test("the features page does not hardcode a metric it never measured", () => {
+  const page = readFileSync(new URL("app/features/page.tsx", ROOT), "utf8");
+  for (const invented of ["87%", "Items Due Today", "Retention Rate", "SM-2 algorithm"]) {
+    assert.ok(
+      !page.includes(invented),
+      `app/features/page.tsx still carries the invented claim "${invented}"`,
+    );
+  }
+  assert.ok(
+    page.includes("readLocalReviewCards"),
+    "the review numbers must come from dao.review.v1 through lib/review/local.ts",
+  );
+  assert.ok(
+    page.includes("Intl.RelativeTimeFormat"),
+    "the next-due phrase must name its locale instead of reading the runtime's",
+  );
+});
+
+test("the features body is an accessible tablist", () => {
+  const page = readFileSync(new URL("app/features/page.tsx", ROOT), "utf8");
+  const required = [
+    'role="tablist"',
+    'role="tab"',
+    "aria-selected={selected}",
+    "aria-controls={`features-panel-${id}`}",
+    'role="tabpanel"',
+    'aria-labelledby="features-tab-',
+    "tabIndex={selected ? 0 : -1}",
+    "ArrowRight",
+    "ArrowLeft",
+    "'Home'",
+    "'End'",
+  ];
+  for (const marker of required) {
+    assert.ok(page.includes(marker), `app/features/page.tsx is missing ${marker}`);
+  }
+  assert.ok(
+    !page.includes("as any"),
+    "the tab id is a union; an `as any` cast hides a typo that the tablist cannot recover from",
+  );
+});
+
+/**
+ * `VoiceToneAnalysis` used to answer every recording with the same object:
+ * toneAccuracy 85, pronunciationScore 78, a made-up contour and canned praise.
+ * The page now measures the learner's own pitch contour in the browser and
+ * asks the real route for the segmental scores.
+ */
+test("the voice panel never invents a tone score", () => {
+  const file = readFileSync(new URL("components/voice/VoiceToneAnalysis.tsx", ROOT), "utf8");
+  assert.ok(!file.includes("mockAnalysis"), "the hardcoded-analysis object is back");
+  assert.ok(!/toneAccuracy:\s*\d+/.test(file), "a literal toneAccuracy is back");
+  assert.ok(!/pronunciationScore:\s*\d+/.test(file), "a literal pronunciationScore is back");
+  assert.ok(
+    file.includes("/api/pronunciation/analyze"),
+    "the real server scorer must still be referenced",
+  );
+  assert.ok(
+    file.includes("extractPitchContour") && file.includes("scoreTone"),
+    "the on-device path must measure a real contour, not return canned values",
+  );
+});
+
 test("the character count is formatted with an explicit locale, not the runtime's", () => {
   const source = readFileSync(new URL("components/characters/CharacterBrowser.tsx", ROOT), "utf8");
   assert.ok(

@@ -126,6 +126,34 @@ describe("free forever", () => {
     assert.match(source("lib/hsk/local-progress.ts"), /localStorage|Storage/);
     assert.match(source("lib/review/local.ts"), /LOCAL_REVIEW_KEY/);
   });
+
+  it("computes achievements from this browser, not from being signed in", () => {
+    const file = "components/game/AchievementSystem.tsx";
+    const text = withoutComments(file);
+
+    // The old loader returned before clearing `loading` when there was no
+    // session, so a signed-out learner saw nothing at all. Evidence on the
+    // device is enough to render a real badge list.
+    assert.doesNotMatch(
+      text,
+      /if \(!user\) return;/,
+      `${file} still abandons anonymous learners before rendering`,
+    );
+    assert.match(
+      text,
+      /readLocalAchievementSnapshot/,
+      `${file} must read the browser's own evidence`,
+    );
+    assert.match(text, /readPracticeLog/);
+    assert.match(text, /readCompletedUnits/);
+    assert.match(text, /readLocalReviewCards/);
+    assert.match(text, /readLocalRadicals/);
+    assert.match(
+      text,
+      /mergeSnapshots/,
+      `${file} must keep the signed-in rows additive, not replace local evidence`,
+    );
+  });
 });
 
 /**
