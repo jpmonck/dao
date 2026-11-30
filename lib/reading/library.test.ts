@@ -27,17 +27,20 @@ const ROOT = process.cwd();
 
 /**
  * The floor. Raising an item's band without rewriting it breaks this, by design.
- * 50 items were Bands 1–4; the top bands added 150 more (50 each at 5, 6, 7),
- * because a learner climbing past Band 4 runs out of graded input first.
+ * Bands 5–7 reached fifty each first, because a learner climbing past Band 4
+ * runs out of graded input. Bands 1–4 then caught up: a beginner spends their
+ * first months in those bands, and 3,000 characters of graded reading is a few
+ * hours, not the volume that makes reading comfortable. The whole library is
+ * now seven bands of fifty.
  */
-const LIBRARY_FLOOR = 200;
+const LIBRARY_FLOOR = 350;
 
 /** Per-band minimums. Growth is fine; losing a band is not. */
 const BAND_FLOORS: Record<number, number> = {
-  1: 18,
-  2: 14,
-  3: 12,
-  4: 6,
+  1: 50,
+  2: 50,
+  3: 50,
+  4: 50,
   5: 50,
   6: 50,
   7: 50,
@@ -97,11 +100,13 @@ describe("graded reading library", () => {
     }
   });
 
-  it("keeps the top bands extensive, not merely usable", () => {
-    // The new bands were written to clear the syllabus outright. This does not
-    // demand 100% of every future item — it demands that the corpus a Band 5–7
-    // learner actually reads stays mostly extensive reading rather than drills.
-    for (const band of [5, 6, 7]) {
+  it("keeps every band extensive, not merely usable", () => {
+    // Bands 5–7 were written to clear the syllabus outright. Bands 1–4 now have
+    // fifty items each, and nearly all of them clear 98% too — a beginner's
+    // input should be extensive reading, not a vocabulary exercise with a story
+    // attached. A handful of the original 50 sit at 96–98%; that is why the
+    // floor is 45 rather than 50.
+    for (const band of [1, 2, 3, 4, 5, 6, 7]) {
       const { queue, study } = rankReading(band);
       const extensive = [...queue, ...study].filter(
         (text) => text.coverage.ratio >= EXTENSIVE_COVERAGE,
