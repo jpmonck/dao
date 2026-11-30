@@ -29,9 +29,20 @@ import fs from "node:fs";
 import path from "node:path";
 
 import { BAND_LABELS, type HskBand } from "@/content/schema";
-import { auditLessonCoverage, type CoverageLesson } from "@/lib/audio/coverage";
+import {
+  auditLessonCoverage,
+  auditReadingCoverage,
+  type CoverageLesson,
+  type CoverageReadingItem,
+} from "@/lib/audio/coverage";
 import { audioIndex, resolveAudioUrl } from "@/lib/audio/manifest";
+import {
+  loadReadingAudioManifest,
+  readingSentenceKey,
+  readingSentences,
+} from "@/lib/audio/reading-audio";
 import { getLessonScript, getUnits } from "@/lib/content/load";
+import { libraryItems } from "@/lib/reading/library";
 
 const AUDIO_DIR = path.join(process.cwd(), "public", "audio");
 const SAMPLE_SIZE = 5;
@@ -77,6 +88,20 @@ function requiredLessons(): CoverageLesson[] {
     lessons.push({ unitId: unit.id, band: unit.band as HskBand, keys: built.audioKeys });
   }
   return lessons;
+}
+
+/**
+ * Build the exact key set each graded reading item asks for: one key per
+ * sentence, using the same splitter the generator and the reader use.
+ */
+function requiredReading(): CoverageReadingItem[] {
+  return libraryItems().map((item) => ({
+    itemId: item.id,
+    band: item.band as HskBand,
+    keys: readingSentences(item.paragraphs.join("\n")).map((_, index) =>
+      readingSentenceKey(item.id, index),
+    ),
+  }));
 }
 
 async function main(): Promise<void> {
@@ -159,6 +184,87 @@ async function main(): Promise<void> {
       "Run 'pnpm audio:generate' to fill every band, or " +
         "'pnpm audio:generate --band N' for one band. " +
         "'pnpm audio:report' shows the per-band budget first.",
+    );
+  }
+
+  // --- Reading coverage ---------------------------------------------------
+  // The graded library is per-sentence. A manifest entry that points at no
+  // file is drift; a sentence with no entry is a silent item. Both fail.
+  const readingManifest = loadReadingAudioManifest();
+  const readingEntries: Record<string, string> = {};
+  for (const [key, entry] of Object.entries(readingManifest.entries)) {
+    readingEntries[key] = entry.file;
+  }
+
+  const readingDrift = Object.entries(readingManifest.entries).filter(
+    ([, entry]) => !fs.existsSync(fileFor(entry.file)),
+  );
+  if (readingDrift.length > 0) {
+    console.error("");
+    console.error(
+      `audio: ${readingDrift.length} reading entr${readingDrift.length === 1 ? "y" : "ies"} point at missing files.`,
+    );
+    for (const [key, entry] of readingDrift.slice(0, MAX_KEY_SAMPLES)) {
+      console.error(`  ${key} -> ${entry.file}`);
+    }
+    if (readingDrift.length > MAX_KEY_SAMPLES) {
+      console.error(`  … and ${readingDrift.length - MAX_KEY_SAMPLES} more`);
+    }
+    console.error("Re-run 'npx tsx scripts/generate-reading-audio.ts' or restore the files.");
+    failed = true;
+  }
+
+  const reading = requiredReading();
+  const readingReport = auditReadingCoverage(reading, readingEntries, {
+    checkFiles: true,
+    exists: (pathname) => fs.existsSync(fileFor(pathname)),
+  });
+
+  console.log("");
+  console.log("band    items  complete   sentence clips");
+  console.log("----------------------------------------");
+  for (const row of readingReport.bands) {
+    const pct = row.required > 0 ? Math.round((row.covered / row.required) * 100) : 0;
+    console.log(
+      `${String(row.band).padEnd(7)} ${String(row.lessons).padStart(5)} ` +
+        `${String(row.complete).padStart(9)}   ${row.covered}/${row.required} (${pct}%)` +
+        (row.missingKeys.length > 0 ? ` · ${row.missingKeys.length} missing` : ""),
+    );
+  }
+  console.log(
+    `${"total".padEnd(7)} ${String(readingReport.items).padStart(5)} ` +
+      `${String(readingReport.complete).padStart(9)}   ` +
+      `${readingReport.covered}/${readingReport.sentences} reading sentences`,
+  );
+
+  if (!readingReport.ok) {
+    failed = true;
+    const clips = readingReport.missingKeys.length;
+    console.error("");
+    console.error(
+      `audio: ${clips} required reading sentence${clips === 1 ? " is" : "s are"} missing ` +
+        `from the manifest or disk across ${readingReport.incompleteUnits.length} of ` +
+        `${readingReport.items} items.`,
+    );
+    for (const key of readingReport.missingKeys.slice(0, MAX_KEY_SAMPLES)) {
+      console.error(
+        `  ${key}${readingEntries[key] ? ` -> ${readingEntries[key]} (file missing)` : " (not generated)"}`,
+      );
+    }
+    if (clips > MAX_KEY_SAMPLES) console.error(`  … and ${clips - MAX_KEY_SAMPLES} more`);
+
+    for (const row of readingReport.bands) {
+      if (row.incompleteUnits.length === 0) continue;
+      console.error(
+        `  ${BAND_LABELS[row.band]}: ${row.complete}/${row.lessons} complete — ` +
+          `${row.incompleteUnits.join(", ")}`,
+      );
+    }
+
+    console.error("");
+    console.error(
+      "Run 'npx tsx scripts/generate-reading-audio.ts' to fill the library, or " +
+        "'npx tsx scripts/generate-reading-audio.ts --band N' for one band.",
     );
   }
 

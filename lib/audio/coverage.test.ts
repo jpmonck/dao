@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { auditLessonCoverage, type CoverageLesson } from "./coverage";
+import { auditLessonCoverage, auditReadingCoverage, type CoverageLesson } from "./coverage";
 
 const lesson = (unitId: string, band: CoverageLesson["band"], keys: string[]): CoverageLesson => ({
   unitId,
@@ -93,5 +93,56 @@ describe("auditLessonCoverage", () => {
     assert.deepEqual(band2.missingKeys, ["c"]);
     assert.deepEqual(band2.incompleteUnits, ["hsk2-u001"]);
     assert.deepEqual(report.incompleteUnits, ["hsk2-u001"]);
+  });
+});
+
+describe("auditReadingCoverage", () => {
+  const item = (itemId: string, band: 1 | 2 | 3 | 4, keys: string[]) => ({
+    itemId,
+    band,
+    keys,
+  });
+
+  it("demands one clip per sentence key, not one per item", () => {
+    const report = auditReadingCoverage(
+      [item("rd-b1-01", 1, ["rd-b1-01#0", "rd-b1-01#1", "rd-b1-01#2"])],
+      { "rd-b1-01#0": "/audio/reading/a.mp3" },
+      { checkFiles: true, exists: () => true },
+    );
+
+    assert.equal(report.ok, false);
+    assert.equal(report.items, 1);
+    assert.equal(report.sentences, 3);
+    assert.equal(report.covered, 1);
+    assert.deepEqual(report.missingKeys.sort(), ["rd-b1-01#1", "rd-b1-01#2"]);
+    assert.deepEqual(report.incompleteUnits, ["rd-b1-01"]);
+  });
+
+  it("passes when every sentence resolves to a file", () => {
+    const report = auditReadingCoverage(
+      [item("rd-b2-01", 2, ["rd-b2-01#0", "rd-b2-01#1"])],
+      {
+        "rd-b2-01#0": "/audio/reading/a.mp3",
+        "rd-b2-01#1": "/audio/reading/b.mp3",
+      },
+      { checkFiles: true, exists: () => true },
+    );
+
+    assert.equal(report.ok, true);
+    assert.equal(report.items, 1);
+    assert.equal(report.sentences, 2);
+    assert.equal(report.covered, 2);
+    assert.equal(report.complete, 1);
+  });
+
+  it("fails when the manifest names a file that is not on disk", () => {
+    const report = auditReadingCoverage(
+      [item("rd-b3-01", 3, ["rd-b3-01#0"])],
+      { "rd-b3-01#0": "/audio/reading/a.mp3" },
+      { checkFiles: true, exists: () => false },
+    );
+
+    assert.equal(report.ok, false);
+    assert.deepEqual(report.missingKeys, ["rd-b3-01#0"]);
   });
 });

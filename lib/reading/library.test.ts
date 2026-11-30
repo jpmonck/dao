@@ -4,6 +4,13 @@ import { join } from "node:path";
 import { describe, it } from "node:test";
 
 import { ATLAS_EVIDENCE_KEY, readEvidence, recordedReadingCompletion, recordReadingCompletion } from "@/lib/atlas/evidence";
+import { auditReadingCoverage } from "@/lib/audio/coverage";
+import {
+  loadReadingAudioManifest,
+  readingSentenceKey,
+  readingSentences,
+} from "@/lib/audio/reading-audio";
+import type { HskBand } from "@/content/schema";
 import { USABLE_COVERAGE } from "@/lib/reading/coverage";
 import { rankReading, readText } from "@/lib/reading/corpus";
 import { libraryCount, libraryItems } from "@/lib/reading/library";
@@ -195,5 +202,54 @@ describe("the anonymous queue", () => {
     assert.ok(queue.includes("classifyCoverage"), "the queue must label extensive at 98%");
     assert.ok(queue.includes("toFixed"), "the queue must show the measured figure, not a label");
     assert.ok(!queue.includes("useSession"), "the queue must not depend on a session");
+  });
+});
+
+describe("reading audio", () => {
+  /** The exact keys the generator produces and the coverage gate demands. */
+  function required() {
+    return libraryItems().map((item) => ({
+      itemId: item.id,
+      band: item.band as HskBand,
+      keys: readingSentences(item.paragraphs.join("\n")).map((_, index) =>
+        readingSentenceKey(item.id, index),
+      ),
+    }));
+  }
+
+  it("demands exactly one clip per sentence, one item at a time", () => {
+    const items = required();
+    assert.equal(items.length, libraryCount(), "the gate must see every library item");
+    for (const item of items) {
+      assert.ok(item.keys.length > 0, `${item.itemId} demands no audio at all`);
+    }
+
+    const total = items.reduce((sum, item) => sum + item.keys.length, 0);
+    const report = auditReadingCoverage(items, {}, { checkFiles: false, exists: () => false });
+    assert.equal(report.items, items.length);
+    assert.equal(report.sentences, total, "the gate must demand one key per sentence");
+    assert.ok(
+      total >= 200,
+      `expected 200+ sentence clips across ${items.length} items, got ${total}`,
+    );
+  });
+
+  it("ships a manifest that covers every demanded sentence", () => {
+    const manifest = loadReadingAudioManifest();
+    const entries: Record<string, string> = {};
+    for (const [key, entry] of Object.entries(manifest.entries)) entries[key] = entry.file;
+
+    const report = auditReadingCoverage(required(), entries, {
+      checkFiles: false,
+      exists: () => true,
+    });
+
+    assert.equal(
+      report.ok,
+      true,
+      `missing ${report.missingKeys.length} reading sentence clip(s): ` +
+        report.missingKeys.slice(0, 5).join(", "),
+    );
+    assert.equal(report.covered, report.sentences);
   });
 });

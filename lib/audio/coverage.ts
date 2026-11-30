@@ -60,6 +60,20 @@ export interface CoverageOptions {
   exists: (pathname: string) => boolean;
 }
 
+/** One graded reading item and the sentence keys its text demands. */
+export interface CoverageReadingItem {
+  itemId: string;
+  band: HskBand;
+  keys: ReadonlyArray<string>;
+}
+
+export interface CoverageReadingReport extends CoverageReport {
+  /** Number of reading items audited. */
+  items: number;
+  /** Number of sentence clips required (one per key). */
+  sentences: number;
+}
+
 /**
  * Audit every lesson's required keys against the manifest.
  *
@@ -136,4 +150,26 @@ export function auditLessonCoverage(
     missingKeys: [...allMissing],
     incompleteUnits: incomplete,
   };
+}
+
+/**
+ * Audit the graded reading library's required sentence clips.
+ *
+ * Reading items are per-sentence, so "required keys" is `one key per sentence`.
+ * The audit itself is the same one lessons use: a key is covered only when the
+ * manifest maps it to a file and, for a same-origin manifest, that file exists.
+ * A future item authored without audio therefore fails the build instead of
+ * shipping silent.
+ */
+export function auditReadingCoverage(
+  items: ReadonlyArray<CoverageReadingItem>,
+  entries: Readonly<Record<string, string>>,
+  options: CoverageOptions,
+): CoverageReadingReport {
+  const report = auditLessonCoverage(
+    items.map((item) => ({ unitId: item.itemId, band: item.band, keys: item.keys })),
+    entries,
+    options,
+  );
+  return { ...report, items: report.lessons, sentences: report.required };
 }
