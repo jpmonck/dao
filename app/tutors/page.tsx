@@ -53,6 +53,12 @@ export default function TutorsPage() {
           <p className="text-sm text-muted-foreground">
             {TUTOR_ROSTER.length} tutors · HSK 1–9 · {dateLabel}
           </p>
+          <Link
+            href="/tutors/review"
+            className="inline-flex rounded-chip border border-border bg-card px-3 py-1.5 text-sm font-medium hover:bg-secondary"
+          >
+            Speaking review sheet → a human teacher
+          </Link>
         </header>
 
         <section
