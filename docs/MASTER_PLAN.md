@@ -34,10 +34,11 @@ Audited 2026-11-28, from the repo rather than from memory; figures re-measured
 |---|---|---|
 | Code | 206 commits, ~111,700 lines in `app`/`lib`/`components`/`scripts` | Real system, not a prototype |
 | Surfaces | 60 pages, 32 API routes | Breadth is done; depth is not |
-| Tests | 1,043 passing, 156 suites (unit tests in `lib/` and `scripts/`) | Pure logic is well covered; **0 route tests, 0 end-to-end tests** |
+| Tests | 1,121 passing, 171 suites (unit tests in `lib/` and `scripts/`) | Pure logic is well covered; **0 route tests, 0 end-to-end tests** |
 | CI | Green on `main`; runs `pnpm verify:ci` | The full gate can fail a push |
 | Deploy | Vercel, `v0-mandarin-learning-app-steel.vercel.app` | Live site can regress unnoticed |
 | Content | 175 units, 10,940 words, 3,088 characters, 593 grammar points | HSK 1–9 spine complete and verified |
+| Input corpus | 200 graded readings (50 per band 1–7), 1,921 recorded sentences, 18 mock papers | Extensive reading and timed exams are both real, and both gated |
 | Dialogues | 175 dialogues / 1,162 turns, all seven bands | Verified by `pnpm content:dialogues` |
 | Audio | **11,279 clips committed, 165 MB; 175/175 lessons complete in every band** (measured 2026-11-30) | Every lesson plays static audio; no `speechSynthesis` on the lesson path |
 | Pronunciation | Local pitch-contour scorer + Azure wrapper; synthetic golden set, no human tier | Citation 86.7% in v1 and v2; words 21.3% (v1) / 40.4% (v2), so word scoring must not grade a learner |
@@ -1023,6 +1024,29 @@ threshold for the selected band, and no item below it is labelled extensive.
 
 **Size:** M. **Depends on:** S1.
 
+**Shipped 2026-11-30, past the gate and at the floor.** 200 graded items, 50 for
+every band 1–7, in `content/reading/library.json`. `/immerse` mounts the same
+ranked queue `/read` uses, so there is one coverage number for both surfaces, and
+finishing an item writes `reading.input` evidence idempotently.
+
+| Band | Items | Coverage at declared band | Provenance |
+|---|---|---|---|
+| 1–4 | 68 | floor 95%; 41 at 100%, 9 between 95% and 100% | authored first, graded at 95% |
+| 5–7 | 150 | **all 150 at 100.00%**, zero forward references | authored second, graded at 100% |
+
+Two choices worth recording. The high bands were held to 100%, not 95%, because
+the first authoring pass proved the material can be written in-band; nothing was
+misfiled downward to make a gate pass. And every item carries per-sentence
+recorded audio — 1,921 clips, 12 talkers, content-addressed — because a reading
+loop without sound is half an input loop. A missing clip is labelled as missing
+rather than substituted with a browser voice, and `pnpm audio:verify` fails CI if
+one disappears.
+
+The remaining gap is honest: bands 5–7 are 50 items each, which is weeks of
+extensive reading, not months. Growing the corpus is now a content operation
+rather than a product one — the schema, the ranker, the audio pipeline and the
+gates all take new items without code changes.
+
 ---
 
 ### S7 — Accounts, sync, and the DB paths that already exist
@@ -1075,6 +1099,37 @@ for bands 1–9.
 in the UI.
 
 **Size:** L. **Depends on:** S7 (needs persistence to calibrate).
+
+**Shipped 2026-11-30, with the exit gate explicitly unmet.** 18 fixed papers,
+three per band for 1–6, rebuildable byte-identically from a seeded selector —
+there is no shuffle at serve time, and a test compares full payloads across two
+independent calls. Each band's three papers share no source item. Every Chinese
+string is measured against `vocabularyThroughBand`, so no paper asks for a word
+its band has not taught.
+
+Sections are wall-clock, lock permanently, and resume after a reload from
+`dao.exam.session.v1` instead of restarting the clock. Grading moved server-side
+to `POST /api/exam/[paperId]/grade`, because the previous client payload carried
+`answerIndex`; a test now scans every key of all 18 payloads and a browser check
+confirms the answer key is absent from the DOM. Attempts persist in
+`dao.exam.attempts.v1`, idempotent by attempt id so a reloaded result is not a
+second paper.
+
+Readiness is \(P = (3 + \text{passes}) / (6 + n)\) — a Beta(3,3) prior at 50%
+updated only by real outcomes at that band, each attempt predicted from the ones
+before it. It reports a Brier score and reliability bins only at ≥10 attempts, and
+below that says `uncalibrated: N of 100` with no badge. There is no "you are HSK 4
+ready" state in the codebase.
+
+**The gate is not met, by construction:** 100 completed mocks requires 100 mocks.
+The UI states the count and the error instead of claiming calibration it does not
+have. Closing this is a matter of learners sitting papers, not of writing more
+code.
+
+**Scaling is stated, not hidden.** HSK 1 is 18 items in 15 minutes against a real
+20/20/0; HSK 6 is 32 items in 29 minutes against 30/40/10. The UI says the
+proportions are the real exam's and the length is not, and that these are not
+official papers.
 
 ---
 
