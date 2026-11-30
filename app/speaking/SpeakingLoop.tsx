@@ -890,8 +890,8 @@ function Scorecard({
         <Link href={`/speaking?band=${band}&seed=${seed}`} className={SECONDARY}>
           Repeat this set
         </Link>
-        <Link href="/atlas" className={SECONDARY}>
-          See the atlas
+        <Link href="/progress#atlas-heading" className={SECONDARY}>
+          See where you stand
         </Link>
         <Link href="/tutors/review" className={SECONDARY}>
           Teacher review sheet

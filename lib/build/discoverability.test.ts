@@ -28,3 +28,22 @@ test("the speaking route still mounts the loop", () => {
   const source = readFileSync(new URL("app/speaking/page.tsx", ROOT), "utf8");
   assert.ok(source.includes("SpeakingLoop"), "app/speaking/page.tsx no longer renders the loop");
 });
+
+/**
+ * The scorecard at the end of a speaking loop used to send the learner to
+ * /atlas, which is a static reference page: it renders the graph, the corpus
+ * math and the trails, but no personal standing, and it never runs the
+ * evidence sync. Standing lives in AtlasStanding on /progress, and /progress
+ * serves it to anonymous learners rather than redirecting them.
+ */
+test("the speaking scorecard links to the page that shows standing", () => {
+  const loop = readFileSync(new URL("app/speaking/SpeakingLoop.tsx", ROOT), "utf8");
+  assert.ok(
+    /href="\/progress(?:#[a-z0-9-]+)?"/.test(loop),
+    "the scorecard no longer links to /progress, which renders AtlasStanding and runs the evidence sync",
+  );
+
+  const progress = readFileSync(new URL("app/progress/page.tsx", ROOT), "utf8");
+  assert.ok(progress.includes("LocalProgress"), "app/progress no longer renders LocalProgress signed out");
+  assert.ok(!progress.includes("redirect("), "app/progress must not redirect anonymous learners");
+});
