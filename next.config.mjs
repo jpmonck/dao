@@ -41,6 +41,24 @@ const nextConfig = {
       "./content/practice/**/*.json",
     ],
   },
+  /**
+   * The clips are static files. They are served from `public/` by the host and
+   * no function reads their bytes: `localClipExists` is the only `fs` call on
+   * `public/`, and `lib/content/load.ts` passes `preferLocal` only outside
+   * production. But that call takes a dynamic path
+   * (`statSync(path.join(cwd, "public", pathname))`), so file tracing cannot
+   * resolve it and pulled **all 16,178 clips (246 MB)** into every function
+   * that imports the content loader — 44 of 98 functions reached ~264 MB,
+   * over Vercel's 250 MB uncompressed function limit, and every deployment
+   * failed at "Deploying outputs" after a successful build.
+   *
+   * Excluding the directory does not remove the clips from the deployment:
+   * `public/audio` is still uploaded and served statically. It only keeps the
+   * bytes out of the serverless bundles.
+   */
+  outputFileTracingExcludes: {
+    "/**/*": ["./public/audio/**/*"],
+  },
 }
 
 export default nextConfig
