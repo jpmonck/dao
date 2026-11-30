@@ -2,6 +2,8 @@ import Link from "next/link";
 import { ExternalLink } from "lucide-react";
 
 import { MainNav } from "@/components/layout/main-nav";
+import { ReadingQueue } from "@/components/reading/ReadingQueue";
+import { corpusSize, readingTable } from "@/lib/reading/corpus";
 
 import {
   IMMERSION_RESOURCES,
@@ -61,6 +63,8 @@ const LADDER = [
 
 export default function ImmersePage() {
   const groups = resourcesByKind();
+  const entries = readingTable();
+  const size = corpusSize();
 
   return (
     <main className={`min-h-screen bg-background text-foreground ${displaySerif.variable}`}>
@@ -102,14 +106,29 @@ export default function ImmersePage() {
           </p>
         </header>
 
+        <section aria-labelledby="queue-intro-heading" className="mt-8">
+          <h2 id="queue-intro-heading" className="text-lg font-semibold">
+            Start with something you can actually read
+          </h2>
+          <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+            {size.dialogues} course dialogues and {size.graded} graded pieces, each measured against
+            the HSK vocabulary of your band. The queue below only offers text at 95% coverage or
+            better and marks 98%+ as extensive. Anonymous readers see exactly the same queue; there
+            is nothing to sign in for.
+          </p>
+        </section>
+
+        <ReadingQueue entries={entries} />
+
         <section aria-labelledby="library-heading" className="mt-8 rounded-chip border border-border bg-card p-5">
           <h2 id="library-heading" className="text-lg font-semibold">
             Not ready for native material yet?
           </h2>
           <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-            175 dialogues written for this course, each measured against the HSK vocabulary of your
-            band, so you only see text you can actually read. Below HSK 3 that library is the input;
-            the links below are where you go once it is too easy.
+            {size.dialogues} dialogues and {size.graded} graded pieces written for this course, each
+            measured against the HSK vocabulary of your band, so you only see text you can actually
+            read. Below HSK 3 that library is the input; the links below are where you go once it is
+            too easy.
           </p>
           <Link
             href="/read"

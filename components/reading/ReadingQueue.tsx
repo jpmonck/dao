@@ -9,7 +9,7 @@ import {
   bandLabel,
   type ReadingEntry,
 } from '@/lib/reading/shared';
-import { classifyCoverage } from '@/lib/reading/coverage';
+import { classifyCoverage, USABLE_COVERAGE } from '@/lib/reading/coverage';
 
 /**
  * The reading queue.
@@ -38,8 +38,8 @@ export function ReadingQueue({ entries }: { entries: ReadingEntry[] }) {
 
   const { queue, study } = useMemo(() => {
     const withRatio = entries.map((entry) => ({ entry, ratio: entry.ratios[index] ?? 0 }));
-    const readable = withRatio.filter((row) => row.ratio >= 0.95);
-    const below = withRatio.filter((row) => row.ratio < 0.95);
+    const readable = withRatio.filter((row) => row.ratio >= USABLE_COVERAGE);
+    const below = withRatio.filter((row) => row.ratio < USABLE_COVERAGE);
     return {
       queue: readable.sort(
         (a, b) =>
@@ -57,9 +57,9 @@ export function ReadingQueue({ entries }: { entries: ReadingEntry[] }) {
             Read something at your level
           </h2>
           <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-            {entries.length} dialogues written for this course. Each one is measured against the
-            vocabulary of the band you choose: the share of running words you would already know.
-            Nothing here is rated by feel.
+            {entries.length} pieces written for this course, dialogues and graded reading. Each one
+            is measured against the vocabulary of the band you choose: the share of running words
+            you would already know. Nothing here is rated by feel.
           </p>
         </div>
         <div role="group" aria-label="Your vocabulary band" className="flex flex-wrap gap-1">
@@ -81,9 +81,9 @@ export function ReadingQueue({ entries }: { entries: ReadingEntry[] }) {
       </div>
 
       <p className="mt-3 rounded-chip border border-border bg-muted/40 px-3 py-2 text-xs leading-relaxed text-muted-foreground">
-        <span className="font-medium text-foreground">Baseline:</span> knowing every word in{' '}
+        <span className="font-medium text-foreground">Baseline:</span> knowing every word in{" "}
         {bandLabel(band)} and below. This is the syllabus list, not a claim about what you personally
-        have learned. {queue.length} of {entries.length} dialogues clear 95% at this level.
+        have learned. {queue.length} of {entries.length} pieces clear 95% at this level.
       </p>
 
       {queue.length === 0 ? (
@@ -94,7 +94,7 @@ export function ReadingQueue({ entries }: { entries: ReadingEntry[] }) {
         </p>
       ) : (
         <ul className="mt-4 grid gap-3 md:grid-cols-2">
-          {queue.map(({ entry, ratio }) => {
+          {queue.map(({ entry, ratio }, index) => {
             const fit = classifyCoverage(ratio);
             return (
               <li key={entry.id}>
@@ -104,9 +104,17 @@ export function ReadingQueue({ entries }: { entries: ReadingEntry[] }) {
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <h3 className="font-medium leading-tight">{entry.title}</h3>
+                      <h3 className="font-medium leading-tight">
+                        {index === 0 && (
+                          <span className="mr-2 rounded-chip border border-brand/40 bg-brand/10 px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wide text-brand">
+                            Next up
+                          </span>
+                        )}
+                        {entry.title}
+                      </h3>
                       <p className="mt-0.5 text-xs text-muted-foreground">
                         {bandLabel(entry.band)} · {entry.length} characters
+                        {entry.genre ? ` · ${entry.genre}` : ''}
                       </p>
                     </div>
                     <span

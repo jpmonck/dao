@@ -10,7 +10,7 @@ import { displaySerif } from "@/lib/fonts/display";
 export const metadata: Metadata = {
   title: 'Read · Dao',
   description:
-    'Every dialogue in the course, measured against the HSK vocabulary of your band, so you only see text you can actually read.',
+    'Every dialogue and graded reading piece in the course, measured against the HSK vocabulary of your band, so you only see text you can actually read.',
 };
 
 export default function ReadPage() {
@@ -38,10 +38,11 @@ export default function ReadPage() {
         <header className="mt-6 max-w-2xl space-y-3">
           <h1 className="font-display text-display">Reading at your level</h1>
           <p className="text-base leading-relaxed text-muted-foreground">
-            {size.texts} dialogues, {size.characters.toLocaleString()} characters, written for this
-            course. Each one is measured against the {size.words.toLocaleString()} words in the HSK
-            lexicon: the share of running words you would already know. Text you understand 95% of is
-            input; text you understand less of is homework.
+            {size.dialogues} dialogues and {size.graded} graded pieces, {size.characters.toLocaleString()}{' '}
+            characters, written for this course. Each one is measured against the{' '}
+            {size.words.toLocaleString()} words in the HSK lexicon: the share of running words you
+            would already know. Text you understand 95% of is input; text you understand less of is
+            homework.
           </p>
           <p className="text-sm leading-relaxed text-muted-foreground">
             Below HSK 3 almost nothing native is readable, so this library is the graded kind: made

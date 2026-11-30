@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react';
 import Link from 'next/link';
 
 import { AddToDeck } from '@/components/reading/AddToDeck';
+import { FinishReading } from '@/components/reading/FinishReading';
 import { COVERAGE_COPY, type ReadingTokenView, type ReadingView } from '@/lib/reading/shared';
 
 /**
@@ -65,6 +66,11 @@ export function ReadingText({ view, band }: { view: ReadingView; band: number })
  const fit = view.coverage.fit;
  const unknown = useMemo(() => view.glossary, [view.glossary]);
  const percent = (view.coverage.ratio * 100).toFixed(1);
+ const prose = view.text.format === 'prose';
+ const hasPinyin = view.turns.some((turn) => turn.pinyin.trim().length > 0);
+ const characters = [...view.text.turns.map((turn) => turn.hanzi).join('')].filter((character) =>
+   /[\u4e00-\u9fff]/.test(character),
+ ).length;
  return (
  <article className="rounded-panel border border-border bg-card">
  <header className="border-b border-border p-5">
@@ -81,7 +87,8 @@ export function ReadingText({ view, band }: { view: ReadingView; band: number })
  </div>
  <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{COVERAGE_COPY[fit].note}</p>
  <div className="mt-4 flex flex-wrap gap-2">
- <button
+          {hasPinyin && (
+          <button
  onClick={() => setShowPinyin((shown) => !shown)}
  aria-pressed={showPinyin}
  className={`rounded-chip border px-2.5 py-1 text-xs font-medium ${
@@ -90,6 +97,7 @@ export function ReadingText({ view, band }: { view: ReadingView; band: number })
           >
             Pinyin
           </button>
+          )}
           <button
             onClick={() => setShowEnglish((shown) => !shown)}
             aria-pressed={showEnglish}
@@ -117,21 +125,28 @@ export function ReadingText({ view, band }: { view: ReadingView; band: number })
         {view.turns.map((turn, index) => (
           <div key={`${turn.speaker}-${index}`} className="space-y-1">
             <p className="text-lg leading-loose" lang="zh-CN">
-              <span className="mr-2 select-none text-xs font-medium text-muted-foreground">
-                {turn.speaker}
-              </span>
+              {!prose && (
+                <span className="mr-2 select-none text-xs font-medium text-muted-foreground">
+                  {turn.speaker}
+                </span>
+              )}
               {turn.tokens.map((token, tokenIndex) => (
                 <Token key={`${tokenIndex}-${token.text}`} token={token} reveal={revealAll} />
               ))}
             </p>
-            {showPinyin && (
+            {showPinyin && turn.pinyin && (
               <p className="text-sm leading-relaxed text-muted-foreground">{turn.pinyin}</p>
             )}
-            {showEnglish && (
+            {showEnglish && !prose && turn.en && (
               <p className="text-sm leading-relaxed text-muted-foreground">{turn.en}</p>
             )}
           </div>
         ))}
+        {showEnglish && prose && view.text.translation && (
+          <p className="border-t border-border pt-4 text-sm leading-relaxed text-muted-foreground">
+            {view.text.translation}
+          </p>
+        )}
       </div>
 
       {view.names.length > 0 && (
@@ -185,6 +200,16 @@ export function ReadingText({ view, band }: { view: ReadingView; band: number })
           </ul>
         </section>
       )}
+
+      <section aria-label="Finish this reading" className="border-t border-border p-5">
+        <FinishReading
+          itemId={view.text.id}
+          title={view.text.title}
+          band={band}
+          coverage={view.coverage.ratio}
+          characters={characters}
+        />
+      </section>
 
       <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-border p-5">
         <Link
