@@ -38,7 +38,7 @@ Audited 2026-11-28, from the repo rather than from memory; figures re-measured
 | CI | Green on `main`; runs `pnpm verify:ci` | The full gate can fail a push |
 | Deploy | Vercel, `v0-mandarin-learning-app-steel.vercel.app` | Live site can regress unnoticed |
 | Content | 175 units, 10,940 words, 3,088 characters, 593 grammar points | HSK 1–9 spine complete and verified |
-| Input corpus | 200 graded readings (50 per band 1–7), 1,921 recorded sentences, 18 mock papers | Extensive reading and timed exams are both real, and both gated |
+| Input corpus | 350 graded readings (50 per band 1–7), 2,709 recorded sentences, 18 mock papers | Extensive reading and timed exams are both real, and both gated |
 | Dialogues | 175 dialogues / 1,162 turns, all seven bands | Verified by `pnpm content:dialogues` |
 | Audio | **11,279 clips committed, 165 MB; 175/175 lessons complete in every band** (measured 2026-11-30) | Every lesson plays static audio; no `speechSynthesis` on the lesson path |
 | Pronunciation | Local pitch-contour scorer + Azure wrapper; synthetic golden set, no human tier | Citation 86.7% in v1 and v2; words 21.3% (v1) / 40.4% (v2), so word scoring must not grade a learner |
@@ -71,7 +71,7 @@ Audited 2026-11-28, from the repo rather than from memory; figures re-measured
 > Nothing counts until it runs where the code runs.
 
 `pnpm verify:ci` (typecheck → rebuild spine → vocab order → spine drift →
-validate → dialogues → **audio coverage** → tone calibration → 1,043 tests →
+validate → dialogues → **audio coverage** → tone calibration → 1,167 tests →
 build) is the gate. `.github/workflows/ci.yml` calls that exact script, and
 `.githooks/pre-push` calls it too, so local and CI cannot drift. It first ran
 green on 2026-11-28, after the repo was made public.
@@ -969,7 +969,7 @@ nav both point at `/today`.
 days, composing each from that day's evidence, reloading storage before and
 mid-session, finishing every stage, and asserting a clean seven-day streak. A
 second test misses a day and proves the fallback bridges it and reports the
-bridge. 26 tests in that file at the time; the suite has since grown to 1,043.
+bridge. 26 tests in that file at the time; the suite has since grown to 1,167.
 
 **Follow-up shipped 2026-11-28 — the runner watches instead of asking.**
 
@@ -1024,28 +1024,32 @@ threshold for the selected band, and no item below it is labelled extensive.
 
 **Size:** M. **Depends on:** S1.
 
-**Shipped 2026-11-30, past the gate and at the floor.** 200 graded items, 50 for
-every band 1–7, in `content/reading/library.json`. `/immerse` mounts the same
-ranked queue `/read` uses, so there is one coverage number for both surfaces, and
-finishing an item writes `reading.input` evidence idempotently.
+**Shipped 2026-11-30, past the gate.** 350 graded items, 50 for every band 1–7, in
+`content/reading/library.json`. `/immerse` mounts the same ranked queue `/read`
+uses, so there is one coverage number for both surfaces, and finishing an item
+writes `reading.input` evidence idempotently.
 
 | Band | Items | Coverage at declared band | Provenance |
 |---|---|---|---|
-| 1–4 | 68 | floor 95%; 41 at 100%, 9 between 95% and 100% | authored first, graded at 95% |
-| 5–7 | 150 | **all 150 at 100.00%**, zero forward references | authored second, graded at 100% |
+| 1–2 | 100 | floor 95%; 95 at 100%, 5 between 95% and 98% | authored in two passes |
+| 3–4 | 100 | floor 95%; 96 at 100%, 4 between 95% and 98% | authored in two passes |
+| 5–7 | 150 | **all 150 at 100.00%** | authored at 100% |
 
-Two choices worth recording. The high bands were held to 100%, not 95%, because
-the first authoring pass proved the material can be written in-band; nothing was
-misfiled downward to make a gate pass. And every item carries per-sentence
-recorded audio — 1,921 clips, 12 talkers, content-addressed — because a reading
-loop without sound is half an input loop. A missing clip is labelled as missing
-rather than substituted with a browser voice, and `pnpm audio:verify` fails CI if
-one disappears.
+Three choices worth recording. The corpus was first grown at bands 5–7, which was
+the wrong place: the learner spends their first two months in bands 1–3, and low
+bands held 3,063 hanzi against 34,590 at the top. They were brought to the same
+50-per-band standard on 2026-11-30 — 12,305 hanzi at bands 1–4, every new item at
+100%. High bands were held to 100% rather than 95% because the authoring showed
+the material can be written in-band; nothing was misfiled downward to pass a gate.
+And every item carries per-sentence recorded audio — 2,709 clips, 12 talkers,
+content-addressed — because a reading loop without sound is half an input loop. A
+missing clip is labelled as missing rather than substituted with a browser voice,
+and `pnpm audio:verify` fails CI if one disappears.
 
-The remaining gap is honest: bands 5–7 are 50 items each, which is weeks of
-extensive reading, not months. Growing the corpus is now a content operation
-rather than a product one — the schema, the ranker, the audio pipeline and the
-gates all take new items without code changes.
+Ten original low-band items sit at 96–98% and were deliberately left alone. That
+is what the extensive-reading floor is for: three of those ten are the only ones
+whose natural phrasing needed a word outside the band, and rewriting good prose to
+move a percentage is worse than stating the number.
 
 ---
 
@@ -1085,6 +1089,18 @@ blocking code.
 
 **Exit gate:** zero `missing-english`, review flags under 20, audio coverage 100%
 for bands 1–9.
+
+**Measured 2026-11-30: the gate is met.** `pnpm content:verify` reports 0 errors
+and 0 warnings; no word in `content/vendor/words.json` carries a `reviewFlag` or
+an empty meaning; audio coverage is 100% for every band. The two open bullets are
+volume, not correctness — the chengyu corpus is a decision, not a defect.
+
+Two items that look like gate failures and are not. **263 of 593 grammar
+explanations are `auto-drafted`** rather than `official-en`, including 52 of 70 at
+band 1; the UI labels them as such. That is a labelling-honesty success and a
+review backlog. And 110 grammar points have no example readable at the moment
+they are introduced, 42 of them at band 1, which the unit page already flags.
+Both need a Mandarin teacher's eyes, not more code.
 
 ---
 
@@ -1202,6 +1218,29 @@ record of what was next at that date.*
 
 ## 7. Change log
 
+- **2026-11-30 (later)** — The loop a day-one learner actually walks, fixed and
+  measured rather than assumed. A read-only audit replayed the real planner and
+  found four things worth recording. **The daily plan never left band 1:**
+  `nextUnit` searched only the current band and fell back to `units[0]`, so day 21
+  re-offered unit 1, and the lesson inference then marked it done with no `since`
+  window, so the day could report complete with no work. Both fixed;
+  `locateOnSpine` now walks bands in syllabus order and a test asserts a finished
+  band 1 hands over to `hsk2-u001`. **The default 25-minute session had zero
+  speaking minutes** (0 of 180 simulated unit-days) because immersion took the
+  slack before the tutor; tutor now precedes immersion and the same simulation is
+  9 of 9. Graded reading reached 50 items per band for all seven bands — 350
+  items, 2,709 recorded sentences — after the first pass had grown bands 5–7 and
+  left bands 1–4 with 3,063 hanzi. And two learner-facing loops shipped: a
+  local-only capture control on every study surface that exports a paste-ready
+  report with the surface, ids, prompt, answer, expected answer and build, and a
+  `/tutors/review` sheet that hands one recorded speaking attempt to a human
+  teacher and records their judgement back onto that attempt. Neither uploads
+  anything; there is no feedback backend.
+- **2026-11-30** — S9 shipped: 18 fixed mock papers, wall-clock sections that
+  resume after a reload, server-side grading so the answer key never reaches the
+  browser, idempotent local attempt history, and a Beta(3,3) readiness estimate
+  that reports its own Brier score and window count instead of a badge. The exit
+  gate is explicitly unmet — calibration on 100 mocks needs 100 mocks.
 - **2026-11-30** — Documentation accuracy pass. Figures only: tests (888 → 1,043;
   131 → 156 suites), pages (35 → 60), commits (142 → 206), code lines
   (~100,400 → ~111,700), audio (10,103 files / 143 MB / 10,670 uses → 11,279
@@ -1254,7 +1293,7 @@ record of what was next at that date.*
 
 - Account-free surfaces for plan, progress, vocabulary, review, drills.
 - Supabase auth and DB routes typechecked but unexercised.
-- Hermetic builds (no `next/font/google` network dependency); 1,043 unit tests.
+- Hermetic builds (no `next/font/google` network dependency); 1,167 unit tests.
 
 **Deliberately open**
 
