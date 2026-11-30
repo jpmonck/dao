@@ -104,7 +104,7 @@ describe('fixed mock papers', () => {
   });
 
   it('is deterministic across independent rebuilds', () => {
-    for (const id of ['hsk1-mock-a', 'hsk3-mock-b', 'hsk6-mock-c']) {
+    for (const id of PAPER_IDS) {
       resetPaperCache();
       const first = toClientPaper(buildPaper(id));
       resetPaperCache();

@@ -7,7 +7,11 @@ import { gradeSubmission } from "@/lib/exam/grade";
  * Mark a submitted mock paper.
  *
  *   POST /api/exam/hsk4-mock-a/grade
- *   { "responses": { "hsk4-mock-a.l.01": "2", "hsk4-mock-a.w.01": "你好" } }
+ *   { "paperId": "hsk4-mock-a",
+ *     "responses": { "hsk4-mock-a.l.01": "2", "hsk4-mock-a.w.01": "你好" } }
+ *
+ * The body has to name the same paper as the route; a mismatched pair is a
+ * client bug and is rejected rather than marked against a different key.
  *
  * The paper is recomposed from its id, so the answer key is on the server on
  * both sides of the request. Nothing is stored here: the browser owns the
@@ -39,11 +43,15 @@ export async function POST(
   }
 
   if (!body || typeof body !== "object") {
-    return NextResponse.json({ error: "Expected { responses }" }, { status: 400 });
+    return NextResponse.json({ error: "Expected { paperId, responses }" }, { status: 400 });
+  }
+  const claimedPaperId = (body as Record<string, unknown>).paperId;
+  if (typeof claimedPaperId !== "string" || claimedPaperId !== paperId) {
+    return NextResponse.json({ error: "paperId does not match the route" }, { status: 400 });
   }
   const raw = (body as Record<string, unknown>).responses;
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
-    return NextResponse.json({ error: "Expected { responses }" }, { status: 400 });
+    return NextResponse.json({ error: "Expected { paperId, responses }" }, { status: 400 });
   }
 
   const entries = Object.entries(raw as Record<string, unknown>);

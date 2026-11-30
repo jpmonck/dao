@@ -88,7 +88,7 @@ export function ExamRunner({ paper }: { paper: ClientPaper }) {
         const response = await fetch(`/api/exam/${paper.id}/grade`, {
           method: 'POST',
           headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ responses: target.answers }),
+          body: JSON.stringify({ paperId: paper.id, responses: target.answers }),
         });
         if (!response.ok) {
           throw new Error(
