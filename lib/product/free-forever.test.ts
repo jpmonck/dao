@@ -10,6 +10,7 @@ import {
   isUnreachableError,
   withDeadline,
 } from "../../app/auth/auth-error";
+import { DEFAULT_NEXT, safeNextPath } from "../../app/auth/callback/next-path";
 
 /**
  * Dao is free, forever, for everyone. That is a product decision, and product
@@ -124,7 +125,11 @@ describe("free forever", () => {
  * sentence about the learner's account, and 1,175 passing tests did not
  * notice — because none of them looked at what the auth pages render.
  */
-const AUTH_PAGES = ["app/auth/sign-up/page.tsx", "app/auth/login/page.tsx"];
+const AUTH_PAGES = [
+  "app/auth/sign-up/page.tsx",
+  "app/auth/login/page.tsx",
+  "app/auth/sign-up-success/page.tsx",
+];
 
 describe("auth says what is true when accounts are unreachable", () => {
   it("never copies a transport error's own message into the auth UI", () => {
@@ -220,6 +225,113 @@ describe("auth failure classification", () => {
     await assert.rejects(
       withDeadline(new Promise<never>(() => {}), 20),
       (error: unknown) => error instanceof AuthDeadlineError,
+    );
+  });
+
+  it("turns a mailer rate limit into a sentence, not the provider's words", () => {
+    const limited = Object.assign(new Error("email rate limit exceeded"), {
+      name: "AuthApiError",
+      status: 429,
+      code: "over_email_send_rate_limit",
+    });
+
+    const failure = describeAuthFailure(limited, "sign-up");
+    assert.equal(failure.unreachable, false);
+    assert.doesNotMatch(failure.message, /email rate limit exceeded/i);
+    assert.match(failure.message, /wait/i);
+    assert.match(failure.message, /spam/i);
+  });
+});
+
+/**
+ * The confirmation email used to point at /dashboard. With the PKCE flow the
+ * link carries `?code=…` and the verifier lives in the browser, so landing on
+ * the dashboard exchanged nothing: the learner clicked a valid link and stayed
+ * signed out. The callback is what turns the link into a session, and the
+ * `next` parameter it accepts is attacker-controlled, so it is guarded.
+ */
+describe("the confirmation callback", () => {
+  const route = withoutComments("app/auth/callback/route.ts");
+
+  it("exists and handles every shape the provider sends", () => {
+    assert.match(route, /export async function GET\(/);
+    assert.match(route, /exchangeCodeForSession\(code\)/, "a PKCE `code` must be exchanged");
+    assert.match(route, /verifyOtp\(\{/, "a `token_hash` must be verified");
+    assert.match(route, /token_hash/);
+    assert.match(route, /type/, "verifyOtp requires the token type");
+    assert.match(route, /params\.has\("error"\)/, "provider errors must be handled");
+    assert.match(route, /"missing"/, "a missing-parameter case must be handled");
+  });
+
+  it("checks that a session really exists before redirecting", () => {
+    assert.match(route, /data\.session/, "the exchange must be required to return a session");
+    assert.match(route, /auth\.getUser\(\)/, "the session must be read back before the redirect");
+    assert.match(route, /if \(!user\)/, "a failed read must not redirect to a signed-in page");
+  });
+
+  it("is where sign-up sends the confirmation email", () => {
+    const signUp = withoutComments("app/auth/sign-up/page.tsx");
+    assert.match(
+      signUp,
+      /emailRedirectTo:\s*`\$\{window\.location\.origin\}\/auth\/callback`/,
+      "emailRedirectTo must point at the callback, not at /dashboard",
+    );
+  });
+});
+
+describe("the confirmation callback only leaves for a same-origin path", () => {
+  const cases: Array<[string, string, string]> = [
+    ["an absolute off-site URL", "https://evil.example", DEFAULT_NEXT],
+    ["a protocol-relative host", "//evil.example", DEFAULT_NEXT],
+    ["a javascript: URL", "javascript:alert(1)", DEFAULT_NEXT],
+    ["the default dashboard", "/dashboard", "/dashboard"],
+    ["a traversal path", "../etc/passwd", DEFAULT_NEXT],
+    ["an empty value", "", DEFAULT_NEXT],
+    ["a backslash host", "/\\evil.example", DEFAULT_NEXT],
+    ["an encoded protocol-relative host", "/%2F%2Fevil.example", DEFAULT_NEXT],
+    ["an encoded traversal path", "/%2e%2e/etc/passwd", DEFAULT_NEXT],
+    ["the callback itself", "/auth/callback?code=x", DEFAULT_NEXT],
+  ];
+
+  for (const [label, value, expected] of cases) {
+    it(`rejects ${label}`, () => {
+      assert.equal(safeNextPath(value), expected);
+    });
+  }
+
+  it("keeps a path with a query string", () => {
+    assert.equal(safeNextPath("/progress?tab=atlas"), "/progress?tab=atlas");
+  });
+
+  it("treats a missing value as the default", () => {
+    assert.equal(safeNextPath(null), DEFAULT_NEXT);
+    assert.equal(safeNextPath(undefined), DEFAULT_NEXT);
+  });
+});
+
+describe("the confirmation screen is honest about email", () => {
+  const success = withoutComments("app/auth/sign-up-success/page.tsx");
+
+  it("offers a resend action that calls the provider's API", () => {
+    assert.match(success, /supabase\.auth\.resend\(\{/);
+    assert.match(success, /type:\s*"signup"/);
+    assert.match(success, /describeAuthFailure\(/, "rate limits must go through the classifier");
+  });
+
+  it("does not promise that the email will arrive", () => {
+    assert.doesNotMatch(success, /we['’]ve sent you a confirmation link/i);
+    assert.doesNotMatch(success, /will (?:arrive|be delivered)/i);
+    assert.match(success, /spam/i, "spam filtering is a real outcome and must be named");
+    assert.match(success, /handful/i, "the built-in mailer's per-hour limit must be named");
+    assert.match(success, /take several minutes/i);
+  });
+
+  it("does not tell a repeat sign-up that a new email was sent", () => {
+    const signUp = withoutComments("app/auth/sign-up/page.tsx");
+    assert.match(
+      signUp,
+      /identities\.length === 0/,
+      "an address whose account is already confirmed gets no email; the form must say so",
     );
   });
 });

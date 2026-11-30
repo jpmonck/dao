@@ -156,6 +156,18 @@ const AUTH_MESSAGE_OVERRIDES: Array<[RegExp, string]> = [
     /user already registered|already been registered/i,
     "An account already exists for this email. Log in instead.",
   ],
+  [
+    /email \(address\)? ?already confirmed|already confirmed/i,
+    "This email address is already confirmed. Log in instead.",
+  ],
+  // Supabase's built-in mailer is rate-limited per project, not per learner, so
+  // a resend can be refused even when this learner has only asked once. The
+  // provider's wording ("email rate limit exceeded", "you can only request
+  // this after 42 seconds") is not a sentence for a learner; this is.
+  [
+    /email rate limit exceeded|over_email_send_rate_limit|for security purposes.*only request this after|rate limit/i,
+    "Too many confirmation emails have been sent from this site recently. Its mailer allows only a handful an hour, so please wait before trying again — the earlier email may still arrive, including in spam.",
+  ],
 ];
 
 export interface AuthFailure {

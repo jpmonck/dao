@@ -6,6 +6,7 @@ import {
   describeAuthFailure,
   withDeadline,
 } from "../auth-error";
+import { rememberPendingEmail } from "../pending-email";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -26,6 +27,7 @@ export default function SignUpPage() {
   const [password, setPassword] = useState("");
   const [displayName, setDisplayName] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const [existingAccount, setExistingAccount] = useState(false);
   const [unavailable, setUnavailable] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
@@ -35,16 +37,21 @@ export default function SignUpPage() {
     if (!supabase) return;
     setIsLoading(true);
     setError(null);
+    setExistingAccount(false);
 
     try {
-      const { error } = await withDeadline(
+      const { data, error } = await withDeadline(
         supabase.auth.signUp({
           email,
           password,
           options: {
-            emailRedirectTo:
-              process.env.NEXT_PUBLIC_DEV_SUPABASE_REDIRECT_URL ||
-              `${window.location.origin}/dashboard`,
+            /*
+             * The email link must land on the callback, not on /dashboard.
+             * With the PKCE flow the link carries `?code=…` and a verifier
+             * lives in this browser; landing on /dashboard would leave that
+             * code unexchanged and the learner signed out after a valid click.
+             */
+            emailRedirectTo: `${window.location.origin}/auth/callback`,
             data: {
               display_name: displayName,
             },
@@ -52,6 +59,30 @@ export default function SignUpPage() {
         }),
       );
       if (error) throw error;
+
+      // Confirmation disabled (or a project that signs in immediately): there
+      // is no email to wait for, so do not ask them to check one.
+      if (data.session) {
+        router.push("/dashboard");
+        return;
+      }
+
+      /*
+       * With confirmations on, Supabase answers identically for a new address
+       * and an unconfirmed one so that this form cannot be used to discover who
+       * has an account. It does distinguish one case: an address whose account
+       * is already confirmed comes back with an empty `identities` array and
+       * no email is sent. "Check your email" would be false there.
+       */
+      if (Array.isArray(data.user?.identities) && data.user.identities.length === 0) {
+        setExistingAccount(true);
+        return;
+      }
+
+      // Only the address, only in this tab, so the success screen can offer a
+      // resend without putting it in the URL.
+      rememberPendingEmail(email);
+
       router.push("/auth/sign-up-success");
     } catch (error: unknown) {
       const failure = describeAuthFailure(error, "sign-up");
@@ -126,6 +157,19 @@ export default function SignUpPage() {
                     Must be at least 6 characters
                   </p>
                 </div>
+                {existingAccount && (
+                  <div className="rounded-lg border border-border bg-muted p-3 text-sm leading-relaxed text-text-muted">
+                    An account already exists for this email and is already
+                    confirmed, so no confirmation email was sent.{" "}
+                    <Link
+                      href="/auth/login"
+                      className="text-brand underline underline-offset-4"
+                    >
+                      Log in instead
+                    </Link>
+                    .
+                  </div>
+                )}
                 {error && <p className="text-sm text-danger">{error}</p>}
                 <Button type="submit" className="w-full" disabled={isLoading}>
                   {isLoading ? "Creating account..." : "Sign Up"}
