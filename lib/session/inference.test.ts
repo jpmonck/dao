@@ -91,8 +91,11 @@ describe("the review stage watches graded cards", () => {
 });
 
 describe("the lesson stage watches the unit record", () => {
-  it("completes when the unit is marked done", () => {
-    const storage = memoryStorage({ "dao.units.v1": ["hsk1-u004"] });
+  it("completes when the unit is finished after the stage became current", () => {
+    const storage = memoryStorage({
+      "dao.units.v1": ["hsk1-u004"],
+      "dao.units-at.v1": { "hsk1-u004": AFTER },
+    });
     const result = inferStage(stage({ kind: "lesson", href: "/hsk/unit/hsk1-u004" }), {
       since: SINCE,
       now: NOW,
@@ -102,8 +105,37 @@ describe("the lesson stage watches the unit record", () => {
     assert.match(result.why ?? "", /hsk1-u004/);
   });
 
+  it("does not complete from a unit finished before the stage became current", () => {
+    // The defect: a unit completed last week satisfied today's lesson the
+    // instant the session loaded, because the check had no time window.
+    const storage = memoryStorage({
+      "dao.units.v1": ["hsk1-u004"],
+      "dao.units-at.v1": { "hsk1-u004": BEFORE },
+    });
+    assert.equal(
+      inferStage(stage({ kind: "lesson", href: "/hsk/unit/hsk1-u004" }), { since: SINCE, now: NOW, storage }).done,
+      false,
+    );
+  });
+
+  it("does not claim work it cannot time: a completion with no recorded time is not done", () => {
+    // Written before this browser kept times. The unit is complete, but it
+    // cannot be placed in this window, so the runner leaves the stage open.
+    const storage = memoryStorage({ "dao.units.v1": ["hsk1-u004"] });
+    const result = inferStage(stage({ kind: "lesson", href: "/hsk/unit/hsk1-u004" }), {
+      since: SINCE,
+      now: NOW,
+      storage,
+    });
+    assert.equal(result.done, false);
+    assert.equal(result.observable, true);
+  });
+
   it("does not complete for a different unit", () => {
-    const storage = memoryStorage({ "dao.units.v1": ["hsk1-u003"] });
+    const storage = memoryStorage({
+      "dao.units.v1": ["hsk1-u003"],
+      "dao.units-at.v1": { "hsk1-u003": AFTER },
+    });
     assert.equal(
       inferStage(stage({ kind: "lesson", href: "/hsk/unit/hsk1-u004" }), { since: SINCE, now: NOW, storage }).done,
       false,
@@ -161,6 +193,39 @@ describe("the tutor stage watches graded responses", () => {
       "dao:tutor-attempts:v1": [{ hanzi: "好", pinyin: "hao3", tones: [3], correct: true, at: SINCE.getTime() + 60_000 }],
     });
     assert.equal(inferStage(stage({ kind: "tutor", href: "/tutors" }), { since: SINCE, now: NOW, storage }).done, false);
+  });
+
+  it("watches spoken lines when the stage opens the speaking loop", () => {
+    // The daily speaking block points at /speaking, whose evidence is a
+    // `speaking` row in the practice log — the same record that moves
+    // speaking.survival.
+    const storage = memoryStorage({
+      "dao.practice.v1": [
+        { at: AFTER, kind: "speaking", band: 1, correct: true, point: "conversation", exerciseId: "hsk1-u001.1" },
+        { at: AFTER, kind: "speaking", band: 1, correct: false, point: "conversation", exerciseId: "hsk1-u001.2" },
+      ],
+    });
+    const result = inferStage(stage({ kind: "tutor", href: "/speaking?band=1" }), {
+      since: SINCE,
+      now: NOW,
+      storage,
+    });
+    assert.equal(result.done, true);
+    assert.match(result.why ?? "", /2 spoken lines/);
+    assert.match(watchRule(stage({ kind: "tutor", href: "/speaking?band=1" })), /spoken lines/);
+  });
+
+  it("does not count spoken lines from before the stage began", () => {
+    const storage = memoryStorage({
+      "dao.practice.v1": [
+        { at: BEFORE, kind: "speaking", band: 1, correct: true, point: "conversation", exerciseId: "hsk1-u001.1" },
+        { at: BEFORE, kind: "speaking", band: 1, correct: true, point: "conversation", exerciseId: "hsk1-u001.2" },
+      ],
+    });
+    assert.equal(
+      inferStage(stage({ kind: "tutor", href: "/speaking?band=1" }), { since: SINCE, now: NOW, storage }).done,
+      false,
+    );
   });
 });
 

@@ -6,14 +6,22 @@
  * Meanwhile every stage that matters already writes its own proof:
  *
  *   review   — FSRS cards store `lastReview`
- *   lesson   — the unit id lands in `dao.units.v1`
+ *   lesson   — the unit id lands in `dao.units.v1`, and its time in `dao.units-at.v1`
  *   drill    — `dao.practice.v1` gets one row per answered item
- *   tutor    — `dao:tutor-attempts:v1` gets one row per response
+ *   tutor    — a spoken line is a `speaking` row in the practice log
  *
  * So the honest rule is: a stage is done when *its own* evidence appeared after
  * the stage became current. No timestamps are invented and nothing is inferred
  * from a page view — opening `/review` and leaving does not clear a review
  * block, because no card was graded.
+ *
+ * The lesson window is the one that used to be missing, and it cost a whole
+ * day: a unit finished last week satisfied today's lesson the instant the
+ * session loaded. The unit's completion time is recorded next to the set (see
+ * `unit-clock.ts`), so the lesson now has the same `since` rule as the rest.
+ * A unit completed by an older browser, whose time was never written, is read
+ * as *not* done-in-this-window: the learner can mark it, but the runner will
+ * not claim work it cannot see.
  *
  * Immersion is the exception, and it says so: there is no local record of
  * watching something, so the learner still marks that one themselves.
@@ -23,6 +31,7 @@ import { readPracticeLog, type PracticeAttempt } from "@/lib/drills/local-log";
 import { readCompletedUnits } from "@/lib/hsk/local-progress";
 import { readLocalReviewCards } from "@/lib/review/local";
 import type { SessionStage } from "@/lib/session/model";
+import { readUnitCompletionTimes } from "@/lib/session/unit-clock";
 
 /** A drill needs this many answered items before it counts as done. */
 export const MIN_DRILL_ATTEMPTS = 3;
@@ -122,7 +131,16 @@ export function inferStage(stage: SessionStage, options: InferOptions): Inferenc
     if (!unitId) return { done: false, why: null, observable: false };
     const completed = readCompletedUnits(storage);
     if (!completed.includes(unitId)) return { done: false, why: null, observable: true };
-    return { done: true, why: `${unitId} is marked complete.`, observable: true };
+
+    // Same window as review and drill: the unit has to have been finished
+    // after this stage became current. A completion with no recorded time
+    // (written before this browser kept times) cannot be placed in the
+    // window, so it does not count; "Mark done" is still one tap away.
+    const at = readUnitCompletionTimes(storage).get(unitId);
+    if (at === undefined || at <= since) {
+      return { done: false, why: null, observable: true };
+    }
+    return { done: true, why: `${unitId} was finished in this session.`, observable: true };
   }
 
   const kinds = practiceKinds(stage);
@@ -143,6 +161,24 @@ export function inferStage(stage: SessionStage, options: InferOptions): Inferenc
   }
 
   if (stage.kind === "tutor") {
+    // The daily speaking stage opens `/speaking`, whose loop records one row
+    // per first-attempt exchange in the practice log. That is the only path
+    // that also moves `speaking.survival`, so it is the one worth watching.
+    if (stage.href.startsWith("/speaking")) {
+      const spoken = readPracticeLog(storage).filter((entry) => {
+        const at = Date.parse(entry.at);
+        return entry.kind === "speaking" && Number.isFinite(at) && at > since;
+      });
+      if (spoken.length < MIN_TUTOR_ATTEMPTS) return { done: false, why: null, observable: true };
+      return {
+        done: true,
+        why: `${spoken.length} spoken lines recorded.`,
+        observable: true,
+      };
+    }
+
+    // Older stages (and the atlas's speaking scene) still point at the tutor
+    // roster, whose own record is `dao:tutor-attempts:v1`.
     const attempts = readTutorAttempts(storage).filter((at) => at > since);
     if (attempts.length < MIN_TUTOR_ATTEMPTS) return { done: false, why: null, observable: true };
     return {
@@ -163,11 +199,13 @@ export function watchRule(stage: SessionStage): string {
     case "review":
       return "Completes itself when you grade cards in review.";
     case "lesson":
-      return "Completes itself when the lesson marks the unit done.";
+      return "Completes itself when this unit is finished during this session.";
     case "drill":
       return `Completes itself after ${MIN_DRILL_ATTEMPTS} answered items.`;
     case "tutor":
-      return `Completes itself after ${MIN_TUTOR_ATTEMPTS} graded responses.`;
+      return stage.href.startsWith("/speaking")
+        ? `Completes itself after ${MIN_TUTOR_ATTEMPTS} spoken lines.`
+        : `Completes itself after ${MIN_TUTOR_ATTEMPTS} graded responses.`;
     case "immersion":
       return "Nothing records this locally, so mark it yourself when you are done.";
     default:
