@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 
+import { FeedbackFlag } from '@/components/feedback/FeedbackFlag';
 import { HistoryPanel, ReadinessPanel } from '@/components/exam/ExamPanels';
 
 const BANDS = [1, 2, 3, 4, 5, 6] as const;
@@ -39,6 +40,14 @@ export function ExamHomePanels() {
       </div>
       <ReadinessPanel band={band} />
       <HistoryPanel band={band} />
+      <FeedbackFlag
+        surface="exam"
+        surfaceDetail={`exam home · HSK ${band}`}
+        prompt={`Exam readiness and attempt history for HSK ${band}`}
+        answer=""
+        expected={null}
+        label="Flag this panel"
+      />
     </section>
   );
 }

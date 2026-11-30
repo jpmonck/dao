@@ -9,6 +9,7 @@ import {
   type ToneVoiceCoverage,
   type ToneVoiceTrial,
 } from "@/lib/drills/tone-voices";
+import { FeedbackFlag } from "@/components/feedback/FeedbackFlag";
 import { recordPracticeAttempt } from "@/lib/drills/local-log";
 import { cn } from "@/lib/utils";
 
@@ -342,11 +343,20 @@ export function ToneVoiceDrill({
  Hear it again
  </button>
  </div>
- <p className="mt-2 text-xs text-muted-foreground">
- There is no speed control: the clips play at natural speed. Space replays.
- Keys 1 to 4 choose. Enter continues.
- </p>
- </section>
+        <p className="mt-2 text-xs text-muted-foreground">
+          There is no speed control: the clips play at natural speed. Space replays.
+          Keys 1 to 4 choose. Enter continues.
+        </p>
+      </section>
+      <FeedbackFlag
+        surface="drill"
+        surfaceDetail="tones · recorded voice"
+        exerciseId={current.id}
+        prompt={`${current.hanzi}\n${current.pinyin}\n${current.gloss}\ntone ${current.tone}`}
+        answer={chosenIndex === null ? "" : (current.options[chosenIndex] ?? "")}
+        expected={current.options[current.answerIndex] ?? ""}
+        label="Flag this trial"
+      />
  <div role="group" aria-label="Choose the tone you heard" className="grid gap-2">
  {current.options.map((option, index) => {
  const isAnswer = index === current.answerIndex;

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 
 import { DRILL_PRIMARY, ScriptStanding } from "@/components/drills/ScriptStanding";
+import { FeedbackFlag } from "@/components/feedback/FeedbackFlag";
 import {
   CHAR_DECOMPOSE_ITEMS,
   CHAR_DECOMPOSE_PASS,
@@ -276,6 +277,26 @@ export function DecompositionDrill({
               </ul>
             </div>
           )}
+
+          <FeedbackFlag
+            surface="drill"
+            surfaceDetail="characters · decompose"
+            exerciseId={current.id}
+            prompt={`${current.hanzi}\n${current.pinyin}\n${current.gloss}`}
+            answer={[
+              meaningPicked === null ? "" : (current.meaning?.options[meaningPicked] ?? ""),
+              soundPicked === null ? "" : (current.sound?.options[soundPicked] ?? ""),
+            ]
+              .filter(Boolean)
+              .join(" / ")}
+            expected={[
+              current.meaning?.answer ?? "",
+              current.sound?.answer ?? "",
+            ]
+              .filter(Boolean)
+              .join(" / ")}
+            label="Flag this character"
+          />
 
           <div className="flex flex-wrap gap-2">
             {result === null ? (

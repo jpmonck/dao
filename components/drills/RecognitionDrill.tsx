@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 
 import { DRILL_PRIMARY, ScriptStanding } from "@/components/drills/ScriptStanding";
+import { FeedbackFlag } from "@/components/feedback/FeedbackFlag";
 import {
   CHAR_READ_ITEMS,
   CHAR_READ_PASS,
@@ -208,6 +209,15 @@ export function RecognitionDrill({
               })}
             </div>
           </fieldset>
+          <FeedbackFlag
+            surface="drill"
+            surfaceDetail="characters · read"
+            exerciseId={current.id}
+            prompt={`${current.hanzi}\n${current.readings.join(" / ")}\n${current.gloss}`}
+            answer={`${typed} · ${picked === null ? "" : (current.glossOptions[picked] ?? "")}`}
+            expected={`${current.pinyin} · ${current.gloss}`}
+            label="Flag this character"
+          />
 
           <div className="flex flex-wrap gap-2">
             {result === null ? (

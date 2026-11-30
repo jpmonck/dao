@@ -9,6 +9,7 @@ import {
   bandLabel,
   type ReadingEntry,
 } from '@/lib/reading/shared';
+import { FeedbackFlag } from '@/components/feedback/FeedbackFlag';
 import { classifyCoverage, USABLE_COVERAGE } from '@/lib/reading/coverage';
 
 /**
@@ -85,6 +86,15 @@ export function ReadingQueue({ entries }: { entries: ReadingEntry[] }) {
         {bandLabel(band)} and below. This is the syllabus list, not a claim about what you personally
         have learned. {queue.length} of {entries.length} pieces clear 95% at this level.
       </p>
+      <FeedbackFlag
+        className="mt-2"
+        surface="reading"
+        surfaceDetail={`${bandLabel(band)} · queue`}
+        prompt={`Reading queue at ${bandLabel(band)}; ${queue.length} of ${entries.length} pieces clear 95%.`}
+        answer=""
+        expected={null}
+        label="Flag the queue"
+      />
 
       {queue.length === 0 ? (
         <p className="mt-4 rounded-chip border border-border bg-card p-4 text-sm text-muted-foreground">

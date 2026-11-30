@@ -3,8 +3,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 
+import { FeedbackFlag } from "@/components/feedback/FeedbackFlag";
 import { readPracticeLog, recordPracticeAttempt } from "@/lib/drills/local-log";
 import type { DictationCell } from "@/lib/drills/dictation-grade";
+import { recordSpeakingAttempt } from "@/lib/speaking/attempts";
 import { SPEAKING_CONVERSATION_POINT } from "@/lib/speaking/constants";
 import type { LoopCheck } from "@/lib/speaking/evaluate";
 import { speakingProgress, type SpeakingProgress } from "@/lib/speaking/progress";
@@ -260,6 +262,33 @@ export function SpeakingLoop({
         }
       }
 
+      // The attempt record is separate from the practice log: the log uses only
+      // first answers as evidence, but a teacher can review any attempt the
+      // learner actually made, including a typed rehearsal (labelled as such).
+      if (payload.evaluation.verdict !== "empty") {
+        recordSpeakingAttempt({
+          at: new Date().toISOString(),
+          band,
+          unitId: exchange.unitId,
+          exchangeId: exchange.id,
+          source: "loop",
+          sceneTitle: exchange.sceneTitle,
+          promptHanzi: exchange.promptHanzi,
+          promptPinyin: exchange.promptPinyin,
+          promptEn: exchange.promptEn,
+          promptAudio: exchange.promptAudio,
+          targetHanzi: exchange.expectedHanzi,
+          targetPinyin: exchange.expectedPinyin,
+          targetEn: exchange.expectedEn,
+          targetAudio: exchange.expectedAudio,
+          transcript: payload.evaluation.transcript,
+          verdict: payload.evaluation.verdict,
+          typed,
+          failedCharacters: payload.evaluation.failedCharacters,
+          failedTones: payload.evaluation.failedTones,
+        });
+      }
+
       playLine(payload.turn.audio, payload.turn.hanzi);
     },
     [attempts, band, exchange, index, phase, playLine, seed],
@@ -469,6 +498,17 @@ export function SpeakingLoop({
               <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
                 Scene: {exchange.sceneSetting}
               </p>
+              <FeedbackFlag
+                className="mt-1"
+                surface="speaking"
+                surfaceDetail={`${bandLabel} · exchange ${index + 1}`}
+                unitId={exchange.unitId}
+                exchangeId={exchange.id}
+                prompt={`${exchange.promptHanzi}\n${exchange.promptEn}`}
+                answer={check?.transcript ?? draft}
+                expected={exchange.expectedHanzi}
+                label="Flag this exchange"
+              />
             </div>
 
             {check && turn && (
@@ -852,6 +892,9 @@ function Scorecard({
         </Link>
         <Link href="/atlas" className={SECONDARY}>
           See the atlas
+        </Link>
+        <Link href="/tutors/review" className={SECONDARY}>
+          Teacher review sheet
         </Link>
       </div>
     </div>

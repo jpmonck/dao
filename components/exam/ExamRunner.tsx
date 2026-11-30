@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 
 import { recordMockExamCompletion } from '@/lib/atlas/evidence';
+import { FeedbackFlag } from '@/components/feedback/FeedbackFlag';
 import {
   attemptById,
   attemptFromGrade,
@@ -487,6 +488,27 @@ export function ExamRunner({ paper }: { paper: ClientPaper }) {
               </>
             )}
 
+            <FeedbackFlag
+              surface="exam"
+              surfaceDetail={`${paper.label} · ${section.label}`}
+              paperId={paper.id}
+              exerciseId={item.id}
+              prompt={
+                item.kind === 'choice'
+                  ? `${item.text ? `${item.text}\n` : ''}${item.prompt}`
+                  : 'Dictation: write the line you heard in characters.'
+              }
+              answer={
+                item.kind === 'choice'
+                  ? given === ''
+                    ? ''
+                    : (item.options[Number(given)] ?? given)
+                  : given
+              }
+              expected={null}
+              label="Flag this item"
+            />
+
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
@@ -667,6 +689,17 @@ function ResultView({
                     {item.given !== null ? ` · you wrote “${item.given}”` : ' · left blank'}
                   </p>
                 )}
+                <FeedbackFlag
+                  className="mt-1"
+                  surface="exam"
+                  surfaceDetail={`${item.section} · result`}
+                  paperId={paper.id}
+                  exerciseId={item.id}
+                  prompt={`${prompt}${item.sourceText ? `\n${item.sourceText}` : ''}`}
+                  answer={item.given ?? ''}
+                  expected={item.expected ?? null}
+                  label="Flag this item"
+                />
               </li>
             );
           })}

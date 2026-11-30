@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
+import { FeedbackFlag } from "@/components/feedback/FeedbackFlag";
 import type { ClozeExercise, Exercise, OrderExercise, TranslateExercise } from "@/lib/drills/grammar";
 import { recordPracticeAttempt } from "@/lib/drills/local-log";
 import { cn } from "@/lib/utils";
@@ -303,6 +304,25 @@ export function GrammarDrill({ exercises }: GrammarDrillProps) {
               {exercise.prompt}
             </p>
           )}
+          <FeedbackFlag
+            className="mt-1"
+            surface="drill"
+            surfaceDetail={`grammar · ${exercise.kind}`}
+            unitId={exercise.unitId ?? null}
+            exerciseId={exercise.id}
+            prompt={
+              exercise.kind === "order"
+                ? `${exercise.prompt}\n${exercise.fragments.join(" / ")}`
+                : exercise.prompt
+            }
+            answer={
+              exercise.kind === "order"
+                ? orderPicks.map((picked) => exercise.fragments[picked]).join("")
+                : (choice ?? draft)
+            }
+            expected={exercise.answer}
+            label="Flag this question"
+          />
 
           {exercise.kind === "cloze" ? (
             <ClozeQuestion

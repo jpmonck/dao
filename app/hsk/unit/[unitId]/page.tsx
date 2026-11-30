@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { LessonSessionPlayer } from "@/components/audio/LessonSessionPlayer";
+import { FeedbackFlag } from "@/components/feedback/FeedbackFlag";
 import { DialogueReader } from "@/components/hsk/DialogueReader";
 import { UnitCompleteButton } from "@/components/hsk/UnitCompleteButton";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
@@ -206,6 +207,16 @@ export default async function HskUnitPage({
           <p className="mt-5 max-w-[64ch] text-lede leading-[1.6] text-text">
             {script.scenario}
           </p>
+          <FeedbackFlag
+            className="mt-2"
+            surface="unit"
+            surfaceDetail={`${bandLabel} · unit ${unit.index}`}
+            unitId={unit.id}
+            prompt={`${unit.title}\n${unit.subtitle}\n${script.scenario}`}
+            answer=""
+            expected={null}
+            label="Flag this unit"
+          />
 
           <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
             <Link

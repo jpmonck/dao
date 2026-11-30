@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { ToneContour } from "@/components/audio/ToneContour";
+import { FeedbackFlag } from "@/components/feedback/FeedbackFlag";
 import { recordPracticeAttempt } from "@/lib/drills/local-log";
 import {
   describeConfusion,
@@ -573,6 +574,19 @@ export function TonePairDrill({
           Space replays the audio. Keys 1 to 4 choose an option.
         </p>
       </section>
+      <FeedbackFlag
+        surface="drill"
+        surfaceDetail={`tones · ${isSequence ? "sequence" : "pair"}`}
+        exerciseId={current.id}
+        prompt={`${current.prompt.hanzi}\n${current.prompt.pinyin}\n${current.prompt.gloss}\n${current.prompt.tones.join("-")}`}
+        answer={
+          chosenIndex === null
+            ? ""
+            : `${current.options[chosenIndex]?.hanzi ?? ""} ${current.options[chosenIndex]?.pinyin ?? ""}`
+        }
+        expected={`${current.options[current.correctIndex]?.hanzi ?? ""} ${current.options[current.correctIndex]?.pinyin ?? ""}`}
+        label="Flag this trial"
+      />
 
       <div
         role="group"

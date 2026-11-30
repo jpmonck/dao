@@ -8,6 +8,7 @@ import {
   type ListeningItem,
   type ListeningKind,
 } from "@/lib/drills/listening-grade";
+import { FeedbackFlag } from "@/components/feedback/FeedbackFlag";
 import { recordPracticeAttempt } from "@/lib/drills/local-log";
 import { cn } from "@/lib/utils";
 
@@ -469,6 +470,20 @@ export function ListeningDrill({
           <p className="mt-2 text-lg leading-relaxed">{current.en}</p>
         )}
       </section>
+      <FeedbackFlag
+        surface="drill"
+        surfaceDetail={`listening · ${mode}`}
+        unitId={current.unitId}
+        exerciseId={current.id}
+        prompt={
+          current.kind === "meaning"
+            ? `${current.en}\n${current.pinyin}`
+            : `${current.hanzi}\n${current.pinyin}\n${current.en}`
+        }
+        answer={chosenIndex === null ? "" : (current.options[chosenIndex] ?? "")}
+        expected={current.options[current.answerIndex] ?? ""}
+        label="Flag this item"
+      />
 
       <div role="group" aria-label="Choose an answer" className="grid gap-2">
         {current.options.map((option, index) => {

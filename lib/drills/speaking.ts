@@ -27,6 +27,10 @@ export interface SpeakingPrompt {
   en: string;
   /** Characters, punctuation excluded. */
   length: number;
+  /** Turn index in the authored dialogue, used to resolve the committed clip. */
+  turnIndex?: number;
+  /** Committed audio for this line, or null when the clip was not generated. */
+  audio?: string | null;
 }
 
 export type SpeakingVerdict = 'understood' | 'close' | 'unclear' | 'silent';

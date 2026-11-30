@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 
+import { FeedbackFlag } from '@/components/feedback/FeedbackFlag';
 import { recordPracticeAttempt } from '@/lib/drills/local-log';
 import type { SpeakingPrompt } from '@/lib/drills/speaking';
 import {
@@ -12,6 +13,7 @@ import {
   type SpeakingCheck,
 } from '@/lib/drills/speaking';
 import type { DictationCell } from '@/lib/drills/dictation-grade';
+import { recordSpeakingAttempt } from '@/lib/speaking/attempts';
 
 /**
  * Say it.
@@ -105,6 +107,36 @@ export function SpeakingDrill({
         point: 'intelligibility',
         exerciseId: current.id,
       });
+
+      if (result.verdict !== 'silent') {
+        recordSpeakingAttempt({
+          at: new Date().toISOString(),
+          band,
+          unitId: current.unitId,
+          exchangeId: current.id,
+          source: 'drill',
+          sceneTitle: null,
+          promptHanzi: current.hanzi,
+          promptPinyin: current.pinyin,
+          promptEn: current.en,
+          promptAudio: current.audio ?? null,
+          targetHanzi: current.hanzi,
+          targetPinyin: current.pinyin,
+          targetEn: current.en,
+          targetAudio: current.audio ?? null,
+          transcript: result.transcript,
+          verdict: result.verdict,
+          typed: false,
+          failedCharacters: result.alignment.mistakes
+            .filter((cell) => (cell.target ?? '').length > 0)
+            .map((cell) => ({
+              char: cell.target ?? '',
+              typed: cell.typed,
+              tone: null,
+            })),
+          failedTones: [],
+        });
+      }
     },
     [current, band],
   );
@@ -234,6 +266,28 @@ export function SpeakingDrill({
           </p>
           {showPinyin && <p className="text-sm text-muted-foreground">{current!.pinyin}</p>}
           <p className="mt-1 text-sm text-muted-foreground">{current!.en}</p>
+          {current!.audio && (
+            <div className="mt-2">
+              <p className="text-[11px] text-muted-foreground">Hear the target</p>
+              <audio
+                controls
+                preload="none"
+                src={current!.audio}
+                className="mt-1 h-8 w-full max-w-xs"
+              />
+            </div>
+          )}
+          <FeedbackFlag
+            className="mt-1"
+            surface="drill"
+            surfaceDetail={`${label} · read aloud`}
+            unitId={current!.unitId}
+            exerciseId={current!.id}
+            prompt={`${current!.hanzi}\n${current!.en}`}
+            answer={check?.transcript ?? ''}
+            expected={current!.hanzi}
+            label="Flag this line"
+          />
         </div>
 
         {phase !== 'checked' && (
@@ -328,6 +382,9 @@ export function SpeakingDrill({
               <button type="button" onClick={listen} className={SECONDARY}>
                 Say it again
               </button>
+              <Link href="/tutors/review" className={SECONDARY}>
+                Teacher review
+              </Link>
             </div>
 
             {history.length >= 3 && <Tally history={history} />}

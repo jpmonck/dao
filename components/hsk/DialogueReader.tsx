@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Eye, Pause, Play, RotateCcw, Volume2 } from "lucide-react";
 
+import { FeedbackFlag } from "@/components/feedback/FeedbackFlag";
 import { cn } from "@/lib/utils";
 
 export interface DialogueTurnData {
@@ -520,27 +521,39 @@ export function DialogueReader({ dialogue }: { dialogue: DialogueData }) {
  ) : null}
  <span className="sr-only">{speakers.get(turn.speaker)}</span>
  </div>
- {hidden ? (
- <button
- type="button"
- onClick={() => reveal(index)}
- aria-label={`Reveal line ${index + 1}`}
-                  className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-chip border border-border text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-                >
-                  <Eye className="h-4 w-4" aria-hidden="true" />
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => replayLine(index)}
-                  disabled={!supported}
-                  aria-label={`Play line ${index + 1}: ${turn.hanzi}`}
-                  className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-chip border border-border text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-40"
-                >
-                  <Volume2 className="h-4 w-4" aria-hidden="true" />
-                </button>
-              )}
-            </li>
+            {hidden ? (
+              <button
+                type="button"
+                onClick={() => reveal(index)}
+                aria-label={`Reveal line ${index + 1}`}
+                className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-chip border border-border text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              >
+                <Eye className="h-4 w-4" aria-hidden="true" />
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => replayLine(index)}
+                disabled={!supported}
+                aria-label={`Play line ${index + 1}: ${turn.hanzi}`}
+                className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-chip border border-border text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-40"
+              >
+                <Volume2 className="h-4 w-4" aria-hidden="true" />
+              </button>
+            )}
+            <FeedbackFlag
+              className="mt-0.5 shrink-0"
+              iconOnly
+              surface="unit"
+              surfaceDetail={`dialogue · line ${index + 1}`}
+              unitId={dialogue.unitId}
+              exerciseId={`${dialogue.unitId}.${index}`}
+              prompt={`${turn.hanzi}\n${turn.pinyin}\n${turn.en}`}
+              answer=""
+              expected={turn.en}
+              label={`Flag line ${index + 1}`}
+            />
+          </li>
           );
         })}
       </ol>

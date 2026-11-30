@@ -2,6 +2,7 @@
 
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { FeedbackFlag } from "@/components/feedback/FeedbackFlag";
 import Link from "next/link";
 import { useState } from "react";
 import { useRouter } from 'next/navigation';
@@ -138,6 +139,17 @@ export function LessonContent({ lessonId, phrases, isCompleted, signedIn = true 
                   {phrase.pinyin}
                 </div>
                 <div className="text-text">{phrase.english}</div>
+                <FeedbackFlag
+                  className="mt-1"
+                  surface="lesson"
+                  surfaceDetail="legacy lesson · phrase"
+                  lessonId={lessonId}
+                  exerciseId={`${lessonId}.${index}`}
+                  prompt={`${phrase.chinese}\n${phrase.pinyin}\n${phrase.english}`}
+                  answer=""
+                  expected={phrase.english}
+                  label="Flag this phrase"
+                />
               </div>
               <div className="flex gap-2">
                 <Button variant="outline" size="sm" disabled>

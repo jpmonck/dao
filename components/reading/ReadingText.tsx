@@ -5,6 +5,7 @@ import Link from 'next/link';
 
 import { AddToDeck } from '@/components/reading/AddToDeck';
 import { FinishReading } from '@/components/reading/FinishReading';
+import { FeedbackFlag } from '@/components/feedback/FeedbackFlag';
 import {
   ReadingAudioBar,
   SentenceAudioButton,
@@ -95,7 +96,17 @@ export function ReadingText({ view, band }: { view: ReadingView; band: number })
  {percent}% known at HSK {band}
  </span>
  </div>
- <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{COVERAGE_COPY[fit].note}</p>
+        <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{COVERAGE_COPY[fit].note}</p>
+        <FeedbackFlag
+          className="mt-1"
+          surface="reading"
+          surfaceDetail={`HSK ${band} · reading item`}
+          readingItemId={view.text.id}
+          prompt={`${view.text.title}\n${view.text.setting}`}
+          answer=""
+          expected={null}
+          label="Flag this text"
+        />
  <div className="mt-4 flex flex-wrap gap-2">
           {hasPinyin && (
           <button
@@ -210,6 +221,23 @@ export function ReadingText({ view, band }: { view: ReadingView; band: number })
           </p>
           <div className="mt-3">
             <AddToDeck entries={unknown} />
+            <FeedbackFlag
+              className="mt-2"
+              surface="reading"
+              surfaceDetail={`HSK ${band} · glossary`}
+              readingItemId={view.text.id}
+              prompt={unknown
+                .slice(0, 8)
+                .map((entry) => `${entry.text} ${entry.pinyin}`.trim())
+                .join("; ")}
+              answer=""
+              expected={unknown
+                .slice(0, 8)
+                .map((entry) => entry.gloss)
+                .filter(Boolean)
+                .join("; ")}
+              label="Flag a gloss"
+            />
           </div>
           <ul className="mt-3 grid gap-1.5 sm:grid-cols-2">
             {unknown.map((entry) => (

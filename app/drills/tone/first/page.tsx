@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 
 import { FirstTones } from "@/components/pronounce/FirstTones";
+import { FeedbackFlag } from "@/components/feedback/FeedbackFlag";
 import {
   loadToneVoiceManifest,
   toneVoiceTalkers,
@@ -101,6 +102,15 @@ export default function FirstTonesPage() {
             one you will lose the first time someone else speaks.{" "}
             {clipCount > 0 ? `${clipCount} clips are loaded for this lesson.` : null}
           </p>
+          <FeedbackFlag
+            surface="drill"
+            surfaceDetail="First tones · day one"
+            exerciseId="first-tones"
+            prompt="First tones: hear 妈 麻 马 骂 in four tones, copy each contour, then tell two and four apart."
+            answer={null}
+            expected="Four tones: mā (1, high flat), má (2, rising), mǎ (3, low then rise), mà (4, sharp fall)."
+            label="Flag this drill"
+          />
         </header>
 
         <section aria-labelledby="lesson-heading" className="mt-8">

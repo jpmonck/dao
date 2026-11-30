@@ -7,6 +7,7 @@
  * characters clearly before attempting a clause.
  */
 import type { HskBand } from "@/content/schema";
+import { resolveDialogueTurnAudio } from "@/lib/audio/dialogue-audio";
 import { getDialoguePacks } from "@/lib/content/dialogues";
 import type { SpeakingPrompt } from "./speaking";
 
@@ -33,7 +34,7 @@ function promptsByBand(): Map<HskBand, SpeakingPrompt[]> {
     const seen = new Set(list.map((prompt) => prompt.hanzi));
 
     for (const dialogue of pack.dialogues) {
-      for (const turn of dialogue.turns ?? []) {
+      for (const [turnIndex, turn] of (dialogue.turns ?? []).entries()) {
         const hanzi = (turn.hanzi ?? '').trim();
         const en = (turn.en ?? '').trim();
         if (!hanzi || !en) continue;
@@ -50,6 +51,8 @@ function promptsByBand(): Map<HskBand, SpeakingPrompt[]> {
           pinyin: (turn.pinyin ?? '').trim(),
           en,
           length,
+          turnIndex,
+          audio: resolveDialogueTurnAudio(dialogue.unitId, turnIndex),
         });
       }
     }

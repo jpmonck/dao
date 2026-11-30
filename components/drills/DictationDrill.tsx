@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 
+import { FeedbackFlag } from '@/components/feedback/FeedbackFlag';
 import { recordPracticeAttempt } from '@/lib/drills/local-log';
 import type { DictationItem } from '@/lib/drills/dictation';
 import {
@@ -213,6 +214,17 @@ export function DictationDrill({
           <p className="mt-1 text-xs text-muted-foreground">
             Punctuation is not scored. Enter checks; Shift+Enter makes a new line.
           </p>
+          <FeedbackFlag
+            className="mt-1"
+            surface="drill"
+            surfaceDetail={`dictation · line ${index + 1}`}
+            unitId={current!.unitId}
+            exerciseId={current!.id}
+            prompt={`${current!.hanzi}\n${current!.en}`}
+            answer={draft}
+            expected={current!.hanzi}
+            label="Flag this line"
+          />
         </div>
 
         {phase === 'listen' ? (

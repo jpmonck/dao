@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { FeedbackFlag } from "@/components/feedback/FeedbackFlag";
 import { MainNav } from "@/components/layout/main-nav";
 import { LessonContent } from "@/components/lesson-content";
 import { supabaseConfigured } from "@/lib/supabase/configured";
@@ -88,6 +89,16 @@ export default async function LessonPage({
             {lesson.title}
           </h1>
           <p className="text-text-muted">{lesson.description}</p>
+          <FeedbackFlag
+            className="mt-2"
+            surface="lesson"
+            surfaceDetail="legacy lesson"
+            lessonId={lesson.id}
+            prompt={`${lesson.title}\n${lesson.description}`}
+            answer=""
+            expected={null}
+            label="Flag this lesson"
+          />
           {progress && (
             <div className="mt-4 text-sm text-text-muted">
               Attempts: {progress.attempts} | Last attempt:{" "}
