@@ -7,14 +7,15 @@
  * coverage against a stated vocabulary list, so "is this readable for me" has
  * an answer instead of a star rating.
  *
- * The corpus is small (175 dialogues, about 16,600 characters) because it was
- * authored as comprehensible input, one dialogue per unit. It is the part of the
- * library that can be levelled exactly. Native material has to be indexed, and
- * that is a different job.
+ * The corpus is 175 unit dialogues (about 16,600 characters) plus the
+ * deliberate graded library, which was authored against a band rather than a
+ * unit. It is the part of the library that can be levelled exactly. Native
+ * material has to be indexed, and that is a different job.
  */
 import { getDialoguePacks } from "@/lib/content/dialogues";
 import { getCharacterRow, getWords } from "@/lib/content/load";
 import type { Word } from "@/content/schema";
+import { libraryItems } from "./library";
 import {
   USABLE_COVERAGE,
   measureCoverage,
@@ -75,8 +76,33 @@ function corpus(): Corpus {
         targetWords: dialogue.targetWords ?? [],
         names: dialogue.names ?? [],
         notes: dialogue.notes ?? null,
+        format: "dialogue",
+        genre: "dialogue",
       });
     }
+  }
+  // The deliberate graded corpus. Each paragraph is one turn so the reader, the
+  // tokeniser and the coverage figure are the same code path as a dialogue;
+  // `format: "prose"` is what stops the reader printing a speaker.
+  for (const item of libraryItems()) {
+    texts.push({
+      id: item.id,
+      band: item.band,
+      title: item.title,
+      setting: item.setting,
+      turns: item.paragraphs.map((paragraph) => ({
+        speaker: "A",
+        hanzi: paragraph,
+        pinyin: "",
+        en: "",
+      })),
+      targetWords: [],
+      names: item.names,
+      notes: item.notes,
+      format: "prose",
+      translation: item.en,
+      genre: item.genre,
+    });
   }
   cache = {
     texts,
@@ -91,10 +117,21 @@ export function knownVocabulary(band: number): KnownVocabulary {
   return vocabularyThroughBand(corpus().words, band);
 }
 
-export function corpusSize(): { texts: number; characters: number; words: number } {
+export function corpusSize(): {
+  texts: number;
+  /** Authored unit dialogues. */
+  dialogues: number;
+  /** Standalone graded pieces (the library). */
+  graded: number;
+  characters: number;
+  words: number;
+} {
   const { texts, words } = corpus();
+  const graded = texts.filter((text) => text.format === "prose").length;
   return {
     texts: texts.length,
+    dialogues: texts.length - graded,
+    graded,
     characters: texts.reduce(
       (sum, text) => sum + text.turns.reduce((count, turn) => count + [...turn.hanzi].length, 0),
       0,
@@ -245,10 +282,10 @@ export function readText(id: string, band: number): ReadingView | null {
 /**
  * The whole library measured at every band, for the browser.
  *
- * 175 texts times 7 bands is 1,225 numbers: small enough to ship to the client
- * so choosing a band is instant, and cheap enough to compute once per process.
- * The alternative — measuring in the browser — would mean shipping the 10,896
- * word lexicon with the page.
+ * Every text times 7 bands is a few thousand numbers: small enough to ship to the
+ * client so choosing a band is instant, and cheap enough to compute once per
+ * process. The alternative — measuring in the browser — would mean shipping the
+ * 10,896 word lexicon with the page.
  */
 export function readingTable(): ReadingEntry[] {
   const { texts, lexicon } = corpus();
@@ -262,6 +299,8 @@ export function readingTable(): ReadingEntry[] {
       setting: text.setting,
       length: [...body].filter((character) => character.trim().length > 0).length,
       targetWords: text.targetWords,
+      format: text.format ?? "dialogue",
+      genre: text.genre ?? null,
       ratios: READING_BANDS.map(
         (band) => measureCoverage(tokens, knownVocabulary(band)).ratio,
       ),

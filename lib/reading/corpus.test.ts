@@ -14,16 +14,21 @@ import { READING_BANDS } from "@/lib/reading/shared";
  */
 
 describe("reading corpus", () => {
-  it("has the dialogues the loader counts", () => {
+  it("has at least the dialogues and graded pieces we shipped", () => {
     const size = corpusSize();
-    assert.equal(size.texts, 175);
-    assert.ok(size.characters > 15_000, `expected a real corpus, got ${size.characters}`);
+    // A ratchet: the corpus may grow, never shrink. Dialogues are one per unit;
+    // the graded library is the authored-against-a-band half.
+    assert.ok(size.dialogues >= 175, `expected 175+ dialogues, got ${size.dialogues}`);
+    assert.ok(size.graded >= 50, `expected 50+ graded pieces, got ${size.graded}`);
+    assert.equal(size.texts, size.dialogues + size.graded);
+    assert.ok(size.texts >= 225);
+    assert.ok(size.characters > 18_000, `expected a real corpus, got ${size.characters}`);
     assert.ok(size.words > 10_000);
   });
 
   it("measures every text at every band", () => {
     const table = readingTable();
-    assert.equal(table.length, 175);
+    assert.equal(table.length, corpusSize().texts);
     for (const entry of table) {
       assert.equal(entry.ratios.length, READING_BANDS.length);
       for (const ratio of entry.ratios) {
@@ -47,7 +52,7 @@ describe("reading corpus", () => {
   it("queues only what clears the threshold, and puts everything else in study", () => {
     for (const band of READING_BANDS) {
       const { queue, study } = rankReading(band);
-      assert.equal(queue.length + study.length, 175);
+      assert.equal(queue.length + study.length, corpusSize().texts);
       for (const text of queue) {
         assert.ok(text.coverage.ratio >= USABLE_COVERAGE, `${text.id} at band ${band} should not be queued`);
       }

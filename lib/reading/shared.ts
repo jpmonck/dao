@@ -22,8 +22,16 @@ export interface ProperNoun {
   en: string;
 }
 
+/**
+ * How a text is laid out. A dialogue shows speakers; a prose passage does not.
+ *
+ * Both are words with coverage, so both belong in the same queue. The
+ * distinction is presentation, not measurement.
+ */
+export type ReadingFormat = 'dialogue' | 'prose';
+
 export interface ReadingText {
-  /** The unit this dialogue was authored for; unique across the corpus. */
+  /** The unit or library item this text was authored for; unique across the corpus. */
   id: string;
   band: number;
   title: string;
@@ -33,6 +41,12 @@ export interface ReadingText {
   /** People and places in the text, which are not vocabulary to learn. */
   names: ProperNoun[];
   notes: string | null;
+  /** Defaults to a dialogue, which is what the course corpus is. */
+  format?: ReadingFormat;
+  /** A whole-item translation, when the translation is not per turn. */
+  translation?: string | null;
+  /** The kind of text, for the queue's label (`story`, `news`, `notice`…). */
+  genre?: string | null;
 }
 
 export interface ReadingEntry {
@@ -44,6 +58,8 @@ export interface ReadingEntry {
   targetWords: string[];
   /** Coverage ratio (0–1) for each band in `READING_BANDS`, in that order. */
   ratios: number[];
+  format: ReadingFormat;
+  genre: string | null;
 }
 
 export interface RankedText extends ReadingText {
