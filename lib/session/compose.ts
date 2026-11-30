@@ -158,15 +158,19 @@ function composeCore(input: ComposeSessionInput): ComposedSession {
 
   // 1. Retrieval. Required when it exists: this is the only work that is
   //    actually lost by skipping.
+  //
+  // The spine sizes the block from the real backlog (11 seconds a card), so a
+  // single unit's worth of newly seeded cards can round to one or two minutes.
+  // Dropping retrieval because the backlog is small would recreate the exact
+  // defect this session exists to fix, so the stage gets the smallest honest
+  // block instead: three minutes, never more than what is left.
   const review = input.spine.blocks.find((block) => block.kind === "review");
-  if (review?.href) {
-    const minutes = Math.min(review.minutes, remaining);
-    if (minutes >= MIN_STAGE_MINUTES) {
-      stages.push({
-        ...stage("review", "review", review.title, review.reason, minutes, review.href, true),
-      });
-      remaining -= minutes;
-    }
+  if (review?.href && remaining >= MIN_STAGE_MINUTES) {
+    const minutes = Math.min(remaining, Math.max(MIN_STAGE_MINUTES, review.minutes));
+    stages.push({
+      ...stage("review", "review", review.title, review.reason, minutes, review.href, true),
+    });
+    remaining -= minutes;
   }
 
   // 2. New input, capped so the rest of the day survives.

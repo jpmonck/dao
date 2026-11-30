@@ -7,6 +7,7 @@
  * show the word, and a deleted or blocked API must not strand the queue.
  */
 
+import { isUnitComplete } from "@/lib/hsk/local-progress";
 import {
   createEmptyCard,
   schedule,
@@ -17,6 +18,18 @@ import {
 
 export const LOCAL_REVIEW_KEY = "dao.review.v1";
 const MAX_CARDS = 2000;
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+/**
+ * New cards released on one day.
+ *
+ * This matches the two limits the rest of the app already uses: `composePlan`
+ * introduces at most eight new cards a day by default, and the signed-in queue
+ * caps fresh cards at 20% of its 40-card limit — also eight. Seeding a whole
+ * unit at once without this would hand FSRS a 60-card wall; the cap spreads the
+ * same cards over the following days instead of dropping them.
+ */
+export const NEW_CARDS_PER_DAY = 8;
 
 export interface ReviewWordSeed {
   id: string;
@@ -213,6 +226,76 @@ export function seedLocalReviewCards(
       card: createEmptyCard(now),
     }));
   return [...existing, ...additions].slice(-MAX_CARDS);
+}
+
+export interface UnitReviewSeedResult {
+  /** Words whose cards this call added (already-carded words are excluded). */
+  added: ReviewWordSeed[];
+  /** The whole collection after the write, even when nothing changed. */
+  cards: LocalReviewCard[];
+}
+
+/**
+ * Seed a completed unit's words into this browser's review collection.
+ *
+ * Only a completed unit seeds anything: review belongs to material the learner
+ * has actually finished. The unit's words are all added as new cards so none is
+ * silently forgotten, but at most `NEW_CARDS_PER_DAY` are released per day —
+ * the rest get a due date on the next day with room. Repeating the call is a
+ * no-op because cards are keyed by word id, and blocked storage fails closed.
+ *
+ * `words` is supplied by the caller (the unit page has it from the content
+ * loader) so this module stays free of `node:fs` and can run in the browser.
+ */
+export function seedUnitIntoReview(
+  unitId: string,
+  words: ReadonlyArray<ReviewWordSeed>,
+  storage?: Storage,
+  now: Date = new Date(),
+): UnitReviewSeedResult {
+  const store = storageOf(storage);
+  if (!store || unitId.length === 0) return { added: [], cards: [] };
+  if (!isUnitComplete(unitId, store)) return { added: [], cards: readLocalReviewCards(store) };
+
+  const existing = readLocalReviewCards(store);
+  const known = new Set(existing.map((card) => card.wordId));
+  const missing = words.filter((word) => word.id.length > 0 && !known.has(word.id));
+  if (missing.length === 0) return { added: [], cards: existing };
+
+  const seeded = seedLocalReviewCards(missing, existing, now);
+  const additions = seeded.filter((card) => !known.has(card.wordId));
+  if (additions.length === 0) return { added: [], cards: existing };
+
+  // Count the new cards already waiting on each future day, so the daily batch
+  // is shared across units rather than doubled when two are completed at once.
+  const perDay = new Map<number, number>();
+  for (const card of existing) {
+    if (card.card.state !== "new") continue;
+    const offset = Math.max(
+      0,
+      Math.floor((card.card.due.getTime() - now.getTime()) / DAY_MS),
+    );
+    perDay.set(offset, (perDay.get(offset) ?? 0) + 1);
+  }
+
+  const dueByWord = new Map<string, Date>();
+  let offset = 0;
+  for (const card of additions) {
+    while ((perDay.get(offset) ?? 0) >= NEW_CARDS_PER_DAY) offset += 1;
+    perDay.set(offset, (perDay.get(offset) ?? 0) + 1);
+    dueByWord.set(card.wordId, new Date(now.getTime() + offset * DAY_MS));
+  }
+
+  const cards = seeded.map((card) => {
+    const due = dueByWord.get(card.wordId);
+    return due ? { ...card, card: { ...card.card, due } } : card;
+  });
+  writeLocalReviewCards(cards, store);
+
+  const addedIds = new Set(
+    cards.filter((card) => !known.has(card.wordId)).map((card) => card.wordId),
+  );
+  return { added: missing.filter((word) => addedIds.has(word.id)), cards };
 }
 
 /** Grade one card, creating it first if it was never seeded. */

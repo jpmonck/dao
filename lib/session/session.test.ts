@@ -2,9 +2,17 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import type { HskBand } from "@/content/schema";
+import { getUnit, getWordsForUnit } from "@/lib/content/load";
 import type { PracticeAttempt } from "@/lib/drills/local-log";
+import { markUnitComplete, onUnitCompleted } from "@/lib/hsk/local-progress";
 import type { AtlasPlan } from "@/lib/planner/atlas-plan";
 import { composePlan } from "@/lib/planner/compose";
+import {
+  dueLocalReviewCards,
+  NEW_CARDS_PER_DAY,
+  readLocalReviewCards,
+  seedUnitIntoReview,
+} from "@/lib/review/local";
 import { SPEAKING_CONVERSATION_POINT } from "@/lib/speaking/constants";
 import { SPEAKING_REPAIR_KEY } from "@/lib/speaking/repair";
 import {
@@ -896,3 +904,81 @@ describe("the repair reader", () => {
     assert.equal(bandOfUnit("hello"), null);
   });
 });
+
+// ---------------------------------------------------------------------------
+// The defect this closes: lessons never became review cards
+// ---------------------------------------------------------------------------
+
+describe("lesson completion seeds review", () => {
+  const NOW = new Date("2026-03-02T09:00:00");
+  const TOMORROW = new Date("2026-03-03T09:00:00");
+
+  it("a learner who completed one unit gets a review stage in the composed day", () => {
+    const storage = memoryStorage();
+    const unit = getUnit("hsk1-u001");
+    assert.ok(unit, "the test depends on real unit content");
+    const words = getWordsForUnit(unit.id).map((word) => ({
+      id: word.id,
+      hanzi: word.hanzi,
+      pinyin: word.pinyin,
+      gloss: word.meanings[0] ?? "",
+      band: word.band,
+      unitId: word.unitId,
+    }));
+
+    // Complete the unit the way the page does: mark progress, let the handoff
+    // seed the unit's words, and then look at tomorrow with nothing else done.
+    const unsubscribe = onUnitCompleted((unitId) => {
+      if (unitId === unit.id) seedUnitIntoReview(unitId, words, storage, NOW);
+    });
+    try {
+      markUnitComplete(unit.id, storage);
+    } finally {
+      unsubscribe();
+    }
+
+    const due = dueLocalReviewCards(readLocalReviewCards(storage), TOMORROW).length;
+    assert.ok(due > 0, "completion must create cards that become due");
+
+    const spine = composePlan({
+      now: TOMORROW,
+      band: BAND,
+      nextUnit: { id: "hsk1-u002", title: "Unit two", targetMinutes: 10, band: BAND },
+      dueCount: due,
+      minutesAvailable: 25,
+      completedUnitCount: 1,
+    });
+    const composed = composeSession({
+      spine,
+      atlas: atlasFor(),
+      minutesAvailable: 25,
+      repair: null,
+    });
+
+    assert.ok(
+      composed.stages.some((stage) => stage.kind === "review"),
+      "the day must open on the cards lesson completion created",
+    );
+    assert.ok(totalMinutes(composed) <= 25);
+  });
+
+  it("keeps the review stage for a single day's batch, not only a large backlog", () => {
+    const spine = composePlan({
+      now: NOW,
+      band: BAND,
+      nextUnit: { id: "hsk1-u002", title: "Unit two", targetMinutes: 10, band: BAND },
+      dueCount: NEW_CARDS_PER_DAY,
+      minutesAvailable: 25,
+      completedUnitCount: 1,
+    });
+    const composed = composeSession({
+      spine,
+      atlas: atlasFor(),
+      minutesAvailable: 25,
+      repair: null,
+    });
+    assert.equal(composed.stages[0]?.kind, "review");
+    assert.ok(totalMinutes(composed) <= 25);
+  });
+});
+

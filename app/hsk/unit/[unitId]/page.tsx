@@ -5,6 +5,7 @@ import { LessonSessionPlayer } from "@/components/audio/LessonSessionPlayer";
 import { DialogueReader } from "@/components/hsk/DialogueReader";
 import { UnitCompleteButton } from "@/components/hsk/UnitCompleteButton";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
+import { UnitReviewSeed } from "@/components/study/unit-review-seed";
 import { UnitWordList } from "@/components/study/unit-word-list";
 import {
   BAND_LABELS,
@@ -107,6 +108,22 @@ export default async function HskUnitPage({
 
   return (
     <main className={`min-h-screen bg-background text-text ${displaySerif.variable}`}>
+      {/*
+        Completion turns these words into review cards in this browser. The
+        component renders nothing; it is here because this page is where both
+        completion paths live, so the handoff needs no extra call in the UI.
+      */}
+      <UnitReviewSeed
+        unitId={unit.id}
+        words={words.map((word) => ({
+          id: word.id,
+          hanzi: word.hanzi,
+          pinyin: word.pinyin,
+          gloss: word.meanings[0] ?? "",
+          band: word.band,
+          unitId: word.unitId,
+        }))}
+      />
       {/* ---------------------------------------------------------- place */}
       <header className="sticky top-0 z-30 border-b border-border bg-background">
         <div className="flex h-10 items-center gap-3 px-4 sm:px-6">

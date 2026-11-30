@@ -10,6 +10,34 @@ export const COMPLETED_UNITS_KEY = "dao.units.v1";
 const MAX_UNITS = 500;
 const UNIT_ID = /^hsk[1-7]-u\d{3}$/;
 
+/**
+ * Completion is a fact about progress; turning it into review cards is the
+ * review module's job. This registry is the one handoff between the two, so an
+ * observer (the unit page, which holds that unit's words) can seed review
+ * without every completion UI having to know about FSRS.
+ */
+export type UnitCompletedListener = (unitId: string) => void;
+
+const completedListeners = new Set<UnitCompletedListener>();
+
+/** Subscribe to successful completions. Returns an unsubscribe function. */
+export function onUnitCompleted(listener: UnitCompletedListener): () => void {
+  completedListeners.add(listener);
+  return () => {
+    completedListeners.delete(listener);
+  };
+}
+
+function announceCompletion(unitId: string): void {
+  for (const listener of [...completedListeners]) {
+    try {
+      listener(unitId);
+    } catch {
+      // Seeding review must never undo a completion that was already saved.
+    }
+  }
+}
+
 function storageOf(explicit?: Storage): Storage | null {
   if (explicit) return explicit;
   if (typeof window === "undefined") return null;
@@ -55,6 +83,7 @@ export function markUnitComplete(unitId: string, storage?: Storage): string[] {
     // Blocked storage means the completion did not happen; report the truth.
     return units;
   }
+  announceCompletion(unitId);
   return next;
 }
 
