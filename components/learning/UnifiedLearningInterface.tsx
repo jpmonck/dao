@@ -5,6 +5,11 @@ import { RadicalCard } from './RadicalCard';
 import { GameProgress } from './GameProgress';
 import { RadicalDetailView } from '@/components/radicals/RadicalDetailView';
 import { createClient } from '@/lib/supabase/client';
+import {
+  levelForXp,
+  readLocalRadicals,
+  RADICALS_CHANGED_EVENT,
+} from '@/lib/practice/local-progress';
 
 interface Radical {
   id: string;
@@ -46,8 +51,37 @@ export function UnifiedLearningInterface() {
     };
 
     window.addEventListener('radical-selected', handleRadicalSelect as EventListener);
+
+    // Local-first: an answer is written to this browser before any account
+    // call, so the sidebar follows it even signed out.
+    const onLocalChange = () => {
+      const local = readLocalRadicals();
+      const progressMap: Record<string, UserProgress> = {};
+      for (const [id, progress] of Object.entries(local.radicals)) {
+        progressMap[id] = {
+          radical_id: id,
+          mastery_level: progress.mastery,
+          unlocked: progress.mastery > 0,
+        };
+      }
+      setUserProgress(progressMap);
+      const level = levelForXp(local.xp);
+      setGameState({
+        currentLevel: level,
+        totalXP: local.xp,
+        dailyStreak: 0,
+        xpProgress: {
+          current: local.xp % 100,
+          required: 100,
+          percentage: ((local.xp % 100) / 100) * 100,
+        },
+      });
+    };
+    window.addEventListener(RADICALS_CHANGED_EVENT, onLocalChange);
+
     return () => {
       window.removeEventListener('radical-selected', handleRadicalSelect as EventListener);
+      window.removeEventListener(RADICALS_CHANGED_EVENT, onLocalChange);
     };
   }, []);
 
@@ -66,7 +100,21 @@ export function UnifiedLearningInterface() {
         setRadicals(radicalsData);
       }
 
-      // Load user progress
+      // Load this browser's progress first: it exists for every learner.
+      const local = readLocalRadicals();
+      const progressMap: Record<string, UserProgress> = {};
+      for (const [id, progress] of Object.entries(local.radicals)) {
+        progressMap[id] = {
+          radical_id: id,
+          mastery_level: progress.mastery,
+          unlocked: progress.mastery > 0,
+        };
+      }
+      let level = levelForXp(local.xp);
+      let totalXP = local.xp;
+      let streak = 0;
+
+      // The account copy is merged over it when available.
       const { data: { user } } = await supabase.auth.getUser();
       if (user) {
         const { data: progressData, error: progressError } = await supabase
@@ -84,47 +132,36 @@ export function UnifiedLearningInterface() {
           .eq('user_id', user.id)
           .maybeSingle(); // Use maybeSingle() instead of single() to handle missing rows gracefully
 
-        if (progressData) {
-          const progressMap: Record<string, UserProgress> = {};
-          progressData.forEach(p => {
-            progressMap[p.radical_id] = {
-              radical_id: p.radical_id,
-              mastery_level: p.mastery_level,
-              unlocked: p.mastery_level > 0,
-            };
-          });
-          setUserProgress(progressMap);
-        }
+        progressData?.forEach(p => {
+          progressMap[p.radical_id] = {
+            radical_id: p.radical_id,
+            mastery_level: p.mastery_level,
+            unlocked: p.mastery_level > 0,
+          };
+        });
 
         if (gameError) {
           console.error('Error loading game progress:', gameError);
         }
 
         if (gameData) {
-          setGameState({
-            currentLevel: gameData.current_level || 1,
-            totalXP: gameData.total_xp || 0,
-            dailyStreak: gameData.daily_streak || 0,
-            xpProgress: {
-              current: (gameData.total_xp || 0) % 100,
-              required: 100,
-              percentage: ((gameData.total_xp || 0) % 100) / 100 * 100,
-            },
-          });
-        } else {
-          // Initialize default game state if no data exists
-          setGameState({
-            currentLevel: 1,
-            totalXP: 0,
-            dailyStreak: 0,
-            xpProgress: {
-              current: 0,
-              required: 100,
-              percentage: 0,
-            },
-          });
+          level = Math.max(level, gameData.current_level || 1);
+          totalXP = Math.max(totalXP, gameData.total_xp || 0);
+          streak = gameData.daily_streak || 0;
         }
       }
+
+      setUserProgress(progressMap);
+      setGameState({
+        currentLevel: level,
+        totalXP,
+        dailyStreak: streak,
+        xpProgress: {
+          current: totalXP % 100,
+          required: 100,
+          percentage: ((totalXP % 100) / 100) * 100,
+        },
+      });
     } catch (error) {
       console.error('Error loading data:', error);
     } finally {

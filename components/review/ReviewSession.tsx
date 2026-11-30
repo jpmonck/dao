@@ -1,11 +1,15 @@
 "use client";
 
-import { useCallback, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { RatingBar } from "@/components/review/RatingBar";
 import { ReviewCard } from "@/components/review/ReviewCard";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import {
+  mergeDeviceReviewQueue,
+  mirrorReviewAnswer,
+} from "@/lib/review/device";
 import { reviewItemToCard, type ReviewItem } from "@/lib/review/session";
 import type { Rating } from "@/lib/spaced-repetition";
 
@@ -40,18 +44,32 @@ function formatDuration(ms: number): string {
  * finished without losing the schedule.
  */
 export function ReviewSession({ initialQueue }: ReviewSessionProps) {
-  const total = initialQueue.length;
+  const [queue, setQueue] = useState<ReviewItem[]>(initialQueue);
+  const total = queue.length;
   const [index, setIndex] = useState(0);
   const [revealed, setRevealed] = useState(false);
   const [answers, setAnswers] = useState<AnswerRecord[]>([]);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
   const [finishedAt, setFinishedAt] = useState<number | null>(null);
   const startedAt = useRef(Date.now());
   const submitLock = useRef(false);
 
-  const item = index < total ? initialQueue[index] : null;
+  const item = index < total ? queue[index] : null;
   const card = useMemo(() => (item ? reviewItemToCard(item) : null), [item]);
+
+  /**
+   * Put this browser's copies into the account queue.
+   *
+   * The server queue is read during the server render, so the browser deck can
+   * only be merged after mount. It is additive: cards the server does not know
+   * about are appended when they are due, and a local answer that reached the
+   * server earlier is used only when it was reviewed more recently.
+   */
+  useEffect(() => {
+    setQueue(mergeDeviceReviewQueue(initialQueue));
+  }, [initialQueue]);
 
   const handleReveal = useCallback(() => {
     setRevealed(true);
@@ -66,8 +84,21 @@ export function ReviewSession({ initialQueue }: ReviewSessionProps) {
       const answeredAt = Date.now();
       const key = `${item.id}:${answeredAt}`;
 
+      // Local first. This is the record that survives a reload and a refused
+      // request; the API call is the cross-device copy. Only a failed local
+      // write may send the card back, because only then is the answer lost.
+      const device = mirrorReviewAnswer(item, rating, new Date(answeredAt));
+
+      if (!device.saved) {
+        setError(
+          "That answer was not saved, so the card moved back here. Rate it again to keep the schedule accurate.",
+        );
+        return;
+      }
+
       setPending(true);
       setError(null);
+      setNotice(null);
       setAnswers((previous) => [...previous, { key, rating, at: answeredAt }]);
       setIndex(index + 1);
       setRevealed(false);
@@ -88,14 +119,11 @@ export function ReviewSession({ initialQueue }: ReviewSessionProps) {
           throw new Error("The server did not accept this answer.");
         }
       } catch {
-        setAnswers((previous) =>
-          previous.filter((answer) => answer.key !== key),
-        );
-        setIndex(snapshotIndex);
-        setRevealed(true);
-        setFinishedAt(null);
-        setError(
-          "That answer was not saved, so the card moved back here. Rate it again to keep the schedule accurate.",
+        // The card stays answered: it is in this browser's queue with the new
+        // due date. Say exactly what did and did not happen, and never move the
+        // learner back to re-rate work that is already saved here.
+        setNotice(
+          "Saved in this browser with its new due date. The account copy did not go through, so this card has not reached your other devices yet.",
         );
       } finally {
         submitLock.current = false;
@@ -252,6 +280,15 @@ export function ReviewSession({ initialQueue }: ReviewSessionProps) {
           className="rounded-chip border border-destructive/40 bg-destructive/5 px-3 py-2 text-sm text-destructive"
         >
           {error}
+        </div>
+      ) : null}
+
+      {notice ? (
+        <div
+          role="status"
+          className="rounded-chip border border-border bg-secondary px-3 py-2 text-sm text-muted-foreground"
+        >
+          {notice}
         </div>
       ) : null}
 

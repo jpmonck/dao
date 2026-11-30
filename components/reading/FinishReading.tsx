@@ -28,6 +28,7 @@ export function FinishReading({
   characters: number;
 }) {
   const [done, setDone] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     setDone(Boolean(recordedReadingCompletion(itemId)));
@@ -35,13 +36,26 @@ export function FinishReading({
 
   function finish() {
     recordReadingCompletion({ itemId, title, band, coverage, characters });
-    setDone(true);
+    // Read the record back rather than assuming the write landed: a blocked
+    // quota returns the in-memory list, so only storage can answer this.
+    const saved = Boolean(recordedReadingCompletion(itemId));
+    setDone(saved);
+    setFailed(!saved);
   }
 
   if (done) {
     return (
       <p className="text-sm text-muted-foreground" role="status">
         Recorded. This item is in your reading history, on this device.
+      </p>
+    );
+  }
+
+  if (failed) {
+    return (
+      <p className="text-sm text-destructive" role="alert">
+        This browser refused to store the reading, so nothing was added to your
+        history. The text is still open; try again in a moment.
       </p>
     );
   }

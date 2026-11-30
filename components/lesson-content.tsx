@@ -18,6 +18,10 @@ import {
   describeFailure,
 } from "@/lib/net/transport";
 
+/** Shown after a browser-only save so the learner knows exactly where it lives. */
+const SAVED_IN_BROWSER =
+  "Saved in this browser. It survives a reload here; sign in to carry it across devices.";
+
 interface Phrase {
   chinese: string;
   pinyin: string;
@@ -36,6 +40,7 @@ interface LessonContentProps {
 export function LessonContent({ lessonId, phrases, isCompleted, signedIn = true }: LessonContentProps) {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
   const [completed, setCompleted] = useState(isCompleted);
   const [synced, setSynced] = useState(isCompleted);
   const router = useRouter();
@@ -50,12 +55,24 @@ export function LessonContent({ lessonId, phrases, isCompleted, signedIn = true 
   const handleCompleteLesson = async () => {
     setIsLoading(true);
     setError(null);
+    setNotice(null);
 
     // Local first. This is the record that belongs to the learner's device;
     // the Supabase row is only the copy that follows them to another one. A
     // failed sync therefore must not block the lesson or read as lost work.
     const local = markLessonComplete(lessonId);
     if (local.saved) setCompleted(true);
+
+    // An anonymous learner has no account copy to write, and that is a normal
+    // state, not a failure: the local record is the whole record. Saying
+    // "sign in to save" here would be false after the fix that made this
+    // module exist, so the button must do the local write and stop.
+    if (!signedIn) {
+      setError(local.saved ? null : LESSON_NOT_SAVED);
+      setIsLoading(false);
+      if (local.saved) setNotice(SAVED_IN_BROWSER);
+      return;
+    }
 
     const firstOnAccount = !isCompleted;
 
@@ -119,10 +136,18 @@ export function LessonContent({ lessonId, phrases, isCompleted, signedIn = true 
   const handlePracticeAgain = async () => {
     setIsLoading(true);
     setError(null);
+    setNotice(null);
 
     // An attempt is progress too, so it is recorded here before the account
     // write is attempted.
     const local = markLessonAttempt(lessonId);
+
+    if (!signedIn) {
+      setError(local.saved ? null : LESSON_ATTEMPT_NOT_SAVED);
+      setIsLoading(false);
+      if (local.saved) setNotice(SAVED_IN_BROWSER);
+      return;
+    }
 
     try {
       const supabase = createClient();
@@ -207,48 +232,58 @@ export function LessonContent({ lessonId, phrases, isCompleted, signedIn = true 
         </div>
       )}
 
-      {/* Actions */}
-      <div className="flex gap-4">
-        {signedIn ? (
-          <>
-            <Button
-              variant="outline"
-              className="flex-1"
-              onClick={handlePracticeAgain}
-              disabled={isLoading}
-            >
-              {isLoading ? "Updating..." : "Practice Again"}
-            </Button>
-            <Button
-              className="flex-1"
-              onClick={handleCompleteLesson}
-              disabled={isLoading || synced}
-            >
-              {synced
-                ? "Completed"
-                : isLoading
-                  ? completed
-                    ? "Saving..."
-                    : "Completing..."
-                  : completed
-                    ? "Save to account"
-                    : "Complete Lesson"}
-            </Button>
-          </>
-        ) : (
-          <div className="w-full rounded-chip border border-border bg-surface p-4 text-sm text-text-muted">
-            Reading is open to everyone. Saving attempts needs an account so the
-            record can follow you.{" "}
-            <Link
-              href="/auth/login"
-              className="font-medium text-brand underline underline-offset-4"
-            >
-              Sign in to save progress
-            </Link>
-            .
-          </div>
-        )}
+      {notice && (
+        <div
+          role="status"
+          className="mb-4 rounded-chip border border-border bg-surface p-4 text-sm text-text-muted"
+        >
+          {notice}
+        </div>
+      )}
+
+      {/* Actions — identical for signed-out and signed-in learners. The only
+          difference is whether an account copy is attempted after the local
+          write, so an anonymous learner is not handed a dead button. */}
+      <div className="flex flex-wrap gap-4">
+        <Button
+          variant="outline"
+          className="flex-1"
+          onClick={handlePracticeAgain}
+          disabled={isLoading}
+        >
+          {isLoading ? "Updating..." : "Practice Again"}
+        </Button>
+        <Button
+          className="flex-1"
+          onClick={handleCompleteLesson}
+          disabled={isLoading || synced || (!signedIn && completed)}
+        >
+          {synced
+            ? "Completed"
+            : isLoading
+              ? completed
+                ? "Saving..."
+                : "Completing..."
+              : completed
+                ? signedIn
+                  ? "Save to account"
+                  : "Saved in this browser"
+                : "Complete Lesson"}
+        </Button>
       </div>
+
+      {!signedIn && (
+        <p className="mt-3 text-xs leading-relaxed text-text-muted">
+          Completion and attempts are stored in this browser.{" "}
+          <Link
+            href="/auth/login"
+            className="font-medium text-brand underline underline-offset-4"
+          >
+            Sign in to carry this across devices
+          </Link>
+          .
+        </p>
+      )}
     </>
   );
 }

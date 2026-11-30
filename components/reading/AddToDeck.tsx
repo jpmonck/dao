@@ -24,7 +24,7 @@ import type { GlossaryEntry } from '@/lib/reading/shared';
  */
 export function AddToDeck({ entries }: { entries: GlossaryEntry[] }) {
   const addable = entries.filter((entry) => entry.wordId);
-  const [state, setState] = useState<'idle' | 'added' | 'already'>('idle');
+  const [state, setState] = useState<'idle' | 'added' | 'already' | 'failed'>('idle');
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => setMounted(true), []);
@@ -60,8 +60,8 @@ export function AddToDeck({ entries }: { entries: GlossaryEntry[] }) {
       })),
       existing,
     );
-    writeLocalReviewCards(next);
-    setState('added');
+    // The button may only say "added" when the deck actually holds them.
+    setState(writeLocalReviewCards(next) ? 'added' : 'failed');
   }
 
   return (
@@ -74,8 +74,15 @@ export function AddToDeck({ entries }: { entries: GlossaryEntry[] }) {
           ? `Added to your deck`
           : state === 'already'
             ? 'Already in your deck'
-            : `Add ${addable.length} to my review deck`}
+            : state === 'failed'
+              ? 'Not saved in this browser'
+              : `Add ${addable.length} to my review deck`}
       </button>
+      {state === 'failed' && (
+        <span role="alert" className="text-xs text-danger">
+          This browser refused to store the cards, so nothing was added.
+        </span>
+      )}
       {state === 'added' && (
         <Link href="/review" className="text-xs underline underline-offset-4 hover:text-foreground">
           Review them now

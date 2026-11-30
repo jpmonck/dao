@@ -129,12 +129,13 @@ export function LessonSessionPlayer({ script }: { script: LessonScript }) {
       <AudioLessonPlayer script={script} onEvent={handleEvent} />
       {state === "unavailable" && (
         <p className="text-xs text-text-muted">
-          Progress is not being saved in this environment. The lesson works without it.
+          The lesson&apos;s position and timings are not being saved here. A finished
+          unit is still remembered in this browser.
         </p>
       )}
       {state === "signed-out" && (
         <p className="text-xs text-text-muted">
-          This lesson is free and complete without an account, and your place is
+          This lesson is free and complete without an account. A finished unit is
           remembered in this browser.{" "}
           <Link
             href="/auth/login"

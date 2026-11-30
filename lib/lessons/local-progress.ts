@@ -125,7 +125,10 @@ function writeLocalLessons(lessons: LocalLessonMap, storage?: Storage): boolean 
 function write(lessonId: string, next: LocalLessonProgress, storage?: Storage): LocalLessonWrite {
   const lessons = readLocalLessons(storage);
   lessons[lessonId] = next;
-  return { saved: writeLocalLessons(lessons, storage), lesson: next };
+  const saved = writeLocalLessons(lessons, storage);
+  // Fail closed: a refused write must not hand back a record the caller could
+  // show as saved. Callers gate their "saved" copy on `saved`.
+  return { saved, lesson: saved ? next : null };
 }
 
 /**

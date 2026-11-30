@@ -172,13 +172,22 @@ export function readLocalReviewCards(storage?: Storage): LocalReviewCard[] {
   }
 }
 
-export function writeLocalReviewCards(cards: ReadonlyArray<LocalReviewCard>, storage?: Storage): void {
+/**
+ * Persist the collection. Returns false when the browser refused the write, so
+ * a caller that is about to claim "saved" can tell the truth instead.
+ */
+export function writeLocalReviewCards(
+  cards: ReadonlyArray<LocalReviewCard>,
+  storage?: Storage,
+): boolean {
   const store = storageOf(storage);
-  if (!store) return;
+  if (!store) return false;
   try {
     store.setItem(LOCAL_REVIEW_KEY, JSON.stringify(cards.slice(-MAX_CARDS).map(serialize)));
+    return true;
   } catch {
     // Blocked storage must not break the session.
+    return false;
   }
 }
 

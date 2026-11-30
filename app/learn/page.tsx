@@ -1,7 +1,7 @@
 import { UnifiedLearningInterface } from '@/components/learning/UnifiedLearningInterface';
 import { RadicalNavigation } from '@/components/radicals/RadicalNavigation';
 import { PracticeArena } from '@/components/practice/PracticeArena';
-import { GameProgress } from '@/components/learning/GameProgress';
+import { LocalGameProgress } from '@/components/learning/LocalGameProgress';
 import { AchievementToast } from '@/components/game/AchievementToast';
 import { MainNav } from '@/components/layout/main-nav';
 import { displaySerif } from "@/lib/fonts/display";
@@ -39,14 +39,7 @@ export default function LearnPage() {
 
           {/* Game Progress - Right Sidebar */}
           <div className="xl:col-span-2">
-            <GameProgress
-              progress={{
-                currentLevel: 1,
-                totalXP: 0,
-                dailyStreak: 0,
-                xpProgress: { current: 0, required: 100, percentage: 0 },
-              }}
-            />
+            <LocalGameProgress />
           </div>
         </div>
       </div>

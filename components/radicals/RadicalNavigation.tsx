@@ -5,6 +5,11 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Search, Grid, List } from 'lucide-react';
 import { RadicalCard } from '../learning/RadicalCard';
 import { createClient } from '@/lib/supabase/client';
+import {
+  levelForXp,
+  readLocalRadicals,
+  RADICALS_CHANGED_EVENT,
+} from '@/lib/practice/local-progress';
 
 interface Radical {
   id: string;
@@ -21,6 +26,16 @@ interface UserProgress {
   mastery_level: number;
 }
 
+function localProgressMap(
+  radicals: Record<string, { mastery: number }>,
+): Record<string, UserProgress> {
+  const map: Record<string, UserProgress> = {};
+  for (const [id, progress] of Object.entries(radicals)) {
+    map[id] = { radical_id: id, mastery_level: progress.mastery };
+  }
+  return map;
+}
+
 export function RadicalNavigation() {
   const [radicals, setRadicals] = useState<Radical[]>([]);
   const [userProgress, setUserProgress] = useState<Record<string, UserProgress>>({});
@@ -32,6 +47,16 @@ export function RadicalNavigation() {
 
   useEffect(() => {
     loadData();
+
+    // A practice answer writes locally first; refresh the sidebar from it so a
+    // signed-out learner sees mastery move without a round trip.
+    const onLocalChange = () => {
+      const local = readLocalRadicals();
+      setUserProgress(localProgressMap(local.radicals));
+      setUserLevel(levelForXp(local.xp));
+    };
+    window.addEventListener(RADICALS_CHANGED_EVENT, onLocalChange);
+    return () => window.removeEventListener(RADICALS_CHANGED_EVENT, onLocalChange);
   }, []);
 
   async function loadData() {
@@ -61,7 +86,12 @@ export function RadicalNavigation() {
         setRadicals(radicalsData);
       }
 
-      // Load user progress and level
+      // Load this browser's progress first: it exists for every learner,
+      // signed in or not. The account copy is merged over it when available.
+      const local = readLocalRadicals();
+      const progressMap = localProgressMap(local.radicals);
+      let level = levelForXp(local.xp);
+
       const { data: { user } } = await supabase.auth.getUser();
       if (user) {
         const { data: progressData, error: progressError } = await supabase
@@ -83,24 +113,20 @@ export function RadicalNavigation() {
           console.error('Error loading game progress:', gameError);
         }
 
-        if (progressData) {
-          const progressMap: Record<string, UserProgress> = {};
-          progressData.forEach(p => {
-            progressMap[p.radical_id] = {
-              radical_id: p.radical_id,
-              mastery_level: p.mastery_level,
-            };
-          });
-          setUserProgress(progressMap);
-        }
+        progressData?.forEach(p => {
+          progressMap[p.radical_id] = {
+            radical_id: p.radical_id,
+            mastery_level: p.mastery_level,
+          };
+        });
 
         if (gameData) {
-          setUserLevel(gameData.current_level || 1);
-        } else {
-          // Default to level 1 if no game progress exists
-          setUserLevel(1);
+          level = Math.max(level, gameData.current_level || 1);
         }
       }
+
+      setUserProgress(progressMap);
+      setUserLevel(level);
     } catch (error) {
       console.error('Error loading radicals:', error);
     } finally {

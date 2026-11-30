@@ -116,15 +116,15 @@ export interface FailureCopy {
 export const FAILURE_COPY: Record<FailureSurface, FailureCopy> = {
   "lesson-sync": {
     unreachable:
-      "This lesson is saved in this browser, but the copy for your account didn't go through because the account service couldn't be reached. It won't follow you to another device until a later sync succeeds.",
+      "This lesson is saved in this browser, but the copy for your account didn't go through because the account service couldn't be reached. It won't follow you to another device unless you save it again while signed in.",
     answered:
-      "This lesson is saved in this browser, but the copy for your account didn't go through. It won't follow you to another device until a later sync succeeds.",
+      "This lesson is saved in this browser, but the copy for your account didn't go through. It won't follow you to another device unless you save it again while signed in.",
   },
   "lesson-attempt": {
     unreachable:
-      "This attempt is saved in this browser, but the copy for your account didn't go through because the account service couldn't be reached. It won't follow you to another device until a later sync succeeds.",
+      "This attempt is saved in this browser, but the copy for your account didn't go through because the account service couldn't be reached. It won't follow you to another device unless you save it again while signed in.",
     answered:
-      "This attempt is saved in this browser, but the copy for your account didn't go through. It won't follow you to another device until a later sync succeeds.",
+      "This attempt is saved in this browser, but the copy for your account didn't go through. It won't follow you to another device unless you save it again while signed in.",
   },
   "exam-marking": {
     unreachable:

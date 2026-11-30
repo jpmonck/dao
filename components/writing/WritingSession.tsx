@@ -44,6 +44,7 @@ export function WritingSession({ items }: WritingSessionProps) {
   const [resolved, setResolved] = useState(0);
   const [answered, setAnswered] = useState(false);
   const [restored, setRestored] = useState(false);
+  const [storageFailed, setStorageFailed] = useState(false);
 
   const start = useCallback(
     (current: WritingProgress) => {
@@ -70,14 +71,14 @@ export function WritingSession({ items }: WritingSessionProps) {
       const current = session[index];
       setAnswered(true);
       if (!current) return;
-      setProgress((previous) => {
-        const next = recordWritingAttempt(current.hanzi, correct, previous);
-        saveWritingProgress(next);
-        return next;
-      });
+      const next = recordWritingAttempt(current.hanzi, correct, progress);
+      // A refused write must not be presented as a kept one. The session still
+      // advances in memory, but the header says this browser did not keep it.
+      if (!saveWritingProgress(next)) setStorageFailed(true);
+      setProgress(next);
       setResolved((count) => count + 1);
     },
-    [index, session],
+    [index, progress, session],
   );
 
   const advance = useCallback(() => {
@@ -157,6 +158,13 @@ export function WritingSession({ items }: WritingSessionProps) {
           meaning={current.gloss || undefined}
           onAnswer={handleAnswer}
         />
+      )}
+
+      {storageFailed && (
+        <p role="alert" className="rounded-chip bg-danger/10 px-3 py-2 text-xs text-danger">
+          This browser refused to store the last attempt. It counts for this session only
+          and will not be here after a reload.
+        </p>
       )}
 
       <div className="flex items-center justify-between gap-3">

@@ -7,6 +7,7 @@ import { createClient } from '@/lib/supabase/client';
 import { useLanguage } from '@/lib/i18n/language-context';
 import { TextWithPinyinUnderneath } from '@/components/i18n/TextWithPinyin';
 import { loadPinyinReader } from '@/lib/i18n/pinyin-reader';
+import { readLocalRadicals, RADICALS_CHANGED_EVENT } from '@/lib/practice/local-progress';
 
 interface Radical {
   id: string;
@@ -65,6 +66,12 @@ export function RadicalDetailView({ radical, onStartPractice, userLevel }: Radic
       loadRadicalData();
       loadUserProgress();
     }
+    const onLocalChange = () => {
+      if (!radical) return;
+      setMastery(readLocalRadicals().radicals[radical.id]?.mastery ?? 0);
+    };
+    window.addEventListener(RADICALS_CHANGED_EVENT, onLocalChange);
+    return () => window.removeEventListener(RADICALS_CHANGED_EVENT, onLocalChange);
   }, [radical]);
 
   async function loadRadicalData() {
@@ -98,6 +105,11 @@ export function RadicalDetailView({ radical, onStartPractice, userLevel }: Radic
       return;
     }
     
+    // The browser record exists for every learner. Read it first so a
+    // signed-out practice answer is visible here too.
+    const localMastery = readLocalRadicals().radicals[radical.id]?.mastery ?? 0;
+    setMastery(localMastery);
+
     const supabase = createClient();
     const { data: { user }, error: userError } = await supabase.auth.getUser();
     
@@ -107,7 +119,6 @@ export function RadicalDetailView({ radical, onStartPractice, userLevel }: Radic
     }
     
     if (!user) {
-      console.warn('RadicalDetailView: No user found');
       return;
     }
     
@@ -134,7 +145,7 @@ export function RadicalDetailView({ radical, onStartPractice, userLevel }: Radic
       }
 
       if (progress) {
-        setMastery(progress.mastery_level);
+        setMastery(Math.max(localMastery, progress.mastery_level));
       }
     } catch (error) {
       console.error('Unexpected error loading radical progress:', error);

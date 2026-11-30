@@ -87,8 +87,10 @@ export function PracticeArena() {
     console.log('PracticeArena: selectedRadical changed:', selectedRadical);
     console.log('PracticeArena: userId:', userId);
     
-    // Reset session when radical changes
-    if (selectedRadical && userId) {
+    // Reset session when radical changes. Practice does not require an
+    // account: the browser record is the learner's, and an account only adds
+    // the cross-device copy.
+    if (selectedRadical) {
       console.log('PracticeArena: Starting session for radical:', selectedRadical);
       setSessionStarted(false);
       setSessionStats({
@@ -102,12 +104,12 @@ export function PracticeArena() {
   }, [selectedRadical, userId, currentMode]);
 
   async function startSession() {
-    if (!selectedRadical || !userId) return;
+    if (!selectedRadical) return;
     try {
-      await practiceManager.startSession(selectedRadical.id, userId, currentMode);
+      await practiceManager.startSession(selectedRadical.id, userId ?? '', currentMode);
       setSessionStarted(true);
     } catch (error) {
-      console.error('Error starting session:', error);
+    console.error('Error starting session:', error);
     }
   }
 
@@ -123,10 +125,11 @@ export function PracticeArena() {
       streak: isCorrect ? prev.streak + 1 : 0,
     }));
 
-    // Record answer in database
-    if (selectedRadical && userId) {
+    // Record the answer locally first; the account copy follows when there is
+    // an account and a reachable service.
+    if (selectedRadical) {
       try {
-        await practiceManager.recordAnswer(selectedRadical.id, userId, isCorrect);
+        await practiceManager.recordAnswer(selectedRadical.id, userId ?? '', isCorrect);
       } catch (error) {
         console.error('Error recording answer:', error);
       }
@@ -206,6 +209,11 @@ export function PracticeArena() {
           <div className="text-sm text-brand">准确率</div>
         </motion.div>
       </div>
+
+      <p className="mb-4 text-xs leading-relaxed text-text-muted">
+        Practice counts and XP are saved in this browser. Signing in adds a copy
+        for your other devices; it never unlocks a drill.
+      </p>
 
       {/* Current Practice Component */}
       <div id="practice-arena" className="flex-1 min-h-[400px]">
