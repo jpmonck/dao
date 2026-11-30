@@ -164,6 +164,32 @@ test("a tight budget spends itself on the lesson rather than adding four skills"
   assert.equal(plan.blocks.some((b) => b.kind === "reading" && b.minutes < 3), false);
 });
 
+test("an ordered unit list keeps the first lesson scheduled and carries the rest", () => {
+  const plan = composePlan(
+    base({
+      minutesAvailable: 45,
+      nextUnits: [
+        { id: "hsk1-u001", title: "First words 1", targetMinutes: 10, band: 1 },
+        { id: "hsk1-u002", title: "First words 2", targetMinutes: 10, band: 1 },
+        { id: "hsk1-u003", title: "First words 3", targetMinutes: 10, band: 1 },
+      ],
+    }),
+  );
+  assert.equal(plan.blocks.find((block) => block.kind === "lesson")?.href, "/hsk/unit/hsk1-u001");
+  assert.deepEqual(
+    plan.extraLessons.map((lesson) => lesson.id),
+    ["hsk1-u002", "hsk1-u003"],
+  );
+  // The plan itself is still one lesson; extra units are candidates for slack,
+  // not blocks that could displace reading, dictation or the tutor.
+  assert.equal(plan.blocks.filter((block) => block.kind === "lesson").length, 1);
+});
+
+test("the single-unit shape still returns no extra lessons", () => {
+  const plan = composePlan(base({ minutesAvailable: 45 }));
+  assert.deepEqual(plan.extraLessons, []);
+});
+
 test("every block has a reason and a non-zero duration", () => {
   const plan = composePlan(base({ dueCount: 25, minutesAvailable: 60, weakTones: [3] }));
   for (const block of plan.blocks) {

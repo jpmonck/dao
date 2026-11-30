@@ -39,12 +39,26 @@ export interface PlanBlock {
   required: boolean;
 }
 
+/** A unit the session could teach. Shared by `nextUnit` and `nextUnits`. */
+export interface PlanLesson {
+  id: string;
+  title: string;
+  targetMinutes: number;
+  band: HskBand;
+}
+
 export interface PlanInput {
   now: Date;
   /** HSK band the learner is working through. */
   band: HskBand;
   /** Next unit to teach, if any. */
-  nextUnit: { id: string; title: string; targetMinutes: number; band: HskBand } | null;
+  nextUnit: PlanLesson | null;
+  /**
+   * Further units in syllabus order. The first one is `nextUnit`; the rest are
+   * candidates for genuine slack later in a long session and never displace a
+   * stage that is already planned. Omitted means a one-lesson day.
+   */
+  nextUnits?: ReadonlyArray<PlanLesson>;
   /** Cards due right now. */
   dueCount: number;
   /** New cards the scheduler is willing to introduce today. */
@@ -68,6 +82,12 @@ export interface SessionPlan {
   summary: string;
   /** Honest note when the budget cannot cover the required work. */
   warning: string | null;
+  /**
+   * Units beyond the first, in syllabus order. They are not plan blocks: the
+   * session composer may add them only when the day has real slack left, so
+   * they can never shorten review, reading, dictation or speaking.
+   */
+  extraLessons: PlanLesson[];
 }
 
 const REVIEW_SECONDS_PER_CARD = 11;
@@ -107,12 +127,23 @@ export function composePlan(input: PlanInput): SessionPlan {
 
   const newBudget = clamp(input.newCardBudget ?? 8, 0, 20);
 
+  // `nextUnits` is the ordered list; `nextUnit` remains the single-unit shape
+  // every existing caller uses. The first is the scheduled lesson, the rest are
+  // candidates the session composer may pick up out of slack.
+  const lessons: PlanLesson[] =
+    input.nextUnits && input.nextUnits.length > 0
+      ? [...input.nextUnits]
+      : input.nextUnit
+        ? [input.nextUnit]
+        : [];
+  const nextUnit = lessons[0] ?? null;
+
   // --- 0. First sounds -----------------------------------------------------
   // A learner with no history has nothing due and no weak tone to repair, so
   // without this the first day opens on new words. Tones are the one thing that
   // cannot be fixed later without touching every word learned in the meantime,
   // so day one starts on the four tones and nothing else competes with them.
-  if (input.dueCount === 0 && !input.completedUnitCount && input.nextUnit) {
+  if (input.dueCount === 0 && !input.completedUnitCount && nextUnit) {
     const minutes = Math.min(6, Math.max(MIN_USEFUL_BLOCK, Math.floor(budget * 0.3)));
     blocks.push({
       id: "first-sounds",
@@ -154,22 +185,24 @@ export function composePlan(input: PlanInput): SessionPlan {
   }
 
   // --- 2. Lesson -----------------------------------------------------------
-  if (input.nextUnit && remaining >= MIN_USEFUL_BLOCK) {
-    const wanted = input.nextUnit.targetMinutes;
+  let lessonTruncated = false;
+  if (nextUnit && remaining >= MIN_USEFUL_BLOCK) {
+    const wanted = nextUnit.targetMinutes;
     // If the lesson does not fit, cut it rather than dropping it: a partial
     // lesson still introduces words, and the learner can resume.
     const minutes = clamp(wanted, MIN_USEFUL_BLOCK, Math.max(remaining, MIN_USEFUL_BLOCK));
     const truncated = minutes < wanted;
+    lessonTruncated = truncated;
 
     blocks.push({
       id: "lesson",
       kind: "lesson",
-      title: input.nextUnit.title,
+      title: nextUnit.title,
       reason: truncated
         ? `Next unit. You have ${remaining} minutes, so this is a partial session: warm-up, ear training and the first chunks.`
-        : `Next unit in HSK ${input.nextUnit.band === 7 ? "7-9" : input.nextUnit.band}. ${minutes} minutes covers the whole lesson.`,
+        : `Next unit in HSK ${nextUnit.band === 7 ? "7-9" : nextUnit.band}. ${minutes} minutes covers the whole lesson.`,
       minutes,
-      href: `/hsk/unit/${input.nextUnit.id}`,
+      href: `/hsk/unit/${nextUnit.id}`,
       required: false,
     });
     remaining -= minutes;
@@ -257,6 +290,9 @@ export function composePlan(input: PlanInput): SessionPlan {
     budgetMinutes: budget,
     summary: summarise(blocks, totalMinutes, budget, newBudget),
     warning,
+    // A day that cannot finish its first lesson has no honest room for a
+    // second one, so the candidates are not even offered to the composer.
+    extraLessons: lessonTruncated ? [] : lessons.slice(1),
   };
 }
 

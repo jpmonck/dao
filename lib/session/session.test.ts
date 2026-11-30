@@ -982,3 +982,85 @@ describe("lesson completion seeds review", () => {
   });
 });
 
+describe("more than one unit in a session", () => {
+  const lessons = [
+    { id: "hsk1-u002", title: "Unit two", targetMinutes: 10, band: BAND },
+    { id: "hsk1-u003", title: "Unit three", targetMinutes: 10, band: BAND },
+    { id: "hsk1-u004", title: "Unit four", targetMinutes: 10, band: BAND },
+    { id: "hsk1-u005", title: "Unit five", targetMinutes: 10, band: BAND },
+  ];
+
+  function spine(minutes: number, dueCount: number, units: number) {
+    return composePlan({
+      now: new Date("2026-03-02T09:00:00"),
+      band: BAND,
+      nextUnit: lessons[0],
+      nextUnits: lessons.slice(0, units),
+      dueCount,
+      minutesAvailable: minutes,
+      completedUnitCount: 1,
+    });
+  }
+
+  function day(minutes: number, dueCount: number, units = 4) {
+    return composeSession({
+      spine: spine(minutes, dueCount, units),
+      atlas: atlasFor(),
+      minutesAvailable: minutes,
+      repair: null,
+    });
+  }
+
+  it("schedules the second unit at 45 minutes with no backlog", () => {
+    const composed = day(45, 0);
+    const lessonStages = composed.stages.filter((stage) => stage.kind === "lesson");
+    assert.equal(lessonStages.length, 2, "45 minutes has room for a second lesson");
+    assert.equal(lessonStages[1]?.href, "/hsk/unit/hsk1-u003");
+    assert.ok(totalMinutes(composed) <= 45);
+  });
+
+  it("keeps the second unit adjacent to the first, not after speaking", () => {
+    const composed = day(45, 0);
+    const kinds = composed.stages.map((stage) => stage.kind);
+    const first = kinds.indexOf("lesson");
+    assert.equal(kinds[first + 1], "lesson");
+  });
+
+  it("does not add a second unit when review already uses the time", () => {
+    const composed = day(45, 40);
+    assert.equal(composed.stages.filter((stage) => stage.kind === "lesson").length, 1);
+    assert.ok(
+      composed.dropped.some((entry) => /Another unit/.test(entry.reason)),
+      "the unit that did not fit must be reported, not hidden",
+    );
+  });
+
+  it("never adds a second unit at ten or twenty-five minutes", () => {
+    for (const minutes of [10, 25]) {
+      const composed = day(minutes, 0);
+      assert.equal(
+        composed.stages.filter((stage) => stage.kind === "lesson").length,
+        1,
+        `${minutes} minutes should still teach one unit`,
+      );
+      assert.ok(totalMinutes(composed) <= minutes);
+    }
+  });
+
+  it("never exceeds the preset and never removes an existing stage", () => {
+    for (const minutes of [10, 25, 45]) {
+      for (const due of [0, 40]) {
+        const single = day(minutes, due, 1);
+        const multi = day(minutes, due, 4);
+        const ids = new Set(multi.stages.map((stage) => stage.id));
+        for (const stage of single.stages) {
+          assert.ok(ids.has(stage.id), `${minutes} min / ${due} due lost ${stage.id}`);
+        }
+        assert.ok(
+          totalMinutes(multi) <= minutes,
+          `${minutes} min / ${due} due composed ${totalMinutes(multi)} minutes`,
+        );
+      }
+    }
+  });
+});

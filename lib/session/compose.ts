@@ -15,7 +15,7 @@
 
 import type { HskBand } from "@/content/schema";
 import type { AtlasPlan } from "@/lib/planner/atlas-plan";
-import type { SessionPlan } from "@/lib/planner/compose";
+import type { PlanLesson, SessionPlan } from "@/lib/planner/compose";
 import { readSpeakingRepairWarmup, type SpeakingRepairWarmup } from "@/lib/speaking/repair-store";
 import type { SessionStage, StageKind } from "@/lib/session/model";
 
@@ -25,6 +25,8 @@ const MIN_STAGE_MINUTES = 3;
 const LESSON_CAP_RATIO = 0.45;
 const SCENE_MINUTES = 8;
 const IMMERSION_MINUTES = 5;
+/** A session teaches at most this many units; four is already a long day. */
+const MAX_SESSION_LESSONS = 4;
 
 /**
  * The speaking repair is one line: hear it, say it, try it once more. Three
@@ -113,7 +115,10 @@ function sceneFrom(atlas: AtlasPlan | null | undefined): SessionStage | null {
 export function composeSession(input: ComposeSessionInput): ComposedSession {
   const base = composeCore(input);
   const repair = input.repair === undefined ? readSpeakingRepairWarmup() : input.repair;
-  return withSpeakingWarmup(base, repair);
+  // The warm-up is a measured repair, so it has first claim on slack. A second
+  // unit is new material and gets what is left, never a minute that another
+  // stage had.
+  return withExtraLessons(withSpeakingWarmup(base, repair), input.spine.extraLessons);
 }
 
 function composeCore(input: ComposeSessionInput): ComposedSession {
@@ -327,6 +332,70 @@ function withSpeakingWarmup(
   }
 
   return { ...base, stages: [warmup, ...base.stages] };
+}
+
+const BAND_LABEL = (band: HskBand) => (band === 7 ? "7-9" : String(band));
+
+/**
+ * Add later units, but only out of slack.
+ *
+ * The plan is composed first and this function can only append. It measures the
+ * minutes the day actually has left after the warm-up, retrieval, the first
+ * lesson, the scene, immersion and speaking, and adds a lesson only when that
+ * remainder can hold one. Nothing is re-sized or removed to make room; when
+ * there is not enough time the unit is reported in `dropped` with its arithmetic
+ * instead of quietly pushing a stage out. This is the same discipline
+ * `withSpeakingWarmup` uses, applied after it so a measured repair keeps first
+ * claim on the slack.
+ */
+function withExtraLessons(
+  base: ComposedSession,
+  extra: ReadonlyArray<PlanLesson> | undefined,
+): ComposedSession {
+  const candidates = (extra ?? []).slice(0, MAX_SESSION_LESSONS - 1);
+  if (candidates.length === 0 || base.fallback) return base;
+
+  // Without a first lesson there is no day to extend: a second unit must not
+  // appear when the first one did not fit.
+  const coreIndex = base.stages.findIndex((entry) => entry.kind === "lesson");
+  if (coreIndex === -1) return base;
+
+  const stages = base.stages.slice();
+  const dropped = [...base.dropped];
+  let insertAt = coreIndex + 1;
+  let used = stages.reduce((sum, entry) => sum + entry.minutes, 0);
+
+  for (const lesson of candidates) {
+    const available = Math.max(0, base.budgetMinutes - used);
+    const wanted = Math.max(MIN_STAGE_MINUTES, Math.round(lesson.targetMinutes));
+    // A second unit must fit whole. A six-minute slice of a ten-minute lesson
+    // is not a second lesson; it is the first one shortened by the back door.
+    if (available < wanted) {
+      dropped.push({
+        kind: "lesson",
+        title: lesson.title,
+        reason: `Another unit needs ${wanted} minutes, and ${used} of ${base.budgetMinutes} are already scheduled. Added only out of real slack, never by shortening review, the first lesson, practice or speaking.`,
+      });
+      break;
+    }
+
+    stages.splice(
+      insertAt,
+      0,
+      stage(
+        `lesson:${lesson.id}`,
+        "lesson",
+        lesson.title,
+        `Another unit in HSK ${BAND_LABEL(lesson.band)}. It fits in the ${wanted} minutes this session had left after every other stage, so it adds new material without shortening one.`,
+        wanted,
+        `/hsk/unit/${lesson.id}`,
+      ),
+    );
+    insertAt += 1;
+    used += wanted;
+  }
+
+  return { ...base, stages, dropped };
 }
 
 export interface FallbackInput {

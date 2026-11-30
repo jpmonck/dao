@@ -145,6 +145,23 @@ export function TodayView({ unitsByBand, defaultBand }: TodayViewProps) {
     return units.find((unit) => !completed.includes(unit.id)) ?? units[0] ?? null;
   }, [band, unitsByBand]);
 
+  /**
+   * The first four unfinished units in syllabus order. The composer schedules
+   * the first unconditionally and may pick up the rest only from genuine slack,
+   * so a 45-minute session can move two units when the learner is fast while a
+   * short one still shows a single lesson.
+   */
+  const nextUnits = useMemo(() => {
+    const completed = readCompletedUnits();
+    const units = unitsByBand[band] ?? [];
+    const start = units.findIndex((unit) => !completed.includes(unit.id));
+    if (start === -1) return nextUnit ? [nextUnit] : [];
+    return units
+      .slice(start)
+      .filter((unit) => !completed.includes(unit.id))
+      .slice(0, 4);
+  }, [band, nextUnit, unitsByBand]);
+
   // Where the learner actually stands: the band's next unit, and the same unit
   // counted against the whole 175-unit spine.
   const bandUnits = unitsByBand[band] ?? [];
@@ -168,6 +185,7 @@ export function TodayView({ unitsByBand, defaultBand }: TodayViewProps) {
         now,
         band,
         nextUnit,
+        nextUnits,
         dueCount,
         minutesAvailable: minutes,
         weakTones: weak,
@@ -185,7 +203,7 @@ export function TodayView({ unitsByBand, defaultBand }: TodayViewProps) {
 
       return composeSession({ spine, atlas, minutesAvailable: minutes });
     },
-    [band, dueCount, nextUnit, weak],
+    [band, dueCount, nextUnit, nextUnits, weak],
   );
 
   const preview = useMemo(() => (ready && !session ? compose(budget) : null), [budget, compose, ready, session]);
