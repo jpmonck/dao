@@ -145,7 +145,10 @@ export default async function SpeakingLoopPage({
           <h2 id="loop-heading" className="sr-only">
             Speaking loop
           </h2>
+          {/* A new scene set is a new loop: the key remounts it so the previous
+              loop's index and scorecard cannot survive the client navigation. */}
           <SpeakingLoop
+            key={`${band}-${seed}`}
             plan={plan}
             band={band}
             seed={seed}
