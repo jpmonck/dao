@@ -17,9 +17,24 @@ interface Message {
   role: "user" | "assistant";
   content: string;
   translation?: string;
-  timestamp: Date;
+  /**
+   * Optional because the seeded greeting has no honest timestamp: it is written
+   * at render time, so the server and the browser would disagree about the
+   * clock and the locale. Real messages are stamped when they arrive.
+   */
+  timestamp?: Date;
   audioUrl?: string; // For TTS playback
 }
+
+/**
+ * Explicit locale and options: the bubble text is rendered again during
+ * hydration, and `toLocaleTimeString()` with no arguments would read the
+ * browser's locale and clock instead of the one that produced the markup.
+ */
+const timeFormat = new Intl.DateTimeFormat("en-US", {
+  hour: "numeric",
+  minute: "2-digit",
+});
 
 declare global {
   interface Window {
@@ -37,7 +52,6 @@ export function ConversationInterface({ userId, userLevel }: ConversationInterfa
       role: "assistant",
       content: "你好！我们开始练习对话吧。(Nǐ hǎo! Wǒmen kāishǐ liànxí duìhuà ba.)",
       translation: "Hello! Let's start practicing conversation.",
-      timestamp: new Date(),
     },
   ]);
   const [sessionId, setSessionId] = useState<string | null>(null);
@@ -229,6 +243,8 @@ export function ConversationInterface({ userId, userLevel }: ConversationInterfa
   const saveConversation = async () => {
     try {
       const supabase = createClient();
+      // The greeting carries no timestamp, so measure from the first real turn.
+      const startedAt = messages.find((message) => message.timestamp)?.timestamp;
       
       const { error } = await supabase
         .from("conversation_sessions")
@@ -236,7 +252,9 @@ export function ConversationInterface({ userId, userLevel }: ConversationInterfa
           user_id: userId,
           speaking_style: speakingStyle,
           conversation_log: messages,
-          duration_seconds: Math.floor((new Date().getTime() - messages[0].timestamp.getTime()) / 1000),
+          duration_seconds: startedAt
+            ? Math.floor((Date.now() - startedAt.getTime()) / 1000)
+            : 0,
         });
 
       if (error) throw error;
@@ -329,9 +347,11 @@ export function ConversationInterface({ userId, userLevel }: ConversationInterfa
                       <div className="text-sm opacity-75">{message.translation}</div>
                     )}
                     <div className="mt-2 flex items-center justify-between">
-                      <div className="text-xs opacity-60">
-                        {message.timestamp.toLocaleTimeString()}
-                      </div>
+                      {message.timestamp ? (
+                        <div className="text-xs opacity-60">
+                          {timeFormat.format(message.timestamp)}
+                        </div>
+                      ) : null}
                       {message.role === "assistant" && message.audioUrl && (
                         <button
                           onClick={() => {

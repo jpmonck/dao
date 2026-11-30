@@ -71,3 +71,47 @@ test("today-view reads the local date on mount, not in a state initialiser", () 
     "the mount effect must still read the learner's date",
   );
 });
+
+/**
+ * The character count is passed from the server and rendered again during
+ * hydration. `toLocaleString()` with no locale reads Node's locale on one side
+ * and the browser's on the other, so a German learner would hydrate `10,785`
+ * against `10.785`. The count is English copy; pin the locale.
+ */
+test("the character count is formatted with an explicit locale, not the runtime's", () => {
+  const source = readFileSync(new URL("components/characters/CharacterBrowser.tsx", ROOT), "utf8");
+  assert.ok(
+    !/\.toLocaleString\(\s*\)/.test(source),
+    "components/characters/CharacterBrowser.tsx calls toLocaleString() with no locale; the server and the browser would format the count differently and fail hydration",
+  );
+  assert.ok(
+    source.includes('new Intl.NumberFormat("en-US")'),
+    "the character count must use the app's explicit en-US number format",
+  );
+});
+
+/**
+ * The seeded greeting used to carry `timestamp: new Date()` inside its
+ * `useState` initialiser, which the server runs too, and was then rendered
+ * through an implicit-locale `toLocaleTimeString()`. Both values differ across
+ * hydration. The greeting now carries no timestamp at all; real turns are
+ * stamped when they arrive, in the browser only.
+ */
+test("the conversation greeting is not stamped with a render-time clock", () => {
+  const source = readFileSync(new URL("components/conversation-interface.tsx", ROOT), "utf8");
+  const seedStart = source.indexOf("useState<Message[]>([");
+  assert.ok(seedStart >= 0, "components/conversation-interface.tsx no longer seeds its greeting in useState");
+  const seed = source.slice(seedStart, source.indexOf("]);", seedStart));
+  assert.ok(
+    !seed.includes("new Date()"),
+    "the greeting is stamped with new Date() in its useState initialiser; that runs on the server too, so the clock differs across hydration",
+  );
+  assert.ok(
+    !seed.includes("timestamp:"),
+    "the greeting must not seed a timestamp: it is written at render time, not at a moment the server and the browser agree on",
+  );
+  assert.ok(
+    /new Intl\.DateTimeFormat\("en-US"/.test(source),
+    "message timestamps must be formatted with an explicit locale, not the browser's",
+  );
+});

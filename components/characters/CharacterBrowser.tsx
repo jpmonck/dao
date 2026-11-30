@@ -5,6 +5,15 @@ import { useEffect, useMemo, useRef, useState } from "react";
 
 import type { CharacterCue } from "@/lib/content/load";
 
+/**
+ * The count is English copy and is rendered on the server and then hydrated in
+ * the learner's browser. `toLocaleString()` with no locale would read Node's
+ * default on one side and the browser's on the other, so `10,785` would become
+ * `10.785` for a German locale and fail hydration. Pin the locale: this is one
+ * English number, not a claim about the learner's language.
+ */
+const numberFormat = new Intl.NumberFormat("en-US");
+
 export interface BrowserRow {
   hanzi: string;
   pinyin: string | null;
@@ -123,7 +132,7 @@ export function CharacterBrowser({
         ) : null}
       </div>
       <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-        Searches {initial.total.toLocaleString()} characters across{" "}
+        Searches {numberFormat.format(initial.total)} characters across{" "}
         {radicalCount} radicals. Pinyin works without tone marks.
       </p>
 

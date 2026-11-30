@@ -12,6 +12,9 @@ import {
 } from "@/lib/content/load";
 import { displaySerif } from "@/lib/fonts/display";
 
+/** Counts are English copy: pin the locale rather than inherit the runtime's. */
+const numberFormat = new Intl.NumberFormat("en-US");
+
 const BANDS = [1, 2, 3, 4, 5, 6, 7] as const;
 const PAGE_SIZE = 120;
 
@@ -96,7 +99,7 @@ export default async function CharactersPage({
             Every character, most useful first
           </h1>
           <p className="text-base leading-relaxed text-muted-foreground">
-            {stats.characters.toLocaleString()} characters with a recorded
+            {numberFormat.format(stats.characters)} characters with a recorded
             meaning, ordered by the frequency of the words that use them. A
             character is not a picture to memorise: it is a meaning part plus,
             usually, a sound part. Open one to see both, and to see how far you
@@ -188,7 +191,7 @@ export default async function CharactersPage({
               {radical ? `Characters with radical ${radical}` : "By frequency"}
             </h2>
             <p className="text-sm text-muted-foreground tabular-nums">
-              {total.toLocaleString()} characters · page {page} of {pages}
+              {numberFormat.format(total)} characters · page {page} of {pages}
             </p>
           </div>
 

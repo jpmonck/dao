@@ -12,6 +12,9 @@ import {
   type CharacterCue,
 } from "@/lib/content/load";
 
+/** Counts are English copy: pin the locale rather than inherit the runtime's. */
+const numberFormat = new Intl.NumberFormat("en-US");
+
 const CUE_COPY: Record<
   CharacterCue,
   { label: string; verdict: string; tone: "good" | "warn" | "bad" }
@@ -150,7 +153,7 @@ export default async function CharacterPage({
               {row.radical ? ` · radical ${row.radical}` : ""}
               {row.band ? ` · ${BAND_LABELS[row.band]}` : " · not in HSK"}
               {row.frequencyRank
-                ? ` · frequency rank ${row.frequencyRank.toLocaleString()}`
+                ? ` · frequency rank ${numberFormat.format(row.frequencyRank)}`
                 : ""}
             </p>
             <SpeakButton text={hanzi} />
