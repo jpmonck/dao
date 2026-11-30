@@ -1,0 +1,199 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, it } from "node:test";
+
+import { ATLAS_EVIDENCE_KEY, readEvidence, recordedReadingCompletion, recordReadingCompletion } from "@/lib/atlas/evidence";
+import { USABLE_COVERAGE } from "@/lib/reading/coverage";
+import { rankReading, readText } from "@/lib/reading/corpus";
+import { libraryCount, libraryItems } from "@/lib/reading/library";
+import { READING_BANDS } from "@/lib/reading/shared";
+
+/**
+ * The library is the part of the corpus that was authored *to* a band, so its
+ * comprehensibility is a claim the repository has to keep making good on. These
+ * tests pin the two claims the reader sees: every shipped item clears 95% at the
+ * band it declares, and finishing one writes idempotent evidence.
+ */
+
+const ROOT = process.cwd();
+
+/** The floor. Raising an item's band without rewriting it breaks this, by design. */
+const LIBRARY_FLOOR = 50;
+
+function source(relative: string): string {
+  return readFileSync(join(ROOT, relative), "utf8");
+}
+
+class MemoryStorage implements Storage {
+  private map = new Map<string, string>();
+
+  get length(): number {
+    return this.map.size;
+  }
+
+  clear(): void {
+    this.map.clear();
+  }
+
+  getItem(key: string): string | null {
+    return this.map.get(key) ?? null;
+  }
+
+  key(index: number): string | null {
+    return [...this.map.keys()][index] ?? null;
+  }
+
+  removeItem(key: string): void {
+    this.map.delete(key);
+  }
+
+  setItem(key: string, value: string): void {
+    this.map.set(key, value);
+  }
+}
+
+describe("graded reading library", () => {
+  it("can only grow: the ratchet holds at the count we shipped", () => {
+    assert.ok(
+      libraryCount() >= LIBRARY_FLOOR,
+      `library has ${libraryCount()} items, below the ${LIBRARY_FLOOR}-item floor`,
+    );
+  });
+
+  it("covers the bands it was authored for", () => {
+    const byBand = new Map<number, number>();
+    for (const item of libraryItems()) {
+      byBand.set(item.band, (byBand.get(item.band) ?? 0) + 1);
+    }
+    // Bands 1–4 are the graded library. Bands 5–7 are still the authored
+    // dialogues; adding graded items there is growth, not a test change.
+    for (const band of [1, 2, 3, 4]) {
+      assert.ok(byBand.has(band), `no graded item at HSK ${band}`);
+    }
+    assert.ok((byBand.get(1) ?? 0) >= 18);
+    assert.ok((byBand.get(2) ?? 0) >= 14);
+    assert.ok((byBand.get(3) ?? 0) >= 12);
+    assert.ok((byBand.get(4) ?? 0) >= 6);
+  });
+
+  it("clears 95% at the band every item declares", () => {
+    const failures: string[] = [];
+    for (const item of libraryItems()) {
+      const { queue, study } = rankReading(item.band);
+      const measured = [...queue, ...study].find((text) => text.id === item.id);
+      assert.ok(measured, `${item.id} is missing from the ranked corpus`);
+      if (measured.coverage.ratio < USABLE_COVERAGE) {
+        failures.push(
+          `${item.id} declares HSK ${item.band} but measures ${(measured.coverage.ratio * 100).toFixed(1)}%`,
+        );
+      }
+      assert.ok(
+        queue.some((text) => text.id === item.id),
+        `${item.id} clears its floor but is not queued`,
+      );
+    }
+    assert.deepEqual(failures, []);
+  });
+
+  it("says the same coverage on the text page as in the queue", () => {
+    for (const item of libraryItems()) {
+      const view = readText(item.id, item.band);
+      assert.ok(view, `${item.id} should open at band ${item.band}`);
+      const { queue, study } = rankReading(item.band);
+      const measured = [...queue, ...study].find((text) => text.id === item.id);
+      assert.ok(measured);
+      assert.equal(view.coverage.ratio.toFixed(4), measured.coverage.ratio.toFixed(4));
+    }
+  });
+
+  it("is prose a person would read: unique ids, real settings, a sane length", () => {
+    const ids = new Set<string>();
+    for (const item of libraryItems()) {
+      assert.ok(!ids.has(item.id), `duplicate library id ${item.id}`);
+      ids.add(item.id);
+      assert.ok(item.title.trim().length > 0, `${item.id} has no title`);
+      assert.ok(item.setting.trim().length > 0, `${item.id} has no setting`);
+      assert.ok(item.genre.trim().length > 0, `${item.id} has no genre`);
+      assert.ok(item.en.trim().length > 0, `${item.id} has no translation`);
+      const characters = [...item.paragraphs.join("")].filter((character) =>
+        /[\u4e00-\u9fff]/.test(character),
+      ).length;
+      assert.ok(characters >= 40, `${item.id} is only ${characters} characters`);
+      assert.ok(characters <= 400, `${item.id} is ${characters} characters, too long for this pass`);
+    }
+  });
+
+  it("never queues an item below the threshold, at any band", () => {
+    for (const band of READING_BANDS) {
+      const { queue, study } = rankReading(band);
+      for (const text of queue) {
+        assert.ok(
+          text.coverage.ratio >= USABLE_COVERAGE,
+          `${text.id} is queued at band ${band} at ${(text.coverage.ratio * 100).toFixed(1)}%`,
+        );
+      }
+      for (const text of study) {
+        assert.ok(text.coverage.ratio < USABLE_COVERAGE);
+      }
+    }
+  });
+});
+
+describe("reading completion evidence", () => {
+  const completion = {
+    itemId: "rd-b1-01",
+    title: "商店时间",
+    band: 1,
+    coverage: 1,
+    characters: 72,
+  };
+
+  it("writes one record into the existing evidence store", () => {
+    const storage = new MemoryStorage();
+    const records = recordReadingCompletion(completion, storage);
+    assert.equal(records.length, 1);
+    const record = records[0]!;
+    assert.equal(record.milestoneId, "reading.input");
+    assert.equal(record.status, "passed");
+    assert.ok(record.measurement.includes("rd-b1-01"));
+    assert.ok(record.measurement.includes("100.0%"));
+    // The same key every other milestone writes: no new storage.
+    const raw = storage.getItem(ATLAS_EVIDENCE_KEY);
+    assert.ok(raw, "expected the shared evidence key to be written");
+    assert.equal(JSON.parse(raw).length, 1);
+  });
+
+  it("is idempotent for the same sitting", () => {
+    const storage = new MemoryStorage();
+    recordReadingCompletion(completion, storage);
+    const count = readEvidence(storage).length;
+    recordReadingCompletion(completion, storage);
+    assert.equal(readEvidence(storage).length, count);
+  });
+
+  it("appends a second, different item", () => {
+    const storage = new MemoryStorage();
+    recordReadingCompletion(completion, storage);
+    recordReadingCompletion({ ...completion, itemId: "rd-b3-01", title: "停水通知", band: 3 }, storage);
+    assert.equal(readEvidence(storage).length, 2);
+    assert.ok(recordedReadingCompletion("rd-b3-01", storage));
+    assert.equal(recordedReadingCompletion("rd-b4-01", storage), null);
+  });
+});
+
+describe("the anonymous queue", () => {
+  it("renders the ranked queue on /immerse without an account", () => {
+    const page = source("app/immerse/page.tsx");
+    assert.ok(page.includes("ReadingQueue"), "/immerse must mount the ranked queue");
+    assert.ok(page.includes("readingTable"), "/immerse must read the measured table");
+    assert.ok(!page.includes("/auth/login"), "/immerse must not send readers to sign in");
+    assert.ok(!page.includes("redirect("), "/immerse must never redirect an anonymous reader");
+
+    const queue = source("components/reading/ReadingQueue.tsx");
+    assert.ok(queue.includes("USABLE_COVERAGE"), "the queue must filter at the measured threshold");
+    assert.ok(queue.includes("classifyCoverage"), "the queue must label extensive at 98%");
+    assert.ok(queue.includes("toFixed"), "the queue must show the measured figure, not a label");
+    assert.ok(!queue.includes("useSession"), "the queue must not depend on a session");
+  });
+});
