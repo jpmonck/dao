@@ -211,7 +211,6 @@
       "names": [],
       "notes": "Band 1. A shopping list inside a narrative, so the vocabulary has a reason to repeat."
     },
-
     {
       "id": "rd-b2-01",
       "band": 2,
@@ -372,7 +371,6 @@
       "names": [],
       "notes": "Band 2. 本店 and 送到, a service notice rather than a dialogue."
     },
-
     {
       "id": "rd-b3-01",
       "band": 3,
@@ -511,7 +509,6 @@
       ],
       "notes": "Band 3. 换/比较/虽然, and a judgement that weighs cost against benefit."
     },
-
     {
       "id": "rd-b4-01",
       "band": 4,
@@ -590,7 +587,6 @@
       ],
       "notes": "Band 4. Interview register, with 越来越 and 不容易."
     },
-
     {
       "id": "rd-b5-01",
       "band": 5,
@@ -1238,7 +1234,6 @@
       "names": [],
       "notes": "Band 5. A community news brief that ends on the names on the board, not a slogan."
     },
-
     {
       "id": "rd-b6-01",
       "band": 6,
@@ -1865,7 +1860,6 @@
       "names": [],
       "notes": "Band 6. A small-business story with a plausible rescue, not a fairy tale."
     },
-
     {
       "id": "rd-b7-01",
       "band": 7,
@@ -2471,6 +2465,1862 @@
       "en": "A year ago I began learning Chinese. Back then I could not even say hello properly; my tones were always wrong. My teacher was a patient person who never laughed at me, only made me say it again and again.\n\nThe first three months were the hardest. I could not hold on to characters: learned today, forgotten tomorrow. At one point I wanted to give up, convinced I had no gift for languages. Then I changed my method: instead of memorising word lists I began reading simple short stories. A story is short, but it contains complete sentences, words I knew and words I did not. As I read, the characters seemed to memorise themselves.\n\nNow I can read short articles and hold simple conversations. I know I am still far from good, but I am no longer in a hurry. A language is not an exam; it is a door. Push it open a little each day and there is a little more inside.\n\nIf you are learning too, I would say: slower is fine, but do not stop. My biggest progress is not the number of words I remember but that I am no longer afraid of saying them wrong. Before, I did not dare open my mouth; now I dare to ask, to be wrong, and to try again. That is probably the most important thing learning a language has taught me, and the biggest gain of this year. Over this year I have met many classmates, all moving slowly too. We encourage one another, and none of us is in a hurry.",
       "names": [],
       "notes": "Band 7. A reflective learner essay that closes the corpus on the reason it exists."
+    },
+    {
+      "id": "rd-b1-19",
+      "band": 1,
+      "genre": "schedule",
+      "title": "火车时间",
+      "setting": "A departure board at a small railway station.",
+      "hanzi": "去北京的火车：上午七点、九点、下午一点、三点，晚上七点。请早一点儿来。这里可以买水和面包。火车上不可以吃东西。",
+      "en": "Trains to Beijing: seven and nine in the morning, one and three in the afternoon, and seven at night. Please come a little early. You can buy water and bread here. No eating on the train.",
+      "names": [
+        {
+          "hanzi": "北京",
+          "pinyin": "Běijīng",
+          "en": "Beijing"
+        }
+      ],
+      "notes": "Band 1. A timetable rather than a sentence about one train: times, a request, what the station sells, and one rule."
+    },
+    {
+      "id": "rd-b1-20",
+      "band": 1,
+      "genre": "notice",
+      "title": "明天休息",
+      "setting": "A handwritten sign taped to a shop door.",
+      "hanzi": "商店明天休息一天，不开。星期天上午八点开。这几天东西都便宜，水果也很好吃。大家可以来看看。对不起，谢谢！",
+      "en": "The shop is closed tomorrow, all day. We open at eight on Sunday morning. Everything is cheap these few days and the fruit is very good. Come and have a look. Sorry, and thank you!",
+      "names": [],
+      "notes": "Band 1. The most ordinary notice there is: a day off, when it reopens, an apology."
+    },
+    {
+      "id": "rd-b1-21",
+      "band": 1,
+      "genre": "message",
+      "title": "给姐姐",
+      "setting": "A note on the kitchen table for a sister who comes home later.",
+      "hanzi": "姐姐：我下午去商店买牛奶和鸡蛋，六点到家。晚饭我做。你七点到家吃吧。我的手机在家里，有事打电话。",
+      "en": "Sister: I am going to the shop this afternoon to buy milk and eggs and will be home at six. I am making dinner. Come home and eat at seven. My phone is at home; call if anything comes up.",
+      "names": [],
+      "notes": "Band 1. A note that gives a plan and a time, not a story."
+    },
+    {
+      "id": "rd-b1-22",
+      "band": 1,
+      "genre": "message",
+      "title": "上课时间",
+      "setting": "A class monitor's message changing tomorrow's first class.",
+      "hanzi": "同学们：明天上午八点上课。九点不上课了。请大家七点五十到学校。下午的课不上。上课请看书、写汉字。老师",
+      "en": "Class: tomorrow's class is at eight in the morning. There is no nine o'clock class. Please be at school at seven fifty. There is no class in the afternoon. Bring your book and write characters in class. Teacher",
+      "names": [],
+      "notes": "Band 1. A changed time said twice, the way a real class message does it."
+    },
+    {
+      "id": "rd-b1-23",
+      "band": 1,
+      "genre": "notice",
+      "title": "谁的手机",
+      "setting": "A small notice stuck on a shop counter.",
+      "hanzi": "今天上午，有人在我们商店里看见一个手机。是谁的？手机在我的桌子里。请下午五点来商店。谢谢大家！",
+      "en": "Someone saw a phone in our shop this morning. Whose is it? It is in my desk. Please come to the shop at five in the afternoon. Thank you!",
+      "names": [],
+      "notes": "Band 1. Lost property without the word for lost property."
+    },
+    {
+      "id": "rd-b1-24",
+      "band": 1,
+      "genre": "notice",
+      "title": "今天很热",
+      "setting": "A heat notice by the door of a school.",
+      "hanzi": "今天很热，上午也很热。请大家多喝水，少去外边。明天也热，请大家在家休息。下午和晚上大家在家。谢谢！",
+      "en": "It is very hot today, and hot this morning too. Please drink more water and stay out of the sun. Tomorrow will be hot as well, so please rest at home. Thank you!",
+      "names": [],
+      "notes": "Band 1. A weather notice with an instruction, not a weather report."
+    },
+    {
+      "id": "rd-b1-25",
+      "band": 1,
+      "genre": "notice",
+      "title": "饭店",
+      "setting": "A price board inside a small restaurant.",
+      "hanzi": "今天的饭：包子两块，饺子五块，米饭一块，鸡蛋两块，茶一块，牛奶三块。面条儿四块，很好吃。好吃不贵，谢谢！",
+      "en": "Today's food: steamed buns two yuan, dumplings five, rice one, eggs two, tea one, milk three. Noodles four, and very good. Good food, not expensive!",
+      "names": [],
+      "notes": "Band 1. A menu as a list of prices, which is what a learner meets first."
+    },
+    {
+      "id": "rd-b1-26",
+      "band": 1,
+      "genre": "notice",
+      "title": "我的狗",
+      "setting": "A missing-dog notice tied to a tree in a compound.",
+      "hanzi": "我家的小狗不在家。它很小，也很好看。今天早上它还在家，下午它不在家了。谁看见了？请给我打电话。谢谢！",
+      "en": "Our little dog is not at home. It is small and good-looking. It was here this morning; this afternoon it was gone. Has anyone seen it? Please call me. Thank you!",
+      "names": [],
+      "notes": "Band 1. A missing-pet notice built from 看见 and 打电话, with no word above the band."
+    },
+    {
+      "id": "rd-b1-27",
+      "band": 1,
+      "genre": "message",
+      "title": "晚一点儿",
+      "setting": "A text to a friend before dinner.",
+      "hanzi": "小王：我今天下午有点儿事，晚一点儿到。你们吃吧，不要找我。我六点半到学校。我到了给你打电话。对不起！",
+      "en": "Xiao Wang: I have a little something to do this afternoon, so I will be a bit late. Go ahead and eat; don't look for me. I will be at school at six thirty. Sorry!",
+      "names": [
+        {
+          "hanzi": "小王",
+          "pinyin": "Xiǎo Wáng",
+          "en": "Xiao Wang"
+        }
+      ],
+      "notes": "Band 1. The everyday text: a small delay and an instruction."
+    },
+    {
+      "id": "rd-b1-28",
+      "band": 1,
+      "genre": "notice",
+      "title": "公司休息",
+      "setting": "A notice on an office door.",
+      "hanzi": "公司明天休息，大家不上班，不要来公司。有事请打电话，我的电话是 138 0000 0000。谢谢大家，请大家好好休息。公司星期天上班。",
+      "en": "The office is closed tomorrow; no one is working, so please do not come in. Call if anything comes up; my number is 138 0000 0000. Thank you, and see you Sunday!",
+      "names": [],
+      "notes": "Band 1. A workplace notice in short sentences, with the phone number a real one carries."
+    },
+    {
+      "id": "rd-b1-29",
+      "band": 1,
+      "genre": "schedule",
+      "title": "电影时间",
+      "setting": "A cinema's hand-written board of today's screenings.",
+      "hanzi": "今天的电影：下午两点、四点，晚上七点。电影二十块一个人。小学生十块。电影院在商店那边。请大家早一点儿来。",
+      "en": "Today's films: two and four in the afternoon, seven in the evening. Twenty yuan each; ten for primary-school children. The cinema is over by the shop. Please come a little early.",
+      "names": [],
+      "notes": "Band 1. Three showings, two prices, one direction, one request."
+    },
+    {
+      "id": "rd-b1-30",
+      "band": 1,
+      "genre": "message",
+      "title": "飞机晚点",
+      "setting": "A text from a traveller still on the plane.",
+      "hanzi": "妈妈：去上海的飞机晚两个小时。我还在飞机上，这里的人很多。晚上八点到上海。你们吃饭吧，不要找我。",
+      "en": "Mum: the flight to Shanghai is two hours late. I am still on the plane and it is crowded. I will get to Shanghai at eight tonight. Have dinner without me; don't look for me.",
+      "names": [
+        {
+          "hanzi": "上海",
+          "pinyin": "Shànghǎi",
+          "en": "Shanghai"
+        }
+      ],
+      "notes": "Band 1. A delay message: the fact, where I am, and when I arrive."
+    },
+    {
+      "id": "rd-b1-31",
+      "band": 1,
+      "genre": "notice",
+      "title": "超市",
+      "setting": "A supermarket's chalkboard by the vegetable shelves.",
+      "hanzi": "今天超市的水果很便宜：苹果两块，牛奶三块，鸡蛋四块。面包也好吃，苹果很好吃。请大家来买。谢谢大家！",
+      "en": "The supermarket's fruit is cheap today: apples two yuan, milk three, eggs four. The bread is good, and so are the apples. Come and buy. Thank you!",
+      "names": [],
+      "notes": "Band 1. A price board that also recommends two things."
+    },
+    {
+      "id": "rd-b1-32",
+      "band": 1,
+      "genre": "message",
+      "title": "新电话",
+      "setting": "A group message announcing a new number.",
+      "hanzi": "朋友们：我的新电话是 138 0000 0000。那个电话不好了。有事请打电话。这个电话很好，我白天晚上都在家。大家可以找我。谢谢朋友们！",
+      "en": "Friends: my new number is 138 0000 0000. The old phone stopped working. Call this number if anything comes up. This one is good, and I am home in the evening. Thanks, friends!",
+      "names": [],
+      "notes": "Band 1. A new-number message, with the number as the only non-Chinese content."
+    },
+    {
+      "id": "rd-b1-33",
+      "band": 1,
+      "genre": "message",
+      "title": "在中国",
+      "setting": "A postcard-sized message from a learner abroad.",
+      "hanzi": "我在中国学习汉语。这里很好玩儿。我上午上课，下午和同学去玩儿。中国的东西很好吃。你们什么时候来？",
+      "en": "I am in China studying Chinese. It is a lot of fun here. I have class in the morning and go out with classmates in the afternoon. The food here is delicious. When are you coming?",
+      "names": [],
+      "notes": "Band 1. A postcard: where I am, what my day is, an invitation."
+    },
+    {
+      "id": "rd-b1-34",
+      "band": 1,
+      "genre": "message",
+      "title": "买什么",
+      "setting": "A shopping list left for a parent.",
+      "hanzi": "妈妈：请买牛奶、鸡蛋、面包和苹果。苹果要小的，不要大的。钱在我的桌子里。明天早上吃。请早一点儿买，谢谢妈妈！",
+      "en": "Mum: please buy milk, eggs, bread and apples. Small apples, not big ones. The money is in my desk. We will eat them tomorrow morning. Thanks, Mum!",
+      "names": [],
+      "notes": "Band 1. A list with one preference, where the money is, and when it is for."
+    },
+    {
+      "id": "rd-b1-35",
+      "band": 1,
+      "genre": "message",
+      "title": "有点儿病",
+      "setting": "A text to a classmate on a morning off school.",
+      "hanzi": "小王：我今天有点儿病，不去学校了。老师说的，请你和我说。我在家睡觉，喝水。我很好。明天我去学校。谢谢你！",
+      "en": "Xiao Wang: I am a little unwell today and am not going to school. Please tell me what the teacher says. I am at home sleeping and drinking water. I will go to school tomorrow. Thank you!",
+      "names": [
+        {
+          "hanzi": "小王",
+          "pinyin": "Xiǎo Wáng",
+          "en": "Xiao Wang"
+        }
+      ],
+      "notes": "Band 1. Sick-day message: the reason, the favour asked, when I am back."
+    },
+    {
+      "id": "rd-b1-36",
+      "band": 1,
+      "genre": "message",
+      "title": "喝茶",
+      "setting": "An invitation text to a friend.",
+      "hanzi": "小王：明天下午来我家喝茶，怎么样？我买了新茶和水果。三点到我家。我家在学校那边，很好找。你可以和孩子来。",
+      "en": "Xiao Wang: come to my home for tea tomorrow afternoon, how about it? I bought new tea and fruit. Come at three. My home is over by the school; it is easy to find.",
+      "names": [
+        {
+          "hanzi": "小王",
+          "pinyin": "Xiǎo Wáng",
+          "en": "Xiao Wang"
+        }
+      ],
+      "notes": "Band 1. A casual invitation with a time and a landmark."
+    },
+    {
+      "id": "rd-b1-37",
+      "band": 1,
+      "genre": "story",
+      "title": "我的房间",
+      "setting": "Someone describes the small room they live in.",
+      "hanzi": "我的房间很小，有一个桌子、一个椅子、一个电视和一个电脑。我很喜欢在这里看书、听歌。晚上我在这里睡觉。",
+      "en": "My room is very small: there is a desk, a chair, a television and a computer. I like reading and listening to music here. At night I sleep here.",
+      "names": [],
+      "notes": "Band 1. A description rather than an event: a room and what happens in it."
+    },
+    {
+      "id": "rd-b1-38",
+      "band": 1,
+      "genre": "notice",
+      "title": "汉语课",
+      "setting": "A Chinese class schedule on the classroom wall.",
+      "hanzi": "汉语课：星期一到星期五上午九点上课，十一点下课。上课的时候请说汉语、写汉字。请大家多看书。谢谢大家！",
+      "en": "Chinese class: Monday to Friday, nine in the morning to eleven. In class please speak Chinese and write characters. Read more books. Thank you!",
+      "names": [],
+      "notes": "Band 1. A class notice: the hours and two classroom expectations."
+    },
+    {
+      "id": "rd-b1-39",
+      "band": 1,
+      "genre": "story",
+      "title": "两个苹果",
+      "setting": "Two sisters and one bag of apples.",
+      "hanzi": "今天我和妹妹去商店。我们买了两个苹果，一个大的，一个小的。妹妹要大的，我要小的。妈妈说：“你们真好！”",
+      "en": "My little sister and I went to the shop today. We bought two apples, one big and one small. My sister wanted the big one; I took the small one. Mum said, \"You are both so good!\"",
+      "names": [],
+      "notes": "Band 1. A tiny story with a turn in the last line."
+    },
+    {
+      "id": "rd-b1-40",
+      "band": 1,
+      "genre": "notice",
+      "title": "医院里",
+      "setting": "A quiet notice in a hospital corridor.",
+      "hanzi": "医院里请不要说话。有人在睡觉，有人在看书。大家可以看书，也可以喝水。请大家在家休息。谢谢大家！",
+      "en": "Please do not talk in the hospital. Some people are sleeping and some are reading. You may read or drink water. Please rest at home. Thank you!",
+      "names": [],
+      "notes": "Band 1. A quiet-please notice, written with the few verbs the band allows."
+    },
+    {
+      "id": "rd-b1-41",
+      "band": 1,
+      "genre": "notice",
+      "title": "中午不卖",
+      "setting": "A small shop's lunchtime sign.",
+      "hanzi": "商店中午十二点到两点不卖东西。上午和下午可以来买东西。这几天东西很便宜，水果也很好吃。谢谢大家！",
+      "en": "The shop does not sell anything from twelve to two at midday. You can come in the morning and afternoon. Things are cheap these days and the fruit is very good. Thank you!",
+      "names": [],
+      "notes": "Band 1. Opening hours told as a closed window in the middle of the day."
+    },
+    {
+      "id": "rd-b1-42",
+      "band": 1,
+      "genre": "message",
+      "title": "你在哪儿",
+      "setting": "A short text between two classmates.",
+      "hanzi": "小王：你在哪儿？我在学校看书。下午三点我们在这儿见，怎么样？这里有很多很好的新书，也有水和茶。谢谢！",
+      "en": "Xiao Wang: where are you? I am at school reading. Shall we meet here at three this afternoon? There are lots of good new books here. Thanks!",
+      "names": [
+        {
+          "hanzi": "小王",
+          "pinyin": "Xiǎo Wáng",
+          "en": "Xiao Wang"
+        }
+      ],
+      "notes": "Band 1. Where are you, here is where I am, meet here at three."
+    },
+    {
+      "id": "rd-b1-43",
+      "band": 1,
+      "genre": "story",
+      "title": "今天下雪",
+      "setting": "A snow day at home.",
+      "hanzi": "今天早上下雪了。外边很冷。我和妹妹在家喝茶、看电视。下午雪小了，我们在外边玩。晚上我们做饭。妹妹很高兴。",
+      "en": "It snowed this morning. It is very cold outside. My sister and I drank tea and watched television at home. In the afternoon the snow eased and we went out to play. My sister was very happy.",
+      "names": [],
+      "notes": "Band 1. A weather story with a small sequence and a feeling."
+    },
+    {
+      "id": "rd-b1-44",
+      "band": 1,
+      "genre": "story",
+      "title": "我的老师",
+      "setting": "A pupil describes a teacher.",
+      "hanzi": "我的老师是中国人。她很好，和我们说话，和我们玩儿。她喜欢我们，我们也喜欢她。她说汉语很好听。我喜欢上她的课。",
+      "en": "My teacher is Chinese. She is kind; she talks and plays with us. She likes us and we like her. I enjoy her class.",
+      "names": [],
+      "notes": "Band 1. A portrait in five short sentences, with 也 carrying the reciprocity."
+    },
+    {
+      "id": "rd-b1-45",
+      "band": 1,
+      "genre": "message",
+      "title": "谢谢你的书",
+      "setting": "A text returning a borrowed book.",
+      "hanzi": "小王：谢谢你的书。那本书很好看，我看了两天。明天我给你。你什么时候在家？我去你家。我们在学校见也可以。",
+      "en": "Xiao Wang: thank you for the book. It was very good; I read it for two days. I will give it back to you tomorrow. When are you at home? I will come to your place.",
+      "names": [
+        {
+          "hanzi": "小王",
+          "pinyin": "Xiǎo Wáng",
+          "en": "Xiao Wang"
+        }
+      ],
+      "notes": "Band 1. A thank-you and a hand-back, with a question that expects an answer."
+    },
+    {
+      "id": "rd-b1-46",
+      "band": 1,
+      "genre": "story",
+      "title": "坐飞机",
+      "setting": "A first flight, and the person in the next seat.",
+      "hanzi": "昨天我坐飞机去北京。飞机上的人很多。我和一个中国女士说话。她很好，她说北京很好玩儿。我想去北京看看。",
+      "en": "Yesterday I flew to Beijing. The plane was crowded. I talked with a Chinese woman. She was kind, and she said Beijing is a lot of fun. I want to go and see it.",
+      "names": [
+        {
+          "hanzi": "北京",
+          "pinyin": "Běijīng",
+          "en": "Beijing"
+        }
+      ],
+      "notes": "Band 1. A journey story that is really about one conversation."
+    },
+    {
+      "id": "rd-b1-47",
+      "band": 1,
+      "genre": "story",
+      "title": "我的手机",
+      "setting": "A phone that goes missing in a small room.",
+      "hanzi": "昨天我的手机不在房间里。我很忙，找了半个小时。房间里没有，它在我的桌子里。我的手机很好。我真高兴！",
+      "en": "Yesterday my phone was not in the room. I was busy and looked for it for half an hour. It was in my desk. My phone is fine. I was so happy!",
+      "names": [],
+      "notes": "Band 1. A missing-object story with the turn in the middle, not the end."
+    },
+    {
+      "id": "rd-b1-48",
+      "band": 1,
+      "genre": "story",
+      "title": "做晚饭",
+      "setting": "A first attempt at making dinner for the family.",
+      "hanzi": "今天我做晚饭。我做了米饭和鸡蛋，还有茶。妈妈说很好吃。妹妹也吃了很多。我很高兴。明天我还做晚饭。",
+      "en": "I made dinner today. I made rice and eggs, and tea. Mum said it was delicious. My sister ate a lot too. I am very happy. I will make dinner again tomorrow.",
+      "names": [],
+      "notes": "Band 1. Cooking told at the scale the band can carry: one meal, one verdict."
+    },
+    {
+      "id": "rd-b1-49",
+      "band": 1,
+      "genre": "story",
+      "title": "新杯子",
+      "setting": "A small purchase that becomes a daily habit.",
+      "hanzi": "我买了一个新杯子。杯子很好看，我也很喜欢。杯子不贵，五块钱。我上午和下午在这个杯子里喝茶。谢谢！",
+      "en": "I bought a new cup. It is good-looking and I like it a lot. It was not expensive: five yuan. Every day I drink tea from this cup.",
+      "names": [],
+      "notes": "Band 1. A purchase story with a price and a routine."
+    },
+    {
+      "id": "rd-b1-50",
+      "band": 1,
+      "genre": "message",
+      "title": "在医院",
+      "setting": "A text home after a morning at the clinic.",
+      "hanzi": "妈妈：我今天在医院看病。医生说没事，多喝水，多睡觉。下午我回家。我很好，你不要来。你六点到家吗？明天我去学校。",
+      "en": "Mum: I went to the hospital today. The doctor says it is nothing; drink more water and sleep more. I will be home this afternoon. I am fine, so don't come. Will you be home at six?",
+      "names": [],
+      "notes": "Band 1. A reassuring message: the outcome, the advice, and a small question."
+    },
+    {
+      "id": "rd-b2-15",
+      "band": 2,
+      "genre": "schedule",
+      "title": "公交车时间",
+      "setting": "A bus stop timetable for the route to the railway station.",
+      "hanzi": "去火车站的公交车：早上六点、七点、八点，下午五点、六点。星期六和星期天也有车，但是人很多。车票两块，请准备好钱。路上要半个小时。",
+      "en": "Buses to the railway station: six, seven and eight in the morning, five and six in the afternoon. There are buses at weekends too, but they are crowded. The fare is two yuan, so have your money ready. The journey takes about half an hour.",
+      "names": [],
+      "notes": "Band 2. A route timetable with the two things a rider actually needs: fare and journey time."
+    },
+    {
+      "id": "rd-b2-16",
+      "band": 2,
+      "genre": "notice",
+      "title": "谁的手表",
+      "setting": "A note on a classroom door about something found.",
+      "hanzi": "今天下午，我在教室看见一个手表。手表是黑色的，很好看，在我的桌子上。是谁的？请下午来教室找我。我下午都在学校。谢谢大家！",
+      "en": "This afternoon I saw a watch in the classroom. It is black, good-looking, and on my desk. Whose is it? Please come to the classroom this afternoon and find me. Thank you!",
+      "names": [],
+      "notes": "Band 2. Lost property with one identifying detail, which is what makes such a notice work."
+    },
+    {
+      "id": "rd-b2-17",
+      "band": 2,
+      "genre": "message",
+      "title": "电影票",
+      "setting": "A text confirming a cinema plan.",
+      "hanzi": "小王：我买了电影票，明天晚上七点。电影院在学校旁边，很好找。我们六点半在电影院门口见。电影很有意思，不要忘了！",
+      "en": "Xiao Wang: I bought the film tickets, tomorrow at seven in the evening. The cinema is beside the school and easy to find. Let's meet at the cinema entrance at six thirty. The film is supposed to be good, so don't forget!",
+      "names": [
+        {
+          "hanzi": "小王",
+          "pinyin": "Xiǎo Wáng",
+          "en": "Xiao Wang"
+        }
+      ],
+      "notes": "Band 2. A plan settled in four sentences, with the reminder where a text really puts it."
+    },
+    {
+      "id": "rd-b2-18",
+      "band": 2,
+      "genre": "dialogue",
+      "title": "洗手间在哪儿",
+      "setting": "A visitor asks a staff member for the toilet.",
+      "hanzi": "“请问，洗手间在哪儿？” “在二楼。从这儿上去，往右边走。” “远吗？” “不远，就在教室旁边。” “那儿有水吗？” “有，里面也有水。” “好的，我上去看看。” “不客气。”",
+      "en": "\"Excuse me, where is the toilet?\" \"On the second floor. Go up from here and turn right.\" \"Is it far?\" \"Not far; it is right beside the classroom.\" \"Is there water there?\" \"Yes, there is water inside too.\" \"All right, I'll go up and have a look.\" \"You're welcome.\"",
+      "names": [],
+      "notes": "Band 2. Directions in a building, plus the follow-up question a visitor really asks."
+    },
+    {
+      "id": "rd-b2-19",
+      "band": 2,
+      "genre": "message",
+      "title": "可能晚到",
+      "setting": "A text to a manager on a slow morning.",
+      "hanzi": "王先生：今天路上车很多，我可能晚到半个小时。大家开始吧，不要等我。我到了给你们打电话。我们下午见。对不起，谢谢！",
+      "en": "Mr Wang: the roads are busy today and I may be half an hour late. Please start without me. I will call you when I arrive. Sorry, and thank you!",
+      "names": [
+        {
+          "hanzi": "王先生",
+          "pinyin": "Wáng xiānsheng",
+          "en": "Mr Wang"
+        }
+      ],
+      "notes": "Band 2. A delay text that names the cause and releases the others from waiting."
+    },
+    {
+      "id": "rd-b2-20",
+      "band": 2,
+      "genre": "notice",
+      "title": "洗手间没有水",
+      "setting": "A sign taped to a toilet door.",
+      "hanzi": "二楼的洗手间今天没有水，请大家去一楼。一楼的洗手间很好，请大家去一楼洗手。明天上午会好。对不起，谢谢大家！",
+      "en": "There is no water in the second-floor toilet today; please use the first floor. The first-floor toilet is fine, so please wash your hands downstairs. It will be fixed tomorrow morning. Sorry, and thank you!",
+      "names": [],
+      "notes": "Band 2. A building notice that redirects rather than explains."
+    },
+    {
+      "id": "rd-b2-21",
+      "band": 2,
+      "genre": "dialogue",
+      "title": "教室在哪儿",
+      "setting": "A new student finds their classroom on the first day.",
+      "hanzi": "“请问，三班的教室在哪儿？” “在三楼。从这儿上去，往左边走。” “谢谢！课什么时候开始？” “八点半。你快一点儿。” “教室里有水吗？” “有。”",
+      "en": "\"Excuse me, where is the Class Three classroom?\" \"On the third floor. Go up from here and turn left.\" \"Thanks! When does the class start?\" \"Half past eight. You'd better hurry.\" \"Is there water in the classroom?\" \"Yes.\"",
+      "names": [],
+      "notes": "Band 2. First-day directions plus the one piece of information that actually matters: the time."
+    },
+    {
+      "id": "rd-b2-22",
+      "band": 2,
+      "genre": "story",
+      "title": "网上买书",
+      "setting": "A parcel of books ordered online.",
+      "hanzi": "上个月，我在网上买了三本书。今天书到了，都很好看。网上买书不贵，也很快，三本书五十块。我很喜欢这三本书。你也可以在网上买。",
+      "en": "Last month I bought three books online. They arrived today and all of them are good. Buying books online is cheap and quick: three books for fifty yuan. I like all three.",
+      "names": [],
+      "notes": "Band 2. Online shopping without a payment app: the order, the arrival, the verdict."
+    },
+    {
+      "id": "rd-b2-23",
+      "band": 2,
+      "genre": "message",
+      "title": "明天三点见",
+      "setting": "A text fixing a meeting place.",
+      "hanzi": "小王：明天下午三点，我们在车站见。我坐地铁去，可能比你早到。你在门口等我。别忘了票。车站人很多，你要早一点儿来。",
+      "en": "Xiao Wang: let's meet at the station at three tomorrow afternoon. I'll take the subway and may get there before you. Wait for me at the entrance. Don't forget the tickets. The station is crowded, so come a little early.",
+      "names": [
+        {
+          "hanzi": "小王",
+          "pinyin": "Xiǎo Wáng",
+          "en": "Xiao Wang"
+        }
+      ],
+      "notes": "Band 2. Arranging a meeting: place, transport, who arrives first, one reminder."
+    },
+    {
+      "id": "rd-b2-24",
+      "band": 2,
+      "genre": "story",
+      "title": "开学准备",
+      "setting": "Shopping for the first week of school.",
+      "hanzi": "下个星期开学。今天我去商场买了本子、笔和书包。本子三块，笔两块，书包八十块。我都准备好了，很高兴。妈妈说我长大了。",
+      "en": "School starts next week. Today I went to the mall and bought notebooks, pens and a schoolbag. Notebooks three yuan, pens two, the bag eighty. I have everything ready and am very happy. Mum says I have grown up.",
+      "names": [],
+      "notes": "Band 2. Preparation as a shopping list with prices, and a feeling at the end."
+    },
+    {
+      "id": "rd-b2-25",
+      "band": 2,
+      "genre": "story",
+      "title": "送朋友出国",
+      "setting": "Seeing a friend off at the airport.",
+      "hanzi": "昨天我去机场送朋友。他要出国学习，去一年。我们说了很多话。他的飞机是下午三点的。他走了，我坐地铁回家。我有点儿想他。",
+      "en": "Yesterday I went to the airport to see a friend off. He is going abroad to study for a year. We talked for a long time. His flight was at three in the afternoon. After he left I took the subway home. I miss him a little.",
+      "names": [],
+      "notes": "Band 2. A departure told plainly, with no drama beyond the empty trip home."
+    },
+    {
+      "id": "rd-b2-26",
+      "band": 2,
+      "genre": "story",
+      "title": "洗衣服的一天",
+      "setting": "A Sunday of chores and a book.",
+      "hanzi": "今天是星期天。上午我在家洗衣服、做饭。下午我看了两个小时的书。晚上我做了面条儿，十点睡觉。今天很累，但是很高兴。",
+      "en": "Today is Sunday. In the morning I washed clothes and cooked at home. In the afternoon I read for two hours. In the evening I made noodles and went to bed at ten. I am tired today, but happy.",
+      "names": [],
+      "notes": "Band 2. A day described by what was done, with 但是 doing the work at the end."
+    },
+    {
+      "id": "rd-b2-27",
+      "band": 2,
+      "genre": "message",
+      "title": "谢谢你的帮忙",
+      "setting": "A thank-you text after moving a table.",
+      "hanzi": "小王：谢谢你昨天帮我。那个桌子很大，在二楼，我一个人拿不了。你来了，我很快就做好了。下次你有事，我也帮你。真的谢谢你！",
+      "en": "Xiao Wang: thank you for helping me yesterday. That table was heavy and I could not carry it alone. You came and I had it done quickly. Next time you need something, I will help you too. Thank you, really.",
+      "names": [
+        {
+          "hanzi": "小王",
+          "pinyin": "Xiǎo Wáng",
+          "en": "Xiao Wang"
+        }
+      ],
+      "notes": "Band 2. Thanks made specific by naming the task, which is what makes it sound real."
+    },
+    {
+      "id": "rd-b2-28",
+      "band": 2,
+      "genre": "essay",
+      "title": "我的个子",
+      "setting": "A short piece about being short and being fast.",
+      "hanzi": "我个子不高，但是我跑得很快。小时候我不喜欢运动，现在我每个星期跑三次。跑步对身体很好，我每天都跑。",
+      "en": "I am not tall, but I run fast. As a child I did not like exercise; now I run three times a week. After a run I feel that my body is doing well. I run every day.",
+      "names": [],
+      "notes": "Band 2. A mild opinion about oneself, carried by 但是 and 完."
+    },
+    {
+      "id": "rd-b2-29",
+      "band": 2,
+      "genre": "story",
+      "title": "第一次坐地铁",
+      "setting": "A first subway ride, with help from a stranger.",
+      "hanzi": "昨天我第一次坐地铁。车站很大。我不会买票，一个女孩儿帮我。地铁很快，十分钟就到了。我很高兴。下一次我想一个人坐。",
+      "en": "Yesterday I took the subway for the first time. The station is huge. I did not know how to buy a ticket and a girl helped me. The subway is fast; we arrived in ten minutes. I was very happy. Next time I want to ride it alone.",
+      "names": [],
+      "notes": "Band 2. A first time told through the one thing that went wrong."
+    },
+    {
+      "id": "rd-b2-30",
+      "band": 2,
+      "genre": "essay",
+      "title": "走路上班",
+      "setting": "Someone explains why they walk to work.",
+      "hanzi": "我家离公司不远。我每天走路去上班，路上要二十分钟。走路很好，可以看看路上的花，也可以想事情。走路比坐车好。我喜欢走路。",
+      "en": "My home is not far from the office. I walk to work every day; it takes twenty minutes. Walking is good: you can look at the flowers by the road and think things over. I like walking.",
+      "names": [],
+      "notes": "Band 2. A small argument for a small habit, with 可以 twice."
+    },
+    {
+      "id": "rd-b2-31",
+      "band": 2,
+      "genre": "story",
+      "title": "踢足球",
+      "setting": "A football game after class.",
+      "hanzi": "下了课，我和同学踢足球。我们踢了一个小时，都很累。但是我们都很高兴。运动很好，大家都很喜欢踢足球。下次我们还踢。",
+      "en": "After class my classmates and I played football. We played for an hour and were all tired, but very happy. Exercise is good, and everyone likes playing football. We will play again next time.",
+      "names": [],
+      "notes": "Band 2. An afternoon in five sentences: who, what, how long, how it felt."
+    },
+    {
+      "id": "rd-b2-32",
+      "band": 2,
+      "genre": "letter",
+      "title": "住酒店",
+      "setting": "A short letter from a learner on a course trip.",
+      "hanzi": "小王：你好！我来上海三天了，住在学校旁边的酒店。酒店不大，但是很舒服。白天我上课，晚上在酒店看书。这里的饭很好吃。你什么时候来？",
+      "en": "Xiao Wang, hello! I have been in Shanghai for three days, staying in a hotel beside the school. The hotel is not big but it is comfortable. I have class during the day and read in the hotel at night. The food here is good. When are you coming?",
+      "names": [
+        {
+          "hanzi": "小王",
+          "pinyin": "Xiǎo Wáng",
+          "en": "Xiao Wang"
+        },
+        {
+          "hanzi": "上海",
+          "pinyin": "Shànghǎi",
+          "en": "Shanghai"
+        }
+      ],
+      "notes": "Band 2. A letter home from a course trip: where I am, what the days are like, an invitation."
+    },
+    {
+      "id": "rd-b2-33",
+      "band": 2,
+      "genre": "message",
+      "title": "弟弟考大学",
+      "setting": "An older sibling reports on a brother's exam.",
+      "hanzi": "妈妈：弟弟今年考大学。他每天在教室看书。他说题都懂。他有点儿累，但是很高兴。下个月考试，他说没问题。",
+      "en": "Mum: our brother is taking the university exam this year. He reads in the classroom every day. He says he understands all the questions. He is a little tired but happy. The exam is next month and he says there is no problem.",
+      "names": [],
+      "notes": "Band 2. Family news: the effort, the confidence, the date."
+    },
+    {
+      "id": "rd-b2-34",
+      "band": 2,
+      "genre": "message",
+      "title": "眼睛疼",
+      "setting": "A text to a classmate about a sore eye.",
+      "hanzi": "小王：我今天眼睛有点儿疼，可能看书太多了。我下午去医院看看。明天的课我不去了，请你告诉我老师说了什么。谢谢你！",
+      "en": "Xiao Wang: my eyes hurt a little today, probably from too much reading. I will go to the hospital this afternoon. I am not going to class tomorrow; please tell me what the teacher says. Thank you!",
+      "names": [
+        {
+          "hanzi": "小王",
+          "pinyin": "Xiǎo Wáng",
+          "en": "Xiao Wang"
+        }
+      ],
+      "notes": "Band 2. A sick note that asks for one specific favour."
+    },
+    {
+      "id": "rd-b2-35",
+      "band": 2,
+      "genre": "message",
+      "title": "手机坏了",
+      "setting": "A message sent from a computer because the phone died.",
+      "hanzi": "小王：我的手机坏了，今天不能给你打电话。我在网上告诉你。你看到这个，请来我家。我在家等你。谢谢！",
+      "en": "Xiao Wang: my phone is broken, so I cannot call you today. I am telling you online. When you see this, please come to my home. I will wait for you there. Thanks!",
+      "names": [
+        {
+          "hanzi": "小王",
+          "pinyin": "Xiǎo Wáng",
+          "en": "Xiao Wang"
+        }
+      ],
+      "notes": "Band 2. A message about not being able to send messages."
+    },
+    {
+      "id": "rd-b2-36",
+      "band": 2,
+      "genre": "story",
+      "title": "楼下的花",
+      "setting": "Flowers in the courtyard of a block of flats.",
+      "hanzi": "我们楼下有很多花。天气好的时候，花都开了。我每天都下楼看看它们。这些花很好看，大家也很喜欢这些花。",
+      "en": "There are many flowers downstairs from our flat. In spring they all bloom. I go down every day to look at them. These flowers are beautiful, and everyone likes them too.",
+      "names": [],
+      "notes": "Band 2. A small observation, with 的时候 as the only structure above the sentence level."
+    },
+    {
+      "id": "rd-b2-37",
+      "band": 2,
+      "genre": "story",
+      "title": "我的小鸟",
+      "setting": "A pet bird that sings and flies around the room.",
+      "hanzi": "我有一只小鸟。它很小，是绿色的。它每天早上唱歌。它喜欢在我的房间里飞。我很喜欢它，它也很喜欢我。",
+      "en": "I have a little bird. It is small and green. It sings every morning. It likes flying around my room. I like it a lot, and it likes me too.",
+      "names": [],
+      "notes": "Band 2. A pet described by colour, habit and one reciprocal feeling."
+    },
+    {
+      "id": "rd-b2-38",
+      "band": 2,
+      "genre": "story",
+      "title": "我的爷爷",
+      "setting": "A grandson describes an eighty-year-old's routine.",
+      "hanzi": "我的爷爷今年八十岁。他每天早上走路，下午看书。他的身体很好。他说，人要多走路，多看书，多喝水。我很喜欢他。",
+      "en": "My grandfather is eighty this year. He walks every morning and reads in the afternoon. He is in good health. He says people should walk more, read more and drink more water.",
+      "names": [],
+      "notes": "Band 2. A portrait that ends in the old man's own advice."
+    },
+    {
+      "id": "rd-b2-39",
+      "band": 2,
+      "genre": "essay",
+      "title": "常常上网",
+      "setting": "A short piece weighing time online.",
+      "hanzi": "我经常上网看书、看电影。网上有很多有意思的东西。但是上网时间太长，眼睛会疼。所以我每天只上一个小时。上网很好，但是不能太多。",
+      "en": "I often go online to read and watch films. There are many interesting things online. But too much time online makes my eyes hurt, so I only spend an hour a day. The internet is good, but not too much of it.",
+      "names": [],
+      "notes": "Band 2. A balanced opinion: 但是 and 所以 do the reasoning."
+    },
+    {
+      "id": "rd-b2-40",
+      "band": 2,
+      "genre": "story",
+      "title": "打车晚了",
+      "setting": "A slow commute and a forgiving boss.",
+      "hanzi": "今天早上我起床的时候已经八点了。我打车去公司，路上车很多。我到公司的时候，已经九点半了。王先生说下次早一点儿。",
+      "en": "When I got up this morning it was already eight. I took a taxi to the office, but the roads were busy. By the time I got there it was already half past nine. Mr Wang said to come a little earlier next time.",
+      "names": [
+        {
+          "hanzi": "王先生",
+          "pinyin": "Wáng xiānsheng",
+          "en": "Mr Wang"
+        }
+      ],
+      "notes": "Band 2. A late morning told with 的时候 three times, which is the point of the band."
+    },
+    {
+      "id": "rd-b2-41",
+      "band": 2,
+      "genre": "essay",
+      "title": "学汉语一年",
+      "setting": "A learner takes stock after a year.",
+      "hanzi": "我学汉语一年了。我每天都看书、写汉字、听汉语。开始的时候，我觉得汉字很多。现在我可以和中国人说话了。我很高兴。",
+      "en": "I have been learning Chinese for a year. Every day I read, write characters and listen to Chinese. At the beginning I thought there were so many characters. Now I can talk with Chinese people. I am very happy.",
+      "names": [],
+      "notes": "Band 2. Progress described by what changed, not by a level label."
+    },
+    {
+      "id": "rd-b2-42",
+      "band": 2,
+      "genre": "story",
+      "title": "忘带钱",
+      "setting": "A meal paid for by a friend.",
+      "hanzi": "昨天我在饭馆吃饭。吃完饭，我没有钱。我给朋友打电话，他来了，给了我钱。我说谢谢，下次我请你吃饭。",
+      "en": "Yesterday I ate at a restaurant. When I finished, I had no money. I called a friend; he came and gave me some. I said thank you, and next time dinner is on me.",
+      "names": [],
+      "notes": "Band 2. A small embarrassment resolved, ending on the repayment promise."
+    },
+    {
+      "id": "rd-b2-43",
+      "band": 2,
+      "genre": "story",
+      "title": "我的小孩儿",
+      "setting": "A parent describes a five-year-old.",
+      "hanzi": "我家有一个小孩儿，今年五岁。他很喜欢鸟和小狗。每天下午，他和楼下的小孩儿玩儿。晚上他和我看书。他很高兴。",
+      "en": "We have a little one at home, five this year. He loves birds and dogs. Every afternoon he plays with the children downstairs. In the evening he reads with me. He is very happy.",
+      "names": [],
+      "notes": "Band 2. A child's day in four sentences, with no vocabulary above the band."
+    },
+    {
+      "id": "rd-b2-44",
+      "band": 2,
+      "genre": "message",
+      "title": "买火车票",
+      "setting": "A text about tickets for tomorrow's train.",
+      "hanzi": "小王：我买了明天的火车票，上午十点。你能来车站吗？我们一起去。票在我这里，你来拿。车站离学校不远。",
+      "en": "Xiao Wang: I bought the train tickets for tomorrow, ten in the morning. Can you come to the station? We'll go together. The tickets are with me; come and get yours. The station is not far from school.",
+      "names": [
+        {
+          "hanzi": "小王",
+          "pinyin": "Xiǎo Wáng",
+          "en": "Xiao Wang"
+        }
+      ],
+      "notes": "Band 2. Tickets, a plan, and a reason the other person has to come."
+    },
+    {
+      "id": "rd-b2-45",
+      "band": 2,
+      "genre": "message",
+      "title": "介绍朋友",
+      "setting": "A text introducing two friends who have not met.",
+      "hanzi": "小王：我给你介绍我的好朋友小李。他也是学生，喜欢看书和运动。他很好，你们可以说得很好。星期六我们一起吃饭，你也来吗？",
+      "en": "Xiao Wang: let me introduce my good friend Xiao Li. He is a student too and likes reading and sport. He is good company; you two will get along. We're having dinner together on Saturday — are you coming?",
+      "names": [
+        {
+          "hanzi": "小王",
+          "pinyin": "Xiǎo Wáng",
+          "en": "Xiao Wang"
+        },
+        {
+          "hanzi": "小李",
+          "pinyin": "Xiǎo Lǐ",
+          "en": "Xiao Li"
+        }
+      ],
+      "notes": "Band 2. An introduction that gives one fact and one invitation."
+    },
+    {
+      "id": "rd-b2-46",
+      "band": 2,
+      "genre": "dialogue",
+      "title": "现在几点",
+      "setting": "A corridor conversation about the time and the classroom.",
+      "hanzi": "“请问，现在几点？” “十点。” “谢谢！你知道教室几点开门吗？” “八点。” “现在教室里有课吗？” “没有。” “好的，我知道了，我八点半来。”",
+      "en": "\"Excuse me, what time is it?\" \"Ten.\" \"Thanks! Do you know what time the classroom opens?\" \"Eight.\" \"Is there a class in there now?\" \"No.\" \"All right, I'll come at half past eight.\"",
+      "names": [],
+      "notes": "Band 2. Asking the time and then the follow-up, which is how the exchange really goes."
+    },
+    {
+      "id": "rd-b2-47",
+      "band": 2,
+      "genre": "essay",
+      "title": "我喜欢画画",
+      "setting": "A hobby described by what gets drawn.",
+      "hanzi": "我喜欢画画。每个星期天，我都去老师家画画。我画花、画鸟，也画我家的小狗。老师说，我画得很好。画画让我很高兴。",
+      "en": "I like drawing. Every Sunday I go to my teacher's home to draw. I draw flowers, birds, and our little dog. My teacher says I draw well. Drawing makes me happy.",
+      "names": [],
+      "notes": "Band 2. A hobby with a routine and a verdict, not a list of likes."
+    },
+    {
+      "id": "rd-b2-48",
+      "band": 2,
+      "genre": "notice",
+      "title": "商场这个星期",
+      "setting": "A mall's week-long offer board.",
+      "hanzi": "商场：这个星期，衣服和书包都便宜。买两件，少十块钱。手表也便宜。这里的衣服很好看。请大家来看看！",
+      "en": "The mall: this week clothes and schoolbags are cheap. Buy two items and take ten yuan off. Watches are cheap too. The clothes here are very nice. Come and have a look!",
+      "names": [],
+      "notes": "Band 2. A sale notice with one concrete rule, not just the word for a sale."
+    },
+    {
+      "id": "rd-b2-49",
+      "band": 2,
+      "genre": "story",
+      "title": "我的手表",
+      "setting": "A birthday present that is not expensive.",
+      "hanzi": "我的手表是爸爸在我生日的时候送的。它不贵，但是很好看。我很喜欢它，每天都看它。它是我最喜欢的东西。",
+      "en": "My watch was a birthday present from my dad. It was not expensive, but it is good-looking. I like it a lot and look at it every day. It is my favourite present.",
+      "names": [],
+      "notes": "Band 2. An object story: who gave it, what it cost, what it means."
+    },
+    {
+      "id": "rd-b2-50",
+      "band": 2,
+      "genre": "essay",
+      "title": "周末做什么",
+      "setting": "A short piece on the shape of a weekend.",
+      "hanzi": "星期六和星期天，我有时候去商场，有时候在家看书。天气好的时候，我和朋友去外边走走。晚上我和家人一起吃饭。这两天很好，我可以休息。",
+      "en": "At weekends I sometimes go to the mall and sometimes read at home. When the weather is fine I go out for a walk with friends. In the evening I eat with my family. Weekends are good; I can rest.",
+      "names": [],
+      "notes": "Band 2. A weekend described by its alternatives, with 有时候 doing the structure."
+    },
+    {
+      "id": "rd-b3-13",
+      "band": 3,
+      "genre": "story",
+      "title": "迟到了",
+      "setting": "A morning that starts half an hour too late.",
+      "hanzi": "今天早上我迟到了。我七点半才起床，没有吃早饭就去坐地铁。到公司的时候，已经九点多了。经理问我为什么，我说路上车太多。他说下次要早一点儿。",
+      "en": "I was late this morning. I did not get up until half past seven and went to the subway without breakfast. By the time I reached the office it was already ten past nine. The manager asked why; I said the roads were too busy. He said to be earlier next time.",
+      "names": [],
+      "notes": "Band 3. A late morning told with 才 and 已经, which is what makes the lateness feel real."
+    },
+    {
+      "id": "rd-b3-14",
+      "band": 3,
+      "genre": "notice",
+      "title": "电梯坏了",
+      "setting": "A notice in the lobby of a walk-up building.",
+      "hanzi": "请大家注意：我们楼的电梯坏了，这几天不能用。请大家走楼梯。楼梯在楼的中间。老人和病人可以打电话给我们，我们帮你拿东西上楼。有问题请打电话。谢谢大家！",
+      "en": "Notice: the lift in our building is broken and cannot be used for the next few days. Please take the stairs. The stairs are in the middle of the building. Elderly people and patients can call us and we will help carry things up. Thank you!",
+      "names": [],
+      "notes": "Band 3. A building notice that offers a concrete alternative rather than apologising only."
+    },
+    {
+      "id": "rd-b3-15",
+      "band": 3,
+      "genre": "notice",
+      "title": "停水通知",
+      "setting": "A water outage notice in a residential compound.",
+      "hanzi": "请大家注意：明天上午八点到下午三点，我们小区没有水。请大家今天晚上多买一点儿水。这几天洗手间也不能用。下午三点以后会好。对不起，谢谢大家！",
+      "en": "Notice: from eight in the morning to three in the afternoon tomorrow there will be no water in our compound. Please buy some extra water tonight. The toilets cannot be used during this time either. It will be back to normal after three. Sorry, and thank you!",
+      "names": [],
+      "notes": "Band 3. A utility outage notice: when, what still works, and what to do tonight."
+    },
+    {
+      "id": "rd-b3-16",
+      "band": 3,
+      "genre": "message",
+      "title": "借书",
+      "setting": "A text asking for a borrowed book back.",
+      "hanzi": "小王：你上个月借我的那本书，我明天要用。你什么时候在家？我去你那儿拿。如果明天不方便，后天也可以。我下午都在家。这本书很好看，我看了两个星期。谢谢！",
+      "en": "Xiao Wang: I need that book you borrowed from me last month tomorrow. When are you at home? I will come and get it. If tomorrow is not convenient, the day after is fine too. It is a good book; I read it for two weeks. Thanks!",
+      "names": [
+        {
+          "hanzi": "小王",
+          "pinyin": "Xiǎo Wáng",
+          "en": "Xiao Wang"
+        }
+      ],
+      "notes": "Band 3. A polite request with a fallback date, which is how a real ask is made."
+    },
+    {
+      "id": "rd-b3-17",
+      "band": 3,
+      "genre": "story",
+      "title": "地铁上",
+      "setting": "A crowded carriage and one empty seat.",
+      "hanzi": "今天坐地铁的时候，车上人很多。一个老人上来，没有地方坐。我马上站起来，让他坐。他说谢谢，我说不客气。他坐下以后，和我说了很多话。下车的时候，我觉得很高兴。",
+      "en": "The subway was crowded today. An old man got on and there was nowhere to sit. I stood up at once and let him sit down. He said thank you and I said it was nothing. I felt happy as I got off.",
+      "names": [],
+      "notes": "Band 3. A small kindness with no moral attached, which is the point."
+    },
+    {
+      "id": "rd-b3-18",
+      "band": 3,
+      "genre": "story",
+      "title": "帮朋友搬家",
+      "setting": "A day of carrying boxes up six floors.",
+      "hanzi": "上个周末，我帮朋友搬家。他的新房子在六楼，没有电梯。我们两个人搬了很多东西，从早上九点搬到下午四点。晚上他请我吃饭，说谢谢我。虽然很累，但是我很高兴。",
+      "en": "Last weekend I helped a friend move. His new flat is on the sixth floor and there is no lift. The two of us carried a lot of things from nine in the morning until four in the afternoon. In the evening he took me to dinner and thanked me. I was tired but happy.",
+      "names": [],
+      "notes": "Band 3. A physical day, measured in floors and hours."
+    },
+    {
+      "id": "rd-b3-19",
+      "band": 3,
+      "genre": "story",
+      "title": "我的同事",
+      "setting": "A colleague who arrives first and leaves last.",
+      "hanzi": "我的同事小王很好。他每天早上第一个到办公室，晚上最后一个走。我有什么问题，他都帮我。上个月我生病，他还帮我做了很多工作。我希望以后也能像他一样。",
+      "en": "My colleague Xiao Wang is a good person. He is the first to the office every morning and the last to leave. Whenever I have a problem he helps me. Last month I was ill and he did a lot of my work too. I hope I can be like him one day.",
+      "names": [
+        {
+          "hanzi": "小王",
+          "pinyin": "Xiǎo Wáng",
+          "en": "Xiao Wang"
+        }
+      ],
+      "notes": "Band 3. Praise supported by two specific behaviours, not adjectives."
+    },
+    {
+      "id": "rd-b3-20",
+      "band": 3,
+      "genre": "story",
+      "title": "手机没电了",
+      "setting": "A dead phone in an unfamiliar part of town.",
+      "hanzi": "昨天下午，我的手机没有电了。我在外面，不能给朋友打电话，也不能看地图。后来我借了一个人的手机，给朋友打了电话。他很快就来了。以后出门的时候，我要先看好手机的电。",
+      "en": "Yesterday afternoon my phone ran out of battery. I was out and could not call my friend or look at a map. In the end I borrowed someone's phone and called him. He came quickly. In future, before going out, I will check my battery.",
+      "names": [],
+      "notes": "Band 3. A small failure with a lesson the narrator states plainly."
+    },
+    {
+      "id": "rd-b3-21",
+      "band": 3,
+      "genre": "essay",
+      "title": "公园的早上",
+      "setting": "A neighbourhood park before the day starts.",
+      "hanzi": "我家附近有一个公园。每天早上，很多老人在这里锻炼。有的走路，有的跑步，有的跳舞。我也常常来这里跑步。早上的公园很安静，人也不多。我喜欢在这里开始一天。",
+      "en": "There is a park near my home. Every morning many older people exercise here: some walk, some run, some dance. I often come here to run too. The park is quiet in the morning and not crowded. I like starting the day here.",
+      "names": [],
+      "notes": "Band 3. A place described by what different people do in it."
+    },
+    {
+      "id": "rd-b3-22",
+      "band": 3,
+      "genre": "story",
+      "title": "网购换衣服",
+      "setting": "An online order that arrives too small.",
+      "hanzi": "上个月，我在网上买了一件衣服。衣服到了以后，我发现太小了。我给商店打了电话，他们说可以换。今天新的衣服到了，很合适。网上买东西虽然方便，但是有时候要换。",
+      "en": "Last month I bought a piece of clothing online. When it arrived I found it was too small. I called the shop and they said I could exchange it. The new one came today and fits well. Shopping online is convenient, but sometimes you have to exchange things.",
+      "names": [],
+      "notes": "Band 3. A problem and its resolution, with 虽然 at the end to generalise."
+    },
+    {
+      "id": "rd-b3-23",
+      "band": 3,
+      "genre": "story",
+      "title": "坐错车",
+      "setting": "A journey that goes the wrong way for half an hour.",
+      "hanzi": "昨天我去朋友家，坐错了车。车开了半个小时，我才发现不对。我下车问路，一个女孩子告诉我怎么走。我又坐了一次车，到朋友家的时候已经晚了。",
+      "en": "Yesterday I went to a friend's place and got on the wrong bus. After half an hour I realised something was wrong. I got off and asked the way; a girl told me how to go. I took another bus and reached my friend's place late.",
+      "names": [],
+      "notes": "Band 3. A wrong turn told as a sequence, without dramatising it."
+    },
+    {
+      "id": "rd-b3-24",
+      "band": 3,
+      "genre": "message",
+      "title": "还书",
+      "setting": "A text arranging a library trip.",
+      "hanzi": "小王：我从图书馆借的三本书，明天要还。图书馆星期五下午关门比较早。你明天上午有时间吗？我们一起去。我可以帮你借书。图书馆里很安静。",
+      "en": "Xiao Wang: the three books I borrowed from the library are due back tomorrow. The library closes early on Friday afternoons. Do you have time tomorrow morning? Let's go together. I can help you borrow books while we are there.",
+      "names": [
+        {
+          "hanzi": "小王",
+          "pinyin": "Xiǎo Wáng",
+          "en": "Xiao Wang"
+        }
+      ],
+      "notes": "Band 3. A library errand with a reason to go in the morning."
+    },
+    {
+      "id": "rd-b3-25",
+      "band": 3,
+      "genre": "story",
+      "title": "借伞",
+      "setting": "Rain at the office door and one spare umbrella.",
+      "hanzi": "下午下班的时候，外面下着大雨。我没有带伞。一个同事看见了，把他的伞借给我。他说他还有一把。我打着伞回家，心里很谢谢他。第二天我把伞还给他，还买了一杯咖啡。",
+      "en": "It was pouring when work ended. I had not brought an umbrella. A colleague saw me and lent me his, saying he had another. I walked home under it, grateful. The next day I returned the umbrella and bought him a coffee.",
+      "names": [],
+      "notes": "Band 3. A favour and its repayment, both small and specific."
+    },
+    {
+      "id": "rd-b3-26",
+      "band": 3,
+      "genre": "notice",
+      "title": "停电通知",
+      "setting": "A power cut notice taped beside a lift.",
+      "hanzi": "请大家注意：因为电的问题，明天上午九点到十一点，我们楼没有电。电梯也不能用。请大家早一点儿准备，早一点儿回家。十一点以后会好。对不起，谢谢！",
+      "en": "Notice: because of a problem with the electricity, our building will have no power from nine to eleven tomorrow morning. The lift cannot be used either. Please prepare a little in advance. It will be back after eleven. Sorry, and thank you!",
+      "names": [],
+      "notes": "Band 3. A utilities notice with a cause, a window and a consequence for the lift."
+    },
+    {
+      "id": "rd-b3-27",
+      "band": 3,
+      "genre": "notice",
+      "title": "打扫小区",
+      "setting": "A neighbours' notice about a shared clean-up morning.",
+      "hanzi": "邻居们：这个星期六上午，我们一起打扫小区。大家可以带水，九点在楼下见。我们可以一起做，很快就好。中午我们一起吃饭。希望大家都能来。谢谢！",
+      "en": "Neighbours: this Saturday morning we are cleaning the compound together. Bring water; we will meet downstairs at nine. We will eat together at noon. I hope everyone can come. Thank you!",
+      "names": [],
+      "notes": "Band 3. A community notice that asks for a morning, not money."
+    },
+    {
+      "id": "rd-b3-28",
+      "band": 3,
+      "genre": "review",
+      "title": "一个电影",
+      "setting": "A short review of a film about going home.",
+      "hanzi": "昨天我看了一个电影，叫《回家》。电影讲的是一个年轻人离开城市，回家和爸爸妈妈一起生活的故事。故事不长，但是很好看。里面的人说得很少，但是我都明白。我觉得这是今年最好的电影。",
+      "en": "Yesterday I saw a film called Going Home. It tells the story of a young person who leaves the city and goes back to look after his parents. The story is not complicated but it is moving. The acting is good too. I think it is the best film this year.",
+      "names": [],
+      "notes": "Band 3. A review that names one virtue (the story is simple but moving) rather than a rating."
+    },
+    {
+      "id": "rd-b3-29",
+      "band": 3,
+      "genre": "review",
+      "title": "一本好书",
+      "setting": "A short review of a book about living slowly.",
+      "hanzi": "最近我看了一本书，叫《慢生活》。书里说，我们不需要很多钱，也可以过得很快乐。书里有很多小故事，告诉我们生活里最重要的不是工作，是家人和朋友。我同意这本书的话，也想把它介绍给你。",
+      "en": "I recently read a book called Slow Living. It says we do not need a lot of money to live happily. Through many small stories the author tells us that the most important thing in life is not work but family and friends. I agree with him and want to recommend the book to you.",
+      "names": [],
+      "notes": "Band 3. A review with a thesis, which is what separates it from a summary."
+    },
+    {
+      "id": "rd-b3-30",
+      "band": 3,
+      "genre": "essay",
+      "title": "学会说不",
+      "setting": "A short argument about a small word that is hard to say.",
+      "hanzi": "很多人不习惯说“不”。别人请我们帮忙，我们常常马上说“好”，但是心里其实不想做。这样时间长了，自己会很累。会说“不”不是不帮别人，是先想清楚自己能不能做。如果做不到，就说出来，别人也会明白。",
+      "en": "Many people are not used to saying no. When others ask for help we often say yes at once, though we do not really want to. Over time this is exhausting. Learning to say no is not refusing to help; it is thinking clearly about whether you can. If you cannot, say so, and others will understand.",
+      "names": [],
+      "notes": "Band 3. A mild opinion with a concession inside it, which is what makes it an essay."
+    },
+    {
+      "id": "rd-b3-31",
+      "band": 3,
+      "genre": "essay",
+      "title": "手机的好处和坏处",
+      "setting": "A balanced short piece on phones.",
+      "hanzi": "现在的人都有手机。手机很好，我们可以用它看新闻、买东西、和朋友说话。但是手机也有不好的地方。很多人每天看手机的时间太长，眼睛不好，也不和家人说话。我觉得手机是一个东西，我们应该用好它。",
+      "en": "Everyone has a phone now. Phones are good: we can read the news, buy things and talk to friends. But they have a bad side too. Many people spend too long on them, their eyes suffer, and they stop talking to their families. I think a phone is a tool, and we should use it well.",
+      "names": [],
+      "notes": "Band 3. Two sides, then a position: the structure of an exam essay without the stiffness."
+    },
+    {
+      "id": "rd-b3-32",
+      "band": 3,
+      "genre": "story",
+      "title": "送老师的礼物",
+      "setting": "A class decides what to give their teacher.",
+      "hanzi": "上个月是老师的生日。我们班想送老师一个礼物。大家说送花，但是花很快就会没有。后来我们决定，每个人写一句话，放在一个本子里。老师看到以后很高兴，说这是她收到最好的礼物。",
+      "en": "Last month was our teacher's birthday. Our class wanted to give her a present. Everyone said flowers, but flowers soon die. In the end we decided that each of us would write one sentence and put them in a notebook. When she saw it she was very happy and said it was the best present she had received.",
+      "names": [],
+      "notes": "Band 3. A class decision with a reason, and a present that is not bought."
+    },
+    {
+      "id": "rd-b3-33",
+      "band": 3,
+      "genre": "story",
+      "title": "公交车上的手机",
+      "setting": "A phone falls out of a bag on a crowded bus.",
+      "hanzi": "今天坐公交车的时候，我看见一个人的手机从包里出来了。我马上叫他，把手机给了他。他很谢谢我，说要请我喝咖啡。我说不用。虽然是一件小事，但是我很高兴。",
+      "en": "On the bus today I saw a phone fall out of someone's bag. I called him at once and gave it back. He thanked me warmly and said he would buy me a coffee. I said there was no need. It was a small thing, but it made me happy.",
+      "names": [],
+      "notes": "Band 3. A small incident with a refusal at the end, which keeps it from being a moral."
+    },
+    {
+      "id": "rd-b3-34",
+      "band": 3,
+      "genre": "story",
+      "title": "饭店等位",
+      "setting": "A Saturday dinner that starts with a wait.",
+      "hanzi": "星期六晚上，我们去一家很有名的饭馆吃饭。到的时候，里面人很多，我们等了半个小时才有桌子。虽然等得有点儿久，但是菜很好吃，服务也不错。下次我会早一点儿去。",
+      "en": "On Saturday evening we went to a well-known restaurant. When we arrived it was crowded and we waited half an hour for a table. The wait was a little long, but the food was good and the service fine. Next time I will go earlier.",
+      "names": [],
+      "notes": "Band 3. A night out told honestly: the wait is part of the evening."
+    },
+    {
+      "id": "rd-b3-35",
+      "band": 3,
+      "genre": "story",
+      "title": "第一次用洗衣机",
+      "setting": "A new washing machine and too much water.",
+      "hanzi": "上个月，我买了第一个洗衣机。第一次用的时候，我不知道要放多少水，后来水太多了。后来我问了楼下的人，才明白怎么用。现在我每个星期都用它洗衣服，非常方便。",
+      "en": "Last month I bought my first washing machine. The first time I used it I did not know how much water to put in, and there was far too much. Then I asked downstairs and understood how to use it. Now I wash clothes with it every week; it is very convenient.",
+      "names": [],
+      "notes": "Band 3. A first attempt that goes wrong in a concrete, domestic way."
+    },
+    {
+      "id": "rd-b3-36",
+      "band": 3,
+      "genre": "story",
+      "title": "空调坏了",
+      "setting": "A hot week and a broken air conditioner.",
+      "hanzi": "这几天天气很热，但是我们房间的空调坏了。晚上热得睡不着。我给王先生打了电话，他说星期一来看看。今天他来了，半个小时就好了。现在房间里很凉快。",
+      "en": "It has been very hot these days, but the air conditioner in our room broke. At night it was too hot to sleep. I called the landlord and he said he would come on Monday to fix it. Today the repairman came and had it working in half an hour. Now the room is cool.",
+      "names": [
+        {
+          "hanzi": "王先生",
+          "pinyin": "Wáng xiānsheng",
+          "en": "Mr Wang"
+        }
+      ],
+      "notes": "Band 3. A repair story with a timeline and a result you can feel."
+    },
+    {
+      "id": "rd-b3-37",
+      "band": 3,
+      "genre": "message",
+      "title": "楼上的声音",
+      "setting": "A downstairs neighbour asks for quiet.",
+      "hanzi": "小王：我住在你楼下。最近晚上十一点以后，楼上总是有很大的声音，我常常睡不着。我白天要上班，晚上想早一点儿休息。如果方便的话，能不能请你们小声一点儿？谢谢！",
+      "en": "Xiao Wang: I live downstairs from you. Lately after eleven at night there is always a lot of noise from upstairs and I often cannot sleep. If it is convenient, could you keep it down a little? Thank you!",
+      "names": [
+        {
+          "hanzi": "小王",
+          "pinyin": "Xiǎo Wáng",
+          "en": "Xiao Wang"
+        }
+      ],
+      "notes": "Band 3. A complaint that stays polite by naming the time and the problem, not the person."
+    },
+    {
+      "id": "rd-b3-38",
+      "band": 3,
+      "genre": "letter",
+      "title": "我的城市",
+      "setting": "A letter describing a new city to a friend.",
+      "hanzi": "小王：你好！我来这里三个月了。这个城市不大，但是很方便。我家附近有超市、医院和地铁站。周末我喜欢去公园走走。这里的人也很热情。希望你有一天能来看看。",
+      "en": "Xiao Wang, hello! I have been here three months. This city is not big but it is convenient. Near my home there are a supermarket, a hospital and a subway station. At weekends I like walking in the park. The people here are warm. I hope you can come and see it one day.",
+      "names": [
+        {
+          "hanzi": "小王",
+          "pinyin": "Xiǎo Wáng",
+          "en": "Xiao Wang"
+        }
+      ],
+      "notes": "Band 3. A letter that describes a place by its amenities, not its tourist sights."
+    },
+    {
+      "id": "rd-b3-39",
+      "band": 3,
+      "genre": "story",
+      "title": "没考好",
+      "setting": "A bad exam result and a teacher's response.",
+      "hanzi": "这次考试我没有考好。成绩出来的时候，我很难过。老师和我说话，问我是不是没有准备好。我说是。他说没关系，下次努力就好。我决定从今天开始，每天都复习。",
+      "en": "I did badly in this exam. When the results came out I was very sad. The teacher talked with me and asked whether I had not prepared properly. I said I had not. He said it was all right and to work harder next time. I decided to revise every day from now on.",
+      "names": [],
+      "notes": "Band 3. A setback handled without drama, ending in a concrete plan."
+    },
+    {
+      "id": "rd-b3-40",
+      "band": 3,
+      "genre": "message",
+      "title": "请假",
+      "setting": "A student asks a teacher for a day off.",
+      "hanzi": "王老师：我明天不能来上课，因为我要和妈妈去医院。医生说她的身体需要检查。我下午回来以后，会看同学记的笔记。我晚上会多看书。请您同意。",
+      "en": "Teacher Wang: I cannot come to class tomorrow because I am taking my mother to the hospital. The doctor says she needs some checks. When I get back in the afternoon I will look at a classmate's notes. Please may I be excused.",
+      "names": [
+        {
+          "hanzi": "王老师",
+          "pinyin": "Wáng lǎoshī",
+          "en": "Teacher Wang"
+        }
+      ],
+      "notes": "Band 3. A leave request: the reason, the plan to catch up, the polite close."
+    },
+    {
+      "id": "rd-b3-41",
+      "band": 3,
+      "genre": "story",
+      "title": "银行卡丢了",
+      "setting": "A lost bank card that comes back.",
+      "hanzi": "昨天我去超市买东西，要拿钱的时候发现银行卡不见了。我找了很久也没有找到。后来我打电话给银行，他们说有人找到了，送到银行来了。今天我去拿回了卡，里面没有少钱。",
+      "en": "Yesterday I went to the supermarket and found my bank card missing when I went to pay. I looked for a long time and could not find it. Then I called the bank and they said someone had found it and handed it in. Today I collected the card; no money was missing.",
+      "names": [],
+      "notes": "Band 3. Lost property at the scale of an adult: a card, a bank, a relief."
+    },
+    {
+      "id": "rd-b3-42",
+      "band": 3,
+      "genre": "review",
+      "title": "新开的饭馆",
+      "setting": "A first visit to a restaurant in the neighbourhood.",
+      "hanzi": "我们家附近新开了一家饭馆。上个星期我们去试了一次。饭馆不大，但是很干净。菜不贵，也很好吃。我们点了鱼和两个菜，一共八十块。服务也很热情。以后我们还会去。",
+      "en": "A new restaurant has opened near our home. We tried it last week. It is not big but it is clean. The food is not expensive and tastes good. We ordered fish and two dishes, eighty yuan in all. The service was warm. We will go again.",
+      "names": [],
+      "notes": "Band 3. A review that gives a price and a reason, not a rating out of five."
+    },
+    {
+      "id": "rd-b3-43",
+      "band": 3,
+      "genre": "review",
+      "title": "网上买的衣服",
+      "setting": "An online purchase that had to be exchanged.",
+      "hanzi": "我在网上买了一件衣服。衣服的颜色很好看，也很便宜。但是它比我想的小一点儿，所以我换了一件大的。商店很快就给我换了。虽然有一点儿不方便，但是我很满意。",
+      "en": "I bought a sweater online. The colour is nice and it was cheap. But it was a little smaller than I expected, so I exchanged it for a larger one. The shop exchanged it quickly. It was a little trouble, but I am satisfied.",
+      "names": [],
+      "notes": "Band 3. A consumer review with the flaw stated before the verdict."
+    },
+    {
+      "id": "rd-b3-44",
+      "band": 3,
+      "genre": "story",
+      "title": "第一次自己坐火车",
+      "setting": "A first solo train journey.",
+      "hanzi": "上个月，我第一次自己坐火车去外地。出发以前，妈妈一直告诉我要小心。我在车站找不到检票口，问了一个人。上车以后，我一直看着外边。三个小时以后，我到了。妈妈打电话来，我说我很好。",
+      "en": "Last month I took a train out of town by myself for the first time. Before I left, Mum kept telling me to be careful. At the station I could not find the ticket gate and asked a staff member. On the train I looked out of the window the whole way. Three hours later I arrived. Mum called; I said I was fine.",
+      "names": [],
+      "notes": "Band 3. A first solo trip told through the mother's worry, not the destination."
+    },
+    {
+      "id": "rd-b3-45",
+      "band": 3,
+      "genre": "message",
+      "title": "天气不好",
+      "setting": "A text about a delayed train.",
+      "hanzi": "小王：因为天气不好，明天的火车晚点了。我现在还在车站等。可能晚上八点到你那儿。你不要等我吃饭，也不要着急。到了我给你打电话，我们一起去吃饭。",
+      "en": "Xiao Wang: the train tomorrow is delayed because of the bad weather. I am still waiting at the station. I may not get to your place until eight tonight. Don't wait for me to eat. I will call when I arrive.",
+      "names": [
+        {
+          "hanzi": "小王",
+          "pinyin": "Xiǎo Wáng",
+          "en": "Xiao Wang"
+        }
+      ],
+      "notes": "Band 3. A travel delay message with the cause, the new time and the instruction."
+    },
+    {
+      "id": "rd-b3-46",
+      "band": 3,
+      "genre": "story",
+      "title": "学骑车",
+      "setting": "Learning to ride a bicycle in the compound.",
+      "hanzi": "小时候，我不会骑自行车。爸爸每个周末都教我。我常常从车上下来，但是每次都说再来一次。一个月以后，我终于会骑了。那天我骑着车在小区里玩了很久，非常高兴。",
+      "en": "As a child I could not ride a bicycle. Dad taught me every weekend. I fell many times, but each time I said let's try again. A month later I could finally ride. That day I rode round and round the compound, very happy.",
+      "names": [],
+      "notes": "Band 3. A learning story whose turn is the repetition, not a single triumph."
+    },
+    {
+      "id": "rd-b3-47",
+      "band": 3,
+      "genre": "notice",
+      "title": "自行车丢了",
+      "setting": "A missing bicycle notice taped in a stairwell.",
+      "hanzi": "谁看见我的自行车了？它是蓝色的，昨天下午放在楼下。今天早上就不见了。它跟了我五年，我很喜欢它。如果有人看见，请打电话告诉我。谢谢大家！",
+      "en": "Has anyone seen my bicycle? It is blue and I left it downstairs yesterday afternoon. This morning it was gone. If anyone has seen it, please call and tell me. Thank you!",
+      "names": [],
+      "notes": "Band 3. A lost-bike notice with the one detail that identifies it."
+    },
+    {
+      "id": "rd-b3-48",
+      "band": 3,
+      "genre": "story",
+      "title": "电梯里",
+      "setting": "Ten minutes stuck in a lift with a stranger.",
+      "hanzi": "今天早上坐电梯的时候，电梯突然不动了。里面只有我和一个老人。他有点儿害怕，我就和他说话，告诉他不要担心。十分钟以后，电梯又开了。他走的时候，一直说谢谢我。",
+      "en": "This morning the lift suddenly stopped. There were only me and an old man inside. He was a little frightened, so I talked to him and told him not to worry. Ten minutes later the lift started again. As he left he kept thanking me.",
+      "names": [],
+      "notes": "Band 3. A small emergency resolved by conversation."
+    },
+    {
+      "id": "rd-b3-49",
+      "band": 3,
+      "genre": "essay",
+      "title": "我的爱好变了",
+      "setting": "A short piece about outgrowing one hobby and finding another.",
+      "hanzi": "小时候，我最喜欢画画。后来上了中学，学习很忙，我就很少画了。现在我有了新的爱好：做饭。每个周末，我都会做一个新菜。虽然做得不太好，但是家人很喜欢吃。我觉得，爱好会变，但是喜欢一件事，这个不会变。",
+      "en": "As a child I loved drawing most. Then I started secondary school, study got busy and I rarely drew. Now I have a new hobby: cooking. Every weekend I make a new dish. I am not very good, but my family enjoys eating it. Hobbies change, I think, but the wish to do something you love does not.",
+      "names": [],
+      "notes": "Band 3. A reflective piece that earns its last sentence with two concrete hobbies."
+    },
+    {
+      "id": "rd-b3-50",
+      "band": 3,
+      "genre": "story",
+      "title": "早上的菜市场",
+      "setting": "A market run with a mother who knows everyone.",
+      "hanzi": "今天早上，我和妈妈去买菜。那里人很多，大家都在买新鲜的菜和水果。妈妈买了一条鱼、一些鸡蛋和很多菜。卖菜的人很热情，还送了我们一点儿东西。回家的路上，妈妈说，早上买菜最好。",
+      "en": "This morning I went to the market with Mum. It was crowded; everyone was buying fresh vegetables and fruit. Mum bought a fish, some eggs and a lot of greens. The seller was warm and even gave us some spring onions. On the way home Mum said the market is liveliest in the morning.",
+      "names": [],
+      "notes": "Band 3. A market scene told by what was bought and what was given free."
+    },
+    {
+      "id": "rd-b4-07",
+      "band": 4,
+      "genre": "news",
+      "title": "新地铁线开通",
+      "setting": "A local news brief about a new subway line.",
+      "hanzi": "本市第三条地铁昨天开始使用。新地铁从火车站到东部大学城，一共有十二个站，路上大约四十分钟。地铁公司表示，开始的两个星期，大家可以免费坐。很多学生说，以后上学方便多了。有人说，周末的车可以更多一些。",
+      "en": "The city's third subway line opened yesterday. It runs from the railway station to the eastern university town, with twelve stops and a journey of about forty minutes. The subway company says rides will be free for the first two weeks. Many students say getting to school will be much easier. Some people say there should be more trains at weekends.",
+      "names": [],
+      "notes": "Band 4. Local news: what opened, how long it takes, one free offer, one complaint."
+    },
+    {
+      "id": "rd-b4-08",
+      "band": 4,
+      "genre": "news",
+      "title": "老市场改造",
+      "setting": "A news item about a fifty-year-old market being rebuilt.",
+      "hanzi": "本市西边的老市场今年要变新了。这个市场已经有五十年历史，很多老人从小就在这里买东西。以后市场会更干净，也会有更多停车的地方。负责人说，市场变新的时候，旁边会开一个小市场，大家还是可以买到新鲜的菜。",
+      "en": "The old market in the west of the city is being renewed this year. It has a fifty-year history and many older people have shopped there since childhood. Afterwards it will be cleaner and have more parking. The person in charge says a small market will open beside it while the work is done, so people can still buy fresh vegetables.",
+      "names": [],
+      "notes": "Band 4. A redevelopment story told from the shoppers' side, with the temporary market as the useful detail."
+    },
+    {
+      "id": "rd-b4-09",
+      "band": 4,
+      "genre": "news",
+      "title": "大雨提醒",
+      "setting": "A weather warning issued by a city authority.",
+      "hanzi": "天气部门提醒，今天夜里到明天上午，本市有大雨。有的地方可能很大。请大家少出门，开车的朋友注意路上安全。如果家里有老人和小孩，请多关心他们。雨天路上不好走，请大家小心。",
+      "en": "The weather service warns that from tonight until tomorrow morning the city will have heavy rain, and in some places very heavy. Please go out less, and drivers should take care on the roads. If there are elderly people or children at home, look after them. The roads are bad in the rain, so please be careful.",
+      "names": [],
+      "notes": "Band 4. An official warning: the forecast, the instruction, the reason."
+    },
+    {
+      "id": "rd-b4-10",
+      "band": 4,
+      "genre": "news",
+      "title": "公交票变贵了",
+      "setting": "A news brief about bus fares rising.",
+      "hanzi": "从下个月一号开始，本市公交车票变贵了。普通车每次两块，空调车每次三块。学生和老人还是可以便宜一点儿。交通部门说，这次是因为油贵了。有人认为，公交车应该更便宜一些，这样开车的人会少一点儿。",
+      "en": "From the first of next month bus fares in the city will go up. An ordinary bus will cost two yuan a ride and an air-conditioned one three. Students and older people still get a discount. The transport department says it is because fuel has become expensive. Some people argue buses should be cheaper, so that fewer people drive.",
+      "names": [],
+      "notes": "Band 4. A fare story with the official reason and the public's counter-argument."
+    },
+    {
+      "id": "rd-b4-11",
+      "band": 4,
+      "genre": "report",
+      "title": "早餐调查",
+      "setting": "A short report on what young people eat in the morning.",
+      "hanzi": "最近，一个调查问了五百个年轻人早饭吃什么。结果是，百分之四十的人常常不吃早饭，百分之三十的人在路上买包子或者面包，只有百分之三十的人在家吃。调查还发现，不吃早饭的人，上午工作的时候更容易累。医生说，早饭要有鸡蛋、牛奶和水果。",
+      "en": "A recent survey asked five hundred young people what they eat for breakfast. It found that forty per cent often skip breakfast, thirty per cent buy buns or bread on the way, and only thirty per cent eat at home. It also found that people who skip breakfast tire more easily at work in the morning. Doctors say breakfast should include eggs, milk and fruit.",
+      "names": [],
+      "notes": "Band 4. A report built on percentages and one recommendation, not on adjectives."
+    },
+    {
+      "id": "rd-b4-12",
+      "band": 4,
+      "genre": "report",
+      "title": "阅读调查",
+      "setting": "A city reports on how much people read.",
+      "hanzi": "本市做了一个阅读调查。结果是，一个人一年读八本书，比去年多了一本。年轻人更喜欢在网上看书，老年人还是喜欢在家里看书。调查说，明年会多一万本新书，也会开更多小的看书的地方。",
+      "en": "The city carried out a reading survey. It found that a person reads eight books a year, one more than last year. Young people prefer reading online; older people still prefer reading at home. The survey says that next year there will be ten thousand new books and more small places to read.",
+      "names": [],
+      "notes": "Band 4. A survey report with a year-on-year figure and a plan."
+    },
+    {
+      "id": "rd-b4-13",
+      "band": 4,
+      "genre": "review",
+      "title": "一本旧书",
+      "setting": "A reader revisits a novel from childhood.",
+      "hanzi": "我最近读了一本旧书，叫《城南旧事》。这本书讲的是一个小女孩在北京生活的故事。书里的语言很简单，但是每一句话都很有味道。读的时候，我常常想起自己的小时候。如果你喜欢安静的故事，这本书很适合你。",
+      "en": "I recently read an old book called My Memories of Old Beijing. It tells the story of a little girl growing up in Beijing. The language is simple, but every sentence has flavour. While reading it I often remembered my own childhood. If you like quiet stories, this book will suit you.",
+      "names": [
+        {
+          "hanzi": "城南旧事",
+          "pinyin": "Chéngnán Jiùshì",
+          "en": "My Memories of Old Beijing"
+        }
+      ],
+      "notes": "Band 4. A review that praises simplicity, which is a claim about craft rather than taste."
+    },
+    {
+      "id": "rd-b4-14",
+      "band": 4,
+      "genre": "review",
+      "title": "一家小面馆",
+      "setting": "A tiny noodle shop run by a couple for twenty years.",
+      "hanzi": "公司旁边有一家小面馆，只有五张桌子。店里的两个人是一对老夫妻，他们已经开了二十年。面只有三种，但是每一种都很好吃。我最喜欢牛肉面，一碗十八块。中午人很多，常常要等。如果你不想等，可以下午两点以后去。",
+      "en": "Beside the office there is a small noodle shop with only five tables. The two people in the shop are an older couple who have run it for twenty years. There are only three kinds of noodles, but each is good. I like the beef noodles best, eighteen yuan a bowl. It is crowded at noon and you often have to wait. If you don't want to wait, go after two.",
+      "names": [],
+      "notes": "Band 4. A review that gives a price, a wait and a useful time to go."
+    },
+    {
+      "id": "rd-b4-15",
+      "band": 4,
+      "genre": "letter",
+      "title": "给父母的信",
+      "setting": "A letter home after six months in a new city.",
+      "hanzi": "爸爸妈妈：你们好！我来这个城市工作已经半年了。刚开始的时候，我什么都不习惯，现在好多了。我的工作不太忙，同事也很好。周末我常常自己做饭，还会做几道菜。你们不用担心我。等过年的时候，我就回家。",
+      "en": "Mum and Dad, hello. I have been working in this city for half a year. At first nothing felt familiar; now it is much better. My work is not too busy and my colleagues are kind. At weekends I often cook for myself and can make a few dishes. Don't worry about me. I will come home for the New Year.",
+      "names": [],
+      "notes": "Band 4. A letter that answers the question parents actually ask: are you eating, are you all right."
+    },
+    {
+      "id": "rd-b4-16",
+      "band": 4,
+      "genre": "letter",
+      "title": "给老同学的信",
+      "setting": "A letter to a university friend, five years on.",
+      "hanzi": "小李：你好！时间过得真快，我们大学毕业已经五年了。前几天我整理东西，看见了我们的照片，想起很多以前的事。听说你现在在上海工作，一切都好吗？下个月我要去上海出差，如果有时间，我们见一下吧。",
+      "en": "Xiao Li, hello. Time goes so fast; it is five years since we graduated. A few days ago, sorting through my things, I found our photo and remembered a lot. I hear you are working in Shanghai now; is everything well? I am going there on business next month. If there is time, let's meet.",
+      "names": [
+        {
+          "hanzi": "小李",
+          "pinyin": "Xiǎo Lǐ",
+          "en": "Xiao Li"
+        },
+        {
+          "hanzi": "上海",
+          "pinyin": "Shànghǎi",
+          "en": "Shanghai"
+        }
+      ],
+      "notes": "Band 4. A reunion letter that asks one question and proposes one meeting."
+    },
+    {
+      "id": "rd-b4-17",
+      "band": 4,
+      "genre": "message",
+      "title": "给同事的留言",
+      "setting": "A message moving a meeting and handing over a task.",
+      "hanzi": "小王：下午的会改到四点，会议室从三楼换到五楼。张经理今天不在，所以你先说。请你把上次的东西打印六份，开会以前放在桌子上。如果有人问价格，你就说我们下个星期告诉他。有不清楚的地方，给我打电话。",
+      "en": "Xiao Wang: the afternoon meeting has moved to four, and the room has changed from the third floor to the fifth. Manager Zhang is away today, so you open the meeting. Please print six copies of last week's material and put them on the table before it starts. If anyone asks about prices, say we will tell them next week. Call me if anything is unclear.",
+      "names": [
+        {
+          "hanzi": "小王",
+          "pinyin": "Xiǎo Wáng",
+          "en": "Xiao Wang"
+        },
+        {
+          "hanzi": "张经理",
+          "pinyin": "Zhāng jīnglǐ",
+          "en": "Manager Zhang"
+        }
+      ],
+      "notes": "Band 4. Workplace delegation: a changed time, a changed room, a task and a script for the client."
+    },
+    {
+      "id": "rd-b4-18",
+      "band": 4,
+      "genre": "message",
+      "title": "航班变了",
+      "setting": "A traveller texts about a delayed flight.",
+      "hanzi": "小王：我坐的航班晚点了，本来晚上七点起飞，现在要等到十点。机场人很多，我可能赶不上最后一班地铁。你不用来接我，我打车去酒店。到了以后给你发消息。明天的会我可能会晚到一点儿。",
+      "en": "Xiao Wang: my flight is delayed. It was meant to take off at seven tonight; now I have to wait until ten. The airport is crowded and I may miss the last subway. Don't come to meet me; I will take a taxi to the hotel. I will message you when I arrive. I may be a little late for tomorrow's meeting.",
+      "names": [
+        {
+          "hanzi": "小王",
+          "pinyin": "Xiǎo Wáng",
+          "en": "Xiao Wang"
+        }
+      ],
+      "notes": "Band 4. A delay message that solves the other person's problem before they offer."
+    },
+    {
+      "id": "rd-b4-19",
+      "band": 4,
+      "genre": "notice",
+      "title": "失物招领",
+      "setting": "A lost-property notice in a library.",
+      "hanzi": "请注意：昨天下午，有人在图书馆三楼看见一个黑色的书包。书包是新的，里面有一个本子、笔和眼镜。请丢东西的人到一楼办公室来拿。来的时候，请说清楚书包里有什么。我们等你。谢谢！",
+      "en": "Notice: yesterday afternoon a black schoolbag was found on the third floor of the library. Inside are a notebook, a pen and a pair of glasses. Whoever lost it should come to the first-floor office to collect it. When you come, please describe what is in the bag. We will be waiting. Thank you!",
+      "names": [],
+      "notes": "Band 4. Lost property with a verification step, which is what a real notice does."
+    },
+    {
+      "id": "rd-b4-20",
+      "band": 4,
+      "genre": "notice",
+      "title": "游泳馆规定",
+      "setting": "A numbered list of pool rules.",
+      "hanzi": "游泳馆规定：一、请先洗澡再下水。二、不会游泳的人请不要去深的地方。三、请不要在水的旁边跑。四、十二岁以下的小孩要有大人陪着。五、如果身体不舒服，请不要下水。六、请把自己的东西放好。谢谢大家！",
+      "en": "Pool rules: 1. Shower before entering the water. 2. Non-swimmers should not go into the deep end. 3. Do not run beside the water. 4. Children under twelve must be accompanied by an adult. 5. Do not enter the water if you feel unwell. 6. Keep your belongings safe. Thank you!",
+      "names": [],
+      "notes": "Band 4. Rules as a numbered list, which is how a pool actually posts them."
+    },
+    {
+      "id": "rd-b4-21",
+      "band": 4,
+      "genre": "notice",
+      "title": "房子出租",
+      "setting": "A flat-to-let advert on a noticeboard.",
+      "hanzi": "出租：两个房间和一个厅，五楼，有电梯。房子里有床、桌子、冰箱和洗衣机。附近有超市、医院和地铁站，生活很方便。房子很安静。每个月三千块，别的费用不算。想租的人请打电话 138 0000 0000。这里坐车很方便。",
+      "en": "To let: two bedrooms and a living room, fifth floor, with a lift. The flat has a bed, a desk, a fridge and a washing machine. Nearby are a supermarket, a hospital and a subway station, so daily life is convenient. Three thousand a month, other costs not included. Call 138 0000 0000 if you want to rent it. Transport here is convenient.",
+      "names": [],
+      "notes": "Band 4. A rental advert with the details a tenant checks first."
+    },
+    {
+      "id": "rd-b4-22",
+      "band": 4,
+      "genre": "notice",
+      "title": "招聘",
+      "setting": "A shop hiring two waiting staff.",
+      "hanzi": "招聘：本店需要两名服务员，年龄十八到三十五岁。要求：会说普通话，不怕累，周末可以上班。工资每月四千到五千，包吃。有兴趣的人请带身份证到店里来。地址：中山路八号。我们欢迎你。",
+      "en": "Hiring: this shop needs two waiting staff, aged eighteen to thirty-five. Requirements: speak Mandarin, not afraid of hard work, available at weekends. Pay is four to five thousand a month with meals included. Interested applicants should bring their ID card to the shop. Address: 8 Zhongshan Road. We welcome you.",
+      "names": [
+        {
+          "hanzi": "中山路",
+          "pinyin": "Zhōngshān Lù",
+          "en": "Zhongshan Road"
+        }
+      ],
+      "notes": "Band 4. A job advert with requirements, pay and an address."
+    },
+    {
+      "id": "rd-b4-23",
+      "band": 4,
+      "genre": "schedule",
+      "title": "游泳馆时间",
+      "setting": "A pool's opening hours and ticket prices.",
+      "hanzi": "游泳馆开门时间：星期一到星期五早上六点到晚上十点，星期六和星期天早上八点到晚上九点。每个月第一个星期一上午不开，我们要换水。学生票十五块，大人票三十块。请带学生证。谢谢！",
+      "en": "Pool opening hours: Monday to Friday, six in the morning to ten at night; Saturday and Sunday, eight in the morning to nine at night. It is closed on the morning of the first Monday of each month, when we change the water. Student tickets are fifteen yuan, adult tickets thirty. Please bring your student card. Thank you!",
+      "names": [],
+      "notes": "Band 4. A schedule with an exception, which is the part people actually need."
+    },
+    {
+      "id": "rd-b4-24",
+      "band": 4,
+      "genre": "dialogue",
+      "title": "在手机店",
+      "setting": "A phone that will not turn on.",
+      "hanzi": "“您好，我的手机不能开机了，可以帮我看看吗？” “好的，请等一下。是里面的东西坏了，换一个要两百块。” “这么贵？可以便宜一点儿吗？” “一百八，不能再少了。” “好，那我换一个。” “我们店的很好，可以用很久。”",
+      "en": "\"Hello, my phone won't turn on. Could you take a look?\" \"Certainly, one moment. Something inside has failed; a new one is two hundred.\" \"That much? Can you make it cheaper?\" \"One eighty, and I can't go lower.\" \"All right, I'll have it replaced.\" \"Ours are good and last a long time.\"",
+      "names": [],
+      "notes": "Band 4. A repair-shop exchange with a real negotiation, not a textbook one."
+    },
+    {
+      "id": "rd-b4-25",
+      "band": 4,
+      "genre": "dialogue",
+      "title": "在理发店",
+      "setting": "A haircut before a meeting.",
+      "hanzi": "“您好，想怎么理发？” “短一点儿，但是不要太多。” “好的。要不要洗一下？” “要，谢谢。大概多少钱？” “洗加理发，五十块。” “可以。我赶时间，能快一点儿吗？” “没问题，二十分钟就好。” “好的，请这边坐。” “谢谢。” “不客气。”",
+      "en": "\"Hello, how would you like it cut?\" \"A little shorter, but not too much.\" \"Fine. Would you like a wash?\" \"Yes, please. How much roughly?\" \"Wash and cut, fifty yuan.\" \"All right. I'm in a hurry; can you be quick?\" \"No problem, twenty minutes.\" \"Good, please sit here.\"",
+      "names": [],
+      "notes": "Band 4. A haircut conversation that carries a time constraint, which is what makes it real."
+    },
+    {
+      "id": "rd-b4-26",
+      "band": 4,
+      "genre": "story",
+      "title": "最后一班公交",
+      "setting": "A late night at the office and a ride home.",
+      "hanzi": "那天我在公司加班到十一点，出来的时候，最后一班公交车已经走了。我站在车站，不知道怎么办。这时，一个同事开车过来，问我去哪儿。他住的地方和我家不远，就送我回去了。第二天我请他喝了咖啡。",
+      "en": "That day I worked overtime until eleven. By the time I came out, the last bus had gone. I stood at the stop not knowing what to do. Just then a colleague drove up and asked where I was going. He lives near me, so he took me home. The next day I bought him a coffee.",
+      "names": [],
+      "notes": "Band 4. A rescue that is ordinary, with repayment at the scale of a coffee."
+    },
+    {
+      "id": "rd-b4-27",
+      "band": 4,
+      "genre": "story",
+      "title": "一张旧照片",
+      "setting": "A photograph found while tidying a room.",
+      "hanzi": "上个周末，我在家里整理房间，发现一张旧照片。照片上是我和爷爷，那时候我只有六岁。爷爷已经走了五年了。我看着照片，想起他教我写字、带我去公园的日子。那天晚上，我给妈妈打了电话，说了很久。",
+      "en": "Last weekend, tidying my room, I found an old photo. It was of me and my grandfather; I was only six then. He has been gone five years. Looking at it, I remembered the days he taught me to write and took me to the park. That evening I called my mother and we talked for a long time.",
+      "names": [],
+      "notes": "Band 4. Grief kept at the edge: the story is the phone call, not the loss."
+    },
+    {
+      "id": "rd-b4-28",
+      "band": 4,
+      "genre": "story",
+      "title": "雨天的出租车",
+      "setting": "A stranger offers a lift in the rain.",
+      "hanzi": "昨天下班的时候，外面下着大雨。我在路边等了很久，也没有等到出租车。后来，一个不认识的人把车停在我旁边，问我去哪儿。他说他可以带我一段。我有点儿害怕，但是还是上了车。下车的时候，我要给他钱，他没有要。",
+      "en": "It was pouring when work ended yesterday. I waited by the road for a long time and no taxi came. Then a stranger stopped his car beside me and asked where I was going. He said he could take me part of the way. I was a little frightened but got in anyway. When I got out I tried to give him money; he refused.",
+      "names": [],
+      "notes": "Band 4. A story that admits the fear and still lets the kindness stand."
+    },
+    {
+      "id": "rd-b4-29",
+      "band": 4,
+      "genre": "story",
+      "title": "搬家那天",
+      "setting": "A move that takes a whole day and ends with dinner.",
+      "hanzi": "去年九月，我搬到了现在住的地方。那天早上六点就开始搬东西。那一天的下午下了一点儿雨。朋友们都很帮忙，但是东西太多，我们搬到下午才完。晚上我们一起去吃了饭。虽然很累，但是看着新家，我很高兴。",
+      "en": "Last September I moved to where I live now. We started carrying things at six that morning. My friends were a great help, but there was too much, and we did not finish until the afternoon. In the evening we went out to eat together. I was tired, but looking at the new home I felt happy.",
+      "names": [],
+      "notes": "Band 4. A move told by its hours, with the new home as the closing image."
+    },
+    {
+      "id": "rd-b4-30",
+      "band": 4,
+      "genre": "story",
+      "title": "父亲的自行车",
+      "setting": "One bicycle across three stages of a family's life.",
+      "hanzi": "我小时候，爸爸每天骑自行车送我上学。那辆车很旧，但是很好骑。后来我上了中学，就自己走路了。那辆自行车一直在家里放着。去年爸爸把它修好了，现在他每天骑着它去买菜。那些日子很好。",
+      "en": "When I was small, Dad took me to school on his bicycle every day. The bike was old but rode well. Later I started secondary school and walked by myself. The bicycle stayed at home. Last year Dad repaired it, and now he rides it to the market every day.",
+      "names": [],
+      "notes": "Band 4. An object story that spans a childhood and a parent's old age."
+    },
+    {
+      "id": "rd-b4-31",
+      "band": 4,
+      "genre": "story",
+      "title": "卖花的人",
+      "setting": "A flower seller outside a compound gate.",
+      "hanzi": "我们小区门口有一个卖花的人。她每天早上来，晚上回去。她的花不贵，十块钱一把。有时候我下班路过，会买几把带回家。她总是笑着和我说话，问我今天过得怎么样。看见她，我就觉得一天很好。",
+      "en": "There is a flower seller at the gate of our compound. She comes every morning and goes home at night. Her flowers are cheap: ten yuan a bunch. Sometimes I pass after work and buy a few to take home. She always talks to me with a smile, asking how my day went. Seeing her makes the day feel good.",
+      "names": [],
+      "notes": "Band 4. A street portrait built from small transactions."
+    },
+    {
+      "id": "rd-b4-32",
+      "band": 4,
+      "genre": "story",
+      "title": "修鞋的人",
+      "setting": "A cobbler who has worked the same corner for twenty years.",
+      "hanzi": "我们楼下有一个修鞋的人。他在这里已经二十年了。他的东西不多，只有一个小桌子和一些东西。但是什么鞋他都能修。他的价格不贵，人也很好。现在很多人不修鞋了，他的生意没有以前好。但是他每天还是来。",
+      "en": "Downstairs from us there is a cobbler. He has worked here for twenty years. He does not have much: a small table and a few things. But he can repair any shoe. His prices are low and he is kind. Fewer people mend shoes now, so his business is not as good as before, but he still comes every day.",
+      "names": [],
+      "notes": "Band 4. A portrait of work that is disappearing, without sentimentality."
+    },
+    {
+      "id": "rd-b4-33",
+      "band": 4,
+      "genre": "story",
+      "title": "楼上的婚礼",
+      "setting": "A neighbour's wedding, heard through the floor.",
+      "hanzi": "上个月，我们楼上的邻居结婚了。他们请了很多人，楼下停了很多车。那天晚上声音很大，但是我为他们高兴。第二天，他们给每家送了一点儿糖。我妈妈说，这两个年轻人很好，以后一定会幸福。",
+      "en": "Last month our upstairs neighbours got married. They invited many people and the cars filled the road below. It was loud that night, but I was happy for them. The next day they gave every household some sweets. My mother said the two young people were good and would surely be happy.",
+      "names": [],
+      "notes": "Band 4. A wedding experienced as noise, sweets and a mother's verdict."
+    },
+    {
+      "id": "rd-b4-34",
+      "band": 4,
+      "genre": "story",
+      "title": "第一次面试",
+      "setting": "A first job interview at the end of university.",
+      "hanzi": "大学快毕业的时候，我去一家公司面试。前一天晚上，我紧张得睡不着。面试的时候，他们问了我很多问题，有的我答得很好，有的我不会。最后他们说，让我回去等消息。三天以后，他们打电话来，说我得到了这个工作。我高兴得跳了起来。",
+      "en": "As university was ending I went for an interview at a company. The night before, I was too nervous to sleep. In the interview they asked many questions; some I answered well, some I could not. At the end they told me to go home and wait. Three days later they called to say I had the job. I jumped for joy.",
+      "names": [],
+      "notes": "Band 4. A first interview with the nerves included, which is the honest part."
+    },
+    {
+      "id": "rd-b4-35",
+      "band": 4,
+      "genre": "story",
+      "title": "送外卖的人",
+      "setting": "A delivery rider in heavy rain.",
+      "hanzi": "昨天下大雨，我在家里点了一份外卖。送外卖的人来的时候，身上都是水。我把一杯热水给了他，他一直说谢谢。他说今天已经送了三十份，还有五份要送。我看着他走进雨里，心里很难受。",
+      "en": "It poured yesterday, so I ordered takeaway at home. When the rider arrived he was soaked through. I gave him a cup of hot water and he kept thanking me. He said he had already made thirty deliveries that day and had five more to go. Watching him walk back into the rain, I felt awful.",
+      "names": [],
+      "notes": "Band 4. A delivery story that notices the person, not the service."
+    },
+    {
+      "id": "rd-b4-36",
+      "band": 4,
+      "genre": "essay",
+      "title": "习惯的力量",
+      "setting": "A short piece on how habits accumulate.",
+      "hanzi": "我们每天做的事情，很多都是习惯。早上几点起床，先做什么，后做什么，时间长了，就不用想。好习惯让我们变好，坏习惯让我们变差。想有一个好习惯，不要想一天就做到，可以从小事开始。一天做一点儿，一年以后，你会发现自己变了很多。",
+      "en": "Many of the things we do each day are habits: what time we get up, what we do first and next. After a while we no longer think about them. Good habits make us better; bad ones make us worse. If you want a good habit, do not expect to manage it in a day; start with something small. A little each day, and after a year you will find you have changed a great deal.",
+      "names": [],
+      "notes": "Band 4. An essay whose argument is carried by the last example, not a slogan."
+    },
+    {
+      "id": "rd-b4-37",
+      "band": 4,
+      "genre": "essay",
+      "title": "旅行的意义",
+      "setting": "A short piece on why people travel.",
+      "hanzi": "很多人喜欢旅行，但是每个人旅行的原因不一样。有的人想看看不同的地方，有的人想休息，有的人想去找自己。我觉得，旅行最重要的不是去了多少地方，而是在路上，你有时间想一些平时不想的事。回来以后，你会更清楚自己要什么。",
+      "en": "Many people like travelling, but the reasons differ. Some want to see different places, some want rest, some want to find themselves. I think the most important part is not how many places you visit, but that on the way you have time to think about things you usually avoid. When you come back you know more clearly what you want.",
+      "names": [],
+      "notes": "Band 4. A travel essay that refuses the list of sights."
+    },
+    {
+      "id": "rd-b4-38",
+      "band": 4,
+      "genre": "essay",
+      "title": "会说话的人",
+      "setting": "A short piece about listening before speaking.",
+      "hanzi": "会说话不是话说得多，而是说得合适。有的人话不多，但是每句话都让人舒服；有的人说了很多，别人却不想听。会说话的人，先听别人说，再想自己说什么。他们知道什么时候说，也知道什么时候不说。这个能力，比会说外语还有用。",
+      "en": "Being good with words is not about saying a lot; it is about saying the right thing. Some people say little, but every sentence puts others at ease; some say a great deal and no one wants to listen. People who speak well listen first, then think about what to say. They know when to speak and when not to. That skill is more useful than speaking a foreign language.",
+      "names": [],
+      "notes": "Band 4. A mild argument with a comparative at the end to make the claim land."
+    },
+    {
+      "id": "rd-b4-39",
+      "band": 4,
+      "genre": "essay",
+      "title": "城市里的树",
+      "setting": "A short piece on trees on a city street.",
+      "hanzi": "我喜欢城市里的树。它们站在路边，看着人来人往。夏天，树给我们凉快；秋天，叶子变了颜色，很好看。树不会说话，但是它们让城市变得不那么冷。有时候我下班很累，看见路边的树，心里就会安静下来。",
+      "en": "I like the trees in the city. They stand by the road watching people come and go. In summer they give us cool shade; in autumn the leaves turn yellow and look beautiful. Trees cannot speak, but they make the city less cold. Sometimes when I am tired after work, seeing the trees by the road quiets my mind.",
+      "names": [],
+      "notes": "Band 4. A city essay with one concrete observation per season."
+    },
+    {
+      "id": "rd-b4-40",
+      "band": 4,
+      "genre": "essay",
+      "title": "为什么要睡觉",
+      "setting": "A short piece on the third of life spent asleep.",
+      "hanzi": "我们一生大概有三分之一的时间在睡觉。有的人觉得睡觉是浪费时间，其实不是。睡觉的时候，身体在休息，也在想白天的事。睡不好，第二天就没有力气，什么也做不好。所以，不管多忙，都要给自己留够睡觉的时间。",
+      "en": "We spend roughly a third of our lives asleep. Some think sleep is wasted time, but it is not. While we sleep the body rests and the mind works over the day. If you sleep badly you have no strength the next day and can do nothing well. So however busy you are, leave yourself enough time to sleep.",
+      "names": [],
+      "notes": "Band 4. A science-adjacent essay that stays inside the band's vocabulary."
+    },
+    {
+      "id": "rd-b4-41",
+      "band": 4,
+      "genre": "essay",
+      "title": "一个人吃饭",
+      "setting": "A short piece on eating alone without apology.",
+      "hanzi": "以前我觉得一个人吃饭很奇怪，现在我常常一个人吃。一个人吃饭的时候，我可以慢慢吃，也可以看书、看手机。不用等别人，也不用想说什么。有时候，一个人吃饭也是一种休息。当然，和朋友一起吃饭也很高兴。",
+      "en": "I used to think eating alone was strange; now I often do it. When I eat alone I can eat slowly and read or look at my phone. I do not have to wait for anyone or think of something to say. Sometimes eating alone is a kind of rest. Of course, eating with friends is good too.",
+      "names": [],
+      "notes": "Band 4. A small opinion that gives both sides without hedging into nothing."
+    },
+    {
+      "id": "rd-b4-42",
+      "band": 4,
+      "genre": "essay",
+      "title": "手机让我们更近了吗",
+      "setting": "A short piece on phones and distance.",
+      "hanzi": "手机让我们可以和很远的人说话，这是好事。但是我们也常常看见，一家人坐在一起，每个人都在看自己的手机。手机让远的人变近，也让近的人变远。我觉得，重要的不是手机，而是我们怎么用它。吃饭的时候，最好把手机放下来。",
+      "en": "Phones let us talk to people far away, which is good. But we also often see a family sitting together, each person looking at their own phone. Phones bring distant people closer and make close people distant. I think the important thing is not the phone but how we use it. At meals, it is best to put it down.",
+      "names": [],
+      "notes": "Band 4. A question title answered by a position, not by a complaint."
+    },
+    {
+      "id": "rd-b4-43",
+      "band": 4,
+      "genre": "essay",
+      "title": "学一门新语言",
+      "setting": "A short piece on the beginning of language learning.",
+      "hanzi": "学一门新语言，开始的时候总是很难。你会觉得自己什么都不会，别人说得很快，你听不懂。但是只要每天学一点儿，几个月以后，你会发现自己的听力变好了。学语言不是为了考试，是为了和更多的人说话。不要怕说错，说错了再改就好。",
+      "en": "Starting a new language is always hard. You feel you can do nothing, others speak quickly and you cannot follow. But if you learn a little every day, after a few months you will find your listening has improved. Learning a language is not for exams; it is to talk with more people. Do not be afraid of mistakes; make one and correct it.",
+      "names": [],
+      "notes": "Band 4. Advice grounded in the experience of the first months."
+    },
+    {
+      "id": "rd-b4-44",
+      "band": 4,
+      "genre": "essay",
+      "title": "什么是好工作",
+      "setting": "A short piece on what makes work good.",
+      "hanzi": "很多人觉得，工资高的工作就是好工作。但是工资不是全部。如果每天都很累，没有时间陪家人，钱多也不一定快乐。我觉得，好工作要有三个条件：第一，你喜欢做；第二，你能做好；第三，它能让你过上好生活。三个都有的工作不多，但是值得找。",
+      "en": "Many people think a job with a high salary is a good job. But salary is not everything. If you are exhausted every day and have no time for family, more money does not guarantee happiness. I think a good job has three conditions: first, you like doing it; second, you can do it well; third, it lets you live a good life. Jobs with all three are rare, but worth looking for.",
+      "names": [],
+      "notes": "Band 4. A three-part answer to a question the title asks."
+    },
+    {
+      "id": "rd-b4-45",
+      "band": 4,
+      "genre": "story",
+      "title": "老房子",
+      "setting": "A childhood home with a tree in the yard.",
+      "hanzi": "我小时候住在一个老房子里。房子不大，但是有一个小院子。院子里有一棵树，夏天我们常常在树下吃饭。后来我们搬走了，那个房子也没有了。现在我有时候还会想起那个院子，想起夏天的晚上。",
+      "en": "As a child I lived in an old house. It was not big, but it had a small yard. There was a tree in the yard, and in summer we often ate under it. Later we moved away and the house is gone. Now I sometimes still think of that yard, and of summer evenings.",
+      "names": [],
+      "notes": "Band 4. A memory piece that ends on an image rather than a lesson."
+    },
+    {
+      "id": "rd-b4-46",
+      "band": 4,
+      "genre": "story",
+      "title": "停电的那一天",
+      "setting": "A power cut that brings a compound outside.",
+      "hanzi": "去年夏天的一个晚上，我们小区突然停电了。房间里很热，我们都下楼了。楼下有很多人，大家坐在外面说话。有人拿来了水和水果，大家一起吃。那天晚上没有电视，没有手机，但是我们说了很多话。后来有电了，大家还有点儿不想回去。",
+      "en": "One evening last summer the power went out in our compound. The flat grew hot and we all went downstairs. Many people were there, sitting outside and talking. Someone brought water and fruit and we shared it. There was no television or phone that night, but we talked a great deal. When the power came back, people were a little reluctant to go in.",
+      "names": [],
+      "notes": "Band 4. A story about an inconvenience that turns into a community."
+    },
+    {
+      "id": "rd-b4-47",
+      "band": 4,
+      "genre": "story",
+      "title": "我的第一份工作",
+      "setting": "A first job at a ten-person company.",
+      "hanzi": "我的第一份工作是在一家小公司。公司只有十个人，但是大家关系很好。我刚去的时候，什么都不会，同事一点一点教我。那时候工资不高，但是我学到了很多东西。现在我已经换了工作，但是我还常常想起那里的同事。",
+      "en": "My first job was at a small company. There were only ten people, but everyone got along. When I started I could do nothing, and my colleagues taught me bit by bit. The pay was not high, but I learned a lot. I have changed jobs now, yet I still often think of those colleagues.",
+      "names": [],
+      "notes": "Band 4. A work story that values what was learned over what was earned."
+    },
+    {
+      "id": "rd-b4-48",
+      "band": 4,
+      "genre": "story",
+      "title": "一次误会",
+      "setting": "A friendship tested by an unanswered message.",
+      "hanzi": "上个月，我和朋友发生了一次误会。那天他给我发消息，我没有回。他以为我不愿意和他说话了。其实是我的手机没有电了。后来我们见面，我把事情说清楚，他笑了。他说下次有事要早一点儿说。我们都觉得，朋友之间，说话最重要。",
+      "en": "Last month a misunderstanding arose between me and a friend. He messaged me that day and I did not reply. He thought I did not want to talk to him. In fact my phone was dead. Later we met, I explained clearly, and he laughed. He said next time to say something earlier. We both felt that between friends, talking matters most.",
+      "names": [],
+      "notes": "Band 4. A misunderstanding resolved by explanation, not by apology alone."
+    },
+    {
+      "id": "rd-b4-49",
+      "band": 4,
+      "genre": "story",
+      "title": "存钱",
+      "setting": "A childhood habit that pays for a trip.",
+      "hanzi": "我从小就有一个习惯：把零花钱存起来。小时候是为了买东西，现在是为了去旅行。存钱不容易，看见喜欢的东西，很想买，但是我会先想一想：这个东西我真的需要吗？很多时候，答案是我不需要。几年下来，我存了不少钱。",
+      "en": "I have had a habit since childhood: saving my pocket money. As a child it was for toys; now it is for travel. Saving is not easy. When I see something I like I want to buy it, but I ask myself first: do I really need this? Often the answer is no. Over a few years I have saved quite a lot.",
+      "names": [],
+      "notes": "Band 4. A money story told through one repeated question."
+    },
+    {
+      "id": "rd-b4-50",
+      "band": 4,
+      "genre": "letter",
+      "title": "给管理处的信",
+      "setting": "A tenant writes about a lift that keeps breaking.",
+      "hanzi": "负责人：您好！我是三楼住的人。最近我们楼的电梯常常坏，有时候一个星期坏两次。楼里有老人和小孩，走楼梯很不方便。希望你们能早一点儿修好，也告诉我们什么时候能修。我等你们的消息。谢谢！",
+      "en": "Dear Sir at the management office, hello. I live on the third floor. Lately the lift in our building breaks often, sometimes twice a week. There are elderly people and children in the building, and the stairs are very inconvenient for them. I hope you can repair it soon and tell us when it will be done. Thank you!",
+      "names": [],
+      "notes": "Band 4. A complaint letter that is specific and polite, which is the hard version."
     }
   ]
 }
