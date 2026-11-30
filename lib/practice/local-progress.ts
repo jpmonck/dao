@@ -120,7 +120,7 @@ export function readLocalRadicals(storage?: Storage): LocalRadicalState {
   }
 }
 
-/** The same curve `PracticeSessionManager` uses for the account copy. */
+/** The same curve the account XP copy has always used. */
 export function levelForXp(totalXp: number): number {
   let level = 1;
   while (totalXp >= 100 * Math.pow(level, 1.5)) level += 1;
