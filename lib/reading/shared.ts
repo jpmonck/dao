@@ -90,14 +90,50 @@ export interface ReadingTokenView {
   gloss?: string;
 }
 
+/**
+ * One sentence of a text that has committed audio.
+ *
+ * `index` is the item-wide sentence index, the same number the generator used
+ * in `readSentenceKey(itemId, index)`. `file` is the resolved clip, or `null`
+ * when it was never generated — the player says so rather than pretending a
+ * browser voice is the recording.
+ */
+export interface ReadingSentenceView {
+  index: number;
+  text: string;
+  file: string | null;
+  tokens: ReadingTokenView[];
+}
+
+export interface ReadingTurnView {
+  speaker: 'A' | 'B';
+  pinyin: string;
+  en: string;
+  tokens: ReadingTokenView[];
+  /** Sentence-aligned tokens, present when the item has a reading audio track. */
+  sentences?: ReadingSentenceView[];
+}
+
+export interface ReadingAudioView {
+  talker: string;
+  label: string;
+  voice: string;
+  /** Total sentences in the item. */
+  sentences: number;
+  /** Sentences with no committed clip. */
+  missing: number;
+}
+
 export interface ReadingView {
   text: ReadingText;
   /** The proper nouns the text uses, glossed once. */
   names: ProperNoun[];
   coverage: Coverage;
-  turns: Array<{ speaker: 'A' | 'B'; pinyin: string; en: string; tokens: ReadingTokenView[] }>;
+  turns: ReadingTurnView[];
   /** Unknown words in the text, with the gloss the reader will need. */
   glossary: GlossaryEntry[];
+  /** Present for graded library items, whose sentences have committed audio. */
+  audio?: ReadingAudioView;
 }
 
 export const READING_BANDS = [1, 2, 3, 4, 5, 6, 7] as const;

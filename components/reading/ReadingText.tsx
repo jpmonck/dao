@@ -5,6 +5,11 @@ import Link from 'next/link';
 
 import { AddToDeck } from '@/components/reading/AddToDeck';
 import { FinishReading } from '@/components/reading/FinishReading';
+import {
+  ReadingAudioBar,
+  SentenceAudioButton,
+  useReadingAudio,
+} from '@/components/reading/ReadingAudio';
 import { COVERAGE_COPY, type ReadingTokenView, type ReadingView } from '@/lib/reading/shared';
 
 /**
@@ -66,8 +71,13 @@ export function ReadingText({ view, band }: { view: ReadingView; band: number })
  const fit = view.coverage.fit;
  const unknown = useMemo(() => view.glossary, [view.glossary]);
  const percent = (view.coverage.ratio * 100).toFixed(1);
- const prose = view.text.format === 'prose';
- const hasPinyin = view.turns.some((turn) => turn.pinyin.trim().length > 0);
+  const prose = view.text.format === 'prose';
+  const hasPinyin = view.turns.some((turn) => turn.pinyin.trim().length > 0);
+  const audioSentences = useMemo(
+    () => view.turns.flatMap((turn) => turn.sentences ?? []),
+    [view.turns],
+  );
+  const audio = useReadingAudio(audioSentences);
  const characters = [...view.text.turns.map((turn) => turn.hanzi).join('')].filter((character) =>
    /[\u4e00-\u9fff]/.test(character),
  ).length;
@@ -122,6 +132,14 @@ export function ReadingText({ view, band }: { view: ReadingView; band: number })
       </header>
 
       <div className="space-y-4 p-5">
+        {view.audio && audioSentences.length > 0 ? (
+          <ReadingAudioBar
+            label={view.audio.label}
+            sentences={audioSentences}
+            missing={view.audio.missing}
+            controller={audio}
+          />
+        ) : null}
         {view.turns.map((turn, index) => (
           <div key={`${turn.speaker}-${index}`} className="space-y-1">
             <p className="text-lg leading-loose" lang="zh-CN">
@@ -130,9 +148,19 @@ export function ReadingText({ view, band }: { view: ReadingView; band: number })
                   {turn.speaker}
                 </span>
               )}
-              {turn.tokens.map((token, tokenIndex) => (
-                <Token key={`${tokenIndex}-${token.text}`} token={token} reveal={revealAll} />
-              ))}
+              {turn.sentences && turn.sentences.length > 0
+                ? turn.sentences.map((sentence) => (
+                    <span key={sentence.index}>
+                      {sentence.tokens.map((token, tokenIndex) => (
+                        <Token key={`${tokenIndex}-${token.text}`} token={token} reveal={revealAll} />
+                      ))}
+                      <SentenceAudioButton sentence={sentence} controller={audio} />
+                      {' '}
+                    </span>
+                  ))
+                : turn.tokens.map((token, tokenIndex) => (
+                    <Token key={`${tokenIndex}-${token.text}`} token={token} reveal={revealAll} />
+                  ))}
             </p>
             {showPinyin && turn.pinyin && (
               <p className="text-sm leading-relaxed text-muted-foreground">{turn.pinyin}</p>

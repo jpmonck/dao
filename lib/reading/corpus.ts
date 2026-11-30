@@ -15,6 +15,7 @@
 import { getDialoguePacks } from "@/lib/content/dialogues";
 import { getCharacterRow, getWords } from "@/lib/content/load";
 import type { Word } from "@/content/schema";
+import { readingAudioForItem, readingSentences } from "@/lib/audio/reading-audio";
 import { libraryItems } from "./library";
 import {
   USABLE_COVERAGE,
@@ -27,9 +28,11 @@ import { buildLexicon, segment, type Lexicon } from "./segment";
 import {
   READING_BANDS,
   type RankedText,
+  type ReadingAudioView,
   type ReadingEntry,
   type ReadingText,
   type ReadingTokenView,
+  type ReadingTurnView,
   type ReadingView,
 } from "./shared";
 
@@ -40,10 +43,13 @@ export {
   isReadingBand,
   type RankedText,
   type ReadingBand,
+  type ReadingAudioView,
   type ReadingEntry,
+  type ReadingSentenceView,
   type ReadingText,
   type ReadingTokenView,
   type ReadingTurn,
+  type ReadingTurnView,
   type ReadingView,
 } from "./shared";
 
@@ -245,12 +251,45 @@ export function readText(id: string, band: number): ReadingView | null {
     };
   };
 
-  const turns = text.turns.map((turn) => ({
-    speaker: turn.speaker,
-    pinyin: turn.pinyin,
-    en: turn.en,
-    tokens: segment(turn.hanzi, lexicon, nameSet(text)).map(annotate),
-  }));
+  const turns: ReadingTurnView[] = [];
+  let sentenceCursor = 0;
+
+  for (const turn of text.turns) {
+    const tokens = segment(turn.hanzi, lexicon, nameSet(text)).map(annotate);
+    if (text.format !== "prose") {
+      turns.push({ speaker: turn.speaker, pinyin: turn.pinyin, en: turn.en, tokens });
+      continue;
+    }
+
+    const sentences = readingSentences(turn.hanzi).map((sentence) => {
+      const index = sentenceCursor;
+      sentenceCursor += 1;
+      return {
+        index,
+        text: sentence,
+        file: null as string | null,
+        tokens: segment(sentence, lexicon, nameSet(text)).map(annotate),
+      };
+    });
+    turns.push({ speaker: turn.speaker, pinyin: turn.pinyin, en: turn.en, tokens, sentences });
+  }
+
+  let audio: ReadingAudioView | undefined;
+  if (text.format === "prose" && sentenceCursor > 0) {
+    const resolved = readingAudioForItem(text.id, sentenceCursor);
+    for (const turn of turns) {
+      for (const sentence of turn.sentences ?? []) {
+        sentence.file = resolved.files[sentence.index] ?? null;
+      }
+    }
+    audio = {
+      talker: resolved.talker,
+      label: resolved.label,
+      voice: resolved.voice,
+      sentences: sentenceCursor,
+      missing: resolved.missing,
+    };
+  }
 
   const glossary = coverage.unknown.map((entry) => {
     const word = byHanzi.get(entry.text);
@@ -276,7 +315,7 @@ export function readText(id: string, band: number): ReadingView | null {
     };
   });
 
-  return { text, names: text.names, coverage, turns, glossary };
+  return { text, names: text.names, coverage, turns, glossary, audio };
 }
 
 /**
