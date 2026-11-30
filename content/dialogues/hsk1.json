@@ -28,13 +28,13 @@
           "speaker": "B",
           "hanzi": "是，我是学生。你好！",
           "pinyin": "shì，wǒ shì xué sheng。nǐ hǎo！",
-          "en": "Yes, I'm a student. Nice to meet you!"
+          "en": "Yes, I'm a student. Hello!"
         },
         {
           "speaker": "A",
           "hanzi": "你好！再见！",
           "pinyin": "nǐ hǎo！zài jiàn！",
-          "en": "Nice to meet you! Goodbye!"
+          "en": "Hello! Goodbye!"
         },
         {
           "speaker": "B",

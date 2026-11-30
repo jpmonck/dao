@@ -120,6 +120,26 @@ describe("unit practice pack", () => {
     }
   });
 
+  it("keeps every dialogue-sourced prompt in step with the authored gloss", () => {
+    // The pack is generated, but the dialogue is authored. Rebuilding without
+    // regenerating (or regenerating without rebuilding) used to leave a prompt
+    // saying "Nice to meet you!" over 你好, so the two files are compared here
+    // rather than trusted to move together.
+    for (const unit of bandOneAndTwo) {
+      const practice = getUnitPractice(unit.id);
+      assert.ok(practice);
+      for (const exercise of practice.exercises) {
+        if (exercise.source !== "dialogue") continue;
+        const dialogue = getDialogue(exercise.originUnitId ?? "");
+        assert.ok(dialogue, `${exercise.id} names a dialogue that exists`);
+        const turn = dialogue.turns[exercise.exampleIndex];
+        assert.ok(turn, `${exercise.id} points at a missing dialogue turn`);
+        assert.equal(exercise.exampleZh, turn.hanzi, `${exercise.id} changed the sentence`);
+        assert.equal(exercise.prompt, turn.en, `${exercise.id} changed the gloss`);
+      }
+    }
+  });
+
   it("keeps exercise ids unique inside a unit", () => {
     for (const unit of bandOneAndTwo) {
       const practice = getUnitPractice(unit.id);
