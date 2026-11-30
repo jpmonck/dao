@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Search, Grid, List } from 'lucide-react';
 import { RadicalCard } from '../learning/RadicalCard';
 import {
+  isMastered,
   levelForXp,
   readLocalRadicals,
   RADICALS_CHANGED_EVENT,
@@ -14,17 +15,10 @@ import type { RadicalEntry } from '@/content/schema';
 
 interface UserProgress {
   radical_id: string;
-  mastery_level: number;
-}
-
-function localProgressMap(
-  radicals: Record<string, { mastery: number }>,
-): Record<string, UserProgress> {
-  const map: Record<string, UserProgress> = {};
-  for (const [id, progress] of Object.entries(radicals)) {
-    map[id] = { radical_id: id, mastery_level: progress.mastery };
-  }
-  return map;
+  /** Correct / practised. A measurement, not a verdict. */
+  accuracy: number;
+  /** True only when `isMastered` says so: spaced success, not one click. */
+  mastered: boolean;
 }
 
 export function RadicalNavigation() {
@@ -44,7 +38,15 @@ export function RadicalNavigation() {
     // is no account read: radicals are content, and progress is local.
     const onLocalChange = () => {
       const local = readLocalRadicals();
-      setUserProgress(localProgressMap(local.radicals));
+      const map: Record<string, UserProgress> = {};
+      for (const [id, progress] of Object.entries(local.radicals)) {
+        map[id] = {
+          radical_id: id,
+          accuracy: progress.accuracy,
+          mastered: isMastered(progress),
+        };
+      }
+      setUserProgress(map);
       setUserLevel(levelForXp(local.xp));
     };
     onLocalChange();
@@ -61,10 +63,10 @@ export function RadicalNavigation() {
     // Status filter
     const progress = userProgress[radical.id];
     const unlocked = userLevel >= radical.unlocked_at_level;
-    const mastered = progress && progress.mastery_level >= 90;
+    const mastered = progress?.mastered === true;
 
     if (filter === 'learned' && !mastered) return false;
-    if (filter === 'learning' && (!progress || progress.mastery_level === 0 || mastered)) return false;
+    if (filter === 'learning' && (!progress || progress.accuracy === 0 || mastered)) return false;
     if (filter === 'locked' && unlocked) return false;
 
     return true;
@@ -137,7 +139,8 @@ export function RadicalNavigation() {
                     character: radical.radical,
                     meaning: radical.meaning,
                     story: radical.story_mnemonic,
-                    mastery: progress?.mastery_level || 0,
+                    accuracy: progress?.accuracy ?? 0,
+                    mastered: progress?.mastered === true,
                     unlocked: unlocked,
                     difficulty_level: radical.difficulty_level,
                     unlocked_at_level: radical.unlocked_at_level,
@@ -164,7 +167,12 @@ export function RadicalNavigation() {
       <div className="mt-4 pt-4 border-t border-border text-sm text-text-muted">
         <div className="flex justify-between">
           <span>总计: {radicals.length}</span>
-          <span>已掌握: {Object.values(userProgress).filter(p => p.mastery_level >= 90).length}</span>
+          {/*
+            Only an earned verdict counts. Before this, the number was
+            "radicals whose accuracy is over 90%", which one correct answer
+            satisfied; now it is `isMastered`, which needs spaced success.
+          */}
+          <span>已掌握: {Object.values(userProgress).filter(p => p.mastered).length}</span>
         </div>
       </div>
     </div>

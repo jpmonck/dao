@@ -1,7 +1,8 @@
-import { recordRadicalAnswer } from '@/lib/practice/local-progress';
+import { isMastered, recordRadicalAnswer } from '@/lib/practice/local-progress';
 
 export interface RadicalAnswerResult {
   xpEarned: number;
+  /** True only when the answer earned mastery: spaced success, not one hit. */
   masteryUpdated: boolean;
   /** False when this browser refused the write. The callers say so. */
   saved: boolean;
@@ -27,9 +28,11 @@ export class RadicalPracticeManager {
 
   async recordAnswer(radicalId: string, isCorrect: boolean): Promise<RadicalAnswerResult> {
     const local = recordRadicalAnswer(radicalId, isCorrect);
-    const masteryLevel = local.radical?.mastery ?? 0;
     const xpEarned = isCorrect ? 10 : 0;
-    const masteryUpdated = masteryLevel >= 90 && local.radical?.practiced === 1;
+    // One correct answer used to flip this to true, because the side bar
+    // treated `mastery >= 90` as mastered and one answer was 100%. The verdict
+    // now comes from the record's spaced evidence.
+    const masteryUpdated = isMastered(local.radical);
 
     return { xpEarned, masteryUpdated, saved: local.saved };
   }

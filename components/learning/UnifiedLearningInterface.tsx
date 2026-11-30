@@ -5,6 +5,7 @@ import { RadicalCard } from './RadicalCard';
 import { GameProgress } from './GameProgress';
 import { RadicalDetailView } from '@/components/radicals/RadicalDetailView';
 import {
+  isMastered,
   levelForXp,
   readLocalRadicals,
   RADICALS_CHANGED_EVENT,
@@ -14,7 +15,10 @@ import type { RadicalEntry } from '@/content/schema';
 
 interface UserProgress {
   radical_id: string;
-  mastery_level: number;
+  /** Correct / practised. */
+  accuracy: number;
+  /** Earned mastery, from `isMastered`. */
+  mastered: boolean;
   unlocked: boolean;
 }
 
@@ -49,8 +53,9 @@ export function UnifiedLearningInterface() {
       for (const [id, progress] of Object.entries(local.radicals)) {
         progressMap[id] = {
           radical_id: id,
-          mastery_level: progress.mastery,
-          unlocked: progress.mastery > 0,
+          accuracy: progress.accuracy,
+          mastered: isMastered(progress),
+          unlocked: progress.accuracy > 0,
         };
       }
       setUserProgress(progressMap);
@@ -96,7 +101,8 @@ export function UnifiedLearningInterface() {
                     character: radical.radical,
                     meaning: radical.meaning,
                     story: radical.story_mnemonic,
-                    mastery: progress?.mastery_level || 0,
+                    accuracy: progress?.accuracy ?? 0,
+                    mastered: progress?.mastered === true,
                     unlocked: unlocked,
                     difficulty_level: radical.difficulty_level,
                     unlocked_at_level: radical.unlocked_at_level,

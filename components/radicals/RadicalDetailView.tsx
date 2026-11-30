@@ -7,7 +7,14 @@ import { createClient } from '@/lib/supabase/client';
 import { useLanguage } from '@/lib/i18n/language-context';
 import { TextWithPinyinUnderneath } from '@/components/i18n/TextWithPinyin';
 import { loadPinyinReader } from '@/lib/i18n/pinyin-reader';
-import { readLocalRadicals, RADICALS_CHANGED_EVENT } from '@/lib/practice/local-progress';
+import {
+  isMastered,
+  MASTERY_MIN_CORRECT,
+  MASTERY_MIN_SITTINGS,
+  readLocalRadicals,
+  RADICALS_CHANGED_EVENT,
+  type LocalRadicalProgress,
+} from '@/lib/practice/local-progress';
 
 interface Radical {
   id: string;
@@ -59,7 +66,7 @@ export function RadicalDetailView({ radical, onStartPractice, userLevel }: Radic
   const { t, language } = useLanguage();
   const [characters, setCharacters] = useState<any[]>([]);
   const [loading, setLoading] = useState(false);
-  const [mastery, setMastery] = useState(0);
+  const [progress, setProgress] = useState<LocalRadicalProgress | null>(null);
 
   useEffect(() => {
     if (radical) {
@@ -68,7 +75,7 @@ export function RadicalDetailView({ radical, onStartPractice, userLevel }: Radic
     }
     const onLocalChange = () => {
       if (!radical) return;
-      setMastery(readLocalRadicals().radicals[radical.id]?.mastery ?? 0);
+      setProgress(readLocalRadicals().radicals[radical.id] ?? null);
     };
     window.addEventListener(RADICALS_CHANGED_EVENT, onLocalChange);
     return () => window.removeEventListener(RADICALS_CHANGED_EVENT, onLocalChange);
@@ -102,8 +109,8 @@ export function RadicalDetailView({ radical, onStartPractice, userLevel }: Radic
   function loadUserProgress() {
     if (!radical || !radical.id) return;
     // The browser record is the record. There is no account read here: a
-    // radical is content, and mastery lives in `dao.radicals.v1`.
-    setMastery(readLocalRadicals().radicals[radical.id]?.mastery ?? 0);
+    // radical is content, and progress lives in `dao.radicals.v1`.
+    setProgress(readLocalRadicals().radicals[radical.id] ?? null);
   }
 
   if (!radical) {
@@ -144,10 +151,23 @@ export function RadicalDetailView({ radical, onStartPractice, userLevel }: Radic
               <div className="text-xl opacity-90">{radicalPinyin}</div>
             )}
           </div>
-          {mastery > 0 && (
+          {progress && progress.practiced > 0 && (
             <div className="text-right">
-              <div className="text-3xl font-bold">{mastery}%</div>
-              <div className="text-sm opacity-75">Mastery</div>
+              <div className="text-3xl font-bold">{progress.accuracy}%</div>
+              {/*
+                The number is accuracy until the verdict is earned. One right
+                answer is 100% accuracy and zero mastery; calling that
+                "Mastery" was the lie this fixes.
+              */}
+              <div className="text-sm opacity-75">
+                {isMastered(progress) ? '已掌握' : 'Accuracy'}
+              </div>
+              {!isMastered(progress) && (
+                <div className="mt-1 text-xs opacity-75 tabular-nums">
+                  {progress.correct}/{MASTERY_MIN_CORRECT} correct ·{' '}
+                  {progress.correctSittings}/{MASTERY_MIN_SITTINGS} sittings
+                </div>
+              )}
             </div>
           )}
         </div>

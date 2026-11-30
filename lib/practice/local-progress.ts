@@ -7,10 +7,16 @@
  * state; a reload erased them. That is the same failure the legacy lesson page
  * had, one surface over.
  *
- * This module is the device record: per-radical counts and mastery, plus the XP
- * the sidebar shows. It is written before any account call and read on load, so
- * an anonymous learner keeps real progress and a signed-in learner keeps it
- * when the account service is slow or paused.
+ * This module is the device record: per-radical counts, accuracy and earned
+ * mastery, plus the XP the sidebar shows. It is written before any account call
+ * and read on load, so an anonymous learner keeps real progress and a
+ * signed-in learner keeps it when the account service is slow or paused.
+ *
+ * Accuracy and mastery are deliberately separate. `accuracy` is `correct /
+ * practiced`, which one answer can make 100%; `isMastered` is the verdict and
+ * needs spaced success (see `MASTERY_MIN_CORRECT`, `SITTING_GAP_MS`). The old
+ * store wrote the raw ratio into a field called `mastery`, so every record is
+ * re-judged from its counts on read rather than trusted.
  *
  * Shape is one key so the counts and the XP cannot disagree after a failed
  * second write. Unknown fields and malformed rows are dropped on read rather
@@ -24,12 +30,44 @@ const MAX_RADICALS = 500;
 const RADICAL_ID = /^[\p{L}\p{N}.:_-]{1,64}$/u;
 const XP_PER_CORRECT = 10;
 
+/**
+ * Mastery is spaced success, not a lucky first answer.
+ *
+ * The old rule was `correct / practiced`, so one right answer was 100%
+ * "mastery" and the sidebar labelled 人 已掌握 after a single click. Mastery
+ * now requires all three of:
+ *
+ *   - at least 3 correct answers,
+ *   - spread across at least 2 distinct sittings,
+ *   - at 90% accuracy or better.
+ *
+ * A sitting is defined by time, not by page load: correct answers less than
+ * `SITTING_GAP_MS` apart count as one sitting, because a learner answering
+ * three cards in a minute has retrieved the character once, from one memory.
+ * Days would be stricter but need a calendar and a timezone, and the learner
+ * can answer at 23:59 and 00:01. Ten minutes is the smallest gap that can only
+ * be crossed by leaving and coming back, and it needs no clock at render time:
+ * only the timestamp already stored with the answer.
+ */
+export const SITTING_GAP_MS = 10 * 60 * 1000;
+export const MASTERY_MIN_CORRECT = 3;
+export const MASTERY_MIN_SITTINGS = 2;
+export const MASTERY_MIN_ACCURACY = 90;
+
 export interface LocalRadicalProgress {
   practiced: number;
   correct: number;
-  /** 0–100, the same scale `user_radical_progress.mastery_level` uses. */
-  mastery: number;
+  /**
+   * 0–100, `correct / practiced`. This is a measurement, not a verdict: the
+   * learner has not mastered the radical until `isMastered` says so, and the
+   * UI must call this number accuracy until then.
+   */
+  accuracy: number;
+  /** Distinct sittings that correct answers span (see `SITTING_GAP_MS`). */
+  correctSittings: number;
   lastPracticedAt: string | null;
+  /** When the most recent correct answer happened; drives the sitting count. */
+  lastCorrectAt: string | null;
 }
 
 export interface LocalRadicalState {
@@ -74,13 +112,22 @@ function parseRadical(value: unknown): LocalRadicalProgress | null {
   const practiced = count(record.practiced);
   const correct = count(record.correct);
   if (practiced === null || correct === null || correct > practiced) return null;
-  const mastery = count(record.mastery);
-  if (mastery === null || mastery > 100) return null;
+  /**
+   * The stored percentage is never trusted. The old formula wrote
+   * `mastery: 100` after one answer, and rows from that era carry no sitting
+   * evidence at all, so they read back unmastered and must earn it again.
+   * Recomputing here is the migration: no learner keeps a verdict they did
+   * not earn, and a malformed or stale number cannot outlive the counts.
+   */
+  const accuracy = practiced > 0 ? Math.round((correct / practiced) * 100) : 0;
+  const correctSittings = Math.min(correct, count(record.correctSittings) ?? 0);
   return {
     practiced,
     correct,
-    mastery,
+    accuracy,
+    correctSittings,
     lastPracticedAt: iso(record.lastPracticedAt),
+    lastCorrectAt: iso(record.lastCorrectAt),
   };
 }
 
@@ -125,6 +172,24 @@ export function levelForXp(totalXp: number): number {
   let level = 1;
   while (totalXp >= 100 * Math.pow(level, 1.5)) level += 1;
   return Math.min(level, 100);
+}
+
+/**
+ * The only place "mastered" is decided.
+ *
+ * Accuracy is a measurement; mastery is a verdict, and the verdict needs
+ * evidence that survives a break: three correct answers over at least two
+ * sittings, still at 90% or better. `mastery` was the old field name for the
+ * percentage and one answer could set it to 100; nothing reads that field any
+ * more, so every existing record is re-judged by this function.
+ */
+export function isMastered(progress: LocalRadicalProgress | null | undefined): boolean {
+  if (!progress) return false;
+  return (
+    progress.correct >= MASTERY_MIN_CORRECT &&
+    progress.correctSittings >= MASTERY_MIN_SITTINGS &&
+    progress.accuracy >= MASTERY_MIN_ACCURACY
+  );
 }
 
 function write(state: LocalRadicalState, storage?: Storage): boolean {
@@ -177,16 +242,32 @@ export function recordRadicalAnswer(
   const previous = state.radicals[radicalId] ?? {
     practiced: 0,
     correct: 0,
-    mastery: 0,
+    accuracy: 0,
+    correctSittings: 0,
     lastPracticedAt: null,
+    lastCorrectAt: null,
   };
   const practiced = previous.practiced + 1;
   const correct = previous.correct + (isCorrect ? 1 : 0);
+  /**
+   * A correct answer starts a new sitting only when it follows the previous
+   * correct one by `SITTING_GAP_MS`. A wrong answer neither ends a sitting nor
+   * starts one: the same retrieval a minute later is still the same sitting.
+   */
+  let correctSittings = previous.correctSittings;
+  if (isCorrect) {
+    const previousAt = previous.lastCorrectAt ? Date.parse(previous.lastCorrectAt) : null;
+    const sameSitting =
+      previousAt !== null && now.getTime() - previousAt < SITTING_GAP_MS;
+    if (!sameSitting) correctSittings += 1;
+  }
   const radical: LocalRadicalProgress = {
     practiced,
     correct,
-    mastery: Math.min(100, Math.round((correct / practiced) * 100)),
+    accuracy: Math.round((correct / practiced) * 100),
+    correctSittings,
     lastPracticedAt: now.toISOString(),
+    lastCorrectAt: isCorrect ? now.toISOString() : previous.lastCorrectAt,
   };
   const xp = state.xp + (isCorrect ? XP_PER_CORRECT : 0);
   const saved = write(

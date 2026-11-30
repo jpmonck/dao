@@ -8,7 +8,10 @@ interface RadicalCardProps {
     character: string;
     meaning: string;
     story?: string;
-    mastery?: number;
+    /** Correct / practised, 0–100. Shown as a number, never as a verdict. */
+    accuracy?: number;
+    /** Earned mastery (`isMastered`), not a threshold on the percentage. */
+    mastered?: boolean;
     unlocked: boolean;
     difficulty_level: number;
     unlocked_at_level: number;
@@ -19,7 +22,8 @@ interface RadicalCardProps {
 
 export function RadicalCard({ radical, onSelect, userLevel = 1 }: RadicalCardProps) {
   const isUnlocked = radical.unlocked && userLevel >= radical.unlocked_at_level;
-  const mastery = radical.mastery || 0;
+  const accuracy = radical.accuracy || 0;
+  const mastered = radical.mastered === true;
 
   const handleClick = () => {
     console.log('RadicalCard clicked:', { radical, isUnlocked, userLevel });
@@ -41,21 +45,21 @@ export function RadicalCard({ radical, onSelect, userLevel = 1 }: RadicalCardPro
  }`}
       onClick={handleClick}
     >
-      {/* Mastery Indicator */}
-      {isUnlocked && mastery > 0 && (
+      {/* Accuracy Indicator — the star is the earned verdict, not 90%. */}
+      {isUnlocked && accuracy > 0 && (
         <div className="absolute -top-2 -right-2 z-10">
           <div className="relative">
             <div className={`
               w-10 h-10 rounded-full flex items-center justify-center text-brand-contrast text-xs font-bold
-              ${mastery >= 90 ? 'bg-success' :
-                mastery >= 70 ? 'bg-brand' :
-                mastery >= 50 ? 'bg-warning' :
+              ${mastered ? 'bg-success' :
+                accuracy >= 70 ? 'bg-brand' :
+                accuracy >= 50 ? 'bg-warning' :
                 'bg-gradient-to-r from-border to-text-muted'
               }
             `}>
-              {mastery}%
+              {accuracy}%
             </div>
-            {mastery >= 90 && (
+            {mastered && (
               <Star className="absolute -top-1 -right-1 w-4 h-4 text-warning fill-warning" />
             )}
           </div>
@@ -89,18 +93,18 @@ export function RadicalCard({ radical, onSelect, userLevel = 1 }: RadicalCardPro
       </div>
 
       {/* Progress Bar */}
-      {isUnlocked && mastery > 0 && (
+      {isUnlocked && accuracy > 0 && (
         <div className="w-full bg-border rounded-full h-2 mb-2">
           <div
             className={`
               h-2 rounded-full
-              ${mastery >= 90 ? 'bg-gradient-to-r from-success/40 to-success' :
-                mastery >= 70 ? 'bg-gradient-to-r from-brand/40 to-brand' :
-                mastery >= 50 ? 'bg-gradient-to-r from-warning/40 to-warning' :
+              ${mastered ? 'bg-gradient-to-r from-success/40 to-success' :
+                accuracy >= 70 ? 'bg-gradient-to-r from-brand/40 to-brand' :
+                accuracy >= 50 ? 'bg-gradient-to-r from-warning/40 to-warning' :
                 'bg-gradient-to-r from-border to-text-muted'
               }
             `}
-            style={{ width: `${mastery}%` }}
+            style={{ width: `${accuracy}%` }}
           />
         </div>
       )}
