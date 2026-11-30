@@ -103,7 +103,7 @@ export default async function LessonPage({
             <div className="mt-4 text-sm text-text-muted">
               Attempts: {progress.attempts} | Last attempt:{" "}
               {progress.last_attempt_at
-                ? new Date(progress.last_attempt_at).toLocaleDateString()
+                ? new Date(progress.last_attempt_at).toLocaleDateString("en-US")
                 : "Never"}
             </div>
           )}

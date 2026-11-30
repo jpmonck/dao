@@ -84,7 +84,7 @@ export default async function ProfilePage() {
                   <div>
                     <p className="text-sm text-text-muted">Member Since</p>
                     <p className="font-medium">
-                      {new Date(data.user.created_at).toLocaleDateString()}
+                      {new Date(data.user.created_at).toLocaleDateString("en-US")}
                     </p>
                   </div>
                 </div>
@@ -104,7 +104,7 @@ export default async function ProfilePage() {
               </div>
               <div>
                 <p className="text-sm text-text-muted">Total XP</p>
-                <p className="text-2xl font-bold">{(gameProgress?.total_xp || 0).toLocaleString()}</p>
+                <p className="text-2xl font-bold">{(gameProgress?.total_xp || 0).toLocaleString("en-US")}</p>
               </div>
               <div>
                 <p className="text-sm text-text-muted">Streak</p>

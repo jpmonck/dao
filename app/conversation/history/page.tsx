@@ -63,8 +63,8 @@ export default async function ConversationHistoryPage() {
                            session.speaking_style.slice(1)} Conversation
                         </CardTitle>
                         <p className="mt-1 text-sm text-text-muted">
-                          {new Date(session.created_at).toLocaleDateString()} at{" "}
-                          {new Date(session.created_at).toLocaleTimeString()}
+                          {new Date(session.created_at).toLocaleDateString("en-US")} at{" "}
+                          {new Date(session.created_at).toLocaleTimeString("en-US")}
                         </p>
                       </div>
                       {session.overall_score && (

@@ -191,7 +191,7 @@ export function ReadinessPanel({ band }: { band: number }) {
 
 function AttemptRow({ attempt }: { attempt: ExamAttempt }) {
   const [open, setOpen] = useState(false);
-  const when = new Date(attempt.finishedAt).toLocaleDateString(undefined, {
+  const when = new Date(attempt.finishedAt).toLocaleDateString('en-US', {
     year: 'numeric',
     month: 'short',
     day: 'numeric',
@@ -314,7 +314,7 @@ export function HistoryPanel({ band }: { band: number }) {
               {trend
                 .map(
                   (entry) =>
-                    `${new Date(entry.finishedAt).toLocaleDateString()}: ${percent(entry.share)}, ${
+                    `${new Date(entry.finishedAt).toLocaleDateString("en-US")}: ${percent(entry.share)}, ${
                       entry.passed ? 'pass' : 'fail'
                     }`,
                 )

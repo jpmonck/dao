@@ -109,7 +109,7 @@ export default async function WordPage({ params }: PageProps) {
             {[
               { label: "Band", value: bandLabel },
               { label: "Radical", value: word.radical ?? "—" },
-              { label: "Frequency rank", value: word.frequency ? `#${word.frequency.toLocaleString()}` : "—" },
+              { label: "Frequency rank", value: word.frequency ? `#${word.frequency.toLocaleString("en-US")}` : "—" },
               { label: "Part of speech", value: word.pos.length > 0 ? word.pos.join(", ") : "—" },
             ].map((row) => (
               <div key={row.label} className="rounded-chip border border-border bg-card p-3">

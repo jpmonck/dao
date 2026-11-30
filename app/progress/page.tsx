@@ -78,7 +78,7 @@ export default async function ProgressPage() {
  <TrendingUp className="h-4 w-4 text-brand" />
  </CardHeader>
  <CardContent>
- <div className="text-3xl font-bold">{totalXP.toLocaleString()}</div>
+ <div className="text-3xl font-bold">{totalXP.toLocaleString("en-US")}</div>
  </CardContent>
  </Card>
  <Card className="border border-border shadow-panel">
@@ -120,7 +120,7 @@ export default async function ProgressPage() {
  <div>
  <p className="font-medium">{session.session_type}</p>
  <p className="text-sm text-text-muted">
- {new Date(session.session_date).toLocaleDateString()}
+ {new Date(session.session_date).toLocaleDateString("en-US")}
  </p>
  </div>
  <div className="text-right">

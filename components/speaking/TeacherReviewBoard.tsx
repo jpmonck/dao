@@ -40,7 +40,7 @@ const SECONDARY =
 
 function when(iso: string): string {
   const date = new Date(iso);
-  return Number.isNaN(date.getTime()) ? iso : date.toLocaleString();
+  return Number.isNaN(date.getTime()) ? iso : date.toLocaleString("en-US");
 }
 
 function verdictLabel(verdict: SpeakingAttemptRecord["verdict"]): string {

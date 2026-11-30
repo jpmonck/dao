@@ -68,7 +68,7 @@ export function GameProgress({ progress, achievements = [], onLevelUp }: GamePro
             <span className="text-xs text-text-muted">Total XP</span>
           </div>
           <div className="text-xl font-bold text-text">
-            {totalXP.toLocaleString()}
+            {totalXP.toLocaleString("en-US")}
           </div>
         </div>
 
@@ -112,7 +112,7 @@ export function GameProgress({ progress, achievements = [], onLevelUp }: GamePro
                     {achievement.name}
                   </div>
                   <div className="text-xs text-text-muted">
-                    {new Date(achievement.unlocked_at).toLocaleDateString()}
+                    {new Date(achievement.unlocked_at).toLocaleDateString("en-US")}
                   </div>
                 </div>
               </motion.div>

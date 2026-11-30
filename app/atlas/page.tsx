@@ -30,6 +30,8 @@ export const metadata: Metadata = {
     "Chinese as a graph of capabilities, not a straight line: nine domains, five tiers, seven trails, and the failure edges that send you somewhere useful.",
 };
 
+const numberFormat = new Intl.NumberFormat("en-US");
+
 const DOMAIN_ORDER = new Map(DOMAINS.map((domain, index) => [domain, index]));
 
 function sortMilestones(items: Milestone[]): Milestone[] {
@@ -124,7 +126,7 @@ export default function AtlasPage() {
                 Guided path
               </p>
               <p className="mt-1 text-3xl font-semibold tabular-nums">
-                {full.totalHours.toLocaleString()} h
+                {numberFormat.format(full.totalHours)} h
               </p>
               <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                 Focused study plus the input each milestone consumes, from the
@@ -137,7 +139,7 @@ export default function AtlasPage() {
                 Library needed
               </p>
               <p className="mt-1 text-3xl font-semibold tabular-nums">
-                {Math.round(plan.totalHours).toLocaleString()} h
+                {numberFormat.format(Math.round(plan.totalHours))} h
               </p>
               <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                 Material that has to exist so that every level has enough at 95%+
@@ -149,7 +151,7 @@ export default function AtlasPage() {
                 Native media per year
               </p>
               <p className="mt-1 text-3xl font-semibold tabular-nums">
-                {Math.round(annualNativeSupply()).toLocaleString()} h
+                {numberFormat.format(Math.round(annualNativeSupply()))} h
               </p>
               <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                 Produced in China every year. The library is a levelling problem,
@@ -159,14 +161,14 @@ export default function AtlasPage() {
           </div>
           <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground">
             The gap between the first two is the whole build plan. Of{" "}
-            {Math.round(plan.totalHours).toLocaleString()} library hours, only{" "}
+            {numberFormat.format(Math.round(plan.totalHours))} library hours, only{" "}
             <strong className="font-semibold text-foreground">
-              {Math.round(plan.authoredHours).toLocaleString()}
+              {numberFormat.format(Math.round(plan.authoredHours))}
             </strong>{" "}
             have to be written, because below 3,000 words native material is
             unusable and graded content has to be made. The other{" "}
             <strong className="font-semibold text-foreground">
-              {Math.round(plan.indexedHours).toLocaleString()}
+              {numberFormat.format(Math.round(plan.indexedHours))}
             </strong>{" "}
             already exist and need levelling, transcription and vocabulary
             annotation. Annual Chinese production alone is{" "}
@@ -233,7 +235,7 @@ export default function AtlasPage() {
                     {definition.name}
                   </h3>
                   <span className="text-xs tabular-nums text-muted-foreground">
-                    ~{definition.cumulativeHours.toLocaleString()} h cumulative
+                    ~{numberFormat.format(definition.cumulativeHours)} h cumulative
                     {definition.hsk ? ` · HSK ${definition.hsk === 7 ? "7-9" : definition.hsk}` : ""}
                   </span>
                 </div>
@@ -329,7 +331,7 @@ export default function AtlasPage() {
                   <header className="flex flex-wrap items-baseline justify-between gap-2">
                     <h3 className="text-lg font-semibold leading-tight">{trail.name}</h3>
                     <span className="rounded-chip border border-border px-2 py-0.5 text-xs font-semibold tabular-nums">
-                      {Math.round(route.totalHours).toLocaleString()} h
+                      {numberFormat.format(Math.round(route.totalHours))} h
                     </span>
                   </header>
                   <p className="mt-1 text-sm text-muted-foreground">{trail.goal}</p>
@@ -349,7 +351,7 @@ export default function AtlasPage() {
                         With all detours
                       </dt>
                       <dd className="mt-0.5 font-semibold tabular-nums">
-                        {Math.round(withDetours.totalHours).toLocaleString()} h
+                        {numberFormat.format(Math.round(withDetours.totalHours))} h
                       </dd>
                     </div>
                   </dl>
@@ -436,7 +438,7 @@ export default function AtlasPage() {
                 {plan.requirements.map((requirement) => (
                   <tr key={requirement.tier} className="border-b border-border/60 last:border-0">
                     <td className="px-3 py-2 tabular-nums">{requirement.tier}</td>
-                    <td className="px-3 py-2 tabular-nums">{requirement.words.toLocaleString()}</td>
+                    <td className="px-3 py-2 tabular-nums">{numberFormat.format(requirement.words)}</td>
                     <td className="px-3 py-2 tabular-nums">
                       {(coverageFor(requirement.words) * 100).toFixed(1)}%
                     </td>
@@ -445,9 +447,9 @@ export default function AtlasPage() {
                         ? "none"
                         : `${(usableFraction(requirement.words) * 100).toFixed(0)}%`}
                     </td>
-                    <td className="px-3 py-2 tabular-nums">{requirement.guidedHours.toLocaleString()} h</td>
+                    <td className="px-3 py-2 tabular-nums">{numberFormat.format(requirement.guidedHours)} h</td>
                     <td className="px-3 py-2 font-semibold tabular-nums">
-                      {Math.round(requirement.libraryHours).toLocaleString()} h
+                      {numberFormat.format(Math.round(requirement.libraryHours))} h
                     </td>
                     <td className="px-3 py-2">
                       <span
@@ -470,14 +472,14 @@ export default function AtlasPage() {
             <div className="rounded-chip border border-border bg-card p-4">
               <p className="text-sm font-semibold">What has to be made</p>
               <p className="mt-1 text-2xl font-semibold tabular-nums">
-                {Math.round(plan.authoredHours).toLocaleString()} h
+                {numberFormat.format(Math.round(plan.authoredHours))} h
               </p>
               <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                 Graded audio and text below 3,000 words, where native material is
                 unusable. At roughly six hours of production per finished hour,
                 that is{" "}
                 <span className="font-semibold tabular-nums text-foreground">
-                  {Math.round(plan.productionEffortHours).toLocaleString()}
+                  {numberFormat.format(Math.round(plan.productionEffortHours))}
                 </span>{" "}
                 hours of work. Large, finite, and the only part that is genuinely
                 ours to create.
@@ -486,17 +488,17 @@ export default function AtlasPage() {
             <div className="rounded-chip border border-border bg-card p-4">
               <p className="text-sm font-semibold">What has to be levelled</p>
               <p className="mt-1 text-2xl font-semibold tabular-nums">
-                {Math.round(plan.indexedHours).toLocaleString()} h
+                {numberFormat.format(Math.round(plan.indexedHours))} h
               </p>
               <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                 Existing broadcast, podcast and drama, annotated against the
                 known-word list. At ~0.15 hours of human review per media hour
                 that is{" "}
                 <span className="font-semibold tabular-nums text-foreground">
-                  {Math.round(indexingEffortHours(plan.indexedHours)).toLocaleString()}
+                  {numberFormat.format(Math.round(indexingEffortHours(plan.indexedHours)))}
                 </span>{" "}
                 hours, most of it automatable. CCTV alone emits{" "}
-                {EXISTING_SUPPLY.tvHoursPerYear.toLocaleString()} hours a year.
+                {numberFormat.format(EXISTING_SUPPLY.tvHoursPerYear)} hours a year.
               </p>
             </div>
           </div>

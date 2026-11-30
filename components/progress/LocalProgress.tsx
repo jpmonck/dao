@@ -41,7 +41,7 @@ const KIND_LABEL: Record<PracticeKind, string> = {
 function shortTime(iso: string): string {
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return "";
-  return date.toLocaleString(undefined, {
+  return date.toLocaleString("en-US", {
     month: "short",
     day: "numeric",
     hour: "numeric",
@@ -132,7 +132,7 @@ export function LocalProgress() {
               <p className="mt-1 text-lg font-semibold">{bandLabel(placement.band)}</p>
               <p className="mt-1 text-sm text-muted-foreground">
                 {Math.round(placement.accuracy * 100)}% on the ladder · about{" "}
-                {placement.knownWords.toLocaleString()} known words
+                {placement.knownWords.toLocaleString("en-US")} known words
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
                 <Link

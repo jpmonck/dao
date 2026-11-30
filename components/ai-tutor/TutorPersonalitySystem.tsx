@@ -292,7 +292,7 @@ export function TutorPersonalitySystem({ userId }: TutorPersonalitySystemProps) 
               `}>
                 <p className="text-sm whitespace-pre-wrap">{message.content}</p>
                 <p className="text-xs opacity-70 mt-1">
-                  {message.timestamp.toLocaleTimeString()}
+                  {message.timestamp.toLocaleTimeString("en-US")}
                 </p>
               </div>
               {message.role === 'user' && (
