@@ -1,7 +1,7 @@
 # Dao (道) — Master Plan
 
 Status: living document
-Last updated: 2026-11-29
+Last updated: 2026-11-30
 Owner: JP
 
 This document is the only roadmap. `ROADMAP.md`, `docs/BUILD_PROGRESS.md` and
@@ -27,36 +27,40 @@ Everything below serves those two numbers, in that order.
 
 ## 1. Where the code actually is
 
-Audited 2026-11-28, from the repo rather than from memory.
+Audited 2026-11-28, from the repo rather than from memory; figures re-measured
+2026-11-30.
 
 | Thing | State | Consequence |
 |---|---|---|
-| Code | 142 commits, ~100,400 lines in `app`/`lib`/`components`/`scripts` | Real system, not a prototype |
-| Surfaces | 35 pages, 32 API routes | Breadth is done; depth is not |
-| Tests | 888 passing, 131 suites, all in `lib/` | Pure logic is well covered; **0 route tests, 0 end-to-end tests** |
+| Code | 206 commits, ~111,700 lines in `app`/`lib`/`components`/`scripts` | Real system, not a prototype |
+| Surfaces | 60 pages, 32 API routes | Breadth is done; depth is not |
+| Tests | 1,043 passing, 156 suites (unit tests in `lib/` and `scripts/`) | Pure logic is well covered; **0 route tests, 0 end-to-end tests** |
 | CI | Green on `main`; runs `pnpm verify:ci` | The full gate can fail a push |
 | Deploy | Vercel, `v0-mandarin-learning-app-steel.vercel.app` | Live site can regress unnoticed |
 | Content | 175 units, 10,940 words, 3,088 characters, 593 grammar points | HSK 1–9 spine complete and verified |
 | Dialogues | 175 dialogues / 1,162 turns, all seven bands | Verified by `pnpm content:dialogues` |
-| Audio | **10,103 clips committed, 143 MB; 175/175 lessons complete in every band** (measured 2026-11-29) | Every lesson plays static audio; no `speechSynthesis` on the lesson path |
-| Pronunciation | Local pitch-contour scorer + Azure wrapper; DTW thresholds guessed | Tone score is a screening signal of unknown accuracy |
+| Audio | **11,279 clips committed, 165 MB; 175/175 lessons complete in every band** (measured 2026-11-30) | Every lesson plays static audio; no `speechSynthesis` on the lesson path |
+| Pronunciation | Local pitch-contour scorer + Azure wrapper; synthetic golden set, no human tier | Citation 86.7% in v1 and v2; words 21.3% (v1) / 40.4% (v2), so word scoring must not grade a learner |
 | Database | Supabase URL and keys set; no DB-backed route has ever been exercised | Auth and sync are unproven code paths |
-| Atlas | 42 milestones, 9 domains, 7 trails, 38 remediation edges | The model is the best thing in the repo |
-| Planner | Reads the graph (`lib/planner/atlas-plan.ts`) | But `AtlasDay` passes `passed: new Set()`, so no milestone ever clears |
-| Glosses | 65 words flagged `gloss-variant` | Flagged, not trusted, not fixed |
+| Atlas | 42 milestones, 9 domains, 7 trails, 40 remediation edges | The model is the best thing in the repo |
+| Planner | Reads the graph and the evidence store (`lib/planner/atlas-plan.ts`, `lib/atlas/evidence.ts`) | Milestones clear and failures repair (S1); server-side persistence is still S7 |
+| Glosses | 0 words flagged `gloss-variant` (measured 2026-11-30) | Curated glosses resolved the review queue |
 
 ### The three facts this table hides
 
-1. **The loops do not all close.** Content, drills, planning and the graph all
-   exist, and a session now reaches real audio in every band. Evidence still does
-   not reach the graph, and the graph does not reach a single session: that loop
-   is open at both ends.
+1. **Most of the loops close; the speaking one does not.** Content, drills,
+   planning and the graph all exist, a session reaches real audio in every band,
+   measured evidence clears and fails milestones (S1), and `/today` composes
+   from the atlas plan (S4). The far end is still open: the speaking loop's
+   examiner error events do not yet write evidence (S5), and none of it lives
+   on the server yet (S7).
 2. **The gate is real, but narrow.** CI runs `pnpm verify:ci` on `main` and a
    broken push is refused. It still has zero route tests and zero end-to-end
    tests, so the server routes are gated by typecheck and build rather than by
    behaviour.
-3. **The audio purchase is made.** All 9,747 clips are generated and committed
-   for about **$0.77** at $16 per million characters (`pnpm audio:report`).
+3. **The audio purchase is made.** All 9,775 budgeted keys are generated and
+   committed — 48,210 unique characters — for about **$0.77** at $16 per million
+   characters (`pnpm audio:report`).
    The remaining quality jumps are engineering, not purchases.
 
 ---
@@ -66,7 +70,7 @@ Audited 2026-11-28, from the repo rather than from memory.
 > Nothing counts until it runs where the code runs.
 
 `pnpm verify:ci` (typecheck → rebuild spine → vocab order → spine drift →
-validate → dialogues → **audio coverage** → tone calibration → 888 tests →
+validate → dialogues → **audio coverage** → tone calibration → 1,043 tests →
 build) is the gate. `.github/workflows/ci.yml` calls that exact script, and
 `.githooks/pre-push` calls it too, so local and CI cannot drift. It first ran
 green on 2026-11-28, after the repo was made public.
@@ -136,7 +140,8 @@ frontier. 21 new tests cover parsing, regression-after-pass, unknown ids, quota
 failure, the measured thresholds, and the loop closing (a pass moves the plan on;
 a failure produces a repair).
 
-**Extended 2026-11-28: ten milestones are now measured, not two.**
+**Extended 2026-11-28: ten milestones are now measured, not two. By 2026-11-30
+the count is twenty-two.**
 `sound.tones-isolated` (single-voice proxy, labelled) and `listening.slow` come
 from accuracy. Two more came from the grammar drill once it started recording
 *which* point and *which* item an answer came from: `grammar.aspect` (the eight
@@ -324,8 +329,9 @@ listening. Answer positions are now balanced by construction — three per slot,
 assigned in a seeded permutation — so a fixed click is exactly 25%. Re-checked:
 the same blind run scored 3 of 12 and wrote the expected failed record.
 
-The other twenty-three milestones are self-reported until a purpose-built check
-exists. That is deliberate: inventing a number for "can hold an argument" would
+The other twenty milestones are self-reported until a purpose-built check
+exists — twenty-two of the forty-two are measured as of 2026-11-30. That is
+deliberate: inventing a number for "can hold an argument" would
 make the graph look alive while teaching the learner that its verdicts mean
 nothing.
 
@@ -333,7 +339,7 @@ nothing.
 
 ### S2 — Ship the audio
 
-**Why now:** it costs $0.76 and one day, and it removes browser speech synthesis
+**Why now:** it costs $0.77 and one day, and it removes browser speech synthesis
 from the core lesson path. Nothing else on this list has that ratio.
 
 **Write**
@@ -389,10 +395,10 @@ the test:
 **Completed 2026-11-29: all seven bands, committed rather than uploaded.** The
 remaining 8,177 files were generated band by band (HSK 4: 1,307; HSK 5: 1,591;
 HSK 6: 1,759; HSK 7–9: 3,365; plus 155 that the reworked lesson builder and
-dialogue rewrites added afterwards). `pnpm audio:verify` now reports 175/175
-lessons complete and 10,670/10,670 required clip uses, across 10,103 files and
-143 MB in `public/audio/zh`. The pruning pass found zero files unreferenced by
-the manifest. Committing the binaries was the deliberate choice: it keeps the
+dialogue rewrites added afterwards). `pnpm audio:verify` reports 175/175
+lessons complete and 10,571/10,571 required clip uses, across 11,279 files and
+165 MB in `public/audio/zh` (re-measured 2026-11-30 after the content rebuilds).
+The pruning pass found zero files unreferenced by the manifest. Committing the binaries was the deliberate choice: it keeps the
 free, anonymous lesson path working from the repo alone. It also means a future
 voice change adds another large binary set to history, so object storage remains
 the right move before a model swap; the `base` machinery below is still the path.
@@ -418,10 +424,13 @@ redundant and can be removed in a follow-up.
 
 ### S3 — Make the tone score trustworthy
 
-**Status: harness shipped 2026-11-28; the scorer fails it.**
+**Status: harness shipped 2026-11-28; citation now clears the 85% bar, words do
+not.**
 
-The measurement exists. The scorer does not pass it, and the number is now
-published rather than assumed.
+The measurement exists, and the number is published rather than assumed. It is
+also the number that the scorer failed at first: the opening measurement below
+was taken on the original Yunxi clips, and the tutor-voice swap documented in
+S3b re-measured the same code much higher.
 
 **Shipped**
 - `content/eval/tone-golden.json` — 60 single-syllable items, 15 per tone, across
@@ -439,10 +448,17 @@ published rather than assumed.
 - CI runs `pnpm tone:eval` as a **ratchet**: it fails on a regression below the
   measured baseline, and prints the gap to the target.
 
-**The number: 65.0% agreement on the synthetic tier** (39/60). Target 85%.
-Per tone: T1 53% · T2 87% · T3 33% · T4 87%. Median distance margin between the
-best and second-best template is 0.21 semitones — the scorer is barely
-separating the templates at all.
+**The number as of 2026-11-30: 86.7% agreement on the citation tier** (52/60)
+and **21.3% on the 47 two-syllable words** (`pnpm tone:eval`). Target 85% for
+both. Per tone, citation: T1 100% · T2 87% · T3 60% · T4 100%.
+At the current thresholds 19 of 107 correctly produced tones are called wrong
+(17.8%; the gate is under 10%).
+
+Before the 2026-11-28 voice swap the same scorer measured **65.0% citation**
+(39/60; T1 53% · T2 87% · T3 33% · T4 87%) and **12.8% words** on the Yunxi
+clips, with a median distance margin of 0.21 semitones between the best and
+second-best template. The diagnosis below was measured on that material and is
+kept as the record of why the model, not just the tuning, had to change.
 
 **Diagnosis** (each point measured, not assumed)
 1. The tracker is not the main culprit. It recovers a 250→130 Hz glide to
@@ -466,7 +482,8 @@ separating the templates at all.
    octave.
 
 **What the representation work ruled out.** Each of these was measured against
-the same 60 items, so none of them is a hunch:
+the same 60 Yunxi clips, before the 2026-11-28 voice swap, so none of them is a
+hunch. The shipped row re-measures at 86.7% after the swap (S3b).
 
 | Representation | Agreement |
 |---|---|
@@ -497,15 +514,19 @@ material limit, not a modelling one — so the fix is not a cleverer classifier
 over the same clips. Tone scoring should calibrate and operate **on words and
 phrases in context**, where the shipped audio already shows 8–24 semitones of
 movement and where a learner's own recording has the same richness. Scoring one
-citation syllable in isolation is the case the app currently ships and cannot
-support.
+citation syllable in isolation was the case the app shipped at the time.
+**Superseded by the voice swap in S3b:** on the tutor voice the same scorer
+reaches 86.7% citation (52/60), so the limit was the recording rather than the
+information in a citation syllable. Whole words still do not clear the bar.
 
 **In context, measured.** The set now also holds 47 two-syllable words drawn
 from the HSK vocabulary (`content/vendor/hsk/vocabulary.csv`), chosen to cover
 14 of the 16 tone pairs with every tone full and no sandhi context: no 一 or 不,
 no T3+T3. The label is a tone *sequence*, the scorer wins an item when the right
 sequence has the lowest total distance, and each word is split into two slices
-of equal duration.
+of equal duration. These are the Yunxi baseline; after the voice swap the same
+v1 scorer measures 86.7% citation and 21.3% words (v2: 86.7% / 40.4%), and the
+per-position numbers move to 71.0% / 44.7%.
 
 | Case | Items | Agreement | Chance |
 |---|---|---|---|
@@ -534,7 +555,8 @@ understood. Record 50+ human utterances with consent before calling this done.
 
 **Exit gate:** a published agreement number in the README, a CI report that shows
 it moving, and no threshold change without the number attached. *The README
-number exists; it is 65.0% citation and 12.8% words.*
+number exists; as of 2026-11-30 it is 86.7% citation (v1 and v2) and 21.3% (v1)
+/ 40.4% (v2) words.*
 
 ---
 
@@ -549,9 +571,10 @@ would hide it inside a measurement task.
 
 1. **Pitch level is deleted.** `scoreTone` centres every slice on its own median,
    so a T3 that sits low in the speaker's range and a T4 that starts high become
-   the same falling shape. That is why citation T3 is 33% and why the *second*
-   syllable of a word is 23%: the final syllable's declination is read as the
-   tone. Any fix that keeps per-slice centring fails the same way.
+   the same falling shape. That is why citation T3 measured 33% (60% after the
+   voice swap) and why the *second* syllable of a word measured 23% on the
+   Yunxi clips (44.7% for v1 after the swap): the final syllable's declination is
+   read as the tone. Any fix that keeps per-slice centring fails the same way.
 2. **There is no aligner.** Words are split by dividing duration by syllable
    count, so a boundary can land mid-vowel. `scoreSequence` says so and nobody
    measures the cost; S3's per-position numbers show it.
@@ -604,7 +627,9 @@ speaker-space model and measuring on it, not by adjusting the current scorer.
 speaker space bootstrapped from a reference (`speakerSpaceFromContours`), the
 Chao mapping, a concatenated expected path per tone sequence, DTW over the whole
 utterance, and `anchorOctaves` for a whole-clip octave offset. Ten tests.
-`pnpm tone:eval:v2` scores it on the same 107 items as v1.
+`pnpm tone:eval:v2` scores it on the same 107 items as v1. These are the Yunxi
+numbers; the voice swap below re-measures v1 at 86.7% / 21.3% and v2 at
+86.7% / 40.4%.
 
 | | v1 (citation / words) | v2 (citation / words) |
 | --- | --- | --- |
@@ -943,7 +968,7 @@ nav both point at `/today`.
 days, composing each from that day's evidence, reloading storage before and
 mid-session, finishing every stage, and asserting a clean seven-day streak. A
 second test misses a day and proves the fallback bridges it and reports the
-bridge. 26 tests in that file; 376 in the suite.
+bridge. 26 tests in that file at the time; the suite has since grown to 1,043.
 
 **Follow-up shipped 2026-11-28 — the runner watches instead of asking.**
 
@@ -1027,7 +1052,9 @@ in and keeps every card and milestone; a device switch loses nothing.
 Runs in parallel with all of the above; it is the only track that can slip without
 blocking code.
 
-- Review the 65 flagged `gloss-variant` words; fix the two missing glosses.
+- ~~Review the 65 flagged `gloss-variant` words; fix the two missing glosses.~~ —
+  done 2026-11-30 (`ff7afc3`): `content:verify` reports 0 warnings and 0 flagged
+  words.
 - ~~Generate audio for bands 4–9~~ — done 2026-11-29, all seven bands are complete.
 - Author dialogues only where the corpus is thin; all 175 units have one today.
 - Build the literary/chengyu corpus for HSK 7–9 after S6 proves selection.
@@ -1080,7 +1107,8 @@ move earlier if S3 is waiting on recordings.
 - Per-request TTS for lesson content. Static audio, generated once.
 - A mobile app before `/today` exists. Responsive web first.
 - HSK 7–9 literary authoring before S6 can select what to read.
-- Teacher dashboards, social features, B2B — after a paid conversion exists.
+- Teacher dashboards, social features, B2B — not on the roadmap; the free core
+  comes first.
 
 ---
 
@@ -1089,9 +1117,9 @@ move earlier if S3 is waiting on recordings.
 | Risk | Status | Mitigation |
 |---|---|---|
 | CI never runs | **Closed 2026-11-28** | S0; CI now calls `pnpm verify:ci` |
-| Evidence loop never closes | **Real, current** | S1 before any new surface |
-| Audio stays fake | **Closed 2026-11-29** | All 9,747 keys generated and committed; `audio:verify` gates them |
-| Tone score is wrong | Uncalibrated | S3 golden set before more voice work |
+| Evidence loop never closes | **Closed 2026-11-28 for drills and lessons; the speaking loop still does not emit evidence** | S1 shipped: evidence clears and fails milestones, `/plan` reads it and `/today` composes from the atlas plan. S5 wires examiner error events into the same store |
+| Audio stays fake | **Closed 2026-11-29** | All 9,775 budgeted keys have committed files; `audio:verify` gates 10,571/10,571 required uses |
+| Tone score is wrong | **Citation calibrated (86.7%); words not (21.3% v1 / 40.4% v2)** | S3 human tier before word-level scoring or any threshold change |
 | Two maintainers, one calendar | Structural | Ships are ordered by dependency, not by appeal; S8 is the only parallel track |
 | Content licensing | Open | CC/own data only; provenance per sentence |
 | Uncanny simulated tutors | Open | Visible simulation badge, small cast |
@@ -1100,6 +1128,9 @@ move earlier if S3 is waiting on recordings.
 ---
 
 ## 6. Next seven days
+
+*Written 2026-11-29. Items 2 and 4 have since shipped; the list is kept as the
+record of what was next at that date.*
 
 1. Make the audio gate boring: the coverage gate and the generated clips are in;
    watch for lesson-builder changes that add a clip the manifest does not have,
@@ -1116,6 +1147,16 @@ move earlier if S3 is waiting on recordings.
 
 ## 7. Change log
 
+- **2026-11-30** — Documentation accuracy pass. Figures only: tests (888 → 1,043;
+  131 → 156 suites), pages (35 → 60), commits (142 → 206), code lines
+  (~100,400 → ~111,700), audio (10,103 files / 143 MB / 10,670 uses → 11,279
+  files / 165 MB / 10,571 uses), budget keys (9,747 → 9,775), remediation edges
+  (38 → 40), measured milestones (ten → 22 of 42), gloss flags (65 → 0), and the
+  tone numbers (65.0% / 12.8% → 86.7% citation, 21.3% v1 / 40.4% v2 words;
+  per-tone T1 53% / T3 33% → T1 100% / T3 60%). The Section 5 evidence risk is
+  restated now that S1 has shipped, the S3 opening now agrees with S3b, resolved
+  Appendix A items are marked rather than deleted, and the README carries an
+  honest CI badge. No thesis, commitment, or code changed.
 - **2026-11-29** — Full lesson audio: all 175 lessons, 10,670/10,670 required
   clips, 10,103 files committed. `audio:verify` now builds the required key set
   from every lesson script and fails on a missing entry or file, closing the hole
@@ -1138,7 +1179,7 @@ move earlier if S3 is waiting on recordings.
   per unit by band.
 - FSRS-5 scheduler, browser review queue, four-rating grading, interval previews.
 - Atlas: 42 capability milestones, nine domains, five tiers, seven goal trails,
-  38 backward remediation edges, DAG-validated.
+  40 remediation edges (22 of them backwards across tiers), DAG-validated.
 - Atlas planner: retrieval → repair → up to three dependency-ordered milestones
   capped at 35 minutes, "perception first" as a ranking floor.
 - Five study shapes from 10 minutes to 8 hours, with sitting splits and forced
@@ -1158,11 +1199,17 @@ move earlier if S3 is waiting on recordings.
 
 - Account-free surfaces for plan, progress, vocabulary, review, drills.
 - Supabase auth and DB routes typechecked but unexercised.
-- Hermetic builds (no `next/font/google` network dependency); 300 unit tests.
+- Hermetic builds (no `next/font/google` network dependency); 1,043 unit tests.
 
 **Deliberately open**
 
-- Audio generation (budget known: $0.76).
-- Tone-threshold calibration.
-- 65 gloss flags.
-- Milestone evidence persistence (S1).
+- ~~Audio generation (budget known: $0.76).~~ Resolved 2026-11-29: all 175
+  lessons have committed audio and `audio:verify` reports 10,571/10,571 required
+  uses. The current budget (`pnpm audio:report`) is 9,775 keys / 48,210 unique
+  characters / $0.77.
+- Tone-threshold calibration. Citation clears the 85% bar; word-level scoring
+  does not, and no threshold has been calibrated on human audio.
+- ~~65 gloss flags.~~ Resolved 2026-11-30 (`ff7afc3`): `content:verify` reports
+  0 warnings and 0 flagged words.
+- ~~Milestone evidence persistence (S1).~~ Resolved 2026-11-28 (`9a2b674c`):
+  evidence is stored locally, read by `/plan`, and composes `/today`.

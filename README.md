@@ -1,5 +1,7 @@
 # Dao · 道
 
+[![CI](https://img.shields.io/github/actions/workflow/status/jpmonck/dao/ci.yml?branch=main&label=CI)](https://github.com/jpmonck/dao/actions/workflows/ci.yml)
+
 A Mandarin learning app that goes from the first tone to HSK 7–9. Not a chat
 wrapper: the content, the drills and the plan are all built on one corpus, and
 every Chinese prompt comes from that corpus rather than from a language model.
@@ -92,7 +94,7 @@ pnpm content:dialogues
 
 ```bash
 pnpm typecheck          # tsc --noEmit
-pnpm test               # 204 node:test cases
+pnpm test               # 1,043 node:test cases
 pnpm content:verify     # spine integrity, pinyin/tone gates, provenance
 pnpm content:dialogues  # zero unintroduced words, A/B parity, syllable counts
 pnpm tone:eval          # tone-scorer agreement against the golden set
@@ -145,33 +147,37 @@ claims we refuse to make.
 ## Audio
 
 Narration is generated from the lesson scripts rather than recorded per request.
-All 175 lessons are generated and committed: 10,103 Azure clips, 143 MB in
-`public/audio/zh`, covering 10,670 required clip uses across HSK 1–9 — 175/175
-lessons complete in every band as of 2026-11-29, so no lesson falls back to
+All 175 lessons are generated and committed: 11,279 Azure clips, 165 MB in
+`public/audio/zh`, covering 10,571 required clip uses across HSK 1–9 — 175/175
+lessons complete in every band as of 2026-11-30, so no lesson falls back to
 browser speech. `pnpm audio:verify` rebuilds the required key set from every
 lesson script and fails if any required clip has no manifest entry or no file,
 printing per-band counts; `pnpm audio:check` tests the provider credentials with
 one two-character request.
 
-`pnpm audio:report` reports the whole-spine budget without network access (9,747
-keys, 48,205 unique characters, 3,721 audio minutes, roughly $0.77 at
+`pnpm audio:report` reports the whole-spine budget without network access (9,775
+keys, 48,210 unique characters, 3,688 audio minutes, roughly $0.77 at
 $16/1M characters).
 
 ## Honest limits
 
-- Automatic pitch scoring is a **screening signal measured at 65.0% agreement**
-  on 60 synthetic canonical syllables and **12.8% on 47 two-syllable words**
-  (`pnpm tone:eval`, target 85% for both). Per tone, citation: T1 53% · T2 87% ·
-  T3 33% · T4 87%.
-  It is not a human accent rating and it is not yet good enough to grade an
-  attempt — treat a red verdict as a prompt to listen again, not as a fact.
+- Automatic pitch scoring is a **screening signal measured at 86.7% agreement**
+  on 60 synthetic canonical syllables and **21.3% on 47 two-syllable words**
+  with the v1 scorer (`pnpm tone:eval`, target 85% for both). The v2 scorer
+  (`pnpm tone:eval:v2`) also clears citation at 86.7% and reaches **40.4%** on
+  words. Per tone, citation: T1 100% · T2 87% · T3 60% · T4 100%. At the current
+  thresholds, 19 of 107 correctly produced tones are called wrong (17.8%; the
+  gate is under 10%).
+  It is not a human accent rating and word-level scoring is not yet good enough
+  to grade an attempt — treat a red verdict as a prompt to listen again, not as
+  a fact.
   The number is a CI ratchet: it can only go up.
   The limit is the material and the model: a single isolated syllable carries
   only 3–6 semitones of pitch movement, while the lesson audio in
-  `public/audio/zh` spans 8–24. On words the scorer does no better than chance,
-  because it centres each syllable on its own median and so reads phrase-final
-  declination as the tone. Tone scoring is therefore offered for single
-  syllables only, which is the case with the least to measure.
+  `public/audio/zh` spans 8–24. Keeping pitch level (v2) roughly doubles word
+  agreement, but phrase-final reduction and within-class register noise still
+  leave whole words far below the 85% bar. Tone scoring is therefore offered for
+  single syllables only, which is the case with the least to measure.
 - Placement writes nothing to the account and does not seed review cards; the
   result lives in this browser.
 - The session runner watches recorded work rather than asking: a graded review
@@ -179,9 +185,15 @@ $16/1M characters).
   check their own stage off. Immersion has no local record, so that one is still
   self-reported — and the end card says which stages were verified and which
   were not.
-- Milestone evidence lives in this browser too. Four capabilities are measured
-  from drill accuracy — tone perception, slow listening, aspect markers and basic
-  word order; the rest are self-reported, and the UI says which.
+- Milestone evidence lives in this browser too. Twenty-two of the forty-two
+  capabilities are measured from recorded work — tone perception (isolated and
+  four-way), connected speech, slow / dialogue / news / fast listening, aspect
+  markers, core word order, 把/被, complements, formal grammar, typing,
+  character recognition at four thresholds, the 500-word estimate, sentence and
+  news reading, chengyu, and survival speaking; the other twenty are
+  self-reported, and the UI says which. Several of the measured checks can only
+  rule a capability out, never clear it, and each record says what it did not
+  test.
 - Listening and tone drills use the browser's speech synthesis. Every lesson in
   every band plays generated audio; the drills still speak through an installed
   Mandarin voice, and say so when there is none.
