@@ -14,6 +14,7 @@ import {
   type HskBand,
 } from "@/content/schema";
 import { usesOnlyMetVocabulary } from "@/lib/audio/build-lesson";
+import { dialogueAudioForText } from "@/lib/audio/dialogue-audio";
 import { grammarTitle } from "@/lib/grammar/display";
 import {
   getDialogue,
@@ -63,6 +64,23 @@ export default async function HskUnitPage({
 
   const { script } = lesson;
   const dialogue = getDialogue(unitId);
+  /**
+   * Resolve each turn's recorded clip here, on the server.
+   *
+   * `dialogueAudioForText` is the same resolver the dictation drills and mock
+   * papers already use, so there is one mapping from a line to its file and no
+   * second naming scheme. A `null` is a line the corpus has no recording for:
+   * the reader labels it and stays silent rather than voicing it.
+   */
+  const dialogueWithAudio = dialogue
+    ? {
+        ...dialogue,
+        turns: dialogue.turns.map((turn) => ({
+          ...turn,
+          audio: dialogueAudioForText(dialogue.unitId, turn.hanzi),
+        })),
+      }
+    : null;
   const words = getWordsForUnit(unitId);
   const grammar = getGrammarForUnit(unitId);
   /**
@@ -278,7 +296,7 @@ export default async function HskUnitPage({
         </section>
 
         {/* ------------------------------------------------------- read */}
-        {dialogue ? (
+        {dialogueWithAudio ? (
           <section
             aria-labelledby="unit-read-heading"
             className="border-b border-border py-10 sm:py-12"
@@ -291,14 +309,14 @@ export default async function HskUnitPage({
                 Read
               </h2>
               <p className="text-micro uppercase text-text-muted">
-                {dialogue.turns.length} turns
+                {dialogueWithAudio.turns.length} turns
               </p>
             </div>
             <p className="mt-2 max-w-[64ch] text-body leading-[1.625] text-text-muted">
-              {dialogue.setting}
+              {dialogueWithAudio.setting}
             </p>
             <div className="mt-6">
-              <DialogueReader dialogue={dialogue} />
+              <DialogueReader dialogue={dialogueWithAudio} />
             </div>
           </section>
         ) : null}
