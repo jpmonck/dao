@@ -66,10 +66,16 @@ const KIND_LABEL: Record<string, string> = {
   break: "Break",
 };
 
+/**
+ * Format the date key, not a moment. `${date}T12:00:00Z` plus a UTC formatter
+ * says the same thing in every runtime zone; pairing a UTC parse with a local
+ * formatter (or the reverse) is what moves the date near the date line.
+ */
 const dayFormat = new Intl.DateTimeFormat("en-GB", {
   day: "numeric",
   month: "short",
   year: "numeric",
+  timeZone: "UTC",
 });
 
 function rowNumber(index: number): string {
@@ -105,7 +111,11 @@ export function TodayView({ unitsByBand, defaultBand }: TodayViewProps) {
   const [weak, setWeak] = useState<Array<1 | 2 | 3 | 4>>([]);
   const [failed, setFailed] = useState<string | null>(null);
   const [streak, setStreak] = useState({ days: 0, atRisk: false, repaired: 0 });
-  const [today, setToday] = useState<string>(() => localDate(new Date()));
+  /**
+   * Null until the mount effect below reads the learner's clock. The server
+   * runs this initialiser in its own zone too, so it must not compute a date.
+   */
+  const [today, setToday] = useState<string | null>(null);
   const [note, setNote] = useState<string | null>(null);
 
   // Everything local is read once, on mount, after hydration. The server has no
@@ -336,7 +346,11 @@ export function TodayView({ unitsByBand, defaultBand }: TodayViewProps) {
             <span aria-hidden="true" className="px-1.5 opacity-60">
               ·
             </span>
-            <time dateTime={today}>{dayFormat.format(new Date(`${today}T12:00:00`))}</time>
+            {today ? (
+              <time dateTime={today}>
+                {dayFormat.format(new Date(`${today}T12:00:00Z`))}
+              </time>
+            ) : null}
           </p>
           <h1 className="mt-3 max-w-[20ch] font-display text-display text-text">
             {heading}

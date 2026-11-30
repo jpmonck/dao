@@ -47,3 +47,27 @@ test("the speaking scorecard links to the page that shows standing", () => {
   assert.ok(progress.includes("LocalProgress"), "app/progress no longer renders LocalProgress signed out");
   assert.ok(!progress.includes("redirect("), "app/progress must not redirect anonymous learners");
 });
+
+/**
+ * The first paint on /today is rendered by a server in an unknown timezone.
+ * The learner's calendar date is local state, read on mount in the browser;
+ * a `useState` initialiser that calls `localDate(new Date())` runs on the
+ * server too, so it would bake the server's date into state (and into markup,
+ * if the mount gate ever moved). A static assertion is the cheap guard: the
+ * failure is a two-line edit, not behaviour a test can observe from Node.
+ */
+test("today-view reads the local date on mount, not in a state initialiser", () => {
+  const source = readFileSync(new URL("components/study/today-view.tsx", ROOT), "utf8");
+  assert.ok(
+    !source.includes("useState<string>(() => localDate(new Date()))"),
+    "components/study/today-view.tsx computes the local date in a useState initialiser again; the server runs that in its own timezone",
+  );
+  assert.ok(
+    source.includes("useState<string | null>(null)"),
+    "today must start null so the server render does not claim to know the learner's date",
+  );
+  assert.ok(
+    source.includes("setToday(day)"),
+    "the mount effect must still read the learner's date",
+  );
+});
