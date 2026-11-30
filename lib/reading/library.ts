@@ -115,3 +115,17 @@ export function libraryItem(id: string): LibraryItem | null {
 export function libraryCount(): number {
   return libraryItems().length;
 }
+
+/**
+ * Counts per band, for the gates that care that the top of the climb is
+ * stocked rather than only the bottom. A band with no graded items is not an
+ * error in the queue (unit dialogues fill in), but it is a gap in the corpus,
+ * so `library.test.ts` reads this to fail rather than to report.
+ */
+export function libraryBandCounts(): Map<number, number> {
+  const counts = new Map<number, number>();
+  for (const item of libraryItems()) {
+    counts.set(item.band, (counts.get(item.band) ?? 0) + 1);
+  }
+  return counts;
+}

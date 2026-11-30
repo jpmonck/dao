@@ -16,8 +16,9 @@
  *
  * A reading item is addressed per sentence: `rd-b3-01#2`. A learner reading
  * Band 3 prose wants to replay one sentence, not re-hear the whole text. The
- * whole 50-item library is 258 sentences and about 3,600 billed characters, so
- * per-sentence costs the same few cents as per-item while being reusable.
+ * library is now 200 items and about 1,900 sentences (~42,000 billed
+ * characters), so per-sentence costs the same few cents as per-item while being
+ * far more useful.
  *
  * No network access and no TTS credentials: safe to import from a server
  * component (or a route handler) that only needs file URLs. The manifest read
