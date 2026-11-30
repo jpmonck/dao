@@ -3,6 +3,21 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import test from "node:test";
 
+import {
+  FAILURE_COPY,
+  LESSON_ATTEMPT_NOT_SAVED,
+  LESSON_NOT_SAVED,
+  describeFailure,
+  isUnreachableError,
+  type FailureSurface,
+} from "../../lib/net/transport";
+import {
+  LOCAL_LESSONS_KEY,
+  markLessonAttempt,
+  markLessonComplete,
+  readLocalLesson,
+} from "../../lib/lessons/local-progress";
+
 const ROOT = new URL("../../", import.meta.url);
 
 /**
@@ -165,4 +180,337 @@ test("every toLocale* call names a locale", () => {
   }
 
   assert.deepEqual(problems, [], problems.join("\n"));
+});
+
+/**
+ * No transport string may reach JSX.
+ *
+ * The auth outage taught this: a rejected `fetch` arrives as WebKit's
+ * "Load failed" or Chromium's "Failed to fetch", and printing it tells the
+ * learner nothing true. The four study-path surfaces that did this were fixed
+ * with `describeFailure`, but the same two-line mistake will be made again, so
+ * the rule is a source scan rather than a review note.
+ *
+ * A call to any `set*Error(...)` is a violation when its argument reaches for
+ * a raw `.message` (or `?.message`, or `["message"]`). The allow-list is
+ * explicit and exact: the auth pages pass the output of `describeAuthFailure`,
+ * which has already replaced transport words with a learner-facing sentence.
+ * An entry that stops matching its call fails the honesty test below, so the
+ * allow-list cannot outlive its reason.
+ */
+const ALLOWED_RAW_MESSAGE_SETTERS: Array<{
+  file: string;
+  argument: string;
+  reason: string;
+}> = [
+  {
+    file: "app/auth/login/page.tsx",
+    argument: "failure.message",
+    reason:
+      "describeAuthFailure has already classified the failure; its message is learner-facing copy, never the transport's words",
+  },
+  {
+    file: "app/auth/sign-up/page.tsx",
+    argument: "failure.message",
+    reason:
+      "describeAuthFailure has already classified the failure; its message is learner-facing copy, never the transport's words",
+  },
+  {
+    file: "app/auth/sign-up-success/page.tsx",
+    argument: "failure.message",
+    reason:
+      "describeAuthFailure has already classified the resend failure; its message is learner-facing copy, never the transport's words",
+  },
+];
+
+/** Strip comments so prose about a call is not scanned as the call itself. */
+function withoutComments(source: string): string {
+  return source.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+}
+
+/** The text between the `(` at `open` and its matching `)`. */
+function callArguments(source: string, open: number): string {
+  let depth = 0;
+  let quote: string | null = null;
+  for (let index = open; index < source.length; index += 1) {
+    const character = source[index];
+    if (quote) {
+      if (character === "\\") {
+        index += 1;
+        continue;
+      }
+      if (character === quote) quote = null;
+      continue;
+    }
+    if (character === '"' || character === "'" || character === "`") {
+      quote = character;
+      continue;
+    }
+    if (character === "(") depth += 1;
+    else if (character === ")") {
+      depth -= 1;
+      if (depth === 0) return source.slice(open + 1, index);
+    }
+  }
+  return source.slice(open + 1);
+}
+
+function rawMessageSetters(path: string, source: string): string[] {
+  const clean = withoutComments(source);
+  const problems: string[] = [];
+  const SETTER = /\bset[A-Za-z]*Error\s*\(/g;
+
+  for (const match of clean.matchAll(SETTER)) {
+    const start = match.index ?? 0;
+    const open = start + match[0].length - 1;
+    const argument = callArguments(clean, open).trim();
+    if (!/\??\.\s*message\b|\[\s*["']message["']\s*\]/.test(argument)) continue;
+    if (ALLOWED_RAW_MESSAGE_SETTERS.some((entry) => entry.file === path && entry.argument === argument)) {
+      continue;
+    }
+    const line = clean.slice(0, start).split("\n").length;
+    problems.push(`${path}:${line} ${match[0].trim()}${argument.slice(0, 80)}`);
+  }
+  return problems;
+}
+
+function learnerFacingFiles(): string[] {
+  const root = new URL("../../", import.meta.url).pathname;
+  const files: string[] = [];
+
+  function walk(dir: string): void {
+    for (const entry of readdirSync(join(root, dir), { withFileTypes: true })) {
+      const path = join(dir, entry.name);
+      if (entry.isDirectory()) walk(path);
+      else if (/\.(ts|tsx)$/.test(entry.name) && !entry.name.endsWith(".test.ts")) {
+        files.push(path);
+      }
+    }
+  }
+
+  walk("app");
+  walk("components");
+  return files.sort();
+}
+
+test("never feeds a raw caught message to an error setter", () => {
+  const root = new URL("../../", import.meta.url).pathname;
+  const problems = learnerFacingFiles().flatMap((file) =>
+    rawMessageSetters(file, readFileSync(join(root, file), "utf8")),
+  );
+  assert.deepEqual(
+    problems,
+    [],
+    "A caught error's own message is a transport string on a bad network. Run it through describeFailure (or describeAuthFailure) and render the classified sentence:\n" +
+      problems.join("\n"),
+  );
+});
+
+test("the raw-message scan fails on a planted bad pattern, so it can do its job", () => {
+  const planted = `
+    "use client";
+    export function Bad() {
+      const [error, setError] = useState<string | null>(null);
+      try {
+        await fetch("/api/whatever");
+      } catch (err) {
+        setError(err instanceof Error ? err.message : "Failed to fetch");
+      }
+      return error;
+    }
+  `;
+  const problems = rawMessageSetters("components/__planted__.tsx", planted);
+  assert.equal(problems.length, 1, "the scan must catch a raw err.message fed to setError");
+  assert.match(problems[0]!, /\.message/);
+});
+
+test("the raw-message scan accepts a classified sentence", () => {
+  const safe = `
+    try {
+      await fetch("/api/whatever");
+    } catch (cause) {
+      setError(describeFailure("exam-marking", cause));
+    }
+  `;
+  assert.deepEqual(rawMessageSetters("components/__safe__.tsx", safe), []);
+});
+
+test("keeps the raw-message allow-list honest", () => {
+  const root = new URL("../../", import.meta.url).pathname;
+  for (const entry of ALLOWED_RAW_MESSAGE_SETTERS) {
+    const source = readFileSync(join(root, entry.file), "utf8");
+    assert.ok(
+      source.includes(`setError(${entry.argument})`),
+      `${entry.file} no longer calls setError(${entry.argument}); delete the stale allow-list entry (${entry.reason})`,
+    );
+  }
+});
+
+/**
+ * The four study-path surfaces (and two siblings the scan found) must render a
+ * classified sentence, keep their retry, and never mention an account on public
+ * content. These are static because the copy constants are the shipped strings.
+ */
+const SURFACES: Array<[FailureSurface, RegExp]> = [
+  ["lesson-sync", /saved in this browser/i],
+  ["lesson-attempt", /saved in this browser/i],
+  ["exam-marking", /answers are kept in this browser/i],
+  ["character-search", /didn't load/i],
+  ["listening-set", /still here/i],
+  ["tone-set", /still here/i],
+  ["placement-set", /still here/i],
+];
+
+test("every failure surface has one honest sentence for each cause", () => {
+  for (const [surface, shape] of SURFACES) {
+    const copy = FAILURE_COPY[surface];
+    for (const [label, message] of Object.entries(copy)) {
+      assert.match(message, shape, `${surface}.${label} no longer states what is true`);
+      assert.doesNotMatch(
+        message,
+        /load failed|failed to fetch|fetch failed|network ?error|econnrefused|econnreset|etimedout|enotfound/i,
+        `${surface}.${label} contains a transport string`,
+      );
+      assert.doesNotMatch(
+        message,
+        /\b(?:paywall|premium|pricing|free trial)\b|\bupgrade (?:to|now|your|today)\b/i,
+        `${surface}.${label} contains sales copy`,
+      );
+      assert.doesNotMatch(
+        message,
+        /\bsign in to (?:continue|unlock|access|start|view)\b/i,
+        `${surface}.${label} gates content behind sign-in`,
+      );
+      assert.doesNotMatch(
+        message,
+        /\b(?:progress|work|answers?) (?:was|were|is|are) lost\b/i,
+        `${surface}.${label} claims work was lost`,
+      );
+    }
+  }
+});
+
+test("a transport failure and an answered failure get different copy", () => {
+  for (const [surface] of SURFACES) {
+    assert.equal(
+      describeFailure(surface, new TypeError("Failed to fetch")),
+      FAILURE_COPY[surface].unreachable,
+    );
+    assert.equal(describeFailure(surface, null), FAILURE_COPY[surface].answered);
+    assert.equal(
+      describeFailure(surface, Object.assign(new Error("Internal server error"), { status: 500 })),
+      FAILURE_COPY[surface].answered,
+    );
+  }
+  assert.equal(isUnreachableError(new TypeError("Load failed")), true);
+  assert.equal(isUnreachableError(Object.assign(new Error("bad"), { status: 400 })), false);
+});
+
+test("the study surfaces classify failures instead of printing them", () => {
+  const expected: Array<[string, string]> = [
+    ["components/lesson-content.tsx", 'describeFailure("lesson-sync"'],
+    ["components/exam/ExamRunner.tsx", "describeFailure('exam-marking'"],
+    ["components/characters/CharacterBrowser.tsx", 'describeFailure("character-search"'],
+    ["components/drills/ListeningDrill.tsx", 'describeFailure("listening-set"'],
+    ["components/drills/TonePairDrill.tsx", 'describeFailure("tone-set"'],
+    ["components/placement/PlacementTest.tsx", 'describeFailure("placement-set"'],
+  ];
+  for (const [file, marker] of expected) {
+    const source = readFileSync(new URL(file, ROOT), "utf8");
+    assert.ok(source.includes(marker), `${file} must classify a request failure with ${marker}`);
+    assert.ok(source.includes("{error}"), `${file} must still render the classified sentence`);
+  }
+});
+
+test("public study content never makes a failed search about an account", () => {
+  for (const surface of ["character-search", "listening-set", "tone-set", "placement-set"] as const) {
+    for (const message of Object.values(FAILURE_COPY[surface])) {
+      assert.doesNotMatch(
+        message,
+        /\baccount\b|\bsign(?:ed)? in\b/i,
+        `${surface} is public content; its failure copy must not be account-flavoured`,
+      );
+    }
+  }
+});
+
+/**
+ * The local-first claim in the lesson copy is only true if the completion is
+ * actually written to `dao.*` before the account call and survives a reload.
+ */
+function memoryStorage(seed: Record<string, string> = {}): Storage {
+  const data = new Map(Object.entries(seed));
+  return {
+    get length() {
+      return data.size;
+    },
+    clear() {
+      data.clear();
+    },
+    getItem(key: string) {
+      return data.get(key) ?? null;
+    },
+    key(index: number) {
+      return [...data.keys()][index] ?? null;
+    },
+    removeItem(key: string) {
+      data.delete(key);
+    },
+    setItem(key: string, value: string) {
+      data.set(key, String(value));
+    },
+  } as Storage;
+}
+
+test("lesson completion is saved in this browser before it syncs", () => {
+  const storage = memoryStorage();
+  assert.equal(readLocalLesson("lesson-abc", storage), null);
+
+  const write = markLessonComplete("lesson-abc", new Date("2026-11-30T10:00:00.000Z"), storage);
+  assert.equal(write.saved, true);
+  assert.equal(write.lesson?.completed, true);
+  assert.equal(write.lesson?.attempts, 1);
+  assert.ok(storage.getItem(LOCAL_LESSONS_KEY)?.includes("lesson-abc"));
+
+  // A reload reads the same device record even if the account write failed.
+  assert.equal(readLocalLesson("lesson-abc", storage)?.completed, true);
+
+  // Practice Again is an attempt, not a second first completion.
+  const attempt = markLessonAttempt("lesson-abc", new Date("2026-11-30T10:05:00.000Z"), storage);
+  assert.equal(attempt.saved, true);
+  assert.equal(attempt.lesson?.attempts, 2);
+  assert.equal(attempt.lesson?.completed, true);
+
+  // Repeating completion after a failed sync keeps the count where it is.
+  const again = markLessonComplete("lesson-abc", new Date("2026-11-30T10:06:00.000Z"), storage);
+  assert.equal(again.lesson?.attempts, 2);
+});
+
+test("a blocked lesson store fails closed, so the copy never claims a save", () => {
+  const blocked = {
+    ...memoryStorage(),
+    setItem() {
+      throw new Error("QuotaExceededError");
+    },
+  } as Storage;
+  const write = markLessonComplete("lesson-abc", new Date(), blocked);
+  assert.equal(write.saved, false);
+  assert.equal(readLocalLesson("lesson-abc", blocked), null);
+});
+
+test("the lesson component writes locally before it calls Supabase", () => {
+  const source = readFileSync(new URL("components/lesson-content.tsx", ROOT), "utf8");
+  const localWrite = source.indexOf("markLessonComplete(lessonId)");
+  const accountWrite = source.indexOf('.from("user_progress")');
+  assert.ok(localWrite >= 0, "the completion must be recorded locally");
+  assert.ok(accountWrite >= 0, "the account sync must still exist");
+  assert.ok(
+    localWrite < accountWrite,
+    "the local record must be written first; the account row is only the cross-device copy",
+  );
+  assert.ok(source.includes("LESSON_NOT_SAVED"));
+  assert.ok(source.includes("LESSON_ATTEMPT_NOT_SAVED"));
+  for (const message of [LESSON_NOT_SAVED, LESSON_ATTEMPT_NOT_SAVED]) {
+    assert.doesNotMatch(message, /load failed|failed to fetch|sign in to (?:continue|unlock)/i);
+  }
 });

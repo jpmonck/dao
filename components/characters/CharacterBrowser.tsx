@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import type { CharacterCue } from "@/lib/content/load";
+import { describeFailure } from "@/lib/net/transport";
 
 /**
  * The count is English copy and is rendered on the server and then hydrated in
@@ -60,6 +61,7 @@ export function CharacterBrowser({
   const [hits, setHits] = useState<Hit[] | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [retryToken, setRetryToken] = useState(0);
   const requestId = useRef(0);
 
   const trimmed = query.trim();
@@ -77,6 +79,7 @@ export function CharacterBrowser({
       return;
     }
     setBusy(true);
+    setError(null);
     const id = ++requestId.current;
     const timer = window.setTimeout(async () => {
       try {
@@ -92,14 +95,14 @@ export function CharacterBrowser({
       } catch (caught) {
         if (requestId.current === id) {
           setHits([]);
-          setError(caught instanceof Error ? caught.message : "Search failed.");
+          setError(describeFailure("character-search", caught));
         }
       } finally {
         if (requestId.current === id) setBusy(false);
       }
     }, 180);
     return () => window.clearTimeout(timer);
-  }, [trimmed]);
+  }, [trimmed, retryToken]);
 
   return (
     <div className="mt-6">
@@ -137,12 +140,22 @@ export function CharacterBrowser({
       </p>
 
       {error ? (
-        <p role="alert" className="mt-3 text-sm text-destructive">
-          {error}
-        </p>
+        <div
+          role="alert"
+          className="mt-3 flex flex-wrap items-center gap-2 text-sm text-destructive"
+        >
+          <p>{error}</p>
+          <button
+            type="button"
+            onClick={() => setRetryToken((value) => value + 1)}
+            className="rounded-chip border border-border bg-card px-2 py-1 text-xs font-medium text-foreground hover:bg-secondary"
+          >
+            Try again
+          </button>
+        </div>
       ) : null}
 
-      {hits ? (
+      {hits && !error ? (
         hits.length === 0 ? (
           <p className="mt-4 text-sm text-muted-foreground">
             Nothing matched “{trimmed}”.

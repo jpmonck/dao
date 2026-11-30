@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ToneContour } from "@/components/audio/ToneContour";
 import { FeedbackFlag } from "@/components/feedback/FeedbackFlag";
 import { recordPracticeAttempt } from "@/lib/drills/local-log";
+import { describeFailure } from "@/lib/net/transport";
 import {
   describeConfusion,
   describeSequenceMiss,
@@ -107,6 +108,9 @@ export function TonePairDrill({
   const [voiceState, setVoiceState] = useState<VoiceState>("pending");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [failedLoad, setFailedLoad] = useState<{ seed: number; mode: ContrastSize } | null>(
+    null,
+  );
 
   const voiceStateRef = useRef<VoiceState>("pending");
   const voicesRef = useRef<SpeechSynthesisVoice[]>([]);
@@ -134,6 +138,7 @@ export function TonePairDrill({
     setPhase("drill");
     setAnnouncement("");
     setError(null);
+    setFailedLoad(null);
   }, [initialSeed, syllables, trials]);
 
   useEffect(() => {
@@ -360,17 +365,23 @@ export function TonePairDrill({
         setResults([]);
         setPhase("drill");
         setAnnouncement("");
+        setFailedLoad(null);
       } catch (caught) {
         if (!mountedRef.current) return;
-        setError(
-          caught instanceof Error ? caught.message : "Could not load a new drill.",
-        );
+        // The drill already on screen is not replaced by a failed request.
+        setFailedLoad({ seed: nextSeed, mode: nextMode });
+        setError(describeFailure("tone-set", caught));
       } finally {
         if (mountedRef.current) setLoading(false);
       }
     },
     [band, count, focus],
   );
+
+  const retryLoad = useCallback(() => {
+    if (!failedLoad) return;
+    void loadTrials(failedLoad.seed, failedLoad.mode);
+  }, [failedLoad, loadTrials]);
 
   const drillAgain = useCallback(() => {
     void loadTrials(seed + 1, mode);
@@ -449,9 +460,19 @@ export function TonePairDrill({
           </div>
         </div>
         {error ? (
-          <p role="alert" className="text-sm text-destructive">
-            {error}
-          </p>
+          <div
+            role="alert"
+            className="flex flex-wrap items-center gap-2 text-sm text-destructive"
+          >
+            <p>{error}</p>
+            <button
+              type="button"
+              onClick={retryLoad}
+              className="inline-flex rounded-chip border border-border bg-background px-3 py-1.5 text-xs font-medium hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            >
+              Try again
+            </button>
+          </div>
         ) : null}
       </div>
     );
@@ -507,9 +528,19 @@ export function TonePairDrill({
         </section>
 
         {error ? (
-          <p role="alert" className="text-sm text-destructive">
-            {error}
-          </p>
+          <div
+            role="alert"
+            className="flex flex-wrap items-center gap-2 text-sm text-destructive"
+          >
+            <p>{error}</p>
+            <button
+              type="button"
+              onClick={retryLoad}
+              className="inline-flex rounded-chip border border-border bg-background px-3 py-1.5 text-xs font-medium hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            >
+              Try again
+            </button>
+          </div>
         ) : null}
       </div>
     );
@@ -750,9 +781,19 @@ export function TonePairDrill({
       </div>
 
       {error ? (
-        <p role="alert" className="text-sm text-destructive">
-          {error}
-        </p>
+        <div
+          role="alert"
+          className="flex flex-wrap items-center gap-2 text-sm text-destructive"
+        >
+          <p>{error}</p>
+          <button
+            type="button"
+            onClick={retryLoad}
+            className="inline-flex rounded-chip border border-border bg-background px-3 py-1.5 text-xs font-medium hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          >
+            Try again
+          </button>
+        </div>
       ) : null}
     </div>
   );

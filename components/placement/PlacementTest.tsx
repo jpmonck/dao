@@ -11,6 +11,7 @@ import {
   type PlacementTest as PlacementTestData,
 } from "@/lib/placement/test";
 import { saveStoredPlacement, toStoredPlacement } from "@/lib/placement/local";
+import { describeFailure } from "@/lib/net/transport";
 import { cn } from "@/lib/utils";
 
 export interface PlacementTestProps {
@@ -180,11 +181,8 @@ export function PlacementTest({ test, band, count = test.maxItems }: PlacementTe
       setPhase("test");
       setAnnouncement(`New test loaded. Item 1 of ${payload.items.length}.`);
     } catch (caught) {
-      setError(
-        caught instanceof Error
-          ? caught.message
-          : "Could not load a new placement test.",
-      );
+      // The test already on screen is untouched by a failed replacement.
+      setError(describeFailure("placement-set", caught));
     } finally {
       setLoading(false);
     }
@@ -387,9 +385,20 @@ export function PlacementTest({ test, band, count = test.maxItems }: PlacementTe
         </p>
 
         {error ? (
-          <p role="alert" className="text-sm text-destructive">
-            {error}
-          </p>
+          <div
+            role="alert"
+            className="flex flex-wrap items-center gap-2 text-sm text-destructive"
+          >
+            <p>{error}</p>
+            <button
+              type="button"
+              onClick={() => void restart()}
+              disabled={loading}
+              className="inline-flex rounded-chip border border-border bg-background px-3 py-1.5 text-xs font-medium hover:bg-secondary disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            >
+              Try again
+            </button>
+          </div>
         ) : null}
       </section>
     );
@@ -520,9 +529,20 @@ export function PlacementTest({ test, band, count = test.maxItems }: PlacementTe
       </p>
 
       {error ? (
-        <p role="alert" className="text-sm text-destructive">
-          {error}
-        </p>
+        <div
+          role="alert"
+          className="flex flex-wrap items-center gap-2 text-sm text-destructive"
+        >
+          <p>{error}</p>
+          <button
+            type="button"
+            onClick={() => void restart()}
+            disabled={loading}
+            className="inline-flex rounded-chip border border-border bg-background px-3 py-1.5 text-xs font-medium hover:bg-secondary disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          >
+            Try again
+          </button>
+        </div>
       ) : null}
     </div>
   );

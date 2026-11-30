@@ -5,6 +5,7 @@ import Link from 'next/link';
 
 import { recordMockExamCompletion } from '@/lib/atlas/evidence';
 import { FeedbackFlag } from '@/components/feedback/FeedbackFlag';
+import { describeFailure } from '@/lib/net/transport';
 import {
   attemptById,
   attemptFromGrade,
@@ -92,11 +93,11 @@ export function ExamRunner({ paper }: { paper: ClientPaper }) {
           body: JSON.stringify({ paperId: paper.id, responses: target.answers }),
         });
         if (!response.ok) {
-          throw new Error(
-            response.status === 401
-              ? 'Marking is unavailable right now. Signing in is only for carrying progress across devices; this paper is free either way.'
-              : `The marking service answered ${response.status}. The sitting is still saved in this browser; try again.`,
-          );
+          // The service answered, so this is not a transport failure. The
+          // attempt is already in `dao.exam.session.v1`, so the retry below
+          // re-posts the same answers without re-sitting the paper.
+          setError(describeFailure('exam-marking', null));
+          return;
         }
         const grade = (await response.json()) as ExamGrade;
         const finishedAt = Date.now();
@@ -118,7 +119,10 @@ export function ExamRunner({ paper }: { paper: ClientPaper }) {
         setAttempt(record);
         setView('result');
       } catch (cause) {
-        setError(cause instanceof Error ? cause.message : 'The paper could not be marked.');
+        // The sitting (answers, clocks) was written to localStorage after every
+        // change and is not cleared here, so a failed mark keeps the paper for
+        // a retry. Say that, and never the transport's own words.
+        setError(describeFailure('exam-marking', cause));
         setView('grading');
       } finally {
         submittingRef.current = false;

@@ -10,6 +10,7 @@ import {
 } from "@/lib/drills/listening-grade";
 import { FeedbackFlag } from "@/components/feedback/FeedbackFlag";
 import { recordPracticeAttempt } from "@/lib/drills/local-log";
+import { describeFailure } from "@/lib/net/transport";
 import { cn } from "@/lib/utils";
 
 type VoiceState = "pending" | "ready" | "missing";
@@ -64,6 +65,7 @@ export function ListeningDrill({
   const [voiceState, setVoiceState] = useState<VoiceState>("pending");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [failedLoad, setFailedLoad] = useState<{ seed: number; mode: ListeningKind } | null>(null);
 
   const voiceRef = useRef<SpeechSynthesisVoice | null>(null);
   const voiceStateRef = useRef<VoiceState>("pending");
@@ -100,6 +102,7 @@ export function ListeningDrill({
     setPhase("drill");
     setAnnouncement("");
     setError(null);
+    setFailedLoad(null);
   }, [initialSeed, items, kind]);
 
   useEffect(() => {
@@ -292,15 +295,24 @@ export function ListeningDrill({
         setResults([]);
         setPhase("drill");
         setAnnouncement("");
+        setFailedLoad(null);
       } catch (caught) {
         if (!mountedRef.current) return;
-        setError(caught instanceof Error ? caught.message : "Could not load a new set.");
+        // The set already on screen stays usable; this failure is only about
+        // the replacement, so the sentence says so and offers the retry.
+        setFailedLoad({ seed: nextSeed, mode: nextMode });
+        setError(describeFailure("listening-set", caught));
       } finally {
         if (mountedRef.current) setLoading(false);
       }
     },
     [band, count],
   );
+
+  const retryLoad = useCallback(() => {
+    if (!failedLoad) return;
+    void load(failedLoad.seed, failedLoad.mode);
+  }, [failedLoad, load]);
 
   const modeToggle = useMemo(
     () => (
@@ -366,9 +378,15 @@ export function ListeningDrill({
           </div>
         </section>
         {error ? (
-          <p role="alert" className="text-sm text-destructive">
-            {error}
-          </p>
+          <div
+            role="alert"
+            className="flex flex-wrap items-center gap-2 text-sm text-destructive"
+          >
+            <p>{error}</p>
+            <button type="button" onClick={retryLoad} className={BUTTON}>
+              Try again
+            </button>
+          </div>
         ) : null}
       </div>
     );
@@ -566,9 +584,15 @@ export function ListeningDrill({
       )}
 
       {error ? (
-        <p role="alert" className="text-sm text-destructive">
-          {error}
-        </p>
+        <div
+          role="alert"
+          className="flex flex-wrap items-center gap-2 text-sm text-destructive"
+        >
+          <p>{error}</p>
+          <button type="button" onClick={retryLoad} className={BUTTON}>
+            Try again
+          </button>
+        </div>
       ) : null}
     </div>
   );

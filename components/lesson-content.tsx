@@ -4,9 +4,19 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { FeedbackFlag } from "@/components/feedback/FeedbackFlag";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from 'next/navigation';
 import { createClient } from "@/lib/supabase/client";
+import {
+  markLessonAttempt,
+  markLessonComplete,
+  readLocalLesson,
+} from "@/lib/lessons/local-progress";
+import {
+  LESSON_ATTEMPT_NOT_SAVED,
+  LESSON_NOT_SAVED,
+  describeFailure,
+} from "@/lib/net/transport";
 
 interface Phrase {
   chinese: string;
@@ -27,20 +37,34 @@ export function LessonContent({ lessonId, phrases, isCompleted, signedIn = true 
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [completed, setCompleted] = useState(isCompleted);
+  const [synced, setSynced] = useState(isCompleted);
   const router = useRouter();
+
+  // A completion that only reached this browser must survive a reload. Reading
+  // it in an effect keeps the server's markup and the first client render in
+  // agreement; the account copy is still tracked separately by `synced`.
+  useEffect(() => {
+    if (readLocalLesson(lessonId)?.completed) setCompleted(true);
+  }, [lessonId]);
 
   const handleCompleteLesson = async () => {
     setIsLoading(true);
     setError(null);
+
+    // Local first. This is the record that belongs to the learner's device;
+    // the Supabase row is only the copy that follows them to another one. A
+    // failed sync therefore must not block the lesson or read as lost work.
+    const local = markLessonComplete(lessonId);
+    if (local.saved) setCompleted(true);
+
+    const firstOnAccount = !isCompleted;
 
     try {
       const supabase = createClient();
       
       // Get current user
       const { data: { user } } = await supabase.auth.getUser();
-      if (!user) {
-        throw new Error("Not authenticated");
-      }
+      if (!user) throw new Error("No account session");
 
       // Update or create progress record
       const { error: upsertError } = await supabase
@@ -49,7 +73,7 @@ export function LessonContent({ lessonId, phrases, isCompleted, signedIn = true 
           user_id: user.id,
           lesson_id: lessonId,
           completed: true,
-          attempts: completed ? undefined : 1, // Only increment on first completion
+          attempts: firstOnAccount ? 1 : undefined, // Only increment on first server completion
           last_attempt_at: new Date().toISOString(),
           completed_at: new Date().toISOString(),
         }, {
@@ -58,29 +82,35 @@ export function LessonContent({ lessonId, phrases, isCompleted, signedIn = true 
 
       if (upsertError) throw upsertError;
 
-      // Update user profile stats
-      if (!completed) {
-        const { data: profile } = await supabase
-          .from("profiles")
-          .select("total_lessons_completed")
-          .eq("id", user.id)
-          .single();
+      // Update user profile stats. These are a derived convenience, not the
+      // record: if this half fails the progress row has still reached the
+      // account, so it must not turn into a "didn't sync" sentence.
+      if (firstOnAccount) {
+        try {
+          const { data: profile } = await supabase
+            .from("profiles")
+            .select("total_lessons_completed")
+            .eq("id", user.id)
+            .single();
 
-        const { error: profileError } = await supabase
-          .from("profiles")
-          .update({
-            total_lessons_completed: (profile?.total_lessons_completed || 0) + 1,
-            last_activity_date: new Date().toISOString(),
-          })
-          .eq("id", user.id);
+          const { error: profileError } = await supabase
+            .from("profiles")
+            .update({
+              total_lessons_completed: (profile?.total_lessons_completed || 0) + 1,
+              last_activity_date: new Date().toISOString(),
+            })
+            .eq("id", user.id);
 
-        if (profileError) throw profileError;
+          if (profileError) throw profileError;
+        } catch {
+          // The completion is saved; a stale total is not the learner's problem.
+        }
       }
 
-      setCompleted(true);
+      setSynced(true);
       router.refresh();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to complete lesson");
+      setError(local.saved ? describeFailure("lesson-sync", err) : LESSON_NOT_SAVED);
     } finally {
       setIsLoading(false);
     }
@@ -90,11 +120,15 @@ export function LessonContent({ lessonId, phrases, isCompleted, signedIn = true 
     setIsLoading(true);
     setError(null);
 
+    // An attempt is progress too, so it is recorded here before the account
+    // write is attempted.
+    const local = markLessonAttempt(lessonId);
+
     try {
       const supabase = createClient();
       
       const { data: { user } } = await supabase.auth.getUser();
-      if (!user) throw new Error("Not authenticated");
+      if (!user) throw new Error("No account session");
 
       // Increment attempts
       const { data: currentProgress } = await supabase
@@ -117,7 +151,9 @@ export function LessonContent({ lessonId, phrases, isCompleted, signedIn = true 
 
       router.refresh();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to update progress");
+      setError(
+        local.saved ? describeFailure("lesson-attempt", err) : LESSON_ATTEMPT_NOT_SAVED,
+      );
     } finally {
       setIsLoading(false);
     }
@@ -186,9 +222,17 @@ export function LessonContent({ lessonId, phrases, isCompleted, signedIn = true 
             <Button
               className="flex-1"
               onClick={handleCompleteLesson}
-              disabled={isLoading || completed}
+              disabled={isLoading || synced}
             >
-              {completed ? "Completed" : isLoading ? "Completing..." : "Complete Lesson"}
+              {synced
+                ? "Completed"
+                : isLoading
+                  ? completed
+                    ? "Saving..."
+                    : "Completing..."
+                  : completed
+                    ? "Save to account"
+                    : "Complete Lesson"}
             </Button>
           </>
         ) : (

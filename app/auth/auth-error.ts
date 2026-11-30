@@ -12,6 +12,10 @@
  * so, while a rejected `fetch` means there was no server to answer at all.
  */
 
+import { isUnreachableError } from "@/lib/net/transport";
+
+export { isUnreachableError };
+
 export type AuthSurface = "sign-up" | "login";
 
 export const ACCOUNTS_UNAVAILABLE: Record<AuthSurface, string> = {
@@ -91,26 +95,6 @@ interface ErrorLike {
   cause?: unknown;
 }
 
-const TRANSPORT_CODES = new Set([
-  "ECONNREFUSED",
-  "ECONNRESET",
-  "ETIMEDOUT",
-  "ENOTFOUND",
-  "EAI_AGAIN",
-  "EHOSTUNREACH",
-  "ENETUNREACH",
-  "UND_ERR_CONNECT_TIMEOUT",
-  "UND_ERR_SOCKET",
-  "ERR_NETWORK",
-  "ERR_INTERNET_DISCONNECTED",
-  "ERR_NAME_NOT_RESOLVED",
-  "ERR_CONNECTION_REFUSED",
-  "ERR_CONNECTION_TIMED_OUT",
-]);
-
-const TRANSPORT_MESSAGE =
-  /load failed|failed to fetch|fetch failed|network ?error|network request failed|networkerror when attempting to fetch resource|connection refused|connection reset|network is unreachable|internet connection appears to be offline|timed out|timeout of \d+\s*ms exceeded|econnrefused|econnreset|etimedout|enotfound|eai_again|ehostunreach|enetunreach|und_err_connect_timeout|err_name_not_resolved|err_connection_refused|err_internet_disconnected/i;
-
 function asErrorLike(error: unknown): ErrorLike {
   return error !== null && typeof error === "object" ? (error as ErrorLike) : {};
 }
@@ -122,35 +106,10 @@ function textOf(value: unknown): string {
 /**
  * Did the request fail before anything answered?
  *
- * Recognises the shapes a rejected `fetch` actually arrives in across runtimes:
- * WebKit's `TypeError: Load failed`, Chromium's `TypeError: Failed to fetch`,
- * Node's `fetch failed` with an `ECONNREFUSED`/`ENOTFOUND` cause, and an
- * axios `NetworkError` (which has a request but no response). It deliberately
- * does not look at `status`: a 400 from `signInWithPassword` is an answer.
+ * The detector moved to `lib/net/transport.ts` so the study path can use the
+ * same answer without importing the account copy. It is re-exported above, so
+ * every existing `isUnreachableError` import keeps working.
  */
-export function isUnreachableError(error: unknown): boolean {
-  if (error === null || error === undefined) return false;
-
-  if (typeof error === "string") return TRANSPORT_MESSAGE.test(error);
-
-  const shape = asErrorLike(error);
-  if (shape.name === "AuthDeadlineError") return true;
-
-  const code = textOf(shape.code).toUpperCase();
-  if (code && TRANSPORT_CODES.has(code)) return true;
-
-  const message = textOf(shape.message);
-  if (message && TRANSPORT_MESSAGE.test(message)) return true;
-
-  const name = textOf(shape.name);
-  if (/^(?:NetworkError|AxiosError)$/i.test(name) && !shape.response) return true;
-  if (shape.isAxiosError === true && !shape.response) return true;
-
-  // Node's fetch wraps the real failure in `cause`.
-  if (shape.cause && shape.cause !== error) return isUnreachableError(shape.cause);
-
-  return false;
-}
 
 function statusOf(error: unknown): number | null {
   const status = asErrorLike(error).status;
