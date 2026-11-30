@@ -11,6 +11,7 @@
  */
 import type { HskBand } from "@/content/schema";
 
+import { dialogueAudioForText } from "@/lib/audio/dialogue-audio";
 import { getDialoguePacks } from "@/lib/content/dialogues";
 import { getCharacterRow } from "@/lib/content/load";
 
@@ -22,6 +23,8 @@ export interface DictationItem {
   hanzi: string;
   pinyin: string;
   en: string;
+  /** Recorded clip for this exact line, when one was generated. */
+  audio?: string;
   /** Characters in the line, punctuation excluded. */
   length: number;
   /** Pinyin for every character in the line and its likely homophones. */
@@ -197,6 +200,7 @@ export function generateDictation(options: GenerateDictationOptions): DictationI
       hanzi: line.hanzi,
       pinyin: line.pinyin,
       en: line.en,
+      audio: dialogueAudioForText(line.unitId, line.hanzi) ?? undefined,
       length: target.length,
       charPinyin: homophoneTable(lines, target),
     };

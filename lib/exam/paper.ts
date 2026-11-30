@@ -18,10 +18,7 @@
  */
 import type { HskBand } from "@/content/schema";
 import { getWords } from "@/lib/content/load";
-import {
-  loadDialogueAudioManifest,
-  parseDialogueTurnKey,
-} from "@/lib/audio/dialogue-audio";
+import { dialogueAudioForText } from "@/lib/audio/dialogue-audio";
 import { generateDictation } from "@/lib/drills/dictation";
 import { generateExercises, type ClozeExercise } from "@/lib/drills/grammar";
 import { generateListening, type ListeningItem } from "@/lib/drills/listening";
@@ -212,36 +209,6 @@ function vocabularyGate(band: MockBand): (text: string) => boolean {
     if (!/[\u3400-\u9fff]/.test(text)) return true;
     return measureCoverage(segment(text, lexicon), known).unknown.length === 0;
   };
-}
-
-// ---------------------------------------------------------------------------
-// Dictation audio
-// ---------------------------------------------------------------------------
-
-let dialogueAudioByTextCache: Map<string, string> | null = null;
-
-/**
- * Recorded clip for a dictation line, keyed by unit and exact text.
- *
- * `generateDictation` does not carry a turn index, so the manifest is re-keyed
- * by the line it rendered. No audio is synthesised here: a missing clip stays
- * missing, and the UI says the line will be silent.
- */
-function dialogueAudioByText(): Map<string, string> {
-  if (dialogueAudioByTextCache) return dialogueAudioByTextCache;
-  const map = new Map<string, string>();
-  for (const [key, entry] of Object.entries(loadDialogueAudioManifest().entries)) {
-    const parsed = parseDialogueTurnKey(key);
-    if (!parsed) continue;
-    const textKey = `${parsed.unitId}\u0000${entry.text}`;
-    if (!map.has(textKey)) map.set(textKey, entry.file);
-  }
-  dialogueAudioByTextCache = map;
-  return map;
-}
-
-function dictationAudio(unitId: string, hanzi: string): string | undefined {
-  return dialogueAudioByText().get(`${unitId}\u0000${hanzi}`);
 }
 
 // ---------------------------------------------------------------------------
@@ -480,7 +447,7 @@ function buildFromPool(
     const writing = dictation.map((item, position) => ({
       kind: "dictation" as const,
       id: `${id}.w.${pad(position)}`,
-      audio: dictationAudio(item.unitId, item.hanzi),
+      audio: dialogueAudioForText(item.unitId, item.hanzi) ?? undefined,
       characters: item.length,
       hanzi: item.hanzi,
       pinyin: item.pinyin,
@@ -530,7 +497,6 @@ export function buildPaper(id: string): Paper {
 export function resetPaperCache(): void {
   paperCache.clear();
   poolCache.clear();
-  dialogueAudioByTextCache = null;
 }
 
 // ---------------------------------------------------------------------------

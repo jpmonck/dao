@@ -172,6 +172,8 @@ export function parseDialogueAudioManifest(text: string | null): DialogueAudioMa
 }
 
 let cache: DialogueAudioManifest | null = null;
+/** unit + text -> clip, built lazily by `dialogueAudioForText`. */
+let textCache: Map<string, string> | null = null;
 
 /** The manifest for this process, memoised. Missing/corrupt -> empty. */
 export function loadDialogueAudioManifest(): DialogueAudioManifest {
@@ -189,6 +191,7 @@ export function loadDialogueAudioManifest(): DialogueAudioManifest {
 /** Clear the memoised manifest. Tests use this after writing a fixture. */
 export function resetDialogueAudioManifestCache(): void {
   cache = null;
+  textCache = null;
 }
 
 /**
@@ -229,6 +232,29 @@ export function dialogueTalkerForVoice(voice: string): DialogueTalker | null {
 /** The talker for a stable id, when the roster knows it. */
 export function dialogueTalkerForId(id: string): DialogueTalker | null {
   return TALKER_BY_ID.get(id) ?? null;
+}
+
+/**
+ * Recorded clip for a turn, keyed by the unit and the exact text spoken.
+ *
+ * Dictation and the mock papers know the line, not the turn index, and two
+ * turns in different units can share a line. The key therefore includes the
+ * unit. The manifest is re-keyed once rather than scanned per item.
+ *
+ * Returns null when no clip was generated. It never falls back to a
+ * synthesized voice: a missing clip is a missing clip, and the caller says so.
+ */
+export function dialogueAudioForText(unitId: string, text: string): string | null {
+  if (!textCache) {
+    textCache = new Map<string, string>();
+    for (const [key, entry] of Object.entries(loadDialogueAudioManifest().entries)) {
+      const parsed = parseDialogueTurnKey(key);
+      if (!parsed) continue;
+      const mapKey = `${parsed.unitId}\u0000${entry.text}`;
+      if (!textCache.has(mapKey)) textCache.set(mapKey, entry.file);
+    }
+  }
+  return textCache.get(`${unitId}\u0000${text}`) ?? null;
 }
 
 /** The manifest entry for one turn, or null when it was not generated. */

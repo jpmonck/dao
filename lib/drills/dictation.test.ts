@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
+import { generateDictation } from '@/lib/drills/dictation';
 import {
   gradeDictation,
   listensNote,
@@ -28,6 +29,17 @@ const PINYIN: Record<string, string> = {
   的: 'de',
   得: 'de',
 };
+
+describe('dictation audio', () => {
+  it('uses the recorded dialogue clip for every line, not a browser voice', () => {
+    const items = generateDictation({ band: 1, count: 6, seed: 1 });
+    assert.ok(items.length > 0, 'HSK 1 should offer dictation lines');
+    for (const item of items) {
+      assert.ok(item.audio, `${item.hanzi} has no recorded clip`);
+      assert.match(item.audio!, /^\/audio\/dialogue\/[a-f0-9]{40}\.mp3$/);
+    }
+  });
+});
 
 describe('dictation grading', () => {
   it('strips punctuation and whitespace before comparing', () => {

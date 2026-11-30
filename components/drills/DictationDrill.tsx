@@ -49,66 +49,53 @@ export function DictationDrill({
   const [phase, setPhase] = useState<Phase>('listen');
   const [result, setResult] = useState<DictationResult | null>(null);
   const [listens, setListens] = useState(0);
-  const [voiceState, setVoiceState] = useState<'pending' | 'ready' | 'missing'>('pending');
   const [seen, setSeen] = useState<{ exact: boolean; score: number }[]>([]);
 
-  const voiceRef = useRef<SpeechSynthesisVoice | null>(null);
-  const voiceStateRef = useRef<'pending' | 'ready' | 'missing'>('pending');
+  const audioRef = useRef<HTMLAudioElement | null>(null);
   const inputRef = useRef<HTMLTextAreaElement | null>(null);
 
   const current = items[index] ?? null;
 
-  useEffect(() => {
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
-      voiceStateRef.current = 'missing';
-      setVoiceState('missing');
-      return;
+  /**
+   * Play the recorded line. The clip is the same turn the dialogue taught, not
+   * a synthesized voice: dictation tests the sound the course actually uses,
+   * and a browser voice would grade a different recording.
+   */
+  const playLine = useCallback(async (): Promise<boolean> => {
+    const audio = audioRef.current;
+    if (!audio) return false;
+    audio.currentTime = 0;
+    try {
+      await audio.play();
+      return true;
+    } catch {
+      // Autoplay may be refused until the learner presses play. The button
+      // retries; a refusal is not a missing clip.
+      return false;
     }
-    const synth = window.speechSynthesis;
-    const pick = () => {
-      const mandarin = synth.getVoices().filter((voice) => voice.lang.toLowerCase().startsWith('zh'));
-      voiceRef.current = mandarin[0] ?? null;
-      const next = mandarin.length > 0 ? 'ready' : synth.getVoices().length > 0 ? 'missing' : 'pending';
-      voiceStateRef.current = next;
-      setVoiceState(next);
-    };
-    pick();
-    synth.addEventListener?.('voiceschanged', pick);
-    return () => {
-      synth.removeEventListener?.('voiceschanged', pick);
-      synth.cancel();
-    };
   }, []);
 
-  const speak = useCallback(
-    (text: string) => {
-      if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
-      if (typeof SpeechSynthesisUtterance === 'undefined') return;
-      const synth = window.speechSynthesis;
-      synth.cancel();
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = 'zh-CN';
-      utterance.rate = 0.9;
-      if (voiceRef.current) utterance.voice = voiceRef.current;
-      synth.speak(utterance);
-    },
-    [],
-  );
-
   const listen = useCallback(() => {
-    if (!current) return;
-    speak(current.hanzi);
-    setListens((count) => count + 1);
-  }, [current, speak]);
+    void playLine().then((played) => {
+      if (played) setListens((count) => count + 1);
+    });
+  }, [playLine]);
 
-  // Read the line once when it appears. Replays are counted.
+  // Read the line once when it appears. Replays are counted only when the
+  // browser actually plays the clip.
   const currentId = current?.id ?? null;
+  const currentAudio = current?.audio ?? null;
   useEffect(() => {
-    if (!current || phase !== 'listen') return;
-    speak(current.hanzi);
-    setListens(1);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentId]);
+    if (!currentAudio || phase !== 'listen') return;
+    let live = true;
+    void playLine().then((played) => {
+      if (live && played) setListens(1);
+    });
+    return () => {
+      live = false;
+      audioRef.current?.pause();
+    };
+  }, [currentId, currentAudio, phase, playLine]);
 
   const check = useCallback(() => {
     if (!current || phase === 'graded') return;
@@ -165,21 +152,28 @@ export function DictationDrill({
         </div>
       </div>
 
-      {voiceState === 'missing' && (
+      {current && !current.audio && (
         <p className="border-b border-border bg-warning/10 px-4 py-2 text-xs leading-relaxed text-warning">
-          No Mandarin voice is installed in this browser, so nothing will play. Dictation cannot
-          work without audio — on macOS add a Chinese voice under System Settings → Accessibility →
-          Spoken Content.
+          This line has no recording in this checkout, so there is nothing to hear. Dictation needs
+          the recorded clip and does not substitute a synthesized voice.
         </p>
       )}
 
       <div className="space-y-4 p-4">
+        {current?.audio ? (
+          <audio ref={audioRef} src={current.audio} preload="auto" className="sr-only" />
+        ) : null}
         <div className="flex flex-wrap gap-2">
-          <button type="button" onClick={listen} className={PRIMARY}>
+          <button type="button" onClick={listen} disabled={!current?.audio} className={PRIMARY}>
             {phase === 'listen' ? 'Play the line' : 'Play again'}
           </button>
           {phase === 'graded' && (
-            <button type="button" onClick={() => speak(current!.hanzi)} className={SECONDARY}>
+            <button
+              type="button"
+              onClick={listen}
+              disabled={!current?.audio}
+              className={SECONDARY}
+            >
               Hear it once more
             </button>
           )}
