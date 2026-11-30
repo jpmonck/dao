@@ -114,6 +114,7 @@ export type EvidenceSource =
   | "review"
   | "lesson"
   | "tutor"
+  | "mock-exam"
   | "self";
 
 export type EvidenceStatus = "passed" | "failed";
@@ -141,6 +142,7 @@ const SOURCES: readonly EvidenceSource[] = [
   "review",
   "lesson",
   "tutor",
+  "mock-exam",
   "self",
 ];
 
@@ -307,6 +309,68 @@ export function recordReadingCompletion(
       status: "passed",
       source: "reading-drill",
       measurement,
+    },
+    storage,
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Mock exams
+// ---------------------------------------------------------------------------
+
+/**
+ * `exam.mock` asks for a full, timed sitting at the 60% pass mark. A completed
+ * paper that scores below 60% is recorded as a failure, never as a pass: the
+ * milestone is the capability, not the button press.
+ *
+ * Idempotent by attempt id: the result page can be reloaded and the same
+ * sitting appends nothing the second time.
+ */
+export const EXAM_MOCK_MILESTONE = "exam.mock";
+
+export interface MockExamCompletion {
+  attemptId: string;
+  paperId: string;
+  band: number;
+  points: number;
+  maxPoints: number;
+  share: number;
+  passed: boolean;
+  /** Seconds actually spent, including time burned after a reload. */
+  seconds: number;
+  at?: string;
+}
+
+function mockExamMeasurement(completion: MockExamCompletion): string {
+  const percent = Math.round(completion.share * 100);
+  return `Completed ${completion.paperId} in one sitting: ${completion.points} of ${completion.maxPoints} (${percent}%), ${
+    completion.passed ? "at or above" : "below"
+  } the 60% pass mark. ${completion.seconds}s against the section clocks. Attempt ${completion.attemptId}.`;
+}
+
+export function recordMockExamCompletion(
+  completion: MockExamCompletion,
+  storage?: Storage,
+): EvidenceRecord[] {
+  const measurement = mockExamMeasurement(completion);
+  const existing = readEvidence(storage);
+  if (
+    existing.some(
+      (record) =>
+        record.milestoneId === EXAM_MOCK_MILESTONE && record.measurement === measurement,
+    )
+  ) {
+    return existing;
+  }
+  return recordEvidence(
+    {
+      // Literal on purpose: the atlas evidence-coverage test scans these to
+      // prove every rule names a milestone that exists.
+      milestoneId: "exam.mock",
+      status: completion.passed ? "passed" : "failed",
+      source: "mock-exam",
+      measurement,
+      at: completion.at,
     },
     storage,
   );

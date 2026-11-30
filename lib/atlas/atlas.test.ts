@@ -104,8 +104,8 @@ describe("evidence coverage", () => {
     for (const level of [500, 1500, 4000, 9000, 20000]) {
       if (source.includes("milestoneId: `lexicon.${level}`")) literal.add(`lexicon.${level}`);
     }
-    assert.equal(MILESTONES.length, 43);
-    assert.equal(literal.size, 27, `evidence covers ${literal.size} milestones`);
+    assert.equal(MILESTONES.length, 44);
+    assert.equal(literal.size, 28, `evidence covers ${literal.size} milestones`);
   });
 });
 

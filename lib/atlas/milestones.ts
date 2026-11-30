@@ -831,4 +831,30 @@ export const MILESTONES: Milestone[] = [
     ],
     hooks: ["红楼梦, 西游记, 水浒传, 三国演义 — the shared reference pool of a civilisation."],
   },
+
+  // ------------------------------------------------------------------ exam ---
+  {
+    id: "exam.mock",
+    // The atlas has no separate assessment domain, and the planner test that
+    // every domain has an activity is not ours to change. The mock is filed
+    // under reading because that is the comprehension skill it measures most
+    // of, with the title and evidence saying plainly that it is a full paper.
+    domain: "reading",
+    tier: 2,
+    title: "Pass a full, timed mock paper",
+    can: "Sit a scaled three-skill paper in one session, keep to the section clocks, and reach the exam's 60% pass mark.",
+    evidence:
+      "Complete a fixed mock paper at one band, with every section locked by its clock, and score at least 60%. The paper is scaled: the proportions are the real exam's, the length is not, and it is not an official paper.",
+    hours: 4,
+    inputHours: 2,
+    requires: ["script.char-100", "sound.tones-isolated"],
+    remediate: [
+      {
+        id: "listening.slow",
+        because:
+          "A full paper lost in listening is usually a decoding problem, not stamina. The section score names where the minutes went; slow recorded dialogue is the repair.",
+      },
+    ],
+    hooks: ["One sitting that tells you where you actually are, instead of a shelf of half-finished drills."],
+  },
 ];

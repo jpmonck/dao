@@ -1,0 +1,68 @@
+import { NextResponse } from "next/server";
+
+import { buildPaper, parsePaperId } from "@/lib/exam/paper";
+import { gradeSubmission } from "@/lib/exam/grade";
+
+/**
+ * Mark a submitted mock paper.
+ *
+ *   POST /api/exam/hsk4-mock-a/grade
+ *   { "responses": { "hsk4-mock-a.l.01": "2", "hsk4-mock-a.w.01": "你好" } }
+ *
+ * The paper is recomposed from its id, so the answer key is on the server on
+ * both sides of the request. Nothing is stored here: the browser owns the
+ * attempt history, and grading is a pure function of the id and the responses.
+ * That keeps an anonymous learner's result working with no account, and makes a
+ * retried POST produce the same mark.
+ *
+ * A 401 is not an outcome this route can produce: the exam is content, and it
+ * renders and works signed out.
+ */
+export const dynamic = "force-dynamic";
+
+const MAX_RESPONSES = 500;
+
+export async function POST(
+  request: Request,
+  context: { params: Promise<{ paperId: string }> },
+) {
+  const { paperId } = await context.params;
+  if (!parsePaperId(paperId)) {
+    return NextResponse.json({ error: "Unknown paper" }, { status: 404 });
+  }
+
+  let body: unknown;
+  try {
+    body = await request.json();
+  } catch {
+    return NextResponse.json({ error: "Expected a JSON body" }, { status: 400 });
+  }
+
+  if (!body || typeof body !== "object") {
+    return NextResponse.json({ error: "Expected { responses }" }, { status: 400 });
+  }
+  const raw = (body as Record<string, unknown>).responses;
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+    return NextResponse.json({ error: "Expected { responses }" }, { status: 400 });
+  }
+
+  const entries = Object.entries(raw as Record<string, unknown>);
+  if (entries.length > MAX_RESPONSES) {
+    return NextResponse.json({ error: "Too many responses" }, { status: 413 });
+  }
+
+  const responses: Record<string, unknown> = {};
+  for (const [id, value] of entries) {
+    if (typeof value !== "string" && typeof value !== "number") continue;
+    responses[id] = value;
+  }
+
+  const paper = buildPaper(paperId);
+  const graded = gradeSubmission(paper, responses);
+
+  return NextResponse.json(graded, {
+    headers: {
+      "Cache-Control": "no-store",
+    },
+  });
+}
