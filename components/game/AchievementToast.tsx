@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Trophy, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import { Achievement } from './AchievementSystem';
 
 export function AchievementToast() {
@@ -43,10 +43,7 @@ export function AchievementToast() {
                 <achievement.icon className="h-6 w-6 text-on-warning" />
               </div>
               <div className="flex-1">
-                <div className="flex items-center gap-2 mb-1">
-                  <Trophy className="w-5 h-5 text-on-warning" aria-hidden="true" />
-                  <h3 className="font-bold text-on-warning text-lg">Achievement unlocked</h3>
-                </div>
+                <h3 className="mb-1 font-bold text-on-warning text-lg">Achievement unlocked</h3>
                 <p className="text-on-warning font-semibold mb-1">{achievement.name}</p>
                 <p className="text-on-warning/90 text-sm">{achievement.description}</p>
                 <div className="mt-2 flex items-center gap-2">
@@ -55,6 +52,7 @@ export function AchievementToast() {
               </div>
               <button
                 onClick={() => setAchievements(prev => prev.filter(a => a.id !== achievement.id))}
+                aria-label="Dismiss"
                 className="text-on-warning/80 hover:text-on-warning transition-colors"
               >
                 <X className="w-4 h-4" />

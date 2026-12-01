@@ -186,11 +186,11 @@ export function FlashcardsPractice({ onAnswer, radical }: FlashcardsPracticeProp
           >
             {isCorrect ? (
               <div className="text-2xl font-bold text-success">
-                Correct
+                ✓ Correct
               </div>
             ) : (
               <div className="text-2xl font-bold text-danger">
-                Not quite. The answer is "{correctAnswer}".
+                ✗ Not quite. The answer is "{correctAnswer}".
               </div>
             )}
  </motion.div>
