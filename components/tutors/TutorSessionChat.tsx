@@ -334,13 +334,16 @@ export function TutorSessionChat({
  lang="zh-CN"
  className="min-w-0 flex-1 rounded-chip border border-border bg-background px-3 py-2 text-base outline-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/40"
  />
- <button
- type="submit"
- className="inline-flex shrink-0 items-center gap-1.5 rounded-chip bg-primary px-3 py-2 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
- >
- <Send className="h-4 w-4" aria-hidden="true" />
- <span className="hidden sm:inline">Answer</span>
- </button>
+        <button
+          type="submit"
+          // Below `sm` the text label is hidden, so the button needs a name of
+          // its own: a Send icon with aria-hidden is not one.
+          aria-label="Send answer"
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-chip bg-primary px-3 py-2 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        >
+          <Send className="h-4 w-4" aria-hidden="true" />
+          <span className="hidden sm:inline">Answer</span>
+        </button>
  </div>
  <div className="flex flex-wrap items-center gap-2">
  {turn && turn.hints.length > 0 ? (

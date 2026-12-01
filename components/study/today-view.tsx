@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-import { BAND_LABELS, type HskBand } from "@/content/schema";
+import { BAND_LABELS, type HskBand } from "@/content/bands";
 import {
   measureMilestones,
   readEvidence,

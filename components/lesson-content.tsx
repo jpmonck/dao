@@ -6,7 +6,6 @@ import { FeedbackFlag } from "@/components/feedback/FeedbackFlag";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useRouter } from 'next/navigation';
-import { createClient } from "@/lib/supabase/client";
 import {
   markLessonAttempt,
   markLessonComplete,
@@ -35,6 +34,20 @@ interface LessonContentProps {
   isCompleted: boolean;
   /** Anonymous readers get the whole lesson; only saving needs an account. */
   signedIn?: boolean;
+}
+
+/**
+ * The account client, fetched only when an account write is about to happen.
+ *
+ * This module is on every lesson page, and the lesson is readable without an
+ * account. A static import put the whole account library (~250 kB) into the
+ * first-load bundle of a page whose anonymous reader never calls it. Both call
+ * sites are already behind `signedIn`, so the cost is one dynamic import on the
+ * save path, not on the read path.
+ */
+async function accountClient() {
+  const { createOptionalClient } = await import("@/lib/supabase/client");
+  return createOptionalClient();
 }
 
 export function LessonContent({ lessonId, phrases, isCompleted, signedIn = true }: LessonContentProps) {
@@ -77,8 +90,9 @@ export function LessonContent({ lessonId, phrases, isCompleted, signedIn = true 
     const firstOnAccount = !isCompleted;
 
     try {
-      const supabase = createClient();
-      
+      const supabase = await accountClient();
+      if (!supabase) throw new Error("Accounts are not configured");
+
       // Get current user
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) throw new Error("No account session");
@@ -150,8 +164,9 @@ export function LessonContent({ lessonId, phrases, isCompleted, signedIn = true 
     }
 
     try {
-      const supabase = createClient();
-      
+      const supabase = await accountClient();
+      if (!supabase) throw new Error("Accounts are not configured");
+
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) throw new Error("No account session");
 

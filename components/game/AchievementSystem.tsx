@@ -28,7 +28,9 @@ import { readCompletedUnits } from '@/lib/hsk/local-progress';
 import { useLanguage } from '@/lib/i18n/language-context';
 import { isMastered, levelForXp, readLocalRadicals } from '@/lib/practice/local-progress';
 import { readLocalReviewCards } from '@/lib/review/local';
-import { createClient } from '@/lib/supabase/client';
+// The account client is imported on demand inside `readAccountAchievementSnapshot`
+// so the badge list can render from this browser's evidence without shipping
+// the account library to every learner.
 import { cn } from '@/lib/utils';
 
 export type AchievementCategory =
@@ -436,7 +438,13 @@ async function readAccountAchievementSnapshot(userId: string): Promise<{
   snapshot: AchievementSnapshot;
   unlocked: Map<string, string>;
 }> {
-  const supabase = createClient();
+  // Loaded on demand: the account client is ~250 kB and this function only runs
+  // for a signed-in learner asking for the cloud copy. The page's own badge list
+  // renders from the browser's evidence before this ever resolves, so keeping
+  // the import out of first-load JS costs nothing but a short delay on a merge.
+  const { createOptionalClient } = await import("@/lib/supabase/client");
+  const supabase = createOptionalClient();
+  if (!supabase) throw new Error("accounts are not configured");
   const [game, sessions, unlocked] = await Promise.all([
     supabase
       .from('user_game_progress')

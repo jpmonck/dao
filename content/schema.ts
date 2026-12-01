@@ -11,62 +11,14 @@ import { z } from "zod";
  * source of truth and are enforced in CI by `pnpm content:verify`.
  */
 
-export const HSK_BANDS = [1, 2, 3, 4, 5, 6, 7] as const;
-export type HskBand = (typeof HSK_BANDS)[number];
-
 /**
- * Band 7 covers the jointly assessed HSK 7-9 advanced paper.
- * Display levels 7, 8, 9 all map to band 7 for curriculum purposes.
+ * The band arithmetic lives in `./bands` so a client component can read
+ * `BAND_LABELS[band]` without pulling zod into its first-load bundle. It is
+ * re-exported here because this module is the content contract scripts and
+ * server code already import from.
  */
-export const BAND_LABELS: Record<HskBand, string> = {
-  1: "HSK 1",
-  2: "HSK 2",
-  3: "HSK 3",
-  4: "HSK 4",
-  5: "HSK 5",
-  6: "HSK 6",
-  7: "HSK 7-9",
-};
+export * from "./bands";
 
-export const BAND_SIZES: Record<HskBand, number> = {
-  1: 300,
-  2: 200,
-  3: 500,
-  4: 1000,
-  5: 1600,
-  6: 1800,
-  7: 5600,
-};
-
-/** Words per unit. Denser at higher bands because items are more abstract. */
-export const BAND_UNIT_SIZE: Record<HskBand, number> = {
-  1: 15,
-  2: 10,
-  3: 25,
-  4: 40,
-  5: 64,
-  6: 72,
-  7: 140,
-};
-
-/** Target length of one audio lesson, in minutes. */
-export const BAND_TARGET_MINUTES: Record<HskBand, number> = {
-  1: 10,
-  2: 12,
-  3: 15,
-  4: 18,
-  5: 20,
-  6: 24,
-  7: 25,
-};
-
-export const bandCounts = (): Record<HskBand, number> => {
-  const out = {} as Record<HskBand, number>;
-  for (const band of HSK_BANDS) {
-    out[band] = Math.ceil(BAND_SIZES[band] / BAND_UNIT_SIZE[band]);
-  }
-  return out;
-};
 
 const toneSchema = z.union([z.literal(0), z.literal(1), z.literal(2), z.literal(3), z.literal(4)]);
 export type Tone = z.infer<typeof toneSchema>;

@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { BookOpen, Sparkles, Award, TrendingUp, Play, CheckCircle, Lock } from 'lucide-react';
-import { createClient } from '@/lib/supabase/client';
+import { hasSessionCookie } from '@/lib/supabase/session-cookie';
 import { useLanguage } from '@/lib/i18n/language-context';
 import { TextWithPinyinUnderneath } from '@/components/i18n/TextWithPinyin';
 import { loadPinyinReader } from '@/lib/i18n/pinyin-reader';
@@ -83,22 +83,29 @@ export function RadicalDetailView({ radical, onStartPractice, userLevel }: Radic
 
   async function loadRadicalData() {
     if (!radical) return;
+    const wanted = (radical.common_characters ?? []).slice(0, 10);
+    if (wanted.length === 0) return;
     setLoading(true);
-    const supabase = createClient();
+    setCharacters([]);
 
     try {
-      // Load characters that use this radical
-      if (radical.common_characters && radical.common_characters.length > 0) {
-        const { data: charData } = await supabase
-          .from('chinese_lexicon')
-          .select('simplified, pinyin, pinyin_tones, english_definitions')
-          .in('simplified', radical.common_characters.slice(0, 10))
-          .limit(10);
+      // The example characters are a nicety, not the lesson: the radical's
+      // story and stroke order are already local. A learner without a session
+      // should see the panel render, not wait on the account library for a
+      // query that can only return nothing under RLS.
+      if (!hasSessionCookie()) return;
 
-        if (charData) {
-          setCharacters(charData);
-        }
-      }
+      const { createOptionalClient } = await import("@/lib/supabase/client");
+      const supabase = createOptionalClient();
+      if (!supabase) return;
+
+      const { data: charData } = await supabase
+        .from('chinese_lexicon')
+        .select('simplified, pinyin, pinyin_tones, english_definitions')
+        .in('simplified', wanted)
+        .limit(10);
+
+      if (charData) setCharacters(charData);
     } catch (error) {
       console.error('Error loading radical data:', error);
     } finally {

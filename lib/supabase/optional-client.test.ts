@@ -140,21 +140,29 @@ describe("browser client factory", () => {
 });
 
 describe("the layout never assumes accounts exist", () => {
-  it("main nav asks for the optional client and settles its loading state", () => {
+  it("main nav loads the account client only when a session exists", () => {
     const source = readFileSync(join(ROOT, "components/layout/main-nav.tsx"), "utf8");
 
-    // It must not call the throwing factory bare in the component body.
-    assert.match(source, /createOptionalClient\(\)/);
+    // The bar is on every page, so a static import would put ~250 kB of account
+    // client in front of every anonymous reader of every free lesson.
     assert.doesNotMatch(
       source,
-      /import \{[^}]*\bcreateClient\b[^}]*\} from "@\/lib\/supabase\/client"/,
+      /^\s*import\s[^;\n]*from\s+["']@\/lib\/supabase\/client["']/m,
+      "the nav must import the account client on demand, not statically",
     );
+    assert.match(source, /import\(["']@\/lib\/supabase\/client["']\)/);
+    assert.match(source, /createOptionalClient\(\)/);
 
-    // With no client there is nothing to wait for.
-    assert.match(source, /if \(!supabase\) \{\s*setLoading\(false\);\s*return;/);
+    // Ask the cheap question first: a learner with no session cookie has
+    // nothing to read back.
+    assert.match(source, /hasSessionCookie\(\)/);
 
-    // And the account slot must not render a signed-in avatar without a user.
-    assert.match(source, /\) : supabase \? \(/);
+    // No account system at all: there is nothing to wait for.
+    assert.match(source, /if \(!configured\) \{\s*setLoading\(false\);\s*return;/);
+
+    // The account slot must not render a signed-in avatar without a user, and
+    // must not hide the sign-in links just because the library is still loading.
+    assert.match(source, /\) : configured \? \(/);
   });
 
   it("never phrases on-device progress as gating", () => {

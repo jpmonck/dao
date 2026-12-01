@@ -24,9 +24,16 @@ export function LanguageSelector() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="sm" className="gap-2">
+        <Button
+          variant="ghost"
+          size="sm"
+          className="gap-2"
+          // Below `sm` the visible label is hidden and only the globe remains,
+          // so the control needs a name of its own on a phone.
+          aria-label={`Language: ${currentLang.name}`}
+        >
           <Globe className="h-4 w-4" />
-          <span className="hidden sm:inline">
+          <span className="hidden sm:inline" aria-hidden="true">
             {language === 'zh-pinyin' ? (
               <TextWithPinyinUnderneath>{currentLang.native}</TextWithPinyinUnderneath>
             ) : (

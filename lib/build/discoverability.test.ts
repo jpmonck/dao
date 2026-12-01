@@ -1060,10 +1060,18 @@ function mainRenderers(root: string, files: string[]): string[] {
 
 test("only the group layout declares the main landmark", () => {
   const root = new URL("../../", import.meta.url).pathname;
-  const files = [...filesUnder(root, "components"), ...filesUnder(root, APP_GROUP)];
+  // `app/not-found.tsx` is outside the group (an unmatched URL never enters a
+  // route group) and is the one file allowed to render both the bar and a
+  // landmark for itself. It is named here so the scan still sees it.
+  const files = [
+    ...filesUnder(root, "components"),
+    ...filesUnder(root, APP_GROUP),
+    "app/not-found.tsx",
+  ];
   assert.ok(files.length > 40, `the scan found only ${files.length} files; it is not walking the tree`);
 
-  const offenders = mainRenderers(root, files).filter((file) => file !== `${APP_GROUP}layout.tsx`);
+  const allowed = new Set([`${APP_GROUP}layout.tsx`, "app/not-found.tsx"]);
+  const offenders = mainRenderers(root, files).filter((file) => !allowed.has(file));
   assert.deepEqual(
     offenders,
     [],
@@ -1075,14 +1083,34 @@ test("only the group layout declares the main landmark", () => {
 test("the group layout is what declares the landmark", () => {
   const root = new URL("../../", import.meta.url).pathname;
   const layout = readFileSync(join(root, APP_GROUP, "layout.tsx"), "utf8");
-  assert.ok(layout.includes("<main"), "app/(app)/layout.tsx no longer renders <main>");
-  assert.ok(
+  assert.ok(layout.includes("<main"), "app/(app)/layout.tsx no longer renders <main>");  assert.ok(
     layout.includes('id="main-content"'),
     "the landmark needs id=\"main-content\" so the skip link can address it",
   );
   assert.ok(
     layout.includes('href="#main-content"'),
     "the skip link is the only way past seventeen nav destinations without tabbing through them",
+  );
+});
+
+/**
+ * The 404 is the page a learner reaches by following a stale link, so it is the
+ * worst place to strand them. Next's built-in not-found renders outside the
+ * group: no bar, no landmark, no way back. The mobile audit found exactly that
+ * (a landmark violation on a mistyped address), so the file is checked here.
+ */
+test("the 404 keeps the bar and the landmark", () => {
+  const root = new URL("../../", import.meta.url).pathname;
+  const page = withoutComments(readFileSync(join(root, "app/not-found.tsx"), "utf8"));
+  assert.ok(page.includes("<MainNav"), "app/not-found.tsx renders no navigation bar");
+  assert.ok(page.includes('id="main-content"'), "app/not-found.tsx declares no main landmark");
+  assert.ok(
+    page.includes('href="#main-content"'),
+    "app/not-found.tsx renders a bar without a skip link",
+  );
+  assert.ok(
+    /href="\/today"/.test(page),
+    "the 404 must offer a way back into the session, not just an apology",
   );
 });
 

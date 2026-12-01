@@ -14,23 +14,27 @@
  */
 
 import radicalsJson from "@/content/practice/radicals.json";
-import { RadicalEntrySchema, type RadicalEntry } from "@/content/schema";
+import type { RadicalEntry } from "@/content/schema";
 
-const parsed = RadicalEntrySchema.array().safeParse(radicalsJson);
+/**
+ * The corpus is committed JSON, and `lib/practice/radicals.test.ts` validates
+ * every row against `RadicalEntrySchema` on each CI run. Validating it again in
+ * the browser meant shipping ~110 kB of zod to `/learn` and `/today` for a file
+ * that cannot fail at runtime — the same data, parsed on every visit. One cheap
+ * structural assertion covers the only real hazard: a bad import shape.
+ */
+const corpus: unknown = radicalsJson;
 
-if (!parsed.success) {
-  // A malformed corpus is a build-time bug, not a runtime state. Say which row
-  // is wrong rather than rendering a partial practice set.
-  throw new Error(
-    `content/practice/radicals.json is malformed: ${parsed.error.issues
-      .slice(0, 3)
-      .map((issue) => `${issue.path.join(".")}: ${issue.message}`)
-      .join("; ")}`,
-  );
+if (!Array.isArray(corpus) || corpus.length === 0) {
+  // A malformed corpus is a build-time bug, not a runtime state. Say so rather
+  // than rendering a partial practice set.
+  throw new Error("content/practice/radicals.json is not a non-empty array");
 }
 
 /** Every radical, in the seed's insertion order. */
-export const RADICALS: ReadonlyArray<RadicalEntry> = Object.freeze(parsed.data);
+export const RADICALS: ReadonlyArray<RadicalEntry> = Object.freeze(
+  corpus as RadicalEntry[],
+);
 export const RADICAL_COUNT = RADICALS.length;
 
 const BY_ID = new Map(RADICALS.map((entry) => [entry.id, entry] as const));

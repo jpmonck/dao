@@ -51,4 +51,57 @@ describe("client bundle", () => {
     assert.match(reader, /await import|import\(["']pinyin-pro["']\)/);
     assert.match(reader, /let readerPromise/);
   });
+
+  /**
+   * The account library (`@supabase/supabase-js`) is ~250 kB of client code.
+   * It used to be a static import in the navigation bar, so every anonymous
+   * reader of every free lesson downloaded it to be told "signed out". The
+   * shell now asks the session-cookie question first and imports on demand;
+   * these are the surfaces where a static import would put it back.
+   */
+  it("loads the account library only where a session exists", () => {
+    const shell = [
+      "components/layout/main-nav.tsx", // present on every route
+      "components/game/AchievementSystem.tsx", // /learn, /progress, /features, /dashboard
+      "components/lesson-content.tsx", // every lesson page
+      "components/radicals/RadicalDetailView.tsx", // /learn's detail panel
+    ];
+
+    for (const file of shell) {
+      const source = readFileSync(join(ROOT, file), "utf8");
+      assert.doesNotMatch(
+        source,
+        /^\s*import\s[^;\n]*from\s+["']@\/lib\/supabase\/client["']/m,
+        `${file} imports the account client statically; use \`await import()\` behind a session check`,
+      );
+    }
+
+    const nav = readFileSync(join(ROOT, "components/layout/main-nav.tsx"), "utf8");
+    assert.match(nav, /hasSessionCookie\(\)/, "the nav must ask before fetching the client");
+  });
+
+  /**
+   * `content/schema.ts` defines zod contracts at module scope. Importing even a
+   * band label from it evaluates every schema, which put ~110 kB of validator
+   * into `/today` and `/learn`. The pure constants live in `content/bands.ts`.
+   */
+  it("keeps the content validator out of learner-facing modules", () => {
+    const files = [
+      "components/study/today-view.tsx",
+      "lib/practice/radicals.ts",
+    ];
+    const constants = "BAND_LABELS|BAND_SIZES|BAND_UNIT_SIZE|BAND_TARGET_MINUTES|HSK_BANDS|bandCounts";
+
+    for (const file of files) {
+      const source = readFileSync(join(ROOT, file), "utf8");
+      const bad = new RegExp(
+        `import\\s*\\{[^}]*\\b(?:${constants})\\b[^}]*\\}\\s*from\\s*["']@/content/schema["']`,
+      );
+      assert.doesNotMatch(
+        source,
+        bad,
+        `${file} reads band constants through the zod module; import them from "@/content/bands"`,
+      );
+    }
+  });
 });

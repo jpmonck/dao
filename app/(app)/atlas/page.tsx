@@ -416,7 +416,15 @@ export default function AtlasPage() {
             coverage literature, not measurements of a labelled corpus.
           </p>
 
-          <div className="mt-4 overflow-x-auto rounded-chip border border-border">
+          <div
+            className="mt-4 overflow-x-auto rounded-chip border border-border"
+            // The table is wider than a phone. A scroll container that cannot
+            // take focus is unreachable for a keyboard user: they can see the
+            // first two columns and no way to pan to the rest.
+            role="region"
+            aria-label="Corpus coverage by tier"
+            tabIndex={0}
+          >
             <table className="w-full min-w-[42rem] border-collapse text-sm">
               <caption className="sr-only">
                 Usable fraction of the native corpus and library hours required, by tier

@@ -12,7 +12,7 @@ import {
   toSemitones,
 } from '@/lib/pronunciation/tone-scorer';
 import type { ToneNumber, ToneVerdict } from '@/lib/pronunciation/types';
-import { createClient } from '@/lib/supabase/client';
+import { hasSessionCookie } from '@/lib/supabase/session-cookie';
 import { cn } from '@/lib/utils';
 
 interface ToneTarget {
@@ -69,18 +69,18 @@ function scoreText(value: number | null): string {
 /**
  * Ask the server scorer only when an account exists. A signed-out learner is
  * not a failure: their take is measured on this device and never uploaded.
+ *
+ * The session cookie answers that question without downloading the account
+ * library — this component is on `/features`, which should not carry ~250 kB
+ * of client code to decide whether to POST ten seconds of audio. The endpoint
+ * answers `401` anyway, so an expired cookie costs one rejected request, not a
+ * wrong result.
  */
 async function requestServerScore(
   blob: Blob,
   target: ToneTarget,
 ): Promise<ServerOutcome> {
-  try {
-    const supabase = createClient();
-    const { data } = await supabase.auth.getUser();
-    if (!data.user) return { signIn: true, reason: 'signed out' };
-  } catch {
-    return { reason: 'auth unavailable' };
-  }
+  if (!hasSessionCookie()) return { signIn: true, reason: 'signed out' };
 
   try {
     const form = new FormData();

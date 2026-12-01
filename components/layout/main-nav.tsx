@@ -43,7 +43,9 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { createOptionalClient } from "@/lib/supabase/client";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import { supabaseConfigured } from "@/lib/supabase/configured";
+import { hasSessionCookie } from "@/lib/supabase/session-cookie";
 import { useLanguage } from "@/lib/i18n/language-context";
 import { LanguageSelector } from "@/components/i18n/LanguageSelector";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
@@ -180,11 +182,12 @@ export function MainNav() {
   const { t, tWithPinyin, language } = useLanguage();
   const [user, setUser] = useState<any>(null);
   const [userProfile, setUserProfile] = useState<any>(null);
-  // Accounts are optional. `null` here means this deployment has no Supabase
-  // project at all (or its variables are malformed): the learner is anonymous
-  // by configuration, not by choice, and there is nothing to wait for.
-  const [supabase] = useState(() => createOptionalClient());
-  const [loading, setLoading] = useState(supabase !== null);
+  // Accounts are optional. `configured` is answered from the public variables
+  // alone, so the navigation knows whether a sign-in link would lead anywhere
+  // without downloading the account client.
+  const [configured] = useState(() => supabaseConfigured());
+  const [supabase, setSupabase] = useState<SupabaseClient | null>(null);
+  const [loading, setLoading] = useState(configured);
 
   // Whether the wide row fits is measured, not guessed: the bar renders a
   // hidden copy of the row at its natural width and compares that with the
@@ -238,13 +241,53 @@ export function MainNav() {
     };
   }, [language, loading]);
 
+  /**
+   * The account client is the largest dependency in the product and the
+   * navigation bar is on every page — including the lessons an anonymous
+   * learner reads. It is fetched only when a session cookie says there is a
+   * session to read back, so the signed-out majority never downloads it.
+   * Signing in sets that cookie and a full navigation re-runs this effect.
+   */
   useEffect(() => {
-    // No account system: nobody can be signed in, so settle immediately rather
-    // than leaving an avatar skeleton on screen forever.
-    if (!supabase) {
+    if (!configured) {
       setLoading(false);
       return;
     }
+    // A learner with no session cookie has nothing to read back, and the
+    // account library is the largest dependency in the product: do not fetch it
+    // to discover that nobody is signed in.
+    if (!hasSessionCookie()) {
+      setLoading(false);
+      return;
+    }
+
+    let cancelled = false;
+    import("@/lib/supabase/client")
+      .then(({ createOptionalClient }) => {
+        if (cancelled) return;
+        const client = createOptionalClient();
+        setSupabase(client);
+        if (!client) setLoading(false);
+      })
+      .catch((error: unknown) => {
+        if (cancelled) return;
+        console.error(
+          "[nav] Could not load the account client; continuing signed out.",
+          error instanceof Error ? error.message : error,
+        );
+        setLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [configured]);
+
+  useEffect(() => {
+    // No account system, or no session cookie was found: nobody can be signed
+    // in, so settle immediately rather than leaving an avatar skeleton on
+    // screen forever.
+    if (!supabase) return;
 
     loadUser();
 
@@ -460,7 +503,7 @@ export function MainNav() {
                     </p>
                     <ThemeToggle variant="panel" />
                   </div>
-                  {supabase ? null : (
+                  {configured ? null : (
                     <>
                       <DropdownMenuSeparator />
                       <p className="px-3 py-2 text-xs leading-relaxed text-text-muted">
@@ -599,7 +642,7 @@ export function MainNav() {
                 </DropdownMenuContent>
               </DropdownMenu>
             </>
-          ) : supabase ? (
+          ) : configured ? (
             <div className="flex items-center space-x-2">
               <Link href="/auth/login">
                 <Button variant="ghost" size="sm">
