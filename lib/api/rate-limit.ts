@@ -94,20 +94,42 @@ export function createRateLimiter(options: {
 /**
  * The caller's address, for anonymous routes.
  *
- * `x-forwarded-for` is a comma-separated chain; the first hop is the client.
+ * This key is the whole rate limit, so it must be a value the caller cannot
+ * choose. A bare `x-forwarded-for` is not that value: it is a comma-separated
+ * chain the client can start, and on many proxies the leftmost entry is
+ * whatever the client sent. One machine could then walk past the limiter by
+ * rotating a header instead of an IP.
+ *
+ * So the platform's own header wins where it exists — Vercel writes
+ * `x-vercel-forwarded-for` at the edge and overwrites a client-supplied copy —
+ * then `x-real-ip`, which reverse proxies set to the socket peer. Only when
+ * neither is present is `x-forwarded-for` read, and then the **last** hop,
+ * because the nearest proxy is the one that appended it; the earlier entries
+ * are the ones a client can forge.
+ *
  * Behind no proxy at all there is no address, and everyone shares the
- * `unknown` bucket — that is a real limitation, but a shared generous window
- * is still better than none, and it cannot lock a learner out of a local build
- * because the limit is per window, not per lifetime.
+ * `unknown` bucket — a real limitation, but a shared generous window is still
+ * better than none, and it cannot lock a learner out of a local build because
+ * the limit is per window, not per lifetime.
  */
 export function clientAddress(request: Request): string {
-  const forwarded = request.headers.get("x-forwarded-for");
-  if (forwarded) {
-    const first = forwarded.split(",")[0]?.trim();
+  const platform = request.headers.get("x-vercel-forwarded-for")?.trim();
+  if (platform) {
+    const first = platform.split(",")[0]?.trim() || platform;
     if (first) return first;
   }
+
   const real = request.headers.get("x-real-ip")?.trim();
-  return real || "unknown";
+  if (real) return real;
+
+  const forwarded = request.headers.get("x-forwarded-for");
+  if (forwarded) {
+    const hops = forwarded.split(",").map((hop) => hop.trim()).filter(Boolean);
+    const nearest = hops[hops.length - 1];
+    if (nearest) return nearest;
+  }
+
+  return "unknown";
 }
 
 /** The honest sentence a limited learner reads; no request is lost. */

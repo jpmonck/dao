@@ -19,6 +19,7 @@ import {
   type ProgressRow,
 } from "@/lib/review/session";
 import { createClient } from "@/lib/supabase/server";
+import { isMissingTable, SPINE_MIGRATION } from "@/lib/supabase/missing-table";
 
 /**
  * PATCH /api/lessons/session/[sessionId]
@@ -33,9 +34,6 @@ import { createClient } from "@/lib/supabase/server";
  */
 
 export const dynamic = "force-dynamic";
-
-const MISSING_TABLE_HINT =
-  "Apply scripts/011_hsk_spine_schema.sql to this Supabase project (it creates hsk_lesson_sessions and hsk_item_progress).";
 
 const UUID_PATTERN =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -54,21 +52,12 @@ function supabaseConfigured(): boolean {
   );
 }
 
-function isMissingTable(error: { code?: string; message?: string } | null): boolean {
-  if (!error) return false;
-  return (
-    error.code === "42P01" ||
-    /does not exist|schema cache|could not find the table/i.test(
-      error.message ?? "",
-    )
-  );
-}
 
 function unavailable() {
   return json(
     {
       error: "hsk_lesson_sessions is not available in this database.",
-      hint: MISSING_TABLE_HINT,
+      hint: `Apply ${SPINE_MIGRATION} to this Supabase project (it creates hsk_lesson_sessions and hsk_item_progress).`,
     },
     503,
   );

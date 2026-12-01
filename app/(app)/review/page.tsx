@@ -74,6 +74,36 @@ function seedRowsFor(userId: string, now: Date) {
   );
 }
 
+/**
+ * A signed-in learner whose account queue cannot be read.
+ *
+ * The old page printed the SQL file name at the learner — an infrastructure
+ * instruction in the product, with no way to review in the meantime. The deck
+ * in this browser is a real queue and it is already the record that survives
+ * a refused request (`lib/review/device.ts`), so the session continues here and
+ * says so in one sentence. The table name goes to the server log, not the page.
+ */
+function AccountQueueUnavailable() {
+  return (
+    <Shell>
+      <Card>
+        <CardHeader>
+          <h2 className="text-lg font-semibold">Reviewing in this browser</h2>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <p role="status" className="text-sm leading-relaxed text-muted-foreground">
+            The account queue could not be read just now. This is the copy saved
+            in this browser, so the session can go ahead. Nothing you answer is
+            lost, and the queue will pick it up again when the account copy is
+            reachable.
+          </p>
+          <LocalReviewSession />
+        </CardContent>
+      </Card>
+    </Shell>
+  );
+}
+
 function BrowserReview({ configured }: { configured: boolean }) {
   return (
     <Shell>
@@ -129,11 +159,8 @@ export default async function ReviewPage() {
     .limit(DUE_LIMIT);
 
   if (error) {
-    return (
-      <Shell>
-        <StorageNotice />
-      </Shell>
-    );
+    console.error("[review] account queue unreadable, using the device deck:", error.message);
+    return <AccountQueueUnavailable />;
   }
 
   let rows = (data ?? []) as ProgressRow[];
@@ -144,11 +171,8 @@ export default async function ReviewPage() {
     .eq("user_id", userId);
 
   if (countError) {
-    return (
-      <Shell>
-        <StorageNotice />
-      </Shell>
-    );
+    console.error("[review] account queue count failed, using the device deck:", countError.message);
+    return <AccountQueueUnavailable />;
   }
 
   if (!count) {
@@ -161,11 +185,8 @@ export default async function ReviewPage() {
           ignoreDuplicates: true,
         });
       if (seedError) {
-        return (
-          <Shell>
-            <StorageNotice />
-          </Shell>
-        );
+        console.error("[review] could not seed the account queue, using the device deck:", seedError.message);
+        return <AccountQueueUnavailable />;
       }
       rows = seedRows;
     }
@@ -218,28 +239,3 @@ function Shell({ children }: { children: ReactNode }) {
   );
 }
 
-function StorageNotice() {
-  return (
-    <Card>
-      <CardHeader>
-        <h2 className="text-lg font-semibold">Review storage is not ready</h2>
-      </CardHeader>
-      <CardContent className="space-y-3 text-sm leading-relaxed">
-        <p>
-          The review queue could not read{" "}
-          <code className="rounded-chip bg-secondary px-1 py-0.5 text-xs">
-            public.hsk_item_progress
-          </code>
-          .
-        </p>
-        <p className="text-muted-foreground">
-          Apply{" "}
-          <code className="rounded-chip bg-secondary px-1 py-0.5 text-xs">
-            scripts/011_hsk_spine_schema.sql
-          </code>{" "}
-          to your Supabase project, then reload this page.
-        </p>
-      </CardContent>
-    </Card>
-  );
-}

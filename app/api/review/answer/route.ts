@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 
 import type { IntervalPreview, Rating } from "@/lib/spaced-repetition";
 import { createClient } from "@/lib/supabase/server";
+import { isMissingTable, missingTableMessage } from "@/lib/supabase/missing-table";
 import {
   applyRating,
   PROGRESS_COLUMNS,
@@ -124,6 +125,10 @@ export async function POST(req: NextRequest) {
     .eq("item_id", trimmedId)
     .maybeSingle();
 
+  if (isMissingTable(error)) {
+    return json({ error: missingTableMessage("hsk_item_progress") }, 503);
+  }
+
   if (error) {
     return json({ error: "Could not load this card." }, 500);
   }
@@ -141,6 +146,10 @@ export async function POST(req: NextRequest) {
       { ...result.row, updated_at: now.toISOString() },
       { onConflict: "user_id,item_kind,item_id" },
     );
+
+  if (isMissingTable(saveError)) {
+    return json({ error: missingTableMessage("hsk_item_progress") }, 503);
+  }
 
   if (saveError) {
     return json({ error: "Could not save this answer." }, 500);

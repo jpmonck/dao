@@ -74,8 +74,23 @@ describe("client address", () => {
   const request = (headers: Record<string, string>) =>
     new Request("http://localhost/api/test", { headers });
 
-  it("takes the first hop of a forwarded chain", () => {
-    assert.equal(clientAddress(request({ "x-forwarded-for": "203.0.113.7, 10.0.0.1" })), "203.0.113.7");
+  it("prefers the platform's header, which a client cannot overwrite", () => {
+    assert.equal(
+      clientAddress(
+        request({
+          "x-vercel-forwarded-for": "198.51.100.4",
+          "x-forwarded-for": "203.0.113.7, 198.51.100.4",
+        }),
+      ),
+      "198.51.100.4",
+    );
+  });
+
+  it("reads the last hop of a forwarded chain, not the one the client forged", () => {
+    assert.equal(
+      clientAddress(request({ "x-forwarded-for": "203.0.113.7, 10.0.0.1" })),
+      "10.0.0.1",
+    );
   });
 
   it("falls back to x-real-ip", () => {

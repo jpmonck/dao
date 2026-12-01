@@ -7,6 +7,7 @@ import {
   getWordsByIds,
 } from "@/lib/content/load";
 import { createClient } from "@/lib/supabase/server";
+import { isMissingTable, missingTableMessage } from "@/lib/supabase/missing-table";
 import {
   assembleReviewQueue,
   buildSeedRows,
@@ -113,6 +114,9 @@ export async function GET(req: NextRequest) {
     .order("due", { ascending: true })
     .limit(DUE_LIMIT);
 
+  if (isMissingTable(error)) {
+    return json({ error: missingTableMessage("hsk_item_progress") }, 503);
+  }
   if (error) {
     return json({ error: "Could not load review progress." }, 500);
   }
@@ -124,6 +128,9 @@ export async function GET(req: NextRequest) {
     .select("id", { count: "exact", head: true })
     .eq("user_id", auth.user.id);
 
+  if (isMissingTable(countError)) {
+    return json({ error: missingTableMessage("hsk_item_progress") }, 503);
+  }
   if (countError) {
     return json({ error: "Could not load review progress." }, 500);
   }
@@ -138,6 +145,9 @@ export async function GET(req: NextRequest) {
           onConflict: "user_id,item_kind,item_id",
           ignoreDuplicates: true,
         });
+      if (isMissingTable(seedError)) {
+        return json({ error: missingTableMessage("hsk_item_progress") }, 503);
+      }
       if (seedError) {
         return json({ error: "Could not start the review queue." }, 500);
       }
