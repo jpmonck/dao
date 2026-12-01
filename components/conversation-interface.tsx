@@ -1,16 +1,28 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import Link from "next/link";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { ArrowRight, Loader2, Mic, MicOff, Send, Volume2 } from "lucide-react";
+
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Mic, MicOff, Volume2, ArrowLeft, Loader2 } from 'lucide-react';
-import Link from "next/link";
-import { createClient } from "@/lib/supabase/client";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 interface ConversationInterfaceProps {
   userId: string;
   userLevel: string;
+  /**
+   * Whether this deployment has a model key. A missing key is a normal state,
+   * not an error: the page says so once and points at the tutors that run
+   * entirely in the browser instead of pretending to answer.
+   */
+  tutorConfigured: boolean;
 }
 
 interface Message {
@@ -23,7 +35,7 @@ interface Message {
    * clock and the locale. Real messages are stamped when they arrive.
    */
   timestamp?: Date;
-  audioUrl?: string; // For TTS playback
+  audioUrl?: string;
 }
 
 /**
@@ -36,6 +48,18 @@ const timeFormat = new Intl.DateTimeFormat("en-US", {
   minute: "2-digit",
 });
 
+const SPEAKING_STYLES = [
+  { value: "casual", label: "Casual — friends" },
+  { value: "formal", label: "Formal — work" },
+  { value: "auntie", label: "Auntie" },
+  { value: "uncle", label: "Uncle" },
+  { value: "teen", label: "Teen" },
+] as const;
+
+/** The sentence a failed turn leaves behind. Never the provider's own words. */
+const UNREACHABLE =
+  "The tutor could not answer just now. Try again in a moment.";
+
 declare global {
   interface Window {
     webkitSpeechRecognition: any;
@@ -43,10 +67,19 @@ declare global {
   }
 }
 
-export function ConversationInterface({ userId, userLevel }: ConversationInterfaceProps) {
+export function ConversationInterface({
+  userId,
+  userLevel,
+  tutorConfigured,
+}: ConversationInterfaceProps) {
   const [speakingStyle, setSpeakingStyle] = useState<string>("casual");
   const [isRecording, setIsRecording] = useState(false);
-  const [isProcessing, setIsProcessing] = useState(false);
+  const [isBusy, setIsBusy] = useState(false);
+  const [status, setStatus] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
+  const [speechSupported, setSpeechSupported] = useState<boolean | null>(null);
+  const [draft, setDraft] = useState("");
+
   const [messages, setMessages] = useState<Message[]>([
     {
       role: "assistant",
@@ -54,409 +87,496 @@ export function ConversationInterface({ userId, userLevel }: ConversationInterfa
       translation: "Hello! Let's start practicing conversation.",
     },
   ]);
-  const [sessionId, setSessionId] = useState<string | null>(null);
-  const [interimTranscript, setInterimTranscript] = useState("");
 
   const recognitionRef = useRef<any>(null);
+  const shouldListenRef = useRef(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const messagesRef = useRef<Message[]>(messages);
 
-  // Auto-scroll to latest message
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    messagesRef.current = messages;
   }, [messages]);
 
+  // The transcript handler runs from a listener registered once, so it must
+  // call the latest `send` rather than the one from the render that created it.
+  // Without this, every request carried the seeded greeting and the speaking
+  // style the page started with.
+  const sendRef = useRef<(text: string) => void>(() => {});
+
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-      
-      if (!SpeechRecognition) {
-        console.error("[v0] Web Speech API not supported in this browser");
-        return;
-      }
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+  }, [messages]);
 
-      recognitionRef.current = new SpeechRecognition();
-      recognitionRef.current.continuous = true;
-      recognitionRef.current.interimResults = true;
-      recognitionRef.current.lang = 'zh-CN'; // Mandarin Chinese
-
-      recognitionRef.current.onresult = (event: any) => {
-        let interim = '';
-        let final = '';
-
-        for (let i = event.resultIndex; i < event.results.length; i++) {
-          const transcript = event.results[i][0].transcript;
-          if (event.results[i].isFinal) {
-            final += transcript;
-          } else {
-            interim += transcript;
-          }
-        }
-
-        if (interim) {
-          setInterimTranscript(interim);
-        }
-
-        if (final) {
-          setInterimTranscript('');
-          processTranscript(final);
-        }
-      };
-
-      recognitionRef.current.onerror = (event: any) => {
-        console.error("[v0] Speech recognition error:", event.error);
-        if (event.error === 'no-speech') {
-          // User stopped speaking, this is normal
-          return;
-        }
-        setIsRecording(false);
-        alert(`Speech recognition error: ${event.error}`);
-      };
-
-      recognitionRef.current.onend = () => {
-        if (isRecording) {
-          // Restart if still supposed to be recording
-          try {
-            recognitionRef.current.start();
-          } catch (error) {
-            console.error("[v0] Error restarting recognition:", error);
-          }
-        }
-      };
-    }
-
-    return () => {
-      if (recognitionRef.current) {
-        recognitionRef.current.stop();
-      }
-    };
+  const push = useCallback((message: Message) => {
+    setMessages((current) => [...current, message]);
   }, []);
 
-  const startRecording = async () => {
-    try {
-      if (!recognitionRef.current) {
-        alert("Speech recognition not supported in this browser. Please use Chrome, Edge, or Safari.");
-        return;
-      }
+  const send = useCallback(
+    async (transcript: string) => {
+      const text = transcript.trim();
+      if (!text || isBusy) return;
 
-      recognitionRef.current.start();
-      setIsRecording(true);
-    } catch (error) {
-      console.error("[v0] Error starting recording:", error);
-      alert("Could not start speech recognition. Please check permissions.");
-    }
-  };
+      setIsBusy(true);
+      setStatus(null);
+      setNotice(null);
 
-  const stopRecording = () => {
-    if (recognitionRef.current && isRecording) {
-      recognitionRef.current.stop();
-      setIsRecording(false);
-      setInterimTranscript('');
-    }
-  };
-
-  const processTranscript = async (transcript: string) => {
-    if (!transcript.trim()) return;
-
-    setIsProcessing(true);
-
-    try {
-      const userMessage: Message = {
+      const outgoing: Message = {
         role: "user",
-        content: transcript,
+        content: text,
         timestamp: new Date(),
       };
-      setMessages(prev => [...prev, userMessage]);
 
-      // Get AI response
-      const response = await fetch("/api/ai/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          message: transcript,
-          context: {
-            userLevel,
-            speakingStyle,
-            conversationHistory: messages.slice(-5), // Last 5 messages
-          },
-        }),
-      });
+      // Read the history from the ref: the setter below may run later, and the
+      // request must carry what was said, not an empty array.
+      const history = [...messagesRef.current, outgoing]
+        .slice(-6)
+        .map((message) => ({ role: message.role, content: message.content }));
 
-      const data = await response.json();
-      
-      if (data.success) {
-        const assistantMessage: Message = {
+      push(outgoing);
+
+      try {
+        const response = await fetch("/api/ai/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            message: text,
+            context: { userLevel, speakingStyle, conversationHistory: history },
+          }),
+        });
+
+        if (response.status === 401) {
+          setStatus("Your session has ended. Sign in again to keep the conversation.");
+          return;
+        }
+        if (response.status === 429) {
+          setStatus(
+            "That is a lot of turns at once. Wait a moment, then send another — nothing said here is lost.",
+          );
+          return;
+        }
+
+        const data = await response.json().catch(() => null);
+        if (!response.ok || !data?.success) {
+          setStatus(typeof data?.error === "string" ? data.error : UNREACHABLE);
+          return;
+        }
+
+        const reply: Message = {
           role: "assistant",
           content: data.data.message,
           translation: data.data.translation,
           timestamp: new Date(),
         };
-        setMessages(prev => [...prev, assistantMessage]);
+        push(reply);
 
-        // Generate audio for the AI response
+        // The clip is an enhancement: a failed synthesis leaves the text turn.
         try {
           const audioResponse = await fetch("/api/voice/generate", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
-              text: data.data.message.split('(')[0].trim(), // Remove pinyin annotations
+              // Drop the pinyin annotation before speaking the line.
+              text: String(data.data.message).split("(")[0].trim(),
               speakingStyle,
             }),
           });
-
-          const audioData = await audioResponse.json();
-          if (audioData.success && audioData.data.audioUrl) {
-            // Store audio URL in message (we'll add this to the Message interface)
-            assistantMessage.audioUrl = audioData.data.audioUrl;
-            setMessages(prev => {
-              const updated = [...prev];
-              updated[updated.length - 1] = { ...updated[updated.length - 1], audioUrl: audioData.data.audioUrl };
-              return updated;
-            });
+          const audioData = await audioResponse.json().catch(() => null);
+          const audioUrl = audioData?.data?.audioUrl;
+          if (audioData?.success && typeof audioUrl === "string") {
+            setMessages((current) =>
+              current.map((message) =>
+                message.timestamp === reply.timestamp ? { ...message, audioUrl } : message,
+              ),
+            );
           }
-        } catch (audioError) {
-          console.warn("[Conversation] Could not generate audio:", audioError);
-          // Don't fail the whole conversation if audio fails
+        } catch {
+          // Keep the text turn; the learner can still read the reply.
         }
-      } else {
-        // Show error to user
-        const errorMessage: Message = {
-          role: "assistant",
-          content: `Sorry, I encountered an error: ${data.error || 'Unknown error'}. Please try again.`,
-          timestamp: new Date(),
-        };
-        setMessages(prev => [...prev, errorMessage]);
+      } catch {
+        setStatus(UNREACHABLE);
+      } finally {
+        setIsBusy(false);
       }
+    },
+    [isBusy, push, speakingStyle, userLevel],
+  );
 
-    } catch (error) {
-      console.error("[Conversation] Error processing transcript:", error);
-      const errorMessage: Message = {
-        role: "assistant",
-        content: "Sorry, I'm having trouble connecting. Please check your connection and try again.",
-        timestamp: new Date(),
-      };
-      setMessages(prev => [...prev, errorMessage]);
-    } finally {
-      setIsProcessing(false);
+  useEffect(() => {
+    sendRef.current = (text: string) => {
+      void send(text);
+    };
+  }, [send]);
+
+  useEffect(() => {
+    const Recognition =
+      typeof window !== "undefined"
+        ? window.SpeechRecognition || window.webkitSpeechRecognition
+        : null;
+
+    if (!Recognition) {
+      setSpeechSupported(false);
+      return;
     }
+    setSpeechSupported(true);
+
+    const recognition = new Recognition();
+    recognition.continuous = true;
+    recognition.interimResults = true;
+    recognition.lang = "zh-CN";
+
+    recognition.onresult = (event: any) => {
+      let interim = "";
+      let final = "";
+      for (let index = event.resultIndex; index < event.results.length; index += 1) {
+        const transcript = event.results[index][0].transcript;
+        if (event.results[index].isFinal) final += transcript;
+        else interim += transcript;
+      }
+      if (final) sendRef.current(final);
+      if (!final && interim) setStatus(`Listening: ${interim}`);
+    };
+
+    recognition.onerror = (event: any) => {
+      if (event.error === "no-speech") return;
+      setIsRecording(false);
+      shouldListenRef.current = false;
+      setStatus(
+        event.error === "not-allowed"
+          ? "The microphone is blocked. Allow it in the browser, or type the line below."
+          : "Speech recognition stopped. You can type the line below instead.",
+      );
+    };
+
+    recognition.onend = () => {
+      if (shouldListenRef.current) {
+        try {
+          recognition.start();
+        } catch {
+          setIsRecording(false);
+          shouldListenRef.current = false;
+        }
+      }
+    };
+
+    recognitionRef.current = recognition;
+    return () => {
+      shouldListenRef.current = false;
+      recognition.onend = null;
+      try {
+        recognition.stop();
+      } catch {
+        // Already stopped.
+      }
+      recognitionRef.current = null;
+    };
+  }, []);
+
+  const startRecording = () => {
+    const recognition = recognitionRef.current;
+    if (!recognition) {
+      setStatus("This browser has no speech recognition. Type the line below instead.");
+      return;
+    }
+    setStatus(null);
+    setNotice(null);
+    shouldListenRef.current = true;
+    try {
+      recognition.start();
+      setIsRecording(true);
+    } catch {
+      shouldListenRef.current = false;
+      setStatus("Could not start the microphone. Check the browser's permission.");
+    }
+  };
+
+  const stopRecording = () => {
+    shouldListenRef.current = false;
+    try {
+      recognitionRef.current?.stop();
+    } catch {
+      // Already stopped.
+    }
+    setIsRecording(false);
+  };
+
+  const submitTyped = (event: React.FormEvent) => {
+    event.preventDefault();
+    const text = draft;
+    setDraft("");
+    void send(text);
   };
 
   const saveConversation = async () => {
+    setNotice(null);
+    setStatus(null);
     try {
-      const supabase = createClient();
-      // The greeting carries no timestamp, so measure from the first real turn.
+      // The conversation is the only thing this page needs an account for, so
+      // the account client is fetched here rather than on every page load.
+      const { createOptionalClient } = await import("@/lib/supabase/client");
+      const supabase = createOptionalClient();
+      if (!supabase) {
+        setStatus("Accounts are not set up on this deployment, so this transcript stays in the browser.");
+        return;
+      }
+
       const startedAt = messages.find((message) => message.timestamp)?.timestamp;
-      
-      const { error } = await supabase
-        .from("conversation_sessions")
-        .insert({
-          user_id: userId,
-          speaking_style: speakingStyle,
-          conversation_log: messages,
-          duration_seconds: startedAt
-            ? Math.floor((Date.now() - startedAt.getTime()) / 1000)
-            : 0,
-        });
+      const { error } = await supabase.from("conversation_sessions").insert({
+        user_id: userId,
+        speaking_style: speakingStyle,
+        conversation_log: messages,
+        duration_seconds: startedAt
+          ? Math.floor((Date.now() - startedAt.getTime()) / 1000)
+          : 0,
+      });
 
-      if (error) throw error;
-
-      alert("Conversation saved.");
-    } catch (error) {
-      console.error("[v0] Error saving conversation:", error);
+      if (error) {
+        setStatus("The conversation could not be saved to your account. It is still on screen.");
+        return;
+      }
+      setNotice("Conversation saved.");
+    } catch {
+      setStatus("The conversation could not be saved to your account. It is still on screen.");
     }
   };
 
-  return (
-    <>
-      {/* Navigation */}
-      <nav className="border-b bg-surface">
-        <div className="container mx-auto flex h-16 items-center justify-between px-4">
-          <Link
-            href="/dashboard"
-            className="flex items-center gap-2 text-text-muted hover:text-text"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            Back to Dashboard
-          </Link>
-          <div className="flex items-center gap-2">
-            <div className="text-2xl font-bold text-seal">道</div>
-            <div className="text-sm text-text-muted">Voice Practice</div>
-          </div>
-        </div>
-      </nav>
+  const clearConversation = () => {
+    setMessages((current) => current.slice(0, 1));
+    setStatus(null);
+    setNotice(null);
+  };
 
-      <div className="container mx-auto max-w-4xl px-4 py-8">
-        {/* Settings */}
-        <Card className="mb-6">
+  return (
+    <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-10">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-semibold text-text">Conversation practice</h1>
+          <p className="mt-1 text-sm leading-relaxed text-text-muted">
+            Say or type a line in Mandarin. The tutor answers in Mandarin and keeps the
+            thread, so the next line can build on it.
+          </p>
+        </div>
+        <Link
+          href="/conversation/history"
+          className="text-sm font-medium text-brand underline underline-offset-4"
+        >
+          Saved conversations
+        </Link>
+      </div>
+
+      {!tutorConfigured ? (
+        <Card className="mt-6 border-border">
           <CardHeader>
-            <CardTitle>Conversation Settings</CardTitle>
+            <CardTitle>The spoken tutor is not switched on here</CardTitle>
           </CardHeader>
-          <CardContent>
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-              <div className="flex-1">
-                <label className="mb-2 block text-sm font-medium text-text">
-                  Speaking Style
-                </label>
-                <Select value={speakingStyle} onValueChange={setSpeakingStyle}>
-                  <SelectTrigger>
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="formal">Formal / Business</SelectItem>
-                    <SelectItem value="casual">Casual / Friends</SelectItem>
-                    <SelectItem value="auntie">Auntie Style</SelectItem>
-                    <SelectItem value="uncle">Uncle Style</SelectItem>
-                    <SelectItem value="teen">Teen / Slang</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-              <div className="flex-1">
-                <label className="mb-2 block text-sm font-medium text-text">
-                  Your Level
-                </label>
-                <div className="flex h-10 items-center rounded-chip border border-border bg-background px-3 text-sm capitalize text-text-muted">
-                  {userLevel}
-                </div>
-              </div>
+          <CardContent className="space-y-3 text-sm leading-relaxed text-text-muted">
+            <p>
+              This deployment has no model key, so a free-form tutor cannot answer. The
+              scripted tutors run entirely in this browser — no account, no key, no server —
+              and the speaking loop grades unseen lines against the course corpus.
+            </p>
+            <div className="flex flex-wrap gap-2">
+              <Link
+                href="/tutors"
+                className="rounded-chip bg-primary px-3 py-1.5 font-medium text-primary-foreground"
+              >
+                Open scripted tutors
+              </Link>
+              <Link
+                href="/speaking"
+                className="rounded-chip border border-border px-3 py-1.5 font-medium text-text"
+              >
+                Speaking loop
+              </Link>
             </div>
           </CardContent>
         </Card>
+      ) : (
+        <>
+          <Card className="mt-6">
+            <CardContent className="pt-6">
+              <div className="flex flex-wrap items-center gap-4">
+                <div className="min-w-48 flex-1">
+                  <label
+                    htmlFor="speaking-style"
+                    className="mb-1 block text-xs font-medium text-text-muted"
+                  >
+                    Speaking style
+                  </label>
+                  <Select value={speakingStyle} onValueChange={setSpeakingStyle}>
+                    <SelectTrigger id="speaking-style" aria-label="Speaking style">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {SPEAKING_STYLES.map((style) => (
+                        <SelectItem key={style.value} value={style.value}>
+                          {style.label}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div>
+                  <p className="mb-1 text-xs font-medium text-text-muted">Your level</p>
+                  <p className="text-sm capitalize text-text">{userLevel}</p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
 
-        {/* Conversation Display */}
-        <Card className="mb-6">
-          <CardHeader>
-            <CardTitle>Conversation</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="max-h-96 space-y-4 overflow-y-auto">
-              {messages.map((message, index) => (
-                <div
-                  key={index}
-                  className={`flex ${
-                    message.role === "user" ? "justify-end" : "justify-start"
+          <Card className="mt-4">
+            <CardHeader className="pb-2">
+              <CardTitle className="text-base">Conversation</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div
+                className="max-h-96 space-y-3 overflow-y-auto pr-1"
+                role="log"
+                aria-label="Conversation so far"
+                aria-live="polite"
+              >
+                {messages.map((message, index) => (
+                  <div
+                    key={`${message.role}-${index}`}
+                    className={`flex ${message.role === "user" ? "justify-end" : "justify-start"}`}
+                  >
+                    <div
+                      className={`max-w-[85%] rounded-panel px-4 py-3 ${
+                        message.role === "user"
+                          ? "bg-brand text-brand-contrast"
+                          : "bg-surface-raised text-text"
+                      }`}
+                    >
+                      <p className="font-medium" lang="zh-Hans">
+                        {message.content}
+                      </p>
+                      {message.translation ? (
+                        <p className="mt-1 text-sm text-text-muted">{message.translation}</p>
+                      ) : null}
+                      <div className="mt-2 flex items-center justify-between gap-3">
+                        <span className="text-xs text-text-muted">
+                          {message.timestamp ? timeFormat.format(message.timestamp) : ""}
+                        </span>
+                        {message.audioUrl ? (
+                          <button
+                            type="button"
+                            aria-label="Play this reply"
+                            className="rounded-chip p-1.5 text-text-muted hover:bg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                            onClick={() => {
+                              void new Audio(message.audioUrl).play().catch(() => {
+                                setStatus("The audio could not play. The text is still here.");
+                              });
+                            }}
+                          >
+                            <Volume2 className="h-4 w-4" aria-hidden="true" />
+                          </button>
+                        ) : null}
+                      </div>
+                    </div>
+                  </div>
+                ))}
+                <div ref={messagesEndRef} />
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="mt-4">
+            <CardContent className="pt-6">
+              <div className="flex flex-col items-center gap-3">
+                <Button
+                  type="button"
+                  size="lg"
+                  onClick={isRecording ? stopRecording : startRecording}
+                  disabled={isBusy}
+                  aria-pressed={isRecording}
+                  aria-label={isRecording ? "Stop recording" : "Start speaking"}
+                  className={`h-16 w-16 rounded-full ${
+                    isRecording ? "bg-danger text-on-danger hover:bg-danger/90" : ""
                   }`}
                 >
-                  <div
-                    className={`max-w-[80%] rounded-chip p-4 ${
-                      message.role === "user"
-                        ? "bg-brand text-brand-contrast"
-                        : "bg-surface text-text"
-                    }`}
-                  >
-                    <div className="mb-1 font-medium">{message.content}</div>
-                    {message.translation && (
-                      <div className="text-sm opacity-75">{message.translation}</div>
-                    )}
-                    <div className="mt-2 flex items-center justify-between">
-                      {message.timestamp ? (
-                        <div className="text-xs opacity-60">
-                          {timeFormat.format(message.timestamp)}
-                        </div>
-                      ) : null}
-                      {message.role === "assistant" && message.audioUrl && (
-                        <button
-                          onClick={() => {
-                            const audio = new Audio(message.audioUrl);
-                            audio.play().catch(console.error);
-                          }}
-                          className="ml-2 rounded-full p-1.5 hover:bg-border"
-                          title="Play audio"
-                        >
-                          <Volume2 className="h-4 w-4" />
-                        </button>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              ))}
-              {interimTranscript && (
-                <div className="flex justify-end">
-                  <div className="max-w-[80%] rounded-chip border border-brand/40 bg-brand/10 p-4">
-                    <div className="mb-1 font-medium text-brand">
-                      {interimTranscript}
-                    </div>
-                    <div className="text-xs text-brand">Speaking...</div>
-                  </div>
-                </div>
-              )}
-              <div ref={messagesEndRef} />
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* Recording Controls */}
-        <Card>
-          <CardContent className="pt-6">
-            <div className="flex flex-col items-center gap-4">
-              {isRecording && (
-                <div className="flex items-center gap-2 text-sm text-danger">
-                  <div className="h-3 w-3 rounded-full bg-danger" />
-                  Listening...
-                </div>
-              )}
-
-              {/* Record Button */}
-              <Button
-                size="lg"
-                onClick={isRecording ? stopRecording : startRecording}
-                disabled={isProcessing}
-                className={`h-20 w-20 rounded-full ${
-                  isRecording ? "bg-danger hover:bg-danger/90" : ""
-                }`}
-              >
-                {isRecording ? (
-                  <MicOff className="h-8 w-8" />
-                ) : (
-                  <Mic className="h-8 w-8" />
-                )}
-              </Button>
-
-              <p className="text-center text-sm text-text-muted">
-                {isRecording
-                  ? "Speak in Mandarin... Click to stop"
-                  : isProcessing
-                  ? "Processing your speech..."
-                  : "Click to start speaking"}
-              </p>
-
-              {isProcessing && (
-                <Loader2 className="h-6 w-6 animate-spin text-brand" />
-              )}
-
-              {/* Action Buttons */}
-              <div className="mt-4 flex gap-4">
-                <Button variant="outline" onClick={saveConversation}>
-                  Save Conversation
+                  {isRecording ? (
+                    <MicOff className="h-7 w-7" aria-hidden="true" />
+                  ) : (
+                    <Mic className="h-7 w-7" aria-hidden="true" />
+                  )}
                 </Button>
-                <Button
-                  variant="outline"
-                  onClick={() => {
-                    setMessages([messages[0]]);
-                  }}
-                >
-                  Clear History
-                </Button>
+
+                <p className="text-center text-sm text-text-muted" aria-live="polite">
+                  {isRecording
+                    ? "Listening — speak in Mandarin, then stop."
+                    : isBusy
+                      ? "The tutor is answering…"
+                      : "Tap to speak, or type below."}
+                </p>
+
+                {isBusy ? (
+                  <Loader2 className="h-5 w-5 animate-spin text-brand" aria-hidden="true" />
+                ) : null}
+
+                {speechSupported === false ? (
+                  <p className="max-w-md text-center text-xs leading-relaxed text-text-muted">
+                    This browser has no speech recognition, so typing is the way in. Chrome,
+                    Edge and Safari can listen.
+                  </p>
+                ) : null}
               </div>
-            </div>
-          </CardContent>
-        </Card>
 
-        {/* Info Card */}
-        <Card className="mt-6 border-brand/30 bg-brand/10">
-          <CardContent className="pt-6">
-            <h3 className="mb-2 font-semibold text-brand">
-              Tips for Better Practice
-            </h3>
-            <ul className="space-y-1 text-sm text-brand">
-              <li>• Speak clearly and at a natural pace</li>
-              <li>• Focus on tone accuracy - it's crucial in Mandarin</li>
-              <li>• Try to mimic the AI's pronunciation patterns</li>
-              <li>• Practice regularly for best results</li>
-              <li>• Don't worry about mistakes - they're part of learning!</li>
-              <li>• Works best in Chrome, Edge, or Safari browsers</li>
-            </ul>
-          </CardContent>
-        </Card>
-      </div>
-    </>
+              <form onSubmit={submitTyped} className="mt-5 flex items-center gap-2">
+                <label htmlFor="conversation-draft" className="sr-only">
+                  Your line in Mandarin
+                </label>
+                <input
+                  id="conversation-draft"
+                  value={draft}
+                  onChange={(event) => setDraft(event.target.value)}
+                  placeholder="Type hanzi or pinyin (ni3 hao3)"
+                  autoComplete="off"
+                  autoCapitalize="off"
+                  autoCorrect="off"
+                  spellCheck={false}
+                  lang="zh-CN"
+                  className="min-w-0 flex-1 rounded-chip border border-border bg-background px-3 py-2 text-base text-text outline-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/40"
+                />
+                <Button
+                  type="submit"
+                  disabled={isBusy || draft.trim().length === 0}
+                  aria-label="Send line"
+                  className="gap-1.5"
+                >
+                  <Send className="h-4 w-4" aria-hidden="true" />
+                  <span className="hidden sm:inline">Send</span>
+                </Button>
+              </form>
+
+              {status ? (
+                <p role="status" className="mt-3 text-sm leading-relaxed text-text-muted">
+                  {status}
+                </p>
+              ) : null}
+              {notice ? (
+                <p role="status" className="mt-3 text-sm font-medium text-success">
+                  {notice}
+                </p>
+              ) : null}
+
+              <div className="mt-4 flex flex-wrap gap-2">
+                <Button variant="outline" onClick={saveConversation} disabled={isBusy}>
+                  Save conversation
+                </Button>
+                <Button variant="outline" onClick={clearConversation} disabled={isBusy}>
+                  Clear screen
+                </Button>
+                <Link
+                  href="/conversation/history"
+                  className="inline-flex items-center gap-1.5 rounded-chip px-3 py-2 text-sm font-medium text-brand underline underline-offset-4"
+                >
+                  History
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </div>
+            </CardContent>
+          </Card>
+        </>
+      )}
+    </div>
   );
 }

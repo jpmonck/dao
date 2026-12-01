@@ -1,5 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from "@/lib/supabase/server";
+import { createRateLimiter, RATE_LIMITED_MESSAGE } from "@/lib/api/rate-limit";
+
+/** Each reply speaks a new clip; sixty in ten minutes is a long conversation. */
+const limiter = createRateLimiter({ limit: 60, windowMs: 10 * 60_000 });
 
 /**
  * ElevenLabs Voice Generation Endpoint
@@ -27,6 +31,20 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(
         { error: "Unauthorized" },
         { status: 401 }
+      );
+    }
+
+    const decision = limiter.check(user.id);
+    if (!decision.ok) {
+      return NextResponse.json(
+        { error: RATE_LIMITED_MESSAGE },
+        {
+          status: 429,
+          headers: {
+            "Retry-After": String(decision.retryAfterSeconds),
+            "Cache-Control": "no-store",
+          },
+        },
       );
     }
 
@@ -86,7 +104,7 @@ export async function POST(req: NextRequest) {
     } catch (error) {
       console.error("[Voice Generate] Error:", error);
       return NextResponse.json(
-        { error: error instanceof Error ? error.message : "Failed to generate speech" },
+        { error: "The voice could not be generated just now. Try again in a moment." },
         { status: 500 }
       );
     }

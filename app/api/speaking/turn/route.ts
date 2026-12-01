@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 
 import type { HskBand } from "@/content/schema";
+import { clientAddress, createRateLimiter, RATE_LIMITED_MESSAGE } from "@/lib/api/rate-limit";
 import { MAX_EXCHANGES } from "@/lib/speaking/plan";
 import { MAX_TRANSCRIPT, runTurn } from "@/lib/speaking/turn";
 
@@ -32,6 +33,13 @@ export function GET() {
 function bad(message: string) {
   return NextResponse.json({ error: message }, { status: 400 });
 }
+
+/**
+ * The loop is anonymous by design — a learner without an account practises
+ * here — and every exchange can call a paid grader. Sixty turns in ten minutes
+ * is several full sessions; the limit only ever reaches a script.
+ */
+const limiter = createRateLimiter({ limit: 60, windowMs: 10 * 60_000 });
 
 function integer(value: unknown, min: number, max: number): number | null {
   if (typeof value !== "number" || !Number.isInteger(value)) return null;
@@ -68,6 +76,20 @@ export async function POST(req: NextRequest) {
   }
   if (record.typed !== undefined && typeof record.typed !== "boolean") {
     return bad("typed must be a boolean when present");
+  }
+
+  const decision = limiter.check(clientAddress(req));
+  if (!decision.ok) {
+    return NextResponse.json(
+      { error: RATE_LIMITED_MESSAGE },
+      {
+        status: 429,
+        headers: {
+          "Retry-After": String(decision.retryAfterSeconds),
+          "Cache-Control": "no-store",
+        },
+      },
+    );
   }
 
   const result = await runTurn({

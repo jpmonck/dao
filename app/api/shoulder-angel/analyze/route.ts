@@ -7,6 +7,14 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { MessageAnalyzer } from '@/lib/shoulder-angel/message-analyzer';
 import type { Platform } from '@/lib/shoulder-angel/core';
+import { clientAddress, createRateLimiter, RATE_LIMITED_MESSAGE } from '@/lib/api/rate-limit';
+
+/**
+ * This route has no account check because the browser extension is usable
+ * without one, and every call can reach a paid model. Twenty analyses in ten
+ * minutes is far past reading a conversation.
+ */
+const limiter = createRateLimiter({ limit: 20, windowMs: 10 * 60_000 });
 
 /**
  * `body` is untyped JSON, so the platform arrives as `any` and a cast would
@@ -27,6 +35,20 @@ function platformOf(value: unknown): Platform {
 
 export async function POST(req: NextRequest) {
   try {
+    const decision = limiter.check(clientAddress(req));
+    if (!decision.ok) {
+      return NextResponse.json(
+        { error: RATE_LIMITED_MESSAGE },
+        {
+          status: 429,
+          headers: {
+            'Retry-After': String(decision.retryAfterSeconds),
+            'Cache-Control': 'no-store',
+          },
+        },
+      );
+    }
+
     const body = await req.json();
     const { text, platform = 'general', context } = body;
 

@@ -1,6 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from "@/lib/supabase/server";
 import { createChatAgent } from "@/lib/mastra/chat-agent";
+import { createRateLimiter, RATE_LIMITED_MESSAGE } from "@/lib/api/rate-limit";
+
+/**
+ * A model turn costs money and a signed-in account is free to create, so the
+ * endpoint needs a spend ceiling that is not "one user". Thirty turns in ten
+ * minutes is well past a real conversation lesson; a loop hits it in seconds.
+ */
+const limiter = createRateLimiter({ limit: 30, windowMs: 10 * 60_000 });
 
 /**
  * AI Chat Endpoint
@@ -27,6 +35,20 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(
         { error: "Unauthorized" },
         { status: 401 }
+      );
+    }
+
+    const decision = limiter.check(user.id);
+    if (!decision.ok) {
+      return NextResponse.json(
+        { error: RATE_LIMITED_MESSAGE },
+        {
+          status: 429,
+          headers: {
+            "Retry-After": String(decision.retryAfterSeconds),
+            "Cache-Control": "no-store",
+          },
+        },
       );
     }
 
@@ -93,7 +115,9 @@ export async function POST(req: NextRequest) {
   } catch (error) {
     console.error("[AI Chat] Error:", error);
     return NextResponse.json(
-      { error: error instanceof Error ? error.message : "Internal server error" },
+      // A provider's message can carry account or upstream detail. Log it,
+      // answer the learner with a sentence they can act on.
+      { error: "The tutor could not answer just now. Try again in a moment." },
       { status: 500 }
     );
   }

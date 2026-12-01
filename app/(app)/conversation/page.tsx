@@ -65,6 +65,7 @@ export default async function ConversationPage() {
       <ConversationInterface
         userId={user.id}
         userLevel={profile?.current_level || "beginner"}
+        tutorConfigured={Boolean(process.env.DEEPSEEK_API_KEY)}
       />
     </div>
   );

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { pinyin } from 'pinyin-pro';
 import { createClient } from '@/lib/supabase/server';
+import { createRateLimiter, RATE_LIMITED_MESSAGE } from '@/lib/api/rate-limit';
 import {
   PronunciationRecognitionError,
   PronunciationRequestError,
@@ -43,6 +44,13 @@ const MIN_VOICED_FRAMES = 8;
 /** The research doc's floor: below ~40% voicing the contour is not reliable. */
 const MIN_VOICED_COVERAGE = 0.4;
 
+/**
+ * Every accepted take is one Azure assessment. Forty in ten minutes is more
+ * takes than any lesson contains, so the window never reaches a learner who is
+ * actually practising — only a loop.
+ */
+const limiter = createRateLimiter({ limit: 40, windowMs: 10 * 60_000 });
+
 class PayloadTooLargeError extends Error {}
 
 interface AnalyzeInput {
@@ -61,6 +69,17 @@ export async function POST(req: NextRequest) {
     } = await supabase.auth.getUser();
     if (authError || !user) {
       return json({ error: 'Unauthorized' }, 401);
+    }
+
+    // Each take is one Azure assessment. Forty in ten minutes is more takes
+    // than a lesson contains; a loop reaches it quickly.
+    const decision = limiter.check(user.id);
+    if (!decision.ok) {
+      return json(
+        { error: RATE_LIMITED_MESSAGE },
+        429,
+        { 'Retry-After': String(decision.retryAfterSeconds) },
+      );
     }
 
     // Fast rejection before buffering a large body. The multipart envelope adds
@@ -109,13 +128,14 @@ export async function POST(req: NextRequest) {
     }
 
     if (error instanceof PronunciationUnavailableError) {
+      // The operator detail names environment variables and belongs in the
+      // server log, not in a public response body.
+      console.error('[pronunciation] unavailable:', error.message, error.hint ?? '');
       return json(
         {
-          error: error.message,
+          error:
+            'Pronunciation scoring is not set up on this deployment. Your take still gets the on-device tone reading.',
           configured: false,
-          hint:
-            error.hint ??
-            'Set AZURE_SPEECH_KEY and AZURE_SPEECH_REGION. Pronunciation scoring stays unavailable until credentials are configured.',
         },
         503,
       );
@@ -386,9 +406,9 @@ function toneSuggestions(tone: ToneAssessment, referenceText: string): string[] 
     });
 }
 
-function json(body: unknown, status: number): NextResponse {
+function json(body: unknown, status: number, extraHeaders: Record<string, string> = {}): NextResponse {
   return NextResponse.json(body, {
     status,
-    headers: { 'Cache-Control': 'no-store' },
+    headers: { 'Cache-Control': 'no-store', ...extraHeaders },
   });
 }
