@@ -300,6 +300,11 @@ describe("POST /api/exam/[paperId]/grade", () => {
     }
   });
 
+  it("refuses a body over the byte ceiling before parsing it", async () => {
+    const response = await post({ paperId, responses: {}, padding: "x".repeat(300 * 1024) });
+    assert.equal(response.status, 413);
+  });
+
   it("refuses an oversized submission", async () => {
     const responses: Record<string, string> = {};
     for (let i = 0; i < 501; i++) responses[`x.${i}`] = "1";

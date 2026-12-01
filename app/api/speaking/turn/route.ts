@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 
 import type { HskBand } from "@/content/schema";
 import { clientAddress, createRateLimiter, RATE_LIMITED_MESSAGE } from "@/lib/api/rate-limit";
+import { readJsonBody } from "@/lib/api/request-body";
 import { MAX_EXCHANGES } from "@/lib/speaking/plan";
 import { MAX_TRANSCRIPT, runTurn } from "@/lib/speaking/turn";
 
@@ -48,15 +49,35 @@ function integer(value: unknown, min: number, max: number): number | null {
 }
 
 export async function POST(req: NextRequest) {
-  let body: unknown;
-  try {
-    body = await req.json();
-  } catch {
-    return bad("body must be JSON");
+  // The limit is spent before the body is read: an anonymous POST that reaches
+  // a paid grader is the expensive case, and a script should not be able to
+  // skip the counter by sending a body that fails validation later.
+  const decision = limiter.check(clientAddress(req));
+  if (!decision.ok) {
+    return NextResponse.json(
+      { error: RATE_LIMITED_MESSAGE },
+      {
+        status: 429,
+        headers: {
+          "Retry-After": String(decision.retryAfterSeconds),
+          "Cache-Control": "no-store",
+        },
+      },
+    );
   }
-  if (typeof body !== "object" || body === null) return bad("body must be an object");
 
-  const record = body as Record<string, unknown>;
+  const body = await readJsonBody(req);
+  if (!body.ok) {
+    if (body.reason === "too_large") {
+      return NextResponse.json(
+        { error: "body must be at most 256 KiB" },
+        { status: 413, headers: { "Cache-Control": "no-store" } },
+      );
+    }
+    return bad("body must be a JSON object");
+  }
+
+  const record = body.value;
 
   const band = integer(record.band, 1, 7);
   if (band === null) return bad("band must be an integer from 1 to 7");
@@ -76,20 +97,6 @@ export async function POST(req: NextRequest) {
   }
   if (record.typed !== undefined && typeof record.typed !== "boolean") {
     return bad("typed must be a boolean when present");
-  }
-
-  const decision = limiter.check(clientAddress(req));
-  if (!decision.ok) {
-    return NextResponse.json(
-      { error: RATE_LIMITED_MESSAGE },
-      {
-        status: 429,
-        headers: {
-          "Retry-After": String(decision.retryAfterSeconds),
-          "Cache-Control": "no-store",
-        },
-      },
-    );
   }
 
   const result = await runTurn({

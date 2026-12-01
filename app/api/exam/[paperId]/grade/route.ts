@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 
+import { readJsonBody } from "@/lib/api/request-body";
+
 import { buildPaper, parsePaperId } from "@/lib/exam/paper";
 import { gradeSubmission } from "@/lib/exam/grade";
 
@@ -35,21 +37,20 @@ export async function POST(
     return NextResponse.json({ error: "Unknown paper" }, { status: 404 });
   }
 
-  let body: unknown;
-  try {
-    body = await request.json();
-  } catch {
-    return NextResponse.json({ error: "Expected a JSON body" }, { status: 400 });
-  }
-
-  if (!body || typeof body !== "object") {
+  const parsed = await readJsonBody(request);
+  if (!parsed.ok) {
+    if (parsed.reason === "too_large") {
+      return NextResponse.json({ error: "Submission is too large" }, { status: 413 });
+    }
     return NextResponse.json({ error: "Expected { paperId, responses }" }, { status: 400 });
   }
-  const claimedPaperId = (body as Record<string, unknown>).paperId;
+
+  const body = parsed.value;
+  const claimedPaperId = body.paperId;
   if (typeof claimedPaperId !== "string" || claimedPaperId !== paperId) {
     return NextResponse.json({ error: "paperId does not match the route" }, { status: 400 });
   }
-  const raw = (body as Record<string, unknown>).responses;
+  const raw = body.responses;
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
     return NextResponse.json({ error: "Expected { paperId, responses }" }, { status: 400 });
   }
