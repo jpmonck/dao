@@ -173,6 +173,13 @@ export function AudioLessonPlayer({
   const [showEnglish, setShowEnglish] = useState(true);
   const [transcriptOpen, setTranscriptOpen] = useState(false);
   const [voiceState, setVoiceState] = useState<VoiceState>("pending");
+  /**
+   * A clip that fails to load used to leave the timeline running silently: the
+   * learner heard nothing, saw the progress bar move, and had no way to tell a
+   * broken network from a lesson with a quiet stretch. The element reports the
+   * failure, so the player can say so.
+   */
+  const [clipState, setClipState] = useState<"ok" | "missing">("ok");
   const [choiceResult, setChoiceResult] = useState<{
     index: number;
     choiceId: string;
@@ -310,6 +317,8 @@ export function AudioLessonPlayer({
     if (!audioRef.current) {
       const element = new Audio();
       element.preload = "auto";
+      element.addEventListener("error", () => setClipState("missing"));
+      element.addEventListener("playing", () => setClipState("ok"));
       audioRef.current = element;
     }
     return audioRef.current;
@@ -758,10 +767,10 @@ export function AudioLessonPlayer({
       <header className="space-y-2">
         <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1">
           <div className="min-w-0">
-            <h1 className="text-lg font-semibold sm:text-xl">
+            <h1 lang="zh-CN" className="text-lg font-semibold sm:text-xl">
               {script.title}
             </h1>
-            <p className="text-sm text-muted-foreground">{script.subtitle}</p>
+            <p lang="zh-CN" className="text-sm text-muted-foreground">{script.subtitle}</p>
           </div>
           <p className="shrink-0 text-xs text-muted-foreground sm:text-sm">
             {formatRemaining(endMs - elapsedMs)}
@@ -770,7 +779,15 @@ export function AudioLessonPlayer({
 
         {voiceNotice ? (
           <p role="status" className="text-xs text-warning">
-            No Mandarin voice installed - text-only mode
+            No Mandarin voice installed — text-only mode
+          </p>
+        ) : null}
+
+        {clipState === "missing" ? (
+          <p role="status" className="text-xs text-warning">
+            An audio clip did not load, so this part is silent. The text is below,
+            and reloading the page tries the clip again. Nothing you have answered
+            is lost.
           </p>
         ) : null}
       </header>
