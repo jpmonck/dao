@@ -10,7 +10,7 @@ import {
 import { displaySerif } from "@/lib/fonts/display";
 
 export const metadata: Metadata = {
-  title: "Timed reading · Dao",
+  title: "Timed reading",
   description:
     "Read a graded passage of 300 characters against the clock, then answer ten comprehension questions. The reading bar, measured.",
 };

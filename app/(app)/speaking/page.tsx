@@ -7,7 +7,7 @@ import { displaySerif } from "@/lib/fonts/display";
 import { SpeakingLoop } from "./SpeakingLoop";
 
 export const metadata: Metadata = {
-  title: "Speak back · Dao",
+  title: "Speak back",
   description:
     "A four-exchange speaking loop: the app says a line, you answer without seeing it, and the next line depends on whether you were understood.",
 };

@@ -7,7 +7,7 @@ import { SANDHI_ITEMS, SANDHI_POINT } from "@/lib/drills/sandhi-grade";
 import { displaySerif } from "@/lib/fonts/display";
 
 export const metadata: Metadata = {
-  title: "Connected-speech tones · Dao",
+  title: "Connected-speech tones",
   description:
     "Hear an eight-syllable phrase at natural speed and transcribe its tones. Twelve phrases, four candidate sequences each, one syllable apart.",
 };

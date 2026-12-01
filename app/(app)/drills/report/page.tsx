@@ -7,7 +7,7 @@ import { REPORT_POINT, REPORT_QUESTIONS, REPORT_PASS } from "@/lib/reading/repor
 import { displaySerif } from "@/lib/fonts/display";
 
 export const metadata: Metadata = {
-  title: "News report · Dao",
+  title: "News report",
   description:
     "A 400-character news report read once, then ten questions with the text off the screen. Milestone reading.news.",
 };

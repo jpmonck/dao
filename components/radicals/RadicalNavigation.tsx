@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import { Search, Grid, List } from 'lucide-react';
 import { RadicalCard } from '../learning/RadicalCard';
 import {
@@ -128,7 +128,7 @@ export function RadicalNavigation() {
             const unlocked = userLevel >= radical.unlocked_at_level;
 
             return (
-              <motion.div
+              <m.div
                 key={radical.id}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -158,7 +158,7 @@ export function RadicalNavigation() {
                   }}
                   userLevel={userLevel}
                 />
-              </motion.div>
+              </m.div>
             );
           })}
         </AnimatePresence>

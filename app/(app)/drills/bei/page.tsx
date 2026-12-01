@@ -6,7 +6,7 @@ import { generateBeiItems } from "@/lib/drills/bei";
 import { displaySerif } from "@/lib/fonts/display";
 
 export const metadata: Metadata = {
-  title: "把 / 被 transformations · Dao",
+  title: "把 / 被 transformations",
   description:
     "Fifteen sentences converted into 把 or 被 forms. Four renderings each, one grammatical, with the failure mode named for each distractor.",
 };

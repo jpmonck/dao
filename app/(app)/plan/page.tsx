@@ -10,7 +10,7 @@ import { getUnits } from "@/lib/content/load";
 import { displaySerif } from "@/lib/fonts/display";
 
 export const metadata: Metadata = {
-  title: "Planning | Dao",
+  title: "Planning",
   description:
     "Why today looks the way it does: the spine plan, the atlas frontier and the shape you committed to. Start the session when you are ready.",
 };

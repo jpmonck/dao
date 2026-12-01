@@ -21,7 +21,7 @@
  * Pure: no storage, no clock. The caller reads the browser and passes the facts.
  */
 
-import { HSK_BANDS, type HskBand } from "@/content/schema";
+import { HSK_BANDS, type HskBand } from "@/content/bands";
 
 /** One unit, in the shape both planners already use. */
 export interface SpineUnit {

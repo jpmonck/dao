@@ -5,7 +5,8 @@ import { useEffect, useState } from "react";
 import { Loader2, User } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { createOptionalClient } from "@/lib/supabase/client";
+import { hasSessionCookie } from "@/lib/supabase/session-cookie";
+import { supabaseConfigured } from "@/lib/supabase/configured";
 
 /**
  * The account card states the truth in each of the three situations a learner
@@ -28,20 +29,43 @@ export function AccountCard() {
 
   useEffect(() => {
     let active = true;
-    const supabase = createOptionalClient();
 
-    if (!supabase) {
+    if (!supabaseConfigured()) {
       setAccount({ state: "absent" });
       return;
     }
+    /**
+     * The account library is ~66 kB of client code. This card usually shows one
+     * sentence — "progress is on this device" — and it can say that without it.
+     * The cookie check is the same question `main-nav` asks before importing: a
+     * browser with no session token has nothing for the library to find.
+     */
+    if (!hasSessionCookie()) {
+      setAccount({ state: "signed-out" });
+      return;
+    }
 
-    supabase.auth
-      .getSession()
-      .then(({ data }) => {
+    import("@/lib/supabase/client")
+      .then(({ createOptionalClient }) => {
         if (!active) return;
-        const email = data.session?.user?.email ?? null;
-        setAccount(email ? { state: "signed-in", email } : { state: "signed-out" });
+        const supabase = createOptionalClient();
+        if (!supabase) {
+          setAccount({ state: "absent" });
+          return;
+        }
+        return supabase.auth
+          .getSession()
+          .then(({ data }) => {
+            if (!active) return;
+            const email = data.session?.user?.email ?? null;
+            setAccount(email ? { state: "signed-in", email } : { state: "signed-out" });
+          })
+          .catch(() => {
+            if (active) setAccount({ state: "signed-out" });
+          });
       })
+      // The library failed to load on a bad network. That is not evidence of a
+      // build without accounts, so the card says "signed out", not "absent".
       .catch(() => {
         if (active) setAccount({ state: "signed-out" });
       });

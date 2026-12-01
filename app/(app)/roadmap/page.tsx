@@ -14,7 +14,7 @@ import {
 import { displaySerif } from "@/lib/fonts/display";
 
 export const metadata: Metadata = {
-  title: "Ninety days · Dao",
+  title: "Ninety days",
   description:
     "What three months of daily study actually buys, computed from the HSK spine at three volumes: the units you finish, the words you meet, and what that is not.",
 };

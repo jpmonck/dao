@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { BookOpen, Sparkles, Award, TrendingUp, Play, CheckCircle, Lock } from 'lucide-react';
 import { hasSessionCookie } from '@/lib/supabase/session-cookie';
 import { useLanguage } from '@/lib/i18n/language-context';
@@ -315,7 +315,7 @@ export function RadicalDetailView({ radical, onStartPractice, userLevel }: Radic
             </h3>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
               {characters.map((char, index) => (
-                <motion.div
+                <m.div
                   key={index}
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -329,7 +329,7 @@ export function RadicalDetailView({ radical, onStartPractice, userLevel }: Radic
                   <div className="text-xs text-text">
                     {char.english_definitions?.[0] || ''}
                   </div>
-                </motion.div>
+                </m.div>
               ))}
             </div>
           </div>

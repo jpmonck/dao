@@ -8,7 +8,7 @@ import { pickPracticeWords } from "@/lib/pronunciation/coach";
 import { displaySerif } from "@/lib/fonts/display";
 
 export const metadata: Metadata = {
-  title: "Pronunciation studio | Dao",
+  title: "Pronunciation studio",
   description:
     "Record a syllable and see your own pitch contour against the target tone. Scored in your browser.",
 };

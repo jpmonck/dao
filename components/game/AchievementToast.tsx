@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import { X } from 'lucide-react';
 import { Achievement } from './AchievementSystem';
 
@@ -31,7 +31,7 @@ export function AchievementToast() {
     <div className="fixed top-4 right-4 z-50 space-y-2">
       <AnimatePresence>
         {achievements.map((achievement) => (
-          <motion.div
+          <m.div
             key={achievement.id}
             initial={{ opacity: 0, x: 300, scale: 0.8 }}
             animate={{ opacity: 1, x: 0, scale: 1 }}
@@ -58,7 +58,7 @@ export function AchievementToast() {
                 <X className="w-4 h-4" />
               </button>
             </div>
-          </motion.div>
+          </m.div>
         ))}
       </AnimatePresence>
     </div>

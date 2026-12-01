@@ -2,7 +2,7 @@
 
 import { useState, useEffect, type ComponentType } from 'react';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import {
   BookOpen,
   Layers,
@@ -147,7 +147,7 @@ export function PracticeArena() {
       {/* Practice Mode Selector */}
       <div className="flex space-x-2 mb-6 overflow-x-auto pb-2 scrollbar-hide">
         {PRACTICE_MODES.map((mode) => (
-          <motion.button
+          <m.button
             key={mode.id}
             onClick={() => setCurrentMode(mode.id)}
             className={`
@@ -161,13 +161,13 @@ export function PracticeArena() {
           >
             <mode.icon className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>{t(mode.labelKey)}</span>
-          </motion.button>
+          </m.button>
         ))}
       </div>
 
       {/* Session Stats */}
       <div className="grid grid-cols-4 gap-4 mb-6">
-        <motion.div
+        <m.div
           className="text-center p-3 bg-success/10 rounded-chip"
           initial={{ scale: 0.9 }}
           animate={{ scale: 1 }}
@@ -176,9 +176,9 @@ export function PracticeArena() {
             {sessionStats.correct}
           </div>
           <div className="text-sm text-success">正确</div>
-        </motion.div>
+        </m.div>
 
-        <motion.div
+        <m.div
           className="text-center p-3 bg-brand/10 rounded-chip"
           initial={{ scale: 0.9 }}
           animate={{ scale: 1 }}
@@ -187,9 +187,9 @@ export function PracticeArena() {
             {sessionStats.total}
           </div>
           <div className="text-sm text-brand">总数</div>
-        </motion.div>
+        </m.div>
 
-        <motion.div
+        <m.div
           className="text-center p-3 bg-warning/10 rounded-chip"
           initial={{ scale: 0.9 }}
           animate={{ scale: 1 }}
@@ -198,9 +198,9 @@ export function PracticeArena() {
             {sessionStats.streak}
           </div>
           <div className="text-sm text-warning">连胜</div>
-        </motion.div>
+        </m.div>
 
-        <motion.div
+        <m.div
           className="text-center p-3 bg-brand/10 rounded-chip"
           initial={{ scale: 0.9 }}
           animate={{ scale: 1 }}
@@ -209,7 +209,7 @@ export function PracticeArena() {
             {accuracy}%
           </div>
           <div className="text-sm text-brand">准确率</div>
-        </motion.div>
+        </m.div>
       </div>
 
       <p className="mb-4 text-xs leading-relaxed text-text-muted">

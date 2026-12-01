@@ -13,7 +13,7 @@ import {
 import { displaySerif } from "@/lib/fonts/display";
 
 export const metadata: Metadata = {
-  title: "Characters · Dao",
+  title: "Characters",
   description:
     "Read a character for its sound and its sense, or take an unseen one apart. The two halves of character literacy, measured separately.",
 };

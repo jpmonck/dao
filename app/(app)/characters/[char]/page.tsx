@@ -75,9 +75,9 @@ export async function generateMetadata({
   const { char } = await params;
   const decoded = decodeURIComponent(char);
   const row = getCharacterRow(decoded);
-  if (!row) return { title: "Character · Dao" };
+  if (!row) return { title: "Character" };
   return {
-    title: `${decoded} ${row.pinyin ?? ""} — ${row.gloss.split(";")[0] || "character"} · Dao`,
+    title: `${decoded} ${row.pinyin ?? ""} — ${row.gloss.split(";")[0] || "character"}`,
     description: `Radical, components, stroke count and phonetic reliability for ${decoded}.`,
   };
 }

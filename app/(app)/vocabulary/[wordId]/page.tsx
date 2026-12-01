@@ -29,10 +29,10 @@ interface PageProps {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { wordId } = await params;
   const word = getWord(wordId);
-  if (!word) return { title: "Word not found | Dao" };
+  if (!word) return { title: "Word not found" };
   const gloss = word.meanings[0] ?? "";
   return {
-    title: `${word.hanzi} ${word.pinyin} — ${gloss} | Dao`,
+    title: `${word.hanzi} ${word.pinyin} — ${gloss}`,
     description: `HSK ${word.band} word ${word.hanzi} (${word.pinyin}): ${word.meanings.join("; ")}.`,
   };
 }

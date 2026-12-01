@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 import { displaySerif } from "@/lib/fonts/display";
 
 export const metadata: Metadata = {
-  title: "HSK spine | Dao",
+  title: "HSK spine",
   description:
     "Browse the seven bands of the 2025 HSK syllabus, from HSK 1 to HSK 7-9.",
 };

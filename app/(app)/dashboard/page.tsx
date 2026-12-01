@@ -10,6 +10,7 @@ import {
 import { DashboardContent } from "@/components/dashboard/DashboardContent";
 import { TodayPanel } from "@/components/dashboard/TodayPanel";
 import { displaySerif } from "@/lib/fonts/display";
+import { MotionProvider } from "@/components/motion/motion-provider";
 
 export default async function DashboardPage() {
   // With no account system installed there is no login to complete, so send a
@@ -138,19 +139,21 @@ export default async function DashboardPage() {
     currentLevelIndex > 0 ? [...PROFICIENCY_LEVELS.slice(0, currentLevelIndex)] : [];
 
   return (
-    <div className={`min-h-surface bg-background ${displaySerif.variable}`}>
-      <div className="container mx-auto px-4 pt-6">
-        <TodayPanel dueCount={dueCount} completedUnitIds={completedUnitIds} />
+    <MotionProvider>
+      <div className={`min-h-surface bg-background ${displaySerif.variable}`}>
+        <div className="container mx-auto px-4 pt-6">
+          <TodayPanel dueCount={dueCount} completedUnitIds={completedUnitIds} />
+        </div>
+        <DashboardContent
+          profile={profile}
+          lessons={lessons || []}
+          progressMap={progressMap}
+          sessionCount={sessionCount || 0}
+          overallProgress={overallProgress}
+          completedLevels={completedLevels}
+          levelProgress={levelProgress}
+        />
       </div>
-      <DashboardContent
-        profile={profile}
-        lessons={lessons || []}
-        progressMap={progressMap}
-        sessionCount={sessionCount || 0}
-        overallProgress={overallProgress}
-        completedLevels={completedLevels}
-        levelProgress={levelProgress}
-      />
-    </div>
+    </MotionProvider>
   );
 }

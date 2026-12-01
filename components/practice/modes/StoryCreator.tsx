@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 
 import { saveStory, storyFor } from '@/lib/practice/local-stories';
 
@@ -125,16 +125,16 @@ export function StoryCreator({ onAnswer, radical }: StoryCreatorProps) {
       )}
 
       {saved ? (
-        <motion.div
+        <m.div
           initial={{ scale: 0.9 }}
           animate={{ scale: 1 }}
           role="status"
           className="px-8 py-3 bg-success text-on-success rounded-chip font-semibold text-center"
         >
           Story saved on this device
-        </motion.div>
+        </m.div>
       ) : (
-        <motion.button
+        <m.button
           onClick={handleSubmit}
           disabled={tooShort}
           className={`
@@ -148,7 +148,7 @@ export function StoryCreator({ onAnswer, radical }: StoryCreatorProps) {
           whileTap={tooShort ? {} : { scale: 0.95 }}
         >
           Save story
-        </motion.button>
+        </m.button>
       )}
     </div>
   );

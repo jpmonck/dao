@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import { RotateCcw, Check, X, TriangleAlert } from 'lucide-react';
 
 interface FlashcardsPracticeProps {
@@ -111,7 +111,7 @@ export function FlashcardsPractice({ onAnswer, radical }: FlashcardsPracticeProp
     <div className="flex items-center justify-center h-full">
       <div className="relative w-full max-w-md">
         <div className="relative h-64 perspective-1000">
-          <motion.div
+          <m.div
             className="relative h-full cursor-pointer"
             onClick={() => !showResult && setIsFlipped(!isFlipped)}
             animate={{ rotateY: isFlipped ? 180 : 0 }}
@@ -154,12 +154,12 @@ export function FlashcardsPractice({ onAnswer, radical }: FlashcardsPracticeProp
                 )}
               </div>
             </div>
-          </motion.div>
+          </m.div>
         </div>
 
         {/* Multiple Choice Options */}
         {isFlipped && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             className="mt-6 space-y-2"
@@ -169,7 +169,7 @@ export function FlashcardsPractice({ onAnswer, radical }: FlashcardsPracticeProp
             </p>
             <div className="grid grid-cols-2 gap-3">
               {options.map((option, index) => (
-                <motion.button
+                <m.button
                   key={index}
                   onClick={() => handleAnswer(option)}
                   whileHover={{ scale: 1.02 }}
@@ -187,15 +187,15 @@ export function FlashcardsPractice({ onAnswer, radical }: FlashcardsPracticeProp
  }`}
                 >
                   {option}
-                </motion.button>
+                </m.button>
               ))}
             </div>
-          </motion.div>
+          </m.div>
         )}
 
         {/* Result feedback */}
         {showResult && isCorrect !== null && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             className="mt-6 text-center"
@@ -209,11 +209,11 @@ export function FlashcardsPractice({ onAnswer, radical }: FlashcardsPracticeProp
                 ✗ Not quite. The answer is "{correctAnswer}".
               </div>
             )}
- </motion.div>
+ </m.div>
  )}
  {/* Simple Answer buttons (fallback) */}
  {isFlipped && !showResult && options.length === 0 && (
- <motion.div
+ <m.div
  initial={{ opacity: 0, y: 20 }}
  animate={{ opacity: 1, y: 0 }}
  className="flex justify-center space-x-4 mt-6"
@@ -230,7 +230,7 @@ export function FlashcardsPractice({ onAnswer, radical }: FlashcardsPracticeProp
  >
  <Check size={24} />
  </button>
- </motion.div>
+ </m.div>
  )}
  {/* Progress indicator */}
  <div className="mt-6 text-center text-sm text-text-muted">

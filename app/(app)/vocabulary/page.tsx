@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 import { displaySerif } from "@/lib/fonts/display";
 
 export const metadata: Metadata = {
-  title: "Vocabulary | Dao",
+  title: "Vocabulary",
   description:
     "Browse all 10,940 words of the 2025 HSK syllabus by band, or search by hanzi, pinyin, or English.",
 };

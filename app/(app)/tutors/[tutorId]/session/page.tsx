@@ -16,7 +16,7 @@ import { getTutor } from "@/lib/tutors/roster";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Tutor session | Dao",
+  title: "Tutor session",
   description: "A scripted tutor session grounded in the HSK unit you are on.",
 };
 

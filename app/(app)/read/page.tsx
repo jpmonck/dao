@@ -7,7 +7,7 @@ import { READING_BANDS, bandLabel } from '@/lib/reading/shared';
 import { displaySerif } from "@/lib/fonts/display";
 
 export const metadata: Metadata = {
-  title: 'Read · Dao',
+  title: 'Read',
   description:
     'Every dialogue and graded reading piece in the course, measured against the HSK vocabulary of your band, so you only see text you can actually read.',
 };

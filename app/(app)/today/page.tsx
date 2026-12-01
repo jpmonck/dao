@@ -6,7 +6,7 @@ import { getUnits } from "@/lib/content/load";
 import { displaySerif } from "@/lib/fonts/display";
 
 export const metadata: Metadata = {
-  title: "Today | Dao",
+  title: "Today",
   description:
     "One session, start to finish: retrieval, a lesson, the day's practice, and a card that says what to do tomorrow. No account.",
 };

@@ -24,7 +24,7 @@ import {
 import { displaySerif } from "@/lib/fonts/display";
 
 export const metadata: Metadata = {
-  title: "The atlas | Dao",
+  title: "The atlas",
   description:
     "Chinese as a graph of capabilities, not a straight line: nine domains, five tiers, seven trails, and the failure edges that send you somewhere useful.",
 };

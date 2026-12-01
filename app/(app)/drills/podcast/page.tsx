@@ -7,7 +7,7 @@ import { PODCAST_POINT, PODCAST_QUESTIONS } from "@/lib/listening/podcast-shared
 import { displaySerif } from "@/lib/fonts/display";
 
 export const metadata: Metadata = {
-  title: "Conversation · Dao",
+  title: "Conversation",
   description:
     "A three-minute two-person conversation at natural speed, then ten questions. Milestone listening.dialogue.",
 };

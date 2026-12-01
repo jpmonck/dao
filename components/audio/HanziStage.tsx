@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { Eye } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -181,7 +181,7 @@ export function HanziStage({
     >
       <div className="grid min-h-52 place-items-center px-5 py-8 sm:min-h-60">
         <AnimatePresence initial={false}>
-          <motion.div
+          <m.div
             key={segmentKey}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -190,7 +190,7 @@ export function HanziStage({
             className="col-start-1 row-start-1 flex w-full flex-col items-center justify-center gap-2 text-center"
           >
             {content}
-          </motion.div>
+          </m.div>
         </AnimatePresence>
       </div>
     </div>

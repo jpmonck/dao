@@ -7,7 +7,7 @@ import { NEWS_POINT } from "@/lib/reading/news-shared";
 import { displaySerif } from "@/lib/fonts/display";
 
 export const metadata: Metadata = {
-  title: "Unseen news · Dao",
+  title: "Unseen news",
   description:
     "Read an unseen 150-character news item, then answer twenty character and ten compound questions drawn from it. Milestone script.char-1800.",
 };

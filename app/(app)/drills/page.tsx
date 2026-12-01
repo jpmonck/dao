@@ -15,7 +15,7 @@ import { complementKindCounts } from "@/lib/drills/complements";
 import { displaySerif } from "@/lib/fonts/display";
 
 export const metadata: Metadata = {
-  title: "Drills · Dao",
+  title: "Drills",
   description:
     "Short, targeted practice: tone minimal pairs, listening, dictation, and HSK grammar exercises.",
 };

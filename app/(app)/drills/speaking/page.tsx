@@ -7,7 +7,7 @@ import { generateSpeaking, speakingCoverage } from '@/lib/drills/speaking-prompt
 import { displaySerif } from "@/lib/fonts/display";
 
 export const metadata: Metadata = {
-  title: 'Say it · Dao',
+  title: 'Say it',
   description:
     'Read a line aloud and find out whether a speech recogniser heard it. Sentence-level intelligibility practice, with the limits stated plainly.',
 };

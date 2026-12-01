@@ -7,7 +7,7 @@ import { paperSummaries } from '@/lib/exam/paper';
 import { displaySerif } from '@/lib/fonts/display';
 
 export const metadata: Metadata = {
-  title: 'Mock papers · Dao',
+  title: 'Mock papers',
   description:
     'Three fixed, timed mock papers per band, marked on the server against the real 60% pass mark. Free, anonymous, and stored in this browser.',
 };

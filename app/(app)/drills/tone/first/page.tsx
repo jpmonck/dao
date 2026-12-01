@@ -11,7 +11,7 @@ import type { FirstTone, FirstToneWord } from "@/lib/pronunciation/first-tones";
 import { displaySerif } from "@/lib/fonts/display";
 
 export const metadata: Metadata = {
-  title: "The four tones · Dao",
+  title: "The four tones",
   description:
     "Your first six minutes of Mandarin: one syllable, four meanings, four pitched contours, recorded in six human voices. Hear them, say them, then tell two apart and four apart.",
 };

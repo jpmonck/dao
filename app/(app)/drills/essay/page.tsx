@@ -7,7 +7,7 @@ import { ESSAY_POINT, ESSAY_QUESTIONS } from "@/lib/reading/essays-shared";
 import { displaySerif } from "@/lib/fonts/display";
 
 export const metadata: Metadata = {
-  title: "Classical register · Dao",
+  title: "Classical register",
   description:
     "A modern essay quoting classical constructions, and ten questions on what each one does. Milestone grammar.formal.",
 };

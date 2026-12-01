@@ -12,7 +12,7 @@ import { displaySerif } from "@/lib/fonts/display";
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Tutors | Dao',
+  title: 'Tutors',
   description:
     'Six simulated Mandarin tutors with distinct correction styles, HSK bands, and weekly availability.',
 };

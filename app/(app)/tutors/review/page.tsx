@@ -5,7 +5,7 @@ import { TeacherReviewBoard } from "@/components/speaking/TeacherReviewBoard";
 import { displaySerif } from "@/lib/fonts/display";
 
 export const metadata: Metadata = {
-  title: "Speaking review | Dao",
+  title: "Speaking review",
   description:
     "Hand one spoken attempt to a human teacher, export a review sheet, and record their comments back onto the same attempt. Local only.",
 };

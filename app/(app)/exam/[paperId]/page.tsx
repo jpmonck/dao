@@ -25,9 +25,9 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { paperId } = await params;
   const parsed = parsePaperId(paperId);
-  if (!parsed) return { title: 'Paper not found · Dao' };
+  if (!parsed) return { title: 'Paper not found' };
   return {
-    title: `${parsed.band === 1 ? 'HSK 1' : `HSK ${parsed.band}`} mock ${parsed.variant.toUpperCase()} · Dao`,
+    title: `${parsed.band === 1 ? 'HSK 1' : `HSK ${parsed.band}`} mock ${parsed.variant.toUpperCase()}`,
     description: `A fixed, timed mock paper at HSK ${parsed.band}, marked on the server against the 60% pass mark. Free and anonymous.`,
   };
 }

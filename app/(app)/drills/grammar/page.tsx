@@ -8,7 +8,7 @@ import { getUnitPractice } from "@/lib/drills/practice";
 import { displaySerif } from "@/lib/fonts/display";
 
 export const metadata = {
-  title: "Grammar drills · Dao",
+  title: "Grammar drills",
   description:
     "Cloze, word order and translation drills generated from the official HSK grammar example sentences.",
 };

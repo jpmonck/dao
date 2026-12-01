@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 import { displaySerif } from "@/lib/fonts/display";
 
 export const metadata: Metadata = {
-  title: "Grammar | Dao",
+  title: "Grammar",
   description:
     "All 593 grammar points of the 2025 HSK syllabus, with official patterns and examples. Browse by band or search in Chinese or English.",
 };

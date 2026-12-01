@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { BandRail } from "@/components/hsk/BandRail";
@@ -49,6 +50,36 @@ function parseBandSlug(slug: string): HskBand | null {
 
 export function generateStaticParams() {
   return BAND_SLUGS.map((band) => ({ band }));
+}
+
+/**
+ * A band page is the landing page for "HSK 1 lessons" in a search box, so it
+ * says which band it is, what the band contains, and how much of it is free
+ * (all of it) — rather than inheriting the root title like every other band.
+ */
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ band: string }>;
+}): Promise<Metadata> {
+  const { band: slug } = await params;
+  const band = parseBandSlug(slug);
+  if (!band) return { title: "Band not found" };
+
+  const label = band === 7 ? "HSK 7-9" : `HSK ${band}`;
+  const summary = BAND_SUMMARIES[band] ?? "";
+  const units = getUnitSummaries(band);
+  const title = `${label} lessons — ${units.length} units, free`;
+  const description = `${label}: ${units.length} units, ${numberFormat.format(
+    getSpineStats().bands.find((entry) => entry.band === band)?.words ?? 0,
+  )} words. ${summary} Every unit is free: recorded dialogue, grammar, drills and review.`;
+
+  return {
+    title,
+    description,
+    alternates: { canonical: `/hsk/${bandSlug(band)}` },
+    openGraph: { type: "website", title, description, url: `/hsk/${bandSlug(band)}` },
+  };
 }
 
 export default async function HskBandPage({

@@ -12,7 +12,7 @@ import {
 import { displaySerif } from "@/lib/fonts/display";
 
 export const metadata: Metadata = {
-  title: "Literary page · Dao",
+  title: "Literary page",
   description:
     "A page of modern prose, asked about character by character and word by word. Milestone script.char-3500.",
 };

@@ -34,7 +34,7 @@ function parseBand(raw: string | undefined): HskBand | undefined {
 }
 
 export const metadata = {
-  title: "Characters · Dao",
+  title: "Characters",
   description:
     "Every Chinese character with a recorded meaning, ordered by frequency, with its radical, phonetic component and how reliable that sound hint is.",
 };

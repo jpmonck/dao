@@ -15,7 +15,7 @@ import {
 import { displaySerif } from "@/lib/fonts/display";
 
 export const metadata: Metadata = {
-  title: "Study shapes | Dao",
+  title: "Study shapes",
   description:
     "Five honest schedules for learning Chinese, from ten minutes a day to eight hours, with the calendar cost of each stated plainly.",
 };

@@ -14,7 +14,7 @@ import {
 import { displaySerif } from "@/lib/fonts/display";
 
 export const metadata: Metadata = {
-  title: "Vocabulary · Dao",
+  title: "Vocabulary",
   description:
     "Estimate how many of the first 500, 1,500, 4,000, 9,000 and 20,000 words you recognise, sampled by frequency and reported with its error.",
 };

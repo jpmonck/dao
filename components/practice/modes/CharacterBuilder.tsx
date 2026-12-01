@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import { Check, X, Eye, RotateCcw } from 'lucide-react';
 
 import { RADICALS } from '@/lib/practice/radicals';
@@ -206,7 +206,7 @@ function BuildDrill({ targets, onAnswer }: DrillProps) {
       {/* Tiles */}
       <div className="grid grid-cols-4 gap-3 w-full max-w-md">
         {tiles.map((id) => (
-          <motion.button
+          <m.button
             key={id}
             onClick={() => tap(id)}
             disabled={status !== 'idle' || revealed}
@@ -215,7 +215,7 @@ function BuildDrill({ targets, onAnswer }: DrillProps) {
             className="rounded-chip bg-surface p-4 text-3xl font-serif text-text transition-colors hover:bg-border disabled:cursor-default"
           >
             {id}
-          </motion.button>
+          </m.button>
         ))}
       </div>
 
@@ -330,7 +330,7 @@ function FindDrill({ targets, radicalChar, onAnswer }: FindDrillProps) {
       <div className="min-h-[88px] w-full max-w-md rounded-chip border border-dashed border-border p-4 flex items-center justify-center">
         <AnimatePresence mode="wait">
           {selected ? (
-            <motion.div
+            <m.div
               key={selected}
               initial={{ scale: 0.6, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
@@ -338,7 +338,7 @@ function FindDrill({ targets, radicalChar, onAnswer }: FindDrillProps) {
               className="text-4xl font-serif rounded-chip bg-brand/10 px-6 py-2"
             >
               {selected}
-            </motion.div>
+            </m.div>
           ) : (
             <div className="text-text-muted">Your answer</div>
           )}
@@ -350,7 +350,7 @@ function FindDrill({ targets, radicalChar, onAnswer }: FindDrillProps) {
           const isSelected = selected === option;
           const showAnswer = (revealed || status !== 'idle') && option === radicalChar;
           return (
-            <motion.button
+            <m.button
               key={option}
               onClick={() => status === 'idle' && !revealed && setSelected(option)}
               disabled={status !== 'idle' || revealed}
@@ -371,7 +371,7 @@ function FindDrill({ targets, radicalChar, onAnswer }: FindDrillProps) {
               whileTap={status === 'idle' && !revealed ? { scale: 0.95 } : undefined}
             >
               {option}
-            </motion.button>
+            </m.button>
           );
         })}
       </div>

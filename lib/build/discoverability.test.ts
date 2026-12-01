@@ -927,7 +927,12 @@ test("only the group layout renders the navigation bar", () => {
   const files = [...filesUnder(root, "components"), ...filesUnder(root, APP_GROUP)];
   assert.ok(files.length > 40, `the scan found only ${files.length} files; it is not walking the tree`);
 
-  const offenders = barRenderers(root, files).filter((file) => file !== `${APP_GROUP}layout.tsx`);
+  // The bar belongs to the layout. The one other renderer is the failure
+  // panel's `chrome` mode, which only `app/error.tsx` asks for: it sits in the
+  // root layout, outside the group, so it has no bar to inherit. Every other
+  // caller gets the panel alone.
+  const renderedBy = new Set([`${APP_GROUP}layout.tsx`, "components/ux/page-failure.tsx"]);
+  const offenders = barRenderers(root, files).filter((file) => !renderedBy.has(file));
   assert.deepEqual(
     offenders,
     [],
@@ -1063,6 +1068,12 @@ test("only the group layout declares the main landmark", () => {
   // `app/not-found.tsx` is outside the group (an unmatched URL never enters a
   // route group) and is the one file allowed to render both the bar and a
   // landmark for itself. It is named here so the scan still sees it.
+  //
+  // `components/ux/page-failure.tsx` is the shared body of the error
+  // boundaries. It renders the landmark only when `chrome` is set, which is
+  // exactly the `app/error.tsx` case (it sits in the root layout, outside the
+  // group); inside the group the same component returns the panel alone, so the
+  // layout's own `<main>` stays the only one.
   const files = [
     ...filesUnder(root, "components"),
     ...filesUnder(root, APP_GROUP),
@@ -1070,7 +1081,11 @@ test("only the group layout declares the main landmark", () => {
   ];
   assert.ok(files.length > 40, `the scan found only ${files.length} files; it is not walking the tree`);
 
-  const allowed = new Set([`${APP_GROUP}layout.tsx`, "app/not-found.tsx"]);
+  const allowed = new Set([
+    `${APP_GROUP}layout.tsx`,
+    "app/not-found.tsx",
+    "components/ux/page-failure.tsx",
+  ]);
   const offenders = mainRenderers(root, files).filter((file) => !allowed.has(file));
   assert.deepEqual(
     offenders,

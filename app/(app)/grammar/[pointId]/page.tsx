@@ -15,12 +15,13 @@ interface PageProps {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { pointId } = await params;
   const point = getGrammar(pointId);
-  if (!point) return { title: "Grammar point not found | Dao" };
+  if (!point) return { title: "Grammar point not found" };
   const label = grammarTitle(point.title);
   const title = point.titleEnglish ? `${label} (${point.titleEnglish})` : label;
   return {
-    title: `${title} — HSK ${point.band} grammar | Dao`,
+    title: `${title} — HSK ${point.band} grammar`,
     description: [point.pattern, point.explanation].filter(Boolean).join(" · ").slice(0, 180),
+    alternates: { canonical: `/grammar/${point.id}` },
   };
 }
 

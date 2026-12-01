@@ -13,7 +13,7 @@ import {
 import { displaySerif } from "@/lib/fonts/display";
 
 export const metadata = {
-  title: "Immerse · Dao",
+  title: "Immerse",
   description:
     "Free Chinese television, radio, podcasts, newspapers and classics, with an honest note on how hard each one is and how to use it.",
 };

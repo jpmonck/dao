@@ -7,7 +7,7 @@ import { COMPLEMENT_FAILURE_LABELS, COMPLEMENTS_POINT } from "@/lib/drills/compl
 import { displaySerif } from "@/lib/fonts/display";
 
 export const metadata: Metadata = {
-  title: "Complements of result, direction and possibility · Dao",
+  title: "Complements of result, direction and possibility",
   description:
     "Fifteen sentences rewritten with the right 结果/趋向/可能补语. Four rewrites each, one grammatical, with the failure named for every distractor.",
 };

@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { CheckCircle2, Circle, Lock } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { PROFICIENCY_LEVELS, type ProficiencyLevel } from "@/lib/curriculum/structure";
@@ -44,7 +44,7 @@ export function LearningPathVisualizer({
           const isLocked = index > currentIndex && !isCompleted;
 
           return (
-            <motion.div
+            <m.div
               key={level}
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
@@ -54,21 +54,21 @@ export function LearningPathVisualizer({
               {/* Icon */}
               <div className="relative z-10">
                 {isCompleted ? (
-                  <motion.div
+                  <m.div
                     initial={{ scale: 0 }}
                     animate={{ scale: 1 }}
                     className="flex h-16 w-16 items-center justify-center rounded-full bg-success shadow-panel"
                   >
                     <CheckCircle2 className="h-8 w-8 text-on-success" />
-                  </motion.div>
+                  </m.div>
                 ) : isCurrent ? (
-                  <motion.div
+                  <m.div
                     animate={{ scale: [1, 1.1, 1] }}
                     transition={{ repeat: Infinity, duration: 2 }}
                     className="flex h-16 w-16 items-center justify-center rounded-full bg-brand shadow-panel ring-4 ring-focus-ring"
                   >
                     <Circle className="h-8 w-8 text-brand-contrast fill-brand-contrast" />
-                  </motion.div>
+                  </m.div>
                 ) : isLocked ? (
                   <div className="flex h-16 w-16 items-center justify-center rounded-full bg-border">
                     <Lock className="h-8 w-8 text-text-muted" />
@@ -102,17 +102,17 @@ export function LearningPathVisualizer({
                     <p className="text-sm text-text-muted">{levelLabels[level].en}</p>
                   </div>
                   {isCurrent && (
-                    <motion.div
+                    <m.div
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
                       className="rounded-full bg-brand px-3 py-1 text-xs font-medium text-brand-contrast"
                     >
                       当前
-                    </motion.div>
+                    </m.div>
                   )}
                 </div>
               </div>
-            </motion.div>
+            </m.div>
           );
         })}
       </div>

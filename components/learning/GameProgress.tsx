@@ -1,6 +1,6 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { Trophy, Zap, Flame, Award, TrendingUp } from 'lucide-react';
 
 interface GameProgressProps {
@@ -29,14 +29,14 @@ export function GameProgress({ progress, achievements = [], onLevelUp }: GamePro
   return (
     <div className="space-y-4">
       {/* Level Badge */}
-      <motion.div
+      <m.div
         initial={{ scale: 0.9 }}
         animate={{ scale: 1 }}
         className="bg-brand rounded-panel p-6 text-brand-contrast text-center shadow-panel"
       >
         <div className="text-4xl font-bold mb-1">Level {currentLevel}</div>
         <div className="text-sm">Radical Master</div>
-      </motion.div>
+      </m.div>
 
       {/* XP Progress */}
       <div className="bg-surface rounded-chip border border-border p-4 shadow-panel">
@@ -47,7 +47,7 @@ export function GameProgress({ progress, achievements = [], onLevelUp }: GamePro
           </span>
         </div>
         <div className="w-full bg-border rounded-full h-3 overflow-hidden">
-          <motion.div
+          <m.div
             className="bg-brand h-3 rounded-full"
             initial={{ width: 0 }}
             animate={{ width: `${xpProgress.percentage}%` }}
@@ -93,7 +93,7 @@ export function GameProgress({ progress, achievements = [], onLevelUp }: GamePro
           </div>
           <div className="space-y-2">
             {achievements.slice(0, 3).map((achievement) => (
-              <motion.div
+              <m.div
                 key={achievement.id}
                 initial={{ opacity: 0, x: -10 }}
                 animate={{ opacity: 1, x: 0 }}
@@ -115,7 +115,7 @@ export function GameProgress({ progress, achievements = [], onLevelUp }: GamePro
                     {new Date(achievement.unlocked_at).toLocaleDateString("en-US")}
                   </div>
                 </div>
-              </motion.div>
+              </m.div>
             ))}
           </div>
         </div>
@@ -123,7 +123,7 @@ export function GameProgress({ progress, achievements = [], onLevelUp }: GamePro
 
       {/* Level Up Button */}
       {xpProgress.percentage >= 100 && (
-        <motion.button
+        <m.button
           initial={{ scale: 0.9 }}
           animate={{ scale: 1 }}
           whileHover={{ scale: 1.05 }}
@@ -133,7 +133,7 @@ export function GameProgress({ progress, achievements = [], onLevelUp }: GamePro
         >
           <TrendingUp className="w-5 h-5 inline mr-2" />
           Level Up Available!
-        </motion.button>
+        </m.button>
       )}
     </div>
   );

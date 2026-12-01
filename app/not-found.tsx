@@ -4,7 +4,7 @@ import Link from "next/link";
 import { MainNav } from "@/components/layout/main-nav";
 
 export const metadata: Metadata = {
-  title: "Page not found | Dao",
+  title: "Page not found",
   description: "That address does not exist. Every lesson is still one tap away.",
 };
 

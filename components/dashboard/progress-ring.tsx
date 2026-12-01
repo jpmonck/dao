@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { ReactNode } from "react";
 
@@ -48,7 +48,7 @@ export function ProgressRing({
             fill="none"
           />
           {/* Progress circle */}
-          <motion.circle
+          <m.circle
             cx={size / 2}
             cy={size / 2}
             r={radius}
@@ -63,14 +63,14 @@ export function ProgressRing({
           />
         </svg>
         <div className="absolute inset-0 flex flex-col items-center justify-center">
-          <motion.span
+          <m.span
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.3 }}
             className="text-2xl font-bold text-text"
           >
             {metric}
-          </motion.span>
+          </m.span>
         </div>
       </div>
       <span className="text-sm font-medium text-text-muted text-center">{label}</span>

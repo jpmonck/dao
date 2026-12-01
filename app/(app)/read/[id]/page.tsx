@@ -19,8 +19,12 @@ export async function generateMetadata({
   const { id } = await params;
   const view = readText(id, 1);
   return {
-    title: view ? `${view.text.title} · Dao` : 'Reading · Dao',
+    title: view ? `${view.text.title}` : 'Reading',
     description: view?.text.setting ?? 'A dialogue from the Dao reading library.',
+    // The band is a view of one text (?band=3), not a different page: the
+    // canonical address carries the text id only, or five band variants of
+    // every reading compete with each other in an index.
+    alternates: { canonical: `/read/${id}` },
   };
 }
 

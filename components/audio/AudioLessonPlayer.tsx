@@ -8,7 +8,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import {
   ChevronDown,
   Languages,
@@ -1065,7 +1065,7 @@ export function AudioLessonPlayer({
 
         <AnimatePresence initial={false}>
           {transcriptOpen ? (
-            <motion.div
+            <m.div
               id={transcriptId}
               key="transcript"
               initial={{ height: 0, opacity: 0 }}
@@ -1135,7 +1135,7 @@ export function AudioLessonPlayer({
                   ))
                 )}
               </div>
-            </motion.div>
+            </m.div>
           ) : null}
         </AnimatePresence>
       </div>

@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 
 import { GRID, countInk, maskFromStrokes, type InkMask, type Point } from '@/lib/writing/mask';
 import { describeWriting, scoreWriting, type WritingScore } from '@/lib/writing/score';
@@ -313,7 +313,7 @@ export function WritingCanvas({ onAnswer, character: glyph, meaning, pinyin, rad
       )}
 
       {phase === 'scored' && result && (
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
           className="w-full max-w-md rounded-panel border border-border p-4"
@@ -363,7 +363,7 @@ export function WritingCanvas({ onAnswer, character: glyph, meaning, pinyin, rad
           >
             Write it again from memory
           </button>
-        </motion.div>
+        </m.div>
       )}
     </div>
   );

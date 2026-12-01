@@ -7,7 +7,7 @@ import { IDIOM_FAIL, IDIOM_ITEMS, IDIOM_POINT } from "@/lib/culture/idioms-share
 import { displaySerif } from "@/lib/fonts/display";
 
 export const metadata: Metadata = {
-  title: "Chengyu bank · Dao",
+  title: "Chengyu bank",
   description:
     "Fifty four-character idioms, each in a sentence it has to fit. Milestone culture.chengyu-50, evidence that can only fail.",
 };

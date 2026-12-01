@@ -7,7 +7,7 @@ import { NEWS_LISTEN_POINT, NEWS_LISTEN_QUESTIONS } from "@/lib/listening/news-s
 import { displaySerif } from "@/lib/fonts/display";
 
 export const metadata: Metadata = {
-  title: "News bulletin · Dao",
+  title: "News bulletin",
   description:
     "Two-minute news bulletins at natural speed with no transcript, and six questions on each. Milestone listening.news.",
 };

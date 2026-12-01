@@ -7,7 +7,7 @@ import { FAST_POINT, FAST_SEGMENTS } from "@/lib/listening/fast-shared";
 import { displaySerif } from "@/lib/fonts/display";
 
 export const metadata: Metadata = {
-  title: "Fast speech · Dao",
+  title: "Fast speech",
   description:
     "Half a minute of natural-speed speech in six segments, and a syllable count for each. Milestone sound.fast-speech.",
 };

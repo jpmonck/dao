@@ -10,7 +10,7 @@ import {
 import { displaySerif } from "@/lib/fonts/display";
 
 export const metadata: Metadata = {
-  title: 'Dictation · Dao',
+  title: 'Dictation',
   description:
     'Hear a line, write it, and find out whether you misheard it or cannot spell it. Character-level feedback for Mandarin listening.',
 };
