@@ -896,6 +896,70 @@ test("no page renders the bar a second time", () => {
   );
 });
 
+/**
+ * The page scan above cannot see a component that renders the bar itself.
+ *
+ * `components/progress/LocalProgress.tsx` did exactly that: /progress mounted
+ * the layout's bar and then LocalProgress's own, so the page shipped two sticky
+ * navs. Every page-level assertion still passed, because the duplicate lived in
+ * a component the page merely returned. So the check here is broader: across
+ * `components/` and the whole `(app)` tree, `<MainNav />` may appear in exactly
+ * one file, and it is the layout.
+ */
+function filesUnder(root: string, dir: string): string[] {
+  const files: string[] = [];
+  for (const entry of readdirSync(join(root, dir), { withFileTypes: true })) {
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) files.push(...filesUnder(root, path));
+    else if (/\.tsx?$/.test(entry.name) && !entry.name.includes(".test.")) files.push(path);
+  }
+  return files;
+}
+
+function barRenderers(root: string, files: string[]): string[] {
+  return files
+    .filter((file) => withoutComments(readFileSync(join(root, file), "utf8")).includes("<MainNav"))
+    .sort();
+}
+
+test("only the group layout renders the navigation bar", () => {
+  const root = new URL("../../", import.meta.url).pathname;
+  const files = [...filesUnder(root, "components"), ...filesUnder(root, APP_GROUP)];
+  assert.ok(files.length > 40, `the scan found only ${files.length} files; it is not walking the tree`);
+
+  const offenders = barRenderers(root, files).filter((file) => file !== `${APP_GROUP}layout.tsx`);
+  assert.deepEqual(
+    offenders,
+    [],
+    "These files render <MainNav />, but the bar belongs to app/(app)/layout.tsx alone; a component that returns it gives the page a second sticky bar:\n" +
+      offenders.join("\n"),
+  );
+});
+
+test("the component scan fails on a planted bar, so it can do its job", async () => {
+  const { mkdtempSync, mkdirSync, writeFileSync, rmSync } = await import("node:fs");
+  const { tmpdir } = await import("node:os");
+  const dir = mkdtempSync(join(tmpdir(), "dao-nav-scan-"));
+  try {
+    mkdirSync(join(dir, "components"));
+    writeFileSync(
+      join(dir, "components", "planted.tsx"),
+      'import { MainNav } from "@/components/layout/main-nav";\nexport function Planted() { return <MainNav />; }',
+    );
+    writeFileSync(
+      join(dir, "components", "clean.tsx"),
+      "// MainNav used to be here\nexport function Clean() { return <main />; }",
+    );
+    const files = filesUnder(dir, "components");
+    assert.deepEqual(barRenderers(dir, files), ["components/planted.tsx"]);
+
+    // A comment that names the bar is not a render of it.
+    assert.ok(!barRenderers(dir, ["components/clean.tsx"]).length);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test("the navigation scan fails on a planted nav-less page, so it can do its job", () => {
   const planted: AppPage = {
     path: "app/drills/planted/page.tsx",

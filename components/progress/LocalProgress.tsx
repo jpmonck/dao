@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
-import { MainNav } from "@/components/layout/main-nav";
 import { AtlasStanding } from "@/components/progress/AtlasStanding";
 import {
   clearPracticeLog,
@@ -84,8 +83,7 @@ export function LocalProgress() {
 
   if (log === null) {
     return (
-      <main className={`min-h-screen bg-background text-foreground ${displaySerif.variable}`}>
-        <MainNav />
+      <main className={`min-h-surface bg-background text-foreground ${displaySerif.variable}`}>
         <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
           <header className="max-w-2xl space-y-2">
             <h1 className="font-display text-display">Your progress</h1>
@@ -113,8 +111,7 @@ export function LocalProgress() {
   const recent = [...log].reverse().slice(0, 8);
 
   return (
-    <main className={`min-h-screen bg-background text-foreground ${displaySerif.variable}`}>
-      <MainNav />
+    <main className={`min-h-surface bg-background text-foreground ${displaySerif.variable}`}>
       <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
         <header className="max-w-2xl space-y-2">
           <h1 className="font-display text-display">Your progress</h1>
