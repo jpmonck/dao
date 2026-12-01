@@ -184,7 +184,7 @@ export function RadicalDetailView({ radical, onStartPractice, userLevel }: Radic
           <div className="bg-brand/10 rounded-chip p-4">
             <div className="flex items-center gap-2 mb-2">
               <Sparkles className="w-5 h-5 text-brand" />
-              <h3 className="font-semibold text-text">Memory Story</h3>
+              <h3 className="font-semibold text-text">{t('learn.memoryStory')}</h3>
             </div>
             <p className="text-text">{radical.story_mnemonic}</p>
           </div>
@@ -193,7 +193,7 @@ export function RadicalDetailView({ radical, onStartPractice, userLevel }: Radic
         {/* Visual Description */}
         {radical.visual_description && (
           <div className="bg-brand/10 rounded-chip p-4">
-            <h3 className="font-semibold mb-2 text-text">Visual Description</h3>
+            <h3 className="font-semibold mb-2 text-text">{t('learn.visualDescription')}</h3>
             <p className="text-text">{radical.visual_description}</p>
           </div>
         )}
@@ -224,7 +224,7 @@ export function RadicalDetailView({ radical, onStartPractice, userLevel }: Radic
 
         {/* Practice Modes */}
         <div>
-          <h3 className="font-semibold mb-3 text-text">Practice Modes</h3>
+          <h3 className="font-semibold mb-3 text-text">{t('learn.practiceModes')}</h3>
           <div className="grid grid-cols-2 gap-3">
             <button
               onClick={() => {
@@ -331,7 +331,7 @@ export function RadicalDetailView({ radical, onStartPractice, userLevel }: Radic
         {/* Position Variants */}
         {radical.position_variants && Object.keys(radical.position_variants).length > 0 && (
           <div>
-            <h3 className="font-semibold mb-3 text-text">Position Variants</h3>
+            <h3 className="font-semibold mb-3 text-text">{t('learn.positionVariants')}</h3>
             <div className="flex gap-4">
               {Object.entries(radical.position_variants).map(([position, variant]: [string, any]) => (
                 <div key={position} className="text-center">

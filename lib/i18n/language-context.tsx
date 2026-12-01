@@ -69,7 +69,11 @@ const translations: Record<Language, Record<string, string>> = {
     'learn.practice': 'Practice',
     'learn.story': 'Story',
     'learn.characters': 'Characters',
-    
+    'learn.memoryStory': 'Memory Story',
+    'learn.visualDescription': 'Visual Description',
+    'learn.practiceModes': 'Practice Modes',
+    'learn.positionVariants': 'Position Variants',
+
     // Practice
     'practice.flashcards': 'Flashcards',
     'practice.characterBuilder': 'Character Builder',
@@ -286,6 +290,10 @@ const translations: Record<Language, Record<string, string>> = {
     'learn.practice': '练习',
     'learn.story': '故事',
     'learn.characters': '汉字',
+    'learn.memoryStory': '记忆故事',
+    'learn.visualDescription': '字形描述',
+    'learn.practiceModes': '练习模式',
+    'learn.positionVariants': '位置变体',
     
     // Practice
     'practice.flashcards': '闪卡练习',
@@ -500,7 +508,11 @@ const translations: Record<Language, Record<string, string>> = {
     'learn.practice': '练习',
     'learn.story': '故事',
     'learn.characters': '汉字',
-    
+    'learn.memoryStory': '记忆故事',
+    'learn.visualDescription': '字形描述',
+    'learn.practiceModes': '练习模式',
+    'learn.positionVariants': '位置变体',
+
     'practice.flashcards': '闪卡练习',
     'practice.characterBuilder': '汉字构建',
     'practice.toneTraining': '声调训练',

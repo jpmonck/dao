@@ -97,3 +97,19 @@ test("practice order is stable and starts at level 1", () => {
   }
   assert.equal(ordered[0]?.unlocked_at_level, 1);
 });
+
+test("the learning view opens on a radical instead of an empty column", () => {
+  // The first radical is level 1, so the detail column can render real content
+  // for a brand-new learner. Initialising the selection to null left two
+  // thirds of the page blank until something was clicked (measured: a 191px
+  // card inside a 924px column).
+  const source = readFileSync(
+    new URL("components/learning/UnifiedLearningInterface.tsx", ROOT),
+    "utf8",
+  );
+  assert.ok(
+    /useState<RadicalEntry \| null>\(\s*\(\) => radicals\[0\] \?\? null,?\s*\)/.test(source),
+    "the learning view must select the first radical on load",
+  );
+  assert.equal(radicalsInPracticeOrder()[0]?.unlocked_at_level, 1);
+});

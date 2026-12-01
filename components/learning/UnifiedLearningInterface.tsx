@@ -33,7 +33,13 @@ export function UnifiedLearningInterface() {
     dailyStreak: 0,
     xpProgress: { current: 0, required: 100, percentage: 0 },
   });
-  const [selectedRadical, setSelectedRadical] = useState<RadicalEntry | null>(null);
+  // Start on the first radical rather than an instruction. The corpus is the
+  // same array on the server and the client, so this is deterministic and the
+  // detail column shows real content instead of leaving two thirds of the page
+  // blank until the learner picks something.
+  const [selectedRadical, setSelectedRadical] = useState<RadicalEntry | null>(
+    () => radicals[0] ?? null,
+  );
   const [selectedPracticeMode, setSelectedPracticeMode] = useState<string | null>(null);
 
   useEffect(() => {
