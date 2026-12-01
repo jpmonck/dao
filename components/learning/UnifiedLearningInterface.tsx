@@ -40,13 +40,11 @@ export function UnifiedLearningInterface() {
   const [selectedRadical, setSelectedRadical] = useState<RadicalEntry | null>(
     () => radicals[0] ?? null,
   );
-  const [selectedPracticeMode, setSelectedPracticeMode] = useState<string | null>(null);
 
   useEffect(() => {
     // Listen for radical selection from navigation
     const handleRadicalSelect = (event: CustomEvent) => {
       setSelectedRadical(event.detail);
-      setSelectedPracticeMode(null);
     };
 
     window.addEventListener('radical-selected', handleRadicalSelect as EventListener);
@@ -127,9 +125,9 @@ export function UnifiedLearningInterface() {
         {selectedRadical ? (
           <RadicalDetailView
             radical={selectedRadical}
-            onStartPractice={(mode) => {
-              setSelectedPracticeMode(mode);
-              // Scroll to practice arena
+            onStartPractice={() => {
+              // The detail view already dispatches `practice-mode-selected`,
+              // which the arena listens for; this only moves the learner to it.
               document.getElementById('practice-arena')?.scrollIntoView({ behavior: 'smooth' });
             }}
             userLevel={gameState.currentLevel}

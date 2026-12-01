@@ -241,7 +241,7 @@ export function RadicalDetailView({ radical, onStartPractice, userLevel }: Radic
  }`}
             >
               <BookOpen className="w-5 h-5" />
-              <span>Flashcards</span>
+              <span>{t('practice.flashcards')}</span>
             </button>
 
             <button
@@ -259,7 +259,7 @@ export function RadicalDetailView({ radical, onStartPractice, userLevel }: Radic
  }`}
             >
               <Sparkles className="w-5 h-5" />
-              <span>Character Builder</span>
+              <span>{t('practice.characterBuilder')}</span>
             </button>
 
             <button
@@ -277,7 +277,7 @@ export function RadicalDetailView({ radical, onStartPractice, userLevel }: Radic
  }`}
             >
               <Play className="w-5 h-5" />
-              <span>Writing Practice</span>
+              <span>{t('practice.writing')}</span>
             </button>
 
             <button
@@ -295,7 +295,7 @@ export function RadicalDetailView({ radical, onStartPractice, userLevel }: Radic
  }`}
             >
               <Award className="w-5 h-5" />
-              <span>Story Creator</span>
+              <span>{t('practice.stories')}</span>
             </button>
           </div>
         </div>

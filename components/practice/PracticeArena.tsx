@@ -17,21 +17,23 @@ import { ToneTraining } from './modes/ToneTraining';
 import { WritingCanvas } from './modes/WritingCanvas';
 import { StoryCreator } from './modes/StoryCreator';
 import { RadicalPracticeManager } from '@/components/radicals/RadicalPracticeManager';
+import { radicalsInPracticeOrder } from '@/lib/practice/radicals';
+import { useLanguage } from '@/lib/i18n/language-context';
 
 interface PracticeMode {
   id: string;
-  name: string;
+  labelKey: string;
   icon: LucideIcon;
   /** The modes read the radical loosely; each one narrows what it uses. */
   component: ComponentType<{ onAnswer: (correct: boolean) => void; radical?: any }>;
 }
 
 const PRACTICE_MODES: ReadonlyArray<PracticeMode> = [
-  { id: 'flashcards', name: '闪卡练习', icon: Layers, component: FlashcardsPractice },
-  { id: 'builder', name: '汉字构建', icon: Puzzle, component: CharacterBuilder },
-  { id: 'tones', name: '声调训练', icon: Music, component: ToneTraining },
-  { id: 'writing', name: '书写练习', icon: PenLine, component: WritingCanvas },
-  { id: 'stories', name: '故事记忆', icon: BookOpen, component: StoryCreator },
+  { id: 'flashcards', labelKey: 'practice.flashcards', icon: Layers, component: FlashcardsPractice },
+  { id: 'builder', labelKey: 'practice.characterBuilder', icon: Puzzle, component: CharacterBuilder },
+  { id: 'tones', labelKey: 'practice.toneTraining', icon: Music, component: ToneTraining },
+  { id: 'writing', labelKey: 'practice.writing', icon: PenLine, component: WritingCanvas },
+  { id: 'stories', labelKey: 'practice.stories', icon: BookOpen, component: StoryCreator },
 ];
 
 interface SessionStats {
@@ -42,8 +44,16 @@ interface SessionStats {
 }
 
 export function PracticeArena() {
+  const { t } = useLanguage();
   const [currentMode, setCurrentMode] = useState('flashcards');
-  const [selectedRadical, setSelectedRadical] = useState<any>(null);
+  // Mirror the detail view's default. The corpus is a static array, identical on
+  // the server and the client, so this is deterministic — and it means the arena
+  // is ready on load instead of telling a learner to "select a radical" while the
+  // detail panel beside it already shows one. The sidebar's `radical-selected`
+  // event still drives every later change, for both panels.
+  const [selectedRadical, setSelectedRadical] = useState<any>(
+    () => radicalsInPracticeOrder()[0] ?? null,
+  );
   const [sessionStats, setSessionStats] = useState<SessionStats>({
     correct: 0,
     total: 0,
@@ -150,7 +160,7 @@ export function PracticeArena() {
             whileTap={{ scale: 0.95 }}
           >
             <mode.icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-            <span>{mode.name}</span>
+            <span>{t(mode.labelKey)}</span>
           </motion.button>
         ))}
       </div>
