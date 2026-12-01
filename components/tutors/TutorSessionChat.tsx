@@ -7,6 +7,7 @@ import { ArrowRight, Lightbulb, Send, Volume2, X } from "lucide-react";
 import type { GrammarPoint, Unit, Word } from "@/content/schema";
 import type { Dialogue } from "@/lib/content/dialogues";
 import { loadMemory, saveAttempt } from "@/lib/tutors/local-memory";
+import type { LearnerMemory } from "@/lib/tutors/memory";
 import type { Tutor } from "@/lib/tutors/roster";
 import {
   buildTutorSession,
@@ -50,18 +51,29 @@ export function TutorSessionChat({
 }: TutorSessionChatProps) {
  const [runSeed, setRunSeed] = useState(seed);
  const [memoryLevel] = useState(unit.band === 7 ? 7 : unit.band);
- const [session, setSession] = useState<TutorSession>(() =>
+ /**
+ * The session is composed from this browser's attempt log, which the server
+ * cannot read. Building it in the `useState` initialiser therefore made the
+ * server's string ("no tone misses logged yet") differ from the client's
+ * ("1 logged miss"), and React threw away the server markup (error #418) for
+ * every learner with history. Build after mount instead, and say so until it
+ * is ready — the skeleton is deterministic, so the first paint agrees.
+ */
+ const composeSession = useCallback(
+ (memory: LearnerMemory, nextSeed: number) =>
  buildTutorSession({
  tutor,
  unit,
  words,
  grammar,
  dialogue,
- memory: loadMemory("local-learner", memoryLevel),
+ memory,
  length: 8,
- seed: runSeed,
+ seed: nextSeed,
  }),
+ [dialogue, grammar, tutor, unit, words],
  );
+ const [session, setSession] = useState<TutorSession | null>(null);
  const [index, setIndex] = useState(0);
  const [responses, setResponses] = useState<AnsweredTurn[]>([]);
  const [draft, setDraft] = useState("");
@@ -71,28 +83,21 @@ export function TutorSessionChat({
  const [memorySaved, setMemorySaved] = useState<boolean | null>(null);
  const inputRef = useRef<HTMLInputElement>(null);
  const logRef = useRef<HTMLDivElement>(null);
- const turn: SessionTurn | undefined = session.turns[index];
+ const turn: SessionTurn | undefined = session?.turns[index];
+
+ useEffect(() => {
+ setSession(composeSession(loadMemory("local-learner", memoryLevel), runSeed));
+ }, [composeSession, memoryLevel, runSeed]);
+
  const restart = useCallback(() => {
- const nextSeed = runSeed + 1;
- setRunSeed(nextSeed);
- setSession(
- buildTutorSession({
- tutor,
- unit,
- words,
- grammar,
- dialogue,
- memory: loadMemory("local-learner", memoryLevel),
- length: 8,
- seed: nextSeed,
- }),
- );
+ setRunSeed(runSeed + 1);
  setIndex(0);
  setResponses([]);
  setDraft("");
  setHintIndex(0);
  setFinished(false);
- }, [dialogue, grammar, memoryLevel, runSeed, tutor, unit, words]);
+ setMemorySaved(null);
+ }, [runSeed]);
  const speak = useCallback(
  (text: string) => {
  if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
@@ -133,20 +138,22 @@ export function TutorSessionChat({
  setResponses((current) => [...current, answered]);
  setDraft("");
  setHintIndex(0);
- if (index + 1 >= session.turns.length) {
+ if (session && index + 1 >= session.turns.length) {
  setFinished(true);
  } else {
  setIndex(index + 1);
  }
  },
- [draft, finished, index, session.turns.length, turn, tutor.id],
+ [draft, finished, index, session, turn, tutor.id],
  );
  const result = useMemo(
  () =>
- summarizeSession(
+ session
+ ? summarizeSession(
  session,
  responses.map((entry) => ({ turnId: entry.turnId, response: entry.response })),
- ),
+ )
+ : null,
  [responses, session],
  );
  useEffect(() => {
@@ -154,7 +161,7 @@ export function TutorSessionChat({
  }, [responses.length, index]);
  useEffect(() => {
  inputRef.current?.focus();
- }, [index, finished]);
+ }, [index, finished, session]);
  useEffect(() => {
  return () => {
  if (typeof window !== "undefined" && "speechSynthesis" in window) {
@@ -162,7 +169,43 @@ export function TutorSessionChat({
  }
  };
  }, []);
- const progress = session.turns.length === 0 ? 1 : Math.min(1, (index + (finished ? 1 : 0)) / session.turns.length);
+ const progress =
+ session === null || session.turns.length === 0
+ ? 1
+ : Math.min(1, (index + (finished ? 1 : 0)) / session.turns.length);
+
+ // Deterministic first paint: the personal session arrives in an effect, so
+ // the server and the client agree on this skeleton before it does.
+ if (session === null) {
+ return (
+ <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
+ <header className="space-y-2">
+ <div className="flex flex-wrap items-center justify-between gap-2">
+ <p className="text-xs font-semibold uppercase tracking-wide text-primary">
+ Session with {tutor.displayName}
+ </p>
+ <Link
+ href="/tutors"
+ className="text-sm text-muted-foreground underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+ >
+ Leave session
+ </Link>
+ </div>
+ <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+ <span lang="zh-Hans">{tutor.name.hanzi}</span>{" "}
+ <span className="text-base font-normal text-muted-foreground">{tutor.name.pinyin}</span>
+ </h1>
+ <p className="text-sm text-muted-foreground">
+ Unit {unit.index} · {unit.title}
+ </p>
+ </header>
+ <p role="status" className="mt-6 text-sm text-muted-foreground">
+ Reading your practice log to plan this session…
+ </p>
+ </div>
+ );
+ }
+
  return (
  <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
  <header className="space-y-2">
@@ -239,7 +282,7 @@ export function TutorSessionChat({
  />
  ) : null}
  </div>
- {finished ? (
+ {finished && result ? (
  <section
  aria-labelledby="session-report"
  className="mt-6 rounded-panel border border-border bg-card p-5"
