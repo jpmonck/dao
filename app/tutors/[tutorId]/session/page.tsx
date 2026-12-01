@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { MainNav } from "@/components/layout/main-nav";
 import { TutorSessionChat } from "@/components/tutors/TutorSessionChat";
 import type { HskBand } from "@/content/schema";
 import {
@@ -52,6 +53,7 @@ export default async function TutorSessionPage({
 
   return (
     <main className="min-h-screen bg-background text-foreground">
+      <MainNav />
       <TutorSessionChat
         tutor={tutor}
         unit={unit}

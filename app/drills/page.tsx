@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 import { exampleCoverage } from "@/lib/drills/grammar";
+import { MainNav } from "@/components/layout/main-nav";
 import { WeaknessSummary } from "@/components/drills/WeaknessSummary";
 import { listeningCoverage } from "@/lib/drills/listening";
 import { toneVoiceCoverage } from "@/lib/drills/tone-voices";
@@ -52,6 +53,8 @@ export default function DrillsPage() {
  const vocabTotal = vocabCoverage(9000).pool;
  const vocabCorpus = vocabCorpusSize();
  return (
+ <>
+ <MainNav />
  <main className={`mx-auto max-w-4xl px-4 py-10 ${displaySerif.variable}`}>
  <h1 className="font-display text-display">Drills</h1>
  <p className="mt-2 text-sm text-text-muted">
@@ -507,5 +510,6 @@ export default function DrillsPage() {
  </table>
  </div>
  </main>
+ </>
  );
 }

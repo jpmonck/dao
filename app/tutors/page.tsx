@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
+import { MainNav } from '@/components/layout/main-nav';
 import { TutorCard } from '@/components/tutors/TutorCard';
 import {
   availabilityFor,
@@ -29,6 +30,7 @@ export default function TutorsPage() {
 
   return (
     <main className={`min-h-screen bg-background text-foreground ${displaySerif.variable}`}>
+      <MainNav />
       <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
         <header className="max-w-2xl space-y-3">
           <nav aria-label="Breadcrumb">

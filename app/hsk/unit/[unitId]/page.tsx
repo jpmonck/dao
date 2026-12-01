@@ -5,6 +5,7 @@ import { LessonSessionPlayer } from "@/components/audio/LessonSessionPlayer";
 import { FeedbackFlag } from "@/components/feedback/FeedbackFlag";
 import { DialogueReader } from "@/components/hsk/DialogueReader";
 import { UnitCompleteButton } from "@/components/hsk/UnitCompleteButton";
+import { MainNav } from "@/components/layout/main-nav";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { UnitReviewSeed } from "@/components/study/unit-review-seed";
 import { UnitWordList } from "@/components/study/unit-word-list";
@@ -127,6 +128,7 @@ export default async function HskUnitPage({
 
   return (
     <main className={`min-h-screen bg-background text-text ${displaySerif.variable}`}>
+      <MainNav />
       {/*
         Completion turns these words into review cards in this browser. The
         component renders nothing; it is here because this page is where both
@@ -144,7 +146,14 @@ export default async function HskUnitPage({
         }))}
       />
       {/* ---------------------------------------------------------- place */}
-      <header className="sticky top-0 z-30 border-b border-border bg-background">
+      {/*
+        Not sticky: the global nav above it already is, and the bar carries no
+        scroll-tracking state (the progress strip is curriculum position, not
+        reading progress). Two stacked sticky bars would need the lower one
+        offset by the nav's exact height plus border, which is the kind of
+        hardcoded number that desyncs the moment the nav changes.
+      */}
+      <header className="border-b border-border bg-background">
         <div className="flex h-10 items-center gap-3 px-4 sm:px-6">
           <nav aria-label="Breadcrumb" className="min-w-0 flex-1">
             <ol className="flex items-center gap-1.5 overflow-hidden text-micro uppercase text-text-muted">
@@ -273,7 +282,7 @@ export default async function HskUnitPage({
         <section
           id="listen"
           aria-labelledby="unit-listen-heading"
-          className="scroll-mt-14 border-b border-border py-10 sm:py-12"
+          className="scroll-mt-20 border-b border-border py-10 sm:py-12"
         >
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
             <h2
