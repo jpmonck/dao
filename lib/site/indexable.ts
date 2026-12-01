@@ -60,6 +60,35 @@ const HUBS: IndexablePage[] = [
 
 const BAND_SLUGS = ["1", "2", "3", "4", "5", "6", "7-9"] as const;
 
+/**
+ * The drills are separate pages with separate material — a tone-pair trainer
+ * and a news-listening shelf share nothing but the word "drill". They are
+ * reachable from `/drills`, but a page that only a second click reveals is
+ * ranked like one, so each gets its own line.
+ */
+const DRILL_HUBS = [
+  "bei",
+  "characters",
+  "complements",
+  "dictation",
+  "essay",
+  "fast-speech",
+  "grammar",
+  "idioms",
+  "listening",
+  "news",
+  "news-listening",
+  "podcast",
+  "prose",
+  "reading",
+  "report",
+  "speaking",
+  "tone",
+  "tones",
+  "tones-connected",
+  "vocabulary",
+] as const;
+
 /** The unit page asks for a band slug; band 7 is filed as 7-9. */
 export function bandSlug(band: number): string {
   return band === 7 ? "7-9" : String(band);
@@ -70,6 +99,10 @@ export function indexablePages(): IndexablePage[] {
 
   for (const slug of BAND_SLUGS) {
     pages.push({ path: `/hsk/${slug}`, priority: 0.8, changeFrequency: "monthly" });
+  }
+
+  for (const slug of DRILL_HUBS) {
+    pages.push({ path: `/drills/${slug}`, priority: 0.6, changeFrequency: "monthly" });
   }
 
   for (const unit of getUnits()) {
