@@ -453,7 +453,7 @@ export function SpeakingLoop({
                 type="button"
                 onClick={() => setShowPrompt((shown) => !shown)}
                 aria-pressed={showPrompt}
-                className="rounded-chip border border-border px-1.5 py-0.5 hover:bg-secondary"
+                className="rounded-chip border border-border px-2 py-1 hover:bg-secondary"
               >
                 {showPrompt ? "Hide line" : "Show line"}
               </button>

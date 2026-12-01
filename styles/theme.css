@@ -370,6 +370,20 @@ html[data-mode='low-sensory'] [data-mode-option='low-sensory'] {
   opacity: 1;
 }
 
+/*
+ * Breadcrumbs are the one link pattern that is repeated by hand on forty
+ * routes, so the touch target is set once here rather than in each copy. A
+ * 20px text line becomes a 24px row without moving the glyphs: the inline
+ * padding is cancelled by the negative margin, so only the hit area grows.
+ */
+nav[aria-label='Breadcrumb'] a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.5rem;
+  padding-inline: 0.25rem;
+  margin-inline: -0.25rem;
+}
+
 /* ------------------------------------------------- motion + calm-room rules */
 
 /*

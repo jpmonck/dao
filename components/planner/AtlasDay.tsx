@@ -280,7 +280,7 @@ export function AtlasDay() {
       </div>
 
       <details className="mt-4 rounded-chip border border-border bg-card p-3">
-        <summary className="cursor-pointer text-sm font-medium">
+        <summary className="cursor-pointer py-1 text-sm font-medium">
           Blocked on something that failed elsewhere
         </summary>
         <p className="mt-1 text-xs leading-relaxed text-muted-foreground">

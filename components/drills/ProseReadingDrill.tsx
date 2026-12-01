@@ -271,7 +271,7 @@ export function ProseReadingDrill({ item }: ProseReadingDrillProps) {
           </p>
 
           <details className="mt-4">
-            <summary className="cursor-pointer text-sm font-medium">Translation</summary>
+            <summary className="cursor-pointer py-1 text-sm font-medium">Translation</summary>
             <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-muted-foreground">
               {item.en}
             </p>

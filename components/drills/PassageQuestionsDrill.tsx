@@ -256,7 +256,7 @@ export function PassageQuestionsDrill({
         </p>
 
         <details className="mt-4" open>
-          <summary className="cursor-pointer text-sm font-medium">{copy.answers}</summary>
+          <summary className="cursor-pointer py-1 text-sm font-medium">{copy.answers}</summary>
           <p lang="zh-Hans" className="mt-2 whitespace-pre-line text-base leading-relaxed">
             {item.hanzi}
           </p>
@@ -278,7 +278,7 @@ export function PassageQuestionsDrill({
         </details>
 
         <details className="mt-3">
-          <summary className="cursor-pointer text-sm font-medium">{copy.translation}</summary>
+          <summary className="cursor-pointer py-1 text-sm font-medium">{copy.translation}</summary>
           <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-muted-foreground">
             {item.en}
           </p>

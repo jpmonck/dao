@@ -171,7 +171,7 @@ export function AudioComprehensionDrill({
  {verdict === "pass" ? copy.pass : verdict === "fail" ? copy.fail : copy.between}
  </p>
  <details className="mt-4">
- <summary className="cursor-pointer text-sm font-medium">{copy.transcriptLabel}</summary>
+ <summary className="cursor-pointer py-1 text-sm font-medium">{copy.transcriptLabel}</summary>
  <p lang="zh-Hans" className="mt-2 whitespace-pre-line text-base leading-relaxed">
  {item.hanzi}
  </p>

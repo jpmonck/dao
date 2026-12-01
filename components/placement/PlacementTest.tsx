@@ -434,7 +434,7 @@ export function PlacementTest({ test, band, count = test.maxItems }: PlacementTe
         <p className="text-sm font-medium tabular-nums">
           Item {itemIndex + 1} of {total}
         </p>
-        <label className="flex items-center gap-2 text-xs text-muted-foreground">
+        <label className="flex items-center gap-2 py-1 text-xs text-muted-foreground">
           <input
             type="checkbox"
             checked={showPinyin}

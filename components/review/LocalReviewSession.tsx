@@ -220,7 +220,7 @@ export function LocalReviewSession() {
         </div>
 
         <details className="text-sm text-muted-foreground">
-          <summary className="cursor-pointer select-none">Forget this browser&apos;s review cards</summary>
+          <summary className="cursor-pointer select-none py-1">Forget this browser&apos;s review cards</summary>
           <p className="mt-2">Placement and drill evidence are not deleted.</p>
           <button
             type="button"

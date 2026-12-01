@@ -349,7 +349,7 @@ export function TimedReading({ passage, point = READING_SENTENCES_POINT }: Timed
                   )} is over the ${Math.round(allowanceMs / 1000)}s this length allows. Understanding it slowly is real progress; it is not yet reading at this speed.`}
           </p>
           <details className="mt-4">
-            <summary className="cursor-pointer text-sm font-medium">English translation</summary>
+            <summary className="cursor-pointer py-1 text-sm font-medium">English translation</summary>
             <div className="mt-2 space-y-2 text-sm leading-relaxed text-muted-foreground">
               {passage.en.split(/\n{2,}/).map((paragraph, index) => (
                 <p key={index}>{paragraph}</p>

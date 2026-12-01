@@ -1,6 +1,6 @@
 "use client";
 
-import { LazyMotion } from "framer-motion";
+import { LazyMotion, MotionConfig } from "framer-motion";
 
 /**
  * The animation library, loaded after the page instead of with it.
@@ -19,8 +19,17 @@ const loadFeatures = () => import("framer-motion").then((module) => module.domAn
 
 export function MotionProvider({ children }: { children: React.ReactNode }) {
   return (
-    <LazyMotion features={loadFeatures} strict>
-      {children}
-    </LazyMotion>
+    /**
+     * CSS zeroes transition durations under `prefers-reduced-motion`, but these
+     * components animate in JavaScript with per-frame style writes, which no
+     * stylesheet can slow down. `reducedMotion="user"` is how the library reads
+     * the same setting, so an OS-level request for less motion reaches the
+     * transform and layout animations too, not just the CSS ones.
+     */
+    <MotionConfig reducedMotion="user">
+      <LazyMotion features={loadFeatures} strict>
+        {children}
+      </LazyMotion>
+    </MotionConfig>
   );
 }

@@ -257,7 +257,7 @@ export function WritingCanvas({ onAnswer, character: glyph, meaning, pinyin, rad
         </p>
       </div>
 
-      <div className="relative">
+      <div className="relative w-full max-w-[400px]">
         <canvas
           ref={canvasRef}
           width={CANVAS_SIZE}
@@ -266,7 +266,14 @@ export function WritingCanvas({ onAnswer, character: glyph, meaning, pinyin, rad
           onPointerMove={continueDrawing}
           onPointerUp={stopDrawing}
           onPointerCancel={stopDrawing}
-          className="touch-none rounded-chip border border-border bg-surface"
+          /*
+           * The backing store stays 400x400 (the scorer's grid is measured
+           * against it), but the CSS box is fluid: a fixed 400 px canvas plus
+           * its border was 402 px wide and overflowed a 390 px phone by 6 px.
+           * Pointer positions are already normalised by `rect.width`, so
+           * drawing stays accurate at any rendered size.
+           */
+          className="aspect-square w-full touch-none rounded-chip border border-border bg-surface"
           aria-label="Writing canvas"
         />
         {showReference && character && (

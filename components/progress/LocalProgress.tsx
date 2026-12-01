@@ -330,7 +330,7 @@ export function LocalProgress() {
             </section>
 
             <details className="mt-8 text-sm text-muted-foreground">
-              <summary className="cursor-pointer select-none">Forget this browser&apos;s practice history</summary>
+              <summary className="cursor-pointer select-none py-1">Forget this browser&apos;s practice history</summary>
               <p className="mt-2">
                 This deletes the local attempt log only. Placement results stay.
               </p>

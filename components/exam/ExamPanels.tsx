@@ -154,7 +154,7 @@ export function ReadinessPanel({ band }: { band: number }) {
       {estimate.calibration.available && <ReliabilityTable calibration={estimate.calibration} />}
 
       <details className="mt-3 text-xs leading-relaxed text-muted-foreground">
-        <summary className="cursor-pointer select-none font-medium text-foreground">
+        <summary className="cursor-pointer select-none py-1 font-medium text-foreground">
           How this number is made
         </summary>
         <div className="mt-2 space-y-2">
