@@ -2,6 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
 import { readSupabaseConfig } from "./configured";
+import { hasSessionCookie } from "./session-cookie";
 
 /**
  * Refreshes the Supabase session cookie and gates the dashboard.
@@ -13,10 +14,30 @@ import { readSupabaseConfig } from "./configured";
  * every route into a 500 either. Routes that genuinely need auth handle the
  * missing config themselves.
  */
+/**
+ * The dashboard is the one page whose whole subject is a person's own state, so
+ * it is the one page the proxy sends to sign-in. Everything else — every unit,
+ * drill, reading, exam — renders for a reader with no account.
+ */
+function gateAnonymous(request: NextRequest): NextResponse {
+  if (!request.nextUrl.pathname.startsWith("/dashboard")) {
+    return NextResponse.next({ request });
+  }
+  const redirectUrl = request.nextUrl.clone();
+  redirectUrl.pathname = "/auth/login";
+  return NextResponse.redirect(redirectUrl);
+}
+
 export async function updateSession(request: NextRequest) {
   const config = readSupabaseConfig();
   if (!config) {
     return NextResponse.next({ request });
+  }
+  // No session cookie means there is nothing to refresh and nobody to gate.
+  // This runs before a client is constructed, so the anonymous visitor — the
+  // default learner here — pays nothing for a feature they are not using.
+  if (!hasSessionCookie(request.headers.get("cookie") ?? "")) {
+    return gateAnonymous(request);
   }
 
   let supabaseResponse = NextResponse.next({
@@ -41,20 +62,27 @@ export async function updateSession(request: NextRequest) {
       },
     });
 
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
+    // `getClaims` verifies the token against the project's cached JWKS, while
+    // `getUser` always spends a round trip to the Auth server. This file runs on
+    // every request, so that round trip was paid on every page and every API
+    // call a signed-in learner made. The claims still refresh an expiring
+    // session through the same cookie path.
+    const { data } = await supabase.auth.getClaims();
+    let signedIn = Boolean(data?.claims?.sub);
 
-    if (
-      !user &&
-      !request.nextUrl.pathname.startsWith("/auth") &&
-      request.nextUrl.pathname.startsWith("/dashboard")
-    ) {
-      const redirectUrl = request.nextUrl.clone();
-      redirectUrl.pathname = "/auth/login";
-      return NextResponse.redirect(redirectUrl);
-    }
-  } catch (error) {
+    if (!signedIn && request.nextUrl.pathname.startsWith("/dashboard")) {
+      // A claims read can fail without meaning "signed out": an unreachable
+      // JWKS, or a project still on a symmetric signing key. Pay for the
+      // authoritative answer on the one route that redirects, and nowhere else.
+      const { data: verified } = await supabase.auth.getUser();
+      signedIn = Boolean(verified?.user);
+
+      if (!signedIn) {
+        const redirectUrl = request.nextUrl.clone();
+        redirectUrl.pathname = "/auth/login";
+        return NextResponse.redirect(redirectUrl);
+      }
+    }  } catch (error) {
     // A session lookup is allowed to fail: the request continues signed out,
     // and /dashboard is still gated below by its own page logic.
     console.error(
