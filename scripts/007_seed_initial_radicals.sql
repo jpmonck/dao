@@ -59,7 +59,7 @@ VALUES
   ('光', 'light', 'Light rays', '{"standalone": "光"}', ARRAY['光', '亮'], 6, 5, 5, 'nature', 'guāng', 'Light rays'),
   ('白', 'white', 'Sunrise light', '{"standalone": "白"}', ARRAY['白', '的', '百'], 5, 5, 5, 'concept', 'bái', 'White light'),
   ('黑', 'black', 'Smoke and fire', '{"standalone": "黑"}', ARRAY['黑', '暗'], 12, 5, 5, 'concept', 'hēi', 'Dark smoke'),
-  ('红', 'red', 'Red color', '{"standalone": "红"}', ARRAY['红', '线'], 6, 5, 5, 'concept', 'hóng', 'Red thread'),
+  ('糸', 'silk', 'A thread twisted from raw silk', '{"standalone": "糸", "left": "纟"}', ARRAY['红', '线', '纸', '织'], 6, 5, 5, 'concept', 'mì', 'Twisted silk thread'),
   ('青', 'blue-green', 'Growing plant', '{"standalone": "青"}', ARRAY['青', '清'], 8, 5, 5, 'concept', 'qīng', 'Blue-green'),
   ('黄', 'yellow', 'Yellow earth', '{"standalone": "黄"}', ARRAY['黄', '金'], 12, 5, 5, 'concept', 'huáng', 'Yellow earth')
 

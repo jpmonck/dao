@@ -980,22 +980,26 @@
     "visual_description": "Dark smoke"
   },
   {
-    "id": "红",
-    "radical": "红",
-    "meaning": "red",
-    "pinyin": "hóng",
-    "story_mnemonic": "Red color",
+    "id": "糸",
+    "radical": "糸",
+    "meaning": "silk",
+    "pinyin": "mì",
+    "story_mnemonic": "A thread twisted from raw silk",
     "position_variants": {
-      "standalone": "红"
+      "standalone": "糸",
+      "left": "纟"
     },
     "common_characters": [
-      "红"
+      "红",
+      "线",
+      "纸",
+      "织"
     ],
     "stroke_count": 6,
     "difficulty_level": 5,
     "unlocked_at_level": 5,
     "radical_category": "concept",
-    "visual_description": "Red thread"
+    "visual_description": "Twisted silk thread"
   },
   {
     "id": "青",
