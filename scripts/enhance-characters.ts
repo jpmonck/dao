@@ -16,10 +16,13 @@ async function main() {
   const command = args[0];
 
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  // Writing the shared character tables is service-role work: RLS lets anyone
+  // read them and only the service role write them (scripts/013_public_content_rls.sql).
+  const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
   if (!supabaseUrl || !supabaseKey) {
-    console.error('❌ Supabase credentials not found');
+    console.error("❌ SUPABASE_SERVICE_ROLE_KEY not found in .env.local");
+    console.error("   The anon key cannot write shared content; see 013_public_content_rls.sql");
     process.exit(1);
   }
 

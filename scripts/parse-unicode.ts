@@ -15,15 +15,18 @@ async function main() {
   const command = args[0];
 
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  // Unicode data lands in the shared character tables, which RLS makes read-only
+  // for the anon key; writing them needs the service role (013_public_content_rls.sql).
+  // `download` only fetches the source file, so it works without a key.
+  const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
-  if (!supabaseUrl || !supabaseKey) {
-    console.error('❌ Supabase credentials not found in .env.local');
-    console.error('   Please set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY');
+  if (command !== 'download' && (!supabaseUrl || !supabaseKey)) {
+    console.error("❌ SUPABASE_SERVICE_ROLE_KEY not found in .env.local");
+    console.error("   Please set NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY");
     process.exit(1);
   }
 
-  const parser = new UnicodeParser(supabaseUrl, supabaseKey);
+  const parser = new UnicodeParser(supabaseUrl ?? '', supabaseKey ?? '');
 
   if (command === 'download') {
     const outputPath = args[1] || 'UnicodeData.txt';

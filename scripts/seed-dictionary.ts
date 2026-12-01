@@ -15,20 +15,15 @@ async function main() {
   const command = args[0];
 
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  // Use service role key for seeding (bypasses RLS)
-  const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  // Seeding writes the shared content tables, which now accept writes from the
+  // service role only (scripts/013_public_content_rls.sql). Falling back to the
+  // anon key here used to be how the permissive policies were justified.
+  const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
   if (!supabaseUrl || !supabaseKey) {
-    console.error('❌ Supabase credentials not found in .env.local');
-    console.error('   Please set NEXT_PUBLIC_SUPABASE_URL');
-    console.error('   For seeding, SUPABASE_SERVICE_ROLE_KEY is recommended (bypasses RLS)');
-    console.error('   Otherwise, NEXT_PUBLIC_SUPABASE_ANON_KEY will be used');
+    console.error('❌ SUPABASE_SERVICE_ROLE_KEY not found in .env.local');
+    console.error('   Please set NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY');
     process.exit(1);
-  }
-  
-  if (!process.env.SUPABASE_SERVICE_ROLE_KEY) {
-    console.warn('⚠️  Using ANON key - RLS policies may block inserts');
-    console.warn('   For best results, set SUPABASE_SERVICE_ROLE_KEY in .env.local');
   }
 
   if (!process.env.DEEPSEEK_API_KEY) {
