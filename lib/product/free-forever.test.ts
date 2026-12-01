@@ -120,6 +120,32 @@ describe("free forever", () => {
     assert.deepEqual(offenders, [], "Dao is free forever; learner-facing copy must not sell or gate");
   });
 
+  it("does not ship an unfinished surface as a promise", () => {
+    // Settings once offered three cards that said "coming soon". A learner who
+    // opens a control and finds a promise learns that the app is not finished;
+    // either the control works, or the card does not exist.
+    const placeholders: Array<[string, RegExp]> = [
+      ["a coming-soon card", /\bcoming soon\b/i],
+      ["lorem ipsum", /\blorem ipsum\b/i],
+      ["a placeholder notice", /\bplaceholder (text|copy|content)\b/i],
+      ["not implemented", /\bnot (yet )?implemented\b/i],
+    ];
+
+    const offenders: string[] = [];
+    for (const file of LEARNER_FACING) {
+      const text = withoutComments(file);
+      for (const [label, pattern] of placeholders) {
+        if (pattern.test(text)) offenders.push(`${file}: ${label}`);
+      }
+    }
+
+    assert.deepEqual(
+      offenders,
+      [],
+      "Build the control, or remove it. A visible promise of a future feature is scaffolding the learner can see.",
+    );
+  });
+
   it("keeps anonymous progress working without the server", () => {
     // The promise is not "free but useless signed out". Both progress stores
     // that a beginner touches must exist independently of the account system.

@@ -4,7 +4,9 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useLanguage } from "@/lib/i18n/language-context";
 import { LanguageSelector } from "@/components/i18n/LanguageSelector";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
-import { Settings as SettingsIcon, Bell, Palette, User, Shield } from 'lucide-react';
+import { AccountCard } from "@/components/settings/account-card";
+import { DataControls } from "@/components/settings/data-controls";
+import { Settings as SettingsIcon, Database, Palette, User } from 'lucide-react';
 import { displaySerif } from "@/lib/fonts/display";
 
 export default function SettingsPage() {
@@ -18,7 +20,7 @@ export default function SettingsPage() {
             Settings
           </h1>
           <p className="text-text-muted">
-            Manage your preferences and account settings
+            How Dao looks, how it speaks, and what this device remembers about you
           </p>
         </div>
 
@@ -27,7 +29,7 @@ export default function SettingsPage() {
           <Card className="md:col-span-2">
             <CardHeader>
               <div className="flex items-center gap-2">
-                <Palette className="h-5 w-5" />
+                <Palette className="h-5 w-5" aria-hidden="true" />
                 <CardTitle>Appearance</CardTitle>
               </div>
             </CardHeader>
@@ -45,7 +47,7 @@ export default function SettingsPage() {
           <Card>
             <CardHeader>
               <div className="flex items-center gap-2">
-                <SettingsIcon className="h-5 w-5" />
+                <SettingsIcon className="h-5 w-5" aria-hidden="true" />
                 <CardTitle>Language & Display</CardTitle>
               </div>
             </CardHeader>
@@ -62,48 +64,29 @@ export default function SettingsPage() {
             </CardContent>
           </Card>
 
-          {/* Notification Settings */}
+          {/* Account */}
           <Card>
             <CardHeader>
               <div className="flex items-center gap-2">
-                <Bell className="h-5 w-5" />
-                <CardTitle>Notifications</CardTitle>
-              </div>
-            </CardHeader>
-            <CardContent>
-              <p className="text-sm text-text-muted">
-                Notification preferences coming soon!
-              </p>
-            </CardContent>
-          </Card>
-
-          {/* Account Settings */}
-          <Card>
-            <CardHeader>
-              <div className="flex items-center gap-2">
-                <User className="h-5 w-5" />
+                <User className="h-5 w-5" aria-hidden="true" />
                 <CardTitle>Account</CardTitle>
               </div>
             </CardHeader>
             <CardContent>
-              <p className="text-sm text-text-muted">
-                Account management features coming soon!
-              </p>
+              <AccountCard />
             </CardContent>
           </Card>
 
-          {/* Privacy Settings */}
-          <Card>
+          {/* Privacy & data */}
+          <Card className="md:col-span-2">
             <CardHeader>
               <div className="flex items-center gap-2">
-                <Shield className="h-5 w-5" />
-                <CardTitle>Privacy & Security</CardTitle>
+                <Database className="h-5 w-5" aria-hidden="true" />
+                <CardTitle>Your data</CardTitle>
               </div>
             </CardHeader>
             <CardContent>
-              <p className="text-sm text-text-muted">
-                Privacy settings coming soon!
-              </p>
+              <DataControls />
             </CardContent>
           </Card>
         </div>
