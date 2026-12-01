@@ -5,7 +5,6 @@ import { LessonSessionPlayer } from "@/components/audio/LessonSessionPlayer";
 import { FeedbackFlag } from "@/components/feedback/FeedbackFlag";
 import { DialogueReader } from "@/components/hsk/DialogueReader";
 import { UnitCompleteButton } from "@/components/hsk/UnitCompleteButton";
-import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { UnitReviewSeed } from "@/components/study/unit-review-seed";
 import { UnitWordList } from "@/components/study/unit-word-list";
 import {
@@ -189,7 +188,6 @@ export default async function HskUnitPage({
             </span>
             {curriculumPosition} of {curriculumTotal}
           </p>
-          <ThemeToggle />
         </div>
         {/* How far into the whole curriculum this unit sits. */}
         <div aria-hidden="true" className="h-[3px] w-full bg-surface">
