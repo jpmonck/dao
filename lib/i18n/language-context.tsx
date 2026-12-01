@@ -76,7 +76,7 @@ const translations: Record<Language, Record<string, string>> = {
 
     // Practice
     'practice.flashcards': 'Flashcards',
-    'practice.characterBuilder': 'Character Builder',
+    'practice.characterBuilder': 'Find the Radical',
     'practice.toneTraining': 'Tone Training',
     'practice.writing': 'Writing Practice',
     'practice.stories': 'Story Memory',
@@ -297,7 +297,7 @@ const translations: Record<Language, Record<string, string>> = {
     
     // Practice
     'practice.flashcards': '闪卡练习',
-    'practice.characterBuilder': '汉字构建',
+    'practice.characterBuilder': '找出部首',
     'practice.toneTraining': '声调训练',
     'practice.writing': '书写练习',
     'practice.stories': '故事记忆',
@@ -514,7 +514,7 @@ const translations: Record<Language, Record<string, string>> = {
     'learn.positionVariants': '位置变体',
 
     'practice.flashcards': '闪卡练习',
-    'practice.characterBuilder': '汉字构建',
+    'practice.characterBuilder': '找出部首',
     'practice.toneTraining': '声调训练',
     'practice.writing': '书写练习',
     'practice.stories': '故事记忆',

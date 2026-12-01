@@ -16,6 +16,7 @@ export function FlashcardsPractice({ onAnswer, radical }: FlashcardsPracticeProp
   const [isCorrect, setIsCorrect] = useState<boolean | null>(null);
   const [options, setOptions] = useState<string[]>([]);
   const [correctAnswer, setCorrectAnswer] = useState<string>('');
+  const [chosen, setChosen] = useState<string | null>(null);
 
   useEffect(() => {
     if (radical) {
@@ -53,14 +54,6 @@ export function FlashcardsPractice({ onAnswer, radical }: FlashcardsPracticeProp
   // Get pinyin - check multiple possible field names
   const radicalPinyin = radical.pinyin || radical.pinyin_tones || '';
 
-  console.log('FlashcardsPractice - radical object:', radical);
-  console.log('FlashcardsPractice - radical keys:', Object.keys(radical || {}));
-  console.log('FlashcardsPractice - pinyin check:', { 
-    'radical.pinyin': radical.pinyin,
-    'radical.pinyin_tones': radical.pinyin_tones,
-    'typeof radical.pinyin': typeof radical.pinyin,
-    'radicalPinyin result': radicalPinyin
-  });
 
   // If pinyin is missing, show a placeholder
   const displayPinyin = radicalPinyin || '[No pinyin available]';
@@ -72,14 +65,18 @@ export function FlashcardsPractice({ onAnswer, radical }: FlashcardsPracticeProp
     pinyin: radicalPinyin,
   };
 
-  const handleAnswer = (answerIsCorrect: boolean) => {
+  const handleAnswer = (answer: string) => {
+    if (showResult) return;
+    const answerIsCorrect = answer === correctAnswer;
+    setChosen(answer);
     setIsCorrect(answerIsCorrect);
     setShowResult(true);
     onAnswer(answerIsCorrect);
-    
+
     setTimeout(() => {
       setShowResult(false);
       setIsCorrect(null);
+      setChosen(null);
       setIsFlipped(false);
       setCurrentIndex(prev => prev + 1);
     }, 2000);
@@ -95,6 +92,20 @@ export function FlashcardsPractice({ onAnswer, radical }: FlashcardsPracticeProp
       </div>
     );
   }
+
+  /** No options were generated, so the learner grades their own recall. */
+  const handleSelfReport = (answerIsCorrect: boolean) => {
+    if (showResult) return;
+    setIsCorrect(answerIsCorrect);
+    setShowResult(true);
+    onAnswer(answerIsCorrect);
+    setTimeout(() => {
+      setShowResult(false);
+      setIsCorrect(null);
+      setIsFlipped(false);
+      setCurrentIndex(prev => prev + 1);
+    }, 2000);
+  };
 
   return (
     <div className="flex items-center justify-center h-full">
@@ -147,7 +158,7 @@ export function FlashcardsPractice({ onAnswer, radical }: FlashcardsPracticeProp
         </div>
 
         {/* Multiple Choice Options */}
-        {isFlipped && !showResult && (
+        {isFlipped && (
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -160,14 +171,19 @@ export function FlashcardsPractice({ onAnswer, radical }: FlashcardsPracticeProp
               {options.map((option, index) => (
                 <motion.button
                   key={index}
-                  onClick={() => handleAnswer(option === correctAnswer)}
+                  onClick={() => handleAnswer(option)}
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
+                  disabled={showResult}
                   className={`
  p-4 rounded-chip font-medium transition-colors relative z-10
- ${option === correctAnswer
- ? 'bg-success hover:bg-success/90 text-on-success'
- : 'bg-border text-text'
+ ${!showResult
+ ? 'bg-border text-text hover:bg-border/70'
+ : option === correctAnswer
+ ? 'bg-success text-on-success'
+ : option === chosen
+ ? 'bg-danger text-on-success'
+ : 'bg-border/50 text-text-muted'
  }`}
                 >
                   {option}
@@ -203,13 +219,13 @@ export function FlashcardsPractice({ onAnswer, radical }: FlashcardsPracticeProp
  className="flex justify-center space-x-4 mt-6"
  >
  <button
- onClick={() => handleAnswer(false)}
+ onClick={() => handleSelfReport(false)}
  className="p-4 bg-danger hover:bg-danger/90 text-on-success rounded-full shadow-panel transition-colors"
  >
  <X size={24} />
  </button>
  <button
- onClick={() => handleAnswer(true)}
+ onClick={() => handleSelfReport(true)}
  className="p-4 bg-success hover:bg-success/90 text-on-success rounded-full shadow-panel transition-colors"
  >
  <Check size={24} />
