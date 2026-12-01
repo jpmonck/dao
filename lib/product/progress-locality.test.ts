@@ -216,7 +216,7 @@ const CLOUD_ONLY_ALLOWED = new Set(["components/conversation-interface.tsx"]);
  * seeded on the server. That creates `new` rows; it does not record an answer.
  * The answer path is `ReviewSession`, which is local-first.
  */
-const SERVER_SEED_ALLOWED = new Set(["app/review/page.tsx"]);
+const SERVER_SEED_ALLOWED = new Set(["app/(app)/review/page.tsx"]);
 
 const SCAN_ROOTS = ["app", "components", "lib"];
 

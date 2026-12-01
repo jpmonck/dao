@@ -4,7 +4,6 @@ import Link from "next/link";
 import { NewsListeningDrill } from "@/components/drills/NewsListeningDrill";
 import { broadcastItems, broadcastMissing, broadcastItem } from "@/lib/listening/news";
 import { NEWS_LISTEN_POINT, NEWS_LISTEN_QUESTIONS } from "@/lib/listening/news-shared";
-import { MainNav } from "@/components/layout/main-nav";
 import { displaySerif } from "@/lib/fonts/display";
 
 export const metadata: Metadata = {
@@ -24,8 +23,7 @@ export default async function NewsListeningPage({
   const chosen = (params.bulletin ? broadcastItem(params.bulletin) : null) ?? items[0] ?? null;
 
   return (
-    <main className={`min-h-screen bg-background text-foreground ${displaySerif.variable}`}>
-      <MainNav />
+    <main className={`min-h-surface bg-background text-foreground ${displaySerif.variable}`}>
       <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">

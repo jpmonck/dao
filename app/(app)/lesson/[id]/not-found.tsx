@@ -1,6 +1,5 @@
 import Link from "next/link";
 
-import { MainNav } from "@/components/layout/main-nav";
 import { displaySerif } from "@/lib/fonts/display";
 
 /**
@@ -14,8 +13,7 @@ import { displaySerif } from "@/lib/fonts/display";
  */
 export default function LegacyLessonNotFound() {
   return (
-    <div className={`min-h-screen bg-background ${displaySerif.variable}`}>
-      <MainNav />
+    <div className={`min-h-surface bg-background ${displaySerif.variable}`}>
       <main className="container mx-auto max-w-2xl px-4 py-16">
         <p className="text-micro uppercase text-text-muted">
           Legacy lesson

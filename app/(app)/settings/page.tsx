@@ -1,6 +1,5 @@
 'use client';
 
-import { MainNav } from "@/components/layout/main-nav";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useLanguage } from "@/lib/i18n/language-context";
 import { LanguageSelector } from "@/components/i18n/LanguageSelector";
@@ -12,8 +11,7 @@ export default function SettingsPage() {
   const { language } = useLanguage();
 
   return (
-    <div className={`min-h-screen bg-background text-text ${displaySerif.variable}`}>
-      <MainNav />
+    <div className={`min-h-surface bg-background text-text ${displaySerif.variable}`}>
       <div className="container mx-auto px-4 py-8">
         <div className="mb-8">
           <h1 className="font-display text-display text-text mb-2">

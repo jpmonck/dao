@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { MainNav } from "@/components/layout/main-nav";
 import {
   DOMAINS,
   DOMAIN_BLURB,
@@ -80,8 +79,7 @@ export default function AtlasPage() {
   const listenFailure = repairPlan(MILESTONES, "listening.news");
 
   return (
-    <main className={`min-h-screen bg-background text-foreground ${displaySerif.variable}`}>
-      <MainNav />
+    <main className={`min-h-surface bg-background text-foreground ${displaySerif.variable}`}>
       <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">

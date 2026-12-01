@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { ExternalLink } from "lucide-react";
 
-import { MainNav } from "@/components/layout/main-nav";
 import { ReadingQueue } from "@/components/reading/ReadingQueue";
 import { corpusSize, readingTable } from "@/lib/reading/corpus";
 
@@ -67,8 +66,7 @@ export default function ImmersePage() {
   const size = corpusSize();
 
   return (
-    <main className={`min-h-screen bg-background text-foreground ${displaySerif.variable}`}>
-      <MainNav />
+    <main className={`min-h-surface bg-background text-foreground ${displaySerif.variable}`}>
       <div className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">

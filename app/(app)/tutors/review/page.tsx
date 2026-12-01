@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { MainNav } from "@/components/layout/main-nav";
 import { TeacherReviewBoard } from "@/components/speaking/TeacherReviewBoard";
 import { displaySerif } from "@/lib/fonts/display";
 
@@ -13,8 +12,7 @@ export const metadata: Metadata = {
 
 export default function TeacherReviewPage() {
   return (
-    <main className={`min-h-screen bg-background text-foreground ${displaySerif.variable}`}>
-      <MainNav />
+    <main className={`min-h-surface bg-background text-foreground ${displaySerif.variable}`}>
       <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
         <header className="max-w-2xl space-y-3">
           <nav aria-label="Breadcrumb">

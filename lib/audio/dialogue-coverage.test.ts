@@ -118,7 +118,7 @@ describe("every dialogue turn has its recorded clip or a named gap", () => {
     // One mapping from a line to its file. A second path-mapping function in
     // the page would be free to drift from the drills and the mock papers.
     const page = fs.readFileSync(
-      path.join(ROOT, "app/hsk/unit/[unitId]/page.tsx"),
+      path.join(ROOT, "app/(app)/hsk/unit/[unitId]/page.tsx"),
       "utf8",
     );
     assert.match(page, /dialogueAudioForText\(dialogue\.unitId, turn\.hanzi\)/);

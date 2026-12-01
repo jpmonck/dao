@@ -29,8 +29,8 @@ const ROOT = new URL("../../", import.meta.url);
  * which is the failure that would quietly make the milestone unreachable again.
  */
 const LINKS_TO_LOOP: Array<[path: string, why: string]> = [
-  ["app/tutors/page.tsx", "the tutor roster is in the nav; speaking practice must be visible there"],
-  ["app/conversation/page.tsx", "the conversation page is where a learner looks for a dialogue"],
+  ["app/(app)/tutors/page.tsx", "the tutor roster is in the nav; speaking practice must be visible there"],
+  ["app/(app)/conversation/page.tsx", "the conversation page is where a learner looks for a dialogue"],
 ];
 
 for (const [path, why] of LINKS_TO_LOOP) {
@@ -41,8 +41,8 @@ for (const [path, why] of LINKS_TO_LOOP) {
 }
 
 test("the speaking route still mounts the loop", () => {
-  const source = readFileSync(new URL("app/speaking/page.tsx", ROOT), "utf8");
-  assert.ok(source.includes("SpeakingLoop"), "app/speaking/page.tsx no longer renders the loop");
+  const source = readFileSync(new URL("app/(app)/speaking/page.tsx", ROOT), "utf8");
+  assert.ok(source.includes("SpeakingLoop"), "app/(app)/speaking/page.tsx no longer renders the loop");
 });
 
 /**
@@ -53,13 +53,13 @@ test("the speaking route still mounts the loop", () => {
  * serves it to anonymous learners rather than redirecting them.
  */
 test("the speaking scorecard links to the page that shows standing", () => {
-  const loop = readFileSync(new URL("app/speaking/SpeakingLoop.tsx", ROOT), "utf8");
+  const loop = readFileSync(new URL("app/(app)/speaking/SpeakingLoop.tsx", ROOT), "utf8");
   assert.ok(
     /href="\/progress(?:#[a-z0-9-]+)?"/.test(loop),
     "the scorecard no longer links to /progress, which renders AtlasStanding and runs the evidence sync",
   );
 
-  const progress = readFileSync(new URL("app/progress/page.tsx", ROOT), "utf8");
+  const progress = readFileSync(new URL("app/(app)/progress/page.tsx", ROOT), "utf8");
   assert.ok(progress.includes("LocalProgress"), "app/progress no longer renders LocalProgress signed out");
   assert.ok(!progress.includes("redirect("), "app/progress must not redirect anonymous learners");
 });
@@ -100,7 +100,7 @@ test("today-view reads the local date on mount, not in a state initialiser", () 
  * page must be read from the learner's own store or not rendered at all.
  */
 test("the features page does not hardcode a metric it never measured", () => {
-  const page = readFileSync(new URL("app/features/page.tsx", ROOT), "utf8");
+  const page = readFileSync(new URL("app/(app)/features/page.tsx", ROOT), "utf8");
   for (const invented of ["87%", "Items Due Today", "Retention Rate", "SM-2 algorithm"]) {
     assert.ok(
       !page.includes(invented),
@@ -118,7 +118,7 @@ test("the features page does not hardcode a metric it never measured", () => {
 });
 
 test("the features body is an accessible tablist", () => {
-  const page = readFileSync(new URL("app/features/page.tsx", ROOT), "utf8");
+  const page = readFileSync(new URL("app/(app)/features/page.tsx", ROOT), "utf8");
   const required = [
     'role="tablist"',
     'role="tab"',
@@ -758,25 +758,35 @@ test("achievement and tutor icons are typed component references", () => {
  * Navigation belongs to the shell, not to whoever wrote the page.
  *
  * It used to be a literal import in each page: thirty-four pages rendered
- * `<MainNav />` and twenty-six learner routes did not, so /hsk and /today
- * silently shipped without the bar the owner navigates by. The scan walks
- * `page.tsx` files under `app/` instead of listing the twenty-six paths, because a
- * hardcoded list stops being true the moment somebody adds a page.
+ * `<MainNav />` and twenty-six learner routes did not, so /hsk silently shipped
+ * without the bar the owner navigates by. Rendering it per page meant the bar
+ * was a thing each page had to remember, and a page that forgot it was a page a
+ * learner could not leave.
  *
- * The exemptions are the pages whose chrome is deliberately different. Every
+ * It now lives once, in `app/(app)/layout.tsx`. A route group does not change
+ * the URL, so every learner surface still answers on the same address; the bar
+ * is simply a property of the group instead of a habit of its pages.
+ *
+ * Two things are checked, because they are the two ways this breaks:
+ *
+ * 1. A learner page outside the group ships without a bar. The scan walks
+ *    `page.tsx` files under `app/` rather than listing them, because a
+ *    hardcoded list stops being true the moment somebody adds a page.
+ * 2. A page *inside* the group renders its own `<MainNav />` as well, and the
+ *    learner sees two bars. This was the state of all fifty-eight pages when
+ *    the group was introduced, so it is not a hypothetical.
+ *
+ * The exemptions are the routes whose chrome is deliberately different. Every
  * one has a reason, and the honesty test below asserts the reason is still
  * true, so an exception cannot outlive the fact that justified it.
  */
+const APP_GROUP = "app/(app)/";
+
 const NAV_EXEMPT_PAGES: Array<{ page: string; reason: string }> = [
   {
     page: "app/page.tsx",
     reason:
       "the landing page owns its own <nav>; a second bar would double the chrome",
-  },
-  {
-    page: "app/today/page.tsx",
-    reason:
-      "TodayView renders <MainNav /> itself in both its loading and ready branches; adding one here would render two",
   },
 ];
 
@@ -793,22 +803,38 @@ interface AppPage {
   source: string;
 }
 
+/** Is this page inside the group whose layout renders the bar? */
+function inAppGroup(page: AppPage): boolean {
+  return page.path.startsWith(APP_GROUP);
+}
+
+/** Is this page allowed to live outside the group and render no bar? */
+function exempt(page: AppPage): boolean {
+  if (NAV_EXEMPT_PAGES.some((entry) => entry.page === page.path)) return true;
+  return NAV_EXEMPT_PREFIXES.some((entry) => page.path.startsWith(entry.prefix));
+}
+
 /**
- * Pages that render no navigation. The check is the rendered element, not the
- * import, and comments are stripped first: a page that merely mentions
- * `MainNav` in a comment still ships without a bar.
+ * Pages that would reach a learner with no navigation at all: outside the
+ * group, and not exempt.
  */
 function missingNav(pages: AppPage[]): string[] {
   return pages
-    .filter(({ path }) => {
-      if (NAV_EXEMPT_PAGES.some((entry) => entry.page === path)) return false;
-      if (NAV_EXEMPT_PREFIXES.some((entry) => path.startsWith(entry.prefix))) {
-        return false;
-      }
-      return true;
-    })
-    .filter(({ source }) => !withoutComments(source).includes("<MainNav"))
-    .map(({ path }) => path);
+    .filter((page) => !inAppGroup(page) && !exempt(page))
+    .map((page) => page.path);
+}
+
+/**
+ * Pages that would render the bar twice: inside the group, where the layout
+ * already renders it, yet still carrying their own.
+ *
+ * The check is the rendered element, not the import, and comments are stripped
+ * first: a page that merely mentions `MainNav` in a comment is clean.
+ */
+function duplicateNav(pages: AppPage[]): string[] {
+  return pages
+    .filter((page) => inAppGroup(page) && withoutComments(page.source).includes("<MainNav"))
+    .map((page) => page.path);
 }
 
 /** Every `page.tsx` under `app/` with its source, walked from disk. */
@@ -832,13 +858,40 @@ function appPages(root: string): AppPage[] {
   return pages.sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0));
 }
 
-test("every learner page renders the shared navigation", () => {
+test("every learner page gets the shared navigation from its layout", () => {
   const root = new URL("../../", import.meta.url).pathname;
-  const problems = missingNav(appPages(root));
+  const pages = appPages(root);
+  assert.ok(pages.length > 50, `the scan found only ${pages.length} pages; it is not walking app/`);
+
+  const problems = missingNav(pages);
   assert.deepEqual(
     problems,
     [],
-    "These pages render without <MainNav />, so the app loses its navigation when a learner lands on them. Import MainNav from @/components/layout/main-nav and render it at the top of the page, or add an entry to NAV_EXEMPT_PAGES with a reason:\n" +
+    "These pages render without <MainNav />, so the app loses its navigation when a learner lands on them. Move the route into app/(app)/ so app/(app)/layout.tsx renders the bar, or add an entry to NAV_EXEMPT_PAGES with a reason:\n" +
+      problems.join("\n"),
+  );
+});
+
+test("the group layout is what renders the bar", () => {
+  const root = new URL("../../", import.meta.url).pathname;
+  const layout = readFileSync(join(root, APP_GROUP, "layout.tsx"), "utf8");
+  assert.ok(
+    layout.includes("<MainNav"),
+    "app/(app)/layout.tsx no longer renders <MainNav />, so every learner page under it loses the bar",
+  );
+  assert.ok(
+    layout.includes('from "@/components/layout/main-nav"'),
+    "app/(app)/layout.tsx must import MainNav from @/components/layout/main-nav",
+  );
+});
+
+test("no page renders the bar a second time", () => {
+  const root = new URL("../../", import.meta.url).pathname;
+  const problems = duplicateNav(appPages(root));
+  assert.deepEqual(
+    problems,
+    [],
+    "These pages are inside app/(app)/, whose layout already renders <MainNav />, and render a second one. Delete the import and the element from the page:\n" +
       problems.join("\n"),
   );
 });
@@ -846,15 +899,13 @@ test("every learner page renders the shared navigation", () => {
 test("the navigation scan fails on a planted nav-less page, so it can do its job", () => {
   const planted: AppPage = {
     path: "app/drills/planted/page.tsx",
-    source:
-      'export default function Planted() { return <main><h1>Planted</h1></main>; }',
+    source: 'export default function Planted() { return <main><h1>Planted</h1></main>; }',
   };
   assert.deepEqual(missingNav([planted]), [planted.path]);
 
   const commented: AppPage = {
     path: "app/drills/commented/page.tsx",
-    source:
-      "// MainNav used to be here\nexport default function C() { return <main />; }",
+    source: "// MainNav used to be here\nexport default function C() { return <main />; }",
   };
   assert.deepEqual(
     missingNav([commented]),
@@ -863,23 +914,39 @@ test("the navigation scan fails on a planted nav-less page, so it can do its job
   );
 });
 
-test("the navigation scan accepts a page that renders MainNav", () => {
+test("the navigation scan accepts a page inside the group", () => {
   const page: AppPage = {
-    path: "app/drills/fixed/page.tsx",
-    source:
-      'import { MainNav } from "@/components/layout/main-nav";\nexport default function Fixed() { return <main><MainNav /><h1>Fixed</h1></main>; }',
+    path: "app/(app)/drills/fixed/page.tsx",
+    source: "export default function Fixed() { return <main><h1>Fixed</h1></main>; }",
   };
   assert.deepEqual(missingNav([page]), []);
+  assert.deepEqual(duplicateNav([page]), []);
+});
+
+test("the duplicate scan fails on a page that renders the bar itself, so it can do its job", () => {
+  const doubled: AppPage = {
+    path: "app/(app)/drills/doubled/page.tsx",
+    source:
+      'import { MainNav } from "@/components/layout/main-nav";\nexport default function D() { return <main><MainNav /><h1>D</h1></main>; }',
+  };
+  assert.deepEqual(duplicateNav([doubled]), [doubled.path]);
+  assert.deepEqual(
+    missingNav([doubled]),
+    [],
+    "a bar inside the group is not a missing bar; it is a duplicate",
+  );
 });
 
 test("keeps the navigation exception list honest", () => {
   const root = new URL("../../", import.meta.url).pathname;
+  const pages = appPages(root);
 
   for (const entry of NAV_EXEMPT_PAGES) {
-    const source = readFileSync(join(root, entry.page), "utf8");
+    const found = pages.find((page) => page.path === entry.page);
+    assert.ok(found, `${entry.page} no longer exists; delete the stale exception (${entry.reason})`);
     assert.ok(
-      !withoutComments(source).includes("<MainNav"),
-      `${entry.page} now renders <MainNav />; delete the stale exception (${entry.reason})`,
+      !withoutComments(found.source).includes("<MainNav"),
+      `${entry.page} now renders <MainNav />; it does not need an exception (${entry.reason})`,
     );
   }
 
@@ -889,28 +956,17 @@ test("keeps the navigation exception list honest", () => {
     "app/page.tsx is exempt because it owns its own <nav>; that nav is gone",
   );
 
-  const todayView = readFileSync(
-    join(root, "components/study/today-view.tsx"),
-    "utf8",
-  );
-  assert.ok(
-    todayView.includes("<MainNav />"),
-    "app/today/page.tsx is exempt because TodayView renders <MainNav />; TodayView no longer does",
-  );
-
   for (const entry of NAV_EXEMPT_PREFIXES) {
     assert.ok(
       entry.prefix.endsWith("/"),
       "a navigation exemption prefix must end on a path boundary",
     );
-    const exempt = appPages(root).filter(({ path }) =>
-      path.startsWith(entry.prefix),
-    );
+    const exempted = pages.filter((page) => page.path.startsWith(entry.prefix));
     assert.ok(
-      exempt.length > 0,
+      exempted.length > 0,
       `${entry.prefix} no longer matches a page; delete the stale exception (${entry.reason})`,
     );
-    for (const page of exempt) {
+    for (const page of exempted) {
       assert.ok(
         !withoutComments(page.source).includes("<MainNav"),
         `${page.path} renders <MainNav />; ${entry.reason} is no longer true of it`,

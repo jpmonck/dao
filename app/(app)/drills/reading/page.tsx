@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { MainNav } from "@/components/layout/main-nav";
 import { TimedReading } from "@/components/drills/TimedReading";
 import {
   READING_PASSAGE_SECONDS,
@@ -44,8 +43,7 @@ export default async function ReadingPage({
     findReadingPassage(parsePassage(passageParam)) ?? readiness.usable[0] ?? null;
 
   return (
-    <div className={`min-h-screen bg-background ${displaySerif.variable}`}>
-      <MainNav />
+    <div className={`min-h-surface bg-background ${displaySerif.variable}`}>
       <main className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">

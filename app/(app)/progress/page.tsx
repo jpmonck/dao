@@ -1,6 +1,5 @@
 import { LocalProgress } from "@/components/progress/LocalProgress";
 import { createClient } from "@/lib/supabase/server";
-import { MainNav } from "@/components/layout/main-nav";
 import { AchievementSystem } from "@/components/game/AchievementSystem";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { displaySerif } from "@/lib/fonts/display";
@@ -50,8 +49,7 @@ export default async function ProgressPage() {
  const currentLevel = gameProgress?.current_level || 1;
  const streak = gameProgress?.daily_streak || 0;
  return (
- <div className={`min-h-screen bg-brand/20 ${displaySerif.variable}`}>
- <MainNav />
+ <div className={`min-h-surface bg-brand/20 ${displaySerif.variable}`}>
  <div className="container mx-auto px-4 py-8">
  <div className="mb-8">
  <h1 className="font-display text-display text-text mb-2">

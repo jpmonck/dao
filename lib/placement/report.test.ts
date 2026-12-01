@@ -24,7 +24,7 @@ function read(path: string): string {
 describe("placement report copy", () => {
   it("never renders template placeholders for the band or unit", () => {
     const sources = [
-      read("app/placement/page.tsx"),
+      read("app/(app)/placement/page.tsx"),
       read("components/placement/PlacementTest.tsx"),
       read("components/placement/PlacementBanner.tsx"),
     ];

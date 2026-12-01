@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { MainNav } from "@/components/layout/main-nav";
 import { SpeakButton } from "@/components/vocabulary/SpeakButton";
 import { BAND_LABELS, type HskBand } from "@/content/schema";
 import {
@@ -54,8 +53,7 @@ export default async function WordPage({ params }: PageProps) {
   const focus = toneFocus.length > 0 ? toneFocus.join(",") : "1,2,3,4";
 
   return (
-    <main className={`min-h-screen bg-background text-foreground ${displaySerif.variable}`}>
-      <MainNav />
+    <main className={`min-h-surface bg-background text-foreground ${displaySerif.variable}`}>
       <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">

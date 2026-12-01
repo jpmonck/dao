@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { MainNav } from "@/components/layout/main-nav";
 import { VocabularyDrill } from "@/components/drills/VocabularyDrill";
 import {
   VOCAB_LEVELS,
@@ -70,8 +69,7 @@ export default async function VocabularyPage({
       : "inline-flex rounded-chip border border-border bg-card px-3 py-1.5 text-sm font-medium text-muted-foreground hover:bg-secondary hover:text-foreground";
 
   return (
-    <div className={`min-h-screen bg-background ${displaySerif.variable}`}>
-      <MainNav />
+    <div className={`min-h-surface bg-background ${displaySerif.variable}`}>
       <main className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">

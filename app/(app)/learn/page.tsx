@@ -3,13 +3,11 @@ import { RadicalNavigation } from '@/components/radicals/RadicalNavigation';
 import { PracticeArena } from '@/components/practice/PracticeArena';
 import { LocalGameProgress } from '@/components/learning/LocalGameProgress';
 import { AchievementToast } from '@/components/game/AchievementToast';
-import { MainNav } from '@/components/layout/main-nav';
 import { displaySerif } from "@/lib/fonts/display";
 
 export default function LearnPage() {
   return (
-    <div className={`min-h-screen bg-brand/20 ${displaySerif.variable}`}>
-      <MainNav />
+    <div className={`min-h-surface bg-brand/20 ${displaySerif.variable}`}>
       {/* Achievement Notifications */}
       <AchievementToast />
 

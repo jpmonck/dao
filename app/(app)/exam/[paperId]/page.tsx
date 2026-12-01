@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
-import { MainNav } from '@/components/layout/main-nav';
 import { ExamRunner } from '@/components/exam/ExamRunner';
 import { HistoryPanel, ReadinessPanel } from '@/components/exam/ExamPanels';
 import {
@@ -51,8 +50,7 @@ export default async function PaperPage({
   const seconds = paperSeconds(paper);
 
   return (
-    <div className={`min-h-screen bg-background ${displaySerif.variable}`}>
-      <MainNav />
+    <div className={`min-h-surface bg-background ${displaySerif.variable}`}>
       <main className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">

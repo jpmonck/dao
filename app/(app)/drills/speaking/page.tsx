@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import { MainNav } from '@/components/layout/main-nav';
 import { SpeakingDrill } from '@/components/drills/SpeakingDrill';
 import type { HskBand } from '@/content/schema';
 import { generateSpeaking, speakingCoverage } from '@/lib/drills/speaking-prompts';
@@ -45,8 +44,7 @@ export default async function SpeakingPage({
   const coverage = speakingCoverage(band);
 
   return (
-    <div className={`min-h-screen bg-background ${displaySerif.variable}`}>
-      <MainNav />
+    <div className={`min-h-surface bg-background ${displaySerif.variable}`}>
       <main className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">

@@ -27,14 +27,14 @@ const SURFACES: Array<[path: string, marker: string]> = [
   ["components/exam/ExamHomePanels.tsx", "FeedbackFlag"],
   ["components/hsk/DialogueReader.tsx", "FeedbackFlag"],
   ["components/lesson-content.tsx", "FeedbackFlag"],
-  ["app/hsk/unit/[unitId]/page.tsx", "FeedbackFlag"],
-  ["app/lesson/[id]/page.tsx", "FeedbackFlag"],
-  ["app/speaking/SpeakingLoop.tsx", "FeedbackFlag"],
-  ["app/drills/tone/first/page.tsx", "FeedbackFlag"],
+  ["app/(app)/hsk/unit/[unitId]/page.tsx", "FeedbackFlag"],
+  ["app/(app)/lesson/[id]/page.tsx", "FeedbackFlag"],
+  ["app/(app)/speaking/SpeakingLoop.tsx", "FeedbackFlag"],
+  ["app/(app)/drills/tone/first/page.tsx", "FeedbackFlag"],
   // These two compose a surface that contains the control, rather than
   // importing it directly.
-  ["app/read/page.tsx", "ReadingQueue"],
-  ["app/immerse/page.tsx", "ReadingQueue"],
+  ["app/(app)/read/page.tsx", "ReadingQueue"],
+  ["app/(app)/immerse/page.tsx", "ReadingQueue"],
 ];
 
 test("every study surface still renders a capture affordance", () => {

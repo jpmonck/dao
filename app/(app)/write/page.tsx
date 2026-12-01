@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 
-import { MainNav } from "@/components/layout/main-nav";
 import { WritingSession } from "@/components/writing/WritingSession";
 import { listWritingCharacters } from "@/lib/content/load";
 import { displaySerif } from "@/lib/fonts/display";
@@ -16,8 +15,7 @@ export default function WritePage() {
   const bands = [...new Set(items.map((item) => item.band))].sort((a, b) => a - b);
 
   return (
-    <div className={`min-h-screen bg-background ${displaySerif.variable}`}>
-      <MainNav />
+    <div className={`min-h-surface bg-background ${displaySerif.variable}`}>
       <main className="container mx-auto max-w-3xl px-4 py-8">
         <header className="mb-6">
           <h1 className="font-display text-display">Writing</h1>

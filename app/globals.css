@@ -15,3 +15,17 @@
   perspective: 1000px;
   -webkit-perspective: 1000px;
 }
+
+/*
+ * A learner page fills the space under the navigation bar.
+ *
+ * Every page under `app/(app)` used to render `<MainNav />` itself, inside a
+ * `min-h-screen` wrapper, so "full height" meant the whole viewport. The bar now
+ * comes from `app/(app)/layout.tsx`, above the page, so `min-h-screen` would
+ * make each page exactly one bar too tall — a 65px dead scroll on every short
+ * page. This subtracts the bar instead. It uses `svh`, not `vh`, so a phone
+ * browser's collapsing toolbar cannot leave a second gap.
+ */
+@utility min-h-surface {
+  min-height: calc(100svh - var(--nav-height));
+}

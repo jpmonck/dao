@@ -2,7 +2,6 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { supabaseConfigured } from "@/lib/supabase/configured";
 import { ConversationInterface } from "@/components/conversation-interface";
-import { MainNav } from "@/components/layout/main-nav";
 
 /**
  * Saved conversations need someone to belong to, so this page needs an account.
@@ -12,8 +11,7 @@ import { MainNav } from "@/components/layout/main-nav";
  */
 function SignedOut() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <MainNav />
+    <div className="min-h-surface bg-background text-foreground">
       <main className="mx-auto w-full max-w-2xl px-4 py-10 sm:px-6 sm:py-16">
         <h1 className="text-2xl font-semibold">Conversation practice</h1>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -63,8 +61,7 @@ export default async function ConversationPage() {
     .single();
 
   return (
-    <div className="min-h-screen bg-background">
-      <MainNav />
+    <div className="min-h-surface bg-background">
       <ConversationInterface
         userId={user.id}
         userLevel={profile?.current_level || "beginner"}

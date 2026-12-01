@@ -2,7 +2,6 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { FeedbackFlag } from "@/components/feedback/FeedbackFlag";
-import { MainNav } from "@/components/layout/main-nav";
 import { LessonContent } from "@/components/lesson-content";
 import { supabaseConfigured } from "@/lib/supabase/configured";
 import { createClient } from "@/lib/supabase/server";
@@ -64,8 +63,7 @@ export default async function LessonPage({
   };
 
   return (
-    <div className={`min-h-screen bg-background ${displaySerif.variable}`}>
-      <MainNav />
+    <div className={`min-h-surface bg-background ${displaySerif.variable}`}>
       <div className="container mx-auto max-w-4xl px-4 py-8">
         {/* Lesson Header */}
         <div className="mb-8">

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { MainNav } from "@/components/layout/main-nav";
 import { PronunciationStudio } from "@/components/pronounce/PronunciationStudio";
 import type { HskBand } from "@/content/schema";
 import { getWords, getUnits } from "@/lib/content/load";
@@ -46,7 +45,6 @@ export default async function PronouncePage({
 
   return (
     <>
-      <MainNav />
       <main className={`mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-12 ${displaySerif.variable}`}>
         <header className="space-y-2">
           <p className="text-xs font-semibold uppercase tracking-wide text-primary">Voice coach</p>

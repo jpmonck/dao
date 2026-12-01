@@ -31,7 +31,7 @@ export default function TodayPage() {
   }
 
   return (
-    <main className={`min-h-screen bg-background text-text ${displaySerif.variable}`}>
+    <main className={`min-h-surface bg-background text-text ${displaySerif.variable}`}>
       <TodayView unitsByBand={unitsByBand} defaultBand={1} />
     </main>
   );

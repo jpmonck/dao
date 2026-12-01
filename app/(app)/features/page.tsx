@@ -4,7 +4,6 @@ import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import Link from 'next/link';
 import { BookOpen, Bot, Mic, Trophy } from 'lucide-react';
 
-import { MainNav } from '@/components/layout/main-nav';
 import { AchievementSystem } from '@/components/game/AchievementSystem';
 import { TutorPersonalitySystem } from '@/components/ai-tutor/TutorPersonalitySystem';
 import VoiceToneAnalysis from '@/components/voice/VoiceToneAnalysis';
@@ -132,8 +131,7 @@ export default function FeaturesPage() {
   const locale = language === 'en' ? 'en-US' : 'zh-CN';
 
   return (
-    <div className={cn('min-h-screen bg-background', displaySerif.variable)}>
-      <MainNav />
+    <div className={cn('min-h-surface bg-background', displaySerif.variable)}>
       <main className="container mx-auto max-w-5xl px-4 py-8 sm:px-6">
         <header className="mb-6">
           <p className="text-xs font-medium uppercase tracking-[0.2em] text-brand">

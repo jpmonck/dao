@@ -1,7 +1,6 @@
 import { redirect } from 'next/navigation';
 import { createClient } from "@/lib/supabase/server";
 import { supabaseConfigured } from "@/lib/supabase/configured";
-import { MainNav } from "@/components/layout/main-nav";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { User, Mail, Calendar, Award } from 'lucide-react';
@@ -37,8 +36,7 @@ export default async function ProfilePage() {
   const displayName = profile?.display_name || profile?.full_name || data.user.email?.split('@')[0] || 'User';
 
   return (
-    <div className={`min-h-screen bg-brand/20 ${displaySerif.variable}`}>
-      <MainNav />
+    <div className={`min-h-surface bg-brand/20 ${displaySerif.variable}`}>
       <div className="container mx-auto px-4 py-8">
         <div className="mb-8">
           <h1 className="font-display text-display text-text mb-2">

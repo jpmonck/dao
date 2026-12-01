@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
-import { MainNav } from '@/components/layout/main-nav';
 import { ReadingText } from '@/components/reading/ReadingText';
 import { readText } from '@/lib/reading/corpus';
 import { READING_BANDS, isReadingBand } from '@/lib/reading/shared';
@@ -39,8 +38,7 @@ export default async function ReadTextPage({
   if (!view) notFound();
 
   return (
-    <div className="min-h-screen bg-background">
-      <MainNav />
+    <div className="min-h-surface bg-background">
       <main className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6">
         <nav aria-label="Breadcrumb" className="mb-4">
           <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">

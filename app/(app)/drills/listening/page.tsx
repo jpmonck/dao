@@ -7,7 +7,6 @@ import {
   listeningCoverage,
   type ListeningKind,
 } from "@/lib/drills/listening";
-import { MainNav } from "@/components/layout/main-nav";
 import { displaySerif } from "@/lib/fonts/display";
 
 const BANDS = [1, 2, 3, 4, 5, 6, 7] as const;
@@ -47,8 +46,7 @@ export default async function ListeningDrillPage({
   const coverage = listeningCoverage(band);
 
   return (
-    <main className={`min-h-screen bg-background text-foreground ${displaySerif.variable}`}>
-      <MainNav />
+    <main className={`min-h-surface bg-background text-foreground ${displaySerif.variable}`}>
       <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">

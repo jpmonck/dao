@@ -225,7 +225,7 @@ describe("reading completion evidence", () => {
 
 describe("the anonymous queue", () => {
   it("renders the ranked queue on /immerse without an account", () => {
-    const page = source("app/immerse/page.tsx");
+    const page = source("app/(app)/immerse/page.tsx");
     assert.ok(page.includes("ReadingQueue"), "/immerse must mount the ranked queue");
     assert.ok(page.includes("readingTable"), "/immerse must read the measured table");
     assert.ok(!page.includes("/auth/login"), "/immerse must not send readers to sign in");

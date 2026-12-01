@@ -43,9 +43,9 @@ const ROOT = new URL("../..", import.meta.url).pathname;
 
 /** Pages whose whole subject is one person's private state. */
 const PERSONAL_STATE_PAGES = [
-  "app/conversation/history/page.tsx",
-  "app/dashboard/page.tsx",
-  "app/profile/page.tsx",
+  "app/(app)/conversation/history/page.tsx",
+  "app/(app)/dashboard/page.tsx",
+  "app/(app)/profile/page.tsx",
 ];
 
 function walk(dir: string, found: string[] = []): string[] {

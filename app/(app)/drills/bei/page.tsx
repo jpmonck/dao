@@ -3,7 +3,6 @@ import Link from "next/link";
 
 import { BeiDrill } from "@/components/drills/BeiDrill";
 import { generateBeiItems } from "@/lib/drills/bei";
-import { MainNav } from "@/components/layout/main-nav";
 import { displaySerif } from "@/lib/fonts/display";
 
 export const metadata: Metadata = {
@@ -32,8 +31,7 @@ export default async function BeiDrillPage({
   const authoredItems = items.length - corpusItems;
 
   return (
-    <main className={`min-h-screen bg-background text-foreground ${displaySerif.variable}`}>
-      <MainNav />
+    <main className={`min-h-surface bg-background text-foreground ${displaySerif.variable}`}>
       <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">

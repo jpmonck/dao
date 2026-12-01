@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { MainNav } from "@/components/layout/main-nav";
 import { WordSearch } from "@/components/vocabulary/WordSearch";
 import { BAND_LABELS, HSK_BANDS, type HskBand } from "@/content/schema";
 import { getUnits, getWords } from "@/lib/content/load";
@@ -49,8 +48,7 @@ export default async function VocabularyPage({
   const unitIndex = new Map(getUnits(band).map((unit) => [unit.id, unit.index]));
 
   return (
-    <main className={`min-h-screen bg-background text-foreground ${displaySerif.variable}`}>
-      <MainNav />
+    <main className={`min-h-surface bg-background text-foreground ${displaySerif.variable}`}>
       <div className="mx-auto w-full max-w-4xl px-4 py-8 sm:px-6 sm:py-12">
         <header className="max-w-2xl space-y-2">
           <p className="text-xs font-semibold uppercase tracking-wide text-primary">

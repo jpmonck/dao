@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-import { MainNav } from "@/components/layout/main-nav";
 import { BAND_LABELS, type HskBand } from "@/content/schema";
 import {
   measureMilestones,
@@ -323,7 +322,6 @@ export function TodayView({ unitsByBand, defaultBand }: TodayViewProps) {
   if (!ready) {
     return (
       <>
-        <MainNav />
         <div className="mx-auto w-full max-w-5xl px-4 py-12 sm:px-6">
           <div className="h-32 border-y border-border" />
           <p className="sr-only">Loading your session</p>
@@ -349,7 +347,6 @@ export function TodayView({ unitsByBand, defaultBand }: TodayViewProps) {
 
   return (
     <>
-      <MainNav />
       <div className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
         <header>
           <p className="text-micro uppercase text-text-muted">

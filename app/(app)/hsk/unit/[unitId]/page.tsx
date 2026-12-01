@@ -5,7 +5,6 @@ import { LessonSessionPlayer } from "@/components/audio/LessonSessionPlayer";
 import { FeedbackFlag } from "@/components/feedback/FeedbackFlag";
 import { DialogueReader } from "@/components/hsk/DialogueReader";
 import { UnitCompleteButton } from "@/components/hsk/UnitCompleteButton";
-import { MainNav } from "@/components/layout/main-nav";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { UnitReviewSeed } from "@/components/study/unit-review-seed";
 import { UnitWordList } from "@/components/study/unit-word-list";
@@ -127,8 +126,7 @@ export default async function HskUnitPage({
   const hero = heroCharacter(unit.title, unit.subtitle, ...words.map((word) => word.hanzi));
 
   return (
-    <main className={`min-h-screen bg-background text-text ${displaySerif.variable}`}>
-      <MainNav />
+    <main className={`min-h-surface bg-background text-text ${displaySerif.variable}`}>
       {/*
         Completion turns these words into review cards in this browser. The
         component renders nothing; it is here because this page is where both

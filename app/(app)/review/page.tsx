@@ -1,7 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-import { MainNav } from "@/components/layout/main-nav";
 import { LocalReviewSession } from "@/components/review/LocalReviewSession";
 import { ReviewSession } from "@/components/review/ReviewSession";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
@@ -194,8 +193,7 @@ export default async function ReviewPage() {
 
 function Shell({ children }: { children: ReactNode }) {
   return (
-    <main className={`min-h-screen bg-background text-foreground ${displaySerif.variable}`}>
-      <MainNav />
+    <main className={`min-h-surface bg-background text-foreground ${displaySerif.variable}`}>
       <div className="mx-auto w-full max-w-2xl px-4 py-8 sm:px-6 sm:py-12">
         <header className="mb-6 space-y-2">
           <nav aria-label="Breadcrumb">

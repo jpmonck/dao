@@ -4,7 +4,6 @@ import Link from "next/link";
 import { SandhiDrill } from "@/components/drills/SandhiDrill";
 import { sandhiItems, sandhiMissing, sandhiComplete } from "@/lib/drills/sandhi";
 import { SANDHI_ITEMS, SANDHI_POINT } from "@/lib/drills/sandhi-grade";
-import { MainNav } from "@/components/layout/main-nav";
 import { displaySerif } from "@/lib/fonts/display";
 
 export const metadata: Metadata = {
@@ -19,8 +18,7 @@ export default async function SandhiPage() {
   const complete = sandhiComplete();
 
   return (
-    <main className={`min-h-screen bg-background text-foreground ${displaySerif.variable}`}>
-      <MainNav />
+    <main className={`min-h-surface bg-background text-foreground ${displaySerif.variable}`}>
       <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">

@@ -3,7 +3,6 @@ import { createClient } from "@/lib/supabase/server";
 import { supabaseConfigured } from "@/lib/supabase/configured";
 import { LearningPathManager } from "@/lib/curriculum/path-manager";
 import { getCurriculumStage, type ProficiencyLevel } from "@/lib/curriculum/structure";
-import { MainNav } from "@/components/layout/main-nav";
 import { DashboardContent } from "@/components/dashboard/DashboardContent";
 import { TodayPanel } from "@/components/dashboard/TodayPanel";
 import { displaySerif } from "@/lib/fonts/display";
@@ -128,8 +127,7 @@ export default async function DashboardPage() {
   }
 
   return (
-    <div className={`min-h-screen bg-background ${displaySerif.variable}`}>
-      <MainNav />
+    <div className={`min-h-surface bg-background ${displaySerif.variable}`}>
       <div className="container mx-auto px-4 pt-6">
         <TodayPanel dueCount={dueCount} completedUnitIds={completedUnitIds} />
       </div>

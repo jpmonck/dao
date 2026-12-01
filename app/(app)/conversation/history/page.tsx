@@ -5,7 +5,6 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { MessageSquare, Clock } from 'lucide-react';
-import { MainNav } from "@/components/layout/main-nav";
 import { displaySerif } from "@/lib/fonts/display";
 
 export default async function ConversationHistoryPage() {
@@ -25,8 +24,7 @@ export default async function ConversationHistoryPage() {
     .order("created_at", { ascending: false });
 
   return (
-    <div className={`min-h-screen bg-background ${displaySerif.variable}`}>
-      <MainNav />
+    <div className={`min-h-surface bg-background ${displaySerif.variable}`}>
       <div className="container mx-auto max-w-4xl px-4 py-8">
         <h1 className="mb-6 font-display text-display text-text">
           Your Conversation History

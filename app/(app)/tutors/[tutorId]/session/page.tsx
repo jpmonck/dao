@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { MainNav } from "@/components/layout/main-nav";
 import { TutorSessionChat } from "@/components/tutors/TutorSessionChat";
 import type { HskBand } from "@/content/schema";
 import {
@@ -52,8 +51,7 @@ export default async function TutorSessionPage({
   const seed = Number.isFinite(seedRaw) ? Math.floor(seedRaw) : 1;
 
   return (
-    <main className="min-h-screen bg-background text-foreground">
-      <MainNav />
+    <main className="min-h-surface bg-background text-foreground">
       <TutorSessionChat
         tutor={tutor}
         unit={unit}

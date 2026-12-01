@@ -26,6 +26,13 @@
 :root {
   color-scheme: light;
 
+  /*
+   * The learner navigation bar: `h-16` (4rem) plus its 1px bottom border.
+   * `min-h-surface` (app/globals.css) subtracts this so a learner page fills
+   * exactly the space under the bar. Change both together with the bar.
+   */
+  --nav-height: calc(4rem + 1px);
+
   --background: #faf7f2;
   --surface: #ffffff;
   --surface-raised: #ffffff;
