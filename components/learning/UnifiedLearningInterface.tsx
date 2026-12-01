@@ -130,7 +130,6 @@ export function UnifiedLearningInterface() {
           />
         ) : (
           <div className="bg-surface rounded-panel border border-border p-12 shadow-panel text-center">
-            <div className="text-6xl mb-4">🎯</div>
             <h2 className="text-2xl font-bold mb-2 text-text">
               Select a Radical
             </h2>

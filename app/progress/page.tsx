@@ -87,7 +87,7 @@ export default async function ProgressPage() {
  <Calendar className="h-4 w-4 text-warning" />
  </CardHeader>
  <CardContent>
- <div className="text-3xl font-bold">{streak} 🔥</div>
+ <div className="text-3xl font-bold">{streak}</div>
  </CardContent>
  </Card>
  <Card className="border border-border shadow-panel">

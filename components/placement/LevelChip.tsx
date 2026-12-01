@@ -36,7 +36,7 @@ export function LevelChip() {
  <span className="inline-flex flex-wrap items-center gap-2">
  <Link
  href={`/hsk/unit/${placement.unitId}`}
- className={`${CHIP_BASE} bg-brand/10 text-brand hover:bg-brand/10`}
+ className={`${CHIP_BASE} bg-brand/10 text-brand hover:bg-brand/20`}
  title={`Placement: ${bandLabel(placement.band)} · ${Math.round(
  placement.accuracy * 100,
  )}% accuracy${placement.knownWords > 0 ? ` · about ${placement.knownWords} words` : ""}`}

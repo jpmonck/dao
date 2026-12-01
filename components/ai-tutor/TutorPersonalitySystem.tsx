@@ -2,7 +2,20 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Check, MessageSquare } from 'lucide-react';
+import {
+  ArrowRight,
+  BookText,
+  Briefcase,
+  Check,
+  Flame,
+  GraduationCap,
+  HeartHandshake,
+  Landmark,
+  Leaf,
+  MessageSquare,
+  ScrollText,
+  type LucideIcon,
+} from 'lucide-react';
 
 import { useLanguage } from '@/lib/i18n/language-context';
 import { cn } from '@/lib/utils';
@@ -14,7 +27,8 @@ export interface TutorPersonality {
   nameKey: string;
   description: string;
   descriptionKey: string;
-  avatar: string;
+  /** Styled by the render site; a component so no glyph string can slip in. */
+  icon: LucideIcon;
 }
 
 const PERSONALITIES: ReadonlyArray<TutorPersonality> = [
@@ -25,7 +39,7 @@ const PERSONALITIES: ReadonlyArray<TutorPersonality> = [
     description:
       'Traditional, rigorous correction with detailed explanations.',
     descriptionKey: 'tutor.strictProfessor.desc',
-    avatar: '👨‍🏫',
+    icon: GraduationCap,
   },
   {
     id: 'friendly-coach',
@@ -34,7 +48,7 @@ const PERSONALITIES: ReadonlyArray<TutorPersonality> = [
     description:
       'Encouraging feedback that celebrates small wins and builds confidence.',
     descriptionKey: 'tutor.friendlyCoach.desc',
-    avatar: '🤝',
+    icon: HeartHandshake,
   },
   {
     id: 'patient-mentor',
@@ -42,7 +56,7 @@ const PERSONALITIES: ReadonlyArray<TutorPersonality> = [
     nameKey: 'tutor.patientMentor.name',
     description: 'Slow, simple explanations repeated without frustration.',
     descriptionKey: 'tutor.patientMentor.desc',
-    avatar: '🧘',
+    icon: Leaf,
   },
   {
     id: 'energetic-buddy',
@@ -50,7 +64,7 @@ const PERSONALITIES: ReadonlyArray<TutorPersonality> = [
     nameKey: 'tutor.energeticBuddy.name',
     description: 'Fast, playful practice with modern slang and activities.',
     descriptionKey: 'tutor.energeticBuddy.desc',
-    avatar: '🔥',
+    icon: Flame,
   },
   {
     id: 'wise-elder',
@@ -58,7 +72,7 @@ const PERSONALITIES: ReadonlyArray<TutorPersonality> = [
     nameKey: 'tutor.wiseElder.name',
     description: 'Language through stories, proverbs and cultural tradition.',
     descriptionKey: 'tutor.wiseElder.desc',
-    avatar: '👴',
+    icon: ScrollText,
   },
   {
     id: 'business-professional',
@@ -66,7 +80,7 @@ const PERSONALITIES: ReadonlyArray<TutorPersonality> = [
     nameKey: 'tutor.businessProfessional.name',
     description: 'Formal register and vocabulary for professional settings.',
     descriptionKey: 'tutor.businessProfessional.desc',
-    avatar: '💼',
+    icon: Briefcase,
   },
   {
     id: 'cultural-guide',
@@ -75,7 +89,7 @@ const PERSONALITIES: ReadonlyArray<TutorPersonality> = [
     description:
       'Context-rich explanations that connect language to custom.',
     descriptionKey: 'tutor.culturalGuide.desc',
-    avatar: '🏮',
+    icon: Landmark,
   },
   {
     id: 'grammar-expert',
@@ -83,7 +97,7 @@ const PERSONALITIES: ReadonlyArray<TutorPersonality> = [
     nameKey: 'tutor.grammarExpert.name',
     description: 'Systematic breakdowns of sentence patterns and structure.',
     descriptionKey: 'tutor.grammarExpert.desc',
-    avatar: '📚',
+    icon: BookText,
   },
 ];
 
@@ -138,8 +152,8 @@ export function TutorPersonalitySystem() {
                     : 'border-border bg-surface text-text hover:bg-accent',
                 )}
               >
-                <span className="text-2xl" aria-hidden="true">
-                  {personality.avatar}
+                <span className="inline-flex h-6 w-6 items-center justify-center" aria-hidden="true">
+                  <personality.icon className="h-5 w-5 text-current" />
                 </span>
                 <span className="mt-1 block text-sm font-semibold">
                   {localise(personality.nameKey, personality.name)}
@@ -152,8 +166,8 @@ export function TutorPersonalitySystem() {
 
       <div className="rounded-panel border border-border bg-surface p-5">
         <div className="flex items-start gap-3">
-          <span className="text-4xl" aria-hidden="true">
-            {selected.avatar}
+          <span className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center" aria-hidden="true">
+            <selected.icon className="h-6 w-6 text-brand" />
           </span>
           <div className="min-w-0 flex-1">
             <h3 className="flex flex-wrap items-center gap-2 text-lg font-semibold text-text">

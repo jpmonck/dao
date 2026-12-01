@@ -108,7 +108,7 @@ export default async function ProfilePage() {
               </div>
               <div>
                 <p className="text-sm text-text-muted">Streak</p>
-                <p className="text-2xl font-bold">{gameProgress?.daily_streak || 0} 🔥</p>
+                <p className="text-2xl font-bold">{gameProgress?.daily_streak || 0}</p>
               </div>
             </CardContent>
           </Card>

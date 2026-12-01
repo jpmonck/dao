@@ -584,7 +584,7 @@ export function MainNav() {
                   </Link>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem 
-                    className="cursor-pointer text-danger focus:text-danger"
+                    className="cursor-pointer text-danger"
                     onClick={handleLogout}
                   >
                     <LogOut className="mr-2 h-4 w-4" />

@@ -6,6 +6,24 @@
 
 import { NextRequest, NextResponse } from 'next/server';
 import { MessageAnalyzer } from '@/lib/shoulder-angel/message-analyzer';
+import type { Platform } from '@/lib/shoulder-angel/core';
+
+/**
+ * `body` is untyped JSON, so the platform arrives as `any` and a cast would
+ * hide a typo. Narrow it at the boundary instead; anything else is `general`.
+ */
+function platformOf(value: unknown): Platform {
+  switch (value) {
+    case 'wechat':
+    case 'douyin':
+    case 'weibo':
+    case 'xiaohongshu':
+    case 'general':
+      return value;
+    default:
+      return 'general';
+  }
+}
 
 export async function POST(req: NextRequest) {
   try {
@@ -20,7 +38,7 @@ export async function POST(req: NextRequest) {
     }
 
     const analyzer = new MessageAnalyzer();
-    const analysis = await analyzer.analyzeIncoming(text, platform as any, context);
+    const analysis = await analyzer.analyzeIncoming(text, platformOf(platform), context);
 
     return NextResponse.json({
       success: true,

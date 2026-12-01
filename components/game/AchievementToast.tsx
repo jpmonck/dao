@@ -39,11 +39,13 @@ export function AchievementToast() {
             className="bg-gradient-to-r from-warning/40 to-warning rounded-panel shadow-panel p-4 min-w-[320px] max-w-md"
           >
             <div className="flex items-start gap-3">
-              <div className="text-4xl">{achievement.icon}</div>
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center" aria-hidden="true">
+                <achievement.icon className="h-6 w-6 text-on-warning" />
+              </div>
               <div className="flex-1">
                 <div className="flex items-center gap-2 mb-1">
-                  <Trophy className="w-5 h-5 text-on-warning" />
-                  <h3 className="font-bold text-on-warning text-lg">Achievement Unlocked!</h3>
+                  <Trophy className="w-5 h-5 text-on-warning" aria-hidden="true" />
+                  <h3 className="font-bold text-on-warning text-lg">Achievement unlocked</h3>
                 </div>
                 <p className="text-on-warning font-semibold mb-1">{achievement.name}</p>
                 <p className="text-on-warning/90 text-sm">{achievement.description}</p>

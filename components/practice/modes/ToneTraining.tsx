@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useRef } from 'react';
+import { Volume2 } from 'lucide-react';
 
 interface ToneTrainingProps {
   onAnswer: (isCorrect: boolean) => void;
@@ -80,13 +81,14 @@ export function ToneTraining({ onAnswer, radical }: ToneTrainingProps) {
         <button 
           onClick={playAudio}
           disabled={isPlaying}
-          className={`px-6 py-2 rounded-chip transition-colors ${
+          className={`inline-flex items-center gap-2 px-6 py-2 rounded-chip transition-colors ${
             isPlaying 
               ? 'bg-border cursor-not-allowed' 
               : 'bg-brand hover:bg-brand/90'
           } text-brand-contrast`}
         >
-          {isPlaying ? '🔊 Playing...' : '🔊 Play Audio'}
+          <Volume2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+          {isPlaying ? 'Playing...' : 'Play Audio'}
         </button>
       </div>
 

@@ -79,7 +79,7 @@ export function GameProgress({ progress, achievements = [], onLevelUp }: GamePro
             <span className="text-xs text-text-muted">Streak</span>
           </div>
           <div className="text-xl font-bold text-text">
-            {dailyStreak} 🔥
+            {dailyStreak}
           </div>
         </div>
       </div>

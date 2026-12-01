@@ -6,6 +6,24 @@
 
 import { NextRequest, NextResponse } from 'next/server';
 import { CompositionAssistant } from '@/lib/shoulder-angel/composition-assistant';
+import type { Platform } from '@/lib/shoulder-angel/core';
+
+/**
+ * `body` is untyped JSON, so the platform arrives as `any` and a cast would
+ * hide a typo. Narrow it at the boundary instead; anything else is `general`.
+ */
+function platformOf(value: unknown): Platform {
+  switch (value) {
+    case 'wechat':
+    case 'douyin':
+    case 'weibo':
+    case 'xiaohongshu':
+    case 'general':
+      return value;
+    default:
+      return 'general';
+  }
+}
 
 export async function POST(req: NextRequest) {
   try {
@@ -21,7 +39,7 @@ export async function POST(req: NextRequest) {
 
     const assistant = new CompositionAssistant();
     const suggestions = await assistant.getSuggestions(text, {
-      platform: platform as any,
+      platform: platformOf(platform),
       ...context,
     });
 

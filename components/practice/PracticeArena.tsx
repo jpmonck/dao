@@ -1,8 +1,16 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, type ComponentType } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
+import {
+  BookOpen,
+  Layers,
+  Music,
+  PenLine,
+  Puzzle,
+  type LucideIcon,
+} from 'lucide-react';
 import { FlashcardsPractice } from './modes/FlashcardsPractice';
 import { CharacterBuilder } from './modes/CharacterBuilder';
 import { ToneTraining } from './modes/ToneTraining';
@@ -10,12 +18,20 @@ import { WritingCanvas } from './modes/WritingCanvas';
 import { StoryCreator } from './modes/StoryCreator';
 import { RadicalPracticeManager } from '@/components/radicals/RadicalPracticeManager';
 
-const PRACTICE_MODES = [
-  { id: 'flashcards', name: '闪卡练习', icon: '📚', component: FlashcardsPractice },
-  { id: 'builder', name: '汉字构建', icon: '🧩', component: CharacterBuilder },
-  { id: 'tones', name: '声调训练', icon: '🎵', component: ToneTraining },
-  { id: 'writing', name: '书写练习', icon: '✍️', component: WritingCanvas },
-  { id: 'stories', name: '故事记忆', icon: '📖', component: StoryCreator },
+interface PracticeMode {
+  id: string;
+  name: string;
+  icon: LucideIcon;
+  /** The modes read the radical loosely; each one narrows what it uses. */
+  component: ComponentType<{ onAnswer: (correct: boolean) => void; radical?: any }>;
+}
+
+const PRACTICE_MODES: ReadonlyArray<PracticeMode> = [
+  { id: 'flashcards', name: '闪卡练习', icon: Layers, component: FlashcardsPractice },
+  { id: 'builder', name: '汉字构建', icon: Puzzle, component: CharacterBuilder },
+  { id: 'tones', name: '声调训练', icon: Music, component: ToneTraining },
+  { id: 'writing', name: '书写练习', icon: PenLine, component: WritingCanvas },
+  { id: 'stories', name: '故事记忆', icon: BookOpen, component: StoryCreator },
 ];
 
 interface SessionStats {
@@ -133,7 +149,7 @@ export function PracticeArena() {
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >
-            <span className="text-lg">{mode.icon}</span>
+            <mode.icon className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>{mode.name}</span>
           </motion.button>
         ))}
@@ -207,7 +223,6 @@ export function PracticeArena() {
           )
         ) : (
           <div className="flex flex-col items-center justify-center h-full text-text-muted space-y-4">
-            <div className="text-4xl">🎯</div>
             <div className="text-lg font-medium">Select a radical to start practicing</div>
             <div className="text-sm">Choose a radical from the sidebar above</div>
             {currentMode === 'writing' && (

@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { RotateCcw, Check, X } from 'lucide-react';
+import { RotateCcw, Check, X, TriangleAlert } from 'lucide-react';
 
 interface FlashcardsPracticeProps {
   onAnswer: (isCorrect: boolean) => void;
@@ -89,9 +89,8 @@ export function FlashcardsPractice({ onAnswer, radical }: FlashcardsPracticeProp
     return (
       <div className="flex items-center justify-center h-full text-text-muted">
         <div className="text-center">
-          <div className="text-2xl mb-2">⚠️</div>
+          <TriangleAlert className="mx-auto mb-2 h-6 w-6 text-warning" aria-hidden="true" />
           <div>Radical data not available</div>
-          <div className="text-sm mt-2">Radical object: {JSON.stringify(radical)}</div>
         </div>
       </div>
     );
@@ -168,7 +167,7 @@ export function FlashcardsPractice({ onAnswer, radical }: FlashcardsPracticeProp
  p-4 rounded-chip font-medium transition-colors relative z-10
  ${option === correctAnswer
  ? 'bg-success hover:bg-success/90 text-on-success'
- : 'bg-border hover:bg-border text-text'
+ : 'bg-border text-text'
  }`}
                 >
                   {option}
@@ -187,13 +186,13 @@ export function FlashcardsPractice({ onAnswer, radical }: FlashcardsPracticeProp
           >
             {isCorrect ? (
               <div className="text-2xl font-bold text-success">
-                ✓ Great job! That's correct!
- </div>
- ) : (
- <div className="text-2xl font-bold text-danger">
- ✗ Try again! The correct answer is "{correctAnswer}"
- </div>
- )}
+                Correct
+              </div>
+            ) : (
+              <div className="text-2xl font-bold text-danger">
+                Not quite. The answer is "{correctAnswer}".
+              </div>
+            )}
  </motion.div>
  )}
  {/* Simple Answer buttons (fallback) */}

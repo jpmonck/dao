@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { BookOpen, Sparkles, Award, TrendingUp, Play, CheckCircle } from 'lucide-react';
+import { BookOpen, Sparkles, Award, TrendingUp, Play, CheckCircle, Lock } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
 import { useLanguage } from '@/lib/i18n/language-context';
 import { TextWithPinyinUnderneath } from '@/components/i18n/TextWithPinyin';
@@ -116,7 +116,6 @@ export function RadicalDetailView({ radical, onStartPractice, userLevel }: Radic
   if (!radical) {
     return (
       <div className="bg-surface rounded-panel border border-border p-12 shadow-panel text-center">
-        <div className="text-6xl mb-4">🎯</div>
         <h2 className="text-2xl font-bold mb-2 text-text">
           {language === 'zh-pinyin' ? (
             <TextWithPinyinUnderneath>{t('learn.selectRadical')}</TextWithPinyinUnderneath>
@@ -346,8 +345,9 @@ export function RadicalDetailView({ radical, onStartPractice, userLevel }: Radic
 
         {!isUnlocked && (
           <div className="bg-warning/10 border border-warning/30 rounded-chip p-4">
-            <p className="text-sm text-warning">
-              🔒 Unlock at Level {radical.unlocked_at_level}
+            <p className="inline-flex items-center gap-1.5 text-sm text-warning">
+              <Lock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              Unlock at Level {radical.unlocked_at_level}
             </p>
           </div>
         )}

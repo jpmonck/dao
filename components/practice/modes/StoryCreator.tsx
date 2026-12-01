@@ -127,7 +127,7 @@ export function StoryCreator({ onAnswer, radical }: StoryCreatorProps) {
           animate={{ scale: 1 }}
           className="px-8 py-3 bg-success text-on-success rounded-chip font-semibold text-center"
         >
-          ✓ Story Saved!
+          ✓ Story saved
         </motion.div>
       ) : (
         <motion.button

@@ -4,6 +4,8 @@
  * Automatically checks and unlocks achievements based on user actions
  */
 
+import { Flame, Gem, Sparkles, Star, Target, TrendingUp, Zap } from 'lucide-react';
+
 import { createClient } from '@/lib/supabase/client';
 import { Achievement } from '@/components/game/AchievementSystem';
 import { triggerAchievementUnlock } from '@/components/game/AchievementToast';
@@ -138,7 +140,7 @@ export class AchievementChecker {
         description: 'Practice for 7 consecutive days',
         category: 'consistency',
         tier: 'bronze',
-        icon: '🔥',
+        icon: Flame,
         xpReward: 100,
       },
       'streak-30': {
@@ -147,7 +149,7 @@ export class AchievementChecker {
         description: 'Practice for 30 consecutive days',
         category: 'consistency',
         tier: 'gold',
-        icon: '🔥',
+        icon: Flame,
         xpReward: 500,
       },
       'perfect-session': {
@@ -156,7 +158,7 @@ export class AchievementChecker {
         description: 'Get 100% accuracy in a practice session',
         category: 'mastery',
         tier: 'silver',
-        icon: '🎯',
+        icon: Target,
         xpReward: 300,
       },
       'speed-demon': {
@@ -165,7 +167,7 @@ export class AchievementChecker {
         description: 'Complete 50 items in under 5 minutes',
         category: 'mastery',
         tier: 'gold',
-        icon: '⚡',
+        icon: Zap,
         xpReward: 500,
       },
       'radical-expert': {
@@ -174,7 +176,7 @@ export class AchievementChecker {
         description: 'Master 50 radicals',
         category: 'mastery',
         tier: 'gold',
-        icon: '⭐',
+        icon: Star,
         xpReward: 1000,
       },
       'level-10': {
@@ -183,7 +185,7 @@ export class AchievementChecker {
         description: 'Reach level 10',
         category: 'milestone',
         tier: 'silver',
-        icon: '📈',
+        icon: TrendingUp,
         xpReward: 500,
       },
       'all-radicals': {
@@ -192,7 +194,7 @@ export class AchievementChecker {
         description: 'Master all 50 essential radicals',
         category: 'milestone',
         tier: 'platinum',
-        icon: '🌟',
+        icon: Sparkles,
         xpReward: 3000,
       },
       'xp-10000': {
@@ -201,7 +203,7 @@ export class AchievementChecker {
         description: 'Earn 10,000 total XP',
         category: 'milestone',
         tier: 'gold',
-        icon: '💎',
+        icon: Gem,
         xpReward: 2000,
       },
     };

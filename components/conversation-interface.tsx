@@ -259,7 +259,7 @@ export function ConversationInterface({ userId, userLevel }: ConversationInterfa
 
       if (error) throw error;
 
-      alert("Conversation saved successfully!");
+      alert("Conversation saved.");
     } catch (error) {
       console.error("[v0] Error saving conversation:", error);
     }

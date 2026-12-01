@@ -1,7 +1,26 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Award, Trophy, Zap } from 'lucide-react';
+import {
+  Award,
+  BookMarked,
+  BookOpen,
+  Calendar,
+  CalendarDays,
+  Flame,
+  FolderOpen,
+  Medal,
+  Pencil,
+  Puzzle,
+  Repeat2,
+  Sparkles,
+  Star,
+  Target,
+  TrendingUp,
+  Trophy,
+  Zap,
+  type LucideIcon,
+} from 'lucide-react';
 
 import { measureMilestones, readEvidence, standingOf } from '@/lib/atlas/evidence';
 import { readPracticeLog } from '@/lib/drills/local-log';
@@ -26,7 +45,12 @@ export interface Achievement {
   description: string;
   category: AchievementCategory;
   tier: AchievementTier;
-  icon: string;
+  /**
+   * A lucide component, not a glyph. The list is client-only and nothing
+   * persists it (the account stores `achievement_id`), but a string here is
+   * how the emoji scaffold crept back in.
+   */
+  icon: LucideIcon;
   xpReward: number;
   /** Translation keys. The English `name` / `description` stay as a fallback. */
   nameKey?: string;
@@ -123,7 +147,7 @@ export const ACHIEVEMENT_DEFINITIONS: ReadonlyArray<AchievementDefinition> = [
     descriptionKey: 'achievements.firstUnit.desc',
     category: 'milestone',
     tier: 'bronze',
-    icon: '📚',
+    icon: BookOpen,
     xpReward: 100,
     metric: 'units',
     required: 1,
@@ -136,7 +160,7 @@ export const ACHIEVEMENT_DEFINITIONS: ReadonlyArray<AchievementDefinition> = [
     descriptionKey: 'achievements.fiveUnits.desc',
     category: 'milestone',
     tier: 'silver',
-    icon: '📖',
+    icon: BookMarked,
     xpReward: 300,
     metric: 'units',
     required: 5,
@@ -149,7 +173,7 @@ export const ACHIEVEMENT_DEFINITIONS: ReadonlyArray<AchievementDefinition> = [
     descriptionKey: 'achievements.firstAnswer.desc',
     category: 'consistency',
     tier: 'bronze',
-    icon: '✏️',
+    icon: Pencil,
     xpReward: 50,
     metric: 'drills',
     required: 1,
@@ -162,7 +186,7 @@ export const ACHIEVEMENT_DEFINITIONS: ReadonlyArray<AchievementDefinition> = [
     descriptionKey: 'achievements.fiftyAnswers.desc',
     category: 'consistency',
     tier: 'silver',
-    icon: '🎯',
+    icon: Target,
     xpReward: 200,
     metric: 'drills',
     required: 50,
@@ -175,7 +199,7 @@ export const ACHIEVEMENT_DEFINITIONS: ReadonlyArray<AchievementDefinition> = [
     descriptionKey: 'achievements.fiveHundredAnswers.desc',
     category: 'consistency',
     tier: 'gold',
-    icon: '🏅',
+    icon: Medal,
     xpReward: 800,
     metric: 'drills',
     required: 500,
@@ -188,7 +212,7 @@ export const ACHIEVEMENT_DEFINITIONS: ReadonlyArray<AchievementDefinition> = [
     descriptionKey: 'achievements.threeDays.desc',
     category: 'consistency',
     tier: 'bronze',
-    icon: '📅',
+    icon: Calendar,
     xpReward: 100,
     metric: 'activeDays',
     required: 3,
@@ -201,7 +225,7 @@ export const ACHIEVEMENT_DEFINITIONS: ReadonlyArray<AchievementDefinition> = [
     descriptionKey: 'achievements.weeklyHabit.desc',
     category: 'consistency',
     tier: 'silver',
-    icon: '🗓️',
+    icon: CalendarDays,
     xpReward: 250,
     metric: 'activeDays',
     required: 7,
@@ -214,7 +238,7 @@ export const ACHIEVEMENT_DEFINITIONS: ReadonlyArray<AchievementDefinition> = [
     descriptionKey: 'achievements.streakSeven.desc',
     category: 'consistency',
     tier: 'gold',
-    icon: '🔥',
+    icon: Flame,
     xpReward: 400,
     metric: 'longestDayStreak',
     required: 7,
@@ -227,7 +251,7 @@ export const ACHIEVEMENT_DEFINITIONS: ReadonlyArray<AchievementDefinition> = [
     descriptionKey: 'achievements.cleanRun.desc',
     category: 'mastery',
     tier: 'silver',
-    icon: '⚡',
+    icon: Zap,
     xpReward: 250,
     metric: 'longestRun',
     required: 10,
@@ -240,7 +264,7 @@ export const ACHIEVEMENT_DEFINITIONS: ReadonlyArray<AchievementDefinition> = [
     descriptionKey: 'achievements.steadyHand.desc',
     category: 'mastery',
     tier: 'platinum',
-    icon: '🎖️',
+    icon: Award,
     xpReward: 1000,
     metric: 'accuracy',
     required: 90,
@@ -254,7 +278,7 @@ export const ACHIEVEMENT_DEFINITIONS: ReadonlyArray<AchievementDefinition> = [
     descriptionKey: 'achievements.firstReview.desc',
     category: 'exploration',
     tier: 'bronze',
-    icon: '🔁',
+    icon: Repeat2,
     xpReward: 75,
     metric: 'reviews',
     required: 1,
@@ -267,7 +291,7 @@ export const ACHIEVEMENT_DEFINITIONS: ReadonlyArray<AchievementDefinition> = [
     descriptionKey: 'achievements.hundredCards.desc',
     category: 'exploration',
     tier: 'silver',
-    icon: '🗂️',
+    icon: FolderOpen,
     xpReward: 300,
     metric: 'cards',
     required: 100,
@@ -280,7 +304,7 @@ export const ACHIEVEMENT_DEFINITIONS: ReadonlyArray<AchievementDefinition> = [
     descriptionKey: 'achievements.firstRadical.desc',
     category: 'exploration',
     tier: 'bronze',
-    icon: '🧩',
+    icon: Puzzle,
     xpReward: 75,
     metric: 'radicalsPracticed',
     required: 1,
@@ -293,7 +317,7 @@ export const ACHIEVEMENT_DEFINITIONS: ReadonlyArray<AchievementDefinition> = [
     descriptionKey: 'achievements.radicalExpert.desc',
     category: 'mastery',
     tier: 'gold',
-    icon: '⭐',
+    icon: Star,
     xpReward: 600,
     metric: 'radicalsMastered',
     required: 10,
@@ -306,7 +330,7 @@ export const ACHIEVEMENT_DEFINITIONS: ReadonlyArray<AchievementDefinition> = [
     descriptionKey: 'achievements.levelTen.desc',
     category: 'milestone',
     tier: 'silver',
-    icon: '📈',
+    icon: TrendingUp,
     xpReward: 500,
     metric: 'level',
     required: 10,
@@ -319,7 +343,7 @@ export const ACHIEVEMENT_DEFINITIONS: ReadonlyArray<AchievementDefinition> = [
     descriptionKey: 'achievements.atlasFive.desc',
     category: 'milestone',
     tier: 'gold',
-    icon: '🌟',
+    icon: Sparkles,
     xpReward: 750,
     metric: 'atlasCleared',
     required: 5,
@@ -722,8 +746,8 @@ function AchievementCard({ achievement }: { achievement: Achievement }) {
       )}
     >
       <div className="flex items-start gap-3">
-        <span className="text-3xl" aria-hidden="true">
-          {achievement.icon}
+        <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center" aria-hidden="true">
+          <achievement.icon className="h-5 w-5 text-text-muted" />
         </span>
         <div className="min-w-0 flex-1">
           <h3 className="text-base font-semibold text-text">{achievement.name}</h3>
