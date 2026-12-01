@@ -266,7 +266,7 @@ export default async function HskUnitPage({
               </span>
               Unit {bandPosition} of {bandUnits.length}
             </p>
-            <h1 className="mt-3 max-w-[18ch] font-display text-display text-text">
+            <h1 className="mt-3 max-w-[18ch] font-display text-display text-text" lang="zh-CN">
               {chineseTitle}
             </h1>
             <p className="mt-3 flex flex-wrap items-baseline gap-x-3 text-small text-text-muted">

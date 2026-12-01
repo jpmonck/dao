@@ -166,7 +166,7 @@ export function RadicalDetailView({ radical, onStartPractice, userLevel }: Radic
                 "Mastery" was the lie this fixes.
               */}
               <div className="text-sm opacity-75">
-                {isMastered(progress) ? '已掌握' : 'Accuracy'}
+                {isMastered(progress) ? "Mastered" : "Accuracy"}
               </div>
               {!isMastered(progress) && (
                 <div className="mt-1 text-xs opacity-75 tabular-nums">

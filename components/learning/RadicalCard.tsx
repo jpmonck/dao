@@ -97,7 +97,7 @@ export function RadicalCard({ radical, onSelect, userLevel = 1 }: RadicalCardPro
 
       {/* Radical Character */}
       <div className="text-center mb-3 mt-6">
-        <div className="text-5xl font-serif text-text mb-2">
+        <div className="text-5xl font-serif text-text mb-2" lang="zh-CN">
           {radical.character}
         </div>
         <div className="text-sm text-text-muted font-medium">

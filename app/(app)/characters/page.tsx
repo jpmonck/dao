@@ -215,7 +215,7 @@ export default async function CharactersPage({
                       {row.gloss.split(";")[0] || "—"}
                     </span>
                     <span className="mt-1.5 text-[10px] tabular-nums text-muted-foreground">
-                      {row.strokes ? `${row.strokes}画` : ""}
+                      {row.strokes ? `${row.strokes} strokes` : ""}
                       {row.band ? ` · HSK ${row.band === 7 ? "7-9" : row.band}` : ""}
                     </span>
                   </Link>

@@ -450,7 +450,7 @@ export function MainNav() {
               <div className="text-lg font-bold text-text">
                 Dao
               </div>
-              <div className="text-xs text-text-muted">华语指导</div>
+              <div lang="zh-CN" className="text-xs text-text-muted">华语指导</div>
             </div>
           </div>
         </Link>

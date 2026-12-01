@@ -107,7 +107,7 @@ export function AccountCard() {
             An account carries your progress between devices. It never unlocks
             material, and studying signed out is the same course.
           </p>
-          <Button asChild variant="outline" size="sm">
+          <Button asChild variant="outline" size="sm" className="h-auto max-w-full whitespace-normal py-2 text-center">
             <Link href="/auth/login">Sign in to carry progress across devices</Link>
           </Button>
         </>

@@ -60,7 +60,7 @@ export default async function GrammarPointPage({ params }: PageProps) {
               </Link>
             </li>
             <li aria-hidden="true">/</li>
-            <li aria-current="page" className="font-medium text-foreground">
+            <li lang="zh-CN" aria-current="page" className="font-medium text-foreground">
               {grammarTitle(point.title)}
             </li>
           </ol>
@@ -75,7 +75,7 @@ export default async function GrammarPointPage({ params }: PageProps) {
               {point.categoryEnglish}
             </span>
             {point.subcategory ? (
-              <span className="rounded-full border border-border px-2 py-0.5 text-muted-foreground">
+              <span lang="zh-CN" className="rounded-full border border-border px-2 py-0.5 text-muted-foreground">
                 {point.subcategory}
               </span>
             ) : null}
@@ -158,7 +158,7 @@ export default async function GrammarPointPage({ params }: PageProps) {
                     href={`/hsk/unit/${unit.id}`}
                     className="text-sm font-medium text-primary underline underline-offset-4"
                   >
-                    Unit {unit.index}: {unit.title}
+                    Unit {unit.index}: <span lang="zh-CN">{unit.title}</span>
                   </Link>
                 </li>
               ))}
@@ -196,7 +196,7 @@ export default async function GrammarPointPage({ params }: PageProps) {
               href={`/grammar/${previous.id}`}
               className="max-w-[45%] text-sm font-medium text-primary underline underline-offset-4"
             >
-              ← {grammarTitle(previous.title)}
+              ← <span lang="zh-CN">{grammarTitle(previous.title)}</span>
             </Link>
           ) : (
             <span />
@@ -206,7 +206,7 @@ export default async function GrammarPointPage({ params }: PageProps) {
               href={`/grammar/${next.id}`}
               className="max-w-[45%] text-right text-sm font-medium text-primary underline underline-offset-4"
             >
-              {grammarTitle(next.title)} →
+              <span lang="zh-CN">{grammarTitle(next.title)}</span> →
             </Link>
           ) : (
             <span />

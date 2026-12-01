@@ -107,7 +107,9 @@ export default function LandingPage() {
             <Link href="/auth/login">
               <Button variant="ghost">Login</Button>
             </Link>
-            <Link href="/placement">
+            {/* At 320px the theme toggle and login already fill the bar, and the
+                hero below repeats this call to action in full width. */}
+            <Link href="/placement" className="hidden sm:block">
               <Button>Check my level</Button>
             </Link>
           </div>
@@ -293,7 +295,7 @@ export default function LandingPage() {
       <footer className="border-t bg-surface">
         <div className="container mx-auto flex flex-wrap items-center justify-between gap-4 px-4 py-8 text-sm text-text-muted">
           <div>
-            <p>© 2026 Dao · 华语指导</p>
+            <p>© 2026 Dao · <span lang="zh-CN">华语指导</span></p>
             <p className="mt-1 text-text-muted">
               Free forever. No subscription, no paid tier. A gift, not a funnel.
             </p>

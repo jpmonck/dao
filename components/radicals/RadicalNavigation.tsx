@@ -76,7 +76,7 @@ export function RadicalNavigation() {
     <div className="bg-surface rounded-panel border border-border shadow-panel p-4 h-full flex flex-col">
       {/* Header */}
       <div className="flex items-center justify-between mb-6">
-        <h2 className="text-xl font-bold text-text">部首导航</h2>
+        <h2 className="text-xl font-bold text-text">Radicals</h2>
         <div className="flex space-x-2">
           <button
             onClick={() => setView(view === 'grid' ? 'list' : 'grid')}
@@ -94,7 +94,7 @@ export function RadicalNavigation() {
           <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-text-muted w-4 h-4" />
           <input
             type="text"
-            placeholder="搜索部首..."
+            placeholder="Search radicals…"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="w-full pl-10 pr-4 py-2 border border-border rounded-chip focus:ring-2 focus:ring-focus-ring focus:border-transparent bg-surface text-text"
@@ -107,10 +107,10 @@ export function RadicalNavigation() {
           aria-label="Filter radicals"
           className="w-full px-3 py-2 border border-border rounded-chip focus:ring-2 focus:ring-focus-ring focus:border-transparent bg-surface text-text"
         >
-          <option value="all">全部部首</option>
-          <option value="learned">已掌握</option>
-          <option value="learning">学习中</option>
-          <option value="locked">未解锁</option>
+          <option value="all">All radicals</option>
+          <option value="learned">Mastered</option>
+          <option value="learning">Learning</option>
+          <option value="locked">Locked</option>
         </select>
       </div>
 
@@ -167,13 +167,13 @@ export function RadicalNavigation() {
       {/* Stats Footer */}
       <div className="mt-4 pt-4 border-t border-border text-sm text-text-muted">
         <div className="flex justify-between">
-          <span>总计: {radicals.length}</span>
+          <span>Total: {radicals.length}</span>
           {/*
             Only an earned verdict counts. Before this, the number was
             "radicals whose accuracy is over 90%", which one correct answer
             satisfied; now it is `isMastered`, which needs spaced success.
           */}
-          <span>已掌握: {Object.values(userProgress).filter(p => p.mastered).length}</span>
+          <span>Mastered: {Object.values(userProgress).filter(p => p.mastered).length}</span>
         </div>
       </div>
     </div>

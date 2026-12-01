@@ -175,7 +175,7 @@ export function PracticeArena() {
           <div className="text-2xl font-bold text-success">
             {sessionStats.correct}
           </div>
-          <div className="text-sm text-success">正确</div>
+          <div className="text-sm text-success">{t("practice.correct")}</div>
         </m.div>
 
         <m.div
@@ -186,7 +186,7 @@ export function PracticeArena() {
           <div className="text-2xl font-bold text-brand">
             {sessionStats.total}
           </div>
-          <div className="text-sm text-brand">总数</div>
+          <div className="text-sm text-brand">{t("practice.total")}</div>
         </m.div>
 
         <m.div
@@ -197,7 +197,7 @@ export function PracticeArena() {
           <div className="text-2xl font-bold text-warning">
             {sessionStats.streak}
           </div>
-          <div className="text-sm text-warning">连胜</div>
+          <div className="text-sm text-warning">{t("practice.streak")}</div>
         </m.div>
 
         <m.div
@@ -208,7 +208,7 @@ export function PracticeArena() {
           <div className="text-2xl font-bold text-brand">
             {accuracy}%
           </div>
-          <div className="text-sm text-brand">准确率</div>
+          <div className="text-sm text-brand">{t("practice.accuracy")}</div>
         </m.div>
       </div>
 
