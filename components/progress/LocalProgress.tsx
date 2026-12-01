@@ -83,7 +83,7 @@ export function LocalProgress() {
 
   if (log === null) {
     return (
-      <main className={`min-h-surface bg-background text-foreground ${displaySerif.variable}`}>
+      <div className={`min-h-surface bg-background text-foreground ${displaySerif.variable}`}>
         <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
           <header className="max-w-2xl space-y-2">
             <h1 className="font-display text-display">Your progress</h1>
@@ -92,7 +92,7 @@ export function LocalProgress() {
             </p>
           </header>
         </div>
-      </main>
+      </div>
     );
   }
 
@@ -111,7 +111,7 @@ export function LocalProgress() {
   const recent = [...log].reverse().slice(0, 8);
 
   return (
-    <main className={`min-h-surface bg-background text-foreground ${displaySerif.variable}`}>
+    <div className={`min-h-surface bg-background text-foreground ${displaySerif.variable}`}>
       <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
         <header className="max-w-2xl space-y-2">
           <h1 className="font-display text-display">Your progress</h1>
@@ -348,6 +348,6 @@ export function LocalProgress() {
           </>
         )}
       </div>
-    </main>
+    </div>
   );
 }

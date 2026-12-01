@@ -1038,3 +1038,79 @@ test("keeps the navigation exception list honest", () => {
     }
   }
 });
+
+/**
+ * One main landmark, and one way to skip to it.
+ *
+ * The nav fix above stopped at the bar. The content landmark had the same
+ * shape of bug one layer down: fifty-two pages wrapped themselves in `<main>`
+ * and seven did not, so keyboard and screen-reader navigation depended on
+ * which page you happened to be on. `/settings` was one of the seven, and the
+ * audit found it the way a learner would — "main landmark" jumped nowhere.
+ *
+ * So the landmark moved into the group layout beside the bar, and the bar got
+ * a skip link. These tests keep both facts true: no page may re-declare
+ * `<main>`, and the layout's landmark must stay addressable by the skip link.
+ */
+function mainRenderers(root: string, files: string[]): string[] {
+  return files
+    .filter((file) => withoutComments(readFileSync(join(root, file), "utf8")).includes("<main"))
+    .sort();
+}
+
+test("only the group layout declares the main landmark", () => {
+  const root = new URL("../../", import.meta.url).pathname;
+  const files = [...filesUnder(root, "components"), ...filesUnder(root, APP_GROUP)];
+  assert.ok(files.length > 40, `the scan found only ${files.length} files; it is not walking the tree`);
+
+  const offenders = mainRenderers(root, files).filter((file) => file !== `${APP_GROUP}layout.tsx`);
+  assert.deepEqual(
+    offenders,
+    [],
+    "These files render a <main> of their own, but the landmark belongs to app/(app)/layout.tsx alone; a second one nests landmarks and makes 'skip to content' ambiguous:\n" +
+      offenders.join("\n"),
+  );
+});
+
+test("the group layout is what declares the landmark", () => {
+  const root = new URL("../../", import.meta.url).pathname;
+  const layout = readFileSync(join(root, APP_GROUP, "layout.tsx"), "utf8");
+  assert.ok(layout.includes("<main"), "app/(app)/layout.tsx no longer renders <main>");
+  assert.ok(
+    layout.includes('id="main-content"'),
+    "the landmark needs id=\"main-content\" so the skip link can address it",
+  );
+  assert.ok(
+    layout.includes('href="#main-content"'),
+    "the skip link is the only way past seventeen nav destinations without tabbing through them",
+  );
+});
+
+test("the main-landmark scan fails on a planted second landmark, so it can do its job", async () => {
+  const { mkdtempSync, mkdirSync, writeFileSync, rmSync } = await import("node:fs");
+  const { tmpdir } = await import("node:os");
+  const dir = mkdtempSync(join(tmpdir(), "dao-main-scan-"));
+  try {
+    mkdirSync(join(dir, "app/(app)/planted"), { recursive: true });
+    mkdirSync(join(dir, "app/(app)/clean"), { recursive: true });
+    writeFileSync(
+      join(dir, "app/(app)/layout.tsx"),
+      'export default function L({ children }) { return <main id="main-content">{children}</main>; }',
+    );
+    writeFileSync(
+      join(dir, "app/(app)/planted/page.tsx"),
+      "export default function P() { return <main><h1>Planted</h1></main>; }",
+    );
+    writeFileSync(
+      join(dir, "app/(app)/clean/page.tsx"),
+      "// <main> used to be here\nexport default function C() { return <div><h1>Clean</h1></div>; }",
+    );
+    const files = filesUnder(dir, "app/(app)");
+    assert.deepEqual(mainRenderers(dir, files), [
+      "app/(app)/layout.tsx",
+      "app/(app)/planted/page.tsx",
+    ]);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});

@@ -16,7 +16,7 @@ export default function WritePage() {
 
   return (
     <div className={`min-h-surface bg-background ${displaySerif.variable}`}>
-      <main className="container mx-auto max-w-3xl px-4 py-8">
+      <div className="container mx-auto max-w-3xl px-4 py-8">
         <header className="mb-6">
           <h1 className="font-display text-display">Writing</h1>
           <p className="mt-2 text-sm text-muted-foreground">
@@ -26,7 +26,7 @@ export default function WritePage() {
           </p>
         </header>
         <WritingSession items={items} />
-      </main>
+      </div>
     </div>
   );
 }

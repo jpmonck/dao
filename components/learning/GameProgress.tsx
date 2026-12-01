@@ -35,7 +35,7 @@ export function GameProgress({ progress, achievements = [], onLevelUp }: GamePro
         className="bg-brand rounded-panel p-6 text-brand-contrast text-center shadow-panel"
       >
         <div className="text-4xl font-bold mb-1">Level {currentLevel}</div>
-        <div className="text-sm opacity-90">Radical Master</div>
+        <div className="text-sm">Radical Master</div>
       </motion.div>
 
       {/* XP Progress */}

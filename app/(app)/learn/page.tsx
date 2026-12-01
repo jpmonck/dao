@@ -7,7 +7,7 @@ import { displaySerif } from "@/lib/fonts/display";
 
 export default function LearnPage() {
   return (
-    <div className={`min-h-surface bg-brand/20 ${displaySerif.variable}`}>
+    <div className={`min-h-surface bg-background ${displaySerif.variable}`}>
       {/* Achievement Notifications */}
       <AchievementToast />
 

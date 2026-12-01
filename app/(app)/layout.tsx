@@ -1,7 +1,7 @@
 import { MainNav } from "@/components/layout/main-nav";
 
 /**
- * The learner surface, and its one navigation bar.
+ * The learner surface: one navigation bar, one main landmark.
  *
  * A route group (`(app)`) does not appear in the URL, so this move changed no
  * address. What it changed is who owns the bar: it used to be rendered by each
@@ -9,6 +9,14 @@ import { MainNav } from "@/components/layout/main-nav";
  * that, and a learner arriving at the curriculum had no way back out. Rendering
  * it here makes the nav a property of the surface rather than a thing each page
  * has to remember, so a page added to this group cannot forget it.
+ *
+ * The main landmark moved here for the same reason. Fifty-two pages carried
+ * `<main>` and seven did not, so the same document structure depended on which
+ * page you were on; a screen reader's "main landmark" jump landed nowhere on
+ * settings. Pages now return plain blocks and the group owns the landmark.
+ *
+ * The skip link is the keyboard counterpart: the bar has a dozen destinations,
+ * and without it every page visit starts with a dozen tabs before the content.
  *
  * Not in this group, deliberately:
  *
@@ -18,13 +26,21 @@ import { MainNav } from "@/components/layout/main-nav";
  * - `app/api/**` is not pages.
  *
  * `lib/build/discoverability.test.ts` holds the line: a learner page outside
- * this group fails the build.
+ * this group fails the build, and so does a second `<main>`.
  */
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
+      <a
+        href="#main-content"
+        className="sr-only rounded-chip bg-surface px-4 py-2 text-text shadow-panel focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50"
+      >
+        Skip to content
+      </a>
       <MainNav />
-      {children}
+      <main id="main-content" tabIndex={-1} className="outline-none">
+        {children}
+      </main>
     </>
   );
 }

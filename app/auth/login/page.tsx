@@ -13,7 +13,6 @@ import {
   CardContent,
   CardDescription,
   CardHeader,
-  CardTitle,
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -69,7 +68,7 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background p-4">
+    <main className="flex min-h-screen items-center justify-center bg-background p-4">
       <div className="w-full max-w-md">
         <div className="mb-8 text-center">
           <div className="mb-2 text-4xl font-bold text-seal">道</div>
@@ -77,7 +76,7 @@ export default function LoginPage() {
         </div>
         <Card>
           <CardHeader>
-            <CardTitle className="text-2xl">Login</CardTitle>
+            <h1 className="text-2xl font-semibold leading-none">Login</h1>
             <CardDescription>
               Enter your credentials to continue learning
             </CardDescription>
@@ -150,6 +149,6 @@ export default function LoginPage() {
           . The drills and daily plan keep their evidence in this browser.
         </p>
       </div>
-    </div>
+    </main>
   );
 }

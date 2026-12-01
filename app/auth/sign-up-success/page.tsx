@@ -9,7 +9,6 @@ import {
   CardContent,
   CardDescription,
   CardHeader,
-  CardTitle,
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -86,14 +85,14 @@ export default function SignUpSuccessPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background p-4">
+    <main className="flex min-h-screen items-center justify-center bg-background p-4">
       <div className="w-full max-w-md">
         <div className="mb-8 text-center">
           <div className="mb-2 text-4xl font-bold text-seal">道</div>
         </div>
         <Card>
           <CardHeader>
-            <CardTitle className="text-2xl">Confirm your email</CardTitle>
+            <h1 className="text-2xl font-semibold leading-none">Confirm your email</h1>
             <CardDescription>
               One more step before your account can carry progress between
               devices
@@ -167,6 +166,6 @@ export default function SignUpSuccessPage() {
           </CardContent>
         </Card>
       </div>
-    </div>
+    </main>
   );
 }

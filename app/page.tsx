@@ -114,6 +114,7 @@ export default function LandingPage() {
         </div>
       </nav>
 
+      <main>
       {/* The one permitted gradient gesture in the product: a jade wash behind
           the hero only. Painted from --hero-wash so low-sensory can turn it off. */}
       <div className="hero-wash">
@@ -150,7 +151,8 @@ export default function LandingPage() {
         </section>
       </div>
 
-      <section className="container mx-auto px-4 pb-8">
+      <section className="container mx-auto px-4 pb-8" aria-labelledby="try-heading">
+        <h2 id="try-heading" className="sr-only">Try it right now</h2>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {TRY.map((item) => (
             <Card key={item.href} className="border-border">
@@ -280,12 +282,13 @@ export default function LandingPage() {
               </Button>
             </Link>
           </div>
-          <p className="mt-4 text-sm text-brand-contrast/70">
+          <p className="mt-4 text-sm text-brand-contrast">
             An account is optional and does one thing: it carries your progress
             to another device.
           </p>
         </div>
       </section>
+      </main>
 
       <footer className="border-t bg-surface">
         <div className="container mx-auto flex flex-wrap items-center justify-between gap-4 px-4 py-8 text-sm text-text-muted">

@@ -14,7 +14,6 @@ import {
   CardContent,
   CardDescription,
   CardHeader,
-  CardTitle,
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -114,7 +113,7 @@ export default function SignUpPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background p-4">
+    <main className="flex min-h-screen items-center justify-center bg-background p-4">
       <div className="w-full max-w-md">
         <div className="mb-8 text-center">
           <div className="mb-2 text-4xl font-bold text-seal">道</div>
@@ -122,7 +121,7 @@ export default function SignUpPage() {
         </div>
         <Card>
           <CardHeader>
-            <CardTitle className="text-2xl">Create Account</CardTitle>
+            <h1 className="text-2xl font-semibold leading-none">Create Account</h1>
             <CardDescription>Carry your progress between devices</CardDescription>
           </CardHeader>
           <CardContent>
@@ -221,6 +220,6 @@ export default function SignUpPage() {
           </CardContent>
         </Card>
       </div>
-    </div>
+    </main>
   );
 }

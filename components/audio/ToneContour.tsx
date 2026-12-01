@@ -1,3 +1,4 @@
+import { toneTemplate } from "@/lib/audio/types";
 import { cn } from "@/lib/utils";
 
 export type ToneContourTone = 0 | 1 | 2 | 3 | 4;
@@ -67,7 +68,12 @@ export function ToneContour({
  const padBottom = 14;
  const innerWidth = Math.max(1, chartWidth - padX * 2);
  const innerHeight = Math.max(1, chartHeight - padTop - padBottom);
- const source = Array.isArray(points) ? points : [];
+ // A measured contour when one exists; otherwise the idealised template for
+ // the tone. The tone-pair drill knows the tone but not the pitch track, and
+ // used to draw two empty boxes labelled "No tone data" in every answer —
+ // exactly where the learner is trying to see what they misheard.
+ const explicit = Array.isArray(points) ? points : [];
+ const source = explicit.length >= 2 || tone === undefined ? explicit : toneTemplate(tone);
  const values = source.map((value) =>
  typeof value === "number" && Number.isFinite(value)
  ? Math.min(1, Math.max(0, value))

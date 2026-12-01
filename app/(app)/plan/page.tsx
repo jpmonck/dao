@@ -30,7 +30,7 @@ export default function PlanPage() {
   }
 
   return (
-    <main className={`min-h-surface bg-background text-foreground ${displaySerif.variable}`}>
+    <div className={`min-h-surface bg-background text-foreground ${displaySerif.variable}`}>
       <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
         <header className="max-w-2xl space-y-2">
           <p className="text-xs font-semibold uppercase tracking-wide text-primary">
@@ -136,6 +136,6 @@ export default function PlanPage() {
           </Link>
         </nav>
       </div>
-    </main>
+    </div>
   );
 }

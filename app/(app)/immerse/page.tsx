@@ -66,7 +66,7 @@ export default function ImmersePage() {
   const size = corpusSize();
 
   return (
-    <main className={`min-h-surface bg-background text-foreground ${displaySerif.variable}`}>
+    <div className={`min-h-surface bg-background text-foreground ${displaySerif.variable}`}>
       <div className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
@@ -183,7 +183,7 @@ export default function ImmersePage() {
                 <dt className="text-xs font-semibold uppercase tracking-wide">
                   {LEVEL_COPY[level].label}
                 </dt>
-                <dd className="mt-1 text-xs leading-relaxed opacity-90">
+                <dd className="mt-1 text-xs leading-relaxed text-text-muted">
                   {LEVEL_COPY[level].note}
                 </dd>
               </div>
@@ -297,6 +297,6 @@ export default function ImmersePage() {
           </nav>
         </section>
       </div>
-    </main>
+    </div>
   );
 }

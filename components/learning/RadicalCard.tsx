@@ -1,6 +1,6 @@
 'use client';
 
-import { Lock, Unlock, Star, TrendingUp } from 'lucide-react';
+import { Lock, Unlock, Star } from 'lucide-react';
 
 interface RadicalCardProps {
   radical: {
@@ -20,30 +20,43 @@ interface RadicalCardProps {
   userLevel?: number;
 }
 
+/**
+ * One radical, as a single button.
+ *
+ * It used to be a `<div onClick>` with three `<button>`s inside, two of which
+ * had no handler at all: "Story" and "Characters" were decoration that looked
+ * pressable, and the card itself could not be reached from a keyboard. A card
+ * that opens the radical is one action, so it is one button — the whole card —
+ * and the inner "quick actions" are gone rather than being wired to the same
+ * handler three times.
+ *
+ * A locked card is also no longer dimmed with `opacity-60`. That halved the
+ * contrast of every label inside it (2.54:1 for the meaning), which is exactly
+ * the text a learner needs in order to understand why it is locked. Locked is
+ * now a surface and a sentence, not a fading effect.
+ */
 export function RadicalCard({ radical, onSelect, userLevel = 1 }: RadicalCardProps) {
   const isUnlocked = radical.unlocked && userLevel >= radical.unlocked_at_level;
   const accuracy = radical.accuracy || 0;
   const mastered = radical.mastered === true;
 
-  const handleClick = () => {
-    console.log('RadicalCard clicked:', { radical, isUnlocked, userLevel });
-    if (isUnlocked && onSelect) {
-      console.log('Calling onSelect with:', radical);
-      onSelect(radical);
-    } else {
-      console.log('Card is locked or onSelect not available');
-    }
-  };
+  const label = isUnlocked
+    ? `${radical.character}, ${radical.meaning}`
+    : `${radical.character}, ${radical.meaning}, locked until level ${radical.unlocked_at_level}`;
 
   return (
-    <div
+    <button
+      type="button"
+      onClick={() => onSelect(radical)}
+      disabled={!isUnlocked}
+      aria-label={label}
       className={`
- relative p-4 rounded-panel border cursor-pointer transition-colors
+ relative w-full p-4 rounded-panel border text-left transition-colors
+ focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background
  ${isUnlocked
- ? 'bg-surface border-brand/30 shadow-panel hover:border-brand'
- : 'bg-surface border-border opacity-60 cursor-not-allowed'
+ ? 'bg-surface border-brand/30 shadow-panel hover:border-brand cursor-pointer'
+ : 'bg-surface-raised border-border cursor-not-allowed'
  }`}
-      onClick={handleClick}
     >
       {/* Accuracy Indicator — the star is the earned verdict, not 90%. */}
       {isUnlocked && accuracy > 0 && (
@@ -54,7 +67,7 @@ export function RadicalCard({ radical, onSelect, userLevel = 1 }: RadicalCardPro
               ${mastered ? 'bg-success' :
                 accuracy >= 70 ? 'bg-brand' :
                 accuracy >= 50 ? 'bg-warning' :
-                'bg-gradient-to-r from-border to-text-muted'
+                'bg-text-muted'
               }
             `}>
               {accuracy}%
@@ -69,15 +82,15 @@ export function RadicalCard({ radical, onSelect, userLevel = 1 }: RadicalCardPro
       {/* Lock/Unlock Icon */}
       <div className="absolute top-2 left-2">
         {isUnlocked ? (
-          <Unlock className="w-4 h-4 text-success" />
+          <Unlock className="w-4 h-4 text-success" aria-hidden="true" />
         ) : (
-          <Lock className="w-4 h-4 text-text-muted" />
+          <Lock className="w-4 h-4 text-text-muted" aria-hidden="true" />
         )}
       </div>
 
       {/* Level Requirement Badge */}
       {!isUnlocked && (
-        <div className="absolute top-2 right-2 bg-border px-2 py-1 rounded-chip text-xs font-semibold">
+        <div className="absolute top-2 right-2 bg-border px-2 py-1 rounded-chip text-xs font-semibold text-text">
           Lv {radical.unlocked_at_level}
         </div>
       )}
@@ -101,7 +114,7 @@ export function RadicalCard({ radical, onSelect, userLevel = 1 }: RadicalCardPro
               ${mastered ? 'bg-gradient-to-r from-success/40 to-success' :
                 accuracy >= 70 ? 'bg-gradient-to-r from-brand/40 to-brand' :
                 accuracy >= 50 ? 'bg-gradient-to-r from-warning/40 to-warning' :
-                'bg-gradient-to-r from-border to-text-muted'
+                'bg-text-muted'
               }
             `}
             style={{ width: `${accuracy}%` }}
@@ -117,35 +130,12 @@ export function RadicalCard({ radical, onSelect, userLevel = 1 }: RadicalCardPro
             className={`
  w-1.5 h-1.5 rounded-full
  ${i < radical.difficulty_level
- ? 'bg-warning'
- : 'bg-border'
+    ? 'bg-warning'
+    : 'bg-border'
  }`}
           />
         ))}
       </div>
-
-      {/* Quick Actions */}
-      {isUnlocked && (
-        <div className="flex justify-between items-center text-xs text-text-muted mt-2 pt-2 border-t border-border">
-          <button
-            className="hover:text-brand transition-colors font-medium"
-            onClick={(e) => {
-              e.stopPropagation();
-              onSelect(radical);
-            }}
-          >
-            Practice
-          </button>
-          {radical.story && (
-            <button className="hover:text-success transition-colors font-medium">
-              Story
-            </button>
-          )}
-          <button className="hover:text-brand transition-colors font-medium">
-            Characters
-          </button>
-        </div>
-      )}
 
       {/* Unlock Message */}
       {!isUnlocked && (
@@ -153,7 +143,6 @@ export function RadicalCard({ radical, onSelect, userLevel = 1 }: RadicalCardPro
           Unlock at Level {radical.unlocked_at_level}
         </div>
       )}
-    </div>
+    </button>
   );
 }
-

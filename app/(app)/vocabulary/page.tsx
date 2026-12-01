@@ -48,7 +48,7 @@ export default async function VocabularyPage({
   const unitIndex = new Map(getUnits(band).map((unit) => [unit.id, unit.index]));
 
   return (
-    <main className={`min-h-surface bg-background text-foreground ${displaySerif.variable}`}>
+    <div className={`min-h-surface bg-background text-foreground ${displaySerif.variable}`}>
       <div className="mx-auto w-full max-w-4xl px-4 py-8 sm:px-6 sm:py-12">
         <header className="max-w-2xl space-y-2">
           <p className="text-xs font-semibold uppercase tracking-wide text-primary">
@@ -153,6 +153,6 @@ export default async function VocabularyPage({
           ) : null}
         </section>
       </div>
-    </main>
+    </div>
   );
 }

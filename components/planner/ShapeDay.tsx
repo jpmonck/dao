@@ -19,6 +19,11 @@ const KIND_STYLES: Record<string, string> = {
   break: "border-border bg-muted text-muted-foreground",
 };
 
+/** Reason text inside a block, where the block's own text colour is a fill. */
+const KIND_REASON: Record<string, string> = {
+  output: "text-brand-contrast",
+};
+
 const KIND_LABEL: Record<string, string> = {
   review: "Review",
   lesson: "Lesson",
@@ -99,9 +104,11 @@ export function ShapeDay({
             <span className="text-[10px] font-semibold uppercase tracking-wide">
               {KIND_LABEL[block.kind]}
             </span>
-            <span className="text-sm font-medium text-foreground">
+            <span
+              className={`text-sm font-medium ${block.kind === "output" ? "text-brand-contrast" : "text-foreground"}`}
+            >
               {block.href ? (
-                <Link href={block.href} className="underline-offset-4 hover:underline">
+                <Link href={block.href} className="underline underline-offset-4">
                   {block.title}
                 </Link>
               ) : (
@@ -111,7 +118,9 @@ export function ShapeDay({
             <span className="ml-auto text-xs font-semibold tabular-nums">
               {block.minutes}′
             </span>
-            <p className="w-full text-xs leading-relaxed text-muted-foreground">
+            <p
+              className={`w-full text-xs leading-relaxed ${KIND_REASON[block.kind] ?? "text-text-muted"}`}
+            >
               {block.reason}
             </p>
           </li>

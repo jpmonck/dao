@@ -51,7 +51,7 @@ export default async function TutorSessionPage({
   const seed = Number.isFinite(seedRaw) ? Math.floor(seedRaw) : 1;
 
   return (
-    <main className="min-h-surface bg-background text-foreground">
+    <div className="min-h-surface bg-background text-foreground">
       <TutorSessionChat
         tutor={tutor}
         unit={unit}
@@ -70,6 +70,6 @@ export default async function TutorSessionPage({
           </Link>
         </p>
       </div>
-    </main>
+    </div>
   );
 }

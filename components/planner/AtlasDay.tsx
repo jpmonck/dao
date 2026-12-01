@@ -200,11 +200,11 @@ export function AtlasDay() {
         {plan.blocks.map((block) => (
           <li key={block.id} className={`rounded-chip border p-3 ${SLOT_STYLES[block.slot]}`}>
             <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-              <span className="rounded-chip border border-current/30 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide opacity-80">
+              <span className="rounded-chip border border-current/30 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide">
                 {SLOT_LABEL[block.slot]}
               </span>
               {block.domain ? (
-                <span className="text-[10px] font-medium uppercase tracking-wide opacity-70">
+                <span className="text-[10px] font-medium uppercase tracking-wide">
                   {DOMAIN_LABEL[block.domain]}
                 </span>
               ) : null}

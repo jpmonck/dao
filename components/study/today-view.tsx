@@ -390,7 +390,7 @@ export function TodayView({ unitsByBand, defaultBand }: TodayViewProps) {
               <span className="text-micro uppercase">Next up </span>
               <Link
                 href={`/hsk/unit/${nextUnit.id}`}
-                className="text-text underline-offset-4 transition-colors duration-[160ms] hover:text-brand hover:underline"
+                className="text-text underline underline-offset-4 transition-colors duration-[160ms] hover:text-brand"
               >
                 {nextUnit.title}
               </Link>

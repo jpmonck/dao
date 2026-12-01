@@ -125,7 +125,7 @@ export default async function HskUnitPage({
   const hero = heroCharacter(unit.title, unit.subtitle, ...words.map((word) => word.hanzi));
 
   return (
-    <main className={`min-h-surface bg-background text-text ${displaySerif.variable}`}>
+    <div className={`min-h-surface bg-background text-text ${displaySerif.variable}`}>
       {/*
         Completion turns these words into review cards in this browser. The
         component renders nothing; it is here because this page is where both
@@ -614,6 +614,6 @@ export default async function HskUnitPage({
           </p>
         </nav>
       </div>
-    </main>
+    </div>
   );
 }

@@ -12,7 +12,7 @@ import { ConversationInterface } from "@/components/conversation-interface";
 function SignedOut() {
   return (
     <div className="min-h-surface bg-background text-foreground">
-      <main className="mx-auto w-full max-w-2xl px-4 py-10 sm:px-6 sm:py-16">
+      <div className="mx-auto w-full max-w-2xl px-4 py-10 sm:px-6 sm:py-16">
         <h1 className="text-2xl font-semibold">Conversation practice</h1>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
           Saved conversations need an account, so this page asks you to sign in.
@@ -35,7 +35,7 @@ function SignedOut() {
             Tone studio
           </Link>
         </div>
-      </main>
+      </div>
     </div>
   );
 }

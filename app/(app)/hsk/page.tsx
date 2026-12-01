@@ -45,7 +45,7 @@ export default function HskOverviewPage() {
   ];
 
   return (
-    <main className={`min-h-surface bg-background text-foreground ${displaySerif.variable}`}>
+    <div className={`min-h-surface bg-background text-foreground ${displaySerif.variable}`}>
       <div className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
         <header className="max-w-2xl space-y-3">
           <p className="text-xs font-semibold uppercase tracking-wide text-primary">
@@ -192,6 +192,6 @@ export default function HskOverviewPage() {
           </ul>
         </section>
       </div>
-    </main>
+    </div>
   );
 }

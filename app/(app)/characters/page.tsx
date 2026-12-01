@@ -73,7 +73,7 @@ export default async function CharactersPage({
   };
 
   return (
-    <main className={`min-h-surface bg-background text-foreground ${displaySerif.variable}`}>
+    <div className={`min-h-surface bg-background text-foreground ${displaySerif.variable}`}>
       <div className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
@@ -214,7 +214,7 @@ export default async function CharactersPage({
                     <span className="mt-1 line-clamp-2 text-[11px] leading-tight text-muted-foreground">
                       {row.gloss.split(";")[0] || "—"}
                     </span>
-                    <span className="mt-1.5 text-[10px] tabular-nums text-muted-foreground/70">
+                    <span className="mt-1.5 text-[10px] tabular-nums text-muted-foreground">
                       {row.strokes ? `${row.strokes}画` : ""}
                       {row.band ? ` · HSK ${row.band === 7 ? "7-9" : row.band}` : ""}
                     </span>
@@ -249,6 +249,6 @@ export default async function CharactersPage({
           ) : null}
         </section>
       </div>
-    </main>
+    </div>
   );
 }

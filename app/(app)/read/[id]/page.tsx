@@ -39,7 +39,7 @@ export default async function ReadTextPage({
 
   return (
     <div className="min-h-surface bg-background">
-      <main className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6">
+      <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6">
         <nav aria-label="Breadcrumb" className="mb-4">
           <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
             <li>
@@ -72,7 +72,7 @@ export default async function ReadTextPage({
             </Link>
           ))}
         </nav>
-      </main>
+      </div>
     </div>
   );
 }

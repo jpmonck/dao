@@ -132,7 +132,7 @@ export default function FeaturesPage() {
 
   return (
     <div className={cn('min-h-surface bg-background', displaySerif.variable)}>
-      <main className="container mx-auto max-w-5xl px-4 py-8 sm:px-6">
+      <div className="container mx-auto max-w-5xl px-4 py-8 sm:px-6">
         <header className="mb-6">
           <p className="text-xs font-medium uppercase tracking-[0.2em] text-brand">
             {t('features.eyebrow')}
@@ -315,7 +315,7 @@ export default function FeaturesPage() {
             </section>
           </div>
         </div>
-      </main>
+      </div>
     </div>
   );
 }

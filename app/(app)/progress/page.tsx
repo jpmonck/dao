@@ -49,7 +49,7 @@ export default async function ProgressPage() {
  const currentLevel = gameProgress?.current_level || 1;
  const streak = gameProgress?.daily_streak || 0;
  return (
- <div className={`min-h-surface bg-brand/20 ${displaySerif.variable}`}>
+ <div className={`min-h-surface bg-background ${displaySerif.variable}`}>
  <div className="container mx-auto px-4 py-8">
  <div className="mb-8">
  <h1 className="font-display text-display text-text mb-2">

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function TeacherReviewPage() {
   return (
-    <main className={`min-h-surface bg-background text-foreground ${displaySerif.variable}`}>
+    <div className={`min-h-surface bg-background text-foreground ${displaySerif.variable}`}>
       <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
         <header className="max-w-2xl space-y-3">
           <nav aria-label="Breadcrumb">
@@ -46,6 +46,6 @@ export default function TeacherReviewPage() {
           golden set, but nothing is uploaded or evaluated here.
         </p>
       </div>
-    </main>
+    </div>
   );
 }

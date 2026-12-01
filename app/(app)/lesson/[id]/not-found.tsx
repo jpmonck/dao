@@ -14,7 +14,7 @@ import { displaySerif } from "@/lib/fonts/display";
 export default function LegacyLessonNotFound() {
   return (
     <div className={`min-h-surface bg-background ${displaySerif.variable}`}>
-      <main className="container mx-auto max-w-2xl px-4 py-16">
+      <div className="container mx-auto max-w-2xl px-4 py-16">
         <p className="text-micro uppercase text-text-muted">
           Legacy lesson
         </p>
@@ -40,7 +40,7 @@ export default function LegacyLessonNotFound() {
             Start today&rsquo;s session
           </Link>
         </div>
-      </main>
+      </div>
     </div>
   );
 }

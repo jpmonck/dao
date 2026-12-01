@@ -107,7 +107,7 @@ export default async function CharacterPage({
         : "border-border bg-card text-foreground";
 
   return (
-    <main className="min-h-surface bg-background text-foreground">
+    <div className="min-h-surface bg-background text-foreground">
       <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
@@ -136,12 +136,12 @@ export default async function CharacterPage({
         </nav>
 
         <header className="mt-6 flex flex-wrap items-end gap-5">
-          <span
+          <h1
             lang="zh-CN"
             className="text-7xl font-semibold leading-none sm:text-8xl"
           >
             {hanzi}
-          </span>
+          </h1>
           <div className="min-w-0 space-y-1">
             <p className="text-xl font-medium">
               {row.pinyin ?? "no reading recorded"}
@@ -351,6 +351,6 @@ export default async function CharacterPage({
           </Link>
         </nav>
       </div>
-    </main>
+    </div>
   );
 }

@@ -53,7 +53,7 @@ export default function DrillsPage() {
  const vocabCorpus = vocabCorpusSize();
  return (
  <>
- <main className={`mx-auto max-w-4xl px-4 py-10 ${displaySerif.variable}`}>
+ <div className={`mx-auto max-w-4xl px-4 py-10 ${displaySerif.variable}`}>
  <h1 className="font-display text-display">Drills</h1>
  <p className="mt-2 text-sm text-text-muted">
  Short sets you can finish in a few minutes. Every prompt comes from the HSK corpus, not from a
@@ -507,7 +507,7 @@ export default function DrillsPage() {
  </tbody>
  </table>
  </div>
- </main>
+ </div>
  </>
  );
 }

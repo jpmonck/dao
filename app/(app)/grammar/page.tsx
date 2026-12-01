@@ -49,7 +49,7 @@ export default async function GrammarPage({
   const categories = Array.from(new Set(points.map((point) => point.categoryEnglish)));
 
   return (
-    <main className={`min-h-surface bg-background text-foreground ${displaySerif.variable}`}>
+    <div className={`min-h-surface bg-background text-foreground ${displaySerif.variable}`}>
       <div className="mx-auto w-full max-w-4xl px-4 py-8 sm:px-6 sm:py-12">
         <header className="max-w-2xl space-y-2">
           <p className="text-xs font-semibold uppercase tracking-wide text-primary">
@@ -176,6 +176,6 @@ export default async function GrammarPage({
           , which draws its sentences from the same official examples.
         </p>
       </div>
-    </main>
+    </div>
   );
 }

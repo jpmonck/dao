@@ -45,7 +45,7 @@ export default async function PronouncePage({
 
   return (
     <>
-      <main className={`mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-12 ${displaySerif.variable}`}>
+      <div className={`mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-12 ${displaySerif.variable}`}>
         <header className="space-y-2">
           <p className="text-xs font-semibold uppercase tracking-wide text-primary">Voice coach</p>
           <h1 className="font-display text-display">Pronunciation studio</h1>
@@ -110,7 +110,7 @@ export default async function PronouncePage({
             </li>
           </ul>
         </section>
-      </main>
+      </div>
     </>
   );
 }

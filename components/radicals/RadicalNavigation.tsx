@@ -104,6 +104,7 @@ export function RadicalNavigation() {
         <select
           value={filter}
           onChange={(e) => setFilter(e.target.value)}
+          aria-label="Filter radicals"
           className="w-full px-3 py-2 border border-border rounded-chip focus:ring-2 focus:ring-focus-ring focus:border-transparent bg-surface text-text"
         >
           <option value="all">全部部首</option>

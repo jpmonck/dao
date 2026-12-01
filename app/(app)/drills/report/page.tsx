@@ -23,7 +23,7 @@ export default async function ReportPage({
   const missing = reportsMissing();
 
   return (
-    <main className={`min-h-surface bg-background text-foreground ${displaySerif.variable}`}>
+    <div className={`min-h-surface bg-background text-foreground ${displaySerif.variable}`}>
       <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
@@ -106,6 +106,6 @@ export default async function ReportPage({
           </p>
         </section>
       </div>
-    </main>
+    </div>
   );
 }

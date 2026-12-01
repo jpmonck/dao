@@ -212,12 +212,16 @@ export function LessonContent({ lessonId, phrases, isCompleted, signedIn = true 
                   label="Flag this phrase"
                 />
               </div>
-              <div className="flex gap-2">
-                <Button variant="outline" size="sm" disabled>
-                  Play Audio (Coming Soon)
+              {/* These phrases have no recorded clip and no phrase-level
+                  speaking drill, so the old "Coming Soon" buttons were two
+                  dead ends in every lesson card. The spoken practice that does
+                  exist is one route away, and it is linked once, below. */}
+              <div className="flex flex-wrap gap-2">
+                <Button asChild variant="outline" size="sm">
+                  <Link href="/drills/speaking">Speaking drill</Link>
                 </Button>
-                <Button variant="outline" size="sm" disabled>
-                  Practice Speaking (Coming Soon)
+                <Button asChild variant="ghost" size="sm">
+                  <Link href="/drills/tone">Tone drill</Link>
                 </Button>
               </div>
             </CardContent>

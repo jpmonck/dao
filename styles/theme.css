@@ -41,10 +41,10 @@
   --border: #e7e0d6;
   --accent: #1d4e43;
   --accent-contrast: #ffffff;
-  --success: #2f7a4f;
+  --success: #2a6f47;
   /* Supplied #9a6a12 measured 4.42:1 on paper, just under AA. Darkened by
      three steps in green and one in blue; same hue, now 4.61:1. */
-  --warning: #976711;
+  --warning: #8a5d0d;
   --danger: #a33a32;
   --focus-ring: #1d4e43;
 

@@ -193,7 +193,7 @@ export default async function ReviewPage() {
 
 function Shell({ children }: { children: ReactNode }) {
   return (
-    <main className={`min-h-surface bg-background text-foreground ${displaySerif.variable}`}>
+    <div className={`min-h-surface bg-background text-foreground ${displaySerif.variable}`}>
       <div className="mx-auto w-full max-w-2xl px-4 py-8 sm:px-6 sm:py-12">
         <header className="mb-6 space-y-2">
           <nav aria-label="Breadcrumb">
@@ -214,7 +214,7 @@ function Shell({ children }: { children: ReactNode }) {
         </header>
         {children}
       </div>
-    </main>
+    </div>
   );
 }
 

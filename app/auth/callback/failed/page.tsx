@@ -6,7 +6,6 @@ import {
   CardContent,
   CardDescription,
   CardHeader,
-  CardTitle,
 } from "@/components/ui/card";
 import { supabaseConfigured } from "@/lib/supabase/configured";
 import { AccountsUnavailable } from "../../accounts-unavailable";
@@ -49,7 +48,7 @@ export default async function CallbackFailedPage({
   const missing = reason === "missing";
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background p-4">
+    <main className="flex min-h-screen items-center justify-center bg-background p-4">
       <div className="w-full max-w-md">
         <div className="mb-8 text-center">
           <div className="mb-2 text-4xl font-bold text-seal">道</div>
@@ -57,9 +56,9 @@ export default async function CallbackFailedPage({
         </div>
         <Card>
           <CardHeader>
-            <CardTitle className="text-2xl">
+            <h1 className="text-2xl font-semibold leading-none">
               {missing ? "This link is incomplete" : "This confirmation link didn’t work"}
-            </CardTitle>
+            </h1>
             <CardDescription>
               {missing
                 ? "The address that opened this page has no confirmation code in it"
@@ -109,6 +108,6 @@ export default async function CallbackFailedPage({
           </CardContent>
         </Card>
       </div>
-    </div>
+    </main>
   );
 }
