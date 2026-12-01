@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { CheckCircle2, Circle, Lock } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { ProficiencyLevel } from "@/lib/curriculum/structure";
+import { PROFICIENCY_LEVELS, type ProficiencyLevel } from "@/lib/curriculum/structure";
 
 interface LearningPathVisualizerProps {
   currentLevel: ProficiencyLevel;
@@ -11,16 +11,7 @@ interface LearningPathVisualizerProps {
   onLevelClick?: (level: ProficiencyLevel) => void;
 }
 
-const levels: ProficiencyLevel[] = [
-  "absolute-beginner",
-  "beginner",
-  "elementary",
-  "intermediate",
-  "upper-intermediate",
-  "advanced",
-  "fluent",
-  "expert",
-];
+const levels = PROFICIENCY_LEVELS;
 
 const levelLabels: Record<ProficiencyLevel, { zh: string; en: string }> = {
   "absolute-beginner": { zh: "零基础", en: "Absolute Beginner" },

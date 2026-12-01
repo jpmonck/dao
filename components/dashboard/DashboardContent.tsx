@@ -21,6 +21,11 @@ interface DashboardContentProps {
     totalHoursStudied: number;
     streakDays: number;
   };
+  /**
+   * Levels the learner has already climbed past. Built on the server from the
+   * one ordered ladder in `lib/curriculum/structure`, not guessed here.
+   */
+  completedLevels: ProficiencyLevel[];
   levelProgress: {
     level: string;
     progressPercentage: number;
@@ -35,6 +40,7 @@ export function DashboardContent({
   progressMap,
   sessionCount,
   overallProgress,
+  completedLevels,
   levelProgress,
 }: DashboardContentProps) {
   const { t, language } = useLanguage();
@@ -160,7 +166,7 @@ export function DashboardContent({
         <CardContent>
           <LearningPathVisualizer
             currentLevel={overallProgress.currentLevel}
-            completedLevels={[]} // TODO: Get from database
+            completedLevels={completedLevels}
           />
         </CardContent>
       </Card>

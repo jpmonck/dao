@@ -57,6 +57,13 @@ interface Family {
 
 const FAMILIES: Family[] = [
   {
+    id: "radical stories",
+    key: "dao.radical-stories.v1",
+    module: "lib/practice/local-stories.ts",
+    writer: "saveStory",
+    reader: "storyFor",
+  },
+  {
     id: "completed units",
     key: "dao.units.v1",
     module: "lib/hsk/local-progress.ts",

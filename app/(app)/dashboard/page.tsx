@@ -2,7 +2,11 @@ import { redirect } from 'next/navigation';
 import { createClient } from "@/lib/supabase/server";
 import { supabaseConfigured } from "@/lib/supabase/configured";
 import { LearningPathManager } from "@/lib/curriculum/path-manager";
-import { getCurriculumStage, type ProficiencyLevel } from "@/lib/curriculum/structure";
+import {
+  getCurriculumStage,
+  PROFICIENCY_LEVELS,
+  type ProficiencyLevel,
+} from "@/lib/curriculum/structure";
 import { DashboardContent } from "@/components/dashboard/DashboardContent";
 import { TodayPanel } from "@/components/dashboard/TodayPanel";
 import { displaySerif } from "@/lib/fonts/display";
@@ -126,6 +130,13 @@ export default async function DashboardPage() {
     completedUnitIds = [];
   }
 
+  // A level counts as completed once the learner has moved past it. Derived
+  // from the same ordered ladder the visualiser renders, so the checkmarks and
+  // the "current" marker cannot disagree.
+  const currentLevelIndex = PROFICIENCY_LEVELS.indexOf(overallProgress.currentLevel);
+  const completedLevels: ProficiencyLevel[] =
+    currentLevelIndex > 0 ? [...PROFICIENCY_LEVELS.slice(0, currentLevelIndex)] : [];
+
   return (
     <div className={`min-h-surface bg-background ${displaySerif.variable}`}>
       <div className="container mx-auto px-4 pt-6">
@@ -137,6 +148,7 @@ export default async function DashboardPage() {
         progressMap={progressMap}
         sessionCount={sessionCount || 0}
         overallProgress={overallProgress}
+        completedLevels={completedLevels}
         levelProgress={levelProgress}
       />
     </div>

@@ -345,6 +345,22 @@ export const CURRICULUM_PATH: Record<ProficiencyLevel, CurriculumStage> = {
 /**
  * Get curriculum stage by level
  */
+/**
+ * The proficiency ladder, in order. This is the one list: the dashboard, the
+ * path visualiser, `getNextLevel` and `getTotalHoursToLevel` all read it, so a
+ * level cannot be inserted in one place and forgotten in another.
+ */
+export const PROFICIENCY_LEVELS: readonly ProficiencyLevel[] = [
+  'absolute-beginner',
+  'beginner',
+  'elementary',
+  'intermediate',
+  'upper-intermediate',
+  'advanced',
+  'fluent',
+  'expert',
+] as const;
+
 export function getCurriculumStage(level: ProficiencyLevel): CurriculumStage {
   return CURRICULUM_PATH[level];
 }
@@ -353,16 +369,7 @@ export function getCurriculumStage(level: ProficiencyLevel): CurriculumStage {
  * Get next level in progression
  */
 export function getNextLevel(currentLevel: ProficiencyLevel): ProficiencyLevel | null {
-  const levels: ProficiencyLevel[] = [
-    'absolute-beginner',
-    'beginner',
-    'elementary',
-    'intermediate',
-    'upper-intermediate',
-    'advanced',
-    'fluent',
-    'expert',
-  ];
+  const levels = PROFICIENCY_LEVELS;
   const currentIndex = levels.indexOf(currentLevel);
   return currentIndex < levels.length - 1 ? levels[currentIndex + 1] : null;
 }
@@ -408,16 +415,7 @@ function findObjective(objectiveId: string): LearningObjective | null {
  * Calculate total estimated hours to reach a level
  */
 export function getTotalHoursToLevel(targetLevel: ProficiencyLevel): number {
-  const levels: ProficiencyLevel[] = [
-    'absolute-beginner',
-    'beginner',
-    'elementary',
-    'intermediate',
-    'upper-intermediate',
-    'advanced',
-    'fluent',
-    'expert',
-  ];
+  const levels = PROFICIENCY_LEVELS;
   
   const targetIndex = levels.indexOf(targetLevel);
   let totalHours = 0;
