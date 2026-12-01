@@ -753,3 +753,168 @@ test("achievement and tutor icons are typed component references", () => {
     );
   }
 });
+
+/**
+ * Navigation belongs to the shell, not to whoever wrote the page.
+ *
+ * It used to be a literal import in each page: thirty-four pages rendered
+ * `<MainNav />` and twenty-six learner routes did not, so /hsk and /today
+ * silently shipped without the bar the owner navigates by. The scan walks
+ * `page.tsx` files under `app/` instead of listing the twenty-six paths, because a
+ * hardcoded list stops being true the moment somebody adds a page.
+ *
+ * The exemptions are the pages whose chrome is deliberately different. Every
+ * one has a reason, and the honesty test below asserts the reason is still
+ * true, so an exception cannot outlive the fact that justified it.
+ */
+const NAV_EXEMPT_PAGES: Array<{ page: string; reason: string }> = [
+  {
+    page: "app/page.tsx",
+    reason:
+      "the landing page owns its own <nav>; a second bar would double the chrome",
+  },
+  {
+    page: "app/today/page.tsx",
+    reason:
+      "TodayView renders <MainNav /> itself in both its loading and ready branches; adding one here would render two",
+  },
+];
+
+const NAV_EXEMPT_PREFIXES: Array<{ prefix: string; reason: string }> = [
+  {
+    prefix: "app/auth/",
+    reason:
+      "login, sign-up and the auth callbacks are a deliberate focus mode: no chrome, and no <main>",
+  },
+];
+
+interface AppPage {
+  path: string;
+  source: string;
+}
+
+/**
+ * Pages that render no navigation. The check is the rendered element, not the
+ * import, and comments are stripped first: a page that merely mentions
+ * `MainNav` in a comment still ships without a bar.
+ */
+function missingNav(pages: AppPage[]): string[] {
+  return pages
+    .filter(({ path }) => {
+      if (NAV_EXEMPT_PAGES.some((entry) => entry.page === path)) return false;
+      if (NAV_EXEMPT_PREFIXES.some((entry) => path.startsWith(entry.prefix))) {
+        return false;
+      }
+      return true;
+    })
+    .filter(({ source }) => !withoutComments(source).includes("<MainNav"))
+    .map(({ path }) => path);
+}
+
+/** Every `page.tsx` under `app/` with its source, walked from disk. */
+function appPages(root: string): AppPage[] {
+  const pages: AppPage[] = [];
+
+  function walk(dir: string): void {
+    for (const entry of readdirSync(join(root, dir), { withFileTypes: true })) {
+      const path = join(dir, entry.name);
+      if (entry.isDirectory()) walk(path);
+      else if (entry.name === "page.tsx") {
+        pages.push({
+          path,
+          source: readFileSync(join(root, path), "utf8"),
+        });
+      }
+    }
+  }
+
+  walk("app");
+  return pages.sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0));
+}
+
+test("every learner page renders the shared navigation", () => {
+  const root = new URL("../../", import.meta.url).pathname;
+  const problems = missingNav(appPages(root));
+  assert.deepEqual(
+    problems,
+    [],
+    "These pages render without <MainNav />, so the app loses its navigation when a learner lands on them. Import MainNav from @/components/layout/main-nav and render it at the top of the page, or add an entry to NAV_EXEMPT_PAGES with a reason:\n" +
+      problems.join("\n"),
+  );
+});
+
+test("the navigation scan fails on a planted nav-less page, so it can do its job", () => {
+  const planted: AppPage = {
+    path: "app/drills/planted/page.tsx",
+    source:
+      'export default function Planted() { return <main><h1>Planted</h1></main>; }',
+  };
+  assert.deepEqual(missingNav([planted]), [planted.path]);
+
+  const commented: AppPage = {
+    path: "app/drills/commented/page.tsx",
+    source:
+      "// MainNav used to be here\nexport default function C() { return <main />; }",
+  };
+  assert.deepEqual(
+    missingNav([commented]),
+    [commented.path],
+    "a comment that names MainNav is not a navigation bar",
+  );
+});
+
+test("the navigation scan accepts a page that renders MainNav", () => {
+  const page: AppPage = {
+    path: "app/drills/fixed/page.tsx",
+    source:
+      'import { MainNav } from "@/components/layout/main-nav";\nexport default function Fixed() { return <main><MainNav /><h1>Fixed</h1></main>; }',
+  };
+  assert.deepEqual(missingNav([page]), []);
+});
+
+test("keeps the navigation exception list honest", () => {
+  const root = new URL("../../", import.meta.url).pathname;
+
+  for (const entry of NAV_EXEMPT_PAGES) {
+    const source = readFileSync(join(root, entry.page), "utf8");
+    assert.ok(
+      !withoutComments(source).includes("<MainNav"),
+      `${entry.page} now renders <MainNav />; delete the stale exception (${entry.reason})`,
+    );
+  }
+
+  const landing = readFileSync(join(root, "app/page.tsx"), "utf8");
+  assert.ok(
+    landing.includes("<nav"),
+    "app/page.tsx is exempt because it owns its own <nav>; that nav is gone",
+  );
+
+  const todayView = readFileSync(
+    join(root, "components/study/today-view.tsx"),
+    "utf8",
+  );
+  assert.ok(
+    todayView.includes("<MainNav />"),
+    "app/today/page.tsx is exempt because TodayView renders <MainNav />; TodayView no longer does",
+  );
+
+  for (const entry of NAV_EXEMPT_PREFIXES) {
+    assert.ok(
+      entry.prefix.endsWith("/"),
+      "a navigation exemption prefix must end on a path boundary",
+    );
+    const exempt = appPages(root).filter(({ path }) =>
+      path.startsWith(entry.prefix),
+    );
+    assert.ok(
+      exempt.length > 0,
+      `${entry.prefix} no longer matches a page; delete the stale exception (${entry.reason})`,
+    );
+    for (const page of exempt) {
+      assert.ok(
+        !withoutComments(page.source).includes("<MainNav"),
+        `${page.path} renders <MainNav />; ${entry.reason} is no longer true of it`,
+      );
+    }
+  }
+});
