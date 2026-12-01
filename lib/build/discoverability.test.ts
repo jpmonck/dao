@@ -582,3 +582,174 @@ test("the lesson component writes locally before it calls Supabase", () => {
     assert.doesNotMatch(message, /load failed|failed to fetch|sign in to (?:continue|unlock)/i);
   }
 });
+
+/**
+ * Emoji were scaffold furniture: a thumb, a fire, a target over every empty
+ * state. Next to an ink-and-paper UI they read as costume jewellery, and they
+ * render differently on every OS. The design decision is lucide, which the app
+ * already uses in every other control, so the rule is a source scan.
+ *
+ * The scan reads shipped source, not prose: comments are stripped (a doc block
+ * may name a glyph while explaining why it is gone), strings and JSX text are
+ * not. `\p{Extended_Pictographic}` is Unicode's own definition of "drawn as a
+ * picture"; ✓, ✗, →, ← and — are not in it, so functional marks pass with no
+ * exception. © is property-tagged but is a legal mark, so the scan starts at
+ * U+2190 (arrows) rather than at the copyright sign.
+ */
+const EMOJI_ALLOWLIST: Array<{ file: string; glyph: string; reason: string }> = [];
+
+const PICTOGRAPH = /\p{Extended_Pictographic}/gu;
+
+/** Blank out comments without moving a single character, so lines stay honest. */
+function stripComments(source: string): string {
+  const out = source.split("");
+  let index = 0;
+  let quote: string | null = null;
+
+  while (index < source.length) {
+    const character = source[index];
+    if (quote) {
+      if (character === "\\") {
+        index += 2;
+        continue;
+      }
+      if (character === quote) quote = null;
+      index += 1;
+      continue;
+    }
+    if (character === '"' || character === "'" || character === "`") {
+      quote = character;
+      index += 1;
+      continue;
+    }
+    if (character === "/" && source[index + 1] === "/") {
+      while (index < source.length && source[index] !== "\n") {
+        out[index] = " ";
+        index += 1;
+      }
+      continue;
+    }
+    if (character === "/" && source[index + 1] === "*") {
+      const close = source.indexOf("*/", index + 2);
+      const stop = close < 0 ? source.length : close + 2;
+      for (let cursor = index; cursor < stop; cursor += 1) {
+        if (source[cursor] !== "\n") out[cursor] = " ";
+      }
+      index = stop;
+      continue;
+    }
+    index += 1;
+  }
+
+  return out.join("");
+}
+
+function pictographs(source: string): Array<{ line: number; glyph: string }> {
+  const clean = stripComments(source);
+  const found: Array<{ line: number; glyph: string }> = [];
+  for (const match of clean.matchAll(PICTOGRAPH)) {
+    const glyph = match[0];
+    // © is Extended_Pictographic in Unicode's data but a legal mark, not a
+    // picture. Everything below the arrow block is typography.
+    if ((glyph.codePointAt(0) ?? 0) < 0x2190) continue;
+    const line = clean.slice(0, match.index ?? 0).split("\n").length;
+    found.push({ line, glyph });
+  }
+  return found;
+}
+
+test("no pictographic emoji renders in a learner-facing surface", () => {
+  const root = new URL("../../", import.meta.url).pathname;
+  const problems: string[] = [];
+
+  for (const file of learnerFacingFiles()) {
+    for (const { line, glyph } of pictographs(readFileSync(join(root, file), "utf8"))) {
+      const allowed = EMOJI_ALLOWLIST.some(
+        (entry) => entry.file === file && entry.glyph === glyph,
+      );
+      if (allowed) continue;
+      problems.push(`${file}:${line} renders ${glyph}`);
+    }
+  }
+
+  assert.deepEqual(
+    problems,
+    [],
+    "Emoji are scaffolding, not design. Replace the glyph with a lucide icon (aria-hidden when decorative, labelled when it names a control), or delete it and let the heading work:\n" +
+      problems.join("\n"),
+  );
+});
+
+test("the emoji scan fails on a planted glyph and passes on a lucide icon", () => {
+  const planted = `
+    export function Bad() {
+      return <p>Great job 🎉</p>;
+    }
+  `;
+  assert.equal(pictographs(planted).length, 1, "the scan must catch a glyph in JSX text");
+
+  const plantedString = `const feedback = "Story Saved 🎊";`;
+  assert.equal(pictographs(plantedString).length, 1, "the scan must catch a glyph in a string");
+
+  const safe = `
+    import { Check } from "lucide-react";
+    export function Good() {
+      return <Check aria-hidden="true" />;
+    }
+  `;
+  assert.deepEqual(pictographs(safe), [], "a lucide icon is the replacement, not a glyph");
+
+  const marks = `export const line = "✓ correct · ✗ wrong → next ← back — dash";`;
+  assert.deepEqual(
+    pictographs(marks),
+    [],
+    "functional marks and typography are not pictographs and must not need an exception",
+  );
+
+  const commented = `
+    // 🎉 the old scaffold put a party popper here
+    /* 🎯 and a target over every empty state */
+    export const heading = "Select a radical";
+  `;
+  assert.deepEqual(pictographs(commented), [], "prose about a removed glyph is not a glyph");
+});
+
+test("keeps the emoji allow-list honest", () => {
+  const root = new URL("../../", import.meta.url).pathname;
+  for (const entry of EMOJI_ALLOWLIST) {
+    const source = readFileSync(join(root, entry.file), "utf8");
+    assert.ok(
+      pictographs(source).some(({ glyph }) => glyph === entry.glyph),
+      `${entry.file} no longer renders ${entry.glyph}; delete the stale allow-list entry (${entry.reason})`,
+    );
+  }
+});
+
+/**
+ * The icon field is a component reference, not a string. A string is how the
+ * emoji list came back the first time; the type is the cheap assertion.
+ */
+test("achievement and tutor icons are typed component references", () => {
+  const declarations = [
+    "components/game/AchievementSystem.tsx",
+    "components/ai-tutor/TutorPersonalitySystem.tsx",
+  ];
+  for (const file of declarations) {
+    const source = readFileSync(new URL(file, ROOT), "utf8");
+    assert.match(
+      source,
+      /icon:\s*LucideIcon/,
+      `${file} must type its icon field as a lucide component`,
+    );
+  }
+
+  const assignments = [...declarations, "lib/game/achievement-checker.ts"];
+  for (const file of assignments) {
+    const source = readFileSync(new URL(file, ROOT), "utf8");
+    assert.doesNotMatch(
+      source,
+      /icon:\s*['"`]/,
+      `${file} still assigns a string to an icon field`,
+    );
+  }
+});
