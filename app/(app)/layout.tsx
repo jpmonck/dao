@@ -1,4 +1,5 @@
 import { MainNav } from "@/components/layout/main-nav";
+import { RouteFocus } from "@/components/ux/route-focus";
 
 /**
  * The learner surface: one navigation bar, one main landmark.
@@ -38,6 +39,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         Skip to content
       </a>
       <MainNav />
+      <RouteFocus />
       <main id="main-content" tabIndex={-1} className="outline-none">
         {children}
       </main>
