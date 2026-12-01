@@ -8,6 +8,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { MessageAnalyzer } from '@/lib/shoulder-angel/message-analyzer';
 import type { Platform } from '@/lib/shoulder-angel/core';
 import { clientAddress, createRateLimiter, RATE_LIMITED_MESSAGE } from '@/lib/api/rate-limit';
+import { readJsonObject } from '@/lib/api/request-body';
 
 /**
  * This route has no account check because the browser extension is usable
@@ -15,6 +16,13 @@ import { clientAddress, createRateLimiter, RATE_LIMITED_MESSAGE } from '@/lib/ap
  * minutes is far past reading a conversation.
  */
 const limiter = createRateLimiter({ limit: 20, windowMs: 10 * 60_000 });
+
+/**
+ * A chat message being read for subtext is a paragraph, not a document. The
+ * model is billed per token, so the ceiling is enforced here rather than hoped
+ * for in the client that calls this.
+ */
+const MAX_ANALYSIS_CHARS = 2_000;
 
 /**
  * `body` is untyped JSON, so the platform arrives as `any` and a cast would
@@ -49,18 +57,40 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const body = await req.json();
+    const body = await readJsonObject(req);
+    if (!body) {
+      return NextResponse.json({ error: 'Body must be a JSON object' }, { status: 400 });
+    }
     const { text, platform = 'general', context } = body;
 
-    if (!text) {
+    if (typeof text !== 'string' || text.trim().length === 0) {
       return NextResponse.json(
         { error: 'Text is required' },
         { status: 400 }
       );
     }
+    if (text.length > MAX_ANALYSIS_CHARS) {
+      return NextResponse.json(
+        { error: `Text must be at most ${MAX_ANALYSIS_CHARS} characters` },
+        { status: 400 }
+      );
+    }
 
     const analyzer = new MessageAnalyzer();
-    const analysis = await analyzer.analyzeIncoming(text, platformOf(platform), context);
+    /**
+     * `context` is untyped JSON. Only the two fields the analyzer reads are
+     * passed on, and only when they are strings, so a nested object cannot
+     * reach the prompt as `[object Object]`.
+     */
+    const contextFields =
+      typeof context === 'object' && context !== null && !Array.isArray(context)
+        ? (context as Record<string, unknown>)
+        : {};
+    const asString = (value: unknown) => (typeof value === 'string' ? value : undefined);
+    const analysis = await analyzer.analyzeIncoming(text, platformOf(platform), {
+      relationship: asString(contextFields.relationship),
+      situation: asString(contextFields.situation),
+    });
 
     return NextResponse.json({
       success: true,

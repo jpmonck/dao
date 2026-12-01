@@ -1,9 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from "@/lib/supabase/server";
+import { readJsonObject } from "@/lib/api/request-body";
 import { createRateLimiter, RATE_LIMITED_MESSAGE } from "@/lib/api/rate-limit";
 
 /** Each reply speaks a new clip; sixty in ten minutes is a long conversation. */
 const limiter = createRateLimiter({ limit: 60, windowMs: 10 * 60_000 });
+
+/** One spoken reply. ElevenLabs and Azure both bill by the character. */
+const MAX_SPEECH_CHARS = 300;
 
 /**
  * ElevenLabs Voice Generation Endpoint
@@ -48,12 +52,26 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const body = await req.json();
+    const body = await readJsonObject(req);
+    if (!body) {
+      return NextResponse.json({ error: "Body must be a JSON object" }, { status: 400 });
+    }
     const { text, speakingStyle, voiceId } = body;
 
-    if (!text) {
+    if (typeof text !== "string" || text.trim().length === 0) {
       return NextResponse.json(
         { error: "Text is required" },
+        { status: 400 }
+      );
+    }
+    /**
+     * Speech is billed per character, and this endpoint speaks one reply line.
+     * A cap keeps a hung client, or a script, from turning the free product
+     * into a paid transcription service.
+     */
+    if (text.length > MAX_SPEECH_CHARS) {
+      return NextResponse.json(
+        { error: `Text must be at most ${MAX_SPEECH_CHARS} characters` },
         { status: 400 }
       );
     }
@@ -71,14 +89,16 @@ export async function POST(req: NextRequest) {
 
     // Determine provider (prefer ElevenLabs, fallback to Azure)
     const provider = hasElevenLabs ? 'elevenlabs' : 'azure';
+    const style = typeof speakingStyle === 'string' ? speakingStyle : 'casual';
+    const requestedVoice = typeof voiceId === 'string' ? voiceId : undefined;
 
     try {
       const { generateSpeech } = await import("@/lib/tts");
       
       const result = await generateSpeech(text, {
         provider,
-        speakingStyle: speakingStyle || 'casual',
-        voiceId,
+        speakingStyle: style,
+        voiceId: requestedVoice,
       });
 
       // TODO: Upload audio to storage (Vercel Blob, Supabase Storage, etc.)

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from "@/lib/supabase/server";
+import { readJsonObject } from "@/lib/api/request-body";
 import { createChatAgent } from "@/lib/mastra/chat-agent";
 import { createRateLimiter, RATE_LIMITED_MESSAGE } from "@/lib/api/rate-limit";
 
@@ -9,6 +10,15 @@ import { createRateLimiter, RATE_LIMITED_MESSAGE } from "@/lib/api/rate-limit";
  * minutes is well past a real conversation lesson; a loop hits it in seconds.
  */
 const limiter = createRateLimiter({ limit: 30, windowMs: 10 * 60_000 });
+
+/**
+ * A single turn is a sentence or two of conversation. The caps are here rather
+ * than in the prompt: history is resent on every turn, so an unbounded array
+ * multiplies the provider bill on each message, and the learner's own browser
+ * is not a trusted measure of "one turn".
+ */
+const MAX_MESSAGE_CHARS = 2_000;
+const MAX_HISTORY_TURNS = 20;
 
 /**
  * AI Chat Endpoint
@@ -52,20 +62,37 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const body = await req.json();
-    const { message, context } = body;
+    const body = await readJsonObject(req);
+    if (!body) {
+      return NextResponse.json({ error: "Body must be a JSON object" }, { status: 400 });
+    }
+    const { message } = body;
 
-    if (!message) {
+    if (typeof message !== "string" || message.trim().length === 0) {
       return NextResponse.json(
         { error: "Message is required" },
         { status: 400 }
       );
     }
+    if (message.length > MAX_MESSAGE_CHARS) {
+      return NextResponse.json(
+        { error: `Message must be at most ${MAX_MESSAGE_CHARS} characters` },
+        { status: 400 }
+      );
+    }
 
-    // Validate context
-    const userLevel = context?.userLevel || 'beginner';
-    const speakingStyle = context?.speakingStyle || 'casual';
-    const conversationHistory = context?.conversationHistory || [];
+    // Validate context: it arrives as untyped JSON, so each field is narrowed
+    // rather than cast — a string where an object was expected used to reach
+    // the prompt builder as `undefined`-shaped data.
+    const context =
+      typeof body.context === "object" && body.context !== null && !Array.isArray(body.context)
+        ? (body.context as Record<string, unknown>)
+        : {};
+    const userLevel = typeof context.userLevel === "string" ? context.userLevel : "beginner";
+    const speakingStyle = typeof context.speakingStyle === "string" ? context.speakingStyle : "casual";
+    const conversationHistory = Array.isArray(context.conversationHistory)
+      ? context.conversationHistory.slice(-MAX_HISTORY_TURNS)
+      : [];
 
     // Check for API key
     if (!process.env.DEEPSEEK_API_KEY) {
@@ -91,10 +118,12 @@ export async function POST(req: NextRequest) {
     });
 
     // Format conversation history
-    const history = conversationHistory.map((msg: any) => ({
-      role: msg.role === 'user' ? 'user' : 'assistant',
-      content: msg.content || msg.message,
-    }));
+    const history = conversationHistory
+      .filter((msg): msg is Record<string, unknown> => typeof msg === 'object' && msg !== null)
+      .map((msg) => ({
+        role: msg.role === 'user' ? ('user' as const) : ('assistant' as const),
+        content: String(msg.content ?? msg.message ?? '').slice(0, MAX_MESSAGE_CHARS),
+      }));
 
     // Get AI response
     const response = await agent.chat(message, history);

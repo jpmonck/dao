@@ -8,6 +8,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { CompositionAssistant } from '@/lib/shoulder-angel/composition-assistant';
 import type { Platform } from '@/lib/shoulder-angel/core';
 import { clientAddress, createRateLimiter, RATE_LIMITED_MESSAGE } from '@/lib/api/rate-limit';
+import { readJsonObject } from '@/lib/api/request-body';
 
 /**
  * Anonymous by design (the extension works without an account) and reachable
@@ -15,6 +16,9 @@ import { clientAddress, createRateLimiter, RATE_LIMITED_MESSAGE } from '@/lib/ap
  * slightly wider than analysis, but still bounded.
  */
 const limiter = createRateLimiter({ limit: 30, windowMs: 10 * 60_000 });
+
+/** One message being drafted. The assistant returns rewrites, not summaries. */
+const MAX_COMPOSE_CHARS = 1_000;
 
 /**
  * `body` is untyped JSON, so the platform arrives as `any` and a cast would
@@ -49,21 +53,36 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const body = await req.json();
+    const body = await readJsonObject(req);
+    if (!body) {
+      return NextResponse.json({ error: 'Body must be a JSON object' }, { status: 400 });
+    }
     const { text, platform = 'general', context } = body;
 
-    if (!text) {
+    if (typeof text !== 'string' || text.trim().length === 0) {
       return NextResponse.json(
         { error: 'Text is required' },
         { status: 400 }
       );
     }
+    if (text.length > MAX_COMPOSE_CHARS) {
+      return NextResponse.json(
+        { error: `Text must be at most ${MAX_COMPOSE_CHARS} characters` },
+        { status: 400 }
+      );
+    }
 
     const assistant = new CompositionAssistant();
-    const suggestions = await assistant.getSuggestions(text, {
-      platform: platformOf(platform),
-      ...context,
-    });
+    /**
+     * `context` is spread, so it must be a plain object of known shape: an
+     * array, a string or a spoofed `platform` key would otherwise reach the
+     * prompt builder as something it did not expect.
+     */
+    const safeContext =
+      context && typeof context === 'object' && !Array.isArray(context)
+        ? { ...context, platform: platformOf(platform) }
+        : { platform: platformOf(platform) };
+    const suggestions = await assistant.getSuggestions(text, safeContext);
 
     return NextResponse.json({
       success: true,
