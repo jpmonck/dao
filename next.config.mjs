@@ -18,10 +18,43 @@ function resolveBuildId() {
   }
 }
 
+/**
+ * Browser hardening the host does not provide.
+ *
+ * There is no Content-Security-Policy here on purpose: Next serialises the
+ * RSC payload into inline `<script>` tags and the theme resolver is an inline
+ * script before paint, so a policy without a nonce would have to allow
+ * `'unsafe-inline'` for scripts — which is the directive's whole value gone.
+ * A nonce needs middleware to thread it through every render, and that is a
+ * change to take with a measured plan, not as one line in a config file.
+ *
+ * The rest is worth having now:
+ *
+ * - `nosniff` stops a browser from re-interpreting a JSON or audio response as
+ *   something executable.
+ * - `frame-ancestors` via `X-Frame-Options` keeps a practice page out of
+ *   somebody else's frame; nothing here is meant to be embedded.
+ * - The microphone stays available to this origin because pronunciation and
+ *   the speaking loop record in the browser, and is denied to everything else.
+ */
+const securityHeaders = [
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "X-Frame-Options", value: "DENY" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  {
+    key: "Permissions-Policy",
+    value: "camera=(), microphone=(self), geolocation=(), payment=(), usb=()",
+  },
+  { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
+];
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   env: {
     NEXT_PUBLIC_BUILD_ID: resolveBuildId(),
+  },
+  async headers() {
+    return [{ source: "/:path*", headers: securityHeaders }];
   },
   images: {
     unoptimized: true,
