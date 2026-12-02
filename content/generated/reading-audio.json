@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T07:58:28.862Z",
+  "generatedAt": "2026-12-02T12:13:30.968Z",
   "provider": "azure",
   "talkers": {
     "zh-CN-XiaoxiaoNeural": {
@@ -21723,6 +21723,494 @@
       "bytes": 11232,
       "voice": "zh-CN-YunyangNeural",
       "talker": "yunyang"
+    },
+    "rd-b7-51#0": {
+      "lang": "zh",
+      "text": "从前有个农民，每天在田里辛苦地工作。",
+      "file": "/audio/reading/1dca37fa3a5c331ec0233518e7ed347fdceef58f.mp3",
+      "bytes": 22464,
+      "voice": "zh-CN-XiaochenNeural",
+      "talker": "xiaochen"
+    },
+    "rd-b7-51#1": {
+      "lang": "zh",
+      "text": "有一天，一只兔子跑得很快，撞在树上死了。",
+      "file": "/audio/reading/c20cce94f5e715731dd33d6ec3737536cea2ffb2.mp3",
+      "bytes": 25776,
+      "voice": "zh-CN-XiaochenNeural",
+      "talker": "xiaochen"
+    },
+    "rd-b7-51#2": {
+      "lang": "zh",
+      "text": "农民没有花力气就得到一只兔子，非常高兴。",
+      "file": "/audio/reading/e1893c2199710ea1600edf90bdfef62a720f3a35.mp3",
+      "bytes": 25776,
+      "voice": "zh-CN-XiaochenNeural",
+      "talker": "xiaochen"
+    },
+    "rd-b7-51#3": {
+      "lang": "zh",
+      "text": "从那天以后，他不再种地了，每天坐在那棵树下面等。",
+      "file": "/audio/reading/657f14b221dbf77811501ec2b5f483371ca23bf9.mp3",
+      "bytes": 29088,
+      "voice": "zh-CN-XiaochenNeural",
+      "talker": "xiaochen"
+    },
+    "rd-b7-51#4": {
+      "lang": "zh",
+      "text": "可是兔子再也没有出现，田里长满了草，秋天什么也没有收到。",
+      "file": "/audio/reading/e645e9e4aa2b71af7601622be4be17d41f380c50.mp3",
+      "bytes": 32688,
+      "voice": "zh-CN-XiaochenNeural",
+      "talker": "xiaochen"
+    },
+    "rd-b7-51#5": {
+      "lang": "zh",
+      "text": "守株待兔的意思是：不劳动，只等运气。",
+      "file": "/audio/reading/208dd14e41b0f96a1e924a5075dd0cbc951cdd26.mp3",
+      "bytes": 23472,
+      "voice": "zh-CN-XiaochenNeural",
+      "talker": "xiaochen"
+    },
+    "rd-b7-51#6": {
+      "lang": "zh",
+      "text": "机会不会自己来。",
+      "file": "/audio/reading/d335574502ea571365be914cb8476f6388b5c5e8.mp3",
+      "bytes": 12240,
+      "voice": "zh-CN-XiaochenNeural",
+      "talker": "xiaochen"
+    },
+    "rd-b7-52#0": {
+      "lang": "zh",
+      "text": "几个人得到一瓶酒，可是酒不够大家喝。",
+      "file": "/audio/reading/30f973ede8c4d0582927b131fcfe14b92aad00ee.mp3",
+      "bytes": 21456,
+      "voice": "zh-CN-YunyeNeural",
+      "talker": "yunye"
+    },
+    "rd-b7-52#1": {
+      "lang": "zh",
+      "text": "有人提议：我们在地上画蛇，谁先画完，谁就喝这瓶酒。",
+      "file": "/audio/reading/e7f29e7ea4cb2e5d5941c525f90229fee3aefeb4.mp3",
+      "bytes": 32400,
+      "voice": "zh-CN-YunyeNeural",
+      "talker": "yunye"
+    },
+    "rd-b7-52#2": {
+      "lang": "zh",
+      "text": "一个人画得最快。",
+      "file": "/audio/reading/4436107c2e1e1abd29ebcd6164d148b3743dcb20.mp3",
+      "bytes": 11232,
+      "voice": "zh-CN-YunyeNeural",
+      "talker": "yunye"
+    },
+    "rd-b7-52#3": {
+      "lang": "zh",
+      "text": "他画完以后看见别人还在画，就说：我还有时间，可以给蛇加上脚。",
+      "file": "/audio/reading/9f05b9cee5f6db5d696a4dd81eb27b80c3ab46a9.mp3",
+      "bytes": 34848,
+      "voice": "zh-CN-YunyeNeural",
+      "talker": "yunye"
+    },
+    "rd-b7-52#4": {
+      "lang": "zh",
+      "text": "他正画脚的时候，另一个人画完了，拿起酒说：蛇本来没有脚，你画的不是蛇。",
+      "file": "/audio/reading/183cc86c12e47e308c769700aa57cd5d3075c8d4.mp3",
+      "bytes": 40608,
+      "voice": "zh-CN-YunyeNeural",
+      "talker": "yunye"
+    },
+    "rd-b7-52#5": {
+      "lang": "zh",
+      "text": "说完就把酒喝了。",
+      "file": "/audio/reading/57061d3c9dce4cfa933a0c684757702ba001a1aa.mp3",
+      "bytes": 11664,
+      "voice": "zh-CN-YunyeNeural",
+      "talker": "yunye"
+    },
+    "rd-b7-52#6": {
+      "lang": "zh",
+      "text": "画蛇添足的意思是：做了多余的事，反而不好。",
+      "file": "/audio/reading/37a2ba119da017f77ddcc3f1eb72a2c9512a2644.mp3",
+      "bytes": 26352,
+      "voice": "zh-CN-YunyeNeural",
+      "talker": "yunye"
+    },
+    "rd-b7-53#0": {
+      "lang": "zh",
+      "text": "一个农民的羊圈破了一个洞。",
+      "file": "/audio/reading/0fbe92eccbbc29a2d192ae86b35d0b6e1282c95d.mp3",
+      "bytes": 17136,
+      "voice": "zh-CN-XiaochenNeural",
+      "talker": "xiaochen"
+    },
+    "rd-b7-53#1": {
+      "lang": "zh",
+      "text": "夜里，狼从洞里进去，吃了一只羊。",
+      "file": "/audio/reading/39d23c22d95a529704243c3ee14dc957bef361a4.mp3",
+      "bytes": 21888,
+      "voice": "zh-CN-XiaochenNeural",
+      "talker": "xiaochen"
+    },
+    "rd-b7-53#2": {
+      "lang": "zh",
+      "text": "邻居说：快把洞补上吧。",
+      "file": "/audio/reading/0c660337d1fc77d4584c779c433675dc20b6c928.mp3",
+      "bytes": 16416,
+      "voice": "zh-CN-XiaochenNeural",
+      "talker": "xiaochen"
+    },
+    "rd-b7-53#3": {
+      "lang": "zh",
+      "text": "农民说：羊已经丢了，补也没有用。",
+      "file": "/audio/reading/ef4c01a28309b942088516d67d927dc3d56b9520.mp3",
+      "bytes": 21168,
+      "voice": "zh-CN-XiaochenNeural",
+      "talker": "xiaochen"
+    },
+    "rd-b7-53#4": {
+      "lang": "zh",
+      "text": "第二天早上，他又少了一只羊。",
+      "file": "/audio/reading/b1c90607f2079c788b0ca91161157afd946f8bcc.mp3",
+      "bytes": 16992,
+      "voice": "zh-CN-XiaochenNeural",
+      "talker": "xiaochen"
+    },
+    "rd-b7-53#5": {
+      "lang": "zh",
+      "text": "这次他马上把洞补好，从此再也没有丢过羊。",
+      "file": "/audio/reading/e48468adb09b01609faadd300d814282b2ce483c.mp3",
+      "bytes": 23904,
+      "voice": "zh-CN-XiaochenNeural",
+      "talker": "xiaochen"
+    },
+    "rd-b7-53#6": {
+      "lang": "zh",
+      "text": "亡羊补牢的意思是：出了问题以后马上改，还不算晚。",
+      "file": "/audio/reading/844f4969ce2b9335a50cf717a378f89ea655752d.mp3",
+      "bytes": 29664,
+      "voice": "zh-CN-XiaochenNeural",
+      "talker": "xiaochen"
+    },
+    "rd-b7-54#0": {
+      "lang": "zh",
+      "text": "一只青蛙住在一口井里。",
+      "file": "/audio/reading/77ba980632ec02b2d2f5d47cecbf7f29bd645922.mp3",
+      "bytes": 15840,
+      "voice": "zh-CN-YunyangNeural",
+      "talker": "yunyang"
+    },
+    "rd-b7-54#1": {
+      "lang": "zh",
+      "text": "它觉得井里很舒服，天空也就是井口那么大。",
+      "file": "/audio/reading/954c16b9f8d60602664a124b24a9b8dc34e71c7d.mp3",
+      "bytes": 23904,
+      "voice": "zh-CN-YunyangNeural",
+      "talker": "yunyang"
+    },
+    "rd-b7-54#2": {
+      "lang": "zh",
+      "text": "有一天，一只从东海来的大鸟停在井边。",
+      "file": "/audio/reading/4a88af04cab583047b716f0a1f06d48aebb03647.mp3",
+      "bytes": 24336,
+      "voice": "zh-CN-YunyangNeural",
+      "talker": "yunyang"
+    },
+    "rd-b7-54#3": {
+      "lang": "zh",
+      "text": "青蛙问它：你从哪里来？",
+      "file": "/audio/reading/c0697e1fec2ca02465887d4c891bea19d1cce402.mp3",
+      "bytes": 14256,
+      "voice": "zh-CN-YunyangNeural",
+      "talker": "yunyang"
+    },
+    "rd-b7-54#4": {
+      "lang": "zh",
+      "text": "大鸟说了海的样子：海很大，看不到边。",
+      "file": "/audio/reading/a0f317aea2db30ada6a6cb734f6e964e9e35d9f7.mp3",
+      "bytes": 22032,
+      "voice": "zh-CN-YunyangNeural",
+      "talker": "yunyang"
+    },
+    "rd-b7-54#5": {
+      "lang": "zh",
+      "text": "青蛙听了，才知道自己想得太小。",
+      "file": "/audio/reading/d043859656ee54d4c72211fd9d7732d47818d3f3.mp3",
+      "bytes": 19296,
+      "voice": "zh-CN-YunyangNeural",
+      "talker": "yunyang"
+    },
+    "rd-b7-54#6": {
+      "lang": "zh",
+      "text": "井底之蛙的意思是：见识少，却以为自己什么都知道。",
+      "file": "/audio/reading/ed157945f6d721d2726e1ff7ec072b520a1610e8.mp3",
+      "bytes": 28656,
+      "voice": "zh-CN-YunyangNeural",
+      "talker": "yunyang"
+    },
+    "rd-b7-55#0": {
+      "lang": "zh",
+      "text": "一个人想偷走别人门上的铃。",
+      "file": "/audio/reading/b49bff05856fa204228a0df34d3e05f23f0f022c.mp3",
+      "bytes": 17424,
+      "voice": "zh-CN-YunfengNeural",
+      "talker": "yunfeng"
+    },
+    "rd-b7-55#1": {
+      "lang": "zh",
+      "text": "他知道铃一响就会被人发现，于是想了一个办法：把自己的耳朵捂住。",
+      "file": "/audio/reading/7d9fe4f4658cfcb67b4d49f9a682a7d7dbc03585.mp3",
+      "bytes": 35136,
+      "voice": "zh-CN-YunfengNeural",
+      "talker": "yunfeng"
+    },
+    "rd-b7-55#2": {
+      "lang": "zh",
+      "text": "他捂住耳朵去拿铃，铃声还是很大，主人立刻就出来了。",
+      "file": "/audio/reading/169a048d8f481231c985666b4f93e6afbf74a568.mp3",
+      "bytes": 27792,
+      "voice": "zh-CN-YunfengNeural",
+      "talker": "yunfeng"
+    },
+    "rd-b7-55#3": {
+      "lang": "zh",
+      "text": "掩耳盗铃的意思是：自己听不见，就以为别人也听不见。",
+      "file": "/audio/reading/e36196ae0003b4d6e84d4aced9b309b17a8f7bdb.mp3",
+      "bytes": 27936,
+      "voice": "zh-CN-YunfengNeural",
+      "talker": "yunfeng"
+    },
+    "rd-b7-55#4": {
+      "lang": "zh",
+      "text": "骗自己是没有用的。",
+      "file": "/audio/reading/763cf553689ef6bce315f2ce3db8083506097bc6.mp3",
+      "bytes": 14112,
+      "voice": "zh-CN-YunfengNeural",
+      "talker": "yunfeng"
+    },
+    "rd-b7-56#0": {
+      "lang": "zh",
+      "text": "古时候，一位老人住在边境附近。",
+      "file": "/audio/reading/60462c26c4fb84f58d4164d8fa375d8f6e20fcf1.mp3",
+      "bytes": 21888,
+      "voice": "zh-CN-XiaozhenNeural",
+      "talker": "xiaozhen"
+    },
+    "rd-b7-56#1": {
+      "lang": "zh",
+      "text": "有一天，他家的马跑了。",
+      "file": "/audio/reading/e89b6ef7910d205fd05d45211a950b18452b65f2.mp3",
+      "bytes": 17712,
+      "voice": "zh-CN-XiaozhenNeural",
+      "talker": "xiaozhen"
+    },
+    "rd-b7-56#2": {
+      "lang": "zh",
+      "text": "邻居来安慰他，老人说：这也许是一件好事。",
+      "file": "/audio/reading/9e3742055dd113332387cc87d554de04f6670446.mp3",
+      "bytes": 29808,
+      "voice": "zh-CN-XiaozhenNeural",
+      "talker": "xiaozhen"
+    },
+    "rd-b7-56#3": {
+      "lang": "zh",
+      "text": "几个月以后，那匹马带回了一匹好马。",
+      "file": "/audio/reading/79db5ffc4e98d20af0a1d0769804fa54e7ee0c27.mp3",
+      "bytes": 23904,
+      "voice": "zh-CN-XiaozhenNeural",
+      "talker": "xiaozhen"
+    },
+    "rd-b7-56#4": {
+      "lang": "zh",
+      "text": "邻居来祝贺，老人说：这也许是一件坏事。",
+      "file": "/audio/reading/76c62c751eadfee5857e083a041571ef0533e896.mp3",
+      "bytes": 29952,
+      "voice": "zh-CN-XiaozhenNeural",
+      "talker": "xiaozhen"
+    },
+    "rd-b7-56#5": {
+      "lang": "zh",
+      "text": "后来他的儿子骑马摔伤了腿，可是因为腿伤，儿子没有去打仗，保住了性命。",
+      "file": "/audio/reading/cd6c8f18e846172e9315b9d6df7958c3e6c63faa.mp3",
+      "bytes": 43488,
+      "voice": "zh-CN-XiaozhenNeural",
+      "talker": "xiaozhen"
+    },
+    "rd-b7-56#6": {
+      "lang": "zh",
+      "text": "塞翁失马的意思是：坏事可能变成好事，好事也可能变成坏事。",
+      "file": "/audio/reading/9992868dc18e809a676bdc2f403f07ad8937daeb.mp3",
+      "bytes": 39888,
+      "voice": "zh-CN-XiaozhenNeural",
+      "talker": "xiaozhen"
+    },
+    "rd-b7-57#0": {
+      "lang": "zh",
+      "text": "一个人坐船过江，他的剑掉进了水里。",
+      "file": "/audio/reading/ae99ce31915b8d81797deb35960820cd44b013d9.mp3",
+      "bytes": 21888,
+      "voice": "zh-CN-YunyangNeural",
+      "talker": "yunyang"
+    },
+    "rd-b7-57#1": {
+      "lang": "zh",
+      "text": "他不慌不忙，在船边刻了一个记号，说：我的剑是从这里掉的。",
+      "file": "/audio/reading/20c53593691494d6bcabf461179339d65f916bca.mp3",
+      "bytes": 32976,
+      "voice": "zh-CN-YunyangNeural",
+      "talker": "yunyang"
+    },
+    "rd-b7-57#2": {
+      "lang": "zh",
+      "text": "船到了对岸，他才从记号那里下水找剑。",
+      "file": "/audio/reading/14c84984b8d79352522ea67d950f1431e50ac3a1.mp3",
+      "bytes": 22896,
+      "voice": "zh-CN-YunyangNeural",
+      "talker": "yunyang"
+    },
+    "rd-b7-57#3": {
+      "lang": "zh",
+      "text": "船已经走了很远，剑却还在原来的地方，他当然找不到。",
+      "file": "/audio/reading/6d33de25c04081245f8f53759a2f92b05eb43492.mp3",
+      "bytes": 30240,
+      "voice": "zh-CN-YunyangNeural",
+      "talker": "yunyang"
+    },
+    "rd-b7-57#4": {
+      "lang": "zh",
+      "text": "刻舟求剑的意思是：情况变了，方法却不改。",
+      "file": "/audio/reading/7340949fccb17726d4b3fddfe08404c56b3ba9b5.mp3",
+      "bytes": 25056,
+      "voice": "zh-CN-YunyangNeural",
+      "talker": "yunyang"
+    },
+    "rd-b7-58#0": {
+      "lang": "zh",
+      "text": "一个人很喜欢弹琴。",
+      "file": "/audio/reading/9b0ebceeea56d095a0c6fecfd3884c318f347c71.mp3",
+      "bytes": 16128,
+      "voice": "zh-CN-YunjianNeural",
+      "talker": "yunjian"
+    },
+    "rd-b7-58#1": {
+      "lang": "zh",
+      "text": "有一天，他看见一头牛在吃草，就坐下来给牛弹了一首很难的曲子。",
+      "file": "/audio/reading/a46d1e89100ad3ab8173d0e92efd160b6f2e8e38.mp3",
+      "bytes": 39024,
+      "voice": "zh-CN-YunjianNeural",
+      "talker": "yunjian"
+    },
+    "rd-b7-58#2": {
+      "lang": "zh",
+      "text": "牛一直低头吃草，好像什么也没有听见。",
+      "file": "/audio/reading/c850865b6aab9ebe389d47bbe05a56d9c3bbf73c.mp3",
+      "bytes": 25488,
+      "voice": "zh-CN-YunjianNeural",
+      "talker": "yunjian"
+    },
+    "rd-b7-58#3": {
+      "lang": "zh",
+      "text": "他又弹了一首简单的曲子，牛还是吃草。",
+      "file": "/audio/reading/dd5cd8bb7f71bc0f17994161fa0aec9a1d89e903.mp3",
+      "bytes": 26352,
+      "voice": "zh-CN-YunjianNeural",
+      "talker": "yunjian"
+    },
+    "rd-b7-58#4": {
+      "lang": "zh",
+      "text": "他终于明白：牛听不懂音乐，不是曲子不好。",
+      "file": "/audio/reading/852baf1689ef1ae7758dd5036882f9182a01a1ef.mp3",
+      "bytes": 27504,
+      "voice": "zh-CN-YunjianNeural",
+      "talker": "yunjian"
+    },
+    "rd-b7-58#5": {
+      "lang": "zh",
+      "text": "对牛弹琴的意思是：对不懂的人说很深的话，白费力气。",
+      "file": "/audio/reading/e0092979212c3a105d0f4309583788c89452c91b.mp3",
+      "bytes": 34848,
+      "voice": "zh-CN-YunjianNeural",
+      "talker": "yunjian"
+    },
+    "rd-b7-59#0": {
+      "lang": "zh",
+      "text": "一个人想挖一口井。",
+      "file": "/audio/reading/f3da634c27a3f8e3addbd3494138139645a0c866.mp3",
+      "bytes": 13680,
+      "voice": "zh-CN-XiaozhenNeural",
+      "talker": "xiaozhen"
+    },
+    "rd-b7-59#1": {
+      "lang": "zh",
+      "text": "他挖了很深，还是没有水，就放弃了。",
+      "file": "/audio/reading/5b60610f08fd95b42a5b58644b17db4927000996.mp3",
+      "bytes": 25344,
+      "voice": "zh-CN-XiaozhenNeural",
+      "talker": "xiaozhen"
+    },
+    "rd-b7-59#2": {
+      "lang": "zh",
+      "text": "后来别人在同一个地方接着挖，只多挖了几下，水就出来了。",
+      "file": "/audio/reading/be5d8c001314deac4fd18f0017355cb7ec17bfec.mp3",
+      "bytes": 37296,
+      "voice": "zh-CN-XiaozhenNeural",
+      "talker": "xiaozhen"
+    },
+    "rd-b7-59#3": {
+      "lang": "zh",
+      "text": "半途而废的意思是：事情做到一半就停下来。",
+      "file": "/audio/reading/2daf3c9f6575668494f34825e16cc9a66c9c747c.mp3",
+      "bytes": 27648,
+      "voice": "zh-CN-XiaozhenNeural",
+      "talker": "xiaozhen"
+    },
+    "rd-b7-59#4": {
+      "lang": "zh",
+      "text": "很多时候，成功只差一点点。",
+      "file": "/audio/reading/b94a581f9bf49121e776a6feb2bc0c3585b8c24a.mp3",
+      "bytes": 22608,
+      "voice": "zh-CN-XiaozhenNeural",
+      "talker": "xiaozhen"
+    },
+    "rd-b7-60#0": {
+      "lang": "zh",
+      "text": "学校门口的路很窄，早上常常堵车。",
+      "file": "/audio/reading/4007174741b66e0bbf29125a67404fe0c0c5872f.mp3",
+      "bytes": 22752,
+      "voice": "zh-CN-XiaochenNeural",
+      "talker": "xiaochen"
+    },
+    "rd-b7-60#1": {
+      "lang": "zh",
+      "text": "后来学校建议大家走路或者骑车来上学。",
+      "file": "/audio/reading/dfd2dc09216bb0cfef94a9406e3a4b0763c39df7.mp3",
+      "bytes": 24624,
+      "voice": "zh-CN-XiaochenNeural",
+      "talker": "xiaochen"
+    },
+    "rd-b7-60#2": {
+      "lang": "zh",
+      "text": "这样，路上不堵了，学生每天也多了一点运动。",
+      "file": "/audio/reading/15f321d83041cfce67b69fbc2ef56437ef6866a2.mp3",
+      "bytes": 26784,
+      "voice": "zh-CN-XiaochenNeural",
+      "talker": "xiaochen"
+    },
+    "rd-b7-60#3": {
+      "lang": "zh",
+      "text": "大家说这是一个一举两得的好办法。",
+      "file": "/audio/reading/c941d8532383e7689f907cf9834e3f881e5b930c.mp3",
+      "bytes": 20448,
+      "voice": "zh-CN-XiaochenNeural",
+      "talker": "xiaochen"
+    },
+    "rd-b7-60#4": {
+      "lang": "zh",
+      "text": "一举两得的意思是：做一件事，得到两个好处。",
+      "file": "/audio/reading/c03e7b99c201f496229056555a7412c48688863d.mp3",
+      "bytes": 26496,
+      "voice": "zh-CN-XiaochenNeural",
+      "talker": "xiaochen"
     }
   }
 }

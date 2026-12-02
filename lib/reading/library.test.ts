@@ -30,10 +30,11 @@ const ROOT = process.cwd();
  * Bands 5–7 reached fifty each first, because a learner climbing past Band 4
  * runs out of graded input. Bands 1–4 then caught up: a beginner spends their
  * first months in those bands, and 3,000 characters of graded reading is a few
- * hours, not the volume that makes reading comfortable. The whole library is
- * now seven bands of fifty.
+ * hours, not the volume that makes reading comfortable. Band 7 then took the
+ * chengyu corpus: ten four-character idioms told as stories, the first
+ * classical-register reading in the library.
  */
-const LIBRARY_FLOOR = 350;
+const LIBRARY_FLOOR = 360;
 
 /** Per-band minimums. Growth is fine; losing a band is not. */
 const BAND_FLOORS: Record<number, number> = {
@@ -43,7 +44,7 @@ const BAND_FLOORS: Record<number, number> = {
   4: 50,
   5: 50,
   6: 50,
-  7: 50,
+  7: 60,
 };
 
 function source(relative: string): string {
@@ -97,6 +98,25 @@ describe("graded reading library", () => {
         (byBand.get(band) ?? 0) >= BAND_FLOORS[band]!,
         `HSK ${band} has ${byBand.get(band) ?? 0} items, below its ${BAND_FLOORS[band]} floor`,
       );
+    }
+  });
+
+  it("carries the chengyu corpus: idiom, story, and the four characters explained", () => {
+    const idioms = libraryItems().filter((item) => item.genre === "chengyu");
+    assert.ok(idioms.length >= 10, `only ${idioms.length} chengyu items`);
+    for (const item of idioms) {
+      assert.equal(item.band, 7, `${item.id} is a chengyu outside HSK 7`);
+      // A chengyu item is a story *plus* the explanation. The idiom appears in
+      // the final paragraph, which is the one that says what it means.
+      const closing = item.paragraphs.at(-1) ?? "";
+      assert.ok(closing.includes(item.title), `${item.id} never restates its idiom`);
+      assert.ok(/的意思是/.test(closing), `${item.id} does not gloss its idiom`);
+      // The note is where the four characters are taken apart; without it the
+      // item is a story with a strange word at the end.
+      assert.ok(item.notes?.includes("Chengyu"), `${item.id} has no chengyu note`);
+      for (const character of item.title) {
+        assert.ok(item.notes!.includes(character), `${item.id} note skips ${character}`);
+      }
     }
   });
 

@@ -4321,6 +4321,116 @@
       "en": "Dear Sir at the management office, hello. I live on the third floor. Lately the lift in our building breaks often, sometimes twice a week. There are elderly people and children in the building, and the stairs are very inconvenient for them. I hope you can repair it soon and tell us when it will be done. Thank you!",
       "names": [],
       "notes": "Band 4. A complaint letter that is specific and polite, which is the hard version."
+    },
+    {
+      "id": "rd-b7-51",
+      "band": 7,
+      "genre": "chengyu",
+      "title": "守株待兔",
+      "setting": "A farmer, one lucky hare, and the field he stopped working. The story behind 守株待兔.",
+      "hanzi": "从前有个农民，每天在田里辛苦地工作。有一天，一只兔子跑得很快，撞在树上死了。农民没有花力气就得到一只兔子，非常高兴。\n从那天以后，他不再种地了，每天坐在那棵树下面等。可是兔子再也没有出现，田里长满了草，秋天什么也没有收到。\n守株待兔的意思是：不劳动，只等运气。机会不会自己来。",
+      "en": "Once there was a farmer who worked hard in his field every day. One day a hare ran very fast and died after hitting a tree. The farmer had got a hare without spending any effort, and he was delighted.\n\nFrom that day on he stopped farming. Every day he sat under that tree and waited. But no hare ever appeared again. The field filled with weeds, and in the autumn he harvested nothing.\n\n守株待兔 means: not working, just waiting for luck. Opportunity will not walk over to you.",
+      "names": [],
+      "notes": "Band 7. Chengyu: 守 (guard) + 株 (the stump of a tree) + 待 (wait for) + 兔 (hare). The story is the standard telling; the target is that a learner can meet the idiom in a headline and know where it comes from."
+    },
+    {
+      "id": "rd-b7-52",
+      "band": 7,
+      "genre": "chengyu",
+      "title": "画蛇添足",
+      "setting": "A wager, a pot of wine, and the man who could not stop improving his drawing. The story behind 画蛇添足.",
+      "hanzi": "几个人得到一瓶酒，可是酒不够大家喝。有人提议：我们在地上画蛇，谁先画完，谁就喝这瓶酒。\n一个人画得最快。他画完以后看见别人还在画，就说：我还有时间，可以给蛇加上脚。他正画脚的时候，另一个人画完了，拿起酒说：蛇本来没有脚，你画的不是蛇。说完就把酒喝了。\n画蛇添足的意思是：做了多余的事，反而不好。",
+      "en": "Several people were given a pot of wine, but there was not enough for everyone. Someone suggested: let us draw snakes on the ground, and whoever finishes first drinks the wine.\n\nOne man drew fastest. When he had finished he saw that the others were still drawing, so he said: I still have time, I can add feet to my snake. While he was drawing the feet, another man finished and picked up the wine, saying: a snake has no feet to begin with, what you drew is not a snake. Then he drank it.\n\n画蛇添足 means: doing something superfluous and ruining it. Improvement past the point of enough is damage.",
+      "names": [],
+      "notes": "Band 7. Chengyu: 画 (draw) + 蛇 (snake) + 添 (add) + 足 (feet). The modern use is usually a mild warning — a report, a design, a joke told one beat too long."
+    },
+    {
+      "id": "rd-b7-53",
+      "band": 7,
+      "genre": "chengyu",
+      "title": "亡羊补牢",
+      "setting": "A hole in a pen, a wolf, and the neighbour who was right. The story behind 亡羊补牢.",
+      "hanzi": "一个农民的羊圈破了一个洞。夜里，狼从洞里进去，吃了一只羊。邻居说：快把洞补上吧。农民说：羊已经丢了，补也没有用。\n第二天早上，他又少了一只羊。这次他马上把洞补好，从此再也没有丢过羊。\n亡羊补牢的意思是：出了问题以后马上改，还不算晚。",
+      "en": "A farmer's sheep pen had a hole in it. In the night a wolf came through the hole and ate a sheep. The neighbour said: mend the hole quickly. The farmer said: the sheep is already lost, mending it is pointless.\n\nThe next morning he had lost another sheep. This time he mended the hole at once, and from then on he never lost another.\n\n亡羊补牢 means: fixing a problem as soon as it is understood is not too late.",
+      "names": [],
+      "notes": "Band 7. Chengyu: 亡 (lose) + 羊 (sheep) + 补 (mend) + 牢 (pen, enclosure). It is usually completed with 为时未晚 — 'still not too late' — which is exactly what the story asks the reader to infer."
+    },
+    {
+      "id": "rd-b7-54",
+      "band": 7,
+      "genre": "chengyu",
+      "title": "井底之蛙",
+      "setting": "A frog who thought the well was the world, and a bird from the Eastern Sea. The story behind 井底之蛙.",
+      "hanzi": "一只青蛙住在一口井里。它觉得井里很舒服，天空也就是井口那么大。\n有一天，一只从东海来的大鸟停在井边。青蛙问它：你从哪里来？大鸟说了海的样子：海很大，看不到边。青蛙听了，才知道自己想得太小。\n井底之蛙的意思是：见识少，却以为自己什么都知道。",
+      "en": "A frog lived at the bottom of a well. He found the well comfortable, and the sky, to him, was exactly as wide as the mouth of the well.\n\nOne day a great bird that had come from the Eastern Sea stopped at the edge of the well. The frog asked where it had come from. The bird described the sea: the sea is vast, you cannot see its edge. Hearing this, the frog understood for the first time how small his idea of the world had been.\n\n井底之蛙 means: someone with narrow experience who believes they know everything.",
+      "names": [],
+      "notes": "Band 7. Chengyu: 井 (well) + 底 (bottom) + 之 (of) + 蛙 (frog). 之 is the classical possessive, the grammar that makes a chengyu read differently from modern prose."
+    },
+    {
+      "id": "rd-b7-55",
+      "band": 7,
+      "genre": "chengyu",
+      "title": "掩耳盗铃",
+      "setting": "A thief with a plan for the noise, and a bell that did not care. The story behind 掩耳盗铃.",
+      "hanzi": "一个人想偷走别人门上的铃。他知道铃一响就会被人发现，于是想了一个办法：把自己的耳朵捂住。\n他捂住耳朵去拿铃，铃声还是很大，主人立刻就出来了。\n掩耳盗铃的意思是：自己听不见，就以为别人也听不见。骗自己是没有用的。",
+      "en": "A man decided to steal a bell from someone's door. He knew that the moment the bell rang he would be caught, so he thought of a solution: cover his own ears.\n\nHe covered his ears and reached for the bell. The bell rang as loudly as ever, and the owner came out at once.\n\n掩耳盗铃 means: assuming that because you cannot hear it, nobody else can. Lying to yourself does not change the facts.",
+      "names": [],
+      "notes": "Band 7. Chengyu: 掩 (cover) + 耳 (ears) + 盗 (steal) + 铃 (bell). It is the idiom for motivated reasoning, and it is used in argument, not just in jokes."
+    },
+    {
+      "id": "rd-b7-56",
+      "band": 7,
+      "genre": "chengyu",
+      "title": "塞翁失马",
+      "setting": "A lost horse, a good horse, a broken leg and a war. The story behind 塞翁失马.",
+      "hanzi": "古时候，一位老人住在边境附近。有一天，他家的马跑了。邻居来安慰他，老人说：这也许是一件好事。\n几个月以后，那匹马带回了一匹好马。邻居来祝贺，老人说：这也许是一件坏事。\n后来他的儿子骑马摔伤了腿，可是因为腿伤，儿子没有去打仗，保住了性命。\n塞翁失马的意思是：坏事可能变成好事，好事也可能变成坏事。",
+      "en": "Long ago an old man lived near the frontier. One day his horse ran away. The neighbours came to comfort him, and the old man said: perhaps this is a good thing.\n\nA few months later the horse came back leading a fine horse. The neighbours came to congratulate him, and the old man said: perhaps this is a bad thing.\n\nLater his son fell from the fine horse and broke his leg — but because of the injury the son was not sent to war, and his life was spared.\n\n塞翁失马 means: a misfortune may turn into a blessing, and a blessing into a misfortune.",
+      "names": [],
+      "notes": "Band 7. Chengyu: 塞 (the frontier passes) + 翁 (old man) + 失 (lose) + 马 (horse). The full form continues 焉知非福 — 'how do you know it is not a blessing' — and that half is the one people quote."
+    },
+    {
+      "id": "rd-b7-57",
+      "band": 7,
+      "genre": "chengyu",
+      "title": "刻舟求剑",
+      "setting": "A sword lost over the side, a notch on the gunwale, and a boat that kept moving. The story behind 刻舟求剑.",
+      "hanzi": "一个人坐船过江，他的剑掉进了水里。他不慌不忙，在船边刻了一个记号，说：我的剑是从这里掉的。\n船到了对岸，他才从记号那里下水找剑。船已经走了很远，剑却还在原来的地方，他当然找不到。\n刻舟求剑的意思是：情况变了，方法却不改。",
+      "en": "A man was crossing a river by boat when his sword fell into the water. Unhurried, he cut a notch in the side of the boat and said: my sword fell in right here.\n\nWhen the boat reached the far bank he lowered himself into the water at the notch to look for the sword. The boat had travelled a long way; the sword was still where it had fallen. Of course he did not find it.\n\n刻舟求剑 means: keeping a method that no longer fits the situation.",
+      "names": [],
+      "notes": "Band 7. Chengyu: 刻 (carve) + 舟 (boat) + 求 (seek) + 剑 (sword). It is the idiom for a process that was right last year and is wrong this year."
+    },
+    {
+      "id": "rd-b7-58",
+      "band": 7,
+      "genre": "chengyu",
+      "title": "对牛弹琴",
+      "setting": "A fine piece of music, an ox eating grass, and a lesson about audiences. The story behind 对牛弹琴.",
+      "hanzi": "一个人很喜欢弹琴。有一天，他看见一头牛在吃草，就坐下来给牛弹了一首很难的曲子。牛一直低头吃草，好像什么也没有听见。\n他又弹了一首简单的曲子，牛还是吃草。他终于明白：牛听不懂音乐，不是曲子不好。\n对牛弹琴的意思是：对不懂的人说很深的话，白费力气。",
+      "en": "A man loved playing the lute. One day he saw an ox grazing and sat down to play it a difficult piece. The ox kept its head down, eating, as if it had heard nothing.\n\nHe played a simple tune; the ox went on grazing. At last he understood: the ox does not understand music. The piece was not the problem.\n\n对牛弹琴 means: explaining something deep to someone who cannot follow it — wasted effort, and usually the speaker's fault.",
+      "names": [],
+      "notes": "Band 7. Chengyu: 对 (towards) + 牛 (ox) + 弹 (pluck) + 琴 (a stringed instrument). In modern use it is usually self-deprecating, or a criticism of the speaker rather than the listener."
+    },
+    {
+      "id": "rd-b7-59",
+      "band": 7,
+      "genre": "chengyu",
+      "title": "半途而废",
+      "setting": "A well dug almost deep enough, and the person who stopped. The story behind 半途而废.",
+      "hanzi": "一个人想挖一口井。他挖了很深，还是没有水，就放弃了。\n后来别人在同一个地方接着挖，只多挖了几下，水就出来了。\n半途而废的意思是：事情做到一半就停下来。很多时候，成功只差一点点。",
+      "en": "A man wanted to dig a well. He dug very deep and still found no water, so he gave up.\n\nLater someone else carried on digging in the same spot, struck water after only a few more strokes, and the well was finished.\n\n半途而废 means: stopping when the work is half done. Very often success was only a little further on.",
+      "names": [],
+      "notes": "Band 7. Chengyu: 半 (half) + 途 (the way) + 而 (and then) + 废 (abandon). 而 is the classical connective; it is the same 而 a learner meets in 而且, doing a different job."
+    },
+    {
+      "id": "rd-b7-60",
+      "band": 7,
+      "genre": "chengyu",
+      "title": "一举两得",
+      "setting": "A narrow road, a school run, and a policy that fixed two things at once. The story behind 一举两得.",
+      "hanzi": "学校门口的路很窄，早上常常堵车。后来学校建议大家走路或者骑车来上学。\n这样，路上不堵了，学生每天也多了一点运动。大家说这是一个一举两得的好办法。\n一举两得的意思是：做一件事，得到两个好处。",
+      "en": "The road at the school gate was narrow, and there was a traffic jam every morning. Then the school suggested that students walk or cycle to school.\n\nNow the road is clear, and the students get a little exercise every day. Everyone says this is a 一举两得 arrangement.\n\n一举两得 means: doing one thing and gaining two benefits.",
+      "names": [],
+      "notes": "Band 7. Chengyu: 一 (one) + 举 (act) + 两 (two) + 得 (gains). This one is still fully productive in modern Chinese and appears in ordinary conversation, which is why it closes the set."
     }
   ]
 }
