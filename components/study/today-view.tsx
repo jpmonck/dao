@@ -320,13 +320,29 @@ export function TodayView({ unitsByBand, defaultBand }: TodayViewProps) {
   }
 
   if (!ready) {
+    /*
+     * The first paint is the page a crawler and a slow phone see, so it carries
+     * the real title and one true sentence rather than an empty rule and the
+     * word "Loading". The plan arrives a frame later, composed from storage
+     * this render cannot read without splitting the markup in two.
+     */
     return (
-      <>
-        <div className="mx-auto w-full max-w-5xl px-4 py-12 sm:px-6">
-          <div className="h-32 border-y border-border" />
-          <p className="sr-only">Loading your session</p>
-        </div>
-      </>
+      <div className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
+        <header aria-busy="true">
+          <p className="text-micro uppercase text-text-muted">Today</p>
+          <h1 className="mt-3 max-w-[20ch] font-display text-display text-text">
+            Today&rsquo;s practice
+          </h1>
+          <p className="mt-3 max-w-[64ch] text-body leading-[1.625] text-text-muted">
+            One session, composed from what this browser already knows:
+            placement, completed units, due cards and drill evidence.
+          </p>
+        </header>
+        <div className="mt-8 h-32 border-y border-border" aria-hidden="true" />
+        <p className="sr-only" role="status">
+          Loading your session
+        </p>
+      </div>
     );
   }
 

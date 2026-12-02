@@ -1167,6 +1167,23 @@ test("a 404 inside the group does not draw a second bar", () => {
   );
 });
 
+/**
+ * One document, one title. A component that is always embedded in a page that
+ * already owns the h1 must not render another: the unit page carried two
+ * identical h1s (its own and the dialogue player's), so the outline restarted
+ * mid-page and a screen reader announced the same title twice.
+ */
+test("an embedded section does not claim the page's only h1", () => {
+  const root = new URL("../../", import.meta.url).pathname;
+  const player = withoutComments(
+    readFileSync(join(root, "components/audio/AudioLessonPlayer.tsx"), "utf8"),
+  );
+  assert.ok(
+    !/<h1[\s>]/.test(player),
+    "the dialogue player renders an <h1>; it is only ever mounted inside the unit page, which already owns the h1 — use <h2>",
+  );
+});
+
 test("the main-landmark scan fails on a planted second landmark, so it can do its job", async () => {
   const { mkdtempSync, mkdirSync, writeFileSync, rmSync } = await import("node:fs");
   const { tmpdir } = await import("node:os");

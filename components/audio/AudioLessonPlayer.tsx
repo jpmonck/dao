@@ -767,9 +767,15 @@ export function AudioLessonPlayer({
       <header className="space-y-2">
         <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1">
           <div className="min-w-0">
-            <h1 lang="zh-CN" className="text-lg font-semibold sm:text-xl">
+            {/*
+              h2, not h1: this player is always embedded in the unit page,
+              whose own h1 is the same unit title. Two identical h1s gave one
+              document two titles and a screen-reader outline that restarts in
+              the middle of the page.
+            */}
+            <h2 lang="zh-CN" className="text-lg font-semibold sm:text-xl">
               {script.title}
-            </h1>
+            </h2>
             <p lang="zh-CN" className="text-sm text-muted-foreground">{script.subtitle}</p>
           </div>
           <p className="shrink-0 text-xs text-muted-foreground sm:text-sm">
