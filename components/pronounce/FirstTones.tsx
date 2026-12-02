@@ -154,7 +154,7 @@ export function FirstTones({ words, syllable, clipCount }: Props) {
  else firstOptionRef.current?.focus({ preventScroll: true });
  }, [answered, trialIndex]);
  useEffect(() => {
- if (stage === "done") doneRef.current?.focus({ preventScroll: true });
+ if (stage === "done") doneRef.current?.focus();
  }, [stage]);
  const isRight = current !== null && chosen !== null && gradeFirstTone(current, chosen);
  useEffect(() => {

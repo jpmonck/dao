@@ -164,7 +164,7 @@ export function ToneVoiceDrill({
  else firstOptionRef.current?.focus({ preventScroll: true });
  }, [answered, trialIndex]);
  useEffect(() => {
- if (phase === "summary") summaryRef.current?.focus({ preventScroll: true });
+ if (phase === "summary") summaryRef.current?.focus();
  }, [phase]);
  const handlersRef = useRef({
  replay,

@@ -64,7 +64,7 @@ export function TimedReading({ passage, point = READING_SENTENCES_POINT }: Timed
 
   useEffect(() => {
     if (phase === "questions") questionsRef.current?.focus({ preventScroll: true });
-    else if (phase === "done") summaryRef.current?.focus({ preventScroll: true });
+    else if (phase === "done") summaryRef.current?.focus();
   }, [phase]);
 
   // A different passage arrives as a new prop; nothing from the old one carries.

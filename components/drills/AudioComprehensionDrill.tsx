@@ -115,7 +115,7 @@ export function AudioComprehensionDrill({
   * read — and the only thing left on the page to act on.
   */
  useEffect(() => {
- if (done) resultRef.current?.focus({ preventScroll: true });
+ if (done) resultRef.current?.focus();
  }, [done]);
  const question = done ? undefined : questions[index];
  const correct = answers.filter(Boolean).length;

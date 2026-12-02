@@ -95,7 +95,7 @@ export function ListeningDrill({
   }, [answered, itemIndex]);
 
   useEffect(() => {
-    if (phase === "summary") summaryRef.current?.focus({ preventScroll: true });
+    if (phase === "summary") summaryRef.current?.focus();
   }, [phase]);
 
   useEffect(() => {
