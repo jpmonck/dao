@@ -136,6 +136,26 @@ export function FirstTones({ words, syllable, clipCount }: Props) {
  const [results, setResults] = useState<Array<{ trial: FirstToneTrial; chosen: FirstTone; correct: boolean }>>([]);
  const current = trials[trialIndex] ?? null;
  const answered = chosen !== null;
+ /*
+  * Answering disables every option and the verdict replaces the question, so
+  * the keyboard would fall to <body> between trials. Follow it: the way on,
+  * the next trial's first option, then the summary.
+  */
+ const firstOptionRef = useRef<HTMLButtonElement | null>(null);
+ const nextRef = useRef<HTMLButtonElement | null>(null);
+ const doneRef = useRef<HTMLHeadingElement | null>(null);
+ const startedRef = useRef(false);
+ useEffect(() => {
+ if (!startedRef.current) {
+ startedRef.current = true;
+ return;
+ }
+ if (answered) nextRef.current?.focus({ preventScroll: true });
+ else firstOptionRef.current?.focus({ preventScroll: true });
+ }, [answered, trialIndex]);
+ useEffect(() => {
+ if (stage === "done") doneRef.current?.focus({ preventScroll: true });
+ }, [stage]);
  const isRight = current !== null && chosen !== null && gradeFirstTone(current, chosen);
  useEffect(() => {
  if (!current || typeof window === "undefined") return;
@@ -267,7 +287,12 @@ export function FirstTones({ words, syllable, clipCount }: Props) {
  <div aria-live="polite" className="sr-only">
  {announcement}
  </div>
- <h2 id="done-heading" className="text-xl font-semibold">
+ <h2
+ id="done-heading"
+ ref={doneRef}
+ tabIndex={-1}
+ className="text-xl font-semibold outline-none"
+ >
  You can hear the difference
  </h2>
  <p className="mt-1 text-sm text-muted-foreground">
@@ -341,6 +366,7 @@ export function FirstTones({ words, syllable, clipCount }: Props) {
  <button
  key={tone}
  type="button"
+ ref={index === 0 ? firstOptionRef : undefined}
  onClick={() => choose(tone)}
  disabled={answered}
  aria-pressed={chosen === tone}
@@ -385,7 +411,7 @@ export function FirstTones({ words, syllable, clipCount }: Props) {
  </p>
  <div className="mt-3 flex flex-wrap gap-2">
  <button type="button" onClick={replay} className={ghost}>Hear it again</button>
- <button type="button" onClick={advance} className={prim}>
+ <button type="button" ref={nextRef} onClick={advance} className={prim}>
  {trialIndex >= trials.length - 1
  ? stage === "pairs"
  ? "Now all four"

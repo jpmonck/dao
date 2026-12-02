@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { m, AnimatePresence } from 'framer-motion';
 import { Check, X, Eye, RotateCcw } from 'lucide-react';
 
@@ -107,6 +107,28 @@ function BuildDrill({ targets, onAnswer }: DrillProps) {
   const target = targets[index] ?? targets[0];
   const components = decompositionFor(target) ?? [];
 
+  /*
+   * A correct answer removes the "Check answer" row and disables every tile,
+   * so the keyboard would fall to <body> for the 1.5 s before the next target.
+   * Focus the verdict that was just earned, then the first tile of the round
+   * that replaces it.
+   */
+  const verdictRef = useRef<HTMLDivElement | null>(null);
+  const firstTileRef = useRef<HTMLButtonElement | null>(null);
+  const advanced = useRef(false);
+
+  useEffect(() => {
+    if (status === 'correct') verdictRef.current?.focus({ preventScroll: true });
+  }, [status]);
+
+  useEffect(() => {
+    if (!advanced.current) {
+      advanced.current = true;
+      return;
+    }
+    firstTileRef.current?.focus({ preventScroll: true });
+  }, [round]);
+
   useEffect(() => {
     // The component tiles must all be present; the rest are plausible company,
     // so the answer is not simply "tap every tile".
@@ -208,6 +230,7 @@ function BuildDrill({ targets, onAnswer }: DrillProps) {
         {tiles.map((id) => (
           <m.button
             key={id}
+            ref={id === tiles[0] ? firstTileRef : undefined}
             onClick={() => tap(id)}
             disabled={status !== 'idle' || revealed}
             whileHover={status === 'idle' && !revealed ? { scale: 1.06 } : undefined}
@@ -220,7 +243,13 @@ function BuildDrill({ targets, onAnswer }: DrillProps) {
       </div>
 
       {/* Verdict */}
-      <div role="status" aria-live="polite" className="min-h-[28px] text-center">
+      <div
+        ref={verdictRef}
+        tabIndex={-1}
+        role="status"
+        aria-live="polite"
+        className="min-h-[28px] text-center outline-none"
+      >
         {status === 'correct' && (
           <span className="inline-flex items-center gap-2 font-semibold text-success">
             <Check className="h-5 w-5" aria-hidden="true" />
@@ -281,6 +310,25 @@ function FindDrill({ targets, radicalChar, onAnswer }: FindDrillProps) {
   const [revealed, setRevealed] = useState(false);
 
   const target = targets[index] ?? targets[0];
+
+  /*
+   * Same hand-off as the build drill: the correct answer disables the tiles
+   * and hides the controls, then resets after 1.4 s. Announce the verdict, and
+   * come back to the first tile when the next target is ready.
+   */
+  const verdictRef = useRef<HTMLDivElement | null>(null);
+  const firstOptionRef = useRef<HTMLButtonElement | null>(null);
+  const wasCorrect = useRef(false);
+
+  useEffect(() => {
+    if (status === 'correct') {
+      wasCorrect.current = true;
+      verdictRef.current?.focus({ preventScroll: true });
+    } else if (status === 'idle' && wasCorrect.current) {
+      wasCorrect.current = false;
+      firstOptionRef.current?.focus({ preventScroll: true });
+    }
+  }, [status]);
 
   const options = useMemo(() => {
     const others = shuffle(RADICAL_IDS.filter((id) => id !== radicalChar)).slice(0, 7);
@@ -352,6 +400,7 @@ function FindDrill({ targets, radicalChar, onAnswer }: FindDrillProps) {
           return (
             <m.button
               key={option}
+              ref={option === options[0] ? firstOptionRef : undefined}
               onClick={() => status === 'idle' && !revealed && setSelected(option)}
               disabled={status !== 'idle' || revealed}
               aria-pressed={isSelected}
@@ -376,7 +425,13 @@ function FindDrill({ targets, radicalChar, onAnswer }: FindDrillProps) {
         })}
       </div>
 
-      <div role="status" aria-live="polite" className="min-h-[28px] text-center">
+      <div
+        ref={verdictRef}
+        tabIndex={-1}
+        role="status"
+        aria-live="polite"
+        className="min-h-[28px] text-center outline-none"
+      >
         {status === 'correct' && (
           <span className="inline-flex items-center gap-2 font-semibold text-success">
             <Check className="h-5 w-5" aria-hidden="true" />

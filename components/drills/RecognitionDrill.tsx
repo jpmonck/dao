@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 
 import { DRILL_PRIMARY, ScriptStanding } from "@/components/drills/ScriptStanding";
@@ -54,6 +54,26 @@ export function RecognitionDrill({
   const [progress, setProgress] = useState<ScriptProgress | null>(null);
 
   const current = items[index] ?? null;
+  const finished = index === items.length - 1 && result !== null;
+  /*
+   * "Check" is replaced by "Next character" when the answer lands, so the
+   * button holding focus disappears and the keyboard falls to <body>. Follow
+   * the replacement, then the reading field of the next character.
+   */
+  const answerRef = useRef<HTMLInputElement | null>(null);
+  const nextRef = useRef<HTMLButtonElement | null>(null);
+  const anotherRef = useRef<HTMLAnchorElement | null>(null);
+  const mounted = useRef(false);
+
+  useEffect(() => {
+    if (!mounted.current) {
+      mounted.current = true;
+      return;
+    }
+    if (result === null) answerRef.current?.focus({ preventScroll: true });
+    else if (finished) anotherRef.current?.focus({ preventScroll: true });
+    else nextRef.current?.focus({ preventScroll: true });
+  }, [result, index, finished]);
 
   const refresh = useCallback(() => {
     setProgress(scriptProgress(readPracticeLog(), CHAR_READ_POINT, CHAR_READ_ITEMS));
@@ -101,7 +121,6 @@ export function RecognitionDrill({
     );
   }
 
-  const finished = index === items.length - 1 && result !== null;
   const freshHref = `/drills/characters?mode=read&band=${band}&seed=${seed + 1}`;
 
   return (
@@ -147,6 +166,7 @@ export function RecognitionDrill({
             </label>
             <input
               id="reading-input"
+              ref={answerRef}
               value={typed}
               onChange={(event) => setTyped(event.target.value)}
               onKeyDown={(event) => {
@@ -230,11 +250,11 @@ export function RecognitionDrill({
                 Check
               </button>
             ) : finished ? (
-              <Link href={freshHref} className={DRILL_PRIMARY}>
+              <Link href={freshHref} ref={anotherRef} className={DRILL_PRIMARY}>
                 Another set
               </Link>
             ) : (
-              <button type="button" onClick={next} className={DRILL_PRIMARY}>
+              <button type="button" ref={nextRef} onClick={next} className={DRILL_PRIMARY}>
                 Next character
               </button>
             )}

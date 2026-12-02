@@ -72,6 +72,15 @@ export function ListeningDrill({
   const rateRef = useRef(0.9);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const mountedRef = useRef(true);
+  /*
+   * Answering disables every option, and a disabled button cannot hold focus.
+   * Without these three, each answer drops the keyboard back to <body>: the
+   * learner has to tab through the nav to reach "Next item", once per item.
+   * Focus follows the work — the next item's first option, the way on, the end.
+   */
+  const firstOptionRef = useRef<HTMLButtonElement | null>(null);
+  const nextRef = useRef<HTMLButtonElement | null>(null);
+  const summaryRef = useRef<HTMLHeadingElement | null>(null);
 
   const current = currentItems[itemIndex] ?? null;
   const total = currentItems.length;
@@ -79,6 +88,15 @@ export function ListeningDrill({
   const correctCount = results.filter(Boolean).length;
   const recordedCount = currentItems.filter((item) => item.audio).length;
   const isCorrect = current && answered ? gradeListening(current, chosenIndex) : false;
+
+  useEffect(() => {
+    if (answered) nextRef.current?.focus({ preventScroll: true });
+    else if (itemIndex > 0) firstOptionRef.current?.focus({ preventScroll: true });
+  }, [answered, itemIndex]);
+
+  useEffect(() => {
+    if (phase === "summary") summaryRef.current?.focus({ preventScroll: true });
+  }, [phase]);
 
   useEffect(() => {
     rateRef.current = rate;
@@ -361,7 +379,9 @@ export function ListeningDrill({
           {announcement}
         </div>
         <section className="rounded-chip border border-border bg-card p-5">
-          <h2 className="text-xl font-semibold">Set complete</h2>
+          <h2 ref={summaryRef} tabIndex={-1} className="text-xl font-semibold outline-none">
+            Set complete
+          </h2>
           <p className="mt-1 text-sm text-muted-foreground">
             {correctCount} of {results.length} correct ({overall}%). {KIND_LABEL[mode]}.
           </p>
@@ -511,6 +531,7 @@ export function ListeningDrill({
             <div key={`${option}-${index}`} className="flex items-stretch gap-2">
               <button
                 type="button"
+                ref={index === 0 ? firstOptionRef : undefined}
                 onClick={() => choose(index)}
                 disabled={answered}
                 aria-pressed={chosenIndex === index}
@@ -569,7 +590,7 @@ export function ListeningDrill({
             >
               Hear it
             </button>
-            <button type="button" onClick={advance} className={PRIMARY}>
+            <button type="button" ref={nextRef} onClick={advance} className={PRIMARY}>
               {itemIndex >= total - 1 ? "See summary" : "Next item"}
             </button>
           </div>

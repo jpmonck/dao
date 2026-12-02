@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 
 import { DRILL_PRIMARY, ScriptStanding } from "@/components/drills/ScriptStanding";
@@ -61,6 +61,27 @@ export function DecompositionDrill({
   const [soundProgress, setSoundProgress] = useState<ScriptProgress | null>(null);
 
   const current = items[index] ?? null;
+  const finished = index === items.length - 1 && result !== null;
+  /*
+   * Checking disables both option grids and swaps "Check" for "Next
+   * character", so the button holding focus is gone and the keyboard falls to
+   * <body>. Follow the replacement, then the first meaning option of the next
+   * character.
+   */
+  const firstOptionRef = useRef<HTMLButtonElement | null>(null);
+  const nextRef = useRef<HTMLButtonElement | null>(null);
+  const anotherRef = useRef<HTMLAnchorElement | null>(null);
+  const mounted = useRef(false);
+
+  useEffect(() => {
+    if (!mounted.current) {
+      mounted.current = true;
+      return;
+    }
+    if (result === null) firstOptionRef.current?.focus({ preventScroll: true });
+    else if (finished) anotherRef.current?.focus({ preventScroll: true });
+    else nextRef.current?.focus({ preventScroll: true });
+  }, [result, index, finished]);
 
   const refresh = useCallback(() => {
     const log = readPracticeLog();
@@ -125,7 +146,6 @@ export function DecompositionDrill({
 
   const needsSound = current.sound !== null;
   const canCheck = meaningPicked !== null && (!needsSound || soundPicked !== null);
-  const finished = index === items.length - 1 && result !== null;
   const freshHref = `/drills/characters?mode=decompose&seed=${seed + 1}`;
 
   return (
@@ -193,6 +213,7 @@ export function DecompositionDrill({
                     <button
                       key={`meaning-${optionIndex}-${glyph}`}
                       type="button"
+                      ref={optionIndex === 0 ? firstOptionRef : undefined}
                       lang="zh-CN"
                       disabled={result !== null}
                       onClick={() => setMeaningPicked(optionIndex)}
@@ -304,11 +325,11 @@ export function DecompositionDrill({
                 Check
               </button>
             ) : finished ? (
-              <Link href={freshHref} className={DRILL_PRIMARY}>
+              <Link href={freshHref} ref={anotherRef} className={DRILL_PRIMARY}>
                 Another set
               </Link>
             ) : (
-              <button type="button" onClick={next} className={DRILL_PRIMARY}>
+              <button type="button" ref={nextRef} onClick={next} className={DRILL_PRIMARY}>
                 Next character
               </button>
             )}

@@ -88,6 +88,7 @@ export function PassageQuestionsDrill({
   const [saved, setSaved] = useState(0);
   const headingRef = useRef<HTMLParagraphElement>(null);
   const resultRef = useRef<HTMLHeadingElement>(null);
+  const nextRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
     const seen = new Set<string>();
@@ -102,6 +103,15 @@ export function PassageQuestionsDrill({
     if (phase === "questions") headingRef.current?.focus();
     if (phase === "done") resultRef.current?.focus();
   }, [phase, index]);
+
+  /*
+   * Answering disables every option, and a disabled button cannot hold focus:
+   * the keyboard would fall to <body> between questions. The next control is
+   * the way on.
+   */
+  useEffect(() => {
+    if (choice !== null) nextRef.current?.focus({ preventScroll: true });
+  }, [choice]);
 
   const question = phase === "questions" ? item.questions[index] : undefined;
   const correct = answers.filter(Boolean).length;
@@ -228,7 +238,7 @@ export function PassageQuestionsDrill({
 
           {choice !== null ? (
             <div className="mt-4 flex justify-end">
-              <button type="button" onClick={next} className={PRIMARY}>
+              <button type="button" ref={nextRef} onClick={next} className={PRIMARY}>
                 {index + 1 >= item.questions.length ? "See result" : "Next question"}
               </button>
             </div>

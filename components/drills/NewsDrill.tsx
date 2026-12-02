@@ -73,6 +73,17 @@ export function NewsDrill({ item }: NewsDrillProps) {
     headingRef.current?.focus();
   }, [phase, charIndex, wordIndex]);
 
+  /*
+   * Answering disables every option, so the button that was pressed cannot
+   * keep focus and the keyboard would fall to <body> on every question. The
+   * next control is the way on.
+   */
+  const nextRef = useRef<HTMLButtonElement | null>(null);
+
+  useEffect(() => {
+    if (choice !== null) nextRef.current?.focus({ preventScroll: true });
+  }, [choice]);
+
   const answer = useCallback(
     (optionIndex: number) => {
       if (!question || !id || choice !== null) return;
@@ -296,7 +307,7 @@ export function NewsDrill({ item }: NewsDrillProps) {
 
         {choice !== null ? (
           <div className="mt-5 flex justify-end">
-            <button type="button" onClick={next} className={PRIMARY}>
+            <button type="button" ref={nextRef} onClick={next} className={PRIMARY}>
               {phase === "chars" && charIndex + 1 >= item.chars.length
                 ? `Next: ${item.words.length} compounds`
                 : phase === "words" && wordIndex + 1 >= item.words.length

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 
 import { DRILL_PRIMARY } from "@/components/drills/ScriptStanding";
@@ -132,6 +132,26 @@ export function VocabularyDrill({
   const [estimate, setEstimate] = useState<VocabEstimate | null>(null);
 
   const current = items[index] ?? null;
+  const finished = index === items.length - 1 && result !== null;
+  /*
+   * Answering disables every option and replaces "Check" with "Next word", so
+   * focus would fall to <body>. Follow the control that took its place, then
+   * the first option of the next word: the keyboard never leaves the card.
+   */
+  const firstOptionRef = useRef<HTMLButtonElement | null>(null);
+  const nextRef = useRef<HTMLButtonElement | null>(null);
+  const anotherRef = useRef<HTMLAnchorElement | null>(null);
+  const mounted = useRef(false);
+
+  useEffect(() => {
+    if (!mounted.current) {
+      mounted.current = true;
+      return;
+    }
+    if (result === null) firstOptionRef.current?.focus({ preventScroll: true });
+    else if (finished) anotherRef.current?.focus({ preventScroll: true });
+    else nextRef.current?.focus({ preventScroll: true });
+  }, [result, index, finished]);
 
   const refresh = useCallback(() => {
     setEstimate(vocabEstimate(readPracticeLog(), level));
@@ -172,7 +192,6 @@ export function VocabularyDrill({
     );
   }
 
-  const finished = index === items.length - 1 && result !== null;
   const freshHref = `/drills/vocabulary?level=${level}&seed=${seed + 1}`;
   const right = seen.filter(Boolean).length;
 
@@ -229,6 +248,7 @@ export function VocabularyDrill({
                   <button
                     key={`${optionIndex}-${option}`}
                     type="button"
+                    ref={optionIndex === 0 ? firstOptionRef : undefined}
                     disabled={result !== null}
                     onClick={() => setPicked(optionIndex)}
                     className={`rounded-chip border px-3 py-2 text-left text-sm ${style}`}
@@ -251,11 +271,11 @@ export function VocabularyDrill({
                 Check
               </button>
             ) : finished ? (
-              <Link href={freshHref} className={DRILL_PRIMARY}>
+              <Link href={freshHref} ref={anotherRef} className={DRILL_PRIMARY}>
                 Another set
               </Link>
             ) : (
-              <button type="button" onClick={next} className={DRILL_PRIMARY} autoFocus>
+              <button type="button" ref={nextRef} onClick={next} className={DRILL_PRIMARY}>
                 Next word
               </button>
             )}

@@ -53,6 +53,19 @@ export function TimedReading({ passage, point = READING_SENTENCES_POINT }: Timed
   const [announcement, setAnnouncement] = useState("");
 
   const submittedRef = useRef(false);
+  /*
+   * Both transitions remove the button that was just pressed — "Start
+   * reading", then "Submit answers" — and disable the controls behind it, so
+   * focus would fall to <body> at the two moments the reader most needs to
+   * know where they are. Focus the heading that replaced the button.
+   */
+  const questionsRef = useRef<HTMLHeadingElement | null>(null);
+  const summaryRef = useRef<HTMLHeadingElement | null>(null);
+
+  useEffect(() => {
+    if (phase === "questions") questionsRef.current?.focus({ preventScroll: true });
+    else if (phase === "done") summaryRef.current?.focus({ preventScroll: true });
+  }, [phase]);
 
   // A different passage arrives as a new prop; nothing from the old one carries.
   useEffect(() => {
@@ -266,7 +279,12 @@ export function TimedReading({ passage, point = READING_SENTENCES_POINT }: Timed
           </section>
 
           <section aria-labelledby="timed-reading-questions" className="space-y-4">
-            <h2 id="timed-reading-questions" className="text-base font-semibold">
+            <h2
+              id="timed-reading-questions"
+              ref={questionsRef}
+              tabIndex={-1}
+              className="text-base font-semibold outline-none"
+            >
               {phase === "done" ? "Answers" : `Questions (${answeredCount} of ${passage.questions.length} answered)`}
             </h2>
             <ol className="space-y-4">
@@ -330,7 +348,12 @@ export function TimedReading({ passage, point = READING_SENTENCES_POINT }: Timed
           aria-labelledby="timed-reading-summary"
           className="rounded-chip border border-border bg-card p-5"
         >
-          <h2 id="timed-reading-summary" className="text-base font-semibold">
+          <h2
+            id="timed-reading-summary"
+            ref={summaryRef}
+            tabIndex={-1}
+            className="text-base font-semibold outline-none"
+          >
             {correctCount} of {passage.questions.length} · read in {formatClock(readMs)}
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">

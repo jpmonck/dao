@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Volume2 } from 'lucide-react';
 
 interface ToneTrainingProps {
@@ -18,6 +18,19 @@ const TONE_EXAMPLES = [
 export function ToneTraining({ onAnswer, radical }: ToneTrainingProps) {
   const [currentExample, setCurrentExample] = useState(0);
   const [selectedTone, setSelectedTone] = useState<number | null>(null);
+  /*
+   * Every answer disables all four tone buttons for the 1.5 s reveal, which
+   * drops the keyboard to <body> and leaves it there. When the next example
+   * arrives, put focus back on the grid.
+   */
+  const firstToneRef = useRef<HTMLButtonElement | null>(null);
+  const shownExample = useRef(currentExample);
+
+  useEffect(() => {
+    if (shownExample.current === currentExample) return;
+    shownExample.current = currentExample;
+    firstToneRef.current?.focus({ preventScroll: true });
+  }, [currentExample]);
   const [isPlaying, setIsPlaying] = useState(false);
   const synthRef = useRef<SpeechSynthesis | null>(null);
 
@@ -96,6 +109,7 @@ export function ToneTraining({ onAnswer, radical }: ToneTrainingProps) {
         {[1, 2, 3, 4].map((tone) => (
           <button
             key={tone}
+            ref={tone === 1 ? firstToneRef : undefined}
             onClick={() => handleToneSelect(tone)}
             className={`
  p-6 rounded-chip font-bold text-lg transition-colors

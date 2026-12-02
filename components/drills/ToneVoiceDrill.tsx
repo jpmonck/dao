@@ -146,6 +146,26 @@ export function ToneVoiceDrill({
  setChosenIndex(null);
  setAnnouncement("");
  }, [chosenIndex, currentTrials.length, phase, trialIndex]);
+ /*
+  * Answering disables every option, so the pressed button cannot hold focus
+  * and the keyboard would fall back to <body>. Follow the trial instead: the
+  * way on, the next trial's first option, the summary.
+  */
+ const firstOptionRef = useRef<HTMLButtonElement | null>(null);
+ const nextRef = useRef<HTMLButtonElement | null>(null);
+ const summaryRef = useRef<HTMLHeadingElement | null>(null);
+ const startedRef = useRef(false);
+ useEffect(() => {
+ if (!startedRef.current) {
+ startedRef.current = true;
+ return;
+ }
+ if (answered) nextRef.current?.focus({ preventScroll: true });
+ else firstOptionRef.current?.focus({ preventScroll: true });
+ }, [answered, trialIndex]);
+ useEffect(() => {
+ if (phase === "summary") summaryRef.current?.focus({ preventScroll: true });
+ }, [phase]);
  const handlersRef = useRef({
  replay,
  choose,
@@ -240,7 +260,12 @@ export function ToneVoiceDrill({
  aria-labelledby="tone-voice-summary-heading"
  className="rounded-chip border border-border bg-card p-5"
  >
- <h2 id="tone-voice-summary-heading" className="text-xl font-semibold">
+ <h2
+ id="tone-voice-summary-heading"
+ ref={summaryRef}
+ tabIndex={-1}
+ className="text-xl font-semibold outline-none"
+ >
  Set complete
  </h2>
  <p className="mt-1 text-sm text-muted-foreground">
@@ -365,6 +390,7 @@ export function ToneVoiceDrill({
  <button
  key={option}
  type="button"
+ ref={index === 0 ? firstOptionRef : undefined}
  onClick={() => choose(index)}
  disabled={answered}
  aria-pressed={chosenIndex === index}
@@ -423,7 +449,7 @@ export function ToneVoiceDrill({
  >
  Hear it again
  </button>
- <button type="button" onClick={advance} className={PRIMARY}>
+ <button type="button" ref={nextRef} onClick={advance} className={PRIMARY}>
  {trialIndex >= total - 1 ? "See summary" : "Next trial"}
  </button>
  </div>

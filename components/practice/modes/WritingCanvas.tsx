@@ -121,6 +121,16 @@ export function WritingCanvas({ onAnswer, character: glyph, meaning, pinyin, rad
 
   const [hasInk, setHasInk] = useState(false);
   const [phase, setPhase] = useState<Phase>('writing');
+  /*
+   * "Check" disables itself when it scores the attempt, so the keyboard would
+   * be dropped to <body> with the verdict rendered below the fold. Focus the
+   * verdict; "Write it again" is then one Tab away.
+   */
+  const resultRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (phase === 'scored') resultRef.current?.focus({ preventScroll: true });
+  }, [phase]);
   const [result, setResult] = useState<WritingScore | null>(null);
   const [unscored, setUnscored] = useState<string | null>(null);
   const [referenceVisible, setReferenceVisible] = useState(false);
@@ -321,9 +331,12 @@ export function WritingCanvas({ onAnswer, character: glyph, meaning, pinyin, rad
 
       {phase === 'scored' && result && (
         <m.div
+          ref={resultRef}
+          tabIndex={-1}
+          role="status"
           initial={{ opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
-          className="w-full max-w-md rounded-panel border border-border p-4"
+          className="w-full max-w-md rounded-panel border border-border p-4 outline-none"
         >
           <div className="flex items-baseline justify-between">
             <span

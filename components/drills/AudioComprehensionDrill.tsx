@@ -88,6 +88,8 @@ export function AudioComprehensionDrill({
  const [saved, setSaved] = useState(0);
  const done = index >= questions.length;
  const headingRef = useRef<HTMLParagraphElement>(null);
+ const nextRef = useRef<HTMLButtonElement | null>(null);
+ const resultRef = useRef<HTMLHeadingElement | null>(null);
  useEffect(() => {
  const seen = new Set<string>();
  for (const attempt of readPracticeLog()) {
@@ -99,6 +101,21 @@ export function AudioComprehensionDrill({
  useEffect(() => {
  headingRef.current?.focus();
  }, [index]);
+ /*
+  * Choosing an answer disables every option, and a disabled button cannot hold
+  * focus: without this the learner lands on <body> and has to tab past the
+  * whole page to reach "Next question", once per question.
+  */
+ useEffect(() => {
+ if (choice !== null) nextRef.current?.focus({ preventScroll: true });
+ }, [choice]);
+ /*
+  * The last answer removes the question, so the verdict is the next thing to
+  * read — and the only thing left on the page to act on.
+  */
+ useEffect(() => {
+ if (done) resultRef.current?.focus({ preventScroll: true });
+ }, [done]);
  const question = done ? undefined : questions[index];
  const correct = answers.filter(Boolean).length;
  const choose = useCallback(
@@ -157,7 +174,7 @@ export function AudioComprehensionDrill({
  </article>
  {done ? (
  <article aria-labelledby="audio-drill-result" className="mt-4 rounded-panel border border-border bg-card p-4 sm:p-6">
- <h2 id="audio-drill-result" className="text-lg font-semibold">
+ <h2 id="audio-drill-result" ref={resultRef} tabIndex={-1} className="text-lg font-semibold outline-none">
  {verdict === "pass"
  ? "Bar met"
  : verdict === "fail"
@@ -248,7 +265,7 @@ export function AudioComprehensionDrill({
  </div>
  {choice !== null ? (
  <div className="mt-4 flex justify-end">
- <button type="button" onClick={next} className={PRIMARY}>
+ <button type="button" ref={nextRef} onClick={next} className={PRIMARY}>
  {index + 1 >= questions.length ? "See result" : "Next question"}
  </button>
  </div>

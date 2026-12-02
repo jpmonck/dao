@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { m, AnimatePresence } from 'framer-motion';
 import { RotateCcw, Check, X, TriangleAlert } from 'lucide-react';
 
@@ -17,6 +17,15 @@ export function FlashcardsPractice({ onAnswer, radical }: FlashcardsPracticeProp
   const [options, setOptions] = useState<string[]>([]);
   const [correctAnswer, setCorrectAnswer] = useState<string>('');
   const [chosen, setChosen] = useState<string | null>(null);
+  /*
+   * Answering disables the option that was pressed, so focus falls to <body>
+   * and the verdict is never read out. Focus the verdict instead.
+   */
+  const resultRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (showResult) resultRef.current?.focus({ preventScroll: true });
+  }, [showResult]);
 
   useEffect(() => {
     if (radical) {
@@ -196,9 +205,12 @@ export function FlashcardsPractice({ onAnswer, radical }: FlashcardsPracticeProp
         {/* Result feedback */}
         {showResult && isCorrect !== null && (
           <m.div
+            ref={resultRef}
+            tabIndex={-1}
+            role="status"
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="mt-6 text-center"
+            className="mt-6 text-center outline-none"
           >
             {isCorrect ? (
               <div className="text-2xl font-bold text-success">

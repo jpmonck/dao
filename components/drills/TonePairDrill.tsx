@@ -330,6 +330,30 @@ export function TonePairDrill({
     return () => window.removeEventListener("keydown", handler);
   }, []);
 
+  /*
+   * Answering disables the option that was pressed, so focus would fall to
+   * <body>; Space and Enter are caught globally, but a screen reader still
+   * needs a position. Follow the trial: the way on, then the next trial's
+   * first option, then the summary.
+   */
+  const firstOptionRef = useRef<HTMLButtonElement | null>(null);
+  const nextRef = useRef<HTMLButtonElement | null>(null);
+  const summaryRef = useRef<HTMLHeadingElement | null>(null);
+  const startedRef = useRef(false);
+
+  useEffect(() => {
+    if (!startedRef.current) {
+      startedRef.current = true;
+      return;
+    }
+    if (answered) nextRef.current?.focus({ preventScroll: true });
+    else firstOptionRef.current?.focus({ preventScroll: true });
+  }, [answered, trialIndex]);
+
+  useEffect(() => {
+    if (phase === "summary") summaryRef.current?.focus({ preventScroll: true });
+  }, [phase]);
+
   const loadTrials = useCallback(
     async (nextSeed: number, nextMode: ContrastSize) => {
       setLoading(true);
@@ -489,7 +513,12 @@ export function TonePairDrill({
           aria-labelledby="tone-summary-heading"
           className="rounded-chip border border-border bg-card p-5"
         >
-          <h2 id="tone-summary-heading" className="text-xl font-semibold">
+          <h2
+            id="tone-summary-heading"
+            ref={summaryRef}
+            tabIndex={-1}
+            className="text-xl font-semibold outline-none"
+          >
             Drill complete
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">
@@ -633,6 +662,7 @@ export function TonePairDrill({
             <button
               key={`${option.hanzi}-${option.tones.join("-")}`}
               type="button"
+              ref={index === 0 ? firstOptionRef : undefined}
               onClick={() => choose(index)}
               disabled={answered}
               aria-pressed={chosenIndex === index}
@@ -765,6 +795,7 @@ export function TonePairDrill({
       <div className="flex flex-wrap items-center gap-2">
         <button
           type="button"
+          ref={nextRef}
           onClick={advance}
           disabled={!answered}
           className="inline-flex rounded-chip border border-border bg-background px-3 py-2 text-sm font-medium hover:bg-secondary disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
