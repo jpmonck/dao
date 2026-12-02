@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T12:49:17.286Z",
+  "generatedAt": "2026-12-02T14:03:50.235Z",
   "provider": "azure",
   "entries": {
     "w00004": {
@@ -74431,6 +74431,97 @@
       "text": "请问，这个同学是您学生吗？",
       "file": "/audio/zh/fc52177196b85cf278c388f96a2d148d37aed861.mp3",
       "bytes": 20592,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我有朋友。": {
+      "lang": "zh",
+      "text": "我有朋友。",
+      "file": "/audio/zh/010b51f3fe00cf5e9a7f30294fb2258829492034.mp3",
+      "bytes": 9216,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:你是老师吗？": {
+      "lang": "zh",
+      "text": "你是老师吗？",
+      "file": "/audio/zh/0252a80153bee6b16d3e6ae3aa6552d6d2242949.mp3",
+      "bytes": 9936,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:么名字？": {
+      "lang": "zh",
+      "text": "么名字？",
+      "file": "/audio/zh/9343b6f867c9838a8d6ff6cd714e2da491b62ee8.mp3",
+      "bytes": 10512,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:老师很好。": {
+      "lang": "zh",
+      "text": "老师很好。",
+      "file": "/audio/zh/586fc996a7b56af5c5abcd5f1def0983c0a170d5.mp3",
+      "bytes": 9936,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:你叫什么名字？": {
+      "lang": "zh",
+      "text": "你叫什么名字？",
+      "file": "/audio/zh/f79d750719170116f8f95f6fb1058b85666eda02.mp3",
+      "bytes": 10800,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:你是不是学生？": {
+      "lang": "zh",
+      "text": "你是不是学生？",
+      "file": "/audio/zh/68375315bc413c717423fc54bccae360c20a3452.mp3",
+      "bytes": 10944,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:现在十点。": {
+      "lang": "zh",
+      "text": "现在十点。",
+      "file": "/audio/zh/6b96def68462fe7d39e7b8b160b89da5bab32d4e.mp3",
+      "bytes": 10368,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:你叫什": {
+      "lang": "zh",
+      "text": "你叫什",
+      "file": "/audio/zh/f60f134241153c8a459be54ef1bc1895904ab1a6.mp3",
+      "bytes": 11088,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我明天来。": {
+      "lang": "zh",
+      "text": "我明天来。",
+      "file": "/audio/zh/5636e5ab6ccd33b44106e06ac91aff55ac4f4d26.mp3",
+      "bytes": 9504,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:现在十点半。": {
+      "lang": "zh",
+      "text": "现在十点半。",
+      "file": "/audio/zh/c8c5df367a379a376aa66846c0abcdba757841b4.mp3",
+      "bytes": 10944,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:他下班了。": {
+      "lang": "zh",
+      "text": "他下班了。",
+      "file": "/audio/zh/cc8ed67df812c7463a3d36add13eb92e6d154773.mp3",
+      "bytes": 11520,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我坐车去。": {
+      "lang": "zh",
+      "text": "我坐车去。",
+      "file": "/audio/zh/77cb935565654dfbc0f48f087149562454664961.mp3",
+      "bytes": 9648,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:请他吃饭": {
+      "lang": "zh",
+      "text": "请他吃饭",
+      "file": "/audio/zh/29d1d436e5ec3b2dc5ac1c52d05783adae28a3a5.mp3",
+      "bytes": 11808,
       "voice": "zh-CN-XiaoxiaoNeural"
     }
   }
