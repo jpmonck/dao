@@ -1,7 +1,12 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { supabaseConfigured } from "@/lib/supabase/configured";
 import { ConversationInterface } from "@/components/conversation-interface";
+
+export const metadata: Metadata = {
+  title: "Conversation",
+};
 
 /**
  * Saved conversations need someone to belong to, so this page needs an account.

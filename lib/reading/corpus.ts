@@ -237,6 +237,20 @@ function sensesByHanzi(words: readonly Word[]): Map<string, string> {
   return glosses;
 }
 
+/**
+ * The band a text was written for, without measuring it.
+ *
+ * The reader defaults to a text's own band: a Band 7 chengyu opened from the
+ * queue used to render at Band 1, where it is 60% coverage, and the page then
+ * told the reader "below 95% this is a vocabulary exercise" about a text that
+ * measures 100% at the level it was authored for. `?band=` still overrides —
+ * the point of the band switcher is to read one text at another level.
+ */
+export function textBand(id: string): number | null {
+  const text = corpus().texts.find((candidate) => candidate.id === id);
+  return text ? text.band : null;
+}
+
 export function readText(id: string, band: number): ReadingView | null {
   const { texts, lexicon, words } = corpus();
   const text = texts.find((candidate) => candidate.id === id);

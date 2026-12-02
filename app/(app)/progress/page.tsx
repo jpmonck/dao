@@ -1,9 +1,14 @@
+import type { Metadata } from "next";
 import { LocalProgress } from "@/components/progress/LocalProgress";
 import { createClient } from "@/lib/supabase/server";
 import { AchievementSystem } from "@/components/game/AchievementSystem";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { displaySerif } from "@/lib/fonts/display";
 import { Trophy, TrendingUp, Calendar, Target } from 'lucide-react';
+
+export const metadata: Metadata = {
+  title: "Progress",
+};
 
 function supabaseConfigured(): boolean {
   return Boolean(

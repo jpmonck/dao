@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 
 import { PlacementTest } from "@/components/placement/PlacementTest";
@@ -10,6 +11,10 @@ import {
   PLACEMENT_DEFAULT_ITEMS,
 } from "@/lib/placement/test";
 import { displaySerif } from "@/lib/fonts/display";
+
+export const metadata: Metadata = {
+  title: "Placement",
+};
 
 const BANDS = [1, 2, 3, 4, 5, 6, 7] as const;
 

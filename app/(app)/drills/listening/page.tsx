@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 
 import { ListeningDrill } from "@/components/drills/ListeningDrill";
@@ -8,6 +9,10 @@ import {
   type ListeningKind,
 } from "@/lib/drills/listening";
 import { displaySerif } from "@/lib/fonts/display";
+
+export const metadata: Metadata = {
+  title: "Listening",
+};
 
 const BANDS = [1, 2, 3, 4, 5, 6, 7] as const;
 const ITEM_COUNT = 8;

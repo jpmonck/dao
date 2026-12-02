@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { redirect } from 'next/navigation';
 import { createClient } from "@/lib/supabase/server";
 import { supabaseConfigured } from "@/lib/supabase/configured";
@@ -6,6 +7,10 @@ import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { MessageSquare, Clock } from 'lucide-react';
 import { displaySerif } from "@/lib/fonts/display";
+
+export const metadata: Metadata = {
+  title: "Conversation history",
+};
 
 export default async function ConversationHistoryPage() {
   if (!supabaseConfigured()) redirect("/conversation");

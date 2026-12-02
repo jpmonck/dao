@@ -3,12 +3,12 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
 import { ReadingText } from '@/components/reading/ReadingText';
-import { readText } from '@/lib/reading/corpus';
+import { readText, textBand } from '@/lib/reading/corpus';
 import { READING_BANDS, isReadingBand } from '@/lib/reading/shared';
 
-function parseBand(raw: string | string[] | undefined): number {
+function parseBand(raw: string | string[] | undefined): number | null {
   const value = Number(Array.isArray(raw) ? raw[0] : raw);
-  return isReadingBand(value) ? value : 1;
+  return isReadingBand(value) ? value : null;
 }
 
 export async function generateMetadata({
@@ -37,7 +37,11 @@ export default async function ReadTextPage({
 }) {
   const { id } = await params;
   const { band: rawBand } = await searchParams;
-  const band = parseBand(rawBand);
+  // No `?band=` means the text's own band, not Band 1: opening a Band 7 essay
+  // at Band 1 shows a reader 60% coverage and calls it a vocabulary exercise.
+  const authored = textBand(id);
+  if (authored === null) notFound();
+  const band = parseBand(rawBand) ?? authored;
   const view = readText(id, band);
   if (!view) notFound();
 

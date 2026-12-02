@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -6,6 +7,10 @@ import { LessonContent } from "@/components/lesson-content";
 import { supabaseConfigured } from "@/lib/supabase/configured";
 import { createClient } from "@/lib/supabase/server";
 import { displaySerif } from "@/lib/fonts/display";
+
+export const metadata: Metadata = {
+  title: "Lesson",
+};
 
 /**
  * A lesson is readable by anyone.

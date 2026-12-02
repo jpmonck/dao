@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 
 import { ToneVoiceDrill } from "@/components/drills/ToneVoiceDrill";
@@ -7,6 +8,10 @@ import {
   toneVoiceCoverage,
 } from "@/lib/drills/tone-voices";
 import { displaySerif } from "@/lib/fonts/display";
+
+export const metadata: Metadata = {
+  title: "The four tones",
+};
 
 const TRIAL_COUNT = 24;
 

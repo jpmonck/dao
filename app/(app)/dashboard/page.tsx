@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { redirect } from 'next/navigation';
 import { createClient } from "@/lib/supabase/server";
 import { supabaseConfigured } from "@/lib/supabase/configured";
@@ -11,6 +12,10 @@ import { DashboardContent } from "@/components/dashboard/DashboardContent";
 import { TodayPanel } from "@/components/dashboard/TodayPanel";
 import { displaySerif } from "@/lib/fonts/display";
 import { MotionProvider } from "@/components/motion/motion-provider";
+
+export const metadata: Metadata = {
+  title: "Dashboard",
+};
 
 export default async function DashboardPage() {
   // With no account system installed there is no login to complete, so send a

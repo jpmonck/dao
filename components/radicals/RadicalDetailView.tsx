@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { m } from 'framer-motion';
-import { BookOpen, Sparkles, Award, TrendingUp, Play, CheckCircle, Lock } from 'lucide-react';
+import { Sparkles, TrendingUp, Play, CheckCircle, Lock } from 'lucide-react';
 import { hasSessionCookie } from '@/lib/supabase/session-cookie';
 import { useLanguage } from '@/lib/i18n/language-context';
 import { TextWithPinyinUnderneath } from '@/components/i18n/TextWithPinyin';
@@ -232,79 +232,33 @@ export function RadicalDetailView({ radical, onStartPractice, userLevel }: Radic
         {/* Practice Modes */}
         <div>
           <h3 className="font-semibold mb-3 text-text">{t('learn.practiceModes')}</h3>
-          <div className="grid grid-cols-2 gap-3">
+          {/* One control, not five. The arena below owns the mode selector and
+              listens for this panel's `practice-mode-selected` event, so a
+              second grid of the same buttons here was four duplicate controls
+              on a page that is already long on a phone. A locked radical says
+              when it opens instead of showing the grid disabled. */}
+          {isUnlocked ? (
             <button
+              type="button"
               onClick={() => {
-                if (onStartPractice) onStartPractice('flashcards');
-                const event = new CustomEvent('practice-mode-selected', { detail: 'flashcards' });
-                window.dispatchEvent(event);
+                if (onStartPractice) {
+                  onStartPractice('flashcards');
+                  return;
+                }
+                document
+                  .getElementById('practice-arena')
+                  ?.scrollIntoView({ behavior: 'smooth' });
               }}
-              disabled={!isUnlocked}
-              className={`
- flex items-center gap-3 p-4 rounded-chip font-medium transition-colors
- ${isUnlocked
- ? 'bg-brand hover:bg-brand/90 text-brand-contrast shadow-panel'
- : 'bg-border text-text-muted cursor-not-allowed'
- }`}
+              className="flex w-full items-center justify-center gap-2 rounded-chip bg-brand px-4 py-3 font-medium text-brand-contrast shadow-panel transition-colors hover:bg-brand/90"
             >
-              <BookOpen className="w-5 h-5" />
-              <span>{t('practice.flashcards')}</span>
+              <Play className="h-4 w-4" aria-hidden="true" />
+              Practice this radical
             </button>
-
-            <button
-              onClick={() => {
-                if (onStartPractice) onStartPractice('builder');
-                const event = new CustomEvent('practice-mode-selected', { detail: 'builder' });
-                window.dispatchEvent(event);
-              }}
-              disabled={!isUnlocked}
-              className={`
- flex items-center gap-3 p-4 rounded-chip font-medium transition-colors
- ${isUnlocked
- ? 'bg-success hover:bg-success/90 text-on-success shadow-panel'
- : 'bg-border text-text-muted cursor-not-allowed'
- }`}
-            >
-              <Sparkles className="w-5 h-5" />
-              <span>{t('practice.characterBuilder')}</span>
-            </button>
-
-            <button
-              onClick={() => {
-                if (onStartPractice) onStartPractice('writing');
-                const event = new CustomEvent('practice-mode-selected', { detail: 'writing' });
-                window.dispatchEvent(event);
-              }}
-              disabled={!isUnlocked}
-              className={`
- flex items-center gap-3 p-4 rounded-chip font-medium transition-colors
- ${isUnlocked
- ? 'bg-brand hover:bg-brand/90 text-brand-contrast shadow-panel'
- : 'bg-border text-text-muted cursor-not-allowed'
- }`}
-            >
-              <Play className="w-5 h-5" />
-              <span>{t('practice.writing')}</span>
-            </button>
-
-            <button
-              onClick={() => {
-                if (onStartPractice) onStartPractice('stories');
-                const event = new CustomEvent('practice-mode-selected', { detail: 'stories' });
-                window.dispatchEvent(event);
-              }}
-              disabled={!isUnlocked}
-              className={`
- flex items-center gap-3 p-4 rounded-chip font-medium transition-colors
- ${isUnlocked
- ? 'bg-warning hover:bg-warning/90 text-on-warning shadow-panel'
- : 'bg-border text-text-muted cursor-not-allowed'
- }`}
-            >
-              <Award className="w-5 h-5" />
-              <span>{t('practice.stories')}</span>
-            </button>
-          </div>
+          ) : (
+            <p className="rounded-chip bg-border px-4 py-3 text-sm text-text-muted">
+              This radical joins the practice arena once it is unlocked.
+            </p>
+          )}
         </div>
 
         {/* Character Examples */}

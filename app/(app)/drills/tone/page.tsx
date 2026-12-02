@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 
 import { TonePairDrill } from "@/components/drills/TonePairDrill";
@@ -8,6 +9,10 @@ import {
   toneName,
 } from "@/lib/drills/minimal-pairs";
 import { displaySerif } from "@/lib/fonts/display";
+
+export const metadata: Metadata = {
+  title: "Tone pairs",
+};
 
 const TRIAL_COUNT = 10;
 const BANDS = [1, 2, 3, 4, 5, 6, 7] as const;

@@ -1,8 +1,13 @@
+import type { Metadata } from "next";
 import { UnifiedLearningInterface } from '@/components/learning/UnifiedLearningInterface';
 import { PracticeArena } from '@/components/practice/PracticeArena';
 import { AchievementToast } from '@/components/game/AchievementToast';
 import { displaySerif } from "@/lib/fonts/display";
 import { MotionProvider } from "@/components/motion/motion-provider";
+
+export const metadata: Metadata = {
+  title: "Radicals",
+};
 
 /**
  * Radicals: the list, the entry, and the practice arena.

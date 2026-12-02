@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
@@ -20,6 +21,10 @@ import {
 } from "@/lib/review/session";
 import { createClient } from "@/lib/supabase/server";
 import { displaySerif } from "@/lib/fonts/display";
+
+export const metadata: Metadata = {
+  title: "Review",
+};
 
 export const dynamic = "force-dynamic";
 
