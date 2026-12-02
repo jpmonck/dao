@@ -1000,9 +1000,14 @@ function RecurringNote({ recurring }: { recurring: RecurringCharacter[] }) {
       <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
         {recurring.map((entry) => (
           <li key={entry.hanzi} className="flex items-baseline gap-1.5">
-            <span lang="zh-CN" className="text-xl leading-none">
-              {entry.hanzi}
-            </span>
+            <Link
+              href={`/characters/${encodeURIComponent(entry.hanzi)}`}
+              className="rounded-chip underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <span lang="zh-CN" className="text-xl leading-none">
+                {entry.hanzi}
+              </span>
+            </Link>
             <span className="text-[11px] leading-relaxed text-muted-foreground">
               missed in {entry.sessions} loops
               {entry.tones.length > 0
@@ -1013,10 +1018,11 @@ function RecurringNote({ recurring }: { recurring: RecurringCharacter[] }) {
         ))}
       </ul>
       <p className="mt-2 text-[11px] leading-relaxed text-muted-foreground">
-        Counted from the loops completed in this browser, and only on lines you spoke: the
-        recogniser did not transcribe these characters. It hears words, not pitch, so the tones are
-        where to listen next rather than a verdict. This is a plan for the next loop, not speaking
-        evidence — the milestone reads the practice log, not this list.
+        Each character opens its own page. Counted from the loops completed in this browser, and
+        only on lines you spoke: the recogniser did not transcribe these characters. It hears
+        words, not pitch, so the tones are where to listen next rather than a verdict. This is a
+        plan for the next loop, not speaking evidence — the milestone reads the practice log, not
+        this list.
       </p>
     </div>
   );

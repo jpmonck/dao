@@ -118,6 +118,15 @@ export function TodayView({ unitsByBand, defaultBand }: TodayViewProps) {
   const [today, setToday] = useState<string | null>(null);
   const [note, setNote] = useState<string | null>(null);
   /**
+   * The stage a note is about, when it is about one.
+   *
+   * "Checked off automatically — 1 card graded in review" is a sentence about a
+   * particular step. Rendered at the foot of the list it sat under whatever
+   * step happened to be last, so a review note appeared beneath Speaking and
+   * read as if the conversation had been marked done.
+   */
+  const [noteStage, setNoteStage] = useState<string | null>(null);
+  /**
    * Whether the last write landed. Null until a write has been attempted; the
    * end-card sentence is only allowed to claim a record when this is true.
    */
@@ -260,6 +269,7 @@ export function TodayView({ unitsByBand, defaultBand }: TodayViewProps) {
       setSessionSaved(saved);
       setStreak(streakOf(attendanceOf(settled), localDate(new Date())));
       setNote(`Checked off automatically — ${result.why}`);
+      setNoteStage(stage.id);
       // The session is over, so the band may move now. Never before: a band
       // that advanced mid-session would swap the unit under the live cursor.
       if (next.finishedAt) refreshSpine();
@@ -307,6 +317,7 @@ export function TodayView({ unitsByBand, defaultBand }: TodayViewProps) {
     setSessionSaved(saved);
     setStreak(streakOf(attendanceOf(settled), localDate(new Date())));
     setNote(null);
+    setNoteStage(null);
   }
 
   function complete(outcome: StageOutcome) {
@@ -705,12 +716,17 @@ export function TodayView({ unitsByBand, defaultBand }: TodayViewProps) {
                         </div>
                       </div>
                     </div>
+                    {note && noteStage === entry.id ? (
+                      <p className="max-w-[64ch] border-l-2 border-border pb-4 pl-4 text-small text-text-muted">
+                        {note}
+                      </p>
+                    ) : null}
                   </li>
                 );
               })}
             </ol>
 
-            {note ? (
+            {note && noteStage === null ? (
               <p className="mt-3 max-w-[64ch] border-l-2 border-border pl-4 text-small text-text-muted">
                 {note}
               </p>
@@ -735,6 +751,7 @@ export function TodayView({ unitsByBand, defaultBand }: TodayViewProps) {
               setSession(null);
               setSessionSaved(null);
               setNote("Starting another session is extra, not required.");
+              setNoteStage(null);
             }}
           />
         ) : null}
