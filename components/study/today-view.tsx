@@ -470,7 +470,7 @@ export function TodayView({ unitsByBand, defaultBand }: TodayViewProps) {
                     aria-label={`${option} minutes`}
                     onClick={() => setBudget(option)}
                     className={cn(
-                      "min-w-9 rounded-sm border px-2.5 py-1 text-small tabular-nums transition-colors duration-[160ms]",
+                      "min-w-9 rounded-sm border px-2.5 py-1 text-small tabular-nums transition-colors duration-[160ms] pointer-coarse:min-h-11 pointer-coarse:min-w-11",
                       option === budget
                         ? "border-brand bg-brand text-brand-contrast"
                         : "border-border text-text hover:border-text",
@@ -541,14 +541,14 @@ export function TodayView({ unitsByBand, defaultBand }: TodayViewProps) {
               <button
                 type="button"
                 onClick={() => start(budget)}
-                className="rounded-sm bg-brand px-4 py-2 text-small font-semibold text-brand-contrast transition-opacity duration-[160ms] hover:opacity-90"
+                className="pointer-coarse:min-h-11 rounded-sm bg-brand px-4 py-2 text-small font-semibold text-brand-contrast transition-opacity duration-[160ms] hover:opacity-90"
               >
                 Start session
               </button>
               <button
                 type="button"
                 onClick={() => start(3, true)}
-                className="rounded-sm border border-border px-3 py-2 text-small font-medium text-text transition-colors duration-[160ms] hover:border-text"
+                className="pointer-coarse:min-h-11 rounded-sm border border-border px-3 py-2 text-small font-medium text-text transition-colors duration-[160ms] hover:border-text"
               >
                 I only have two minutes
               </button>

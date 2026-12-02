@@ -27,7 +27,7 @@ export function ExamHomePanels() {
               type="button"
               onClick={() => setBand(entry)}
               aria-pressed={entry === band}
-              className={`rounded-chip border px-2.5 py-1 text-xs font-medium ${
+              className={`rounded-chip border px-2.5 py-1 text-xs font-medium pointer-coarse:min-h-11 ${
                 entry === band
                   ? 'border-primary bg-primary text-primary-foreground'
                   : 'border-border bg-card text-muted-foreground hover:bg-secondary hover:text-foreground'

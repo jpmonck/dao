@@ -371,6 +371,68 @@ html[data-mode='low-sensory'] [data-mode-option='low-sensory'] {
 }
 
 /*
+ * A closed disclosure must stay closed.
+ *
+ * The UA stylesheet hides a closed `<details>`'s content with `display: none`,
+ * but any author `display` wins over the UA rule — and Tailwind's utilities set
+ * it constantly. A `<div class="flex ...">` inside a closed `<details>` used to
+ * keep its full height and paint over whatever followed it: on the plan page a
+ * 544px exercise list spilled out of a 90px disclosure and sat on top of the
+ * link below. This restates the UA behaviour from the author origin so a
+ * utility class cannot reopen it.
+ */
+details:not([open]) > :not(summary) {
+  display: none;
+}
+
+/*
+ * A thumb is not a pointer.
+ *
+ * Under a mouse the compact chrome is right: a 32px chip keeps the bar quiet.
+ * Under a thumb it is a target the learner has to aim at, and a missed tap in
+ * a lesson reads as the app being broken. On coarse pointers every control
+ * grows to the 44px box Apple's HIG and WCAG 2.5.5 ask for; desktop keeps its
+ * density.
+ *
+ * The box itself grows rather than a ghost hit area. Controls sit side by side
+ * with a few pixels between them, so invisible 44px targets would overlap, and
+ * a tap near the edge of "Sign Up" would land on "Log in" — worse than a small
+ * target.
+ *
+ * Links inside running text are excluded: growing them would open up every
+ * line box in a paragraph, and a sentence link is a different gesture from a
+ * button.
+ */
+@media (pointer: coarse) {
+  :where(
+      button,
+      select,
+      summary,
+      [role='button'],
+      [role='tab'],
+      [role='radio'],
+      [role='checkbox'],
+      a[href]:not(p a, li a, td a, figcaption a, blockquote a)
+    ) {
+    min-height: 2.75rem;
+  }
+
+  /* Width, not height: three segments in one pill, and a globe with no label. */
+  .theme-switch-option {
+    min-width: 2.75rem;
+  }
+
+  /*
+   * A collapsed section is a control too. The disclosure triangles in the
+   * planner's "did not fit" note and the word tables were a bare 20px text
+   * line; padding grows the row without changing the glyph.
+   */
+  summary {
+    padding-block: 0.75rem;
+  }
+}
+
+/*
  * Breadcrumbs are the one link pattern that is repeated by hand on forty
  * routes, so the touch target is set once here rather than in each copy. A
  * 20px text line becomes a 24px row without moving the glyphs: the inline

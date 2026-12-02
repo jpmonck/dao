@@ -231,7 +231,7 @@ export function FeedbackFlag({
           aria-expanded={open}
           aria-controls={`${id}-panel`}
           aria-label={label}
-          className="inline-flex h-8 w-8 items-center justify-center rounded-chip border border-border text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+          className="inline-flex h-8 w-8 items-center justify-center rounded-chip border border-border text-muted-foreground transition-colors hover:bg-muted hover:text-foreground pointer-coarse:size-11"
         >
           <Flag className="size-4" />
         </button>
@@ -244,7 +244,7 @@ export function FeedbackFlag({
           }}
           aria-expanded={open}
           aria-controls={`${id}-panel`}
-          className="inline-flex items-center gap-1.5 rounded-full border border-border/70 px-2.5 py-1 text-[11px] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+          className="inline-flex items-center gap-1.5 rounded-full border border-border/70 px-2.5 py-1 text-[11px] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground pointer-coarse:min-h-11 pointer-coarse:px-3.5"
         >
           <Flag className="size-3" />
           {label}
