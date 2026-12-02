@@ -64,6 +64,7 @@ const MIGRATIONS = [
   "scripts/012_lessons_public_read.sql",
   "scripts/013_public_content_rls.sql",
   "scripts/014_atlas_evidence.sql",
+  "scripts/015_delete_own_account.sql",
 ];
 
 /** Tables the product queries. A missing one is a 500 at run time, not a build error. */
@@ -692,6 +693,55 @@ check(`every column the code names exists (${chainsScanned} queries)`, () => {
     throw new Error(shown + rest);
   }
 });
+
+// ---------------------------------------------------------------------------
+// 5b. Deleting your own account is exactly that narrow
+// ---------------------------------------------------------------------------
+
+// The Settings page promises account deletion. `delete_own_account()` is
+// `SECURITY DEFINER` so a deployment never needs a service-role key in a route
+// handler; the identity comes from `auth.uid()`, so these checks are the whole
+// security argument. They run last: deleting learner A takes A's canary rows
+// with it, which is the behaviour being proved.
+
+expectRefused("anon cannot execute account deletion", "SELECT public.delete_own_account();", {
+  role: "anon",
+});
+
+check("a signed-in caller with no subject cannot delete anything", () => {
+  const script = [
+    "SET client_min_messages = warning;",
+    "SET ROLE authenticated;",
+    `SET request.jwt.claims = '{"sub":null,"role":"authenticated"}';`,
+    "SELECT public.delete_own_account();",
+  ].join("\n");
+  try {
+    const output = psql([SCRATCH_URL, "-v", "ON_ERROR_STOP=1", "-tA", "-q", "-f", "-"], script).trim();
+    throw new Error(`it succeeded (returned "${output}")`);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    if (message.startsWith("it succeeded")) throw error;
+    if (!/not signed in/.test(message)) {
+      throw new Error(`refused for the wrong reason: ${message.split("\n")[0]}`);
+    }
+  }
+});
+
+expect("a learner can delete their own account", "SELECT public.delete_own_account();", "t", {
+  role: "authenticated",
+  sub: A,
+});
+expect("the deleted account is gone", `SELECT count(*) FROM auth.users WHERE id = '${A}';`, "0");
+expect(
+  "account deletion cascades to the learner's rows",
+  `SELECT count(*) FROM public.hsk_item_progress WHERE user_id = '${A}';`,
+  "0",
+);
+expect(
+  "account deletion leaves other learners alone",
+  `SELECT count(*) FROM auth.users WHERE id = '${B}';`,
+  "1",
+);
 
 // ---------------------------------------------------------------------------
 // 6. Report
