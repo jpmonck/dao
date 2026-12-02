@@ -16,7 +16,16 @@ DROP POLICY IF EXISTS "lessons_select_public" ON public.lessons;
 
 CREATE POLICY "lessons_select_public" ON public.lessons FOR SELECT USING (true);
 
--- Writes still require an account, so nobody can rewrite the shared material.
+-- Writes belong to the service role alone.
+--
+-- This policy used to be `FOR ALL ... auth.uid() IS NOT NULL`, with a comment
+-- claiming that stopped anyone rewriting the shared material. It did not: every
+-- learner has a session, so every learner could rewrite or delete the whole
+-- curriculum. No code writes lessons through the API — reads in
+-- `app/(app)/lesson/[id]/page.tsx` and `app/(app)/dashboard/page.tsx` are the
+-- only callers, and seeding is done with the service key — so this narrows
+-- access to the only writer that exists. `pnpm test:db` asserts it.
 DROP POLICY IF EXISTS "lessons_write_authenticated" ON public.lessons;
-CREATE POLICY "lessons_write_authenticated" ON public.lessons
-  FOR ALL USING (auth.uid() IS NOT NULL) WITH CHECK (auth.uid() IS NOT NULL);
+DROP POLICY IF EXISTS "lessons_write_service_role" ON public.lessons;
+CREATE POLICY "lessons_write_service_role" ON public.lessons
+  FOR ALL USING (auth.role() = 'service_role') WITH CHECK (auth.role() = 'service_role');
