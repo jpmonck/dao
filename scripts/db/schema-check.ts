@@ -35,6 +35,22 @@ const ADMIN_URL =
   process.env.DAO_TEST_DATABASE_URL ?? "postgres://localhost/postgres";
 const SCRATCH = "dao_schema_test";
 
+/**
+ * The scratch database, reached the same way as the admin connection.
+ *
+ * This used to be `psql([SCRATCH, ...])`, which connects over psql's default —
+ * a unix socket as the OS user. That worked on a laptop with a local server and
+ * failed on CI, where the database is a TCP service under another role: every
+ * statement after `CREATE DATABASE` said "connection to server on socket
+ * /var/run/postgresql/.s.PGSQL.5432 failed". One connection string, one place
+ * to change it.
+ */
+const SCRATCH_URL = (() => {
+  const url = new URL(ADMIN_URL);
+  url.pathname = `/${SCRATCH}`;
+  return url.toString();
+})();
+
 const MIGRATIONS = [
   "scripts/001_create_schema.sql",
   "scripts/003_create_curriculum_schema.sql",
@@ -125,7 +141,7 @@ function sql(statement: string, as: Role = {}): string {
     lines.push(`SET request.jwt.claims = '${claims}';`);
   }
   const script = `${lines.join("\n")}\n${statement}\n`;
-  return psql([SCRATCH, "-v", "ON_ERROR_STOP=1", "-tA", "-q", "-f", "-"], script).trim();
+  return psql([SCRATCH_URL, "-v", "ON_ERROR_STOP=1", "-tA", "-q", "-f", "-"], script).trim();
 }
 
 function check(description: string, body: () => void): void {
@@ -172,11 +188,11 @@ function expectRefused(description: string, statement: string, as: Role = {}): v
 
 psql([ADMIN_URL, "-v", "ON_ERROR_STOP=1", "-q", "-c", `DROP DATABASE IF EXISTS ${SCRATCH}`]);
 psql([ADMIN_URL, "-v", "ON_ERROR_STOP=1", "-q", "-c", `CREATE DATABASE ${SCRATCH}`]);
-psql([SCRATCH, "-v", "ON_ERROR_STOP=1", "-q", "-f", join(ROOT, "scripts/db/supabase-shim.sql")]);
+psql([SCRATCH_URL, "-v", "ON_ERROR_STOP=1", "-q", "-f", join(ROOT, "scripts/db/supabase-shim.sql")]);
 
 for (const migration of MIGRATIONS) {
   try {
-    psql([SCRATCH, "-v", "ON_ERROR_STOP=1", "-q", "-f", join(ROOT, migration)]);
+    psql([SCRATCH_URL, "-v", "ON_ERROR_STOP=1", "-q", "-f", join(ROOT, migration)]);
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     console.error(`migration failed: ${migration}\n${message.split("\n").slice(0, 8).join("\n")}`);
@@ -187,7 +203,7 @@ for (const migration of MIGRATIONS) {
 // Supabase grants these before application code runs. RLS, not a missing GRANT,
 // must be what decides access — so grant everything and let the policies fail.
 psql([
-  SCRATCH,
+  SCRATCH_URL,
   "-v",
   "ON_ERROR_STOP=1",
   "-q",
