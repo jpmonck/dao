@@ -36,6 +36,7 @@ export default async function GrammarPointPage({ params }: PageProps) {
   const previous = index > 0 ? points[index - 1] : null;
   const next = index >= 0 && index < points.length - 1 ? points[index + 1] : null;
   const units = getUnitsForGrammar(point.id);
+  const officialCount = point.examples.filter((example) => example.source !== "authored").length;
 
   return (
     <div className={`min-h-surface bg-background text-foreground ${displaySerif.variable}`}>
@@ -122,8 +123,11 @@ export default async function GrammarPointPage({ params }: PageProps) {
             Examples
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            {point.examples.length} {point.examples.length === 1 ? "sentence" : "sentences"} from
-            the official list. Every one is safe to memorise as printed.
+            {officialCount === point.examples.length
+              ? `${officialCount} ${officialCount === 1 ? "sentence" : "sentences"} from the official list. Every one is safe to memorise as printed.`
+              : `${officialCount} official ${officialCount === 1 ? "sentence" : "sentences"}, plus ${
+                  point.examples.length - officialCount
+                } written for this course so you can read the pattern with words you have already met.`}
           </p>
           <ol className="mt-3 space-y-3">
             {point.examples.map((example, i) => (
@@ -141,6 +145,11 @@ export default async function GrammarPointPage({ params }: PageProps) {
                     No official English gloss for this sentence.
                   </p>
                 )}
+                {example.source === "authored" ? (
+                  <p className="mt-2 text-xs text-muted-foreground">
+                    Written for this course, using only words the teaching unit has already taught.
+                  </p>
+                ) : null}
               </li>
             ))}
           </ol>

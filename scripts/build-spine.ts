@@ -623,6 +623,24 @@ const grammarEnrichment: Record<string, GrammarEnrichment> = fs.existsSync(enric
   ? (JSON.parse(fs.readFileSync(enrichmentPath, "utf8")) as Record<string, GrammarEnrichment>)
   : {};
 
+/**
+ * In-band examples, written for this course.
+ *
+ * The syllabus files a grammar point's examples under the point, not under a
+ * vocabulary level, so a unit-1 point ships sentences whose words are taught in
+ * unit 12. The unit page already prefers any example the learner can read, but
+ * for 28 band-1 points none existed. These are appended rather than substituted:
+ * the official sentences stay, and the drill's "Official sentence" label stays
+ * true.
+ */
+const inBandExamplesPath = path.join(VENDOR, "grammar-examples-in-band.json");
+const inBandExamples: Record<string, Array<{ zh: string; en: string }>> = fs.existsSync(inBandExamplesPath)
+  ? (JSON.parse(fs.readFileSync(inBandExamplesPath, "utf8")) as Record<
+      string,
+      Array<{ zh: string; en: string }>
+    >)
+  : {};
+
 function findGrammarEn(band: number, content: string, subcategory: string) {
   const candidates = grammarEnByBand.get(band) ?? [];
   const target = normalizeForMatch(content);
@@ -696,6 +714,11 @@ const grammar: GrammarPoint[] = grammarRows.map((row, index) => {
         source: "glossary",
       });
     }
+  }
+
+  for (const extra of inBandExamples[id] ?? []) {
+    if (examples.some((entry) => sameSentence(entry.zh, extra.zh))) continue;
+    examples.push({ zh: extra.zh, en: extra.en, source: "authored" });
   }
 
   const sources: string[] = ["ofou/hsk"];

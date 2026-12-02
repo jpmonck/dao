@@ -123,8 +123,10 @@ export const GrammarPointSchema = z.object({
          * `syllabus` = the example printed in the official grammar list.
          * `glossary` = the example printed in the official English glossary.
          * Both are official; they are just different sentences.
+         * `authored` = written for this course using only vocabulary the unit
+         * that teaches the point has already met.
          */
-        source: z.enum(["syllabus", "glossary"]).optional(),
+        source: z.enum(["syllabus", "glossary", "authored"]).optional(),
       }),
     )
     .min(1),
