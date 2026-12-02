@@ -927,11 +927,16 @@ test("only the group layout renders the navigation bar", () => {
   const files = [...filesUnder(root, "components"), ...filesUnder(root, APP_GROUP)];
   assert.ok(files.length > 40, `the scan found only ${files.length} files; it is not walking the tree`);
 
-  // The bar belongs to the layout. The one other renderer is the failure
-  // panel's `chrome` mode, which only `app/error.tsx` asks for: it sits in the
-  // root layout, outside the group, so it has no bar to inherit. Every other
+  // The bar belongs to the layout. The other renderers are the shared bodies
+  // that the two boundaries outside the group ask for via `chrome`: the failure
+  // panel (`app/error.tsx`) and the 404 (`app/not-found.tsx`). Both sit in the
+  // root layout, outside the group, so they have no bar to inherit. Every other
   // caller gets the panel alone.
-  const renderedBy = new Set([`${APP_GROUP}layout.tsx`, "components/ux/page-failure.tsx"]);
+  const renderedBy = new Set([
+    `${APP_GROUP}layout.tsx`,
+    "components/ux/page-failure.tsx",
+    "components/ux/page-missing.tsx",
+  ]);
   const offenders = barRenderers(root, files).filter((file) => !renderedBy.has(file));
   assert.deepEqual(
     offenders,
@@ -1070,10 +1075,11 @@ test("only the group layout declares the main landmark", () => {
   // landmark for itself. It is named here so the scan still sees it.
   //
   // `components/ux/page-failure.tsx` is the shared body of the error
-  // boundaries. It renders the landmark only when `chrome` is set, which is
-  // exactly the `app/error.tsx` case (it sits in the root layout, outside the
-  // group); inside the group the same component returns the panel alone, so the
-  // layout's own `<main>` stays the only one.
+  // boundaries, and `components/ux/page-missing.tsx` the shared body of the two
+  // 404s. Each renders the landmark only when `chrome` is set — exactly the
+  // `app/error.tsx` and `app/not-found.tsx` cases, which sit in the root layout,
+  // outside the group. Inside the group the same components return the panel
+  // alone, so the layout's own `<main>` stays the only one.
   const files = [
     ...filesUnder(root, "components"),
     ...filesUnder(root, APP_GROUP),
@@ -1085,6 +1091,7 @@ test("only the group layout declares the main landmark", () => {
     `${APP_GROUP}layout.tsx`,
     "app/not-found.tsx",
     "components/ux/page-failure.tsx",
+    "components/ux/page-missing.tsx",
   ]);
   const offenders = mainRenderers(root, files).filter((file) => !allowed.has(file));
   assert.deepEqual(
@@ -1113,19 +1120,50 @@ test("the group layout is what declares the landmark", () => {
  * worst place to strand them. Next's built-in not-found renders outside the
  * group: no bar, no landmark, no way back. The mobile audit found exactly that
  * (a landmark violation on a mistyped address), so the file is checked here.
+ *
+ * The body is shared with `app/(app)/not-found.tsx` because a page inside the
+ * group that calls `notFound()` used to fall through to the root file and get a
+ * second bar stacked on the group layout's own.
  */
 test("the 404 keeps the bar and the landmark", () => {
   const root = new URL("../../", import.meta.url).pathname;
   const page = withoutComments(readFileSync(join(root, "app/not-found.tsx"), "utf8"));
-  assert.ok(page.includes("<MainNav"), "app/not-found.tsx renders no navigation bar");
-  assert.ok(page.includes('id="main-content"'), "app/not-found.tsx declares no main landmark");
   assert.ok(
-    page.includes('href="#main-content"'),
-    "app/not-found.tsx renders a bar without a skip link",
+    /<PageMissing\s+chrome\s*\/>/.test(page),
+    "app/not-found.tsx must ask the shared body for the chrome, because an unmatched URL never enters the group",
+  );
+
+  const body = withoutComments(
+    readFileSync(join(root, "components/ux/page-missing.tsx"), "utf8"),
+  );
+  assert.ok(body.includes("<MainNav"), "the 404 body renders no navigation bar");
+  assert.ok(body.includes('id="main-content"'), "the 404 body declares no main landmark");
+  assert.ok(
+    body.includes('href="#main-content"'),
+    "the 404 body renders a bar without a skip link",
   );
   assert.ok(
-    /href="\/today"/.test(page),
+    /href="\/today"/.test(body),
     "the 404 must offer a way back into the session, not just an apology",
+  );
+});
+
+test("a 404 inside the group does not draw a second bar", () => {
+  const root = new URL("../../", import.meta.url).pathname;
+  const page = withoutComments(
+    readFileSync(join(root, APP_GROUP, "not-found.tsx"), "utf8"),
+  );
+  assert.ok(
+    page.includes("<PageMissing />"),
+    "app/(app)/not-found.tsx must render the shared body without chrome; the group layout already owns the bar and the landmark",
+  );
+  assert.ok(
+    !page.includes("<MainNav"),
+    "app/(app)/not-found.tsx renders its own navigation bar, so a notFound() inside the group stacks two",
+  );
+  assert.ok(
+    !page.includes("<main"),
+    "app/(app)/not-found.tsx renders a second main landmark inside the group layout's own",
   );
 });
 
