@@ -14,7 +14,7 @@
 
 import type { EvidenceRecord } from "@/lib/atlas/evidence";
 import { MILESTONES } from "@/lib/atlas/milestones";
-import type { CardPush, EvidencePush } from "@/lib/sync/merge";
+import type { CardPull, CardPush, EvidencePush } from "@/lib/sync/merge";
 
 export const SYNC_EVIDENCE_SOURCES: ReadonlySet<EvidenceRecord["source"]> = new Set([
   "tone-drill",
@@ -88,4 +88,26 @@ export function parseCardPush(value: unknown): CardPush | null {
     due: new Date(due).toISOString(),
     state,
   };
+}
+
+/**
+ * A card the server sends back, with its word snapshot.
+ *
+ * Deliberately strict about the snapshot: the browser writes it into the review
+ * deck, and a card with the wrong hanzi would teach the wrong word. A row whose
+ * word has left the syllabus is dropped by the route before it gets here, so a
+ * missing snapshot is corruption rather than an edge case.
+ */
+export function parseCardPull(value: unknown): CardPull | null {
+  const push = parseCardPush(value);
+  if (!push) return null;
+
+  const { hanzi, pinyin, gloss, band, unitId } = value as Record<string, unknown>;
+  if (typeof hanzi !== "string" || hanzi.length === 0 || hanzi.length > 16) return null;
+  if (typeof pinyin !== "string" || pinyin.length > 128) return null;
+  if (typeof gloss !== "string" || gloss.length === 0 || gloss.length > 240) return null;
+  if (typeof band !== "number" || !Number.isInteger(band) || band < 1 || band > 7) return null;
+  if (typeof unitId !== "string" || unitId.length === 0 || unitId.length > 32) return null;
+
+  return { ...push, hanzi, pinyin, gloss, band, unitId };
 }

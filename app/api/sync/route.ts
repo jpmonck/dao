@@ -1,18 +1,22 @@
 import { NextRequest, NextResponse } from "next/server";
 
 import type { EvidenceRecord } from "@/lib/atlas/evidence";
+import { getWord } from "@/lib/content/load";
 import { createClient } from "@/lib/supabase/server";
 import { isMissingTable, missingTableMessage } from "@/lib/supabase/missing-table";
 import {
+  cardRowToPull,
   MAX_CARDS_PER_SYNC,
   MAX_EVIDENCE_PER_SYNC,
+  type CardPull,
   type CardPush,
   type EvidencePush,
 } from "@/lib/sync/merge";
 import { parseCardPush, parseEvidencePush } from "@/lib/sync/validate";
 
 /**
- * GET  /api/sync — this account's resolved evidence, for a browser to merge.
+ * GET  /api/sync — this account's resolved evidence and review deck, for a
+ *                  browser to merge.
  * POST /api/sync — push this browser's evidence and reviewed cards up.
  *
  * Both directions are merges, never replacements.
@@ -79,7 +83,38 @@ export async function GET() {
     measuredAt: new Date(row.measured_at as string).toISOString(),
   }));
 
-  return json({ evidence });
+  // Cards carry the scheduling a second device cannot reconstruct. Evidence
+  // alone restored every milestone and then handed the learner a deck of
+  // brand-new cards, so a device switch quietly undid months of spaced review.
+  //
+  // The snapshot comes from the syllabus on the server rather than the browser,
+  // so a push never lets a stale client rewrite a word. Rows whose word has left
+  // the syllabus are skipped: there is nothing to show and nothing to grade.
+  const { data: cardRows, error: cardError } = await auth.supabase
+    .from("hsk_item_progress")
+    .select("item_id,item_kind,stability,difficulty,reps,lapses,last_review,due,state")
+    .eq("user_id", auth.userId)
+    .order("updated_at", { ascending: false })
+    .limit(MAX_CARDS_PER_SYNC);
+
+  // A missing card table must not cost the learner their milestones, which are
+  // already in hand. The response says which half failed and the next load
+  // retries it; the evidence still carries.
+  const cards: CardPull[] = [];
+  let cardsError: string | null = null;
+  if (isMissingTable(cardError)) cardsError = missingTableMessage("hsk_item_progress");
+  else if (cardError) cardsError = "Could not load this account's review cards.";
+  else {
+    for (const row of cardRows ?? []) {
+      const mapped = cardRowToPull(
+        row as unknown as Parameters<typeof cardRowToPull>[0],
+        getWord(row.item_id as string),
+      );
+      if (mapped) cards.push(mapped);
+    }
+  }
+
+  return json({ evidence, cards, ...(cardsError ? { cardsError } : {}) });
 }
 
 export async function POST(req: NextRequest) {

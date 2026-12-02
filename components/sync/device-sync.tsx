@@ -3,9 +3,10 @@
 import { useEffect, useRef } from "react";
 
 import { readEvidence, recordEvidence } from "@/lib/atlas/evidence";
-import { readLocalReviewCards } from "@/lib/review/local";
+import { readLocalReviewCards, writeLocalReviewCards } from "@/lib/review/local";
 import { createOptionalClient } from "@/lib/supabase/client";
-import { buildSyncPayload, evidenceToPull, type EvidencePush } from "@/lib/sync/merge";
+import { buildSyncPayload, evidenceToPull, mergeCards, type CardPull, type EvidencePush } from "@/lib/sync/merge";
+import { parseCardPull } from "@/lib/sync/validate";
 
 /**
  * Carries progress between devices, and renders nothing.
@@ -15,7 +16,8 @@ import { buildSyncPayload, evidenceToPull, type EvidencePush } from "@/lib/sync/
  * and does two things in this order:
  *
  *  1. Push: what this browser has, which the server may not.
- *  2. Pull: what the server has, which this browser may not.
+ *  2. Pull: what the server has, which this browser may not — milestones and
+ *     the review deck, because the deck is where the scheduling lives.
  *
  * Push before pull on purpose. A learner who answered cards offline and then
  * opened a new device should not have the new device's stale copy read back into
@@ -66,7 +68,7 @@ export function DeviceSync() {
         const pulled = await fetch(ENDPOINT, { method: "GET", cache: "no-store" });
         if (!pulled.ok) return;
 
-        const body = (await pulled.json()) as { evidence?: unknown };
+        const body = (await pulled.json()) as { evidence?: unknown; cards?: unknown };
         if (!Array.isArray(body.evidence)) return;
 
         // Re-read the store rather than reusing the array sent above: a drill in
@@ -80,6 +82,20 @@ export function DeviceSync() {
             measurement: addition.measurement,
             at: addition.measuredAt,
           });
+        }
+
+        // Cards are the other half. Evidence says what was demonstrated; the deck
+        // says what is due, and a device that loses it re-asks words the learner
+        // already knows. A malformed row is dropped rather than written, because
+        // a card with the wrong hanzi would teach the wrong word.
+        if (Array.isArray(body.cards)) {
+          const remote: CardPull[] = [];
+          for (const entry of body.cards) {
+            const parsed = parseCardPull(entry);
+            if (parsed) remote.push(parsed);
+          }
+          const merged = mergeCards(readLocalReviewCards(), remote);
+          if (merged.added > 0 || merged.updated > 0) writeLocalReviewCards(merged.cards);
         }
 
         // Only after a successful round trip is this user considered carried, so
