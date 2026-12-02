@@ -1,12 +1,13 @@
 /**
  * Spaced repetition — public scheduler API.
  *
- * `srs-engine.ts` (the `SRSEngine` class) is the **legacy SM-2** implementation.
- * It is kept only for backwards compatibility with the older Supabase tables
- * (`user_radical_progress`, `practice_sessions`). **FSRS v5 is the supported
- * scheduler** for HSK items; new code should import from this module instead.
- * Unlike the legacy engine, the FSRS implementation here is pure and has no
- * database dependency, so it can be tested and run anywhere.
+ * **FSRS v5 is the only scheduler.** The SM-2 `SRSEngine` was deleted on
+ * 2026-12-02: it was exported from nothing, imported by nothing, and named three
+ * columns no migration creates (`user_radical_progress.next_review`,
+ * `user_radical_progress.last_reviewed`, `practice_sessions.session_date`).
+ * Keeping a second scheduler alive on paper is how two sources of truth start.
+ * The FSRS implementation is pure and has no database dependency, so it can be
+ * tested and run anywhere.
  *
  * Persistence mapping to `public.hsk_item_progress` (scripts/011_hsk_spine_schema.sql):
  *

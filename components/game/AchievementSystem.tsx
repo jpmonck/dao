@@ -452,9 +452,14 @@ async function readAccountAchievementSnapshot(userId: string): Promise<{
       .eq('user_id', userId)
       .maybeSingle(),
     supabase.from('practice_sessions').select('*').eq('user_id', userId),
+    // `user_achievements` has no `achievement_id` column. Selecting one made
+    // PostgREST reject this query, which made the whole `Promise.all` reject,
+    // which made every signed-in learner fall back to "account copy
+    // unavailable" and never merge their account at all. Read the columns the
+    // table has.
     supabase
       .from('user_achievements')
-      .select('achievement_id, unlocked_at')
+      .select('achievement_name, unlocked_at')
       .eq('user_id', userId),
   ]);
 
@@ -465,7 +470,10 @@ async function readAccountAchievementSnapshot(userId: string): Promise<{
   }
 
   const rows = (sessions.data ?? []) as Array<Record<string, unknown>>;
-  const drills = rows.reduce((sum, row) => sum + finite(row.items_practiced), 0);
+  // `practice_sessions` counts questions, not "items": there is no
+  // `items_practiced` column, so this used to sum zeros and report every
+  // signed-in learner as having practised nothing.
+  const drills = rows.reduce((sum, row) => sum + finite(row.total_questions), 0);
   const correct = rows.reduce((sum, row) => sum + finite(row.correct_answers), 0);
   const days = rows
     .map((row) => String(row.completed_at ?? row.started_at ?? '').slice(0, 10))
@@ -476,11 +484,18 @@ async function readAccountAchievementSnapshot(userId: string): Promise<{
 
   const unlockedRows = (unlocked.data ?? []) as Array<Record<string, unknown>>;
   const unlockedMap = new Map<string, string>();
+  const definitionIdByName = new Map(
+    ACHIEVEMENT_DEFINITIONS.map((definition) => [definition.name, definition.id] as const),
+  );
   for (const row of unlockedRows) {
-    if (typeof row.achievement_id !== 'string') continue;
-    if (typeof row.unlocked_at === 'string') {
-      unlockedMap.set(row.achievement_id, row.unlocked_at);
-    }
+    if (typeof row.achievement_name !== 'string') continue;
+    if (typeof row.unlocked_at !== 'string') continue;
+    // The account stores the display name; the list is keyed by id. A row whose
+    // name no longer matches a definition is left alone rather than invented
+    // into one — a renamed badge should disappear, not attach to a stranger.
+    const id = definitionIdByName.get(row.achievement_name);
+    if (!id) continue;
+    unlockedMap.set(id, row.unlocked_at);
   }
 
   return {

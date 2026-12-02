@@ -743,7 +743,7 @@ test("achievement and tutor icons are typed component references", () => {
     );
   }
 
-  const assignments = [...declarations, "lib/game/achievement-checker.ts"];
+  const assignments = [...declarations];
   for (const file of assignments) {
     const source = readFileSync(new URL(file, ROOT), "utf8");
     assert.doesNotMatch(

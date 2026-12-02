@@ -43,7 +43,10 @@ export default async function ProgressPage() {
  .from("practice_sessions")
  .select("*")
  .eq("user_id", data.user.id)
- .order("session_date", { ascending: false })
+ // `practice_sessions` records `started_at` and `completed_at`; there is no
+ // `session_date` column. Ordering by one that does not exist made PostgREST
+ // reject the query, so the recent-sessions card never rendered for anyone.
+ .order("completed_at", { ascending: false, nullsFirst: false })
  .limit(10);
  const totalXP = gameProgress?.total_xp || 0;
  const currentLevel = gameProgress?.current_level || 1;
@@ -110,7 +113,7 @@ export default async function ProgressPage() {
  </CardHeader>
  <CardContent>
  <div className="space-y-4">
- {sessions.map((session: any) => (
+ {sessions.map((session) => (
  <div
  key={session.id}
  className="flex items-center justify-between p-4 bg-background rounded-chip"
@@ -118,12 +121,17 @@ export default async function ProgressPage() {
  <div>
  <p className="font-medium">{session.session_type}</p>
  <p className="text-sm text-text-muted">
- {new Date(session.session_date).toLocaleDateString("en-US")}
+ {new Date(session.completed_at ?? session.started_at).toLocaleDateString("en-US")}
  </p>
  </div>
  <div className="text-right">
  <p className="font-bold text-success">
- {session.accuracy_percentage?.toFixed(0) || 0}%
+ {/* There is no stored accuracy column; it is `correct_answers` over
+     `total_questions`, and a session with no questions has no percentage
+     rather than a confident 0%. */}
+ {session.total_questions && session.total_questions > 0
+ ? `${Math.round(((session.correct_answers ?? 0) / session.total_questions) * 100)}%`
+ : "—"}
  </p>
  <p className="text-sm text-text-muted">
  +{session.xp_earned || 0} XP

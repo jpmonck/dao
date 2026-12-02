@@ -27,7 +27,7 @@
  */
 
 import { execFileSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 const ROOT = new URL("../..", import.meta.url).pathname;
@@ -144,6 +144,17 @@ function sql(statement: string, as: Role = {}): string {
   }
   const script = `${lines.join("\n")}\n${statement}\n`;
   return psql([SCRATCH_URL, "-v", "ON_ERROR_STOP=1", "-tA", "-q", "-f", "-"], script).trim();
+}
+
+/**
+ * Read the schema itself, as the database owner and with no claims set.
+ *
+ * Separate from `sql()` because that helper exists to *act as a learner*; asking
+ * `pg_class` who is allowed to see it is a different question and must not be
+ * answered through a role or a JWT.
+ */
+function sqlString(statement: string): string {
+  return psql([SCRATCH_URL, "-v", "ON_ERROR_STOP=1", "-tA", "-q", "-f", "-"], statement).trim();
 }
 
 function check(description: string, body: () => void): void {
@@ -506,8 +517,6 @@ const ROUTE_COLUMNS: Record<string, string[]> = {
     "id", "user_id", "unit_id", "started_at", "ended_at",
     "duration_seconds", "segments_completed", "payload",
   ],
-  // `app/api/game/progress/route.ts`
-  user_game_progress: ["user_id", "last_active_date"],
   // `app/api/characters/search/route.ts` filters on these and embeds the rest.
   characters: ["character", "hsk_level", "frequency_rank"],
 };
@@ -525,6 +534,164 @@ for (const [table, columns] of Object.entries(ROUTE_COLUMNS)) {
     "",
   );
 }
+
+// ---------------------------------------------------------------------------
+// 5b. Every column the whole codebase names, checked against the schema
+// ---------------------------------------------------------------------------
+//
+// The list above is hand-maintained, and hand-maintained lists are how
+// `/progress` ordered `practice_sessions` by `session_date` — a column no
+// migration creates — for months. PostgREST rejects the query, the page's
+// `const { data } = await …` leaves `data` null, and the section simply does not
+// render. Nothing said so.
+//
+// So the scan is not a list: it reads every `.from("table")` chain in `app/`,
+// `lib/` and `components/`, collects the literal columns those chains select,
+// filter, order or write, and asks the database. A dynamic column (a variable)
+// is skipped, which is the one blind spot, and it is the blind spot no static
+// check can close.
+const SOURCE_ROOTS = ["app", "lib", "components"];
+
+function sourceFiles(relative: string, found: string[] = []): string[] {
+  let entries;
+  try {
+    entries = readdirSync(join(ROOT, relative), { withFileTypes: true });
+  } catch {
+    return found;
+  }
+  for (const entry of entries) {
+    if (entry.name === "node_modules" || entry.name.startsWith(".")) continue;
+    const path = `${relative}/${entry.name}`;
+    if (entry.isDirectory()) sourceFiles(path, found);
+    else if (/\.(ts|tsx)$/.test(entry.name) && !entry.name.includes(".test.")) found.push(path);
+  }
+  return found;
+}
+
+function stripComments(text: string): string {
+  return text.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+}
+
+/**
+ * One query chain: from `.from("table")` to the next `.from(`, so a filter that
+ * belongs to the following query is not attributed to this one.
+ */
+function queryChains(source: string): Array<{ table: string; body: string }> {
+  const text = stripComments(source);
+  const starts: Array<{ index: number; table: string }> = [];
+  const pattern = /\.from\(\s*["'`]([a-z_]+)["'`]\s*\)/g;
+  let match: RegExpExecArray | null;
+  while ((match = pattern.exec(text)) !== null) starts.push({ index: match.index, table: match[1] });
+  return starts.map((entry, position) => ({
+    table: entry.table,
+    body: text.slice(entry.index, starts[position + 1]?.index ?? text.length),
+  }));
+}
+
+/** Literal column names a chain reads or writes. */
+function namedColumns(body: string): string[] {
+  const found = new Set<string>();
+
+  // `.order("col")`, `.eq("col", …)`, and friends. `.or()` is an expression, so
+  // it is not read here; its columns are covered when the same query also
+  // selects or filters a literal.
+  const filters = /\.(order|eq|neq|gt|gte|lt|lte|like|ilike|is|in)\(\s*["'`]([a-zA-Z0-9_]+)["'`]/g;
+  let match: RegExpExecArray | null;
+  while ((match = filters.exec(body)) !== null) found.add(match[2]);
+
+  // `.select("a,b,c")`. An embedded resource (`table(*)`) is not a column.
+  const selects = /\.select\(\s*["'`]([^"'`]+)["'`]/g;
+  while ((match = selects.exec(body)) !== null) {
+    for (const token of match[1].split(",")) {
+      const name = token.trim();
+      if (!name || name === "*" || /[()*]/.test(name)) continue;
+      found.add(name);
+    }
+  }
+
+  // `.insert({ … })` / `.upsert({ … })`: top-level keys are columns. Nested keys
+  // belong to a jsonb value (`payload: { events: [] }`) and are not.
+  const writes = /\.(insert|upsert)\(\s*\{/g;
+  while ((match = writes.exec(body)) !== null) {
+    let depth = 1;
+    let index = match.index + match[0].length;
+    const start = index;
+    while (index < body.length && depth > 0) {
+      if (body[index] === "{") depth += 1;
+      else if (body[index] === "}") depth -= 1;
+      index += 1;
+    }
+    let nested = 0;
+    for (const token of body
+      .slice(start, index - 1)
+      .matchAll(/"[^"]*"|'[^']*'|`[^`]*`|[{}[\]]|([a-zA-Z_][a-zA-Z0-9_]*)\s*:/g)) {
+      const text = token[0];
+      if (text === "{" || text === "[") nested += 1;
+      else if (text === "}" || text === "]") nested -= 1;
+      else if (nested === 0 && token[1]) found.add(token[1]);
+    }
+  }
+
+  return [...found];
+}
+
+const PUBLIC_TABLES_FROM_DB = new Set(
+  sqlString(
+    `SELECT relname FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
+      WHERE n.nspname = 'public' AND c.relkind = 'r';`,
+  )
+    .split("\n")
+    .filter(Boolean),
+);
+
+// One query for the whole schema, not one per column: the scan below names a few
+// hundred columns and a subprocess each would make the gate slow enough to skip.
+const COLUMNS_BY_TABLE = new Map<string, Set<string>>();
+for (const table of PUBLIC_TABLES_FROM_DB) {
+  const columns = sqlString(
+    `SELECT attname FROM pg_attribute
+      WHERE attrelid = 'public.${table}'::regclass AND attnum > 0 AND NOT attisdropped;`,
+  )
+    .split("\n")
+    .filter(Boolean);
+  COLUMNS_BY_TABLE.set(table, new Set(columns));
+}
+
+const unknownTables: string[] = [];
+const missingColumns: string[] = [];
+let chainsScanned = 0;
+
+for (const file of SOURCE_ROOTS.flatMap((root) => sourceFiles(root))) {
+  for (const { table, body } of queryChains(readFileSync(join(ROOT, file), "utf8"))) {
+    chainsScanned += 1;
+    if (!PUBLIC_TABLES_FROM_DB.has(table)) {
+      unknownTables.push(`${file} queries ${table}`);
+      continue;
+    }
+    const columns = COLUMNS_BY_TABLE.get(table)!;
+    for (const column of namedColumns(body)) {
+      if (!columns.has(column)) missingColumns.push(`${file}: ${table}.${column}`);
+    }
+  }
+}
+
+// Guards the scan itself: a refactor that stopped matching would make both
+// assertions below pass by finding nothing at all.
+check(`the column scan found query chains (${chainsScanned})`, () => {
+  if (chainsScanned < 50) throw new Error(`only ${chainsScanned} chains found; the scanner has drifted`);
+});
+
+check("every table the code queries exists", () => {
+  if (unknownTables.length > 0) throw new Error(unknownTables.join(" | "));
+});
+
+check(`every column the code names exists (${chainsScanned} queries)`, () => {
+  if (missingColumns.length > 0) {
+    const shown = missingColumns.slice(0, 10).join(" | ");
+    const rest = missingColumns.length > 10 ? ` | … ${missingColumns.length} total` : "";
+    throw new Error(shown + rest);
+  }
+});
 
 // ---------------------------------------------------------------------------
 // 6. Report
