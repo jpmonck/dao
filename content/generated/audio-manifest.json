@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T14:33:05.273Z",
+  "generatedAt": "2026-12-02T12:49:17.286Z",
   "provider": "azure",
   "entries": {
     "w00004": {
@@ -74417,6 +74417,20 @@
       "text": "我住学校外边，天天坐车上班。",
       "file": "/audio/zh/4ab73ddeaa09bf21e51a1b052c6d388b355ab4ec.mp3",
       "bytes": 22032,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:是，她是我们学生。那个同学是朋友。": {
+      "lang": "zh",
+      "text": "是，她是我们学生。那个同学是朋友。",
+      "file": "/audio/zh/0a608febc1264f80947e5092be5738145fa1b77e.mp3",
+      "bytes": 27792,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:请问，这个同学是您学生吗？": {
+      "lang": "zh",
+      "text": "请问，这个同学是您学生吗？",
+      "file": "/audio/zh/fc52177196b85cf278c388f96a2d148d37aed861.mp3",
+      "bytes": 20592,
       "voice": "zh-CN-XiaoxiaoNeural"
     }
   }

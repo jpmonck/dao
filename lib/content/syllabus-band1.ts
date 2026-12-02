@@ -95,9 +95,16 @@ export const BAND1_SYLLABUS: SyllabusUnit[] = [
     // 这 and 个 are here rather than in the pointing unit because the very next
     // lesson counts people and phones (我们几个人？这个手机多少钱？). Pointing at a
     // person — 这位是… — is also how introductions actually happen.
+    //
+    // 这个 and 那个 join them for the same reason. They were taught in unit 16,
+    // but the dialogues in units 3, 7, 10 and 11 all say 这个 before that, and
+    // the unit-3 line is literally 这个手机多少钱. Segmenting 这个 as two
+    // characters used to hide the gap; once the segmenter learned the word, the
+    // gate named it. A learner who can point and say 这个 in the second lesson
+    // does not need it re-taught in the sixteenth.
     words: [
       "谢谢", "不客气", "对不起", "没关系", "请", "请问", "他", "她", "们", "我们",
-      "你们", "他们", "大家", "同学", "朋友", "有", "这", "个",
+      "你们", "他们", "大家", "同学", "朋友", "有", "这", "个", "这个", "那个",
     ],
     grammar: ["g002", "g024", "g030", "g053"],
   },
@@ -276,14 +283,15 @@ export const BAND1_SYLLABUS: SyllabusUnit[] = [
   },
   {
     id: "hsk1-u016",
-    title: "这个那个",
+    title: "这些那些",
     subtitle: "指代 · 选择",
     scenario: "Pointing at things and choosing between them",
-    canDo: ["说这个、那个", "说这些、那些", "问哪一个"],
-    // 这 and 那 themselves are in units 2 and 5; what is new here is choosing
-    // between them (这个/那个/这些/那些/哪个). Pointing is a review, not a debut.
+    canDo: ["说这些、那些", "问哪一个", "说有的、有些"],
+    // 这 and 那 themselves are in units 2 and 5, and 这个/那个 are taught in
+    // unit 2 with them; what is new here is the plural set (这些/那些) and the
+    // question set (哪/哪个/哪里/哪些/谁). Pointing is a review, not a debut.
     words: [
-      "这个", "那个", "这些", "那些", "那里", "有的", "有些", "哪", "哪个", "哪里", "哪些", "谁",
+      "这些", "那些", "那里", "有的", "有些", "哪", "哪个", "哪里", "哪些", "谁",
     ],
     grammar: ["g010", "g023", "g044"],
   },

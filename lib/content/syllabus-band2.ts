@@ -119,9 +119,13 @@ export const BAND2_SYLLABUS: Omit<SyllabusUnit, "grammar">[] = [
     title: "在桌子上面",
     subtitle: "方位 · 远近",
     scenario: "Looking for a book and a pen, then asking how far the station is",
-    canDo: ["说上面、下面、前面、后面", "说旁边、左边、右边", "说离和远"],
+    canDo: ["说上面、下面、前面、后面", "说旁边、左边、右边", "说离和远", "问左边还是右边"],
+    // 还是 is the word this scene asks its question with (左边还是右边？) and the
+    // one a learner needs the moment there are two things to choose between.
+    // It sat in unit 18 with the 因为/所以 connectors; by then the band had
+    // already used it ten units earlier.
     words: [
-      "上面", "下面", "前面", "后面", "旁边", "左边", "右边", "左", "右", "离", "远",
+      "上面", "下面", "前面", "后面", "旁边", "左边", "右边", "左", "右", "离", "远", "还是",
     ],
   },
   {
@@ -220,12 +224,14 @@ export const BAND2_SYLLABUS: Omit<SyllabusUnit, "grammar">[] = [
   },
   {
     id: "hsk2-u018",
-    title: "还是打车吧",
+    title: "那就打车吧",
     subtitle: "计划 · 转折",
     scenario: "Making evening plans in the rain and changing them",
-    canDo: ["说一起、跟", "用「因为……所以……」", "用「虽然……但是……」", "说别、还是、就"],
+    canDo: ["说一起、跟", "用「因为……所以……」", "用「虽然……但是……」", "说别、就"],
+    // 还是 moved to unit 8, where the locating dialogue asks 左边还是右边. What
+    // is left here is the connector set that makes an argument.
     words: [
-      "一起", "跟", "就", "还是", "因为", "所以", "虽然", "但是", "但", "别",
+      "一起", "跟", "就", "因为", "所以", "虽然", "但是", "但", "别",
     ],
   },
   {

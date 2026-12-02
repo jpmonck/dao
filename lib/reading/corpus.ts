@@ -201,6 +201,42 @@ export function rankReading(band: number): {
  * The text is measured with the same rules as the queue, so a dialogue that says
  * 96% here does not say 91% on the list.
  */
+/**
+ * The gloss for a hanzi, which is not always one syllabus row.
+ *
+ * 花 is two rows in the syllabus: the flower (w00358) and the verb "to spend"
+ * (w00357), both huā. The reader first looked up a single row and printed its
+ * leading sense, so 农民没有花力气就得到一只兔子 glossed 花 as "flower". A gloss is a
+ * dictionary entry, not a translation of this sentence, and a dictionary lists
+ * the senses; merging rows that share a hanzi *and* a reading gives both
+ * without pretending the app resolved the ambiguity. Rows that differ in
+ * reading (行 háng / xíng) stay separate, because one pinyin cannot label both.
+ */
+function sensesByHanzi(words: readonly Word[]): Map<string, string> {
+  const merged = new Map<string, { pinyin: string; meanings: string[] }>();
+  for (const word of words) {
+    const existing = merged.get(word.hanzi);
+    if (!existing) {
+      merged.set(word.hanzi, { pinyin: word.pinyin, meanings: [...word.meanings] });
+      continue;
+    }
+    if (existing.pinyin !== word.pinyin) continue;
+    // Each row contributes its first two senses. A single row with two senses
+    // (等 "to wait; and so on") keeps both; two rows with one each (花 flower /
+    // 花 to spend) both survive the cap, which a flat slice of the first row
+    // would have dropped the second of.
+    for (const meaning of word.meanings.slice(0, 2)) {
+      if (!existing.meanings.includes(meaning)) existing.meanings.push(meaning);
+    }
+  }
+  const glosses = new Map<string, string>();
+  for (const [hanzi, { meanings }] of merged) {
+    const shown = meanings.slice(0, 3).join("; ");
+    if (shown.length > 0) glosses.set(hanzi, shown);
+  }
+  return glosses;
+}
+
 export function readText(id: string, band: number): ReadingView | null {
   const { texts, lexicon, words } = corpus();
   const text = texts.find((candidate) => candidate.id === id);
@@ -212,6 +248,7 @@ export function readText(id: string, band: number): ReadingView | null {
 
   const byHanzi = new Map<string, Word>();
   for (const word of words) if (!byHanzi.has(word.hanzi)) byHanzi.set(word.hanzi, word);
+  const senses = sensesByHanzi(words);
 
   const annotate = (token: {
     text: string;
@@ -238,7 +275,7 @@ export function readText(id: string, band: number): ReadingView | null {
         kind: token.kind,
         known: false,
         pinyin: word.pinyin,
-        gloss: word.meanings[0] ?? "",
+        gloss: senses.get(word.hanzi) ?? word.meanings[0] ?? "",
       };
     }
     const character = getCharacterRow(token.text);
@@ -297,7 +334,7 @@ export function readText(id: string, band: number): ReadingView | null {
       return {
         text: entry.text,
         pinyin: word.pinyin,
-        gloss: word.meanings[0] ?? "",
+        gloss: senses.get(word.hanzi) ?? word.meanings[0] ?? "",
         count: entry.count,
         wordId: word.id,
         band: word.band,

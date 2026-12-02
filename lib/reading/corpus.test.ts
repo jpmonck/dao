@@ -129,6 +129,19 @@ describe("reading corpus", () => {
     assert.equal(readText("nope-u999", 1), null);
   });
 
+  it("lists both senses when the syllabus carries a hanzi twice", () => {
+    // 花 is two rows in the syllabus: the flower and the verb "to spend". A
+    // reader who met 农民没有花力气就得到一只兔子 was told 花 means "flower", which
+    // is true and useless. The gloss is a dictionary entry, so it lists the
+    // senses the syllabus has; it does not claim to have resolved the sentence.
+    const view = readText("rd-b7-51", 1);
+    assert.ok(view);
+    const entry = view.glossary.find((item) => item.text === "花");
+    assert.ok(entry, "expected 花 in the glossary");
+    assert.match(entry.gloss ?? "", /flower/);
+    assert.match(entry.gloss ?? "", /spend/);
+  });
+
   it("stays readable at the band it was written for", () => {
     // The dialogues were authored under a unit vocabulary constraint. They are
     // not perfectly clean: a handful carry one word from just above their band

@@ -78,15 +78,15 @@
         },
         {
           "speaker": "A",
-          "hanzi": "请问，他们是您学生吗？",
-          "pinyin": "qǐng wèn，tā men shì nín xué sheng ma？",
-          "en": "Excuse me — are they your students?"
+          "hanzi": "请问，这个同学是您学生吗？",
+          "pinyin": "qǐng wèn， zhè ge tóng xué shì nín xué sheng ma？",
+          "en": "Excuse me, is this classmate your student?"
         },
         {
           "speaker": "B",
-          "hanzi": "是，她是我们学生，他是朋友。",
-          "pinyin": "shì，tā shì wǒ men xué sheng，tā shì péng you。",
-          "en": "Yes. She's our student, and he's a friend."
+          "hanzi": "是，她是我们学生。那个同学是朋友。",
+          "pinyin": "shì， tā shì wǒ men xué sheng。 nà ge tóng xué shì péng you。",
+          "en": "Yes, she is our student. That classmate is a friend."
         },
         {
           "speaker": "A",
@@ -105,10 +105,11 @@
         "对不起",
         "没关系",
         "请问",
-        "他们",
         "朋友",
         "谢谢",
-        "不客气"
+        "不客气",
+        "这个",
+        "那个"
       ],
       "notes": "对不起 is an apology, never a farewell: the old version ended with 对不起，再见, which teaches a beginner to apologise when leaving. 请 here is the teacher letting the class continue, not 'please' as a request."
     },
@@ -788,9 +789,7 @@
         }
       ],
       "targetWords": [
-        "这个",
-        "那个",
-        "哪"
+        "哪个"
       ],
       "notes": "这个/那个 are the first words a learner uses to avoid naming a thing, which is why they come before 这些."
     },

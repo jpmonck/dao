@@ -158,7 +158,7 @@
       "unitId": "hsk1-u002",
       "band": 1,
       "index": 2,
-      "metWords": 34,
+      "metWords": 36,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
@@ -220,8 +220,8 @@
           "grammarPattern": null,
           "band": 1,
           "exampleIndex": 2,
-          "exampleZh": "请问，他们是您学生吗？",
-          "prompt": "Excuse me — are they your students?",
+          "exampleZh": "请问，这个同学是您学生吗？",
+          "prompt": "Excuse me, is this classmate your student?",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
@@ -231,21 +231,23 @@
           "granularity": "word",
           "fragments": [
             "请问，",
-            "是",
             "吗？",
-            "他们",
+            "同学",
             "您",
+            "这个",
+            "是",
             "学生"
           ],
           "solution": [
             "请问，",
-            "他们",
+            "这个",
+            "同学",
             "是",
             "您",
             "学生",
             "吗？"
           ],
-          "answer": "请问，他们是您学生吗？"
+          "answer": "请问，这个同学是您学生吗？"
         },
         {
           "id": "hsk1-u002:t3:cloze",
@@ -255,20 +257,20 @@
           "grammarPattern": null,
           "band": 1,
           "exampleIndex": 3,
-          "exampleZh": "是，她是我们学生，他是朋友。",
-          "prompt": "Yes. She's our student, and he's a friend.",
+          "exampleZh": "是，她是我们学生。那个同学是朋友。",
+          "prompt": "Yes, she is our student. That classmate is a friend.",
           "explanation": null,
           "explanationSource": "none",
           "openEnded": false,
           "unitId": "hsk1-u002",
           "source": "dialogue",
           "originUnitId": "hsk1-u002",
-          "text": "是，她是我们＿＿，他是朋友。",
+          "text": "是，她是我们＿＿。那个同学是朋友。",
           "answer": "学生",
           "options": [
-            "同学",
             "名字",
             "老师",
+            "再见",
             "学生"
           ]
         },
@@ -307,7 +309,7 @@
       "unitId": "hsk1-u003",
       "band": 1,
       "index": 3,
-      "metWords": 52,
+      "metWords": 54,
       "ownItems": 4,
       "reviewItems": 0,
       "exercises": [
@@ -417,7 +419,7 @@
       "unitId": "hsk1-u004",
       "band": 1,
       "index": 4,
-      "metWords": 70,
+      "metWords": 72,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
@@ -586,7 +588,7 @@
       "unitId": "hsk1-u005",
       "band": 1,
       "index": 5,
-      "metWords": 86,
+      "metWords": 88,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
@@ -733,7 +735,7 @@
       "unitId": "hsk1-u006",
       "band": 1,
       "index": 6,
-      "metWords": 102,
+      "metWords": 104,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
@@ -868,7 +870,7 @@
       "unitId": "hsk1-u007",
       "band": 1,
       "index": 7,
-      "metWords": 120,
+      "metWords": 122,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
@@ -890,17 +892,15 @@
           "originUnitId": "hsk1-u007",
           "granularity": "word",
           "fragments": [
-            "个",
             "杯子",
             "多少",
             "钱？",
             "请问，",
-            "这"
+            "这个"
           ],
           "solution": [
             "请问，",
-            "这",
-            "个",
+            "这个",
             "杯子",
             "多少",
             "钱？"
@@ -983,8 +983,8 @@
           ]
         },
         {
-          "id": "g067:e2:cloze",
-          "kind": "cloze",
+          "id": "g067:e2:order",
+          "kind": "order",
           "grammarId": "g067",
           "grammarTitle": "钱数表示法",
           "grammarPattern": "数词＋块（钱）",
@@ -998,14 +998,22 @@
           "unitId": "hsk1-u007",
           "source": "grammar",
           "originUnitId": "hsk1-u007",
-          "text": "这个＿＿三块钱。",
-          "answer": "苹果",
-          "options": [
-            "上午",
-            "下午",
+          "granularity": "word",
+          "fragments": [
+            "三",
             "苹果",
-            "水果"
-          ]
+            "这个",
+            "块",
+            "钱。"
+          ],
+          "solution": [
+            "这个",
+            "苹果",
+            "三",
+            "块",
+            "钱。"
+          ],
+          "answer": "这个苹果三块钱。"
         }
       ]
     },
@@ -1013,7 +1021,7 @@
       "unitId": "hsk1-u008",
       "band": 1,
       "index": 8,
-      "metWords": 134,
+      "metWords": 136,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
@@ -1162,7 +1170,7 @@
       "unitId": "hsk1-u009",
       "band": 1,
       "index": 9,
-      "metWords": 150,
+      "metWords": 152,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
@@ -1313,7 +1321,7 @@
       "unitId": "hsk1-u010",
       "band": 1,
       "index": 10,
-      "metWords": 165,
+      "metWords": 167,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
@@ -1466,13 +1474,13 @@
       "unitId": "hsk1-u011",
       "band": 1,
       "index": 11,
-      "metWords": 181,
+      "metWords": 183,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
         {
-          "id": "hsk1-u011:t0:cloze",
-          "kind": "cloze",
+          "id": "hsk1-u011:t0:order",
+          "kind": "order",
           "grammarId": "d:hsk1-u011",
           "grammarTitle": "Unit 11 dialogue",
           "grammarPattern": null,
@@ -1486,14 +1494,24 @@
           "unitId": "hsk1-u011",
           "source": "dialogue",
           "originUnitId": "hsk1-u011",
-          "text": "你看这个＿＿了吗？",
-          "answer": "电影",
-          "options": [
-            "东西",
-            "下午",
+          "granularity": "word",
+          "fragments": [
+            "看",
             "电影",
-            "上午"
-          ]
+            "了",
+            "这个",
+            "吗？",
+            "你"
+          ],
+          "solution": [
+            "你",
+            "看",
+            "这个",
+            "电影",
+            "了",
+            "吗？"
+          ],
+          "answer": "你看这个电影了吗？"
         },
         {
           "id": "hsk1-u011:t1:cloze",
@@ -1521,8 +1539,8 @@
           ]
         },
         {
-          "id": "hsk1-u011:t2:cloze",
-          "kind": "cloze",
+          "id": "hsk1-u011:t2:order",
+          "kind": "order",
           "grammarId": "d:hsk1-u011",
           "grammarTitle": "Unit 11 dialogue",
           "grammarPattern": null,
@@ -1536,14 +1554,22 @@
           "unitId": "hsk1-u011",
           "source": "dialogue",
           "originUnitId": "hsk1-u011",
-          "text": "那个歌呢？＿＿吗？",
-          "answer": "好听",
-          "options": [
+          "granularity": "word",
+          "fragments": [
+            "歌",
             "好听",
-            "便宜",
-            "好看",
-            "好吃"
-          ]
+            "呢？",
+            "那个",
+            "吗？"
+          ],
+          "solution": [
+            "那个",
+            "歌",
+            "呢？",
+            "好听",
+            "吗？"
+          ],
+          "answer": "那个歌呢？好听吗？"
         },
         {
           "id": "hsk1-u011:t3:cloze",
@@ -1588,18 +1614,16 @@
           "originUnitId": "hsk1-u011",
           "granularity": "word",
           "fragments": [
-            "个",
             "觉得",
             "怎么样？",
             "饭店",
-            "那",
+            "那个",
             "你"
           ],
           "solution": [
             "你",
             "觉得",
-            "那",
-            "个",
+            "那个",
             "饭店",
             "怎么样？"
           ],
@@ -1611,7 +1635,7 @@
       "unitId": "hsk1-u012",
       "band": 1,
       "index": 12,
-      "metWords": 197,
+      "metWords": 199,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
@@ -1758,7 +1782,7 @@
       "unitId": "hsk1-u013",
       "band": 1,
       "index": 13,
-      "metWords": 209,
+      "metWords": 211,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
@@ -1901,7 +1925,7 @@
       "unitId": "hsk1-u014",
       "band": 1,
       "index": 14,
-      "metWords": 223,
+      "metWords": 225,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
@@ -2046,7 +2070,7 @@
       "unitId": "hsk1-u015",
       "band": 1,
       "index": 15,
-      "metWords": 237,
+      "metWords": 239,
       "ownItems": 3,
       "reviewItems": 0,
       "exercises": [
@@ -3945,7 +3969,7 @@
       "unitId": "hsk2-u008",
       "band": 2,
       "index": 8,
-      "metWords": 386,
+      "metWords": 387,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
@@ -4076,14 +4100,12 @@
           "granularity": "word",
           "fragments": [
             "右边？",
-            "还",
-            "是",
+            "还是",
             "左边"
           ],
           "solution": [
             "左边",
-            "还",
-            "是",
+            "还是",
             "右边？"
           ],
           "answer": "左边还是右边？"
@@ -4094,7 +4116,7 @@
       "unitId": "hsk2-u009",
       "band": 2,
       "index": 9,
-      "metWords": 396,
+      "metWords": 397,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
@@ -4255,7 +4277,7 @@
       "unitId": "hsk2-u010",
       "band": 2,
       "index": 10,
-      "metWords": 407,
+      "metWords": 408,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
@@ -4410,7 +4432,7 @@
       "unitId": "hsk2-u011",
       "band": 2,
       "index": 11,
-      "metWords": 415,
+      "metWords": 416,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
@@ -4559,7 +4581,7 @@
       "unitId": "hsk2-u012",
       "band": 2,
       "index": 12,
-      "metWords": 423,
+      "metWords": 424,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
@@ -4706,7 +4728,7 @@
       "unitId": "hsk2-u013",
       "band": 2,
       "index": 13,
-      "metWords": 433,
+      "metWords": 434,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
@@ -4869,7 +4891,7 @@
       "unitId": "hsk2-u014",
       "band": 2,
       "index": 14,
-      "metWords": 442,
+      "metWords": 443,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
@@ -5022,7 +5044,7 @@
       "unitId": "hsk2-u015",
       "band": 2,
       "index": 15,
-      "metWords": 451,
+      "metWords": 452,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
@@ -5183,7 +5205,7 @@
       "unitId": "hsk2-u016",
       "band": 2,
       "index": 16,
-      "metWords": 461,
+      "metWords": 462,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [
@@ -5328,7 +5350,7 @@
       "unitId": "hsk2-u017",
       "band": 2,
       "index": 17,
-      "metWords": 470,
+      "metWords": 471,
       "ownItems": 5,
       "reviewItems": 0,
       "exercises": [

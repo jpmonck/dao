@@ -30,9 +30,17 @@ describe("the authored HSK 1 syllabus", () => {
     // Sizes come from the syllabus rather than a fixed chunk, because a unit is
     // built around a scene: fourteen words that make one conversation beat beat
     // fifteen that make none. The range is the guard, not an exact count.
+    //
+    // It is 10–20 rather than 12–18 because two units are shaped by pointing:
+    // unit 2 now carries 这, 个, 这个 and 那个 beside its greetings (unit 3's
+    // price question opens with 这个手机多少钱, so the compound cannot wait for
+    // unit 16), and unit 16's own set is the plural and question forms — 这些,
+    // 那些, 哪, 哪个, 哪里, 哪些, 那里, 谁, 有的, 有些. Ten function words that
+    // make one lesson are a lesson; the guard is here to catch a unit that
+    // swallowed a topic, not to pad a set to an arbitrary size.
     for (const unit of BAND1_SYLLABUS) {
       assert.ok(
-        unit.words.length >= 12 && unit.words.length <= 18,
+        unit.words.length >= 10 && unit.words.length <= 20,
         `${unit.id} has ${unit.words.length} words`,
       );
       assert.equal(

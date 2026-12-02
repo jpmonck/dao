@@ -54,7 +54,28 @@ export interface Lexicon {
   charCost: number;
 }
 
-export type LexiconEntry = string | { hanzi: string; frequency?: number | null };
+export type LexiconEntry = string | { hanzi: string; frequency?: number | null; id?: string };
+
+/**
+ * The cost of one more token, in the same units as `log(frequency rank)`.
+ *
+ * Ranks are not commensurable across the two tables the model reads: 是 is the
+ * fourth most frequent *character*, 可 the ninety-sixth, yet 可是 — a Band 3
+ * word and the one a learner should recognise — ranks 404th. Summing two
+ * character ranks beat the word and split 可是 into 可 · 是, which is wrong in a
+ * way that reaches the learner: the reading page then offers 可 ("can; may") as
+ * a word to learn from "可是兔子再也没有出现".
+ *
+ * The constant is the boundary factor, and it is deliberately small: a sequence
+ * of two words is not as likely as the product of their ranks suggests, so a
+ * boundary costs something — but about 1.5:1, not the 400:1 a first attempt
+ * used. A large penalty fixes 可是 and breaks 一个人: 个人 is a real word, so a
+ * big per-token charge makes 一 · 个人 cheaper than 一 · 个 · 人, which turns
+ * "eating alone" into "eating an individual" and put a Band 5 word into a Band 4
+ * text. What rescues the unranked compounds below is the teaching-order
+ * fallback, not the token count.
+ */
+const TOKEN_COST = Math.log(1.5);
 
 /**
  * Build the matcher.
@@ -70,21 +91,29 @@ export function buildLexicon(entries: Iterable<LexiconEntry>): Lexicon {
   let maxLength = 1;
   let worstRank = 1;
 
-  const rows: Array<{ hanzi: string; rank: number }> = [];
+  const rows: Array<{ hanzi: string; rank: number; order: number }> = [];
   for (const entry of entries) {
     const hanzi = typeof entry === "string" ? entry : entry.hanzi;
     if (hanzi.length === 0) continue;
     const rank = typeof entry === "string" ? undefined : (entry.frequency ?? undefined);
+    // `w00123` is the word's position in the course's own teaching order. It is
+    // not a corpus frequency, but for a word with no rank it is a far better
+    // guess than the median: 你好 is word 16 and 个人 is word 6,000-something,
+    // and the segmenter should not need a frequency table to know that.
+    const order =
+      typeof entry === "string" ? 0 : Number(/^w(\d+)$/.exec(entry.id ?? "")?.[1] ?? 0);
     set.add(hanzi);
     maxLength = Math.max(maxLength, [...hanzi].length);
     if (rank && Number.isFinite(rank) && rank > 0) worstRank = Math.max(worstRank, rank);
-    rows.push({ hanzi, rank: rank && rank > 0 ? rank : 0 });
+    rows.push({ hanzi, rank: rank && rank > 0 ? rank : 0, order });
   }
 
-  for (const { hanzi, rank } of rows) {
-    // Unranked words sit at the median of the ranked ones, so they are neither
-    // preferred nor punished for missing data.
-    const effective = rank > 0 ? rank : Math.max(1, Math.sqrt(worstRank) * 20);
+  for (const { hanzi, rank, order } of rows) {
+    // A ranked word uses its rank. An unranked one falls back to its place in
+    // the syllabus; only a word with neither — an ad-hoc test vocabulary — sits
+    // at the median.
+    const effective =
+      rank > 0 ? rank : order > 0 ? order : Math.max(1, Math.sqrt(worstRank) * 20);
     cost.set(hanzi, Math.log(effective));
   }
 
@@ -180,7 +209,7 @@ function splitRun(
 
     // Characters first, so no run is ever untokenised.
     const single = characters[absolute]!;
-    const singleCost = lexicon.cost.get(single) ?? lexicon.charCost;
+    const singleCost = (lexicon.cost.get(single) ?? lexicon.charCost) + TOKEN_COST;
     if (best[position]! + singleCost < best[position + 1]!) {
       best[position + 1] = best[position]! + singleCost;
       from[position + 1] = position;
@@ -195,8 +224,9 @@ function splitRun(
     for (let size = 2; size <= limit; size += 1) {
       const candidate = characters.slice(absolute, absolute + size).join("");
       const isName = names.has(candidate);
-      const cost = isName ? nameCost : lexicon.cost.get(candidate);
-      if (cost === undefined) continue;
+      const base = isName ? nameCost : lexicon.cost.get(candidate);
+      if (base === undefined) continue;
+      const cost = base + TOKEN_COST;
       if (best[position]! + cost < best[position + size]!) {
         best[position + size] = best[position]! + cost;
         from[position + size] = position;

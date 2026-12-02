@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
+import { getWords } from "@/lib/content/load";
 import { buildLexicon, contentTokens, nameTokens, segment } from "@/lib/reading/segment";
 
 /**
@@ -90,6 +91,23 @@ describe("segmentation", () => {
     assert.deepEqual(
       nameTokens(tokens).map((token) => token.text),
       ["小高"],
+    );
+  });
+
+  it("keeps the syllabus compounds whole and 一个人 in three, on the real list", () => {
+    // The cost model is two tables and one constant; these are the cases that
+    // were wrong when it was tuned, and the reason it is tuned that way. 可是 is
+    // one word even though 可 + 是 rank better separately, because a learner
+    // should meet the connector, not its parts. 一个人 stays three, because
+    // joining 个人 ("individual") is a different sentence.
+    const lexicon = buildLexicon(getWords());
+    assert.deepEqual(
+      segment("可是兔子再也没有出现", lexicon).map((token) => token.text),
+      ["可是", "兔子", "再", "也", "没有", "出现"],
+    );
+    assert.deepEqual(
+      segment("他一个人住", lexicon).map((token) => token.text),
+      ["他", "一", "个", "人", "住"],
     );
   });
 

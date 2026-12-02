@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T14:32:59.990Z",
+  "generatedAt": "2026-12-02T12:38:53.256Z",
   "provider": "azure",
   "talkers": {
     "zh-CN-XiaoxiaoNeural": {
@@ -108,18 +108,18 @@
     },
     "hsk1-u002#2": {
       "lang": "zh",
-      "text": "请问，他们是您学生吗？",
-      "file": "/audio/dialogue/b549c4556e48b2da93676bde60314754dbd1b841.mp3",
-      "bytes": 14256,
+      "text": "请问，这个同学是您学生吗？",
+      "file": "/audio/dialogue/7b3d41650d58f3ee9f1de83dc53e0623a5c7fc9d.mp3",
+      "bytes": 16416,
       "voice": "zh-CN-YunyangNeural",
       "talker": "yunyang",
       "speaker": "A"
     },
     "hsk1-u002#3": {
       "lang": "zh",
-      "text": "是，她是我们学生，他是朋友。",
-      "file": "/audio/dialogue/5c9f53f941200bc9f2ff1d40748754551260e69b.mp3",
-      "bytes": 19872,
+      "text": "是，她是我们学生。那个同学是朋友。",
+      "file": "/audio/dialogue/818f5eb0612cdeaf37cf56e965a51cd08273506d.mp3",
+      "bytes": 25920,
       "voice": "zh-CN-XiaochenNeural",
       "talker": "xiaochen",
       "speaker": "B"
