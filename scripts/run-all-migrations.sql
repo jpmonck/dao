@@ -24,3 +24,4 @@
 \i scripts/011_hsk_spine_schema.sql
 \i scripts/012_lessons_public_read.sql
 \i scripts/013_public_content_rls.sql
+\i scripts/014_atlas_evidence.sql

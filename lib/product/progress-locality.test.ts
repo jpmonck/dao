@@ -157,6 +157,11 @@ const FAMILIES: Family[] = [
     module: "lib/atlas/evidence.ts",
     writer: "recordEvidence",
     reader: "readEvidence",
+    // When accounts exist, the server holds the resolved position and the
+    // browser holds the history. `components/sync/device-sync.tsx` pushes what
+    // this store already has; a surface that wrote `atlas_evidence` directly
+    // would be a cloud-only family and is a violation.
+    serverTables: ["atlas_evidence"],
   },
   {
     id: "tone calibration",
@@ -202,6 +207,7 @@ const EPHEMERAL: Record<string, string> = {
 };
 
 const SERVER_PROGRESS_TABLES = [
+  "atlas_evidence",
   "user_progress",
   "practice_sessions",
   "user_radical_progress",

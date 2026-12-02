@@ -1,0 +1,117 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+
+import { readEvidence, recordEvidence } from "@/lib/atlas/evidence";
+import { readLocalReviewCards } from "@/lib/review/local";
+import { createOptionalClient } from "@/lib/supabase/client";
+import { buildSyncPayload, evidenceToPull, type EvidencePush } from "@/lib/sync/merge";
+
+/**
+ * Carries progress between devices, and renders nothing.
+ *
+ * Accounts exist for exactly one reason — the browser store is the record, and a
+ * second device should not start from zero. So this runs when there is a session,
+ * and does two things in this order:
+ *
+ *  1. Push: what this browser has, which the server may not.
+ *  2. Pull: what the server has, which this browser may not.
+ *
+ * Push before pull on purpose. A learner who answered cards offline and then
+ * opened a new device should not have the new device's stale copy read back into
+ * the phone first; sending first means the pull can only add what the browser has
+ * not seen (`evidenceToPull` refuses anything older than what is already here).
+ *
+ * It also listens for sign-in rather than only checking once on mount: signing in
+ * happens inside a form on `/auth/login`, and the destination page may mount
+ * before the session cookie is readable by this component. A learner who signs in
+ * and stays put must still be carried.
+ *
+ * Everything is best-effort. A failed sync is not a failed lesson: the browser
+ * still holds the work, the next auth event or page load retries, and no surface
+ * claims otherwise.
+ */
+
+const ENDPOINT = "/api/sync";
+
+export function DeviceSync() {
+  // Per document, per user. Navigation inside the app must not re-fire a sync,
+  // and a different account signing in on the same tab must.
+  const syncedFor = useRef<string | null>(null);
+  const running = useRef(false);
+
+  useEffect(() => {
+    const supabase = createOptionalClient();
+    if (!supabase) return;
+
+    let cancelled = false;
+
+    async function syncFor(userId: string) {
+      if (cancelled || running.current || syncedFor.current === userId) return;
+      running.current = true;
+      try {
+        const payload = buildSyncPayload(readEvidence(), readLocalReviewCards());
+
+        const pushed = await fetch(ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+          cache: "no-store",
+        });
+
+        // 401 means the session ended between the check and the request, which
+        // is a normal state rather than a failure to report.
+        if (!pushed.ok) return;
+
+        const pulled = await fetch(ENDPOINT, { method: "GET", cache: "no-store" });
+        if (!pulled.ok) return;
+
+        const body = (await pulled.json()) as { evidence?: unknown };
+        if (!Array.isArray(body.evidence)) return;
+
+        // Re-read the store rather than reusing the array sent above: a drill in
+        // another tab may have written a record since.
+        const additions = evidenceToPull(readEvidence(), body.evidence as EvidencePush[]);
+        for (const addition of additions) {
+          recordEvidence({
+            milestoneId: addition.milestoneId,
+            status: addition.status,
+            source: addition.source,
+            measurement: addition.measurement,
+            at: addition.measuredAt,
+          });
+        }
+
+        // Only after a successful round trip is this user considered carried, so
+        // a transient failure is retried on the next event instead of skipped.
+        syncedFor.current = userId;
+      } catch {
+        // Offline, paused project, blocked storage. Retried on the next load.
+      } finally {
+        running.current = false;
+      }
+    }
+
+    void (async () => {
+      try {
+        const { data } = await supabase.auth.getUser();
+        if (data?.user) await syncFor(data.user.id);
+      } catch {
+        // No session is the ordinary case.
+      }
+    })();
+
+    const { data } = supabase.auth.onAuthStateChange((_event, session) => {
+      const userId = session?.user?.id;
+      if (userId) void syncFor(userId);
+      else syncedFor.current = null;
+    });
+
+    return () => {
+      cancelled = true;
+      data.subscription.unsubscribe();
+    };
+  }, []);
+
+  return null;
+}

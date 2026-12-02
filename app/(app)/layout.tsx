@@ -1,4 +1,5 @@
 import { MainNav } from "@/components/layout/main-nav";
+import { DeviceSync } from "@/components/sync/device-sync";
 import { RouteFocus } from "@/components/ux/route-focus";
 
 /**
@@ -28,6 +29,10 @@ import { RouteFocus } from "@/components/ux/route-focus";
  *
  * `lib/build/discoverability.test.ts` holds the line: a learner page outside
  * this group fails the build, and so does a second `<main>`.
+ *
+ * `DeviceSync` renders nothing. It is here because the layout is the one place
+ * that mounts once per document, and carrying a learner's progress to a second
+ * device should not depend on which page they happened to land on.
  */
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -39,6 +44,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         Skip to content
       </a>
       <MainNav />
+      <DeviceSync />
       <RouteFocus />
       <main id="main-content" tabIndex={-1} className="outline-none">
         {children}

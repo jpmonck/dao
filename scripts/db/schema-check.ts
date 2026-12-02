@@ -63,6 +63,7 @@ const MIGRATIONS = [
   "scripts/011_hsk_spine_schema.sql",
   "scripts/012_lessons_public_read.sql",
   "scripts/013_public_content_rls.sql",
+  "scripts/014_atlas_evidence.sql",
 ];
 
 /** Tables the product queries. A missing one is a 500 at run time, not a build error. */
@@ -91,6 +92,7 @@ const REQUIRED_TABLES = [
   "practice_sessions",
   "user_learning_path",
   "objective_completions",
+  "atlas_evidence",
 ];
 
 /** Content a signed-out reader must reach, because every lesson is free. */
@@ -311,6 +313,7 @@ const CANARIES: Array<{ table: string; insert: string; visible: string }> = [
   { table: "conversation_sessions", insert: `INSERT INTO public.conversation_sessions (user_id, speaking_style, conversation_log) VALUES ('${A}', 'casual', '[]'::jsonb)`, visible: `SELECT count(*) FROM public.conversation_sessions WHERE user_id = '${A}'` },
   { table: "user_learning_path", insert: `INSERT INTO public.user_learning_path (user_id) VALUES ('${A}')`, visible: `SELECT count(*) FROM public.user_learning_path WHERE user_id = '${A}'` },
   { table: "objective_completions", insert: `INSERT INTO public.objective_completions (user_id, objective_id) VALUES ('${A}', 'canary-obj')`, visible: `SELECT count(*) FROM public.objective_completions WHERE user_id = '${A}'` },
+  { table: "atlas_evidence", insert: `INSERT INTO public.atlas_evidence (user_id, milestone_id, status, source, measurement, measured_at) VALUES ('${A}', 'sound.tones-isolated', 'passed', 'tone-drill', '9 of 10', now())`, visible: `SELECT count(*) FROM public.atlas_evidence WHERE user_id = '${A}'` },
   { table: "user_achievements", insert: `INSERT INTO public.user_achievements (user_id, achievement_type, achievement_tier, achievement_name) VALUES ('${A}', 'streak', 'bronze', 'Canary')`, visible: `SELECT count(*) FROM public.user_achievements WHERE user_id = '${A}'` },
 ];
 
@@ -382,6 +385,103 @@ expectRefused("learner A cannot upsert a card owned by B", UPSERT(B), {
   role: "authenticated",
   sub: A,
 });
+
+// ---------------------------------------------------------------------------
+// 4b. Evidence merges on when the work happened, not when it synced
+// ---------------------------------------------------------------------------
+
+// The conflict rule in the plan is "max evidence, never last-write-wins". If a
+// second device that has been offline pushes `atlas_evidence` unguarded, its
+// older record replaces a newer one and a week of progress disappears. The guard
+// lives in the statement, so it is asserted here rather than in a client merge
+// function that a different client could skip.
+// PostgREST issues a plain `ON CONFLICT ... DO UPDATE`, with no WHERE clause.
+// That is the statement the trigger has to defend, so that is what is exercised.
+const pushEvidence = (at: string, status: string) => `INSERT INTO public.atlas_evidence
+    (user_id, milestone_id, status, source, measurement, measured_at)
+  VALUES ('${A}', 'sound.connected-speech', '${status}', 'tone-drill', 'canary', '${at}')
+  ON CONFLICT (user_id, milestone_id) DO UPDATE SET
+    status = excluded.status, source = excluded.source,
+    measurement = excluded.measurement, measured_at = excluded.measured_at;`;
+
+expectAllowed(
+  "evidence from 2026-11-01 is stored",
+  pushEvidence("2026-11-01T09:00:00Z", "passed"),
+  { role: "authenticated", sub: A },
+);
+
+expectAllowed(
+  "an older record arriving later is accepted and ignored",
+  pushEvidence("2026-10-01T09:00:00Z", "failed"),
+  { role: "authenticated", sub: A },
+);
+
+expect(
+  "the newer record survived the older one",
+  `SELECT status || '/' || to_char(measured_at AT TIME ZONE 'UTC', 'YYYY-MM-DD')
+     FROM public.atlas_evidence
+     WHERE user_id = '${A}' AND milestone_id = 'sound.connected-speech';`,
+  "passed/2026-11-01",
+  { role: "authenticated", sub: A },
+);
+
+expectAllowed(
+  "a newer record replaces it",
+  pushEvidence("2026-12-01T09:00:00Z", "failed"),
+  { role: "authenticated", sub: A },
+);
+
+expect(
+  "a later failure records a regression, not a completed milestone",
+  `SELECT status || '/' || to_char(measured_at AT TIME ZONE 'UTC', 'YYYY-MM-DD')
+     FROM public.atlas_evidence
+     WHERE user_id = '${A}' AND milestone_id = 'sound.connected-speech';`,
+  "failed/2026-12-01",
+  { role: "authenticated", sub: A },
+);
+
+// Cards, the same way: `POST /api/sync` upserts whatever the device sends, and
+// the trigger is what stops a stale device from rewinding a card.
+const pushCard = (lastReview: string, reps: string) => `INSERT INTO public.hsk_item_progress
+    (user_id, item_kind, item_id, stability, difficulty, reps, lapses, last_review, due, state)
+  VALUES ('${A}', 'word', 'sync-canary', 1, 5, ${reps}, 0, '${lastReview}', '2027-01-01T00:00:00Z', 'review')
+  ON CONFLICT (user_id, item_kind, item_id) DO UPDATE SET
+    stability = excluded.stability, reps = excluded.reps,
+    last_review = excluded.last_review, due = excluded.due, state = excluded.state;`;
+
+expectAllowed("a reviewed card is stored", pushCard("2026-11-10T09:00:00Z", "4"), {
+  role: "authenticated",
+  sub: A,
+});
+
+expectAllowed(
+  "a stale card from an offline device is accepted and ignored",
+  pushCard("2026-11-01T09:00:00Z", "2"),
+  { role: "authenticated", sub: A },
+);
+
+expect(
+  "the card keeps the later review",
+  `SELECT reps::text || '/' || to_char(last_review AT TIME ZONE 'UTC', 'YYYY-MM-DD')
+     FROM public.hsk_item_progress WHERE user_id = '${A}' AND item_id = 'sync-canary';`,
+  "4/2026-11-10",
+  { role: "authenticated", sub: A },
+);
+
+expectRefused(
+  "learner B cannot record evidence against learner A",
+  `INSERT INTO public.atlas_evidence (user_id, milestone_id, status, source, measurement, measured_at)
+   VALUES ('${A}', 'grammar.bei', 'passed', 'grammar-drill', 'x', now());`,
+  { role: "authenticated", sub: B },
+);
+
+expect(
+  "the status column only accepts passed or failed",
+  `SELECT count(*)::text FROM pg_constraint
+     WHERE conrelid = 'public.atlas_evidence'::regclass AND contype = 'c'
+       AND pg_get_constraintdef(oid) LIKE '%passed%';`,
+  "1",
+);
 
 // ---------------------------------------------------------------------------
 // 5. The columns the routes name in their queries
