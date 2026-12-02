@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 import { readPracticeLog, recordPracticeAttempt } from "@/lib/drills/local-log";
 import { cn } from "@/lib/utils";
+import { isChineseText } from "@/lib/content/pinyin";
 
 /**
  * Read a passage, then answer questions with the passage off the screen.
@@ -157,7 +158,7 @@ export function PassageQuestionsDrill({
       <section aria-label="Passage" className="w-full">
         <article className="rounded-panel border border-border bg-card p-4 sm:p-6">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="text-lg font-semibold">{item.title}</h2>
+            <h2 lang={isChineseText(item.title) ? "zh-CN" : undefined} className="text-lg font-semibold">{item.title}</h2>
             <span className="text-xs text-muted-foreground">{meta}</span>
           </div>
           <p className="mt-1 text-xs text-muted-foreground">{item.summary}</p>

@@ -11,6 +11,7 @@ import {
 } from '@/lib/reading/shared';
 import { FeedbackFlag } from '@/components/feedback/FeedbackFlag';
 import { classifyCoverage, USABLE_COVERAGE } from '@/lib/reading/coverage';
+import { isChineseText } from '@/lib/content/pinyin';
 
 /**
  * The reading queue.
@@ -114,7 +115,7 @@ export function ReadingQueue({ entries }: { entries: ReadingEntry[] }) {
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <h3 className="font-medium leading-tight">
+                      <h3 lang={isChineseText(entry.title) ? "zh-CN" : undefined} className="font-medium leading-tight">
                         {index === 0 && (
                           <span className="mr-2 rounded-chip border border-brand/40 bg-brand/10 px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wide text-brand">
                             Next up

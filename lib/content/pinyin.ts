@@ -202,6 +202,16 @@ export function isHanzi(text: string): boolean {
   return /^[\u4e00-\u9fff]+$/.test(text);
 }
 
+/**
+ * True when a string should be tagged `lang="zh"`: it contains Han characters
+ * and no Latin ones. Titles are the common case — a Chinese dialogue title
+ * inside an English page is read out by an English voice unless it says which
+ * language it is, and punctuation (`先生、女士`) must not disqualify it.
+ */
+export function isChineseText(text: string): boolean {
+  return /[\u4e00-\u9fff]/.test(text) && !/[A-Za-z]/.test(text);
+}
+
 /** Split a sentence into hanzi characters, preserving order. */
 export function hanziChars(text: string): string[] {
   return Array.from(text).filter((c) => /[\u4e00-\u9fff]/.test(c));

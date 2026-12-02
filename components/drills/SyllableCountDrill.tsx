@@ -11,6 +11,7 @@ import {
 } from "@/lib/listening/fast-shared";
 import { readPracticeLog, recordPracticeAttempt } from "@/lib/drills/local-log";
 import { cn } from "@/lib/utils";
+import { isChineseText } from "@/lib/content/pinyin";
 
 /**
  * Hear a segment at natural speed, type how many syllables it had.
@@ -86,7 +87,7 @@ export function SyllableCountDrill({ item }: SyllableCountDrillProps) {
  <section aria-label="Counting syllables in fast speech" className="w-full">
  <article className="rounded-panel border border-border bg-card p-4 sm:p-6">
  <div className="flex flex-wrap items-baseline justify-between gap-2">
- <h2 className="text-lg font-semibold">{item.title}</h2>
+ <h2 lang={isChineseText(item.title) ? "zh-CN" : undefined} className="text-lg font-semibold">{item.title}</h2>
  <span className="text-xs text-muted-foreground">
  {item.segments.length} segments ·{" "}
  {item.seconds ? `${Math.round(item.seconds)} seconds` : "about half a minute"}

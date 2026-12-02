@@ -12,6 +12,7 @@ import {
   useReadingAudio,
 } from '@/components/reading/ReadingAudio';
 import { COVERAGE_COPY, type ReadingTokenView, type ReadingView } from '@/lib/reading/shared';
+import { isChineseText } from '@/lib/content/pinyin';
 
 /**
  * One text, read at a chosen band.
@@ -87,7 +88,12 @@ export function ReadingText({ view, band }: { view: ReadingView; band: number })
  <header className="border-b border-border p-5">
  <div className="flex flex-wrap items-start justify-between gap-3">
  <div>
- <h1 className="text-2xl font-semibold tracking-tight">{view.text.title}</h1>
+ <h1
+ lang={isChineseText(view.text.title) ? "zh-CN" : undefined}
+ className="text-2xl font-semibold tracking-tight"
+ >
+ {view.text.title}
+ </h1>
  <p className="mt-1 max-w-xl text-sm leading-relaxed text-muted-foreground">
  {view.text.setting}
  </p>
