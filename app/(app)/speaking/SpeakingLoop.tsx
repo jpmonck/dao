@@ -18,6 +18,13 @@ import {
   type SpokenOutcome,
   type SpeakingRepair,
 } from "@/lib/speaking/score";
+import {
+  appendSpeakingSession,
+  readSpeakingSessions,
+  recurringCharacters,
+  sessionFromScorecard,
+  type RecurringCharacter,
+} from "@/lib/speaking/session-log";
 import type { AppTurn, SpeakingExchange, SpeakingPlan } from "@/lib/speaking/types";
 
 /**
@@ -117,6 +124,11 @@ export function SpeakingLoop({
   const [scorecard, setScorecard] = useState<LoopScorecard | null>(null);
   const [progress, setProgress] = useState<SpeakingProgress | null>(null);
   const [lastRepair, setLastRepair] = useState<SpeakingRepair | null>(null);
+  /**
+   * Characters that have failed in two or more loops. Empty on the server and on
+   * a first loop, which is correct: a pattern needs a second session.
+   */
+  const [recurring, setRecurring] = useState<RecurringCharacter[]>([]);
   /** Null until the repair has been written; then whether storage kept it. */
   const [repairSaved, setRepairSaved] = useState<boolean | null>(null);
 
@@ -146,6 +158,7 @@ export function SpeakingLoop({
   useEffect(() => {
     setSupport(recognitionConstructor() ? "ready" : "missing");
     setLastRepair(readSpeakingRepair());
+    setRecurring(recurringCharacters(readSpeakingSessions()));
     setProgress(speakingProgress(readPracticeLog()));
   }, []);
 
@@ -393,6 +406,11 @@ export function SpeakingLoop({
 
     const card = scoreLoop({ exchanges: plan.exchanges, outcomes: spoken });
     setScorecard(card);
+    // The session record is written whether or not the loop passed: a pattern
+    // is only visible if the bad loops are kept too. Appending is idempotent on
+    // the loop's timestamp, so a double invocation cannot invent one.
+    const history = appendSpeakingSession(sessionFromScorecard(card, { band, seed }));
+    setRecurring(recurringCharacters(history.sessions));
     if (card.repair) {
       const write = saveSpeakingRepair(card.repair);
       setLastRepair(card.repair);
@@ -437,6 +455,10 @@ export function SpeakingLoop({
         </aside>
       )}
 
+      {recurring.length > 0 && phase !== "done" && (
+        <RecurringNote recurring={recurring} />
+      )}
+
       <div className="rounded-panel border border-border bg-card">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-4 py-3">
           <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
@@ -469,6 +491,7 @@ export function SpeakingLoop({
             bandLabel={bandLabel}
             progress={progress}
             repairSaved={repairSaved}
+            recurring={recurring}
           />
         ) : (
           <div className="space-y-5 p-4">
@@ -762,6 +785,7 @@ function Scorecard({
   bandLabel,
   progress,
   repairSaved,
+  recurring,
 }: {
   card: LoopScorecard;
   band: number;
@@ -769,6 +793,7 @@ function Scorecard({
   bandLabel: string;
   progress: SpeakingProgress | null;
   repairSaved: boolean | null;
+  recurring: RecurringCharacter[];
 }) {
   const typedOnly = card.spoken === false;
 
@@ -838,6 +863,8 @@ function Scorecard({
         </ul>
       </div>
 
+      {recurring.length > 0 && <RecurringNote recurring={recurring} />}
+
       {card.toneNote && (
         <p className="rounded-chip border border-border bg-background px-3 py-2 text-xs leading-relaxed text-muted-foreground">
           {card.toneNote}
@@ -904,6 +931,44 @@ function Scorecard({
           Teacher review sheet
         </Link>
       </div>
+    </div>
+  );
+}
+
+/**
+ * The characters that keep not landing.
+ *
+ * Deliberately not evidence and deliberately not a tone verdict: it counts the
+ * loops a character failed in, which is a reason to practise the line again,
+ * not a claim that the learner cannot say it.
+ */
+function RecurringNote({ recurring }: { recurring: RecurringCharacter[] }) {
+  return (
+    <div className="rounded-chip border border-border bg-background p-3">
+      <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+        Characters that keep not landing
+      </p>
+      <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+        {recurring.map((entry) => (
+          <li key={entry.hanzi} className="flex items-baseline gap-1.5">
+            <span lang="zh-CN" className="text-xl leading-none">
+              {entry.hanzi}
+            </span>
+            <span className="text-[11px] leading-relaxed text-muted-foreground">
+              missed in {entry.sessions} loops
+              {entry.tones.length > 0
+                ? ` · ${entry.tones.length === 1 ? `tone ${entry.tones[0]}` : `tones ${entry.tones.join(", ")}`}`
+                : ""}
+            </span>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-2 text-[11px] leading-relaxed text-muted-foreground">
+        Counted from the loops completed in this browser, and only on lines you spoke: the
+        recogniser did not transcribe these characters. It hears words, not pitch, so the tones are
+        where to listen next rather than a verdict. This is a plan for the next loop, not speaking
+        evidence — the milestone reads the practice log, not this list.
+      </p>
     </div>
   );
 }

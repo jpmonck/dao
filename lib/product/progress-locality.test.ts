@@ -138,6 +138,15 @@ const FAMILIES: Family[] = [
     reader: "readSpeakingRepair",
   },
   {
+    // One entry per completed speaking loop, so a character missed in two
+    // loops can be named. Not evidence: `measureMilestones` never reads it.
+    id: "speaking loop sessions",
+    key: "dao.speaking.sessions.v1",
+    module: "lib/speaking/session-log.ts",
+    writer: "appendSpeakingSession",
+    reader: "readSpeakingSessions",
+  },
+  {
     id: "teacher reviews",
     key: "dao.speaking.reviews.v1",
     module: "lib/speaking/reviews.ts",
