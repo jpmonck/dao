@@ -43,6 +43,13 @@ export interface LoopCheck {
   /** The accepted form the verdict was measured against. */
   target: string;
   alignment: DictationResult;
+  /**
+   * The same answer aligned against the *full* authored line, which is what the
+   * per-turn corrections point at. `alignment` may be a shorter accepted prefix
+   * (「是」 for 「是，我是学生。」), and a correction list built from it would
+   * mis-number the characters it does name.
+   */
+  diagnostic: DictationResult;
   /** Share of the best accepted target the recogniser heard, 0 to 1. */
   intelligibility: number;
   matchedBy: MatchedBy;
@@ -213,6 +220,7 @@ export function evaluateUtterance(
       transcript: raw,
       target: exchange.expectedHanzi,
       alignment: gradeDictation({ hanzi: exchange.expectedHanzi }, ""),
+      diagnostic: gradeDictation({ hanzi: exchange.expectedHanzi }, ""),
       intelligibility: 0,
       matchedBy: "none",
       failedCharacters: [],
@@ -234,6 +242,7 @@ export function evaluateUtterance(
       transcript: raw,
       target: best.target,
       alignment: best.alignment,
+      diagnostic,
       intelligibility: share,
       matchedBy: best.matchedBy,
       ...diagnostics,
@@ -253,6 +262,7 @@ export function evaluateUtterance(
       transcript: raw,
       target: exchange.expectedHanzi,
       alignment: diagnostic,
+      diagnostic,
       intelligibility: 0,
       matchedBy: "none",
       ...diagnostics,
@@ -282,6 +292,7 @@ export function evaluateUtterance(
       transcript: raw,
       target: exchange.expectedHanzi,
       alignment: diagnostic,
+      diagnostic,
       intelligibility: 0,
       matchedBy: "none",
       ...diagnostics,
@@ -295,6 +306,7 @@ export function evaluateUtterance(
       transcript: raw,
       target: exchange.expectedHanzi,
       alignment: diagnostic,
+      diagnostic,
       intelligibility: 0,
       matchedBy: "none",
       ...diagnostics,
@@ -325,6 +337,7 @@ export function evaluateUtterance(
     transcript: raw,
     target: exchange.expectedHanzi,
     alignment: diagnostic,
+    diagnostic,
     intelligibility: similarity,
     matchedBy: "pinyin",
     failedCharacters: diagnostics.failedCharacters,

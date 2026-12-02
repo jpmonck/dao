@@ -69,12 +69,18 @@ export default async function SpeakingLoopPage({
           </p>
           <h1 className="font-display text-display">Speak back</h1>
           <p className="text-base leading-relaxed text-muted-foreground">
-            Four exchanges from scenes you have already met. The app says its line, you answer
+            Four exchanges drawn from this band&apos;s dialogues. The app says its line, you answer
             without the answer printed, and what the app says next depends on whether you were
             understood. It is a script with a branch, not an open conversation — and the page says
             which one you are getting.
           </p>
         </header>
+
+        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+          A scene may come from a unit you have not reached yet: the loop draws from the whole band.
+          Nothing in it is invented — every line uses only words that unit or an earlier one taught,
+          checked when the loop is built — and each card names its unit.
+        </p>
 
         {!modelConfigured && (
           <div className="mt-5 rounded-chip border border-warning/40 bg-warning/10 p-4">

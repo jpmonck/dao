@@ -7,6 +7,7 @@ import { FeedbackFlag } from "@/components/feedback/FeedbackFlag";
 import { readPracticeLog, recordPracticeAttempt } from "@/lib/drills/local-log";
 import type { DictationCell } from "@/lib/drills/dictation-grade";
 import { recordSpeakingAttempt } from "@/lib/speaking/attempts";
+import { correctionsFor } from "@/lib/speaking/corrections";
 import { SPEAKING_CONVERSATION_POINT } from "@/lib/speaking/constants";
 import type { LoopCheck } from "@/lib/speaking/evaluate";
 import { speakingProgress, type SpeakingProgress } from "@/lib/speaking/progress";
@@ -564,6 +565,8 @@ export function SpeakingLoop({
                   )}
                 </div>
 
+                <Corrections check={check} />
+
                 {check.transcript && <Alignment cells={check.alignment.cells} />}
 
                 {turn.hanzi && (
@@ -746,6 +749,52 @@ export function SpeakingLoop({
               : "The twelve prompts are in the log, but the rate is below the pass bar. Re-trying does not raise it; a later spoken loop replaces the answer."}
         </p>
       )}
+    </div>
+  );
+}
+
+/**
+ * At most two corrections, so "say it again" has an order of work.
+ *
+ * The full character-by-character marking stays below this; the two here are
+ * the first of those, named rather than merely highlighted.
+ */
+function Corrections({ check }: { check: LoopCheck }) {
+  const result = correctionsFor(check);
+  if (result.items.length === 0) return null;
+
+  return (
+    <div className="rounded-chip border border-border bg-background p-3">
+      <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+        {result.items.length === 1 ? "One thing to fix" : "Two things to fix"}
+      </p>
+      <ul className="mt-1.5 space-y-1.5">
+        {result.items.map((item) => (
+          <li
+            key={`${item.position}-${item.hanzi}`}
+            className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-sm"
+          >
+            <span lang="zh-CN" className="text-lg leading-none">
+              {item.hanzi}
+            </span>
+            {item.tone !== null && (
+              <span className="text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
+                tone {item.tone}
+              </span>
+            )}
+            <span className="text-xs leading-relaxed text-muted-foreground">{item.note}</span>
+          </li>
+        ))}
+      </ul>
+      {result.more > 0 && (
+        <p className="mt-1.5 text-[11px] leading-relaxed text-muted-foreground">
+          {result.more} more {result.more === 1 ? "character is" : "characters are"} marked below.
+        </p>
+      )}
+      <p className="mt-1.5 text-[11px] leading-relaxed text-muted-foreground">
+        A recogniser hears words, not pitch: the tone is where to listen next, not proof the tone was
+        wrong.
+      </p>
     </div>
   );
 }
