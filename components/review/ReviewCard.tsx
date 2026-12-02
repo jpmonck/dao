@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
@@ -35,6 +35,21 @@ function isTypingTarget(target: EventTarget | null): boolean {
  * screen reader cannot leak it either.
  */
 export function ReviewCard({ item, revealed, onReveal }: ReviewCardProps) {
+  /*
+   * The reveal button is destroyed by the reveal it triggers, and the rating
+   * buttons are disabled again on the next card, so focus would otherwise land
+   * on <body> at both transitions. `RatingBar` takes focus when it becomes
+   * interactive; this half returns it to the new card's reveal button.
+   */
+  const revealRef = useRef<HTMLButtonElement | null>(null);
+  const lastItemId = useRef(item.id);
+
+  useEffect(() => {
+    if (revealed || lastItemId.current === item.id) return;
+    lastItemId.current = item.id;
+    revealRef.current?.focus({ preventScroll: true });
+  }, [item.id, revealed]);
+
   useEffect(() => {
     if (revealed) return;
 
@@ -138,6 +153,7 @@ export function ReviewCard({ item, revealed, onReveal }: ReviewCardProps) {
             </p>
             <Button
               type="button"
+              ref={revealRef}
               onClick={onReveal}
               aria-keyshortcuts="Space"
               className="w-full sm:w-auto"

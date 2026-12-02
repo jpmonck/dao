@@ -160,9 +160,9 @@ export default function SignUpSuccessPage() {
                 ))}
             </form>
 
-            <Link href="/auth/login" className="block">
-              <Button className="w-full">Go to Login</Button>
-            </Link>
+            <Button asChild className="w-full">
+              <Link href="/auth/login">Go to Login</Link>
+            </Button>
           </CardContent>
         </Card>
       </div>

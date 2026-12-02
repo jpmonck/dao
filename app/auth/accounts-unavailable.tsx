@@ -65,14 +65,12 @@ export function AccountsUnavailable({
               </>
             )}
             <div className="flex flex-wrap gap-2 pt-1">
-              <Link href="/today">
-                <Button size="sm">Continue learning</Button>
-              </Link>
-              <Link href="/progress">
-                <Button size="sm" variant="outline">
-                  See this device&apos;s progress
-                </Button>
-              </Link>
+              <Button asChild size="sm">
+                <Link href="/today">Continue learning</Link>
+              </Button>
+              <Button asChild size="sm" variant="outline">
+                <Link href="/progress">See this device&apos;s progress</Link>
+              </Button>
             </div>
           </CardContent>
         </Card>

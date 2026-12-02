@@ -280,11 +280,11 @@ export function DashboardContent({
                   <p className="mb-4 text-sm text-text-muted">
                     {lesson.description}
                   </p>
-                  <Link href={`/lesson/${lesson.id}`}>
-                    <Button className="w-full" variant={isCompleted ? "outline" : "default"}>
+                  <Button asChild className="w-full" variant={isCompleted ? "outline" : "default"}>
+                    <Link href={`/lesson/${lesson.id}`}>
                       {isCompleted ? t('dashboard.reviewLesson') : t('dashboard.startLesson')}
-                    </Button>
-                  </Link>
+                    </Link>
+                  </Button>
                 </CardContent>
               </Card>
             );
@@ -311,15 +311,15 @@ export function DashboardContent({
                 t('dashboard.practiceConversationDesc')
               )}
             </p>
-            <Link href="/conversation">
-              <Button className="w-full">
+            <Button asChild className="w-full">
+              <Link href="/conversation">
                 {language === 'zh-pinyin' ? (
                   <TextWithPinyinUnderneath>{t('dashboard.startConversation')}</TextWithPinyinUnderneath>
                 ) : (
                   t('dashboard.startConversation')
                 )}
-              </Button>
-            </Link>
+              </Link>
+            </Button>
           </CardContent>
         </Card>
 
@@ -341,15 +341,15 @@ export function DashboardContent({
                 t('dashboard.reviewProgressDesc')
               )}
             </p>
-            <Link href="/conversation/history">
-              <Button variant="outline" className="w-full">
+            <Button asChild variant="outline" className="w-full">
+              <Link href="/conversation/history">
                 {language === 'zh-pinyin' ? (
                   <TextWithPinyinUnderneath>{t('dashboard.viewHistory')}</TextWithPinyinUnderneath>
                 ) : (
                   t('dashboard.viewHistory')
                 )}
-              </Button>
-            </Link>
+              </Link>
+            </Button>
           </CardContent>
         </Card>
       </div>

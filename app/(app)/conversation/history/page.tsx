@@ -37,9 +37,9 @@ export default async function ConversationHistoryPage() {
               <p className="mb-4 text-text-muted">
                 No conversation sessions yet. Start practicing to see your history here!
               </p>
-              <Link href="/conversation">
-                <Button>Start Conversation</Button>
-              </Link>
+              <Button asChild>
+                <Link href="/conversation">Start Conversation</Link>
+              </Button>
             </CardContent>
           </Card>
         ) : (

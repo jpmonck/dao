@@ -86,14 +86,12 @@ export default async function CallbackFailedPage({
               </>
             )}
             <div className="flex flex-wrap gap-2 pt-1">
-              <Link href="/auth/login">
-                <Button size="sm">Log in</Button>
-              </Link>
-              <Link href="/auth/sign-up">
-                <Button size="sm" variant="outline">
-                  Send a new confirmation email
-                </Button>
-              </Link>
+              <Button asChild size="sm">
+                <Link href="/auth/login">Log in</Link>
+              </Button>
+              <Button asChild size="sm" variant="outline">
+                <Link href="/auth/sign-up">Send a new confirmation email</Link>
+              </Button>
             </div>
             <p>
               Everything else works without an account.{" "}

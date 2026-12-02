@@ -104,14 +104,14 @@ export default function LandingPage() {
               Tutors
             </Link>
             <ThemeToggle />
-            <Link href="/auth/login">
-              <Button variant="ghost">Login</Button>
-            </Link>
+            <Button asChild variant="ghost">
+              <Link href="/auth/login">Login</Link>
+            </Button>
             {/* At 320px the theme toggle and login already fill the bar, and the
                 hero below repeats this call to action in full width. */}
-            <Link href="/placement" className="hidden sm:block">
-              <Button>Check my level</Button>
-            </Link>
+            <Button asChild className="hidden sm:block">
+              <Link href="/placement">Check my level</Link>
+            </Button>
           </div>
         </div>
       </nav>
@@ -135,16 +135,12 @@ export default function LandingPage() {
             word, example and line traced to the official HSK corpus.
           </p>
           <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <Link href="/hsk/1">
-              <Button size="lg" className="w-full sm:w-auto">
-                Start HSK 1 free
-              </Button>
-            </Link>
-            <Link href="/drills/tone">
-              <Button size="lg" variant="outline" className="w-full sm:w-auto">
-                Try a tone drill
-              </Button>
-            </Link>
+            <Button asChild size="lg" className="w-full sm:w-auto">
+              <Link href="/hsk/1">Start HSK 1 free</Link>
+            </Button>
+            <Button asChild size="lg" variant="outline" className="w-full sm:w-auto">
+              <Link href="/drills/tone">Try a tone drill</Link>
+            </Button>
           </div>
           <p className="mt-4 text-sm text-text-muted">
             No account needed to drill, place, or record your pitch. Free, forever
@@ -269,20 +265,17 @@ export default function LandingPage() {
             nothing here costs anything.
           </p>
           <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Link href="/placement">
-              <Button size="lg" variant="secondary" className="w-full sm:w-auto">
-                Check my level
-              </Button>
-            </Link>
-            <Link href="/hsk/1">
-              <Button
-                size="lg"
-                variant="outline"
-                className="w-full border-brand-contrast/60 bg-transparent text-brand-contrast hover:bg-brand-contrast/10 sm:w-auto"
-              >
-                Open HSK 1
-              </Button>
-            </Link>
+            <Button asChild size="lg" variant="secondary" className="w-full sm:w-auto">
+              <Link href="/placement">Check my level</Link>
+            </Button>
+            <Button
+              asChild
+              size="lg"
+              variant="outline"
+              className="w-full border-brand-contrast/60 bg-transparent text-brand-contrast hover:bg-brand-contrast/10 sm:w-auto"
+            >
+              <Link href="/hsk/1">Open HSK 1</Link>
+            </Button>
           </div>
           <p className="mt-4 text-sm text-brand-contrast">
             An account is optional and does one thing: it carries your progress

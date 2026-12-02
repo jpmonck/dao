@@ -1184,6 +1184,28 @@ test("an embedded section does not claim the page's only h1", () => {
   );
 });
 
+/**
+ * A `<Button>` inside a `<Link>` renders `<button>` inside `<a>`: invalid HTML,
+ * and two tab stops for one destination (the browser focuses the anchor, then
+ * the button), so a keyboard learner pressed Tab twice for every sign-in link.
+ * The fix is `asChild`, which makes the Button *be* the link.
+ */
+test("a button is never nested inside a link", () => {
+  const root = new URL("../../", import.meta.url).pathname;
+  const files = [...filesUnder(root, "components"), ...filesUnder(root, "app")];
+  const offenders = files.filter((file) =>
+    /<Link\b[^>]*>\s*<Button[\s>]/.test(
+      withoutComments(readFileSync(join(root, file), "utf8")),
+    ),
+  );
+  assert.deepEqual(
+    offenders,
+    [],
+    "These files wrap a <Button> in a <Link>. Use <Button asChild><Link>…</Link></Button> so the control renders as one anchor:\n" +
+      offenders.join("\n"),
+  );
+});
+
 test("the main-landmark scan fails on a planted second landmark, so it can do its job", async () => {
   const { mkdtempSync, mkdirSync, writeFileSync, rmSync } = await import("node:fs");
   const { tmpdir } = await import("node:os");

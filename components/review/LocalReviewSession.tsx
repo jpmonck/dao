@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { SpeakButton } from "@/components/vocabulary/SpeakButton";
 import { recordPracticeAttempt } from "@/lib/drills/local-log";
@@ -59,6 +59,28 @@ export function LocalReviewSession() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  /*
+   * Keyboard focus has to follow the card, because both of the controls a
+   * learner presses disappear after they press them: "Show answer" is replaced
+   * by the answer, and the rating buttons are disabled once the next card is
+   * up. Without these, focus fell back to <body> and the next card started
+   * behind a dozen navigation tabs — the whole point of Space/1-4 is that the
+   * learner never leaves the card.
+   */
+  const showRef = useRef<HTMLButtonElement | null>(null);
+  const firstRatingRef = useRef<HTMLButtonElement | null>(null);
+  const doneRef = useRef<HTMLHeadingElement | null>(null);
+  const wasRevealed = useRef(false);
+
+  useEffect(() => {
+    if (revealed) {
+      firstRatingRef.current?.focus({ preventScroll: true });
+    } else if (wasRevealed.current) {
+      showRef.current?.focus({ preventScroll: true });
+    }
+    wasRevealed.current = revealed;
+  }, [revealed]);
+
   const start = useCallback((nextCards: LocalReviewCard[]) => {
     setCards(nextCards);
     setQueue(dueLocalReviewCards(nextCards).map((card) => card.wordId));
@@ -113,6 +135,11 @@ export function LocalReviewSession() {
     () => (current ? nextInterval(current.card, new Date()) : null),
     [current],
   );
+
+  /* The session is over: put focus on the heading that says so. */
+  useEffect(() => {
+    if (!current && reviewed > 0) doneRef.current?.focus({ preventScroll: true });
+  }, [current, reviewed]);
 
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
@@ -189,7 +216,7 @@ export function LocalReviewSession() {
     return (
       <div className="space-y-5">
         <div className="rounded-panel border border-border bg-card p-5">
-          <h2 className="text-base font-semibold">
+          <h2 ref={doneRef} tabIndex={-1} className="text-base font-semibold outline-none">
             {reviewed > 0
               ? "Done for today"
               : emptyQueue
@@ -264,6 +291,7 @@ export function LocalReviewSession() {
         ) : (
           <button
             type="button"
+            ref={showRef}
             onClick={() => setRevealed(true)}
             className="mt-5 rounded-chip bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
           >
@@ -280,6 +308,7 @@ export function LocalReviewSession() {
               <button
                 key={rating}
                 type="button"
+                ref={rating === 1 ? firstRatingRef : undefined}
                 onClick={() => grade(rating)}
                 className="rounded-chip border border-border px-3 py-2 text-sm font-medium hover:bg-secondary"
               >

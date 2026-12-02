@@ -530,8 +530,13 @@ export function MainNav() {
           ) : user ? (
             <>
               {/* Features Link */}
-              <Link href="/features">
-                <Button variant="ghost" size="sm" className="hidden sm:flex items-center gap-2">
+              <Button
+                asChild
+                variant="ghost"
+                size="sm"
+                className="hidden sm:flex items-center gap-2"
+              >
+                <Link href="/features">
                   <Sparkles className="h-4 w-4" />
                   <span className="hidden lg:inline">
                     {language === 'zh-pinyin' ? (
@@ -540,8 +545,8 @@ export function MainNav() {
                       t('nav.features')
                     )}
                   </span>
-                </Button>
-              </Link>
+                </Link>
+              </Button>
 
               {/* User Dropdown */}
               <DropdownMenu>
@@ -644,24 +649,30 @@ export function MainNav() {
             </>
           ) : configured ? (
             <div className="flex items-center space-x-2">
-              <Link href="/auth/login">
-                <Button variant="ghost" size="sm">
+              {/*
+                `asChild` makes the Button *be* the link. Wrapping a <Button> in
+                a <Link> nests a <button> inside an <a>: invalid HTML, and two
+                tab stops for one destination, so a keyboard learner pressed Tab
+                twice for every sign-in link.
+              */}
+              <Button asChild variant="ghost" size="sm">
+                <Link href="/auth/login">
                   {language === 'zh-pinyin' ? (
                     <TextWithPinyinUnderneath>{t('nav.login')}</TextWithPinyinUnderneath>
                   ) : (
                     t('nav.login')
                   )}
-                </Button>
-              </Link>
-              <Link href="/auth/sign-up">
-                <Button size="sm">
+                </Link>
+              </Button>
+              <Button asChild size="sm">
+                <Link href="/auth/sign-up">
                   {language === 'zh-pinyin' ? (
                     <TextWithPinyinUnderneath>{t('nav.signUp')}</TextWithPinyinUnderneath>
                   ) : (
                     t('nav.signUp')
                   )}
-                </Button>
-              </Link>
+                </Link>
+              </Button>
             </div>
           ) : (
             /*
@@ -671,16 +682,16 @@ export function MainNav() {
               A sign-in link here would be a dead end, so the account slot says
               where progress lives instead.
             */
-            <Link
-              href="/progress"
-              title="Progress is saved on this device. An account only carries it to other devices."
-              aria-label="Progress is saved on this device. An account only carries it to other devices."
-            >
-              <Button variant="ghost" size="sm" className="gap-1.5">
+            <Button asChild variant="ghost" size="sm" className="gap-1.5">
+              <Link
+                href="/progress"
+                title="Progress is saved on this device. An account only carries it to other devices."
+                aria-label="Progress is saved on this device. An account only carries it to other devices."
+              >
                 <HardDrive className="h-4 w-4" />
                 <span className="hidden lg:inline">On this device</span>
-              </Button>
-            </Link>
+              </Link>
+            </Button>
           )}
         </div>
       </div>
