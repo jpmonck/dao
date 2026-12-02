@@ -1,7 +1,7 @@
 # Dao (道) — Master Plan
 
 Status: living document
-Last updated: 2026-11-30
+Last updated: 2026-12-02
 Owner: JP
 
 This document is the only roadmap. `ROADMAP.md`, `docs/BUILD_PROGRESS.md` and
@@ -33,8 +33,8 @@ Audited 2026-11-28, from the repo rather than from memory; figures re-measured
 | Thing | State | Consequence |
 |---|---|---|
 | Code | 206 commits, ~111,700 lines in `app`/`lib`/`components`/`scripts` | Real system, not a prototype |
-| Surfaces | 60 pages, 32 API routes | Breadth is done; depth is not |
-| Tests | 1,121 passing, 171 suites (unit tests in `lib/` and `scripts/`) | Pure logic is well covered; **0 route tests, 0 end-to-end tests** |
+| Surfaces | 63 pages, 28 API routes | Breadth is done; depth is not |
+| Tests | 1,484 passing, 224 suites (unit tests in `lib/` and `scripts/`) | Pure logic is well covered; route behaviour is still untested |
 | CI | Green on `main`; runs `pnpm verify:ci` | The full gate can fail a push |
 | Deploy | Vercel, `v0-mandarin-learning-app-steel.vercel.app` | Live site can regress unnoticed |
 | Content | 175 units, 10,940 words, 3,088 characters, 593 grammar points | HSK 1–9 spine complete and verified |
@@ -42,7 +42,7 @@ Audited 2026-11-28, from the repo rather than from memory; figures re-measured
 | Dialogues | 175 dialogues / 1,162 turns, all seven bands | Verified by `pnpm content:dialogues` |
 | Audio | **11,279 clips committed, 165 MB; 175/175 lessons complete in every band** (measured 2026-11-30) | Every lesson plays static audio; no `speechSynthesis` on the lesson path |
 | Pronunciation | Local pitch-contour scorer + Azure wrapper; synthetic golden set, no human tier | Citation 86.7% in v1 and v2; words 21.3% (v1) / 40.4% (v2), so word scoring must not grade a learner |
-| Database | Supabase URL and keys set; no DB-backed route has ever been exercised | Auth and sync are unproven code paths |
+| Database | Supabase URL and keys set. Since 2026-12-02 the real migration set is applied to Postgres in CI (`pnpm test:db`, 97 assertions), so the schema and its RLS are exercised — but no DB-backed route has been run end to end | Auth and sync are half-proven: the schema, not the handlers |
 | Atlas | 42 milestones, 9 domains, 7 trails, 40 remediation edges | The model is the best thing in the repo |
 | Planner | Reads the graph and the evidence store (`lib/planner/atlas-plan.ts`, `lib/atlas/evidence.ts`) | Milestones clear and failures repair (S1); server-side persistence is still S7 |
 | Glosses | 0 words flagged `gloss-variant` (measured 2026-11-30) | Curated glosses resolved the review queue |
@@ -1072,6 +1072,35 @@ never been executed, which is worse than no code.
 in and keeps every card and milestone; a device switch loses nothing.
 
 **Size:** L. **Depends on:** S4.
+
+**Started 2026-12-02.** The first bullet is now executable, and the second is
+half true: `pnpm test:db` applies the real migration set to a fresh Postgres and
+asserts 97 things about it — every table the routes name exists, every column
+they name exists, every table has RLS enabled and at least one policy, content
+reads signed out, and a learner's rows are theirs alone. CI runs it as its own
+job against `postgres:16`. The harness leaves the database behind after a run,
+so a failing check can be inspected with `psql dao_schema_test`.
+
+Building it found three bugs that no build step could see:
+
+1. `008`, `009` and `010` — all three RLS fixes — were never in
+   `run-all-migrations.sql`, and `013` was missing too. Following the documented
+   path produced a database where content was unreadable to signed-out readers,
+   the exact opposite of the product promise. `lib/build/migrations.test.ts` now
+   holds the three lists together.
+2. `009` granted INSERT on every content table to `auth.uid() IS NOT NULL` — any
+   signed-in learner could write Chinese characters into the shared curriculum.
+   `013` repaired it at the end of the sequence, so the hole only existed between
+   the two migrations; it is now narrowed to the service role in `009` itself.
+3. `012`'s lesson write policy was the same shape, with a comment claiming it
+   stopped people rewriting the material. It stopped nobody: every learner has a
+   session. It is now service-role-only, which is the only writer that exists.
+
+**Still open:** no DB-backed handler has run end to end, because that needs a
+PostgREST-compatible server (the Supabase CLI stack needs Docker, which CI could
+have, but the local machine here does not). Evidence and cards are still not
+migrated on sign-in — the merge rule is written down, not written. That is the
+next slice.
 
 ---
 
