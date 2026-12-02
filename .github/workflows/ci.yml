@@ -61,3 +61,43 @@ jobs:
       # changes by more than the threshold in the script.
       - name: Audio budget report
         run: pnpm audio:report
+
+  # The schema is a second program, and nothing was running it.
+  #
+  # `pnpm verify` builds the application; it cannot see a missing table, a
+  # policy that lets one learner read another's cards, or a migration that was
+  # written but never added to the list. This job applies the real migration set
+  # to a real Postgres and asserts what the routes assume. It is a separate job
+  # because the unit gate must stay runnable without a database.
+  schema:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DAO_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:5432/postgres
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.22.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Apply the migrations and check row-level security
+        run: pnpm test:db

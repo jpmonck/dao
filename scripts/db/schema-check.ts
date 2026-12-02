@@ -1,0 +1,425 @@
+#!/usr/bin/env tsx
+/**
+ * The schema, exercised.
+ *
+ * `pnpm verify:ci` can prove that the TypeScript compiles and the app builds.
+ * It cannot prove that `hsk_item_progress` exists, that row-level security is
+ * switched on, or that one learner cannot read another's cards — yet that is
+ * the only thing standing between two accounts and a data leak. Until this file
+ * existed, no migration in `scripts/` had ever been applied to a database by
+ * anything in this repository, and no policy had ever been evaluated: the
+ * DB-backed routes were unproven code paths by construction.
+ *
+ * This applies the real migration set to a throwaway database and asserts the
+ * behaviour the routes depend on, as the roles PostgREST actually uses:
+ *
+ *   - every table the application queries exists;
+ *   - every table in `public` has RLS enabled, because a table without it is
+ *     readable by anyone holding the anon key;
+ *   - content is readable signed out, because the product is free forever;
+ *   - learner rows are visible to their owner and to nobody else;
+ *   - the exact upsert `POST /api/review/answer` runs round-trips.
+ *
+ * `DAO_TEST_DATABASE_URL` defaults to `postgres://localhost/postgres`, which
+ * uses the local OS role (`psql` on a Homebrew install). CI sets it to the
+ * `postgres` service account. Either way the account must be allowed to
+ * `DROP DATABASE`/`CREATE DATABASE`.
+ */
+
+import { execFileSync } from "node:child_process";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
+const ROOT = new URL("../..", import.meta.url).pathname;
+const ADMIN_URL =
+  process.env.DAO_TEST_DATABASE_URL ?? "postgres://localhost/postgres";
+const SCRATCH = "dao_schema_test";
+
+const MIGRATIONS = [
+  "scripts/001_create_schema.sql",
+  "scripts/003_create_curriculum_schema.sql",
+  "scripts/004_create_lexicon_schema.sql",
+  "scripts/005_create_character_schema.sql",
+  "scripts/006_create_radical_game_schema.sql",
+  "scripts/008_fix_user_learning_path_rls.sql",
+  "scripts/009_fix_lexicon_rls_for_seeding.sql",
+  "scripts/010_fix_game_progress_rls.sql",
+  "scripts/011_hsk_spine_schema.sql",
+  "scripts/012_lessons_public_read.sql",
+  "scripts/013_public_content_rls.sql",
+];
+
+/** Tables the product queries. A missing one is a 500 at run time, not a build error. */
+const REQUIRED_TABLES = [
+  "profiles",
+  "lessons",
+  "user_progress",
+  "conversation_sessions",
+  "hsk_units",
+  "hsk_words",
+  "hsk_characters",
+  "hsk_grammar_points",
+  "hsk_unit_words",
+  "hsk_unit_grammar",
+  "hsk_item_progress",
+  "hsk_lesson_sessions",
+  "characters",
+  "character_definitions",
+  "character_components",
+  "character_learning_aids",
+  "chinese_lexicon",
+  "learning_radicals",
+  "user_radical_progress",
+  "user_game_progress",
+  "user_achievements",
+  "practice_sessions",
+  "user_learning_path",
+  "objective_completions",
+];
+
+/** Content a signed-out reader must reach, because every lesson is free. */
+const PUBLIC_TABLES = [
+  "hsk_units",
+  "hsk_words",
+  "hsk_characters",
+  "hsk_grammar_points",
+  "hsk_unit_words",
+  "hsk_unit_grammar",
+  "characters",
+  "chinese_lexicon",
+  "learning_radicals",
+  "lessons",
+  "curriculum_modules",
+  "learning_objectives",
+];
+
+const A = "11111111-1111-4111-8111-111111111111";
+const B = "22222222-2222-4222-8222-222222222222";
+const LESSON = "33333333-3333-4333-8333-333333333333";
+const RADICAL = "44444444-4444-4444-8444-444444444444";
+
+const failures: string[] = [];
+let checked = 0;
+
+function psql(args: string[], input?: string): string {
+  return execFileSync("psql", args, {
+    input,
+    encoding: "utf8",
+    stdio: ["pipe", "pipe", "pipe"],
+  });
+}
+
+interface Role {
+  role?: "anon" | "authenticated" | "service_role";
+  sub?: string;
+}
+
+/** Run one statement as a PostgREST role, with claims set the way the API sets them. */
+function sql(statement: string, as: Role = {}): string {
+  const lines = ["SET client_min_messages = warning;"];
+  if (as.role) {
+    lines.push(`SET ROLE ${as.role};`);
+    // `SET` rather than `set_config()`: the function returns a row, which would
+    // land in the output this helper is used to compare.
+    const claims = JSON.stringify({ sub: as.sub ?? null, role: as.role });
+    lines.push(`SET request.jwt.claims = '${claims}';`);
+  }
+  const script = `${lines.join("\n")}\n${statement}\n`;
+  return psql([SCRATCH, "-v", "ON_ERROR_STOP=1", "-tA", "-q", "-f", "-"], script).trim();
+}
+
+function check(description: string, body: () => void): void {
+  checked += 1;
+  try {
+    body();
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    failures.push(`${description} — ${message.split("\n")[0]}`);
+  }
+}
+
+function expect(description: string, statement: string, expected: string, as: Role = {}): void {
+  check(description, () => {
+    const actual = sql(statement, as);
+    if (actual !== expected) throw new Error(`expected "${expected}", got "${actual}"`);
+  });
+}
+
+function expectAllowed(description: string, statement: string, as: Role = {}): void {
+  check(description, () => {
+    sql(statement, as);
+  });
+}
+
+function expectRefused(description: string, statement: string, as: Role = {}): void {
+  check(description, () => {
+    try {
+      const output = sql(statement, as);
+      throw new Error(`it succeeded (returned "${output}")`);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      if (message.startsWith("it succeeded")) throw error;
+      if (!/permission denied|row-level security|violates foreign key/i.test(message)) {
+        throw new Error(`refused for the wrong reason: ${message.split("\n")[0]}`);
+      }
+    }
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Build a database from the migrations, the way a deploy would.
+// ---------------------------------------------------------------------------
+
+psql([ADMIN_URL, "-v", "ON_ERROR_STOP=1", "-q", "-c", `DROP DATABASE IF EXISTS ${SCRATCH}`]);
+psql([ADMIN_URL, "-v", "ON_ERROR_STOP=1", "-q", "-c", `CREATE DATABASE ${SCRATCH}`]);
+psql([SCRATCH, "-v", "ON_ERROR_STOP=1", "-q", "-f", join(ROOT, "scripts/db/supabase-shim.sql")]);
+
+for (const migration of MIGRATIONS) {
+  try {
+    psql([SCRATCH, "-v", "ON_ERROR_STOP=1", "-q", "-f", join(ROOT, migration)]);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    console.error(`migration failed: ${migration}\n${message.split("\n").slice(0, 8).join("\n")}`);
+    process.exit(1);
+  }
+}
+
+// Supabase grants these before application code runs. RLS, not a missing GRANT,
+// must be what decides access — so grant everything and let the policies fail.
+psql([
+  SCRATCH,
+  "-v",
+  "ON_ERROR_STOP=1",
+  "-q",
+  "-c",
+  "GRANT ALL ON ALL TABLES IN SCHEMA public TO anon, authenticated, service_role;",
+  "-c",
+  "GRANT ALL ON ALL SEQUENCES IN SCHEMA public TO anon, authenticated, service_role;",
+]);
+
+// Parents for the foreign keys, written as the database owner (which bypasses
+// RLS, as a migration or a service-role seed does).
+sql(`INSERT INTO auth.users (id, email) VALUES ('${A}', 'a@example.test'), ('${B}', 'b@example.test');`);
+sql(`INSERT INTO public.lessons (id, title, level, lesson_type, speaking_style, content, order_index)
+     VALUES ('${LESSON}', 'Canary lesson', 'HSK1', 'vocabulary', 'formal', '{}'::jsonb, 0);`);
+sql(`INSERT INTO public.learning_objectives (id, objective_id, title, level, order_index)
+     VALUES ('55555555-5555-4555-8555-555555555555', 'canary-obj', 'Canary', 'HSK1', 0);`);
+sql(`INSERT INTO public.learning_radicals (id, radical, meaning)
+     VALUES ('${RADICAL}', '氵', 'water');`);
+
+// ---------------------------------------------------------------------------
+// 1. The schema the routes assume
+// ---------------------------------------------------------------------------
+
+for (const table of REQUIRED_TABLES) {
+  expect(`table public.${table} exists`, `SELECT to_regclass('public.${table}') IS NOT NULL;`, "t");
+}
+
+expect(
+  "every table in public has RLS enabled",
+  `SELECT coalesce(string_agg(relname, ', ' ORDER BY relname), '') FROM pg_class c
+     JOIN pg_namespace n ON n.oid = c.relnamespace
+     WHERE n.nspname = 'public' AND c.relkind = 'r' AND NOT c.relrowsecurity;`,
+  "",
+);
+
+expect(
+  "no public table is left without a policy",
+  `SELECT coalesce(string_agg(c.relname, ', ' ORDER BY c.relname), '') FROM pg_class c
+     JOIN pg_namespace n ON n.oid = c.relnamespace
+     WHERE n.nspname = 'public' AND c.relkind = 'r'
+       AND NOT EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = c.oid);`,
+  "",
+);
+
+// ---------------------------------------------------------------------------
+// 2. Content is readable signed out, and writable only by the service role
+// ---------------------------------------------------------------------------
+
+for (const table of PUBLIC_TABLES) {
+  expectAllowed(`anon can read ${table}`, `SELECT count(*) FROM public.${table};`, { role: "anon" });
+}
+
+expectRefused(
+  "anon cannot write content",
+  `INSERT INTO public.learning_radicals (id, radical, meaning) VALUES (gen_random_uuid(), 'x', 'x');`,
+  { role: "anon" },
+);
+
+expectRefused(
+  "a signed-in learner cannot write content",
+  `INSERT INTO public.learning_radicals (id, radical, meaning) VALUES (gen_random_uuid(), 'x', 'x');`,
+  { role: "authenticated", sub: A },
+);
+
+expectAllowed(
+  "the service role can write content",
+  `INSERT INTO public.learning_radicals (id, radical, meaning) VALUES (gen_random_uuid(), 'y', 'y');`,
+  { role: "service_role" },
+);
+
+// `009` used to grant INSERT to `auth.uid() IS NOT NULL`, which is every
+// signed-in learner. Permissive policies are OR'd, so one such arm makes the
+// table writable by anyone with a session. The concrete attempt above only
+// covers the tables this harness can seed; this invariant covers all of them.
+expect(
+  "no write policy admits every signed-in learner",
+  `SELECT coalesce(string_agg(tablename || '.' || policyname, ', ' ORDER BY tablename), '')
+     FROM pg_policies
+     WHERE schemaname = 'public'
+       AND cmd IN ('INSERT', 'UPDATE', 'DELETE', 'ALL')
+       AND (
+         coalesce(with_check, '') IN ('true', '(auth.uid() IS NOT NULL)', 'auth.uid() IS NOT NULL')
+         OR coalesce(qual, '') IN ('true', '(auth.uid() IS NOT NULL)', 'auth.uid() IS NOT NULL')
+       );`,
+  "",
+);
+
+// ---------------------------------------------------------------------------
+// 3. A learner's own rows, and nobody else's
+// ---------------------------------------------------------------------------
+
+// Each canary is written by its owner through the policy, so this also proves
+// the insert policy accepts the shape the application writes.
+const CANARIES: Array<{ table: string; insert: string; visible: string }> = [
+  // `001_create_schema.sql` installs `handle_new_user`, so inserting into
+  // `auth.users` has already created this profile. The canary is the update
+  // path rather than an insert that could only ever collide.
+  { table: "profiles", insert: `UPDATE public.profiles SET display_name = 'Canary A' WHERE id = '${A}'`, visible: `SELECT count(*) FROM public.profiles WHERE id = '${A}'` },
+  { table: "hsk_item_progress", insert: `INSERT INTO public.hsk_item_progress (user_id, item_kind, item_id) VALUES ('${A}', 'word', 'canary')`, visible: `SELECT count(*) FROM public.hsk_item_progress WHERE user_id = '${A}'` },
+  { table: "hsk_lesson_sessions", insert: `INSERT INTO public.hsk_lesson_sessions (user_id, unit_id) VALUES ('${A}', 'hsk1-u001')`, visible: `SELECT count(*) FROM public.hsk_lesson_sessions WHERE user_id = '${A}'` },
+  { table: "user_progress", insert: `INSERT INTO public.user_progress (user_id, lesson_id) VALUES ('${A}', '${LESSON}')`, visible: `SELECT count(*) FROM public.user_progress WHERE user_id = '${A}'` },
+  { table: "user_game_progress", insert: `INSERT INTO public.user_game_progress (user_id) VALUES ('${A}')`, visible: `SELECT count(*) FROM public.user_game_progress WHERE user_id = '${A}'` },
+  { table: "user_radical_progress", insert: `INSERT INTO public.user_radical_progress (user_id, radical_id) VALUES ('${A}', '${RADICAL}')`, visible: `SELECT count(*) FROM public.user_radical_progress WHERE user_id = '${A}'` },
+  { table: "practice_sessions", insert: `INSERT INTO public.practice_sessions (user_id, session_type) VALUES ('${A}', 'drill')`, visible: `SELECT count(*) FROM public.practice_sessions WHERE user_id = '${A}'` },
+  { table: "conversation_sessions", insert: `INSERT INTO public.conversation_sessions (user_id, speaking_style, conversation_log) VALUES ('${A}', 'casual', '[]'::jsonb)`, visible: `SELECT count(*) FROM public.conversation_sessions WHERE user_id = '${A}'` },
+  { table: "user_learning_path", insert: `INSERT INTO public.user_learning_path (user_id) VALUES ('${A}')`, visible: `SELECT count(*) FROM public.user_learning_path WHERE user_id = '${A}'` },
+  { table: "objective_completions", insert: `INSERT INTO public.objective_completions (user_id, objective_id) VALUES ('${A}', 'canary-obj')`, visible: `SELECT count(*) FROM public.objective_completions WHERE user_id = '${A}'` },
+  { table: "user_achievements", insert: `INSERT INTO public.user_achievements (user_id, achievement_type, achievement_tier, achievement_name) VALUES ('${A}', 'streak', 'bronze', 'Canary')`, visible: `SELECT count(*) FROM public.user_achievements WHERE user_id = '${A}'` },
+];
+
+for (const { table, insert } of CANARIES) {
+  expectAllowed(`learner A can write their own row in ${table}`, `${insert};`, { role: "authenticated", sub: A });
+}
+
+expect(
+  "learner A's profile update reaches exactly one row",
+  `WITH touched AS (
+     UPDATE public.profiles SET display_name = 'Canary A' WHERE id = '${A}' RETURNING 1
+   ) SELECT count(*)::text FROM touched;`,
+  "1",
+  { role: "authenticated", sub: A },
+);
+
+for (const { table, visible } of CANARIES) {
+  expect(`learner A can read their own row in ${table}`, `${visible};`, "1", { role: "authenticated", sub: A });
+  expect(`learner B cannot read A's row in ${table}`, `${visible};`, "0", { role: "authenticated", sub: B });
+  expect(`anon reads no rows from ${table}`, `SELECT count(*) FROM public.${table};`, "0", { role: "anon" });
+}
+
+expectRefused(
+  "learner B cannot insert a row that claims to be A's",
+  `INSERT INTO public.hsk_item_progress (user_id, item_kind, item_id) VALUES ('${A}', 'word', 'forged');`,
+  { role: "authenticated", sub: B },
+);
+
+expectRefused(
+  "anon cannot insert a learner row",
+  `INSERT INTO public.hsk_item_progress (user_id, item_kind, item_id) VALUES ('${A}', 'word', 'anon');`,
+  { role: "anon" },
+);
+
+expect(
+  "learner B cannot update A's row",
+  `WITH updated AS (
+     UPDATE public.hsk_item_progress SET reps = 99 WHERE user_id = '${A}' RETURNING 1
+   ) SELECT count(*)::text FROM updated;`,
+  "0",
+  { role: "authenticated", sub: B },
+);
+
+// ---------------------------------------------------------------------------
+// 4. The exact statement POST /api/review/answer runs
+// ---------------------------------------------------------------------------
+
+const UPSERT = (owner: string) => `INSERT INTO public.hsk_item_progress
+    (user_id, item_kind, item_id, stability, difficulty, reps, lapses, last_review, due, state, updated_at)
+  VALUES ('${owner}', 'word', 'canary', 3.2, 5.1, 2, 0, now(), now() + interval '3 days', 'review', now())
+  ON CONFLICT (user_id, item_kind, item_id) DO UPDATE SET
+    stability = excluded.stability, difficulty = excluded.difficulty, reps = excluded.reps,
+    lapses = excluded.lapses, last_review = excluded.last_review, due = excluded.due,
+    state = excluded.state, updated_at = excluded.updated_at;`;
+
+expectAllowed("the review answer upsert round-trips for its owner", UPSERT(A), {
+  role: "authenticated",
+  sub: A,
+});
+
+expect(
+  "the upsert updated the card in place instead of inserting a second one",
+  `SELECT count(*)::text || '/' || max(reps)::text FROM public.hsk_item_progress WHERE user_id = '${A}' AND item_id = 'canary';`,
+  "1/2",
+  { role: "authenticated", sub: A },
+);
+
+expectRefused("learner A cannot upsert a card owned by B", UPSERT(B), {
+  role: "authenticated",
+  sub: A,
+});
+
+// ---------------------------------------------------------------------------
+// 5. The columns the routes name in their queries
+// ---------------------------------------------------------------------------
+
+// PostgREST turns `.select("a,b,c")` into SQL that fails at run time for a
+// column that does not exist — a 500 the compiler cannot see. The review queue
+// names its columns through `PROGRESS_COLUMNS`, so the harness reads that
+// constant rather than restating it: change one without the other and this
+// fails.
+const reviewSource = readFileSync(join(ROOT, "lib/review/session.ts"), "utf8");
+const progressColumns = reviewSource.match(/PROGRESS_COLUMNS\s*=\s*"([^"]+)"/)?.[1];
+if (!progressColumns) {
+  console.error("could not read PROGRESS_COLUMNS from lib/review/session.ts");
+  process.exit(1);
+}
+
+const ROUTE_COLUMNS: Record<string, string[]> = {
+  hsk_item_progress: progressColumns.split(",").map((name) => name.trim()),
+  // `app/api/lessons/session/[sessionId]/route.ts` reads and writes these.
+  hsk_lesson_sessions: [
+    "id", "user_id", "unit_id", "started_at", "ended_at",
+    "duration_seconds", "segments_completed", "payload",
+  ],
+  // `app/api/game/progress/route.ts`
+  user_game_progress: ["user_id", "last_active_date"],
+  // `app/api/characters/search/route.ts` filters on these and embeds the rest.
+  characters: ["character", "hsk_level", "frequency_rank"],
+};
+
+for (const [table, columns] of Object.entries(ROUTE_COLUMNS)) {
+  expect(
+    `every column the routes name exists on ${table}`,
+    `SELECT coalesce(string_agg(wanted, ', ' ORDER BY wanted), '')
+       FROM unnest(ARRAY[${columns.map((c) => `'${c}'`).join(",")}]) AS wanted
+       WHERE NOT EXISTS (
+         SELECT 1 FROM pg_attribute
+         WHERE attrelid = 'public.${table}'::regclass AND attname = wanted
+           AND attnum > 0 AND NOT attisdropped
+       );`,
+    "",
+  );
+}
+
+// ---------------------------------------------------------------------------
+// 6. Report
+// ---------------------------------------------------------------------------
+
+if (failures.length > 0) {
+  console.error(`\n${failures.length} of ${checked} schema checks failed:\n`);
+  for (const failure of failures) console.error(`  x ${failure}`);
+  process.exit(1);
+}
+
+console.log(
+  `schema ok: ${checked} checks across ${MIGRATIONS.length} migrations and ${REQUIRED_TABLES.length} tables`,
+);
