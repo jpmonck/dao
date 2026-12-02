@@ -90,11 +90,35 @@ pnpm content:verify
 pnpm content:dialogues
 ```
 
+## Deploying
+
+Two variables make accounts work, and both are optional: without them the product
+runs signed out, with progress in the browser.
+
+```
+NEXT_PUBLIC_SUPABASE_URL=      # project URL
+NEXT_PUBLIC_SUPABASE_ANON_KEY= # public key; RLS is what protects rows
+DEEPSEEK_API_KEY=              # speaking loop's reply; absent is a normal state
+```
+
+The schema is applied with one command, and it is the only supported way:
+
+```bash
+DAO_DATABASE_URL="postgres://…direct connection string…" pnpm db:migrate
+pnpm db:migrate --dry-run      # what would be applied
+```
+
+It is idempotent, it runs each migration in one transaction, and it records what
+it applied in `public._dao_migrations`. Details, including why the direct
+connection string rather than the pooler, are in
+[`docs/DATABASE_SETUP.md`](docs/DATABASE_SETUP.md).
+
 ## Verification
 
 ```bash
 pnpm typecheck          # tsc --noEmit
-pnpm test               # 1,043 node:test cases
+pnpm test               # 1,497 node:test cases
+pnpm test:db            # the schema: RLS, isolation, the merge rule, every column the code names
 pnpm content:verify     # spine integrity, pinyin/tone gates, provenance
 pnpm content:dialogues  # zero unintroduced words, A/B parity, syllable counts
 pnpm tone:eval          # tone-scorer agreement against the golden set

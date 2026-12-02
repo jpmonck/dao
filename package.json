@@ -46,7 +46,8 @@
     "audio:sandhi": "tsx scripts/generate-sandhi-audio.ts",
     "audio:news": "tsx scripts/generate-sandhi-audio.ts --kind news",
     "audio:podcast": "tsx scripts/generate-podcast-audio.ts",
-    "audio:fast": "tsx scripts/generate-fast-audio.ts"
+    "audio:fast": "tsx scripts/generate-fast-audio.ts",
+    "db:migrate": "tsx scripts/db/migrate.ts"
   },
   "dependencies": {
     "@radix-ui/react-avatar": "1.3.1",

@@ -1,106 +1,97 @@
-# Database Setup Guide
+# Database setup
 
-## Running Migrations
+Two things live in a database, and they are applied differently:
 
-All SQL scripts are now **idempotent** - safe to run multiple times!
+- **Schema** — every numbered script in `scripts/`, from `001` to `014`. Applied
+  by a command, in order, recorded in a ledger.
+- **Seeds** — `002_seed_initial_lessons.sql`, `007_seed_initial_radicals.sql`,
+  and the vocabulary build. Data, applied by a human with a reason.
 
-### Option 1: Run All Migrations
+## The one supported way: `pnpm db:migrate`
 
-```sql
--- In Supabase SQL Editor, run:
-\i scripts/run-all-migrations.sql
+```bash
+DAO_DATABASE_URL="postgres://postgres:PASSWORD@db.PROJECT.supabase.co:5432/postgres" \
+  pnpm db:migrate
 ```
 
-Or copy-paste the contents of each script in order.
+- Use the **direct** connection string, from the Supabase dashboard:
+  *Settings → Database → Connection string → URI*. Not the REST endpoint, and not
+  the pooler: DDL over a transaction-mode pooler is not reliable.
+- The password in that URL is a secret. Do not commit it, and do not paste it
+  into a chat.
+- `SUPABASE_DB_URL` and `DATABASE_URL` are accepted as fallbacks, so the command
+  works with whatever a platform already injects.
 
-### Option 2: Run Individual Migrations
+What it does:
 
-```sql
--- 1. Base schema (profiles, lessons, progress, conversations)
-\i scripts/001_create_schema.sql
+1. Connects, and fails loudly if it cannot.
+2. Creates `public._dao_migrations` (name, applied_at) if it is not there.
+3. Lists the numbered scripts on disk that the ledger does not have, in order.
+4. Applies each in **one transaction**, with its ledger row inside the same
+   transaction. A script that fails is rolled back and the command exits
+   non-zero, so the database stays on the previous version instead of half of
+   the next one.
 
--- 2. Curriculum schema (learning path, objectives)
-\i scripts/003_create_curriculum_schema.sql
+Other flags:
 
--- 3. Lexicon schema (vocabulary, characters)
-\i scripts/004_create_lexicon_schema.sql
-
--- 4. Seed initial lessons (optional)
-\i scripts/002_seed_initial_lessons.sql
+```bash
+pnpm db:migrate --dry-run    # list what would be applied, send nothing
+pnpm db:migrate --no-shim    # refuse a database that has no `auth` schema
 ```
 
-### Option 3: Copy-Paste Method
+Every migration references `auth.users`, because progress belongs to a learner.
+Supabase provides that schema. On a plain Postgres — a scratch cluster, a CI
+service container — the runner applies `scripts/db/supabase-shim.sql` first and
+says so: a database with a stand-in `auth` schema is usable, but it is not
+Supabase.
 
-1. Open Supabase Dashboard → SQL Editor
-2. Copy contents of `scripts/001_create_schema.sql`
-3. Paste and run
-4. Repeat for other scripts
+## Applying it to the codebase
 
----
+Three places list the migrations, and `lib/build/migrations.test.ts` fails the
+build when they disagree:
 
-## Migration Order
+- the numbered files on disk (the definition, read by `lib/build/migration-list.ts`);
+- `scripts/run-all-migrations.sql` (the psql path, `\i` only);
+- `scripts/db/schema-check.ts` (the CI harness);
+- and `scripts/db/migrate.ts`, which reads the same module as the test.
 
-**Required (in order):**
-1. ✅ `001_create_schema.sql` - Base tables
-2. ✅ `003_create_curriculum_schema.sql` - Curriculum system
-3. ✅ `004_create_lexicon_schema.sql` - Vocabulary system
+A migration missing from any of them is drift, and drift here is invisible to
+`tsc` — this is how `013_public_content_rls.sql` shipped without ever being
+listed, producing a database where signed-out readers could not open a unit.
 
-**Optional:**
-4. `002_seed_initial_lessons.sql` - Sample lessons
+## Checking a database
 
----
+`pnpm test:db` builds a scratch database from the migrations and asserts 114
+things about it: every required table exists, every public table has row-level
+security *and* a policy, content is readable by `anon`, writes to content are
+`service_role` only, learner rows are invisible to other learners, the
+`atlas_evidence` merge keeps the newest record, and every column the code names
+in a query exists.
 
-## Troubleshooting
-
-### "Policy already exists" Error
-✅ **Fixed!** All scripts now use `DROP POLICY IF EXISTS` before creating policies.
-
-### "Table already exists" Error
-✅ **Fixed!** All tables use `CREATE TABLE IF NOT EXISTS`.
-
-### "Function already exists" Error
-✅ **Fixed!** Functions use `CREATE OR REPLACE FUNCTION`.
-
----
-
-## Verification
-
-After running migrations, verify tables exist:
-
-```sql
--- Check tables
-SELECT table_name 
-FROM information_schema.tables 
-WHERE table_schema = 'public' 
-ORDER BY table_name;
-
--- Should see:
--- - profiles
--- - lessons
--- - user_progress
--- - conversation_sessions
--- - curriculum_modules
--- - learning_objectives
--- - user_learning_path
--- - objective_completions
--- - curriculum_milestones
--- - chinese_lexicon
--- - character_decomposition
--- - grammar_patterns
--- - vocabulary_progress
--- - word_relationships
--- - pronunciation_patterns
+```bash
+pnpm test:db
+DAO_TEST_DATABASE_URL=postgres://postgres:postgres@localhost:5432/postgres pnpm test:db
 ```
 
----
+It runs in CI against `postgres:16`. It creates (and drops) its own scratch
+database, so pointing it at a real one is a mistake worth avoiding.
 
-## Next Steps
+## The psql path, locally
 
-After migrations:
-1. ✅ Verify tables created
-2. ⏳ Seed initial lessons (optional)
-3. ⏳ Seed vocabulary lexicon
-4. ⏳ Test API endpoints
+`scripts/run-all-migrations.sql` is a list of `\i` includes; it works only in
+`psql`, not in the Supabase SQL editor.
 
-**All migrations are now safe to re-run!** 🎉
+```bash
+psql postgres://localhost/postgres -f scripts/run-all-migrations.sql
+```
 
+## Seeds, after the schema
+
+```bash
+psql "$DAO_DATABASE_URL" -f scripts/002_seed_initial_lessons.sql
+psql "$DAO_DATABASE_URL" -f scripts/007_seed_initial_radicals.sql
+pnpm vocab:build          # the 20k frequency order, into content/
+```
+
+Content is public read; writes are `service_role` only, which is what
+`009_fix_lexicon_rls_for_seeding.sql` and `013_public_content_rls.sql` enforce.

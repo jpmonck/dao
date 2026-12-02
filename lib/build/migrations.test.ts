@@ -1,7 +1,9 @@
 import assert from "node:assert/strict";
-import { readdirSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, it } from "node:test";
+
+import { numberedScripts, SEEDS } from "./migration-list";
 
 /**
  * One list of migrations.
@@ -24,20 +26,6 @@ import { describe, it } from "node:test";
 
 const ROOT = new URL("../..", import.meta.url).pathname;
 
-/** Seeds are data, not schema, and are applied by a human. */
-const SEEDS = new Set([
-  "scripts/002_seed_initial_lessons.sql",
-  "scripts/007_seed_initial_radicals.sql",
-]);
-
-function numberedScripts(): string[] {
-  return readdirSync(join(ROOT, "scripts"))
-    .filter((name) => /^\d{3}_.+\.sql$/.test(name))
-    .map((name) => `scripts/${name}`)
-    .filter((path) => !SEEDS.has(path))
-    .sort();
-}
-
 function runnerScripts(): string[] {
   const source = readFileSync(join(ROOT, "scripts/run-all-migrations.sql"), "utf8");
   return [...source.matchAll(/^\\i\s+(\S+)/gm)].map((match) => match[1]).sort();
@@ -51,7 +39,7 @@ function schemaCheckScripts(): string[] {
 }
 
 describe("migration list", () => {
-  const expected = numberedScripts();
+  const expected = numberedScripts(ROOT);
 
   it("finds the schema migrations on disk", () => {
     // Guards the guard: a rename that broke both globs would make every
