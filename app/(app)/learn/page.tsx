@@ -1,16 +1,26 @@
 import { UnifiedLearningInterface } from '@/components/learning/UnifiedLearningInterface';
-import { RadicalNavigation } from '@/components/radicals/RadicalNavigation';
 import { PracticeArena } from '@/components/practice/PracticeArena';
-import { LocalGameProgress } from '@/components/learning/LocalGameProgress';
 import { AchievementToast } from '@/components/game/AchievementToast';
 import { displaySerif } from "@/lib/fonts/display";
 import { MotionProvider } from "@/components/motion/motion-provider";
 
+/**
+ * Radicals: the list, the entry, and the practice arena.
+ *
+ * The page used to lay out its own three columns and put `RadicalNavigation` and
+ * `LocalGameProgress` in the outer two, while `UnifiedLearningInterface` rendered
+ * a second radical list and a second progress panel in the middle. Both lists
+ * were the full corpus, so `/learn` shipped the same 50 radicals and the same
+ * four practice buttons twice — the bulk of its ~1,990 DOM nodes, and a duplicate
+ * set of controls for anyone navigating by keyboard.
+ *
+ * The surface now has one owner. `UnifiedLearningInterface` renders the columns;
+ * the page supplies the heading and the arena below them.
+ */
 export default function LearnPage() {
   return (
     <MotionProvider>
       <div className={`min-h-surface bg-background ${displaySerif.variable}`}>
-        {/* Achievement Notifications */}
         <AchievementToast />
 
         <div className="container mx-auto p-4">
@@ -23,28 +33,13 @@ export default function LearnPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
-            {/* Radical Navigation - Left Sidebar */}
-            <div className="xl:col-span-2">
-              <RadicalNavigation />
-            </div>
+          <UnifiedLearningInterface />
 
-            {/* Main Learning Area - Center */}
-            <div className="xl:col-span-8">
-              <div className="space-y-6">
-                <UnifiedLearningInterface />
-                <PracticeArena />
-              </div>
-            </div>
-
-            {/* Game Progress - Right Sidebar */}
-            <div className="xl:col-span-2">
-              <LocalGameProgress />
-            </div>
+          <div className="mt-6">
+            <PracticeArena />
           </div>
         </div>
       </div>
     </MotionProvider>
   );
 }
-

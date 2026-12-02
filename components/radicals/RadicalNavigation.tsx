@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { m, AnimatePresence } from 'framer-motion';
 import { Search, Grid, List } from 'lucide-react';
 import { RadicalCard } from '../learning/RadicalCard';
 import {
@@ -122,46 +121,44 @@ export function RadicalNavigation() {
           : 'space-y-2'
         }
       `}>
-        <AnimatePresence>
-          {filteredRadicals.map((radical, index) => {
-            const progress = userProgress[radical.id];
-            const unlocked = userLevel >= radical.unlocked_at_level;
+        {filteredRadicals.map((radical) => {
+          const progress = userProgress[radical.id];
+          const unlocked = userLevel >= radical.unlocked_at_level;
 
-            return (
-              <m.div
-                key={radical.id}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.05 }}
-              >
-                <RadicalCard
-                  radical={{
-                    id: radical.id,
-                    character: radical.radical,
-                    meaning: radical.meaning,
-                    story: radical.story_mnemonic,
-                    accuracy: progress?.accuracy ?? 0,
-                    mastered: progress?.mastered === true,
-                    unlocked: unlocked,
-                    difficulty_level: radical.difficulty_level,
-                    unlocked_at_level: radical.unlocked_at_level,
-                  }}
-                  onSelect={() => {
-                    // Pass the whole corpus entry: the detail view and every
-                    // practice mode read the seed's own field names.
-                    const event = new CustomEvent('radical-selected', {
-                      detail: radical,
-                      bubbles: true,
-                      cancelable: true,
-                    });
-                    window.dispatchEvent(event);
-                  }}
-                  userLevel={userLevel}
-                />
-              </m.div>
-            );
-          })}
-        </AnimatePresence>
+          return (
+            // No per-card entrance animation. Every card used to be wrapped in
+            // an `m.div` with `delay: index * 0.05`, so the fiftieth radical
+            // appeared 2.5s after the page loaded — the list is navigation, and
+            // the last row is exactly the one a scroller wants first. It also
+            // animated in low-sensory mode, which is the mode that exists to
+            // stop this.
+            <RadicalCard
+              key={radical.id}
+              radical={{
+                id: radical.id,
+                character: radical.radical,
+                meaning: radical.meaning,
+                story: radical.story_mnemonic,
+                accuracy: progress?.accuracy ?? 0,
+                mastered: progress?.mastered === true,
+                unlocked: unlocked,
+                difficulty_level: radical.difficulty_level,
+                unlocked_at_level: radical.unlocked_at_level,
+              }}
+              onSelect={() => {
+                // Pass the whole corpus entry: the detail view and every
+                // practice mode read the seed's own field names.
+                const event = new CustomEvent('radical-selected', {
+                  detail: radical,
+                  bubbles: true,
+                  cancelable: true,
+                });
+                window.dispatchEvent(event);
+              }}
+              userLevel={userLevel}
+            />
+          );
+        })}
       </div>
 
       {/* Stats Footer */}

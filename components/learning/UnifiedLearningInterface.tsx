@@ -1,127 +1,67 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { RadicalCard } from './RadicalCard';
-import { GameProgress } from './GameProgress';
 import { RadicalDetailView } from '@/components/radicals/RadicalDetailView';
-import {
-  isMastered,
-  levelForXp,
-  readLocalRadicals,
-  RADICALS_CHANGED_EVENT,
-} from '@/lib/practice/local-progress';
+import { RadicalNavigation } from '@/components/radicals/RadicalNavigation';
+import { LocalGameProgress } from './LocalGameProgress';
+import { levelForXp, RADICALS_CHANGED_EVENT, readLocalRadicals } from '@/lib/practice/local-progress';
 import { radicalsInPracticeOrder } from '@/lib/practice/radicals';
 import type { RadicalEntry } from '@/content/schema';
 
-interface UserProgress {
-  radical_id: string;
-  /** Correct / practised. */
-  accuracy: number;
-  /** Earned mastery, from `isMastered`. */
-  mastered: boolean;
-  unlocked: boolean;
-}
-
+/**
+ * The radical surface: choose one, read it, and practise it.
+ *
+ * It owns the three columns so the page cannot give it a second copy of any of
+ * them. It used to render its own radical list and progress panel inside a page
+ * that also rendered `RadicalNavigation` and `LocalGameProgress` beside it — so
+ * `/learn` painted the 50-radical list twice and the practice buttons twice,
+ * which is where most of its 1,990 DOM nodes went. `RadicalNavigation` is the
+ * better list (search, mastery filter, view toggle), so it is the one that
+ * stayed.
+ *
+ * Selection still travels as a `radical-selected` window event: that is how the
+ * practice arena already learns which radical to drill, and keeping one channel
+ * means the detail panel and the arena cannot disagree about the selection.
+ */
 export function UnifiedLearningInterface() {
-  // Static corpus first (identical on the server and the client); the browser
-  // record is read after mount so hydration stays deterministic.
+  // The corpus is static and identical on the server and the client, so it can
+  // be the first render. Only the level is local, and it is read after mount.
   const [radicals] = useState<RadicalEntry[]>(() => radicalsInPracticeOrder());
-  const [userProgress, setUserProgress] = useState<Record<string, UserProgress>>({});
-  const [gameState, setGameState] = useState({
-    currentLevel: 1,
-    totalXP: 0,
-    dailyStreak: 0,
-    xpProgress: { current: 0, required: 100, percentage: 0 },
-  });
-  // Start on the first radical rather than an instruction. The corpus is the
-  // same array on the server and the client, so this is deterministic and the
-  // detail column shows real content instead of leaving two thirds of the page
-  // blank until the learner picks something.
   const [selectedRadical, setSelectedRadical] = useState<RadicalEntry | null>(
     () => radicals[0] ?? null,
   );
+  const [userLevel, setUserLevel] = useState(1);
 
   useEffect(() => {
-    // Listen for radical selection from navigation
     const handleRadicalSelect = (event: CustomEvent) => {
       setSelectedRadical(event.detail);
     };
-
     window.addEventListener('radical-selected', handleRadicalSelect as EventListener);
 
-    // Local-first: an answer is written to this browser before any account
-    // call, so the sidebar follows it even signed out.
-    const onLocalChange = () => {
-      const local = readLocalRadicals();
-      const progressMap: Record<string, UserProgress> = {};
-      for (const [id, progress] of Object.entries(local.radicals)) {
-        progressMap[id] = {
-          radical_id: id,
-          accuracy: progress.accuracy,
-          mastered: isMastered(progress),
-          unlocked: progress.accuracy > 0,
-        };
-      }
-      setUserProgress(progressMap);
-      const level = levelForXp(local.xp);
-      setGameState({
-        currentLevel: level,
-        totalXP: local.xp,
-        dailyStreak: 0,
-        xpProgress: {
-          current: local.xp % 100,
-          required: 100,
-          percentage: ((local.xp % 100) / 100) * 100,
-        },
-      });
-    };
-    onLocalChange();
-    window.addEventListener(RADICALS_CHANGED_EVENT, onLocalChange);
+    // Follow this browser's XP so the detail panel stops describing a variant as
+    // locked the moment its level is earned. Reading storage during render would
+    // desynchronise hydration, so it is read here.
+    const readLevel = () => setUserLevel(levelForXp(readLocalRadicals().xp));
+    readLevel();
+    window.addEventListener(RADICALS_CHANGED_EVENT, readLevel);
 
     return () => {
       window.removeEventListener('radical-selected', handleRadicalSelect as EventListener);
-      window.removeEventListener(RADICALS_CHANGED_EVENT, onLocalChange);
+      window.removeEventListener(RADICALS_CHANGED_EVENT, readLevel);
     };
   }, []);
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 p-6 max-w-7xl mx-auto">
-      {/* Radical Navigation Sidebar */}
-      <div className="lg:col-span-1">
-        <div className="sticky top-6">
-          <h2 className="text-xl font-bold mb-4 text-text">
-            Radicals
-          </h2>
-          <div className="space-y-3 max-h-[calc(100vh-200px)] overflow-y-auto">
-            {radicals.map((radical) => {
-              const progress = userProgress[radical.id];
-              const unlocked = !progress || gameState.currentLevel >= radical.unlocked_at_level;
-              
-              return (
-                <RadicalCard
-                  key={radical.id}
-                  radical={{
-                    id: radical.id,
-                    character: radical.radical,
-                    meaning: radical.meaning,
-                    story: radical.story_mnemonic,
-                    accuracy: progress?.accuracy ?? 0,
-                    mastered: progress?.mastered === true,
-                    unlocked: unlocked,
-                    difficulty_level: radical.difficulty_level,
-                    unlocked_at_level: radical.unlocked_at_level,
-                  }}
-                  onSelect={setSelectedRadical}
-                  userLevel={gameState.currentLevel}
-                />
-              );
-            })}
-          </div>
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+      {/* The list: search, filter and view toggle live here. */}
+      <div className="lg:col-span-3">
+        <div className="lg:sticky lg:top-6 lg:max-h-[calc(100vh-3rem)]">
+          <RadicalNavigation />
         </div>
       </div>
 
-      {/* Main Learning Area */}
-      <div className="lg:col-span-2">
+      {/* The radical that was chosen. */}
+      <div className="lg:col-span-6">
         {selectedRadical ? (
           <RadicalDetailView
             radical={selectedRadical}
@@ -130,27 +70,22 @@ export function UnifiedLearningInterface() {
               // which the arena listens for; this only moves the learner to it.
               document.getElementById('practice-arena')?.scrollIntoView({ behavior: 'smooth' });
             }}
-            userLevel={gameState.currentLevel}
+            userLevel={userLevel}
           />
         ) : (
-          <div className="bg-surface rounded-panel border border-border p-12 shadow-panel text-center">
-            <h2 className="text-2xl font-bold mb-2 text-text">
-              Select a Radical
-            </h2>
-            <p className="text-text-muted">
-              Choose a radical from the sidebar to start learning
-            </p>
+          <div className="rounded-panel border border-border bg-surface p-12 text-center shadow-panel">
+            <h2 className="mb-2 text-2xl font-bold text-text">Select a Radical</h2>
+            <p className="text-text-muted">Choose a radical from the list to start learning</p>
           </div>
         )}
       </div>
 
-      {/* Game Progress Sidebar */}
-      <div className="lg:col-span-1">
-        <div className="sticky top-6">
-          <GameProgress progress={gameState} />
+      {/* What practice has earned so far. */}
+      <div className="lg:col-span-3">
+        <div className="lg:sticky lg:top-6">
+          <LocalGameProgress />
         </div>
       </div>
     </div>
   );
 }
-
