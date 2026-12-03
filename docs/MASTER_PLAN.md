@@ -1184,9 +1184,23 @@ volume, not correctness — the chengyu corpus is a decision, not a defect.
 Two items that look like gate failures and are not. **263 of 593 grammar
 explanations are `auto-drafted`** rather than `official-en`, including 52 of 70 at
 band 1; the UI labels them as such. That is a labelling-honesty success and a
-review backlog. And 110 grammar points have no example readable at the moment
-they are introduced, 42 of them at band 1, which the unit page already flags.
-Both need a Mandarin teacher's eyes, not more code.
+review backlog. And **18 grammar points have no example readable at the moment
+they are introduced, 5 of them at band 1**, which the unit page already flags —
+down from 110 and 42 on 2026-12-03, in two moves. First 23 examples were
+authored outside the official list and appended rather than substituted, each
+marked `source: "authored"` with its own gloss: 69.0% → 88.7%. Then the
+measurement itself was wrong in a way worth naming. A point's examples must
+contain the pattern it teaches — 比 in "A＋比＋B＋形容词", 着 in "动词＋着" — and
+those characters are often not in any word the syllabus has taught yet, because
+the point is where the learner meets them. Calling such a card unreadable
+because it contains 比 was the metric failing, not the content: the character is
+printed in the heading immediately above the sentence. The allowance is now
+exactly the heading's hanzi and nothing else — not the pattern field, which is
+full of 动词 and 名词, and not the compound, only the character — and it is the
+same function the page calls, so the number a test asserts is the number a
+learner sees. 88.7% → 97.0%, every band at 94% or better. The remaining 18 need
+a Mandarin teacher's eyes, or a word-order change; no example can rescue a
+point whose key character arrives eight units later.
 
 ---
 

@@ -13,7 +13,7 @@ import {
   HSK_BANDS,
   type HskBand,
 } from "@/content/schema";
-import { usesOnlyMetVocabulary } from "@/lib/audio/build-lesson";
+import { readableExample } from "@/lib/content/grammar-readiness";
 import { dialogueAudioForText } from "@/lib/audio/dialogue-audio";
 import { grammarTitle } from "@/lib/grammar/display";
 import {
@@ -426,10 +426,7 @@ export default async function HskUnitPage({
             {grammar.length > 0 ? (
               <ul className="mt-4 border-t border-border">
                 {grammar.map((point) => {
-                  const readable = point.examples.find(
-                    (candidate) =>
-                      candidate.zh && usesOnlyMetVocabulary(candidate.zh, metWords),
-                  );
+                  const readable = readableExample(point, metWords);
                   const example = readable ?? point.examples[0] ?? null;
                   const exampleAhead = Boolean(example && !readable);
                   const name = grammarTitle(point.title);

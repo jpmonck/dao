@@ -4,32 +4,35 @@ import { describe, it } from "node:test";
 import grammar from "@/content/generated/grammar.json";
 import units from "@/content/generated/units.json";
 import words from "@/content/generated/words.json";
-import { usesOnlyMetVocabulary } from "@/lib/audio/build-lesson";
+import { readableExample, taughtByTitle } from "@/lib/content/grammar-readiness";
 import type { GrammarPoint, Unit, Word } from "@/content/schema";
 
 /**
  * A grammar point is "readable" at the unit that teaches it when at least one
  * of its examples uses nothing but vocabulary that unit has already met.
  *
- * This is the same predicate the unit page uses to choose which example to
- * show, so the number below is what a learner actually sees: a beginner in
- * unit 1 should never open a grammar card and be told the only sentence
- * illustrating the pattern uses words from unit 12.
+ * This calls the same function the unit page calls, so the number below is what a
+ * learner actually sees: a beginner in unit 1 should never open a grammar card
+ * and be told the only sentence illustrating the pattern uses words from unit 12.
+ *
+ * The predicate allows the characters in the point's own heading, because those
+ * are the characters it is teaching (see `lib/content/grammar-readiness.ts`). It
+ * allows nothing else.
  *
  * The counts are a ratchet. Raise them when material improves; never lower them
  * to make an unrelated change pass — rewrite the example instead.
  */
 const FLOOR: Record<number, number> = {
-  1: 62,
-  2: 56,
-  3: 78,
-  4: 83,
-  5: 66,
-  6: 49,
-  7: 132,
+  1: 65,
+  2: 74,
+  3: 91,
+  4: 91,
+  5: 70,
+  6: 50,
+  7: 134,
 };
 
-const TOTAL_FLOOR = 526;
+const TOTAL_FLOOR = 575;
 
 const points = grammar as unknown as GrammarPoint[];
 const allUnits = (units as unknown as Unit[])
@@ -57,9 +60,7 @@ function measure() {
       if (!point) continue;
       reported.add(id);
       tally.points += 1;
-      if (point.examples.some((example) => example.zh && usesOnlyMetVocabulary(example.zh, seen))) {
-        tally.readable += 1;
-      }
+      if (readableExample(point, seen)) tally.readable += 1;
     }
   }
 
@@ -129,5 +130,50 @@ describe("examples written for this course", () => {
         `${point.id} replaced its official examples instead of adding to them`,
       );
     }
+  });
+});
+
+describe("the reading rule itself", () => {
+  it("counts only hanzi in a heading", () => {
+    assert.deepEqual(taughtByTitle({ title: "比" }), ["比"]);
+    assert.deepEqual(taughtByTitle({ title: "从1" }), ["从"]);
+    assert.deepEqual(taughtByTitle({ title: "" }), []);
+  });
+
+  it("accepts a sentence whose only new character is the one the heading names", () => {
+    // The case the allowance exists for: 比 is the point being taught, not new
+    // vocabulary, and it is on screen in the heading directly above the example.
+    const met: Word[] = [];
+    for (const unit of allUnits) {
+      for (const id of unit.wordIds) {
+        const word = byWordId.get(id);
+        if (word) met.push(word);
+      }
+      if (unit.id === "hsk2-u007") break;
+    }
+    const point = { title: "比", examples: [{ zh: "今天比昨天热。", en: null }] } as unknown as GrammarPoint;
+    assert.ok(readableExample(point, met));
+  });
+
+  it("still refuses a sentence that needs a word from a later unit", () => {
+    // 篮球 is taught at unit 5. At unit 4 it is not readable, whatever the
+    // heading says. If this ever passes, the allowance has been widened.
+    const met: Word[] = [];
+    for (const unit of allUnits) {
+      for (const id of unit.wordIds) {
+        const word = byWordId.get(id);
+        if (word) met.push(word);
+      }
+      if (unit.id === "hsk2-u004") break;
+    }
+    const point = { title: "多、好、最", examples: [{ zh: "我最喜欢打篮球。", en: null }] } as unknown as GrammarPoint;
+    assert.equal(readableExample(point, met), null);
+  });
+
+  it("does not excuse the meta-language in the pattern field", () => {
+    // A pattern that says 名词 must not make an example containing 名词 read as
+    // taught: the pattern describes the structure, it is not vocabulary.
+    assert.deepEqual(taughtByTitle({ title: "了" }), ["了"]);
+    assert.ok(!taughtByTitle({ title: "了" }).includes("名"));
   });
 });
