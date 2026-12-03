@@ -115,9 +115,29 @@ function pairsOf(dialogue: Dialogue, met: Parameters<typeof usesOnlyMetVocabular
   return pairs;
 }
 
-function scenesFor(band: HskBand): Scene[] {
+/**
+ * Scenes in the order a learner at `position` should meet them.
+ *
+ * Every scene has already been checked against *its own* unit's vocabulary, so a
+ * scene from unit 17 is readable — to someone who has finished unit 17. A
+ * beginner in unit 1 was being handed it first, because the pool was the whole
+ * band in syllabus order and the seed just rotated it.
+ *
+ * So the bands are ordered by nearness rather than filtered: units at or just
+ * behind the learner's position come first, then the rest in syllabus order. The
+ * pool is never narrowed, because narrowing it is what would leave a first-week
+ * learner with no scene at all — unit 1 has sixteen words and a dialogue that
+ * names a person, which is a shadowing exercise, not a conversation. Preferring
+ * what they can nearly read is the most a beginner's loop can honestly claim.
+ *
+ * `position` is a unit index within the band. Omitted means "no preference",
+ * which is what a direct visit to `/speaking?band=2` still gets.
+ */
+function scenesFor(band: HskBand, position?: number): Scene[] {
   const scenes: Scene[] = [];
-  for (const unit of getUnits(band)) {
+  const units = getUnits(band);
+  const ordered = units.slice();
+  for (const unit of ordered) {
     const dialogue = getDialogue(unit.id);
     if (!dialogue) continue;
     const met = [...getWordsTaughtBefore(unit), ...getWordsForUnit(unit.id)];
@@ -163,6 +183,40 @@ function toExchange(scene: Scene, pair: Pair, position: number): SpeakingExchang
 }
 
 /**
+ * The scenes in the order this learner should meet them.
+ *
+ * Near scenes lead outright, and the seed rotates *inside* each group rather than
+ * across the whole band. Rotating across the band was the bug: `position` would
+ * have reordered the list while seed 15 still walked into unit seventeen first,
+ * so the ordering only helped the seeds that already happened to be near.
+ *
+ * Near means "at or one unit behind the learner, plus two ahead" — enough that a
+ * unit just finished and the one being taught both count as current. A learner
+ * with no position, or one past the end of the band, has every scene near and
+ * gets the plain syllabus walk, exactly as before.
+ *
+ * The far group is never dropped: it is the fallback that keeps a first-week
+ * loop non-empty, because unit 1 has sixteen words and a dialogue that names a
+ * person — a shadowing exercise, not a conversation.
+ */
+function rotateNear(scenes: ReadonlyArray<Scene>, position: number | undefined, seed: number): Scene[] {
+  const rotate = (group: ReadonlyArray<Scene>): Scene[] => {
+    if (group.length === 0) return [];
+    const start = ((((seed - 1) * 2) % group.length) + group.length) % group.length;
+    return [...group.slice(start), ...group.slice(0, start)];
+  };
+  if (position === undefined) return rotate(scenes);
+
+  const near: Scene[] = [];
+  const far: Scene[] = [];
+  for (const scene of scenes) {
+    const index = getUnit(scene.unitId)?.index ?? 0;
+    (index <= position + 2 ? near : far).push(scene);
+  }
+  return [...rotate(near), ...rotate(far)];
+}
+
+/**
  * Deterministic for a (band, seed) pair.
  *
  * The seed advances by two scenes each loop rather than one. A loop consumes a
@@ -170,16 +224,19 @@ function toExchange(scene: Scene, pair: Pair, position: number): SpeakingExchang
  * bridge line and leave the twelfth distinct prompt unreachable; stepping by
  * two gives three loops twelve unshared lines.
  */
-export function buildSpeakingPlan(input: { band: HskBand; seed: number }): SpeakingPlan {
-  const scenes = scenesFor(input.band);
+export function buildSpeakingPlan(input: {
+  band: HskBand;
+  seed: number;
+  /** The learner's unit index in the band, when it is known. */
+  position?: number;
+}): SpeakingPlan {
+  const scenes = scenesFor(input.band, input.position);
   if (scenes.length === 0) {
     return { band: input.band, seed: input.seed, exchanges: [], scenes: [] };
   }
 
   const seed = Number.isFinite(input.seed) ? Math.max(0, Math.floor(input.seed)) : 1;
-  const start =
-    scenes.length > 0 ? ((((seed - 1) * 2) % scenes.length) + scenes.length) % scenes.length : 0;
-  const ordered = [...scenes.slice(start), ...scenes.slice(0, start)];
+  const ordered = rotateNear(scenes, input.position, seed);
 
   const exchanges: SpeakingExchange[] = [];
   const used = new Set<string>();

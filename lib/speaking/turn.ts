@@ -36,6 +36,22 @@ export interface TurnInput {
    * speaking evidence.
    */
   typed?: boolean;
+  /**
+   * The learner's unit index in this band, when the page knew it.
+   *
+   * The plan orders scenes by nearness to it, so the plan built here must use the
+   * same value the page used or `index` points at a different sentence. That
+   * mismatch is what `exchangeId` catches below.
+   */
+  position?: number;
+  /**
+   * The exchange the page is showing at `index`.
+   *
+   * Without it there is no way to tell "the same plan" from "a plan that happens
+   * to have four exchanges", and a stale page would be graded against another
+   * unit's line — the learner told they mispronounced words they never said.
+   */
+  exchangeId?: string;
 }
 
 export interface TurnModel {
@@ -47,14 +63,30 @@ export interface TurnModel {
 
 export type TurnResult =
   | { ok: true; evaluation: LoopCheck; turn: AppTurn; model: TurnModel }
-  | { ok: false; status: 400; error: string };
+  /**
+   * `409` is the desync case: the page and this build disagree about what is at
+   * `index`. It is not the learner's mistake, and telling them so ("reload") is
+   * the only honest answer — grading it would mark the wrong sentence.
+   */
+  | { ok: false; status: 400 | 409; error: string };
 
 export async function runTurn(
   input: TurnInput,
   deps: { apiKey?: string; fetchImpl?: typeof fetch } = {},
 ): Promise<TurnResult> {
-  const plan = buildSpeakingPlan({ band: input.band, seed: input.seed });
+  const plan = buildSpeakingPlan({
+    band: input.band,
+    seed: input.seed,
+    ...(input.position === undefined ? {} : { position: input.position }),
+  });
   const exchange = plan.exchanges[input.index];
+  if (exchange && input.exchangeId !== undefined && input.exchangeId !== exchange.id) {
+    return {
+      ok: false,
+      status: 409,
+      error: "this loop has changed; reload the page to get a fresh plan",
+    };
+  }
   if (!exchange) {
     return {
       ok: false,

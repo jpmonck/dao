@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import type { HskBand } from "@/content/schema";
+import { getUnit } from "@/lib/content/load";
 import { buildSpeakingPlan } from "@/lib/speaking/plan";
 import { displaySerif } from "@/lib/fonts/display";
 import { SpeakingLoop } from "./SpeakingLoop";
@@ -35,15 +36,32 @@ function parseSeed(raw: string | undefined): number {
   return Math.min(value, 1_000_000);
 }
 
+/**
+ * The learner's own unit, when the page was reached from a place that knows it.
+ *
+ * `position` only orders the band's scenes by nearness — it never narrows the
+ * pool — so a wrong or stale value costs a less-apt first scene rather than a
+ * broken loop. A unit from another band is ignored outright: the band is the
+ * page's own parameter, and mixing the two would pick a position that has no
+ * meaning in this syllabus.
+ */
+function parsePosition(raw: string | undefined, band: HskBand): number | undefined {
+  if (!raw) return undefined;
+  const unit = getUnit(raw);
+  if (!unit || unit.band !== band) return undefined;
+  return unit.index;
+}
+
 export default async function SpeakingLoopPage({
   searchParams,
 }: {
-  searchParams: Promise<{ band?: string; seed?: string }>;
+  searchParams: Promise<{ band?: string; seed?: string; unit?: string }>;
 }) {
-  const { band: bandParam, seed: seedParam } = await searchParams;
+  const { band: bandParam, seed: seedParam, unit: unitParam } = await searchParams;
   const band = parseBand(bandParam);
   const seed = parseSeed(seedParam);
-  const plan = buildSpeakingPlan({ band, seed });
+  const position = parsePosition(unitParam, band);
+  const plan = buildSpeakingPlan({ band, seed, ...(position === undefined ? {} : { position }) });
   const modelConfigured = Boolean(process.env.DEEPSEEK_API_KEY);
 
   return (
@@ -77,9 +95,9 @@ export default async function SpeakingLoopPage({
         </header>
 
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-          A scene may come from a unit you have not reached yet: the loop draws from the whole band.
-          Nothing in it is invented — every line uses only words that unit or an earlier one taught,
-          checked when the loop is built — and each card names its unit.
+          {position === undefined
+            ? "The loop draws this band's dialogues. Nothing in it is invented — every line uses only words that its own unit or an earlier one taught, checked when the loop is built — and each card names its unit."
+            : "The loop draws this band's dialogues, nearest your own unit first. When there are not enough scenes there — the first unit has sixteen words — it reaches further into the band, and each card names the unit it came from. Nothing in it is invented: every line uses only words that its own unit or an earlier one taught."}
         </p>
 
         {!modelConfigured && (
@@ -152,6 +170,7 @@ export default async function SpeakingLoopPage({
           {/* A new scene set is a new loop: the key remounts it so the previous
               loop's index and scorecard cannot survive the client navigation. */}
           <SpeakingLoop
+            position={position ?? null}
             key={`${band}-${seed}`}
             plan={plan}
             band={band}

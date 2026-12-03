@@ -99,12 +99,19 @@ export function SpeakingLoop({
   plan,
   band,
   seed,
+  position,
   bandLabel,
   modelConfigured,
 }: {
   plan: SpeakingPlan;
   band: number;
   seed: number;
+  /**
+   * The learner's unit index in this band, when the page knew it. Sent with every
+   * turn so the server rebuilds the same plan; `exchangeId` below is the check
+   * that it did.
+   */
+  position: number | null;
   bandLabel: string;
   modelConfigured: boolean;
 }) {
@@ -222,6 +229,14 @@ export function SpeakingLoop({
             band,
             seed,
             index,
+            // The server rebuilds the plan to grade against; these two make a
+            // disagreement impossible to grade silently. The position picks the
+            // ordering, and the id proves the exercise at `index` is the one on
+            // screen — without them a stale page could be marked against another
+            // unit's sentence and the learner would be told they mispronounced
+            // words they never said.
+            ...(position === null ? {} : { position }),
+            exchangeId: exchange.id,
             attempt: nextAttempt,
             transcript: text,
             typed,
@@ -239,6 +254,15 @@ export function SpeakingLoop({
       } catch {
         setError(`The server answered ${response.status} with nothing readable.`);
         setPhase("ask");
+        return;
+      }
+
+      if (response.status === 409) {
+        // The page's plan and the server's disagree about what is at this index —
+        // a deploy landed between the two. Retrying would ask the same stale
+        // question forever, so the only recovery is the fresh plan.
+        setError("This loop changed since the page loaded. Loading it again.");
+        window.location.reload();
         return;
       }
 
@@ -307,7 +331,7 @@ export function SpeakingLoop({
 
       playLine(payload.turn.audio, payload.turn.hanzi);
     },
-    [attempts, band, exchange, index, phase, playLine, seed],
+    [attempts, band, exchange, index, phase, playLine, position, seed],
   );
 
   const listen = useCallback(() => {

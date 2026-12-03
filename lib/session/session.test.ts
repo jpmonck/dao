@@ -180,10 +180,14 @@ describe("the default day contains speaking", () => {
     assert.ok(totalMinutes(composed) <= 25);
 
     const speaking = composed.stages.find((stage) => stage.kind === "tutor");
-    assert.match(
-      speaking?.href ?? "",
-      /^\/speaking\?band=1$/,
-      "speaking must open the loop that records evidence for speaking.survival",
+    // The href carries the unit the learner is on, not just the band: the loop
+    // orders the band's scenes by nearness to it, so a first-week learner opens
+    // on a scene they can nearly read instead of one from unit seventeen. The
+    // loop is still the thing that records evidence for speaking.survival.
+    assert.equal(
+      speaking?.href,
+      "/speaking?band=1&unit=hsk1-u004",
+      "speaking must open the loop that records evidence for speaking.survival, at the learner's unit",
     );
   });
 

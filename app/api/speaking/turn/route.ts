@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 import type { HskBand } from "@/content/schema";
 import { clientAddress, createRateLimiter, RATE_LIMITED_MESSAGE } from "@/lib/api/rate-limit";
 import { readJsonBody } from "@/lib/api/request-body";
+import { getUnits } from "@/lib/content/load";
 import { MAX_EXCHANGES } from "@/lib/speaking/plan";
 import { MAX_TRANSCRIPT, runTurn } from "@/lib/speaking/turn";
 
@@ -99,6 +100,25 @@ export async function POST(req: NextRequest) {
     return bad("typed must be a boolean when present");
   }
 
+  // The position orders the band's scenes, so it changes which sentence sits at
+  // `index`. Bounded by this band's real length rather than a constant: the
+  // syllabus is content, and a constant here is a second copy of it that would
+  // fail the day a band grew.
+  const position =
+    record.position === undefined
+      ? undefined
+      : integer(record.position, 1, getUnits(band as HskBand).length);
+  if (record.position !== undefined && position === null) {
+    return bad("position must be a unit index inside this band");
+  }
+
+  if (record.exchangeId !== undefined && typeof record.exchangeId !== "string") {
+    return bad("exchangeId must be a string when present");
+  }
+  if (typeof record.exchangeId === "string" && record.exchangeId.length > 64) {
+    return bad("exchangeId must be at most 64 characters");
+  }
+
   const result = await runTurn({
     band: band as HskBand,
     seed,
@@ -106,6 +126,8 @@ export async function POST(req: NextRequest) {
     attempt,
     transcript: record.transcript,
     typed: record.typed === true,
+    ...(position === null || position === undefined ? {} : { position }),
+    ...(typeof record.exchangeId === "string" ? { exchangeId: record.exchangeId } : {}),
   });
 
   if (!result.ok) {

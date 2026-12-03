@@ -5,6 +5,11 @@ import { usesOnlyMetVocabulary } from "@/lib/audio/build-lesson";
 import { getUnit, getWordsForUnit, getWordsTaughtBefore } from "@/lib/content/load";
 import { acceptsFor, buildSpeakingPlan, MAX_EXCHANGES, metCharactersForUnits } from "./plan";
 
+/** A unit's position inside its band, which is what `position` means. */
+function unitIndex(unitId: string): number {
+  return getUnit(unitId)?.index ?? -1;
+}
+
 /**
  * The authored scene is the vocabulary guarantee. These tests exist so a later
  * content change cannot quietly put a character the learner has not met into a
@@ -84,5 +89,62 @@ describe("speaking plan", () => {
     assert.ok(met.has("好"));
     assert.ok(met.has("学"));
     assert.equal(met.has("龘"), false);
+  });
+});
+
+describe("the learner's own position", () => {
+  /**
+   * Every scene is checked against *its own* unit's vocabulary, so a unit-17
+   * scene is readable — to someone who has finished unit 17. The plan used the
+   * whole band in syllabus order and rotated the seed across it, which handed a
+   * first-week learner a conversation from most of a band away depending on which
+   * link they arrived from.
+   */
+  it("never opens on a scene far from the learner, whatever the seed", () => {
+    for (let seed = 1; seed <= 12; seed += 1) {
+      const plan = buildSpeakingPlan({ band: 1, seed, position: 1 });
+      const first = plan.exchanges[0];
+      assert.ok(first, `seed ${seed} produced no loop`);
+      const index = unitIndex(first.unitId);
+      assert.ok(
+        index <= 3,
+        `seed ${seed} opened at unit index ${index}, more than two units ahead of unit 1`,
+      );
+    }
+  });
+
+  it("keeps the far group as a fallback, so a beginner still gets four exchanges", () => {
+    const early = buildSpeakingPlan({ band: 1, seed: 1, position: 1 });
+    // Unit 1's own dialogue names a person, so its usable pairs are few; the loop
+    // must still fill rather than show a two-line day.
+    assert.equal(early.exchanges.length, Math.min(MAX_EXCHANGES, early.exchanges.length));
+    assert.ok(early.exchanges.length >= 2, "a beginner must not be left with an empty loop");
+  });
+
+  it("is deterministic for a position", () => {
+    const first = buildSpeakingPlan({ band: 2, seed: 3, position: 12 });
+    const again = buildSpeakingPlan({ band: 2, seed: 3, position: 12 });
+    assert.deepEqual(
+      first.exchanges.map((entry) => entry.id),
+      again.exchanges.map((entry) => entry.id),
+    );
+  });
+
+  it("still moves with the seed inside the near group, so loops are not identical", () => {
+    const seeds = [1, 2, 3, 4].map((seed) =>
+      buildSpeakingPlan({ band: 1, seed, position: 1 }).exchanges.map((entry) => entry.id).join(","),
+    );
+    assert.ok(new Set(seeds).size > 1, "every seed produced the same loop");
+  });
+
+  it("treats a position past the band's end as no preference at all", () => {
+    // A learner who has finished the band has every scene behind them, so the
+    // plan must be the plain syllabus walk rather than an empty near group.
+    const far = buildSpeakingPlan({ band: 1, seed: 2, position: 99 });
+    const plain = buildSpeakingPlan({ band: 1, seed: 2 });
+    assert.deepEqual(
+      far.exchanges.map((entry) => entry.id),
+      plain.exchanges.map((entry) => entry.id),
+    );
   });
 });

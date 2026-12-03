@@ -245,7 +245,13 @@ export function composePlan(input: PlanInput): SessionPlan {
           ? "You already studied today, so this is consolidation: say the lines again rather than meet new ones. Every first answer is recorded, and that record — not a page visit — is what moves the speaking milestone."
           : "Production is the step most learners skip. The loop says a line, you answer it without the text, and every first answer is recorded; that record, not a page visit, is what moves the speaking milestone.",
       minutes,
-      href: `/speaking?band=${input.band}`,
+      // `unit` is where the learner actually is, and the loop uses it to order
+      // this band's scenes by nearness instead of handing a first-week learner a
+      // conversation from unit seventeen. It never narrows the pool, so a stale
+      // value costs a less-apt opening scene rather than an empty loop.
+      href: input.nextUnit
+        ? `/speaking?band=${input.band}&unit=${input.nextUnit.id}`
+        : `/speaking?band=${input.band}`,
       required: false,
     });
     remaining -= minutes;
