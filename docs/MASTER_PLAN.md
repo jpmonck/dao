@@ -1057,9 +1057,11 @@ characters the scene's units taught.
   is retracted and replaced with the authored one, which is why the client has a
   `retract` path rather than pretending the prefix was never shown. Measured
   against a live model while building this: **811 ms to first token, 859 ms in
-  full** — and that number is now kept on the learner's device (last 120 turns)
-  and printed on the page as `First response p95: … across N turns`. The JSON
-  shape still works for any client or proxy that does not take the stream.
+  full** locally, and **977 ms / 1,071 ms** on the production deployment with
+  the network in the way — and that number is now kept on the learner's device
+  (last 120 turns) and printed on the page as `First response p95: … across N
+  turns`. The JSON shape still works for any client or proxy that does not take
+  the stream.
 - **A repeated speaking miss changes tomorrow's plan.** The scorecard's
   recurring-character list now carries the unit that produced the miss, and the
   planner uses it to retarget the speaking block at that scene instead of the
@@ -1383,13 +1385,17 @@ record of what was next at that date.*
   grade first, then the model's line character by character, then a `final` frame
   with the turn and its timing; a line that fails the met-vocabulary check
   mid-flight is retracted rather than left on screen. Measured first token on a
-  live model: 811 ms (859 ms total), now kept per device and printed as a p95 on
-  the page instead of being asserted here. A repeated speaking miss retargets the
-  speaking block at the unit that produced it, so a five-loop pattern changes
-  tomorrow without adding a block or manufacturing evidence. And the persona
-  rubric is a replay: eleven fixed replies asserted against an exact violation
-  set, stricter than the transport on length, and explicit about not measuring
-  warmth or fit. 1,621 tests, 0 failures.
+  live model: 811 ms locally, 977 ms on the production deployment (1,071 ms
+  total), now kept per device and printed as a p95 on the page instead of being
+  asserted here. A repeated speaking miss retargets the speaking block at the
+  unit that produced it, so a five-loop pattern changes tomorrow without adding
+  a block or manufacturing evidence. And the persona rubric is a replay: eleven
+  fixed replies asserted against an exact violation set, stricter than the
+  transport on length, and explicit about not measuring warmth or fit. The
+  privilege model was also re-checked from outside, through the anon key the
+  browser uses: all 27 content tables answer `200` signed out, and
+  `practice_attempts`, `atlas_evidence` and `profiles` refuse with `42501`.
+  1,621 tests, 0 failures.
 - **2026-11-30 (later)** — The loop a day-one learner actually walks, fixed and
   measured rather than assumed. A read-only audit replayed the real planner and
   found four things worth recording. **The daily plan never left band 1:**
