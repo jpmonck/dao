@@ -1,13 +1,9 @@
 import Link from "next/link";
 import {
-  AudioLines,
   BookOpen,
-  CalendarCheck,
   Check,
   Compass,
-  Headphones,
   ListChecks,
-  Mic,
   Route,
   Users,
 } from "lucide-react";
@@ -15,6 +11,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { DayOnePreview } from "@/components/landing/day-one-preview";
+import { TryStrip } from "@/components/landing/try-strip";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { displaySerif } from "@/lib/fonts/display";
 
@@ -23,37 +20,6 @@ const STATS = [
   { value: "10,940", label: "corpus words with pinyin, tone and gloss" },
   { value: "593", label: "official grammar points, drilled from real examples" },
   { value: "1,151", label: "authored dialogue turns, all vocabulary-constrained" },
-];
-
-const TRY = [
-  {
-    href: "/drills/tone",
-    icon: AudioLines,
-    title: "Tone pairs",
-    body: "Hear one syllable, pick the tone. Then two syllables, where sandhi bites: 老师 against 老实.",
-    cta: "Train your ear",
-  },
-  {
-    href: "/drills/listening",
-    icon: Headphones,
-    title: "Listening",
-    body: "Lines from real dialogues, spoken once. Choose what they meant; slow it down if you need to.",
-    cta: "Listen now",
-  },
-  {
-    href: "/pronounce",
-    icon: Mic,
-    title: "Pitch studio",
-    body: "Speak into the microphone and see your pitch curve against the target contour, with a coach's note.",
-    cta: "Record a word",
-  },
-  {
-    href: "/today",
-    icon: CalendarCheck,
-    title: "Today's session",
-    body: "Placement and drill evidence become one session — retrieval, a lesson, practice — with an end card that says what to do tomorrow. No account.",
-    cta: "Start today's session",
-  },
 ];
 
 const STEPS = [
@@ -177,25 +143,7 @@ export default function LandingPage() {
         </section>
       </div>
 
-      <section className="container mx-auto px-4 pb-8" aria-labelledby="try-heading">
-        <h2 id="try-heading" className="sr-only">Try it right now</h2>
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {TRY.map((item) => (
-            <Card key={item.href} className="border-border">
-              <CardContent className="flex h-full flex-col pt-6">
-                <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-chip bg-brand/10">
-                  <item.icon className="h-5 w-5 text-brand" aria-hidden="true" />
-                </div>
-                <h3 className="mb-2 text-h3 text-text">{item.title}</h3>
-                <p className="mb-4 flex-1 text-sm text-text-muted">{item.body}</p>
-                <Link href={item.href} className="text-sm font-medium text-brand hover:underline">
-                  {item.cta} →
-                </Link>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-      </section>
+      <TryStrip />
 
       <section className="container mx-auto px-4 py-16">
         <h2 className="mb-10 text-center text-h2 text-text">
