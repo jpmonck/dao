@@ -27,3 +27,4 @@
 \i scripts/014_atlas_evidence.sql
 \i scripts/015_delete_own_account.sql
 \i scripts/016_practice_log.sql
+\i scripts/017_explicit_grants.sql

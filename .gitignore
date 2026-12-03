@@ -45,3 +45,6 @@ test-results
 
 # content packs are committed on purpose; the vendor dumps are large but are
 # the offline source of truth for `pnpm content:build`
+
+# Local editor state (plugin enablement, per-machine settings)
+.cursor/

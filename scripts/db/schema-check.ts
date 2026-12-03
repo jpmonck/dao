@@ -66,6 +66,7 @@ const MIGRATIONS = [
   "scripts/014_atlas_evidence.sql",
   "scripts/015_delete_own_account.sql",
   "scripts/016_practice_log.sql",
+  "scripts/017_explicit_grants.sql",
 ];
 
 /** Tables the product queries. A missing one is a 500 at run time, not a build error. */
@@ -273,6 +274,137 @@ expect(
        AND NOT EXISTS (SELECT 1 FROM pg_policy p WHERE p.polrelid = c.oid);`,
   "",
 );
+
+// ---------------------------------------------------------------------------
+// 1b. Table privileges are stated, not inherited
+// ---------------------------------------------------------------------------
+
+/**
+ * Every table in `public`, split by who may touch it at all.
+ *
+ * RLS decides which *rows* a caller sees. These grants decide whether the caller
+ * may address the table in the first place, and they are the layer that a
+ * migration set has to state for itself: Supabase's `anon`/`authenticated`
+ * privileges arrive through default privileges on the dashboard's role, and a
+ * database built by `scripts/db/migrate.ts` gets none of them. Policies that are
+ * correct on a table nobody may read produce `permission denied`, not a row.
+ *
+ * Kept in step with `017_explicit_grants.sql`, which also refuses to run if a
+ * table is in neither list. The two lists are duplicated on purpose: this copy is
+ * the assertion, and the migration's copy is the action.
+ */
+const CONTENT_PRIVILEGE_TABLES = [
+  "characters",
+  "character_components",
+  "character_decomposition",
+  "character_definitions",
+  "character_etymology",
+  "character_examples",
+  "character_learning_aids",
+  "character_variants",
+  "chinese_lexicon",
+  "grammar_patterns",
+  "pronunciation_patterns",
+  "word_relationships",
+  "learning_radicals",
+  "curriculum_milestones",
+  "curriculum_modules",
+  "daily_challenges",
+  "learning_objectives",
+  "lessons",
+  "hsk_characters",
+  "hsk_content_versions",
+  "hsk_grammar_points",
+  "hsk_tasks",
+  "hsk_topics",
+  "hsk_unit_grammar",
+  "hsk_unit_words",
+  "hsk_units",
+  "hsk_words",
+];
+
+const LEARNER_PRIVILEGE_TABLES = [
+  "profiles",
+  "user_progress",
+  "user_learning_path",
+  "objective_completions",
+  "vocabulary_progress",
+  "user_radical_progress",
+  "user_game_progress",
+  "user_achievements",
+  "user_daily_challenges",
+  "practice_sessions",
+  "conversation_sessions",
+  "hsk_item_progress",
+  "hsk_lesson_sessions",
+  "atlas_evidence",
+  "practice_attempts",
+];
+
+const classifiedTables = new Set([...CONTENT_PRIVILEGE_TABLES, ...LEARNER_PRIVILEGE_TABLES]);
+
+expect(
+  "every table in public is classified as content or learner state",
+  `SELECT coalesce(string_agg(tablename, ', ' ORDER BY tablename), '') FROM pg_tables
+     WHERE schemaname = 'public'
+       AND tablename NOT IN (${[...classifiedTables].map((t) => `'${t}'`).join(", ")});`,
+  "",
+);
+
+/**
+ * Compare the database's grant matrix with the model above.
+ *
+ * Deferred to the end of the run, because the ambient `GRANT ALL` this harness
+ * applies to model Supabase's dashboard would otherwise drown out the answer.
+ * Section 7 strips every grant and replays `017_explicit_grants.sql` alone, which
+ * is the condition a database built by `scripts/db/migrate.ts` is actually in.
+ */
+function checkPrivilegeMatrix(): void {
+  const actual = sqlString(`
+    SELECT string_agg(
+             t.tablename || '=' || a.privs || '/' || u.privs,
+             E'\\n' ORDER BY t.tablename
+           )
+    FROM pg_tables t
+    CROSS JOIN LATERAL (
+      SELECT coalesce((SELECT string_agg(g.privilege_type, ',' ORDER BY g.privilege_type)
+                       FROM information_schema.role_table_grants g
+                       WHERE g.table_schema = 'public' AND g.table_name = t.tablename
+                         AND g.grantee = 'anon'), '-') AS privs
+    ) a
+    CROSS JOIN LATERAL (
+      SELECT coalesce((SELECT string_agg(g.privilege_type, ',' ORDER BY g.privilege_type)
+                       FROM information_schema.role_table_grants g
+                       WHERE g.table_schema = 'public' AND g.table_name = t.tablename
+                         AND g.grantee = 'authenticated'), '-') AS privs
+    ) u
+    WHERE t.schemaname = 'public';`);
+
+  // Nobody signed out accesses a learner table; nothing in the app's reach gets
+  // `TRUNCATE` or `REFERENCES`. Content is SELECT-only for both roles: the seed
+  // scripts connect with the service key, so no session needs INSERT.
+  const expected = [...classifiedTables]
+    .sort()
+    .map((table) =>
+      LEARNER_PRIVILEGE_TABLES.includes(table)
+        ? `${table}=-/DELETE,INSERT,SELECT,UPDATE`
+        : `${table}=SELECT/SELECT`,
+    )
+    .join("\n");
+
+  check("grant matrix matches the stated privilege model", () => {
+    if (actual !== expected) {
+      const got = new Map(actual.split("\n").map((line) => [line.split("=")[0], line]));
+      const want = new Map(expected.split("\n").map((line) => [line.split("=")[0], line]));
+      const diff = [...want.keys()].filter((table) => got.get(table) !== want.get(table));
+      throw new Error(
+        diff.length === 0
+          ? `table set differs: got ${got.size} tables, expected ${want.size}`
+          : diff.map((table) => `${table}: got "${got.get(table) ?? "(absent)"}"`).join("; "),
+      );
+    }
+  });
+}
 
 // ---------------------------------------------------------------------------
 // 2. Content is readable signed out, and writable only by the service role
@@ -835,6 +967,47 @@ expect(
   "account deletion leaves other learners alone",
   `SELECT count(*) FROM auth.users WHERE id = '${B}';`,
   "1",
+);
+
+// ---------------------------------------------------------------------------
+// 7. The deploy path: grants come from the migration set, not the dashboard
+// ---------------------------------------------------------------------------
+
+/**
+ * Strip every grant the harness gave `anon`/`authenticated` and replay only
+ * `017_explicit_grants.sql`.
+ *
+ * This is the state `scripts/db/migrate.ts` leaves a database in. `postgres` has
+ * no default privileges here, so a table created by a migration is addressable by
+ * neither role — policies and all. Production never noticed because its tables
+ * were created in the dashboard, whose role does have them; a rebuild from these
+ * files would have failed every learner read with `permission denied`, and the
+ * local harness agreed with production because it granted `ALL` itself.
+ */
+psql([
+  SCRATCH_URL,
+  "-v",
+  "ON_ERROR_STOP=1",
+  "-q",
+  "-c",
+  "REVOKE ALL ON ALL TABLES IN SCHEMA public FROM anon, authenticated;",
+]);
+
+psql([SCRATCH_URL, "-v", "ON_ERROR_STOP=1", "-q", "-f", join(ROOT, "scripts/017_explicit_grants.sql")]);
+
+checkPrivilegeMatrix();
+
+expect(
+  "a signed-out reader still reaches content after the grants are restated",
+  `SELECT count(*) FROM public.hsk_units;`,
+  "0",
+  { role: "anon" },
+);
+
+expectRefused(
+  "a signed-out caller still cannot read learner state after the grants are restated",
+  `SELECT count(*) FROM public.atlas_evidence;`,
+  { role: "anon" },
 );
 
 // ---------------------------------------------------------------------------
