@@ -246,6 +246,10 @@ After adding your keys, verify they work:
 
 ## Accounts (Supabase) — and the mailer
 
+**Setting up a custom domain, Resend as the mailer, or debugging a reset link that
+does not arrive? See [ACCOUNTS_AND_EMAIL.md](./ACCOUNTS_AND_EMAIL.md) — it covers
+the full sequence and the two settings that fail silently.**
+
 Accounts are optional and they never unlock material. Two public variables are
 all the app itself needs:
 

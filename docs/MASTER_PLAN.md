@@ -1296,6 +1296,24 @@ The UI states the count and the error instead of claiming calibration it does no
 have. Closing this is a matter of learners sitting papers, not of writing more
 code.
 
+**The gate as written was unreachable by one device, and that is worth stating
+plainly.** Progress is local, so 100 mocks had to arrive on a single browser —
+roughly thirty hours of exam sitting by one learner. Pooling is therefore the only
+real route, and the only acceptable way to pool is a file the learner chooses to
+hand over: `lib/exam/pack.ts` writes, for each finished mock, the band, the date,
+the probability shown *beforehand* and whether it was passed — no account, no
+address, no answers, no attempt ids — and the exam page offers it as a download.
+`pnpm exam:calibrate <packs…>` pools those files and reports the reliability table
+and Brier score per band against the 100 target.
+
+Pooling is valid rather than merely convenient, because each probability is
+already out-of-sample: `onlinePredictions` derives every entry from that learner's
+earlier attempts only. What it will not do is blend builds — a changed paper,
+threshold or prior makes the probabilities incomparable — so a pack from another
+build is held back and reported, and picking a "majority" build is refused because
+that would make the result depend on argument order. The script exits non-zero
+while the gate is unmet, so the honest state is the default state.
+
 **Scaling is stated, not hidden.** HSK 1 is 18 items in 15 minutes against a real
 20/20/0; HSK 6 is 32 items in 29 minutes against 30/40/10. The UI says the
 proportions are the real exam's and the length is not, and that these are not

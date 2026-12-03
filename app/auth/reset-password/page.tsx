@@ -39,7 +39,7 @@ import { MAILER_UNAVAILABLE, describeAuthFailure, withDeadline } from "../auth-e
  */
 
 const SENT =
-  "If that address has a Dao account, a reset link is on its way. It can take several minutes, and it may land in spam. Open it in this same browser — the link is tied to the browser that asked for it.";
+  "If that address has a Dao account, a reset link is on its way. It can take several minutes, and it may land in spam. The link expires, so use it soon.";
 
 export default function ResetRequestPage() {
   const [supabase] = useState(() => createOptionalClient());

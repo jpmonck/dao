@@ -140,9 +140,9 @@ export default function ResetConfirmPage() {
               <div className="flex flex-col gap-4">
                 <p className="text-sm leading-relaxed text-text-muted">
                   There is no open reset session in this browser, so there is nothing to
-                  change yet. A reset link expires, can be used only once, and is tied to
-                  the browser that asked for it — opening it on another device is the usual
-                  reason this page appears.
+                  change yet. A reset link expires and can be used only once. If you asked
+                  for it on a different device, it may also be bound to that browser — which
+                  is why requesting a fresh link here is the reliable next step.
                 </p>
                 <Button asChild className="w-full">
                   <Link href="/auth/reset-password">Request a new link</Link>

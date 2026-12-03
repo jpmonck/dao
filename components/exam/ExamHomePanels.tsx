@@ -4,6 +4,7 @@ import { useState } from 'react';
 
 import { FeedbackFlag } from '@/components/feedback/FeedbackFlag';
 import { HistoryPanel, ReadinessPanel } from '@/components/exam/ExamPanels';
+import { CalibrationExport } from '@/components/exam/CalibrationExport';
 
 const BANDS = [1, 2, 3, 4, 5, 6] as const;
 
@@ -48,6 +49,7 @@ export function ExamHomePanels() {
         expected={null}
         label="Flag this panel"
       />
+      <CalibrationExport />
     </section>
   );
 }
