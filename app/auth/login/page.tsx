@@ -96,7 +96,22 @@ export default function LoginPage() {
                   />
                 </div>
                 <div className="grid gap-2">
-                  <Label htmlFor="password">Password</Label>
+                  <div className="flex items-center justify-between">
+                    <Label htmlFor="password">Password</Label>
+                    {/*
+                      A forgotten password used to mean a permanently lost
+                      account: there was no reset flow anywhere in the app. The
+                      link sits with the field it belongs to rather than at the
+                      foot of the card, where a learner hunting for it would not
+                      look.
+                    */}
+                    <Link
+                      href="/auth/reset-password"
+                      className="text-xs text-brand underline underline-offset-4"
+                    >
+                      Forgot password?
+                    </Link>
+                  </div>
                   <Input
                     id="password"
                     type="password"

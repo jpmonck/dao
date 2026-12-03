@@ -278,6 +278,18 @@ const ALLOWED_RAW_MESSAGE_SETTERS: Array<{
       "describeAuthFailure has already classified the failure; its message is learner-facing copy, never the transport's words",
   },
   {
+    file: "app/auth/reset-password/page.tsx",
+    argument: "classified.message",
+    reason:
+      "describeAuthFailure has already classified the failure; its message is learner-facing copy, never the transport's words. The variable is named `classified` because `failure` is the caught error in this handler",
+  },
+  {
+    file: "app/auth/reset-password/confirm/page.tsx",
+    argument: "classified.message",
+    reason:
+      "describeAuthFailure has already classified the failure; its message is learner-facing copy, never the transport's words. The variable is named `classified` because `failure` is the caught error in this handler",
+  },
+  {
     file: "app/auth/sign-up/page.tsx",
     argument: "failure.message",
     reason:

@@ -16,13 +16,15 @@ import { isUnreachableError } from "@/lib/net/transport";
 
 export { isUnreachableError };
 
-export type AuthSurface = "sign-up" | "login";
+export type AuthSurface = "sign-up" | "login" | "reset";
 
 export const ACCOUNTS_UNAVAILABLE: Record<AuthSurface, string> = {
   "sign-up":
     "Accounts are temporarily unavailable. Your progress is saved in this browser — you can keep studying and sign up later to carry it to other devices.",
   login:
     "Accounts are temporarily unavailable. Your progress is saved in this browser — you can keep studying and log in later to carry it to other devices.",
+  reset:
+    "Accounts are temporarily unavailable, so a reset link cannot be sent right now. Your progress is still in this browser, and your existing password still works once the account service answers again.",
 };
 
 export function accountsUnavailableMessage(surface: AuthSurface): string {
@@ -134,6 +136,13 @@ const AUTH_MESSAGE_OVERRIDES: Array<[RegExp, string]> = [
   [
     /email rate limit exceeded|over_email_send_rate_limit|for security purposes.*only request this after|rate limit/i,
     "Too many confirmation emails have been sent from this site recently. Its mailer allows only a handful an hour, so please wait before trying again — the earlier email may still arrive, including in spam.",
+  ],
+  // `validation_failed` for a malformed address, which the reset form can reach
+  // because it submits what was typed rather than trusting the browser's
+  // `type="email"` check alone.
+  [
+    /unable to validate email|invalid email|email address.*invalid format/i,
+    "That does not look like an email address. Check it and try again.",
   ],
 ];
 

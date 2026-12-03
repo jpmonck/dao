@@ -21,14 +21,21 @@ import { useEffect, useState } from "react";
  * effect after a submit is actually in flight.
  */
 
-export type AuthMode = "login" | "sign-up";
+export type AuthMode = "login" | "sign-up" | "reset";
 
 /** How long a submit may take before the page admits it is waiting. */
 export const SLOW_HINT_MS = 4000;
 
 /** The button label while the request is in flight. */
 export function pendingLabel(mode: AuthMode): string {
-  return mode === "login" ? "Signing you in…" : "Creating your account…";
+  switch (mode) {
+    case "login":
+      return "Signing you in…";
+    case "sign-up":
+      return "Creating your account…";
+    case "reset":
+      return "Saving your new password…";
+  }
 }
 
 /** The line that appears only once the wait is clearly longer than normal. */
