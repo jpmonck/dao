@@ -71,13 +71,28 @@ Audited 2026-11-28, from the repo rather than from memory; figures re-measured
 > Nothing counts until it runs where the code runs.
 
 `pnpm verify:ci` (typecheck → rebuild spine → vocab order → spine drift →
-validate → dialogues → **audio coverage** → tone calibration → 1,167 tests →
+validate → dialogues → **audio coverage** → tone calibration → the full suite →
 build) is the gate. `.github/workflows/ci.yml` calls that exact script, and
 `.githooks/pre-push` calls it too, so local and CI cannot drift. It first ran
 green on 2026-11-28, after the repo was made public.
 
-What it still does not cover: server routes and end-to-end flows. A route can
-typecheck and build while behaving wrongly; only `lib/` logic is tested.
+Two more gates run as separate CI jobs, both added since this section was first
+written:
+
+- **`pnpm test:db`** applies the real migration set to a real `postgres:16` and
+  asserts what the routes assume — every named table and column exists, RLS is on
+  with a policy per table, content reads signed out, one learner cannot see
+  another's rows, and every public table's grants match the stated model. It is a
+  separate job so the unit gate stays runnable without a database.
+- **`pnpm audio:report`** fails if the lesson-generation bill moves past its
+  threshold.
+
+What it still does not cover: a browser, and therefore end-to-end flows. Route
+handlers are called directly as functions in `lib/api/routes.test.ts`, which pins
+their promises (bounded `limit`, a 400 rather than a silent default,
+deterministic payloads, cache headers) but cannot catch a client that never calls
+them, a redirect loop, or a hydration mismatch in a real session. Those are found
+by loading the page, which is what the screenshots in this document are for.
 
 ---
 
@@ -1158,9 +1173,17 @@ Building it found three bugs that no build step could see:
    stopped people rewriting the material. It stopped nobody: every learner has a
    session. It is now service-role-only, which is the only writer that exists.
 
-**Still open:** no DB-backed handler has run end to end, because that needs a
-PostgREST-compatible server (the Supabase CLI stack needs Docker, which CI could
-have, but the local machine here does not).
+**Still open:** no handler has been called over HTTP through PostgREST, because
+that needs a PostgREST-compatible server (the Supabase CLI stack needs Docker,
+which CI could have, but the local machine here does not).
+
+**What was exercised, though, and where:** the SQL below the handlers was
+rehearsed on a throwaway hosted branch before it reached production — the whole
+migration set applied to real Postgres 17, then the merge rules and RLS checked
+under `SET ROLE` with real JWT claims. That is what found the missing table
+grants (`42501` on every signed-in write) before a learner could. Production now
+carries `001`–`017` and reports zero security lints. The gap that remains is the
+transport layer, not the schema or the policies.
 
 **Shipped 2026-12-03, past the gate.** The merge rule is written, not just
 written down. `/api/sync` carries three things in both directions, and each has
@@ -1441,8 +1464,12 @@ record of what was next at that date.*
 **Platform**
 
 - Account-free surfaces for plan, progress, vocabulary, review, drills.
-- Supabase auth and DB routes typechecked but unexercised.
-- Hermetic builds (no `next/font/google` network dependency); 1,167 unit tests.
+- Supabase auth, sync and the learner tables live on production; the migration
+  set, the RLS policies and the three merge rules were exercised on a throwaway
+  hosted branch before they were applied. Not yet exercised: a handler called
+  over HTTP through PostgREST.
+- Hermetic builds (no `next/font/google` network dependency); 1,621 unit tests
+  across 122 test files, plus a schema job against real Postgres.
 
 **Deliberately open**
 
