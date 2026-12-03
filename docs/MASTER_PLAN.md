@@ -1005,6 +1005,39 @@ first-token p95 measured and reported.
 
 **Size:** L (2–3 weeks). **Depends on:** S1, S4.
 
+**Started 2026-12-01, and the exit gate is half met.** What exists is the script
+with a branch, not the three-agent state machine: the Director and Examiner are
+`lib/speaking/plan.ts` and `evaluate.ts`, and the Actor is either the authored
+next line or, on a measured first try, a model reply validated against the
+characters the scene's units taught.
+
+- **Corrections are bounded and grounded.** `MAX_CORRECTIONS` is two per turn,
+  and each one is numbered against the alignment cells the recogniser actually
+  observed, never against the target line — a learner told to repair a character
+  the recogniser never heard learns nothing. An empty transcript gets no
+  correction list at all, because the answer there is a microphone result, not
+  two characters of the line.
+- **Sessions accumulate.** Every loop appends to a local session log, and a
+  character that failed in two or more loops surfaces as a recurring flaw whose
+  badge opens `/characters/[char]`: structure, components, stroke order. That is
+  the multi-session half of the plan, and it is why the log is a log rather than
+  a score.
+- **Bounded vocabulary is stated, not implied.** A scene is only usable if every
+  line is in-band for its own unit, and the plan now orders the band's scenes by
+  nearness to the learner's position — near group first, the rest as a fallback,
+  because unit 1 has sixteen words and a dialogue that names a person.
+- **A stale plan cannot be graded.** The turn request carries the position and
+  the exchange id, and the server recomputes the id from its own rebuild: a page
+  and a server that disagree about what sits at `index` answer `409` and reload
+  rather than marking the learner against another unit's sentence.
+
+**Still open:** SSE streaming and a measured first-token p95 (the request is one
+round trip today, so there is nothing to measure yet); a five-turn scene that
+demonstrably changes tomorrow's plan — the recurring-flaw badge is the closest
+thing, and it does not write atlas evidence, because "failed twice" is not a
+measured pass or a measured failure; and persona consistency has no replay
+rubric.
+
 ---
 
 ### S6 — Close the input loop
@@ -1098,9 +1131,33 @@ Building it found three bugs that no build step could see:
 
 **Still open:** no DB-backed handler has run end to end, because that needs a
 PostgREST-compatible server (the Supabase CLI stack needs Docker, which CI could
-have, but the local machine here does not). Evidence and cards are still not
-migrated on sign-in — the merge rule is written down, not written. That is the
-next slice.
+have, but the local machine here does not).
+
+**Shipped 2026-12-03, past the gate.** The merge rule is written, not just
+written down. `/api/sync` carries three things in both directions, and each has
+the conflict rule its shape deserves:
+
+| Carried | Shape | Rule | Why |
+|---|---|---|---|
+| Milestones (`atlas_evidence`) | one row per milestone | max evidence, never last-write-wins, enforced by a trigger | a resolved position, not a history |
+| Review deck (`hsk_item_progress`) | one row per word | the more recent review wins, `last_review` is the clock | a card is its latest answer |
+| Practice log (`practice_attempts`) | append-only rows | set union, `ON CONFLICT DO NOTHING` | an answer is a fact that happened |
+
+Two things fell out of building the second and third rows. The practice log had
+never left the browser, so signing in on a second device restored milestones and
+a deck but emptied the log — and the log is what aims tomorrow's tones and what
+most milestones actually read, so the learner was shown a plan for a beginner
+they had stopped being. And the sync ran once per document, because the route
+group that owns it does not remount on client navigation: an hour of client-side
+study was never pushed at all. It now also flushes on `visibilitychange` and
+`pagehide`, from a payload bounded for `keepalive`'s 64 KiB ceiling — evidence,
+the newest hundred attempts, and only the cards touched since the last confirmed
+push — and skipped when the payload is byte-identical to the one already written.
+
+The schema harness now also holds the deletion promise: `/settings` offers to
+delete the account, `delete_own_account()` does `DELETE FROM auth.users`, so two
+checks fail the build if any table references `auth.users` without
+`ON DELETE CASCADE`, or keeps a `user_id` with nothing to delete it by.
 
 ---
 
