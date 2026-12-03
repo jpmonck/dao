@@ -1381,6 +1381,22 @@ record of what was next at that date.*
   swept to completion: **0** of 41 remaining `toLocale*` calls lack a locale, and
   a test now fails the build on the next one. The convention is written into
   `AGENTS.md` so it does not have to be rediscovered.
+- **2026-12-03 (later)** — Password reset exists. Production has
+  `mailer_autoconfirm` on, so sign-up needs no email and works without SMTP —
+  which left reset as the only flow standing on delivery, and reset was not
+  built: no page, no link, no call to `resetPasswordForEmail` anywhere. A
+  forgotten password meant a permanently lost account, for an account whose only
+  job is carrying progress between devices. `/auth/reset-password` and
+  `/auth/reset-password/confirm` now use the `type=recovery` path the callback
+  already supported, with the collection sentence identical for a registered and
+  an unregistered address (the live endpoint answers `200 {}` for an unknown
+  one, so there is nothing to leak), delivery promised conditionally, and the
+  no-session state explained — a recovery link is PKCE-bound to the browser that
+  asked for it, so opening it elsewhere is the usual cause. The probe also found
+  a real leak: a malformed address surfaced the provider's
+  `Unable to validate email address: invalid format` verbatim; it has an
+  override now. The auth-copy rules finally have tests. 1,631 tests, 0 failures.
+  **Not verified, not claimed:** that the mail arrives.
 - **2026-12-03** — S5's exit gate closed. `/api/speaking/turn` streams: the local
   grade first, then the model's line character by character, then a `final` frame
   with the turn and its timing; a line that fails the met-vocabulary check
