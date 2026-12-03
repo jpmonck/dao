@@ -8,13 +8,16 @@ import { readLocalReviewCards, writeLocalReviewCards } from "@/lib/review/local"
 import { createOptionalClient } from "@/lib/supabase/client";
 import {
   attemptFromRow,
+  buildFlushPayload,
   buildSyncPayload,
   evidenceToPull,
   mergeAttempts,
   mergeCards,
+  syncSignature,
   type AttemptPush,
   type CardPull,
   type EvidencePush,
+  type SyncPayload,
 } from "@/lib/sync/merge";
 import { parseAttemptPush, parseCardPull } from "@/lib/sync/validate";
 
@@ -34,6 +37,20 @@ function writePracticeLog(log: readonly unknown[]): void {
   } catch {
     // Blocked storage or a full quota: the browser still holds the rest.
   }
+}
+
+/** The payload as it stands right now, read fresh from the browser stores. */
+function currentPayload(): SyncPayload {
+  return buildSyncPayload(readEvidence(), readLocalReviewCards(), readPracticeLog());
+}
+
+/**
+ * The payload a tab-close may carry: everything that cannot be rebuilt, and only
+ * the cards touched since the last push. See `buildFlushPayload` for why the full
+ * deck cannot go in a `keepalive` request.
+ */
+function flushPayload(since: Date | null): SyncPayload {
+  return buildFlushPayload(readEvidence(), readLocalReviewCards(), readPracticeLog(), since);
 }
 
 /**
@@ -58,8 +75,22 @@ function writePracticeLog(log: readonly unknown[]): void {
  * before the session cookie is readable by this component. A learner who signs in
  * and stays put must still be carried.
  *
+ * ## Why there is a second push
+ *
+ * This component mounts once per document, because the route group that owns it
+ * does not remount on client navigation. A single sync on mount therefore means a
+ * learner who signs in and then studies for an hour — lesson, drills, review, all
+ * client-side — never pushes any of it; the work stays on the device until the
+ * tab is reloaded, which may be never. The room where that hurts most is exactly
+ * the one this feature exists for: closing a laptop and opening a phone.
+ *
+ * So the same push also runs when the document is about to be hidden or unloaded,
+ * which is the only reliable moment a browser offers before a tab goes away. It is
+ * skipped when the payload is byte-identical to the one already confirmed written,
+ * so switching tabs costs nothing when nothing was learned.
+ *
  * Everything is best-effort. A failed sync is not a failed lesson: the browser
- * still holds the work, the next auth event or page load retries, and no surface
+ * still holds the work, the next event or page load retries, and no surface
  * claims otherwise.
  */
 
@@ -70,6 +101,10 @@ export function DeviceSync() {
   // and a different account signing in on the same tab must.
   const syncedFor = useRef<string | null>(null);
   const running = useRef(false);
+  /** The flush-shaped payload last confirmed written, so an idle tab-flip is free. */
+  const confirmed = useRef<string | null>(null);
+  /** When the last confirmed push happened: the window a flush sends cards for. */
+  const confirmedAt = useRef<Date | null>(null);
 
   useEffect(() => {
     const supabase = createOptionalClient();
@@ -77,22 +112,28 @@ export function DeviceSync() {
 
     let cancelled = false;
 
+    async function post(payload: SyncPayload, keepalive: boolean): Promise<boolean> {
+      const response = await fetch(ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+        cache: "no-store",
+        ...(keepalive ? { keepalive: true } : {}),
+      });
+      // 401 means the session ended between the check and the request, which is
+      // a normal state rather than a failure to report.
+      return response.ok;
+    }
+
+    /** Push, then fold in everything the server knows that this browser does not. */
     async function syncFor(userId: string) {
       if (cancelled || running.current || syncedFor.current === userId) return;
       running.current = true;
       try {
-        const payload = buildSyncPayload(readEvidence(), readLocalReviewCards(), readPracticeLog());
-
-        const pushed = await fetch(ENDPOINT, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
-          cache: "no-store",
-        });
-
-        // 401 means the session ended between the check and the request, which
-        // is a normal state rather than a failure to report.
-        if (!pushed.ok) return;
+        const sent = new Date();
+        if (!(await post(currentPayload(), false))) return;
+        confirmed.current = syncSignature(flushPayload(sent));
+        confirmedAt.current = sent;
 
         const pulled = await fetch(ENDPOINT, { method: "GET", cache: "no-store" });
         if (!pulled.ok) return;
@@ -156,6 +197,30 @@ export function DeviceSync() {
       }
     }
 
+    /**
+     * The flush. Never pulls: the document may be gone before a response arrives,
+     * and nothing the server holds is needed to keep working.
+     */
+    function flush() {
+      if (!syncedFor.current) return;
+      const payload = flushPayload(confirmedAt.current);
+      const signature = syncSignature(payload);
+      if (signature === confirmed.current) return;
+      void post(payload, true)
+        .then((ok) => {
+          if (!ok) return;
+          confirmed.current = signature;
+          confirmedAt.current = new Date();
+        })
+        .catch(() => {
+          // A closing tab cannot report anything; the next load retries.
+        });
+    }
+
+    function onVisibility() {
+      if (document.visibilityState === "hidden") flush();
+    }
+
     void (async () => {
       try {
         const { data } = await supabase.auth.getUser();
@@ -168,12 +233,25 @@ export function DeviceSync() {
     const { data } = supabase.auth.onAuthStateChange((_event, session) => {
       const userId = session?.user?.id;
       if (userId) void syncFor(userId);
-      else syncedFor.current = null;
+      else {
+        syncedFor.current = null;
+        // A different account must not inherit the previous one's signature.
+        confirmed.current = null;
+        confirmedAt.current = null;
+      }
     });
+
+    document.addEventListener("visibilitychange", onVisibility);
+    // `pagehide` is the pair to `visibilitychange` for the cases where a tab is
+    // closed or navigated away from without a visibility change: Safari and a
+    // hard close both fire it, and neither fires `unload` reliably.
+    window.addEventListener("pagehide", flush);
 
     return () => {
       cancelled = true;
       data.subscription.unsubscribe();
+      document.removeEventListener("visibilitychange", onVisibility);
+      window.removeEventListener("pagehide", flush);
     };
   }, []);
 

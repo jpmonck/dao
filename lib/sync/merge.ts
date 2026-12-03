@@ -457,3 +457,59 @@ export function mergeAttempts(
 }
 
 export const MAX_ATTEMPTS_PER_PUSH = 200;
+
+/**
+ * What a push on page-hide may carry.
+ *
+ * `keepalive` — and `navigator.sendBeacon`, which has the same ceiling — caps the
+ * request body at 64 KiB, while a full deck of 400 cards is already about 90 KiB
+ * on its own. A flush that reused the full payload would therefore fail *silently*
+ * at exactly the moment it matters, so it sends the three things that cannot be
+ * reconstructed instead:
+ *
+ *  - evidence: bounded at 64 rows by the atlas, a few kilobytes;
+ *  - attempts: the newest 100, because the practice log is the raw history;
+ *  - cards reviewed since the last confirmed push, capped, because those answers
+ *    happened in the window this flush exists to protect.
+ *
+ * A card reviewed before that window is already on the server from an earlier
+ * sync, and a card whose interval is one step stale is repaired on the next load
+ * — the browser keeps the truth and `mergeCards` refuses to rewind it.
+ */
+export const MAX_FLUSH_ATTEMPTS = 100;
+export const MAX_FLUSH_CARDS = 60;
+
+export function buildFlushPayload(
+  evidence: ReadonlyArray<EvidenceRecord>,
+  cards: ReadonlyArray<LocalReviewCard>,
+  log: ReadonlyArray<PracticeAttempt>,
+  since: Date | null,
+): SyncPayload {
+  const recent = since
+    ? cards.filter((card) => {
+        const at = card.card.lastReview?.getTime();
+        return typeof at === "number" && at > since.getTime();
+      })
+    : cards;
+  return {
+    evidence: evidenceToPush(evidence).slice(0, MAX_EVIDENCE_PER_SYNC),
+    cards: cardsToPush(recent).slice(0, MAX_FLUSH_CARDS),
+    attempts: attemptsToPush(log).slice(0, MAX_FLUSH_ATTEMPTS),
+  };
+}
+
+/**
+ * A byte-identical signature of what a push would send.
+ *
+ * The flush runs on every tab-hide and page-hide, and most of those happen when
+ * nothing has been learned since the last push. Comparing this before the request
+ * is what makes "sync when you leave" free for a learner who changed nothing, so
+ * a reader who flicks between two tabs does not fill the rate limiter.
+ *
+ * The arrays are already ordered by their builders — evidence by milestone, cards
+ * by word id, attempts newest first — so this is stable for equal content and
+ * different for any added row. Its length is bounded by the per-sync caps.
+ */
+export function syncSignature(payload: SyncPayload): string {
+  return JSON.stringify(payload);
+}

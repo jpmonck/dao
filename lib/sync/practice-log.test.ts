@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import type { PracticeAttempt } from "@/lib/drills/local-log";
+import { createEmptyCard } from "@/lib/spaced-repetition/fsrs";
+import type { LocalReviewCard } from "@/lib/review/local";
 import { weakTones } from "@/lib/drills/local-log";
 import {
   attemptFingerprint,
@@ -10,7 +12,9 @@ import {
   attemptsToPush,
   buildSyncPayload,
   MAX_ATTEMPTS_PER_PUSH,
+  buildFlushPayload,
   mergeAttempts,
+  syncSignature,
 } from "@/lib/sync/merge";
 import { parseAttemptPush } from "@/lib/sync/validate";
 
@@ -28,6 +32,27 @@ import { parseAttemptPush } from "@/lib/sync/validate";
  *  - a row the browser would drop on read being accepted on write, so the log
  *    looks synced until the page reloads.
  */
+
+/** A reviewed card, the way a real deck holds one. */
+function reviewCard(lastReview: Date): LocalReviewCard {
+  return {
+    wordId: "hao",
+    hanzi: "好",
+    pinyin: "hǎo",
+    gloss: "good",
+    band: 1,
+    unitId: "hsk1-u007",
+    card: {
+      ...createEmptyCard(new Date("2026-11-01T00:00:00Z")),
+      reps: 3,
+      stability: 4,
+      difficulty: 5,
+      state: "review",
+      lastReview,
+      due: new Date("2026-12-10T00:00:00Z"),
+    },
+  };
+}
 
 function attempt(overrides: Partial<PracticeAttempt> = {}): PracticeAttempt {
   return {
@@ -222,5 +247,90 @@ describe("a week offline", () => {
 
     // The readers agree afterwards: this is the point of carrying the log.
     assert.deepEqual(weakTones(afterPull.log), weakTones(server));
+  });
+});
+
+describe("syncSignature", () => {
+  /**
+   * The flush runs on every tab-hide. Most of those happen when nothing has been
+   * learned since the last push, so the signature exists to make "sync when you
+   * leave" cost one string comparison rather than one request — and to be certain
+   * it does not skip a push that would have carried real work.
+   */
+  it("is equal for the same content built twice", () => {
+    const first = buildSyncPayload([], [], [attempt()]);
+    const second = buildSyncPayload([], [], [attempt()]);
+    assert.equal(syncSignature(first), syncSignature(second));
+  });
+
+  it("changes when a practice row is added", () => {
+    const before = buildSyncPayload([], [], [attempt()]);
+    const after = buildSyncPayload([], [], [attempt({ at: "2026-11-03T00:00:00.000Z" })]);
+    assert.notEqual(syncSignature(before), syncSignature(after));
+  });
+
+  it("changes when only a card changes", () => {
+    const empty = buildSyncPayload([], [], []);
+    const graded = buildSyncPayload([], [reviewCard(new Date("2026-11-02T00:00:00Z"))], []);
+    assert.equal(syncSignature(empty), syncSignature(buildSyncPayload([], [], [])));
+    assert.notEqual(syncSignature(empty), syncSignature(graded));
+  });
+
+  it("is not sensitive to object identity, so a re-read store still compares equal", () => {
+    const first = buildSyncPayload([], [], [attempt({ kind: "grammar", point: "g035" })]);
+    const reread = JSON.parse(JSON.stringify(first)) as typeof first;
+    assert.equal(syncSignature(first), syncSignature(reread));
+  });
+});
+
+describe("the payload a closing tab can carry", () => {
+  /**
+   * `keepalive` and `sendBeacon` cap a request body at 64 KiB, and a full deck of
+   * 400 cards is already over that. A flush that reused the full payload would
+   * fail silently at the one moment it exists for, so this pins the bound with
+   * worst-case content rather than trusting the arithmetic.
+   */
+  const BUDGET = 48 * 1024;
+
+  function worstCase() {
+    const log: PracticeAttempt[] = Array.from({ length: 500 }, (_, index) =>
+      attempt({
+        at: new Date(Date.UTC(2026, 10, 1, 0, 0, 0) + index * 1000).toISOString(),
+        kind: "grammar",
+        point: `g${String(index).padStart(3, "0")}`,
+        exerciseId: `g${String(index).padStart(3, "0")}-001`,
+        mode: "order",
+        correct: index % 3 === 0,
+      }),
+    );
+    const cards: LocalReviewCard[] = Array.from({ length: 500 }, (_, index) => ({
+      ...reviewCard(new Date(Date.UTC(2026, 10, 1, 0, 0, 0) + index * 1000)),
+      wordId: `word-${index}`,
+      hanzi: "你好世界",
+    }));
+    return { log, cards };
+  }
+
+  it("stays under the keepalive ceiling even with a full deck and a full log", () => {
+    const { log, cards } = worstCase();
+    const payload = buildFlushPayload([], cards, log, new Date("2026-10-01T00:00:00Z"));
+    const bytes = Buffer.byteLength(JSON.stringify(payload), "utf8");
+    assert.ok(bytes < BUDGET, `flush payload was ${bytes} bytes, over the ${BUDGET} budget`);
+  });
+
+  it("still carries the newest work, which is the point of the flush", () => {
+    const { log } = worstCase();
+    const payload = buildFlushPayload([], [], log, null);
+    const newest = log[log.length - 1];
+    assert.equal(payload.attempts[0].fingerprint, attemptFingerprint(newest));
+  });
+
+  it("sends only the cards touched since the last confirmed push", () => {
+    const since = new Date("2026-11-01T00:10:00Z");
+    const older = reviewCard(new Date("2026-11-01T00:00:00Z"));
+    const newer = reviewCard(new Date("2026-11-01T00:20:00Z"));
+    const payload = buildFlushPayload([], [older, newer], [], since);
+    assert.equal(payload.cards.length, 1);
+    assert.equal(payload.cards[0].wordId, newer.wordId);
   });
 });
