@@ -18,6 +18,7 @@ import {
   type EvidencePush,
 } from "@/lib/sync/merge";
 import { parseAttemptPush, parseCardPush, parseEvidencePush } from "@/lib/sync/validate";
+import { classifyWriteError } from "@/lib/sync/write-outcome";
 
 /**
  * GET  /api/sync — this account's resolved evidence, review deck and practice
@@ -246,6 +247,15 @@ export async function POST(req: NextRequest) {
   let evidenceWritten = 0;
   let cardsWritten = 0;
   let attemptsWritten = 0;
+  /**
+   * Tables this deployment does not have yet.
+   *
+   * A missing table is an unapplied migration, not a bad request. Returning an
+   * error for it would also cancel the pull — and the pull is the half that
+   * repairs the other device — so the round trip completes with a diagnostic
+   * instead. See `lib/sync/write-outcome.ts`.
+   */
+  const unavailable: string[] = [];
 
   if (evidence.length > 0) {
     const { data, error } = await auth.supabase
@@ -263,9 +273,10 @@ export async function POST(req: NextRequest) {
       )
       .select("milestone_id");
 
-    if (isMissingTable(error)) return json({ error: missingTableMessage("atlas_evidence") }, 503);
-    if (error) return json({ error: "Could not save this progress." }, 500);
-    evidenceWritten = data?.length ?? 0;
+    const outcome = classifyWriteError(error, "atlas_evidence");
+    if (outcome.kind === "unavailable") unavailable.push(outcome.message);
+    else if (outcome.kind === "failed") return json({ error: "Could not save this progress." }, 500);
+    else evidenceWritten = data?.length ?? 0;
   }
 
   if (cards.length > 0) {
@@ -289,9 +300,10 @@ export async function POST(req: NextRequest) {
       )
       .select("item_id");
 
-    if (isMissingTable(error)) return json({ error: missingTableMessage("hsk_item_progress") }, 503);
-    if (error) return json({ error: "Could not save these cards." }, 500);
-    cardsWritten = data?.length ?? 0;
+    const outcome = classifyWriteError(error, "hsk_item_progress");
+    if (outcome.kind === "unavailable") unavailable.push(outcome.message);
+    else if (outcome.kind === "failed") return json({ error: "Could not save these cards." }, 500);
+    else cardsWritten = data?.length ?? 0;
   }
 
   if (attempts.length > 0) {
@@ -313,8 +325,14 @@ export async function POST(req: NextRequest) {
       )
       .select("fingerprint");
 
-    if (isMissingTable(error)) return json({ error: missingTableMessage("practice_attempts") }, 503);
-    if (error) return json({ error: "Could not save this practice log." }, 500);
+    const outcome = classifyWriteError(error, "practice_attempts");
+    if (outcome.kind === "unavailable") {
+      // Nothing was written, so there is nothing to prune — and the cutoff read
+      // below would fail the same way.
+      unavailable.push(outcome.message);
+      return json({ ok: true, evidence: evidenceWritten, cards: cardsWritten, attempts: 0, unavailable });
+    }
+    if (outcome.kind === "failed") return json({ error: "Could not save this practice log." }, 500);
     attemptsWritten = data?.length ?? 0;
 
     // The browser keeps 500 rows, so anything past a few multiples of that can
@@ -343,5 +361,11 @@ export async function POST(req: NextRequest) {
     }
   }
 
-  return json({ ok: true, evidence: evidenceWritten, cards: cardsWritten, attempts: attemptsWritten });
+  return json({
+    ok: true,
+    evidence: evidenceWritten,
+    cards: cardsWritten,
+    attempts: attemptsWritten,
+    ...(unavailable.length > 0 ? { unavailable } : {}),
+  });
 }

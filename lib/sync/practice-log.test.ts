@@ -17,6 +17,7 @@ import {
   syncSignature,
 } from "@/lib/sync/merge";
 import { parseAttemptPush } from "@/lib/sync/validate";
+import { classifyWriteError } from "@/lib/sync/write-outcome";
 
 /**
  * The practice log is the record of what a learner has actually done, and it is
@@ -332,5 +333,30 @@ describe("the payload a closing tab can carry", () => {
     const payload = buildFlushPayload([], [older, newer], [], since);
     assert.equal(payload.cards.length, 1);
     assert.equal(payload.cards[0].wordId, newer.wordId);
+  });
+});
+
+describe("classifyWriteError", () => {
+  /**
+   * The same request writes three arrays, so one table's absence must not cancel
+   * the other two — and above all must not cancel the *pull*. A deployment that
+   * is behind the code would otherwise stop carrying anything at all, which is
+   * the worst possible failure for the feature.
+   */
+  it("treats ok as ok", () => {
+    assert.deepEqual(classifyWriteError(null, "practice_attempts"), { kind: "ok" });
+  });
+
+  it("treats a missing table as unavailable, naming the migration", () => {
+    const outcome = classifyWriteError({ code: "42P01", message: "relation does not exist" }, "practice_attempts");
+    assert.equal(outcome.kind, "unavailable");
+    assert.match(outcome.kind === "unavailable" ? outcome.message : "", /practice_attempts/);
+  });
+
+  it("treats an ordinary failure as a failure", () => {
+    assert.deepEqual(
+      classifyWriteError({ code: "23505", message: "duplicate key" }, "practice_attempts"),
+      { kind: "failed" },
+    );
   });
 });

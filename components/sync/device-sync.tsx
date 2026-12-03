@@ -122,7 +122,11 @@ export function DeviceSync() {
       });
       // 401 means the session ended between the check and the request, which is
       // a normal state rather than a failure to report.
-      return response.ok;
+      if (!response.ok) return false;
+      // A 200 can still carry `unavailable`: a table this deployment has not
+      // migrated yet. That is not this device's failure, and the pull must still
+      // run — it is the half that repairs the other device.
+      return true;
     }
 
     /** Push, then fold in everything the server knows that this browser does not. */
