@@ -63,6 +63,14 @@ export interface RecurringCharacter {
   sessions: number;
   /** The tones the expected syllables carry, distinct and ascending. */
   tones: number[];
+  /**
+   * The unit whose scene produced the earliest miss.
+   *
+   * Carried so tomorrow's plan can name a place to practise rather than only a
+   * character. The syllabus is the mapping from "what went wrong" to "what to
+   * open", and it is not derivable from the character alone.
+   */
+  unitId: string;
 }
 
 /** `<unitId>.<turnIndex>`, so the unit is everything before the last dot. */
@@ -235,10 +243,17 @@ export function recurringCharacters(
   const minimum = Math.max(2, options.minimum ?? RECURRING_MIN_SESSIONS);
   const limit = Math.max(1, options.limit ?? 5);
 
-  const byCharacter = new Map<string, { sessions: Set<string>; tones: Set<number> }>();
+  const byCharacter = new Map<
+    string,
+    { sessions: Set<string>; tones: Set<number>; unitId: string }
+  >();
   for (const session of sessions) {
     for (const event of session.errorEvents) {
-      const entry = byCharacter.get(event.hanzi) ?? { sessions: new Set<string>(), tones: new Set<number>() };
+      const entry = byCharacter.get(event.hanzi) ?? {
+        sessions: new Set<string>(),
+        tones: new Set<number>(),
+        unitId: event.unitId,
+      };
       entry.sessions.add(session.id);
       if (event.tone !== null) entry.tones.add(event.tone);
       byCharacter.set(event.hanzi, entry);
@@ -252,6 +267,7 @@ export function recurringCharacters(
       hanzi,
       sessions: entry.sessions.size,
       tones: [...entry.tones].sort((left, right) => left - right),
+      unitId: entry.unitId,
     });
   }
 

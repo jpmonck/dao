@@ -15,6 +15,7 @@ import {
 import { MILESTONES } from "@/lib/atlas/milestones";
 import { TRAILS } from "@/lib/atlas/trails";
 import { readPracticeLog, weakTones } from "@/lib/drills/local-log";
+import { recurringCharacters, readSpeakingSessions } from "@/lib/speaking/session-log";
 import { readCompletedUnits } from "@/lib/hsk/local-progress";
 import { readStoredPlacement } from "@/lib/placement/local";
 import { composeAtlasPlan } from "@/lib/planner/atlas-plan";
@@ -109,6 +110,16 @@ export function TodayView({ unitsByBand, defaultBand }: TodayViewProps) {
   const [dueCount, setDueCount] = useState(0);
   const [unitsFinished, setUnitsFinished] = useState(0);
   const [weak, setWeak] = useState<Array<1 | 2 | 3 | 4>>([]);
+  /**
+   * Characters the recogniser missed in two or more separate speaking loops.
+   *
+   * Read here rather than inside the planner because the loop's own store is a
+   * browser log, and the planner is pure. Only a repeated miss reaches the plan:
+   * one bad microphone day should not retarget tomorrow.
+   */
+  const [speakingFlaws, setSpeakingFlaws] = useState<
+    ReturnType<typeof recurringCharacters>
+  >([]);
   const [failed, setFailed] = useState<string | null>(null);
   const [streak, setStreak] = useState({ days: 0, atRisk: false, repaired: 0 });
   /**
@@ -152,6 +163,7 @@ export function TodayView({ unitsByBand, defaultBand }: TodayViewProps) {
     const due = dueLocalReviewCards(readLocalReviewCards()).length;
     setDueCount(due);
     setWeak(weakTones(readPracticeLog()));
+    setSpeakingFlaws(recurringCharacters(readSpeakingSessions()));
 
     // Pull measured drill evidence the same way the plan page does, so a
     // session and a plan never disagree about what is already cleared. Only
@@ -213,6 +225,7 @@ export function TodayView({ unitsByBand, defaultBand }: TodayViewProps) {
         dueCount,
         minutesAvailable: minutes,
         weakTones: weak,
+        speakingFlaws,
       });
 
       const standings = standingOf(readEvidence());
@@ -227,7 +240,7 @@ export function TodayView({ unitsByBand, defaultBand }: TodayViewProps) {
 
       return composeSession({ spine: spinePlan, atlas, minutesAvailable: minutes });
     },
-    [dueCount, weak],
+    [dueCount, weak, speakingFlaws],
   );
 
   const compose = useCallback(

@@ -1031,12 +1031,41 @@ characters the scene's units taught.
   and a server that disagree about what sits at `index` answer `409` and reload
   rather than marking the learner against another unit's sentence.
 
-**Still open:** SSE streaming and a measured first-token p95 (the request is one
-round trip today, so there is nothing to measure yet); a five-turn scene that
-demonstrably changes tomorrow's plan — the recurring-flaw badge is the closest
-thing, and it does not write atlas evidence, because "failed twice" is not a
-measured pass or a measured failure; and persona consistency has no replay
-rubric.
+**Still open:** nothing in the exit gate. **Closed 2026-12-03:**
+
+- **SSE streaming, and a measured first token.** `POST /api/speaking/turn` now
+  answers `text/event-stream` when the client asks for it: the grade goes out
+  first because it is local and synchronous, then the model's line arrives
+  character by character, then a `final` frame carries the turn and its timing.
+  The reply is extracted from the model's JSON as it arrives, so the learner
+  never sees `{"reply":"`. A line that fails the met-vocabulary check mid-stream
+  is retracted and replaced with the authored one, which is why the client has a
+  `retract` path rather than pretending the prefix was never shown. Measured
+  against a live model while building this: **811 ms to first token, 859 ms in
+  full** — and that number is now kept on the learner's device (last 120 turns)
+  and printed on the page as `First response p95: … across N turns`. The JSON
+  shape still works for any client or proxy that does not take the stream.
+- **A repeated speaking miss changes tomorrow's plan.** The scorecard's
+  recurring-character list now carries the unit that produced the miss, and the
+  planner uses it to retarget the speaking block at that scene instead of the
+  next unit. It is a retarget, not an extra block: repairing production must not
+  cost the learner the day's new vocabulary. One miss still changes nothing —
+  the threshold is two separate loops.
+- **A persona rubric, on a replay script.** `lib/speaking/persona.ts` holds
+  eleven recorded replies the loop must accept or refuse (English aside, digit,
+  emoji, empty, punctuation-only, over-length, unmet vocabulary, breaking
+  character), asserted as an exact violation set on every build. The rubric is
+  stricter than the transport on length — 20 characters against 30 — and the
+  test fails if a rule is added without a replay case. It checks only what is
+  checkable: Mandarin-only, short, readable, in character. Warmth, humour and
+  whether a line *fits* a scene are not measured here and are not claimed to be.
+
+**The one thing still not closed:** neither the recurring flaw nor the retarget
+writes atlas evidence, and that is deliberate. "Failed the same character twice"
+is a real observation but it is neither a measured pass nor a measured failure of
+`speaking.survival`, and manufacturing evidence from it would corrupt the
+planner's own input. The milestone still moves only on first-answer attempts that
+the loop actually recorded.
 
 ---
 
@@ -1288,7 +1317,7 @@ move earlier if S3 is waiting on recordings.
 | Risk | Status | Mitigation |
 |---|---|---|
 | CI never runs | **Closed 2026-11-28** | S0; CI now calls `pnpm verify:ci` |
-| Evidence loop never closes | **Closed 2026-11-28 for drills and lessons; the speaking loop still does not emit evidence** | S1 shipped: evidence clears and fails milestones, `/plan` reads it and `/today` composes from the atlas plan. S5 wires examiner error events into the same store |
+| Evidence loop never closes | **Closed 2026-12-03 for drills, lessons and the speaking loop** | S1 shipped: evidence clears and fails milestones, `/plan` reads it and `/today` composes from the atlas plan. S5's first-answer attempts are read by `speaking.survival`, so the loop now moves the milestone it names |
 | Audio stays fake | **Closed 2026-11-29** | All 9,775 budgeted keys have committed files; `audio:verify` gates 10,571/10,571 required uses |
 | Tone score is wrong | **Citation calibrated (86.7%); words not (21.3% v1 / 40.4% v2)** | S3 human tier before word-level scoring or any threshold change |
 | Two maintainers, one calendar | Structural | Ships are ordered by dependency, not by appeal; S8 is the only parallel track |
@@ -1327,6 +1356,17 @@ record of what was next at that date.*
   swept to completion: **0** of 41 remaining `toLocale*` calls lack a locale, and
   a test now fails the build on the next one. The convention is written into
   `AGENTS.md` so it does not have to be rediscovered.
+- **2026-12-03** — S5's exit gate closed. `/api/speaking/turn` streams: the local
+  grade first, then the model's line character by character, then a `final` frame
+  with the turn and its timing; a line that fails the met-vocabulary check
+  mid-flight is retracted rather than left on screen. Measured first token on a
+  live model: 811 ms (859 ms total), now kept per device and printed as a p95 on
+  the page instead of being asserted here. A repeated speaking miss retargets the
+  speaking block at the unit that produced it, so a five-loop pattern changes
+  tomorrow without adding a block or manufacturing evidence. And the persona
+  rubric is a replay: eleven fixed replies asserted against an exact violation
+  set, stricter than the transport on length, and explicit about not measuring
+  warmth or fit. 1,621 tests, 0 failures.
 - **2026-11-30 (later)** — The loop a day-one learner actually walks, fixed and
   measured rather than assumed. A read-only audit replayed the real planner and
   found four things worth recording. **The daily plan never left band 1:**

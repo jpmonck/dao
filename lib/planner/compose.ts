@@ -75,6 +75,21 @@ export interface PlanInput {
   newCardBudget?: number;
   /** Tones the learner most often misses, strongest first. */
   weakTones?: Array<0 | 1 | 2 | 3 | 4>;
+  /**
+   * Characters the speech recogniser missed across two or more separate loops,
+   * worst first, from `recurringCharacters` in `lib/speaking/session-log.ts`.
+   *
+   * This is a *production* signal and it is deliberately separate from
+   * `weakTones`: a tone drill trains hearing a contrast, while these are
+   * characters that did not come back as words when the learner said them. They
+   * earn their own block only when they repeat, because one miss is a bad day.
+   */
+  speakingFlaws?: ReadonlyArray<{
+    hanzi: string;
+    sessions: number;
+    tones: number[];
+    unitId: string;
+  }>;
   /** Minutes the learner says they have. */
   minutesAvailable: number;
   /** Units already completed. */
@@ -236,12 +251,20 @@ export function composePlan(input: PlanInput): SessionPlan {
   // shorter speaking block is still production, and production is the goal.
   if (remaining >= MIN_USEFUL_BLOCK && blocks.length > 0) {
     const minutes = roundMinutes(Math.min(10, remaining));
+    // Characters the recogniser has now missed in more than one loop outrank the
+    // next unit's scene: they are a measured production failure, and repeating a
+    // line that did not come back as words is the only drill that addresses it.
+    // The block is retargeted rather than added, so repairing speech never costs
+    // the learner the day's new vocabulary.
+    const flaw = (input.speakingFlaws ?? []).find((entry) => entry.sessions >= 2) ?? null;
+    const focus = flaw?.unitId ?? input.nextUnit?.id ?? null;
     blocks.push({
       id: "tutor",
       kind: "tutor",
-      title: "Speak back: the conversation loop",
-      reason:
-        input.sessionsToday && input.sessionsToday > 0
+      title: flaw ? `Speak back: repair ${flaw.hanzi}` : "Speak back: the conversation loop",
+      reason: flaw
+        ? `The recogniser has missed ${flaw.hanzi} in ${flaw.sessions} separate loops, so this opens on the scene that produced it. That is a production repair, not a vocabulary mistake — say the lines again and the replay will show whether it moved.`
+        : input.sessionsToday && input.sessionsToday > 0
           ? "You already studied today, so this is consolidation: say the lines again rather than meet new ones. Every first answer is recorded, and that record — not a page visit — is what moves the speaking milestone."
           : "Production is the step most learners skip. The loop says a line, you answer it without the text, and every first answer is recorded; that record, not a page visit, is what moves the speaking milestone.",
       minutes,
@@ -249,9 +272,7 @@ export function composePlan(input: PlanInput): SessionPlan {
       // this band's scenes by nearness instead of handing a first-week learner a
       // conversation from unit seventeen. It never narrows the pool, so a stale
       // value costs a less-apt opening scene rather than an empty loop.
-      href: input.nextUnit
-        ? `/speaking?band=${input.band}&unit=${input.nextUnit.id}`
-        : `/speaking?band=${input.band}`,
+      href: focus ? `/speaking?band=${input.band}&unit=${focus}` : `/speaking?band=${input.band}`,
       required: false,
     });
     remaining -= minutes;

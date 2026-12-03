@@ -14,6 +14,7 @@
 
 import { pinyin } from "pinyin-pro";
 import type { LoopCheck } from "./evaluate";
+import { createReplyStream } from "./stream";
 import type { SpeakingExchange } from "./types";
 
 export const MODEL_TIMEOUT_MS = 6_000;
@@ -242,4 +243,232 @@ export async function generateModelReply(
     note: "A model wrote this line. It was checked against the characters you have met.",
     reason: "ok",
   };
+}
+
+/** What a streamed attempt produced, including the characters already sent. */
+export interface StreamedModelResult {
+  result: ModelResult;
+  /** Epoch ms when the first character was handed to `onText`, or null. */
+  firstTokenAt: number | null;
+  /** Characters that were already delivered before a failure. */
+  emitted: string;
+  /**
+   * True when text reached the learner and *then* failed validation, so the
+   * caller must replace what it showed rather than silently falling back.
+   */
+  retract: boolean;
+}
+
+/**
+ * Ask the model for one line and hand it over as it is written.
+ *
+ * Same guard rails as `generateModelReply`, applied while the sentence is still
+ * arriving: a character the learner has not met stops the stream, because
+ * showing it and then taking it back is only acceptable when it is rare and
+ * clearly explained. A refused line always ends in the authored one.
+ *
+ * The first *valid* character is the first token. A model that opens with an
+ * out-of-band character never produces one, which is the honest answer: nothing
+ * the learner could read had arrived.
+ */
+export async function streamModelReply(
+  input: ModelReplyInput & {
+    apiKey?: string;
+    fetchImpl?: typeof fetch;
+    timeoutMs?: number;
+    now?: () => number;
+  },
+  onText: (chunk: string) => void,
+): Promise<StreamedModelResult> {
+  const now = input.now ?? (() => Date.now());
+  const apiKey = input.apiKey ?? process.env.DEEPSEEK_API_KEY;
+  if (!apiKey) {
+    return {
+      result: { configured: false, reply: null, pinyin: null, note: NO_MODEL_NOTE, reason: "no-key" },
+      firstTokenAt: null,
+      emitted: "",
+      retract: false,
+    };
+  }
+
+  const messages = buildModelMessages(input);
+  const doFetch = input.fetchImpl ?? fetch;
+  const timeoutMs = input.timeoutMs ?? MODEL_TIMEOUT_MS;
+
+  const extractor = createReplyStream();
+  let emitted = "";
+  let firstTokenAt: number | null = null;
+  let hanziSeen = 0;
+  let refusal: Validation | null = null;
+
+  const hand = (text: string): void => {
+    if (!text || refusal) return;
+    // Validate character by character and emit the safe prefix. A bad character
+    // stops the sentence there, but the part that already passed is still true
+    // and already on screen — so it is reported back for replacement rather than
+    // pretended never to have existed.
+    let safe = "";
+    for (const char of text) {
+      if (HAN.test(char)) {
+        hanziSeen += 1;
+        if (hanziSeen > MODEL_MAX_CHARACTERS) {
+          refusal = { ok: false, reason: "too-long" };
+          break;
+        }
+        if (!input.metCharacters.has(char)) {
+          refusal = { ok: false, reason: "unmet-vocabulary" };
+          break;
+        }
+      }
+      safe += char;
+    }
+    if (!safe) return;
+    if (firstTokenAt === null) firstTokenAt = now();
+    emitted += safe;
+    onText(safe);
+  };
+
+  try {
+    const response = await doFetch("https://api.deepseek.com/chat/completions", {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        authorization: `Bearer ${apiKey}`,
+        accept: "text/event-stream",
+      },
+      body: JSON.stringify({
+        model: "deepseek-chat",
+        messages: [
+          { role: "system", content: messages.system },
+          { role: "user", content: messages.user },
+        ],
+        temperature: 0.5,
+        max_tokens: 120,
+        stream: true,
+        response_format: { type: "json_object" },
+      }),
+      signal: AbortSignal.timeout(timeoutMs),
+    });
+
+    if (!response.ok || !response.body) {
+      return {
+        result: {
+          configured: true,
+          reply: null,
+          pinyin: null,
+          note: `The model service answered ${response.status}, so the authored line was used instead.`,
+          reason: "request-failed",
+        },
+        firstTokenAt: null,
+        emitted,
+        retract: false,
+      };
+    }
+
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder();
+    let pending = "";
+
+    // DeepSeek streams `data: {...}` frames separated by blank lines. A frame
+    // can arrive split, so the tail after the last separator is kept.
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      pending += decoder.decode(value, { stream: true });
+      let boundary = pending.indexOf("\n\n");
+      while (boundary >= 0) {
+        const frame = pending.slice(0, boundary);
+        pending = pending.slice(boundary + 2);
+        for (const line of frame.split("\n")) {
+          if (!line.startsWith("data:")) continue;
+          const payload = line.slice(5).trim();
+          if (!payload || payload === "[DONE]") continue;
+          let delta: string | null = null;
+          try {
+            const parsed = JSON.parse(payload) as {
+              choices?: Array<{ delta?: { content?: unknown } }>;
+            };
+            const content = parsed.choices?.[0]?.delta?.content;
+            delta = typeof content === "string" ? content : null;
+          } catch {
+            continue;
+          }
+          if (delta) hand(extractor.push(delta));
+          if (refusal) break;
+        }
+        if (refusal) break;
+        boundary = pending.indexOf("\n\n");
+      }
+      if (refusal) break;
+    }
+
+    if (refusal) {
+      await reader.cancel().catch(() => undefined);
+      const reason = (refusal as { ok: false; reason: Exclude<Validation, { ok: true }>["reason"] })
+        .reason;
+      return {
+        result: {
+          configured: true,
+          reply: null,
+          pinyin: null,
+          note: noteForValidation(reason),
+          reason: "invalid",
+        },
+        firstTokenAt,
+        emitted,
+        retract: emitted.length > 0,
+      };
+    }
+
+    const reply = (extractor.text() ?? "").trim();
+    const validation = validateModelReply(reply, input.metCharacters);
+    if (!validation.ok) {
+      const streamed = emitted.length > 0;
+      return {
+        result: {
+          configured: true,
+          reply: null,
+          pinyin: null,
+          note: noteForValidation(validation.reason),
+          reason: "invalid",
+        },
+        firstTokenAt,
+        emitted,
+        // Text has already been shown; the caller must replace it.
+        retract: streamed,
+      };
+    }
+
+    // Nothing was handed over because the model wrapped the sentence in a shape
+    // the extractor could not follow, but the whole reply is valid.
+    if (emitted.length === 0) {
+      hand(validation.reply);
+    }
+
+    return {
+      result: {
+        configured: true,
+        reply: validation.reply,
+        pinyin: pinyin(validation.reply, { toneType: "symbol", type: "string" }),
+        note: "A model wrote this line. It was checked against the characters you have met.",
+        reason: "ok",
+      },
+      firstTokenAt,
+      emitted,
+      retract: false,
+    };
+  } catch {
+    return {
+      result: {
+        configured: true,
+        reply: null,
+        pinyin: null,
+        note: "The model did not answer in time, so the authored line was used instead.",
+        reason: "request-failed",
+      },
+      firstTokenAt,
+      emitted,
+      retract: emitted.length > 0,
+    };
+  }
 }

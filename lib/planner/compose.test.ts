@@ -208,3 +208,47 @@ test("every block has a reason and a non-zero duration", () => {
     assert.ok(block.minutes > 0, `block ${block.id} has zero minutes`);
   }
 });
+
+test("a repeated speaking miss retargets the speaking block at the failing unit", () => {
+  const plain = composePlan(base());
+  const tutor = plain.blocks.find((block) => block.id === "tutor");
+  assert.ok(tutor);
+  assert.equal(tutor.href, "/speaking?band=1&unit=hsk1-u001", "the next unit by default");
+
+  const retargeted = composePlan(
+    base({
+      speakingFlaws: [{ hanzi: "我", sessions: 3, tones: [3], unitId: "hsk1-u004" }],
+    }),
+  );
+  const repair = retargeted.blocks.find((block) => block.id === "tutor");
+  assert.ok(repair);
+  // The same slot, aimed somewhere else: the measurement changes tomorrow's plan
+  // without adding minutes or dropping the day's new vocabulary.
+  assert.equal(repair.href, "/speaking?band=1&unit=hsk1-u004");
+  assert.match(repair.title, /repair 我/);
+  assert.match(repair.reason, /3 separate loops/);
+  assert.equal(
+    retargeted.blocks.length,
+    plain.blocks.length,
+    "repairing speech must not crowd out another block",
+  );
+});
+
+test("one miss is a bad day, not a plan change", () => {
+  const plan = composePlan(
+    base({ speakingFlaws: [{ hanzi: "我", sessions: 1, tones: [3], unitId: "hsk1-u004" }] }),
+  );
+  const tutor = plan.blocks.find((block) => block.id === "tutor");
+  assert.equal(tutor?.href, "/speaking?band=1&unit=hsk1-u001");
+});
+
+test("the worst repeated miss wins, and the plan stays deterministic", () => {
+  const flaws = [
+    { hanzi: "是", sessions: 4, tones: [4], unitId: "hsk1-u002" },
+    { hanzi: "我", sessions: 2, tones: [3], unitId: "hsk1-u004" },
+  ];
+  const first = composePlan(base({ speakingFlaws: flaws }));
+  const second = composePlan(base({ speakingFlaws: [...flaws] }));
+  assert.deepEqual(first, second);
+  assert.match(first.blocks.find((block) => block.id === "tutor")!.title, /是/);
+});

@@ -235,7 +235,9 @@ describe("speaking session log", () => {
       assert.deepEqual(recurringCharacters(oneLoop), []);
 
       const twoLoops = [session("a", [["我", 3]]), session("b", [["我", 3]])];
-      assert.deepEqual(recurringCharacters(twoLoops), [{ hanzi: "我", sessions: 2, tones: [3] }]);
+      assert.deepEqual(recurringCharacters(twoLoops), [
+        { hanzi: "我", sessions: 2, tones: [3], unitId: "hsk1-u001" },
+      ]);
     });
 
     it("puts the most frequent miss first, then groups by tone", () => {

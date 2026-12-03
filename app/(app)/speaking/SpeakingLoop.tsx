@@ -11,7 +11,14 @@ import { correctionsFor } from "@/lib/speaking/corrections";
 import { SPEAKING_CONVERSATION_POINT } from "@/lib/speaking/constants";
 import type { LoopCheck } from "@/lib/speaking/evaluate";
 import { speakingProgress, type SpeakingProgress } from "@/lib/speaking/progress";
+import {
+  latencyLine,
+  latencySummary,
+  readLatencySamples,
+  recordLatencySample,
+} from "@/lib/speaking/latency";
 import { readSpeakingRepair, saveSpeakingRepair } from "@/lib/speaking/repair";
+import type { TurnTiming } from "@/lib/speaking/stream";
 import {
   scoreLoop,
   verdictLabel,
@@ -87,6 +94,8 @@ interface TurnPayload {
   evaluation: LoopCheck;
   turn: AppTurn;
   model: { configured: boolean; used: boolean; note: string | null };
+  /** Present on the streamed `final` frame and on the JSON shape. */
+  timing?: TurnTiming;
 }
 
 interface OutcomeState {
@@ -139,6 +148,10 @@ export function SpeakingLoop({
   const [recurring, setRecurring] = useState<RecurringCharacter[]>([]);
   /** Null until the repair has been written; then whether storage kept it. */
   const [repairSaved, setRepairSaved] = useState<boolean | null>(null);
+  /** True between the grade arriving and the first character of a model reply. */
+  const [awaitingReply, setAwaitingReply] = useState(false);
+  /** The measured first-token p95 line, or null until this device has samples. */
+  const [latency, setLatency] = useState<string | null>(null);
 
   const recognitionRef = useRef<RecognitionLike | null>(null);
   const transcriptRef = useRef("");
@@ -167,6 +180,10 @@ export function SpeakingLoop({
     setSupport(recognitionConstructor() ? "ready" : "missing");
     setLastRepair(readSpeakingRepair());
     setRecurring(recurringCharacters(readSpeakingSessions()));
+    // Latency is read on mount, never during SSR: the samples live in this
+    // device's storage, and rendering them server-side would either be empty
+    // for everyone or a hydration mismatch.
+    setLatency(latencyLine(latencySummary(readLatencySamples())));
     setProgress(speakingProgress(readPracticeLog()));
   }, []);
 
@@ -220,11 +237,107 @@ export function SpeakingLoop({
       setError(null);
       setInterim("");
 
+      /**
+       * All of the bookkeeping, run exactly once per turn: the practice log, the
+       * attempt record, the outcome that becomes the scorecard. Split out
+       * because a streamed turn delivers the grade and the reply separately, and
+       * recording an attempt twice would double-count a first answer.
+       */
+      let settled = false;
+      let played = false;
+      const say = (next: AppTurn) => {
+        if (played) return;
+        played = true;
+        playLine(next.audio, next.hanzi);
+      };
+
+      const settle = (
+        evaluation: LoopCheck,
+        next: AppTurn,
+        nextModel: TurnPayload["model"],
+      ) => {
+        setTurn(next);
+        setModel(nextModel);
+        setAwaitingReply(false);
+        if (settled) return;
+        settled = true;
+        setAttempts((previous) => ({ ...previous, [exchange.id]: nextAttempt }));
+        setCheck(evaluation);
+        setPhase("responded");
+        setDraft("");
+
+        if (nextAttempt === 1) {
+          const outcome: OutcomeState = {
+            check: evaluation,
+            typed,
+            attempt: nextAttempt,
+          };
+          setOutcomes((previous) => ({ ...previous, [exchange.id]: outcome }));
+
+          // A typed answer and an empty transcript are not speaking evidence.
+          if (!typed && evaluation.verdict !== "empty") {
+            const log = recordPracticeAttempt({
+              at: new Date().toISOString(),
+              kind: "speaking",
+              band,
+              correct: evaluation.verdict === "understood",
+              point: SPEAKING_CONVERSATION_POINT,
+              exerciseId: exchange.id,
+            });
+            setProgress(speakingProgress(log));
+          }
+        }
+
+        // The attempt record is separate from the practice log: the log uses only
+        // first answers as evidence, but a teacher can review any attempt the
+        // learner actually made, including a typed rehearsal (labelled as such).
+        if (evaluation.verdict !== "empty") {
+          recordSpeakingAttempt({
+            at: new Date().toISOString(),
+            band,
+            unitId: exchange.unitId,
+            exchangeId: exchange.id,
+            source: "loop",
+            sceneTitle: exchange.sceneTitle,
+            promptHanzi: exchange.promptHanzi,
+            promptPinyin: exchange.promptPinyin,
+            promptEn: exchange.promptEn,
+            promptAudio: exchange.promptAudio,
+            targetHanzi: exchange.expectedHanzi,
+            targetPinyin: exchange.expectedPinyin,
+            targetEn: exchange.expectedEn,
+            targetAudio: exchange.expectedAudio,
+            transcript: evaluation.transcript,
+            verdict: evaluation.verdict,
+            typed,
+            failedCharacters: evaluation.failedCharacters,
+            failedTones: evaluation.failedTones,
+          });
+        }
+      };
+
+      const rememberTiming = (timing: TurnPayload["timing"]) => {
+        if (!timing) return;
+        const write = recordLatencySample({
+          at: new Date().toISOString(),
+          firstTokenMs: timing.firstTokenMs,
+          totalMs: timing.totalMs,
+          source: timing.source,
+        });
+        setLatency(latencyLine(latencySummary(write.samples)));
+      };
+
       let response: Response;
       try {
         response = await fetch("/api/speaking/turn", {
           method: "POST",
-          headers: { "content-type": "application/json" },
+          headers: {
+            "content-type": "application/json",
+            // Ask for the streamed shape. A server or proxy that answers with
+            // JSON anyway is handled below, so this is a preference, not a
+            // requirement.
+            accept: "text/event-stream",
+          },
           body: JSON.stringify({
             band,
             seed,
@@ -248,15 +361,6 @@ export function SpeakingLoop({
         return;
       }
 
-      let data: TurnPayload | { error?: string };
-      try {
-        data = (await response.json()) as TurnPayload | { error?: string };
-      } catch {
-        setError(`The server answered ${response.status} with nothing readable.`);
-        setPhase("ask");
-        return;
-      }
-
       if (response.status === 409) {
         // The page's plan and the server's disagree about what is at this index —
         // a deploy landed between the two. Retrying would ask the same stale
@@ -266,70 +370,125 @@ export function SpeakingLoop({
         return;
       }
 
+      const streamed = (response.headers.get("content-type") ?? "").includes(
+        "text/event-stream",
+      );
+
       if (!response.ok) {
+        let message = `The server answered ${response.status}.`;
+        try {
+          const failure = (await response.json()) as { error?: string };
+          if (failure.error) message = failure.error;
+        } catch {
+          // Keep the status line.
+        }
+        setError(message);
+        setPhase("ask");
+        return;
+      }
+
+      if (streamed && response.body) {
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = "";
+
+        try {
+          for (;;) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            buffer += decoder.decode(value, { stream: true });
+            let boundary = buffer.indexOf("\n\n");
+            while (boundary >= 0) {
+              const frame = buffer.slice(0, boundary);
+              buffer = buffer.slice(boundary + 2);
+              boundary = buffer.indexOf("\n\n");
+              if (!frame.trim()) continue;
+
+              let name = "message";
+              let data = "";
+              for (const line of frame.split("\n")) {
+                if (line.startsWith("event:")) name = line.slice(6).trim();
+                else if (line.startsWith("data:")) data += line.slice(5).trim();
+              }
+              if (!data) continue;
+
+              let payload: any;
+              try {
+                payload = JSON.parse(data);
+              } catch {
+                continue;
+              }
+
+              if (name === "grade") {
+                settle(payload.evaluation, payload.turn, payload.model);
+                // An authored line is already the answer; a model line follows.
+                if (payload.turn.hanzi) say(payload.turn);
+                else setAwaitingReply(true);
+              } else if (name === "delta") {
+                setAwaitingReply(false);
+                const piece = typeof payload.text === "string" ? payload.text : "";
+                if (piece) {
+                  setTurn((previous) =>
+                    previous
+                      ? {
+                          ...previous,
+                          hanzi: `${previous.hanzi ?? ""}${piece}`,
+                          pinyin: null,
+                          audio: null,
+                        }
+                      : previous,
+                  );
+                }
+              } else if (name === "retract") {
+                // Characters reached the screen and then failed the vocabulary
+                // check. Replace them with the authored line and say why.
+                setTurn(payload.turn);
+                setModel((previous) =>
+                  previous ? { ...previous, note: payload.note, used: false } : previous,
+                );
+                say(payload.turn);
+              } else if (name === "final") {
+                // The grade frame already recorded everything; this one carries
+                // the finished line and the timing.
+                setAwaitingReply(false);
+                setTurn(payload.turn);
+                setModel(payload.model);
+                say(payload.turn);
+                rememberTiming(payload.timing);
+              } else if (name === "error") {
+                setError(payload.error ?? "This loop changed; reload the page.");
+                setPhase("ask");
+              }
+            }
+          }
+        } catch {
+          setError("The reply stopped part-way. Nothing further was recorded.");
+          setPhase("ask");
+          return;
+        }
+        return;
+      }
+
+      // Fallback: the JSON shape, unchanged.
+      let data: TurnPayload | { error?: string };
+      try {
+        data = (await response.json()) as TurnPayload | { error?: string };
+      } catch {
+        setError(`The server answered ${response.status} with nothing readable.`);
+        setPhase("ask");
+        return;
+      }
+
+      if (!("evaluation" in data)) {
         setError(("error" in data && data.error) || `The server answered ${response.status}.`);
         setPhase("ask");
         return;
       }
 
       const payload = data as TurnPayload;
-      setAttempts((previous) => ({ ...previous, [exchange.id]: nextAttempt }));
-      setCheck(payload.evaluation);
-      setTurn(payload.turn);
-      setModel(payload.model);
-      setPhase("responded");
-      setDraft("");
-
-      if (nextAttempt === 1) {
-        const outcome: OutcomeState = {
-          check: payload.evaluation,
-          typed,
-          attempt: nextAttempt,
-        };
-        setOutcomes((previous) => ({ ...previous, [exchange.id]: outcome }));
-
-        // A typed answer and an empty transcript are not speaking evidence.
-        if (!typed && payload.evaluation.verdict !== "empty") {
-          const log = recordPracticeAttempt({
-            at: new Date().toISOString(),
-            kind: "speaking",
-            band,
-            correct: payload.evaluation.verdict === "understood",
-            point: SPEAKING_CONVERSATION_POINT,
-            exerciseId: exchange.id,
-          });
-          setProgress(speakingProgress(log));
-        }
-      }
-
-      // The attempt record is separate from the practice log: the log uses only
-      // first answers as evidence, but a teacher can review any attempt the
-      // learner actually made, including a typed rehearsal (labelled as such).
-      if (payload.evaluation.verdict !== "empty") {
-        recordSpeakingAttempt({
-          at: new Date().toISOString(),
-          band,
-          unitId: exchange.unitId,
-          exchangeId: exchange.id,
-          source: "loop",
-          sceneTitle: exchange.sceneTitle,
-          promptHanzi: exchange.promptHanzi,
-          promptPinyin: exchange.promptPinyin,
-          promptEn: exchange.promptEn,
-          promptAudio: exchange.promptAudio,
-          targetHanzi: exchange.expectedHanzi,
-          targetPinyin: exchange.expectedPinyin,
-          targetEn: exchange.expectedEn,
-          targetAudio: exchange.expectedAudio,
-          transcript: payload.evaluation.transcript,
-          verdict: payload.evaluation.verdict,
-          typed,
-          failedCharacters: payload.evaluation.failedCharacters,
-          failedTones: payload.evaluation.failedTones,
-        });
-      }
-
-      playLine(payload.turn.audio, payload.turn.hanzi);
+      settle(payload.evaluation, payload.turn, payload.model);
+      say(payload.turn);
+      rememberTiming(payload.timing);
     },
     [attempts, band, exchange, index, phase, playLine, position, seed],
   );
@@ -631,6 +790,19 @@ export function SpeakingLoop({
                   </div>
                 )}
 
+                {awaitingReply && !turn.hanzi && (
+                  <div className="rounded-chip border border-dashed border-border bg-background p-3">
+                    <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                      The app replies
+                    </p>
+                    {/* The grade is already on screen above; only the line is
+                        still arriving, and saying so beats a blank card. */}
+                    <p className="mt-1 text-sm text-muted-foreground" role="status">
+                      Writing the reply…
+                    </p>
+                  </div>
+                )}
+
                 {turn.showModel && (
                   <div className="rounded-chip border border-border bg-background p-3">
                     <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
@@ -642,6 +814,12 @@ export function SpeakingLoop({
                     <p className="text-sm text-muted-foreground">{exchange.expectedPinyin}</p>
                     <p className="text-xs text-muted-foreground">{exchange.expectedEn}</p>
                   </div>
+                )}
+
+                {/* The measured first-response p95 for this device, so the exit
+                    gate's number is visible rather than asserted in a doc. */}
+                {latency && (
+                  <p className="text-[11px] leading-relaxed text-muted-foreground">{latency}</p>
                 )}
               </div>
             )}

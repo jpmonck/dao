@@ -5,7 +5,9 @@ import { clientAddress, createRateLimiter, RATE_LIMITED_MESSAGE } from "@/lib/ap
 import { readJsonBody } from "@/lib/api/request-body";
 import { getUnits } from "@/lib/content/load";
 import { MAX_EXCHANGES } from "@/lib/speaking/plan";
-import { MAX_TRANSCRIPT, runTurn } from "@/lib/speaking/turn";
+import { NO_MODEL_NOTE } from "@/lib/speaking/model";
+import { sseFrame } from "@/lib/speaking/stream";
+import { MAX_TRANSCRIPT, gradeTurn, runTurn, streamTurn, type TurnInput } from "@/lib/speaking/turn";
 
 /**
  * One exchange of the speaking loop.
@@ -17,6 +19,17 @@ import { MAX_TRANSCRIPT, runTurn } from "@/lib/speaking/turn";
  * answer is rebuilt from the authored corpus on the server, so a client cannot
  * send itself an easy target. A missing model key is a normal `200` with
  * `model.configured: false`; it is not an error page.
+ *
+ * Two response shapes, chosen by the request's `Accept`:
+ *
+ *   application/json        one object, the whole turn (the default)
+ *   text/event-stream       the grade at once, then the model's line as it is
+ *                           written, then the final turn with its timing
+ *
+ * The streamed shape exists because the model call is the only slow part of the
+ * loop, and waiting for a whole sentence to arrive before showing any of it makes
+ * a two-second reply feel like four. Grading is local and synchronous, so it is
+ * sent first and is never behind the network.
  */
 
 export const runtime = "nodejs";
@@ -119,7 +132,8 @@ export async function POST(req: NextRequest) {
     return bad("exchangeId must be at most 64 characters");
   }
 
-  const result = await runTurn({
+  const startedAt = Date.now();
+  const input: TurnInput = {
     band: band as HskBand,
     seed,
     index,
@@ -128,14 +142,102 @@ export async function POST(req: NextRequest) {
     typed: record.typed === true,
     ...(position === null || position === undefined ? {} : { position }),
     ...(typeof record.exchangeId === "string" ? { exchangeId: record.exchangeId } : {}),
-  });
+  };
 
-  if (!result.ok) {
-    return NextResponse.json({ error: result.error }, { status: result.status });
+  const wantsStream = (req.headers.get("accept") ?? "").includes("text/event-stream");
+
+  if (!wantsStream) {
+    const result = await runTurn(input);
+    if (!result.ok) {
+      return NextResponse.json({ error: result.error }, { status: result.status });
+    }
+    return NextResponse.json(
+      { evaluation: result.evaluation, turn: result.turn, model: result.model },
+      { headers: { "Cache-Control": "no-store" } },
+    );
   }
 
-  return NextResponse.json(
-    { evaluation: result.evaluation, turn: result.turn, model: result.model },
-    { headers: { "Cache-Control": "no-store" } },
-  );
+  // Grade before committing to a stream, so a desync is still a plain 409 the
+  // client can act on rather than an error frame inside a 200.
+  const graded = gradeTurn(input);
+  if (!graded.ok) {
+    return NextResponse.json({ error: graded.error }, { status: graded.status });
+  }
+  const { grade } = graded;
+  const configured = Boolean(process.env.DEEPSEEK_API_KEY);
+  const willStreamModel = grade.asksModel && configured;
+
+  const encoder = new TextEncoder();
+  const stream = new ReadableStream<Uint8Array>({
+    async start(controller) {
+      const send = (event: string, data: unknown) => {
+        controller.enqueue(encoder.encode(sseFrame(event, data)));
+      };
+
+      // The authored line is withheld only when a model is about to write the
+      // real one; otherwise showing it now is the whole answer.
+      const shown = willStreamModel
+        ? { ...grade.turn, hanzi: null, pinyin: null, audio: null, en: "Waiting for the reply." }
+        : grade.turn;
+
+      send("grade", {
+        evaluation: grade.evaluation,
+        turn: shown,
+        model: { configured, used: false, note: configured ? null : NO_MODEL_NOTE },
+      });
+      const firstTokenMs = Date.now() - startedAt;
+
+      if (!willStreamModel) {
+        send("final", {
+          turn: grade.turn,
+          model: { configured, used: false, note: configured ? null : NO_MODEL_NOTE },
+          timing: { firstTokenMs, totalMs: Date.now() - startedAt, source: "authored" },
+        });
+        controller.close();
+        return;
+      }
+
+      const streamed = await streamTurn(input, {
+        onText: (text) => send("delta", { text }),
+      });
+
+      if (!streamed.ok) {
+        // Grading already succeeded, so this is only a plan that moved between
+        // the two calls. Say so rather than streaming a sentence from nowhere.
+        send("error", { error: streamed.error, status: streamed.status });
+        controller.close();
+        return;
+      }
+
+      if (streamed.retract) {
+        // Characters were already on screen and then failed validation. The
+        // client replaces them with the authored line, which is the only
+        // honest thing to do with a sentence that broke a promise.
+        send("retract", { turn: grade.turn, note: streamed.turn.model.note });
+      }
+
+      const modelFirstToken =
+        streamed.firstTokenAt === null ? Date.now() : streamed.firstTokenAt - startedAt;
+
+      send("final", {
+        turn: streamed.turn.turn,
+        model: streamed.turn.model,
+        timing: {
+          firstTokenMs: Math.max(0, modelFirstToken),
+          totalMs: Date.now() - startedAt,
+          source: "model",
+        },
+      });
+      controller.close();
+    },
+  });
+
+  return new Response(stream, {
+    headers: {
+      "content-type": "text/event-stream; charset=utf-8",
+      // Proxies that buffer would defeat the whole point.
+      "cache-control": "no-store, no-transform",
+      "x-accel-buffering": "no",
+    },
+  });
 }

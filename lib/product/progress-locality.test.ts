@@ -213,6 +213,8 @@ const EPHEMERAL: Record<string, string> = {
   "dao.auth.pending-email": "one pending sign-up address; consumed or cleared, never learner progress",
   "dao.theme.v1": "a display preference, not work",
   "dao.feedback.reports.v1": "local copies of reports the learner is about to send; not a learning record",
+  "dao.speaking.latency.v1":
+    "how fast replies arrived on this device, kept so the loop can show its own first-token p95; a diagnostic, safe to lose, and never used to grade anything",
 };
 
 const SERVER_PROGRESS_TABLES = [

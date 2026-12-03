@@ -3,50 +3,49 @@
 Issues that are agreed, scoped, and deliberately not in the current change. Each
 entry is written so it can be pasted straight into GitHub as an issue.
 
+**No open items.** The last one shipped; its entry is kept below so the reasoning
+is not lost.
+
 ---
 
-## Dark mode (light + dark theme)
+## ~~Dark mode (light + dark theme)~~ — shipped
 
-**Issue:** [#1](https://github.com/jpmonck/dao/issues/1)
+**Issue:** [#1](https://github.com/jpmonck/dao/issues/1) · **closed 2026-12-02**
 
-**Labels:** `area/ui`, `type/feature`, `size/m`
+This entry said "nothing renders it and `app/globals.css` defines only light
+values", which was true when it was written and was not true by the time it was
+read. What actually shipped differs from the plan below in one useful way: themes
+are chosen with a third **low-sensory** mode rather than only light/dark, because
+that request arrived later and belongs in the same control.
 
-**Why:** `next-themes` is already a dependency and `components/theme-provider.tsx`
-already exists, but nothing renders it and `app/globals.css` defines only light
-values. Users on a dark OS get a white page, and evening study is the main use
-case for a language app.
+- `components/theme/theme-config.ts` holds the modes (`light`, `dark`,
+  `low-sensory`), the `dao.theme.v1` key, and a dependency-free
+  `THEME_INIT_SCRIPT` that sets `html[data-mode]` in `<head>` before first paint.
+- `components/theme/theme-provider.tsx` follows `prefers-color-scheme` until the
+  learner makes an explicit choice, then stops following it.
+- `styles/theme.css` carries both token sets; `low-sensory` is a custom variant
+  that stills motion and flattens contrast rather than merely dimming it.
+- `components/theme/theme-toggle.tsx` is the accessible three-way control.
 
-**Scope**
+The original scope is preserved below because its acceptance criteria — no
+unreadable text in either theme, no first-paint flash, OS changes followed when
+unset — are what the shipped version was checked against.
+
+**Original scope**
 
 1. Add dark values for every token in the `@theme inline` block of
    `app/globals.css` (`background`, `foreground`, `card`, `popover`, `primary`,
    `secondary`, `muted`, `accent`, `destructive`, `border`, `input`, `ring`).
-2. Wrap the tree in `ThemeProvider` from `components/theme-provider.tsx` in
-   `app/layout.tsx` with `attribute="class"`, `defaultTheme="system"`,
-   `enableSystem`, and `disableTransitionOnChange`.
-3. Add a three-way toggle (light / dark / system) to the nav's user menu, with
-   an accessible label and an icon per state. It must not flash the wrong theme
-   on first paint, so set `suppressHydrationWarning` on `<html>` and do not read
-   the theme during SSR.
-4. Update `viewport.themeColor` so mobile browser chrome matches both themes
-   (use a `prefers-color-scheme` media pair rather than one fixed colour).
-5. Audit every hard-coded colour. Known offenders:
-   - `app/characters/[char]/page.tsx` uses `emerald`/`amber` palette classes for
-     the cue-reliability panels. These need `dark:` variants or token-based
-     equivalents, otherwise the "good cue" panel becomes unreadable in dark mode.
-   - Any `bg-white`, `text-black`, `bg-slate-*` outside the token system.
-6. Add a test or lint check that fails when a `@theme` colour token has no dark
-   counterpart, so tokens cannot drift again.
-7. Verify contrast meets WCAG AA (4.5:1 body text) in both themes, and that
+2. Wrap the tree in the theme provider in `app/layout.tsx` with
+   `defaultTheme="system"` and `enableSystem`, so the OS is followed by default.
+3. Add a three-way toggle to the nav's user menu, with an accessible label and an
+   icon per state. It must not flash the wrong theme on first paint, so set the
+   attribute from a blocking head script and never read the theme during SSR.
+4. Update `viewport.themeColor` so mobile browser chrome matches both themes.
+5. Audit every hard-coded colour, including the `emerald`/`amber` palette classes
+   in `app/characters/[char]/page.tsx`, which need token equivalents to stay
+   legible on a dark background.
+6. Verify contrast meets WCAG AA (4.5:1 body text) in both themes, and that
    Chinese glyphs at 11px stay legible on dark backgrounds.
-
-**Acceptance criteria**
-
-- Toggling light/dark/system persists across reloads and applies before first
-  paint (no flash).
-- No page has unreadable text in either theme; every token has both values.
-- The choice follows OS changes when set to "system".
-- Screenshots of `/characters`, `/characters/花`, `/hsk`, and `/placement` in both
-  themes are attached to the PR.
 
 **Out of scope:** per-page themes, high-contrast mode, custom accent colours.
