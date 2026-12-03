@@ -242,3 +242,62 @@ After adding your keys, verify they work:
 - **Azure Issues:** Check Azure Speech Services documentation
 - **App Issues:** See [SETUP_GUIDE.md](./SETUP_GUIDE.md) or [QUICK_START.md](./QUICK_START.md)
 
+---
+
+## Accounts (Supabase) — and the mailer
+
+Accounts are optional and they never unlock material. Two public variables are
+all the app itself needs:
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=https://<project-ref>.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=<anon key>
+```
+
+With neither set, the app runs signed out, keeps progress in the browser, and
+every auth page renders an "accounts unavailable" panel instead of a form that
+fails on submit. `SUPABASE_SERVICE_ROLE_KEY` is server-only and needed by
+`/api/sync` and account deletion; it must never carry a `NEXT_PUBLIC_` prefix.
+
+### What the mailer actually controls
+
+Sign-up and password reset use it differently, and the difference matters:
+
+| Flow | Needs the mailer? | Why |
+|---|---|---|
+| Sign-up | **No**, while `mailer_autoconfirm` is on | The account is confirmed immediately; no email is sent at all |
+| Log in | No | Password only |
+| Password reset | **Yes** | The link *is* the credential |
+| Email change | Yes | Confirmation link |
+
+So a deployment with no SMTP works indefinitely for sign-up and login, and
+password reset is the only flow that breaks. That is the current production
+state, and it is worth knowing before someone forgets a password.
+
+### To make reset deliver
+
+Three dashboard settings, all under **Authentication**:
+
+1. **SMTP**: Authentication → Emails → SMTP Settings. Supabase's built-in mailer
+   is rate-limited to a handful of messages an hour **per project, not per
+   learner**, so a shared link cannot rely on it. Any SMTP provider works.
+2. **Redirect allowlist**: Authentication → URL Configuration → *Redirect URLs*
+   must contain the callback for every origin that will be used, e.g.
+   `https://<your-domain>/auth/callback` and `http://localhost:4321/auth/callback`
+   for development. If the allowlist omits an origin, Supabase does **not**
+   error — it silently drops `redirectTo` and sends the link to the Site URL
+   instead, which is how a reset link ends up on a page that cannot accept it.
+3. **Templates**: the Recovery template must pass the token to the callback.
+   Either shape below works; the callback handles both.
+
+   ```html
+   <!-- PKCE (default for @supabase/ssr) -->
+   <a href="{{ .SiteURL }}/auth/callback?next=/auth/reset-password/confirm">Set a new password</a>
+
+   <!-- token_hash flow -->
+   <a href="{{ .SiteURL }}/auth/callback?token_hash={{ .TokenHash }}&type=recovery&next=/auth/reset-password/confirm">Set a new password</a>
+   ```
+
+Reset is PKCE-based, so the link only completes in the browser that requested
+it. The confirm page says so rather than failing as if the link were invalid.
+
