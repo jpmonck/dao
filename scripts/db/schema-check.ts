@@ -535,6 +535,45 @@ expectRefused(
   { role: "authenticated", sub: A },
 );
 
+// ---------------------------------------------------------------------------
+// Deleting an account deletes the account
+// ---------------------------------------------------------------------------
+
+// `/settings` tells a learner their account and everything in it can be deleted,
+// and `delete_own_account()` does the only thing it can: `DELETE FROM auth.users`.
+// Every learner table therefore has to cascade from that row. A table that
+// references `auth.users` without `ON DELETE CASCADE` makes the promise false in
+// the one situation where being wrong is unrecoverable — the learner is gone, the
+// rows are not, and nobody is left to complain.
+//
+// This is a ratchet rather than a one-off: the tables are correct today, and the
+// check exists so that the next one added is not silently exempt.
+expect(
+  "every table that references a user deletes with that user",
+  `SELECT coalesce(string_agg(conrelid::regclass::text, ', ' ORDER BY 1), '')
+     FROM pg_constraint
+     WHERE contype = 'f'
+       AND confrelid = 'auth.users'::regclass
+       AND confdeltype <> 'c';`,
+  "",
+);
+
+expect(
+  "no table keeps a user_id with nothing to delete it by",
+  `SELECT coalesce(string_agg(c.relname, ', ' ORDER BY 1), '')
+     FROM pg_class c
+     JOIN pg_namespace n ON n.oid = c.relnamespace
+     JOIN pg_attribute a ON a.attrelid = c.oid
+    WHERE n.nspname = 'public'
+      AND c.relkind = 'r'
+      AND a.attname = 'user_id'
+      AND NOT EXISTS (
+        SELECT 1 FROM pg_constraint k
+         WHERE k.conrelid = c.oid AND k.contype = 'f' AND k.confrelid = 'auth.users'::regclass
+      );`,
+  "",
+);
+
 expectRefused(
   "learner B cannot record evidence against learner A",
   `INSERT INTO public.atlas_evidence (user_id, milestone_id, status, source, measurement, measured_at)
