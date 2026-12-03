@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 import { displaySerif } from "@/lib/fonts/display";
 
 export const metadata: Metadata = {
-  title: "HSK spine",
+  title: "Lessons",
   description:
     "Browse the seven bands of the 2025 HSK syllabus, from HSK 1 to HSK 7-9.",
 };
@@ -52,7 +52,7 @@ export default function HskOverviewPage() {
             HSK 3.0 / 2025 syllabus
           </p>
           <h1 className="font-display text-display">
-            The HSK spine
+            Lessons
           </h1>
           <p className="text-base leading-relaxed text-muted-foreground">
             Seven bands, 175 short units. Every unit pairs a small word set with

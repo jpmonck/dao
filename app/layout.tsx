@@ -12,7 +12,7 @@ import {
 } from "@/lib/site/meta";
 
 /**
- * Page titles are written bare ("HSK spine", "The four tones") and the template
+ * Page titles are written bare ("Lessons", "The four tones") and the template
  * appends the brand. Every page used to carry its own "· Dao", which meant the
  * separator was a thing each author remembered, and half of them used "|"
  * instead.

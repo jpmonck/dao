@@ -170,7 +170,7 @@ export function LocalProgress() {
               Units
             </h2>
             <Link href="/hsk" className="text-sm font-medium text-primary underline underline-offset-4">
-              Browse the spine
+              Browse lessons
             </Link>
           </div>
           <p className="mt-1 text-sm text-muted-foreground">

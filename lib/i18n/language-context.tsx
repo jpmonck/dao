@@ -20,7 +20,7 @@ const translations: Record<Language, Record<string, string>> = {
     'nav.today': 'Today',
     'nav.dashboard': 'Dashboard',
     'nav.learn': 'Radicals',
-    'nav.curriculum': 'Curriculum',
+    'nav.curriculum': 'Lessons',
     'nav.review': 'Review',
     'nav.tutors': 'Tutors',
     'nav.converse': 'Converse',

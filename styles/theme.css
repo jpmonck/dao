@@ -423,9 +423,9 @@ details:not([open]) > :not(summary) {
   }
 
   /*
-   * A collapsed section is a control too. The disclosure triangles in the
-   * planner's "did not fit" note and the word tables were a bare 20px text
-   * line; padding grows the row without changing the glyph.
+   * A collapsed section is a control too. The disclosure triangles in the word
+   * tables were a bare 20px text line; padding grows the row without changing
+   * the glyph.
    */
   summary {
     padding-block: 0.75rem;

@@ -145,7 +145,7 @@ export function ReviewSession({ initialQueue }: ReviewSessionProps) {
             to be forgotten.
           </p>
           <Button asChild variant="outline">
-            <a href="/hsk">Browse the HSK spine</a>
+            <a href="/hsk">Browse lessons</a>
           </Button>
         </CardContent>
       </Card>

@@ -73,7 +73,7 @@ export const BREAKAGE_COPY: Record<Breakage, BreakageCopy> = {
 /** Where a learner can go when the failing page will not come back. */
 export const RECOVERY_LINKS: ReadonlyArray<{ href: string; label: string }> = [
   { href: "/today", label: "Today's session" },
-  { href: "/hsk", label: "Curriculum" },
+  { href: "/hsk", label: "Lessons" },
   { href: "/read", label: "Reading library" },
   { href: "/drills", label: "Drills" },
 ];

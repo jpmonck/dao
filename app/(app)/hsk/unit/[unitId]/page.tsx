@@ -207,7 +207,7 @@ export default async function HskUnitPage({
                     href="/hsk"
                     className="transition-colors duration-[160ms] hover:text-text"
                   >
-                    Curriculum
+                    Lessons
                   </Link>
                 </li>
                 <li aria-hidden="true" className="shrink-0 opacity-60">

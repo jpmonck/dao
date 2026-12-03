@@ -12,7 +12,7 @@ import { displaySerif } from "@/lib/fonts/display";
 export const metadata: Metadata = {
   title: "Planning",
   description:
-    "Why today looks the way it does: the spine plan, the atlas frontier and the shape you committed to. Start the session when you are ready.",
+    "Why today looks the way it does: the course plan, the atlas frontier and the shape you committed to. Start the session when you are ready.",
 };
 
 export default function PlanPage() {
@@ -38,7 +38,7 @@ export default function PlanPage() {
           </p>
           <h1 className="font-display text-display">Planning</h1>
           <p className="text-base leading-relaxed text-muted-foreground">
-            This is the view that explains the day: the spine plan, the atlas
+            This is the view that explains the day: the course plan, the atlas
             frontier and the shape you committed to, each block with its reason.
             The session itself lives on one screen, with a beginning and an end.
           </p>
@@ -70,7 +70,7 @@ export default function PlanPage() {
             Or let the graph decide
           </h2>
           <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-            The plan above walks the HSK spine. This one walks the atlas: pick a
+            The plan above walks the course. This one walks the atlas: pick a
             trail, and it schedules the milestone that unblocks the most, in the
             domain that is furthest behind. Tell it something failed and it
             answers with the cause instead of more of the same.
@@ -120,7 +120,7 @@ export default function PlanPage() {
 
         <nav aria-label="Related pages" className="mt-6 flex flex-wrap gap-2 text-sm">
           <Link href="/hsk" className="rounded-chip border border-border px-3 py-1.5 font-medium hover:bg-secondary">
-            Browse the spine
+            Browse lessons
           </Link>
           <Link href="/drills" className="rounded-chip border border-border px-3 py-1.5 font-medium hover:bg-secondary">
             All drills

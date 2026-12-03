@@ -88,7 +88,7 @@ export default function AtlasPage() {
                 href="/hsk"
                 className="rounded-chip underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >
-                HSK spine
+                Lessons
               </Link>
             </li>
             <li aria-hidden="true">/</li>
@@ -101,7 +101,7 @@ export default function AtlasPage() {
         <header className="mt-6 max-w-3xl space-y-3">
           <h1 className="font-display text-display">The atlas</h1>
           <p className="text-base leading-relaxed text-muted-foreground">
-            The lesson spine is a straight line because a syllabus has to be, not
+            The lesson list is a straight line because a syllabus has to be, not
             because anyone learns that way. This is the real shape: nine domains
             that advance at different rates, capabilities that enable each other,
             and failures that are caused by a different node than the one that

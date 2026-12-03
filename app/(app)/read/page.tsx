@@ -23,7 +23,7 @@ export default function ReadPage() {
           <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
             <li>
               <Link href="/hsk" className="underline-offset-4 hover:underline">
-                HSK spine
+                Lessons
               </Link>
             </li>
             <li aria-hidden="true">/</li>

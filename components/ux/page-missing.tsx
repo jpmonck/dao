@@ -52,7 +52,7 @@ export function PageMissing({ chrome = false }: PageMissingProps) {
           href="/hsk"
           className="rounded-chip border border-border px-3 py-1.5 font-medium text-text"
         >
-          Curriculum
+          Lessons
         </Link>
         <Link
           href="/read"

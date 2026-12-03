@@ -56,7 +56,7 @@ export default async function VocabularyPage({
           </p>
           <h1 className="font-display text-display">Vocabulary</h1>
           <p className="text-base leading-relaxed text-muted-foreground">
-            Every word in the spine, straight from the syllabus and open
+            Every word in the course, straight from the syllabus and open
             dictionaries. No account needed to browse.
           </p>
         </header>

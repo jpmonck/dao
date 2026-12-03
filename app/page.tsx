@@ -3,6 +3,7 @@ import {
   AudioLines,
   BookOpen,
   CalendarCheck,
+  Check,
   Compass,
   Headphones,
   ListChecks,
@@ -13,6 +14,7 @@ import {
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { DayOnePreview } from "@/components/landing/day-one-preview";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { displaySerif } from "@/lib/fonts/display";
 
@@ -95,7 +97,7 @@ export default function LandingPage() {
               Today
             </Link>
             <Link href="/hsk" className="hidden text-sm text-text-muted hover:text-text sm:inline">
-              HSK path
+              Lessons
             </Link>
             <Link href="/drills" className="hidden text-sm text-text-muted hover:text-text sm:inline">
               Drills
@@ -119,33 +121,59 @@ export default function LandingPage() {
       <main>
       {/* The one permitted gradient gesture in the product: a jade wash behind
           the hero only. Painted from --hero-wash so low-sensory can turn it off. */}
-      <div className="hero-wash">
-        <section className="container mx-auto px-4 py-20 text-center sm:py-24">
-          <p className="mx-auto mb-5 inline-flex rounded-full border border-brand/30 bg-brand/10 px-3 py-1 text-micro font-semibold uppercase text-brand">
-            HSK 1 → HSK 7–9, built end to end
-          </p>
-          <h1 className="mb-6 font-display text-display text-text">
-            Learn Mandarin the way
-            <br />
-            <span className="text-brand">ears and mouths actually learn</span>
-          </h1>
-          <p className="mx-auto mb-8 max-w-2xl text-lede text-text-muted">
-            Tone contrasts before vocabulary lists. Dialogue you can shadow before
-            grammar tables. A daily plan that says why each block is there. Every
-            word, example and line traced to the official HSK corpus.
-          </p>
-          <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <Button asChild size="lg" className="w-full sm:w-auto">
-              <Link href="/hsk/1">Start HSK 1 free</Link>
-            </Button>
-            <Button asChild size="lg" variant="outline" className="w-full sm:w-auto">
-              <Link href="/drills/tone">Try a tone drill</Link>
-            </Button>
+      <div className="hero-wash border-b border-border">
+        <section className="container mx-auto grid items-center gap-14 px-4 py-16 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:py-24">
+          <div>
+            <p className="mb-5 inline-flex rounded-full border border-brand/30 bg-brand/10 px-3 py-1 text-micro font-semibold uppercase text-brand">
+              Free for everyone · no account needed
+            </p>
+            <h1 className="font-display text-display text-text">
+              Learn Chinese from{" "}
+              <br />
+              <span className="text-brand">the sound up</span>
+            </h1>
+            <p className="mt-6 max-w-xl text-lede text-text-muted">
+              <span lang="zh-CN" className="font-medium text-text">
+                买
+              </span>{" "}
+              is to buy.{" "}
+              <span lang="zh-CN" className="font-medium text-text">
+                卖
+              </span>{" "}
+              is to sell. One tone apart — and the reason beginners stay quiet.
+              Dao starts where that fear is: the four tones first, then the words
+              built on them, then conversation. About ten minutes a day takes you
+              from{" "}
+              <span lang="zh-CN" className="font-medium text-text">
+                你好
+              </span>{" "}
+              to reading the news.
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <Button asChild size="lg" className="w-full sm:w-auto">
+                <Link href="/hsk/1">Start the first lesson</Link>
+              </Button>
+              <Button asChild size="lg" variant="outline" className="w-full sm:w-auto">
+                <Link href="/drills/tone">Hear a tone pair</Link>
+              </Button>
+            </div>
+            <ul className="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-caption text-text-muted">
+              <li className="inline-flex items-center gap-1.5">
+                <Check className="h-3.5 w-3.5 text-success" aria-hidden="true" />
+                No account needed
+              </li>
+              <li className="inline-flex items-center gap-1.5">
+                <Check className="h-3.5 w-3.5 text-success" aria-hidden="true" />
+                Every lesson free, permanently
+              </li>
+              <li className="inline-flex items-center gap-1.5">
+                <Check className="h-3.5 w-3.5 text-success" aria-hidden="true" />
+                Progress saved in this browser
+              </li>
+            </ul>
           </div>
-          <p className="mt-4 text-sm text-text-muted">
-            No account needed to drill, place, or record your pitch. Free, forever
-            — no subscription, no paid tier, nothing locked.
-          </p>
+
+          <DayOnePreview />
         </section>
       </div>
 
@@ -298,7 +326,7 @@ export default function LandingPage() {
               Today&apos;s session
             </Link>
             <Link href="/hsk" className="hover:text-text">
-              HSK spine
+              Lessons
             </Link>
             <Link href="/drills" className="hover:text-text">
               Drills

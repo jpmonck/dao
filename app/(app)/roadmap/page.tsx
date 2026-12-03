@@ -16,7 +16,7 @@ import { displaySerif } from "@/lib/fonts/display";
 export const metadata: Metadata = {
   title: "Ninety days",
   description:
-    "What three months of daily study actually buys, computed from the HSK spine at three volumes: the units you finish, the words you meet, and what that is not.",
+    "What three months of daily study actually buys, computed from the course at three volumes: the units you finish, the words you meet, and what that is not.",
 };
 
 const numberFormat = new Intl.NumberFormat("en-US");
@@ -104,7 +104,7 @@ export default function RoadmapPage() {
             What three months actually buys
           </h1>
           <p className="text-base leading-relaxed text-muted-foreground">
-            Not a promise, an arithmetic. The spine has {numberFormat.format(totalWords)}{" "}
+            Not a promise, an arithmetic. The course has {numberFormat.format(totalWords)}{" "}
             words in {numberFormat.format(bands.reduce((total, band) => total + band.units.length, 0))}{" "}
             units, so the question is only how many words a day you retain. This page
             runs that at three volumes and lays out the calendar each one produces.

@@ -116,7 +116,7 @@ export default async function CharacterPage({
                 href="/hsk"
                 className="rounded-chip underline-offset-4 hover:text-foreground hover:underline"
               >
-                HSK spine
+                Lessons
               </Link>
             </li>
             <li aria-hidden="true">/</li>

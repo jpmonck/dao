@@ -8,7 +8,7 @@ import { displaySerif } from "@/lib/fonts/display";
  * real 404, but it should not be the framework's bare "not found": the learner
  * followed a link and deserves to know where the course actually lives.
  *
- * The HSK spine (`/hsk/unit/<unitId>`) is the curriculum path, and it is free
+ * The Lessons page (`/hsk/unit/<unitId>`) is the curriculum path, and it is free
  * and readable without an account.
  */
 export default function LegacyLessonNotFound() {
@@ -23,7 +23,7 @@ export default function LegacyLessonNotFound() {
         </h1>
         <p className="mt-4 max-w-[64ch] text-body leading-[1.625] text-text-muted">
           The lesson library behind this link is not part of the current course.
-          The HSK spine is the real curriculum path: every unit is free, open to
+          Lessons is the real curriculum path: every unit is free, open to
           anonymous readers, and keeps its completion record in this browser.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
@@ -31,7 +31,7 @@ export default function LegacyLessonNotFound() {
             href="/hsk"
             className="rounded-sm bg-brand px-4 py-2 text-small font-semibold text-brand-contrast transition-opacity duration-[160ms] hover:opacity-90"
           >
-            Browse the HSK spine
+            Browse lessons
           </Link>
           <Link
             href="/today"

@@ -459,7 +459,7 @@ export function TodayView({ unitsByBand, defaultBand }: TodayViewProps) {
           ) : null}
           {spine?.complete ? (
             <p className="mt-1.5 max-w-[64ch] text-small leading-relaxed text-text-muted">
-              <span className="text-micro uppercase">Spine complete </span>
+              <span className="text-micro uppercase">Course complete </span>
               Every unit from HSK 1 to HSK 7 is marked complete in this browser.
               What is left is retention, speaking and the atlas — no new unit is
               being withheld from you.
@@ -559,22 +559,21 @@ export function TodayView({ unitsByBand, defaultBand }: TodayViewProps) {
             </ol>
 
             {preview.dropped.length > 0 ? (
-              <details className="mt-4 border-b border-border pb-4">
-                <summary className="cursor-pointer text-small font-medium text-text">
-                  {preview.dropped.length} block
-                  {preview.dropped.length === 1 ? "" : "s"} did not fit
-                </summary>
-                <ul className="mt-2 space-y-1 text-small text-text-muted">
-                  {preview.dropped.map((entry) => (
-                    <li key={entry.title}>
-                      <span className="font-medium text-text">
-                        {entry.title}
-                      </span>{" "}
-                      — {entry.reason}
-                    </li>
-                  ))}
-                </ul>
-              </details>
+              /*
+                The planner's arithmetic stays in the planner. What a learner
+                needs to know is that a short day trims the session rather than
+                costing them anything — not which block was one minute short.
+                The reasons still exist in `preview.dropped` for the tests and
+                for anyone reading the composer.
+              */
+              <p className="mt-4 max-w-[64ch] border-b border-border pb-4 text-small leading-relaxed text-text-muted">
+                Today is sized to the time you have.{" "}
+                {preview.dropped.length === 1
+                  ? "One thing waits"
+                  : `${preview.dropped.length} things wait`}{" "}
+                for a day with more room — nothing is lost, it simply comes
+                round again.
+              </p>
             ) : null}
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -789,7 +788,7 @@ export function TodayView({ unitsByBand, defaultBand }: TodayViewProps) {
             href="/hsk"
             className="font-medium text-brand underline underline-offset-4 transition-colors duration-[160ms] hover:text-text"
           >
-            Browse the spine
+            Browse lessons
           </Link>
         </nav>
       </div>

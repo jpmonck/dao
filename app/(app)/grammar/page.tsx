@@ -57,7 +57,7 @@ export default async function GrammarPage({
           </p>
           <h1 className="font-display text-display">Grammar</h1>
           <p className="text-base leading-relaxed text-muted-foreground">
-            Every grammar point in the spine, with the official pattern and example.
+            Every grammar point in the course, with the official pattern and example.
             Explanations marked as drafts are our plain-language reading, not an
             official translation.
           </p>

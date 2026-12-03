@@ -65,7 +65,7 @@ function ShapeCard({ shape }: { shape: StudyShape }) {
           ["Weekly", `${hoursPerWeek(shape)} h`],
           ["Yearly", `${Math.round(yearlyHours(shape))} h`],
           ["Proficiency", `${years < 10 ? years.toFixed(1) : Math.round(years)} yr`],
-          ["Lesson spine", `${Math.round(weeks)} wk`],
+          ["Course length", `${Math.round(weeks)} wk`],
         ].map(([label, value]) => (
           <div key={label} className="rounded-chip border border-border/70 bg-background/40 px-2.5 py-2">
             <dt className="text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
@@ -202,7 +202,7 @@ export default function ShapesPage() {
                 {LESSON_SPINE_HOURS.toFixed(1)} h
               </p>
               <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                The entire deliberate lesson content of HSK 1–9, at the spine&apos;s
+                The entire deliberate lesson content of HSK 1–9, at the course&apos;s
                 own target minutes. It is a small, finite thing. Anyone can finish
                 it in a week at eight hours a day — and still not read a
                 newspaper, because decoding lessons is not where fluency comes
@@ -220,9 +220,9 @@ export default function ShapesPage() {
             </div>
           </div>
           <p className="mt-3 border-t border-border pt-3 text-sm leading-relaxed text-muted-foreground">
-            The gap between those two numbers is the whole story. Lessons stay a
-            small slice of every shape, and the slices of review, input and output
-            grow instead. That is also why volume does not scale linearly: past
+            The gap between those two numbers is the whole story. Lesson time
+            stays a small slice of every shape, and the slices of review, input
+            and output grow instead. That is also why volume does not scale linearly: past
             roughly three hours of deliberate work a day, extra time is only
             productive as input and speaking.
           </p>
