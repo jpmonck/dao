@@ -14,7 +14,14 @@
 
 import type { EvidenceRecord } from "@/lib/atlas/evidence";
 import { MILESTONES } from "@/lib/atlas/milestones";
-import type { CardPull, CardPush, EvidencePush } from "@/lib/sync/merge";
+import { parsePracticeAttempt } from "@/lib/drills/local-log";
+import {
+  attemptFingerprint,
+  type AttemptPush,
+  type CardPull,
+  type CardPush,
+  type EvidencePush,
+} from "@/lib/sync/merge";
 
 export const SYNC_EVIDENCE_SOURCES: ReadonlySet<EvidenceRecord["source"]> = new Set([
   "tone-drill",
@@ -110,4 +117,51 @@ export function parseCardPull(value: unknown): CardPull | null {
   if (typeof unitId !== "string" || unitId.length === 0 || unitId.length > 32) return null;
 
   return { ...push, hanzi, pinyin, gloss, band, unitId };
+}
+
+/**
+ * One practice row from a client.
+ *
+ * The drill-specific fields are validated by the browser's own parser, so a row
+ * the log would drop on read cannot be stored on write. The fingerprint is then
+ * recomputed and compared: identity is derived from content by one function, and
+ * a client that sends its own id could otherwise collide with a different row.
+ */
+export function parseAttemptPush(value: unknown): AttemptPush | null {
+  if (!isObject(value)) return null;
+
+  const { fingerprint, at, kind, band, correct, payload } = value;
+  if (typeof fingerprint !== "string" || fingerprint.length === 0 || fingerprint.length > 200) {
+    return null;
+  }
+  if (typeof at !== "string" || Number.isNaN(Date.parse(at))) return null;
+  if (typeof correct !== "boolean") return null;
+  if (typeof band !== "number" || !Number.isInteger(band) || band < 1 || band > 7) return null;
+  if (payload !== undefined && !isObject(payload)) return null;
+
+  const candidate = { at, kind, band, correct, ...(payload ?? {}) };
+  const attempt = parsePracticeAttempt(candidate);
+  if (!attempt) return null;
+
+  const derived = attemptFingerprint(attempt);
+  if (derived !== fingerprint) return null;
+
+  return {
+    fingerprint: derived,
+    at: new Date(attempt.at).toISOString(),
+    kind: attempt.kind,
+    band: attempt.band,
+    correct: attempt.correct,
+    payload: attemptToPayload(attempt),
+  };
+}
+
+/** The fields that are not columns, as the row carries them. */
+function attemptToPayload(attempt: ReturnType<typeof parsePracticeAttempt> & object): Record<string, unknown> {
+  const payload: Record<string, unknown> = {};
+  for (const [key, value] of Object.entries(attempt)) {
+    if (key === "at" || key === "kind" || key === "band" || key === "correct") continue;
+    payload[key] = value;
+  }
+  return payload;
 }

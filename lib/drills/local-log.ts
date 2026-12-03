@@ -165,6 +165,19 @@ function wholeCount(value: unknown, min: number, max: number): number | null {
   return value;
 }
 
+/**
+ * Validate one row, exactly as this browser stores it.
+ *
+ * Exported because the server needs the same rule: `POST /api/sync` accepts the
+ * practice log, and a second validator written there would drift from this one
+ * the first time a drill added a field. A row the browser would drop on read
+ * must not be accepted on write, or the log would look synced and lose the row
+ * the next time the page loaded.
+ */
+export function parsePracticeAttempt(value: unknown): PracticeAttempt | null {
+  return parseAttempt(value);
+}
+
 function parseAttempt(value: unknown): PracticeAttempt | null {
   if (typeof value !== "object" || value === null) return null;
   const record = value as Record<string, unknown>;

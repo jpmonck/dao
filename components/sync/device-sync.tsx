@@ -3,10 +3,38 @@
 import { useEffect, useRef } from "react";
 
 import { readEvidence, recordEvidence } from "@/lib/atlas/evidence";
+import { PRACTICE_LOG_KEY, parsePracticeLog, readPracticeLog } from "@/lib/drills/local-log";
 import { readLocalReviewCards, writeLocalReviewCards } from "@/lib/review/local";
 import { createOptionalClient } from "@/lib/supabase/client";
-import { buildSyncPayload, evidenceToPull, mergeCards, type CardPull, type EvidencePush } from "@/lib/sync/merge";
-import { parseCardPull } from "@/lib/sync/validate";
+import {
+  attemptFromRow,
+  buildSyncPayload,
+  evidenceToPull,
+  mergeAttempts,
+  mergeCards,
+  type AttemptPush,
+  type CardPull,
+  type EvidencePush,
+} from "@/lib/sync/merge";
+import { parseAttemptPush, parseCardPull } from "@/lib/sync/validate";
+
+/**
+ * Write the merged log back, and only when something was actually added.
+ *
+ * `recordPracticeAttempt` is not used: it appends one row at a time and would
+ * re-read and re-write the store once per row. Going through the same
+ * `parsePracticeLog` the app reads with means a row this module cannot validate
+ * never reaches storage.
+ */
+function writePracticeLog(log: readonly unknown[]): void {
+  try {
+    const raw = JSON.stringify(log);
+    const clean = parsePracticeLog(raw);
+    window.localStorage.setItem(PRACTICE_LOG_KEY, JSON.stringify(clean));
+  } catch {
+    // Blocked storage or a full quota: the browser still holds the rest.
+  }
+}
 
 /**
  * Carries progress between devices, and renders nothing.
@@ -16,8 +44,9 @@ import { parseCardPull } from "@/lib/sync/validate";
  * and does two things in this order:
  *
  *  1. Push: what this browser has, which the server may not.
- *  2. Pull: what the server has, which this browser may not — milestones and
- *     the review deck, because the deck is where the scheduling lives.
+ *  2. Pull: what the server has, which this browser may not — milestones, the
+ *     review deck (where the scheduling lives) and the practice log (where the
+ *     drill history lives).
  *
  * Push before pull on purpose. A learner who answered cards offline and then
  * opened a new device should not have the new device's stale copy read back into
@@ -52,7 +81,7 @@ export function DeviceSync() {
       if (cancelled || running.current || syncedFor.current === userId) return;
       running.current = true;
       try {
-        const payload = buildSyncPayload(readEvidence(), readLocalReviewCards());
+        const payload = buildSyncPayload(readEvidence(), readLocalReviewCards(), readPracticeLog());
 
         const pushed = await fetch(ENDPOINT, {
           method: "POST",
@@ -68,7 +97,11 @@ export function DeviceSync() {
         const pulled = await fetch(ENDPOINT, { method: "GET", cache: "no-store" });
         if (!pulled.ok) return;
 
-        const body = (await pulled.json()) as { evidence?: unknown; cards?: unknown };
+        const body = (await pulled.json()) as {
+          evidence?: unknown;
+          cards?: unknown;
+          attempts?: unknown;
+        };
         if (!Array.isArray(body.evidence)) return;
 
         // Re-read the store rather than reusing the array sent above: a drill in
@@ -96,6 +129,21 @@ export function DeviceSync() {
           }
           const merged = mergeCards(readLocalReviewCards(), remote);
           if (merged.added > 0 || merged.updated > 0) writeLocalReviewCards(merged.cards);
+        }
+
+        // The practice log is the third half. It is what aims tomorrow's tones
+        // and what most milestones actually read, so a device that arrives with
+        // milestones and a deck but an empty log is shown a beginner's plan.
+        if (Array.isArray(body.attempts)) {
+          const remote: AttemptPush[] = [];
+          for (const entry of body.attempts) {
+            const parsed = parseAttemptPush(entry);
+            if (parsed) remote.push(parsed);
+          }
+          if (remote.length > 0) {
+            const merged = mergeAttempts(readPracticeLog(), remote.map(attemptFromRow));
+            if (merged.added > 0) writePracticeLog(merged.log);
+          }
         }
 
         // Only after a successful round trip is this user considered carried, so

@@ -20,6 +20,12 @@
  *    hand them over, rather than each step re-reading a store that another
  *    step has just changed.
  *
+ * The practice log is the exception that proves the rule: it is append-only, so
+ * its merge is a set union rather than a conflict rule. There is no "newer work"
+ * to prefer because nothing is ever replaced — an answer is a fact that
+ * happened. Union is the one merge that cannot lose work by being run twice, out
+ * of order, or from two devices at once.
+ *
  * Nothing in this file talks to the network or to a database. `POST /api/sync`
  * applies the same rules in SQL, and `scripts/db/schema-check.ts` asserts the
  * SQL agrees with these — a merge rule that exists twice must be tested twice.
@@ -29,6 +35,7 @@ import {
   resolveEvidence,
   type EvidenceRecord,
 } from "@/lib/atlas/evidence";
+import type { PracticeAttempt } from "@/lib/drills/local-log";
 import type { LocalReviewCard } from "@/lib/review/local";
 import { itemKindFor } from "@/lib/review/session";
 
@@ -58,6 +65,7 @@ export interface CardPush {
 export interface SyncPayload {
   evidence: EvidencePush[];
   cards: CardPush[];
+  attempts: AttemptPush[];
 }
 
 /** What the server returns: its own resolved evidence, for the browser to merge. */
@@ -316,9 +324,136 @@ export const MAX_CARDS_PER_SYNC = 400;
 export function buildSyncPayload(
   evidence: ReadonlyArray<EvidenceRecord>,
   cards: ReadonlyArray<LocalReviewCard>,
+  log: ReadonlyArray<PracticeAttempt> = [],
 ): SyncPayload {
   return {
     evidence: evidenceToPush(evidence).slice(0, MAX_EVIDENCE_PER_SYNC),
     cards: cardsToPush(cards).slice(0, MAX_CARDS_PER_SYNC),
+    attempts: attemptsToPush(log).slice(0, MAX_ATTEMPTS_PER_PUSH),
   };
 }
+
+// ---------------------------------------------------------------------------
+// The practice log
+// ---------------------------------------------------------------------------
+
+/** A practice row as the server stores it: the four columns, plus the rest. */
+export interface AttemptPush {
+  fingerprint: string;
+  at: string;
+  kind: PracticeAttempt["kind"];
+  band: number;
+  correct: boolean;
+  /** Everything that is not a column, already validated by `parseAttempt`. */
+  payload: Record<string, unknown>;
+}
+
+/** The four fields that identify a row; everything else is describing it. */
+const ATTEMPT_KEYS: ReadonlyArray<keyof PracticeAttempt> = ["tones", "point", "exerciseId", "mode", "audio", "characters", "charactersCorrect", "rank", "passageChars", "elapsedMs", "talker", "syllables", "syllablesCounted"];
+
+/**
+ * A row's identity, derived from its own content.
+ *
+ * It must be stable across a push, a store round trip and a second device, so it
+ * is built from the fields and never from an insert order or a random id. Time,
+ * kind and verdict alone would collapse two different items answered in the same
+ * millisecond; adding the item matters, because a grammar drill answers several
+ * points in a burst and losing one of them silently would look like a learner
+ * who answered nothing.
+ *
+ * The one genuine collapse is answering the *same item* twice in the same
+ * millisecond with the same verdict. That is indistinguishable from one answer,
+ * and treating it as two would let a retry inflate a count.
+ */
+export function attemptFingerprint(attempt: PracticeAttempt): string {
+  const at = new Date(attempt.at).toISOString();
+  const parts = [
+    at,
+    attempt.kind,
+    attempt.correct ? "1" : "0",
+    attempt.point ?? "",
+    attempt.exerciseId ?? "",
+    attempt.tones ? attempt.tones.join(".") : "",
+  ];
+  return parts.join("|");
+}
+
+/** One row, in the shape the route sends and the server stores. */
+export function attemptToPush(attempt: PracticeAttempt): AttemptPush {
+  const payload: Record<string, unknown> = {};
+  for (const key of ATTEMPT_KEYS) {
+    const value = attempt[key];
+    if (value !== undefined) payload[key] = value;
+  }
+  return {
+    fingerprint: attemptFingerprint(attempt),
+    at: new Date(attempt.at).toISOString(),
+    kind: attempt.kind,
+    band: attempt.band,
+    correct: attempt.correct,
+    payload,
+  };
+}
+
+/** A stored row back into the log's own shape, for `parseAttempt` to check. */
+export function attemptFromRow(row: AttemptPush): PracticeAttempt {
+  return {
+    at: new Date(row.at).toISOString(),
+    kind: row.kind,
+    band: row.band,
+    correct: row.correct,
+    ...(row.payload as Omit<PracticeAttempt, "at" | "kind" | "band" | "correct">),
+  };
+}
+
+/**
+ * The newest rows worth sending.
+ *
+ * The log is capped at 500 in the browser and the route accepts far fewer per
+ * request, so the tail is what travels: an old row the server is missing is a
+ * row the app itself can no longer read.
+ */
+export function attemptsToPush(log: ReadonlyArray<PracticeAttempt>): AttemptPush[] {
+  const seen = new Set<string>();
+  const out: AttemptPush[] = [];
+  for (let index = log.length - 1; index >= 0; index -= 1) {
+    const row = attemptToPush(log[index]);
+    if (seen.has(row.fingerprint)) continue;
+    seen.add(row.fingerprint);
+    out.push(row);
+  }
+  return out;
+}
+
+export interface AttemptMerge {
+  log: PracticeAttempt[];
+  /** Rows this browser had never seen. */
+  added: number;
+}
+
+/**
+ * Union the server's rows into this browser's log.
+ *
+ * Both sides are already validated — the browser by `parseAttempt` on read, the
+ * route by the same parser after stripping the column shape — so this compares
+ * identity, not content. Order is time, because every reader of the log (weak
+ * tones, the milestone rules, "recent" windows) assumes it.
+ */
+export function mergeAttempts(
+  local: ReadonlyArray<PracticeAttempt>,
+  remote: ReadonlyArray<PracticeAttempt>,
+): AttemptMerge {
+  const known = new Set(local.map((attempt) => attemptFingerprint(attempt)));
+  const added: PracticeAttempt[] = [];
+  for (const attempt of remote) {
+    const fingerprint = attemptFingerprint(attempt);
+    if (known.has(fingerprint)) continue;
+    known.add(fingerprint);
+    added.push(attempt);
+  }
+  if (added.length === 0) return { log: local.slice(), added: 0 };
+  const log = [...local, ...added].sort((left, right) => Date.parse(left.at) - Date.parse(right.at));
+  return { log, added: added.length };
+}
+
+export const MAX_ATTEMPTS_PER_PUSH = 200;

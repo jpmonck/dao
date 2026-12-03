@@ -65,6 +65,7 @@ const MIGRATIONS = [
   "scripts/013_public_content_rls.sql",
   "scripts/014_atlas_evidence.sql",
   "scripts/015_delete_own_account.sql",
+  "scripts/016_practice_log.sql",
 ];
 
 /** Tables the product queries. A missing one is a 500 at run time, not a build error. */
@@ -94,6 +95,7 @@ const REQUIRED_TABLES = [
   "user_learning_path",
   "objective_completions",
   "atlas_evidence",
+  "practice_attempts",
 ];
 
 /** Content a signed-out reader must reach, because every lesson is free. */
@@ -189,7 +191,17 @@ function expectRefused(description: string, statement: string, as: Role = {}): v
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
       if (message.startsWith("it succeeded")) throw error;
-      if (!/permission denied|row-level security|violates foreign key/i.test(message)) {
+      // Three different refusals, and the difference is the point. A policy or a
+      // grant means "not yours"; a foreign key means "that parent does not
+      // exist"; a check constraint means "this value is not a row". Each is a
+      // real refusal, and each is a different bug when it fires unexpectedly —
+      // so all three count as refused, and anything else (a typo in a column
+      // name, a missing table) still fails the check rather than passing it.
+      if (
+        !/permission denied|row-level security|violates foreign key|violates check constraint/i.test(
+          message,
+        )
+      ) {
         throw new Error(`refused for the wrong reason: ${message.split("\n")[0]}`);
       }
     }
@@ -327,6 +339,7 @@ const CANARIES: Array<{ table: string; insert: string; visible: string }> = [
   { table: "objective_completions", insert: `INSERT INTO public.objective_completions (user_id, objective_id) VALUES ('${A}', 'canary-obj')`, visible: `SELECT count(*) FROM public.objective_completions WHERE user_id = '${A}'` },
   { table: "atlas_evidence", insert: `INSERT INTO public.atlas_evidence (user_id, milestone_id, status, source, measurement, measured_at) VALUES ('${A}', 'sound.tones-isolated', 'passed', 'tone-drill', '9 of 10', now())`, visible: `SELECT count(*) FROM public.atlas_evidence WHERE user_id = '${A}'` },
   { table: "user_achievements", insert: `INSERT INTO public.user_achievements (user_id, achievement_type, achievement_tier, achievement_name) VALUES ('${A}', 'streak', 'bronze', 'Canary')`, visible: `SELECT count(*) FROM public.user_achievements WHERE user_id = '${A}'` },
+  { table: "practice_attempts", insert: `INSERT INTO public.practice_attempts (user_id, fingerprint, at, kind, band, correct) VALUES ('${A}', 'canary|tone|1', now(), 'tone', 1, true)`, visible: `SELECT count(*) FROM public.practice_attempts WHERE user_id = '${A}'` },
 ];
 
 for (const { table, insert } of CANARIES) {
@@ -454,6 +467,15 @@ expect(
 
 // Cards, the same way: `POST /api/sync` upserts whatever the device sends, and
 // the trigger is what stops a stale device from rewinding a card.
+// The practice log is append-only, so the only rule the database has to hold is
+// that a replay is a no-op. The route inserts with `ON CONFLICT DO NOTHING`;
+// this proves that phrase does what it says for the unique key it relies on —
+// a second push of the same fingerprint must not raise and must not add a row.
+const pushAttempt = (fingerprint: string, at: string) => `INSERT INTO public.practice_attempts
+  (user_id, fingerprint, at, kind, band, correct)
+  VALUES ('${A}', '${fingerprint}', '${at}', 'tone', 1, true)
+  ON CONFLICT (user_id, fingerprint) DO NOTHING`;
+
 const pushCard = (lastReview: string, reps: string) => `INSERT INTO public.hsk_item_progress
     (user_id, item_kind, item_id, stability, difficulty, reps, lapses, last_review, due, state)
   VALUES ('${A}', 'word', 'sync-canary', 1, 5, ${reps}, 0, '${lastReview}', '2027-01-01T00:00:00Z', 'review')
@@ -477,6 +499,39 @@ expect(
   `SELECT reps::text || '/' || to_char(last_review AT TIME ZONE 'UTC', 'YYYY-MM-DD')
      FROM public.hsk_item_progress WHERE user_id = '${A}' AND item_id = 'sync-canary';`,
   "4/2026-11-10",
+  { role: "authenticated", sub: A },
+);
+
+expectAllowed("a practice row is stored", pushAttempt("canary|tone|1", "2026-11-02T09:00:00Z"), {
+  role: "authenticated",
+  sub: A,
+});
+
+expectAllowed(
+  "a replayed practice row is accepted and changes nothing",
+  pushAttempt("canary|tone|1", "2026-11-02T09:00:00Z"),
+  { role: "authenticated", sub: A },
+);
+
+expect(
+  "the replay added no second row, because the union is a set",
+  `SELECT count(*)::text FROM public.practice_attempts
+     WHERE user_id = '${A}' AND fingerprint = 'canary|tone|1';`,
+  "1",
+  { role: "authenticated", sub: A },
+);
+
+expectRefused(
+  "learner B cannot write a practice row as learner A",
+  `INSERT INTO public.practice_attempts (user_id, fingerprint, at, kind, band, correct)
+   VALUES ('${A}', 'forged|tone|1', now(), 'tone', 1, true);`,
+  { role: "authenticated", sub: B },
+);
+
+expectRefused(
+  "a practice row outside the syllabus bands is refused",
+  `INSERT INTO public.practice_attempts (user_id, fingerprint, at, kind, band, correct)
+   VALUES ('${A}', 'canary|band|9', now(), 'tone', 9, true);`,
   { role: "authenticated", sub: A },
 );
 
