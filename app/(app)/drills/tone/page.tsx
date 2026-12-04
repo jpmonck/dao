@@ -12,6 +12,7 @@ import { loadToneVoiceManifest } from "@/lib/audio/tone-voices";
 import {
   indexRecordedSyllables,
   rebuildTrialFromRecording,
+  recordedCount,
 } from "@/lib/drills/tone-pair-audio";
 import { displaySerif } from "@/lib/fonts/display";
 
@@ -84,6 +85,7 @@ export default async function ToneDrillPage({
   const trials = picked.map((trial, position) =>
     rebuildTrialFromRecording(trial, recorded, manifest, position),
   );
+  const recordedPrompts = recordedCount(trials);
   const stats = getMinimalPairStats(index);
   const bandStats = stats.byBand[String(band)];
   const sizeStats = stats.bySyllables[String(syllables)];
@@ -196,6 +198,11 @@ export default async function ToneDrillPage({
           {bandStats && bandStats.buckets < 10
             ? " This band is thin; fewer than ten contrasts can be drawn from it."
             : null}
+        </p>
+        <p className="mt-1 text-xs text-muted-foreground">
+          {recordedPrompts > 0
+            ? `${recordedPrompts} of ${trials.length} prompts in this set are studio recordings in six voices; the rest use your system's Mandarin voice. Only syllables whose four tones were all recorded can be played from a clip.`
+            : "None of the prompts in this set have a studio recording, so they use your system's Mandarin voice, and the drill says so if you have none installed."}
         </p>
 
         <section aria-labelledby="drill-heading" className="mt-8">

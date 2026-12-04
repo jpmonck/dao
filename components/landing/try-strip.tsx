@@ -50,7 +50,7 @@ export function TryStrip() {
           <ToneContrast rows={tones} />
         </div>
         <Link
-          href="/drills/tone"
+          href="/drills/tones"
           className="mt-2 inline-block text-small font-medium text-brand hover:underline"
         >
           Full tone drill →
