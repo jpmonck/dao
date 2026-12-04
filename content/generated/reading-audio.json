@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T08:09:19.812Z",
+  "generatedAt": "2026-12-04T08:18:20.032Z",
   "provider": "azure",
   "talkers": {
     "zh-CN-XiaoxiaoNeural": {
@@ -24787,6 +24787,1910 @@
       "bytes": 12384,
       "voice": "zh-CN-XiaozhenNeural",
       "talker": "xiaozhen"
+    },
+    "rd-b6-51#0": {
+      "lang": "zh",
+      "text": "“这个方案我们不能按期交。”",
+      "file": "/audio/reading/6362c1643acd8d249db0b45ee70584c24497eb55.mp3",
+      "bytes": 15984,
+      "voice": "zh-CN-YunfengNeural",
+      "talker": "yunfeng"
+    },
+    "rd-b6-51#1": {
+      "lang": "zh",
+      "text": "“为什么？",
+      "file": "/audio/reading/e9ec999ea6fcb40e5da2a19939c03a6ce07869e5.mp3",
+      "bytes": 10080,
+      "voice": "zh-CN-YunfengNeural",
+      "talker": "yunfeng"
+    },
+    "rd-b6-51#2": {
+      "lang": "zh",
+      "text": "上个月不是说没问题吗？”",
+      "file": "/audio/reading/247398448657bd6ef1f6c79d94c03d3e3b7bd819.mp3",
+      "bytes": 16416,
+      "voice": "zh-CN-YunfengNeural",
+      "talker": "yunfeng"
+    },
+    "rd-b6-51#3": {
+      "lang": "zh",
+      "text": "“客户改了三次要求，每次改，前面的工作就要重做。”",
+      "file": "/audio/reading/a8b8750a6571421480dcc89af6e680fdb7ed9903.mp3",
+      "bytes": 28800,
+      "voice": "zh-CN-YunfengNeural",
+      "talker": "yunfeng"
+    },
+    "rd-b6-51#4": {
+      "lang": "zh",
+      "text": "“你早点儿告诉我就好了。”",
+      "file": "/audio/reading/350b122e37288a74bbb2863ef3c7aff441acaba6.mp3",
+      "bytes": 14688,
+      "voice": "zh-CN-YunfengNeural",
+      "talker": "yunfeng"
+    },
+    "rd-b6-51#5": {
+      "lang": "zh",
+      "text": "“我也是昨天才知道全部要求。",
+      "file": "/audio/reading/ebc2dac252da9b71b5a9f59656469de9635ce14d.mp3",
+      "bytes": 16848,
+      "voice": "zh-CN-YunfengNeural",
+      "talker": "yunfeng"
+    },
+    "rd-b6-51#6": {
+      "lang": "zh",
+      "text": "现在有两个办法：一是加班，二是跟客户谈新的时间。”",
+      "file": "/audio/reading/aa65c1f2a02273ec53a976531fdc2a2d49f25216.mp3",
+      "bytes": 31104,
+      "voice": "zh-CN-YunfengNeural",
+      "talker": "yunfeng"
+    },
+    "rd-b6-51#7": {
+      "lang": "zh",
+      "text": "“加班解决不了根本问题。",
+      "file": "/audio/reading/4840131b8d4497f20dc5b55faa1d57f5c4eee0a2.mp3",
+      "bytes": 15840,
+      "voice": "zh-CN-YunfengNeural",
+      "talker": "yunfeng"
+    },
+    "rd-b6-51#8": {
+      "lang": "zh",
+      "text": "明天开会，你把情况说清楚，别让人以为我们在找理由。”",
+      "file": "/audio/reading/09e6d062057dbba770326a9e437246f5102cbe37.mp3",
+      "bytes": 27936,
+      "voice": "zh-CN-YunfengNeural",
+      "talker": "yunfeng"
+    },
+    "rd-b6-51#9": {
+      "lang": "zh",
+      "text": "“好。",
+      "file": "/audio/reading/9235ad392f28c91cda9aca8b36225d645b2f574d.mp3",
+      "bytes": 9072,
+      "voice": "zh-CN-YunfengNeural",
+      "talker": "yunfeng"
+    },
+    "rd-b6-51#10": {
+      "lang": "zh",
+      "text": "我也建议以后每个星期和客户对一次，不要等到最后。”",
+      "file": "/audio/reading/ca276a51beab449f8d124b528e43f2542d165af5.mp3",
+      "bytes": 25776,
+      "voice": "zh-CN-YunfengNeural",
+      "talker": "yunfeng"
+    },
+    "rd-b6-51#11": {
+      "lang": "zh",
+      "text": "“那客户那边我去说。”",
+      "file": "/audio/reading/ad0e0e4873d8db4052002f7816e061f75ee1c3cf.mp3",
+      "bytes": 13680,
+      "voice": "zh-CN-YunfengNeural",
+      "talker": "yunfeng"
+    },
+    "rd-b6-51#12": {
+      "lang": "zh",
+      "text": "“谢谢。",
+      "file": "/audio/reading/d46b2bc8e61636e35ff454a06a07c74c0fc24351.mp3",
+      "bytes": 9216,
+      "voice": "zh-CN-YunfengNeural",
+      "talker": "yunfeng"
+    },
+    "rd-b6-51#13": {
+      "lang": "zh",
+      "text": "你帮了大忙。”",
+      "file": "/audio/reading/0f6cae122e08bde3de5d6808a822677b557713d0.mp3",
+      "bytes": 11664,
+      "voice": "zh-CN-YunfengNeural",
+      "talker": "yunfeng"
+    },
+    "rd-b6-51#14": {
+      "lang": "zh",
+      "text": "以后每个月我们开一次这样的会，问题早一点儿说出来。",
+      "file": "/audio/reading/62daf83495674dc5e9936cb3d99f843fa2d5775f.mp3",
+      "bytes": 24912,
+      "voice": "zh-CN-YunfengNeural",
+      "talker": "yunfeng"
+    },
+    "rd-b6-52#0": {
+      "lang": "zh",
+      "text": "“老师，孩子这次考试没有考好，是不是上课不认真？”",
+      "file": "/audio/reading/f71ecac1bd766cf3be98e6528f5a9c967540831e.mp3",
+      "bytes": 27504,
+      "voice": "zh-CN-YunfengNeural",
+      "talker": "yunfeng"
+    },
+    "rd-b6-52#1": {
+      "lang": "zh",
+      "text": "“我理解您着急。",
+      "file": "/audio/reading/e3a6fc9027d433e5f25c2f226e390861a8ffb55d.mp3",
+      "bytes": 12096,
+      "voice": "zh-CN-YunfengNeural",
+      "talker": "yunfeng"
+    },
+    "rd-b6-52#2": {
+      "lang": "zh",
+      "text": "但我看他不是不认真，是方法不对。”",
+      "file": "/audio/reading/15c5503d38f9366f2831f0698cd37d1e1a7f4ae6.mp3",
+      "bytes": 19728,
+      "voice": "zh-CN-YunfengNeural",
+      "talker": "yunfeng"
+    },
+    "rd-b6-52#3": {
+      "lang": "zh",
+      "text": "“他每天晚上学到十一点。”",
+      "file": "/audio/reading/b6431273d6891cf9f33542c65b1bb9fe55ac50bf.mp3",
+      "bytes": 16128,
+      "voice": "zh-CN-YunfengNeural",
+      "talker": "yunfeng"
+    },
+    "rd-b6-52#4": {
+      "lang": "zh",
+      "text": "“时间不等于效果。",
+      "file": "/audio/reading/bcca2cd20c886112d5b5e547bbc3baaafcc57f23.mp3",
+      "bytes": 13680,
+      "voice": "zh-CN-YunfengNeural",
+      "talker": "yunfeng"
+    },
+    "rd-b6-52#5": {
+      "lang": "zh",
+      "text": "他做题的时候不检查，错了也不改，第二天又忘。”",
+      "file": "/audio/reading/70be696c53e166974f595a2878620eee331a7c36.mp3",
+      "bytes": 26064,
+      "voice": "zh-CN-YunfengNeural",
+      "talker": "yunfeng"
+    },
+    "rd-b6-52#6": {
+      "lang": "zh",
+      "text": "“那我们应该怎么帮他？”",
+      "file": "/audio/reading/5cf45b9fbb4b4aae6bb6f087f39ce8bc39c72cd6.mp3",
+      "bytes": 13824,
+      "voice": "zh-CN-YunfengNeural",
+      "talker": "yunfeng"
+    },
+    "rd-b6-52#7": {
+      "lang": "zh",
+      "text": "“先别加作业。",
+      "file": "/audio/reading/12c12b48ea3f6f8f07136aae5224734d69651c8e.mp3",
+      "bytes": 12816,
+      "voice": "zh-CN-YunfengNeural",
+      "talker": "yunfeng"
+    },
+    "rd-b6-52#8": {
+      "lang": "zh",
+      "text": "每天让他把错的三道题讲给您听，讲明白才算会。”",
+      "file": "/audio/reading/bb4a47f2b9ce3aafa6fb070482565fc3c401121f.mp3",
+      "bytes": 26208,
+      "voice": "zh-CN-YunfengNeural",
+      "talker": "yunfeng"
+    },
+    "rd-b6-52#9": {
+      "lang": "zh",
+      "text": "“好，我们试试。",
+      "file": "/audio/reading/8d70383664e440926823fa64a7f0f6207d26ceaa.mp3",
+      "bytes": 13104,
+      "voice": "zh-CN-YunfengNeural",
+      "talker": "yunfeng"
+    },
+    "rd-b6-52#10": {
+      "lang": "zh",
+      "text": "需要多久能看到变化？”",
+      "file": "/audio/reading/84ef81e8bfddbf5e231ed07b2a8ebd44d00ee172.mp3",
+      "bytes": 14256,
+      "voice": "zh-CN-YunfengNeural",
+      "talker": "yunfeng"
+    },
+    "rd-b6-52#11": {
+      "lang": "zh",
+      "text": "“一个月。",
+      "file": "/audio/reading/3f0f866abea577c3801948b726f3ff7e837ed334.mp3",
+      "bytes": 10224,
+      "voice": "zh-CN-YunfengNeural",
+      "talker": "yunfeng"
+    },
+    "rd-b6-52#12": {
+      "lang": "zh",
+      "text": "如果没有变化，我们再一起找原因。",
+      "file": "/audio/reading/a2521ab302072c54c9a49ee3e479422e2ecc9452.mp3",
+      "bytes": 19152,
+      "voice": "zh-CN-YunfengNeural",
+      "talker": "yunfeng"
+    },
+    "rd-b6-52#13": {
+      "lang": "zh",
+      "text": "您别急，他其实很聪明，只是还没有找到自己的办法。”",
+      "file": "/audio/reading/e082d74a5ffcb7cd947f1d1d0321bd203c3e089d.mp3",
+      "bytes": 27216,
+      "voice": "zh-CN-YunfengNeural",
+      "talker": "yunfeng"
+    },
+    "rd-b6-52#14": {
+      "lang": "zh",
+      "text": "“他回家以后还愿意说吗？”",
+      "file": "/audio/reading/940d2546110cd7355cde92751a1fc3d9bf5c8027.mp3",
+      "bytes": 15984,
+      "voice": "zh-CN-YunfengNeural",
+      "talker": "yunfeng"
+    },
+    "rd-b6-52#15": {
+      "lang": "zh",
+      "text": "“愿意。",
+      "file": "/audio/reading/8876f963e5926a05bb066811914df5c0f2c82f72.mp3",
+      "bytes": 9648,
+      "voice": "zh-CN-YunfengNeural",
+      "talker": "yunfeng"
+    },
+    "rd-b6-52#16": {
+      "lang": "zh",
+      "text": "他其实想学好，只是怕我们失望。”",
+      "file": "/audio/reading/bad4699166faa6a58b9219638436338d6ca79e30.mp3",
+      "bytes": 19296,
+      "voice": "zh-CN-YunfengNeural",
+      "talker": "yunfeng"
+    },
+    "rd-b6-53#0": {
+      "lang": "zh",
+      "text": "十年前，这个城市的路上几乎没有自行车道。",
+      "file": "/audio/reading/9f123cc40ae6fd968da2541fea31c299700ad93b.mp3",
+      "bytes": 26352,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b6-53#1": {
+      "lang": "zh",
+      "text": "人们有了钱，第一件事就是买车。",
+      "file": "/audio/reading/47052b3227a3425ce4aeefeb945960aa0ed4e049.mp3",
+      "bytes": 21600,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b6-53#2": {
+      "lang": "zh",
+      "text": "后来路越来越堵，空气也不好。",
+      "file": "/audio/reading/eaa20917c6020b3d5673dc123911a922dad0aad9.mp3",
+      "bytes": 21312,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b6-53#3": {
+      "lang": "zh",
+      "text": "这几年情况变了：政府修了自行车道，公司楼下有了停车的地方，年轻人开始骑车上班。",
+      "file": "/audio/reading/80e4808deeb298c176ccbdb21dd971b83b74c1ac.mp3",
+      "bytes": 48096,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b6-53#4": {
+      "lang": "zh",
+      "text": "我一个同事每天骑四十分钟，他说这四十分钟比在车里坐一个小时舒服得多。",
+      "file": "/audio/reading/2ef87ad88b92a437b0c75e8d9a76039c0f3d74bc.mp3",
+      "bytes": 43776,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b6-53#5": {
+      "lang": "zh",
+      "text": "当然，骑车不是所有问题都能解决。",
+      "file": "/audio/reading/1cb1cbf9713d5168f4ca13835745afcf54b595c6.mp3",
+      "bytes": 24048,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b6-53#6": {
+      "lang": "zh",
+      "text": "下雨、太远、带着孩子，都不方便。",
+      "file": "/audio/reading/e6d51c2cdd2e7350042784dac37a3d1f77cc7b84.mp3",
+      "bytes": 25920,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b6-53#7": {
+      "lang": "zh",
+      "text": "但是当一个城市愿意为骑自行车的人留一条路，它的想法就已经变了。",
+      "file": "/audio/reading/bc3d9144561a58bb55a9fdddc88e4484a241f81f.mp3",
+      "bytes": 38880,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b6-53#8": {
+      "lang": "zh",
+      "text": "我现在也骑车，虽然只骑十五分钟，但是每天早上都觉得城市比昨天小了一点。",
+      "file": "/audio/reading/d0031d4449bbbf24e2464875cdb5dc9855fc9ddf.mp3",
+      "bytes": 45504,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b6-54#0": {
+      "lang": "zh",
+      "text": "我学中文的第六年，才第一次听懂别人在背后说我。",
+      "file": "/audio/reading/ff32ad92d002e1f6fb514e05e6c8ef1a27853020.mp3",
+      "bytes": 29520,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "talker": "xiaoxiao"
+    },
+    "rd-b6-54#1": {
+      "lang": "zh",
+      "text": "不是因为那句话难，而是因为我习惯了只听老师说出来的中文：慢、清楚、句子完整。",
+      "file": "/audio/reading/f5e361da9e441cfd20f16e7f169f16b294165266.mp3",
+      "bytes": 49104,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "talker": "xiaoxiao"
+    },
+    "rd-b6-54#2": {
+      "lang": "zh",
+      "text": "真实的中文不是这样。",
+      "file": "/audio/reading/179b23fc846b2fc2c81091693296c1286d4f4200.mp3",
+      "bytes": 14256,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "talker": "xiaoxiao"
+    },
+    "rd-b6-54#3": {
+      "lang": "zh",
+      "text": "它有很多重复，有话没说完的地方，说错又改回来的句子，还有各地不同的说话方式。",
+      "file": "/audio/reading/bbdafb409693f12204c83695dde3a0fcda68a9af.mp3",
+      "bytes": 46368,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "talker": "xiaoxiao"
+    },
+    "rd-b6-54#4": {
+      "lang": "zh",
+      "text": "那天下班，我在电梯里听见两个同事聊天，忽然发现我不用想就知道他们在说什么。",
+      "file": "/audio/reading/eebc44b037de57ec74da32618da46f920a78c60a.mp3",
+      "bytes": 47088,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "talker": "xiaoxiao"
+    },
+    "rd-b6-54#5": {
+      "lang": "zh",
+      "text": "我没有变聪明，只是听得多了。",
+      "file": "/audio/reading/4a9281801e70f51bc4840f6dd737a05d7b8cb9d7.mp3",
+      "bytes": 18576,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "talker": "xiaoxiao"
+    },
+    "rd-b6-54#6": {
+      "lang": "zh",
+      "text": "后来我开始每天听半个小时的节目，不查词，也不要求全懂。",
+      "file": "/audio/reading/38b3c6f767f6293fdd0e6dfe9938e8b0f582ce70.mp3",
+      "bytes": 34704,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "talker": "xiaoxiao"
+    },
+    "rd-b6-54#7": {
+      "lang": "zh",
+      "text": "三个月以后，我发现自己能听笑话了。",
+      "file": "/audio/reading/f1897d8b54b121cb61b7460d41261919b04f1e3d.mp3",
+      "bytes": 23040,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "talker": "xiaoxiao"
+    },
+    "rd-b6-54#8": {
+      "lang": "zh",
+      "text": "学语言最难的一步，不是你不会说，而是你听不出来自己已经会了。",
+      "file": "/audio/reading/445ea7ab73b3831b1cb58d4e91ff865423117867.mp3",
+      "bytes": 37008,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "talker": "xiaoxiao"
+    },
+    "rd-b6-55#0": {
+      "lang": "zh",
+      "text": "二十岁的时候，我以为好工作就是工资高、公司大。",
+      "file": "/audio/reading/e851e2f08be5b436040f6f28121bf4a08fd4bba2.mp3",
+      "bytes": 30096,
+      "voice": "zh-CN-XiaoyiNeural",
+      "talker": "xiaoyi"
+    },
+    "rd-b6-55#1": {
+      "lang": "zh",
+      "text": "工作几年以后，我的想法变了。",
+      "file": "/audio/reading/50dc50ef3768fa6104297db6035b925f6695a919.mp3",
+      "bytes": 19872,
+      "voice": "zh-CN-XiaoyiNeural",
+      "talker": "xiaoyi"
+    },
+    "rd-b6-55#2": {
+      "lang": "zh",
+      "text": "现在我看三件事：能不能学到东西，同事是不是愿意帮我，下班以后我是不是还能做自己喜欢的事。",
+      "file": "/audio/reading/542e615df93254ed8ef7a90bf6dc20227b805151.mp3",
+      "bytes": 53568,
+      "voice": "zh-CN-XiaoyiNeural",
+      "talker": "xiaoyi"
+    },
+    "rd-b6-55#3": {
+      "lang": "zh",
+      "text": "第一份工作让我学到最多，但是每天回家都很累，周末只想睡觉。",
+      "file": "/audio/reading/2d53d6503a8d8be5004c4bac06575e3547437493.mp3",
+      "bytes": 37296,
+      "voice": "zh-CN-XiaoyiNeural",
+      "talker": "xiaoyi"
+    },
+    "rd-b6-55#4": {
+      "lang": "zh",
+      "text": "后来我换了一家公司，工资少了一点，但是我开始重新写作。",
+      "file": "/audio/reading/e20b230d932872be2ba2a0506c7181bffaf3122f.mp3",
+      "bytes": 34992,
+      "voice": "zh-CN-XiaoyiNeural",
+      "talker": "xiaoyi"
+    },
+    "rd-b6-55#5": {
+      "lang": "zh",
+      "text": "钱当然重要，可是如果一份工作让你没有力气生活，它给你的东西可能还不够付代价。",
+      "file": "/audio/reading/336d3991332366e0694b66558370b6161dc69980.mp3",
+      "bytes": 46800,
+      "voice": "zh-CN-XiaoyiNeural",
+      "talker": "xiaoyi"
+    },
+    "rd-b6-55#6": {
+      "lang": "zh",
+      "text": "所以现在有人问我怎么选工作，我只说一句：选那个让你明年还愿意起床的。",
+      "file": "/audio/reading/424d044be0d85a26d528d9279160d7c321a54be5.mp3",
+      "bytes": 46368,
+      "voice": "zh-CN-XiaoyiNeural",
+      "talker": "xiaoyi"
+    },
+    "rd-b6-56#0": {
+      "lang": "zh",
+      "text": "本市从下个月开始，居民小区要分开收垃圾。",
+      "file": "/audio/reading/ed731264816a3b387dcd3c6779ddba5d26dfd380.mp3",
+      "bytes": 25776,
+      "voice": "zh-CN-YunfengNeural",
+      "talker": "yunfeng"
+    },
+    "rd-b6-56#1": {
+      "lang": "zh",
+      "text": "厨房垃圾每天收，其他垃圾两天一次。",
+      "file": "/audio/reading/cf31824c5b50815ba5b7cfaf31f88dc90646e35c.mp3",
+      "bytes": 23184,
+      "voice": "zh-CN-YunfengNeural",
+      "talker": "yunfeng"
+    },
+    "rd-b6-56#2": {
+      "lang": "zh",
+      "text": "有关部门表示，开始的两个月会有人指导，不会直接罚款。",
+      "file": "/audio/reading/fd1a8d8fed1cf469c4a132531f4e53f158797fbc.mp3",
+      "bytes": 29376,
+      "voice": "zh-CN-YunfengNeural",
+      "talker": "yunfeng"
+    },
+    "rd-b6-56#3": {
+      "lang": "zh",
+      "text": "居民可以在手机上看自己小区的收垃圾时间。",
+      "file": "/audio/reading/f70d7b079bbb8de6227dc13e55c921351cea0870.mp3",
+      "bytes": 23616,
+      "voice": "zh-CN-YunfengNeural",
+      "talker": "yunfeng"
+    },
+    "rd-b6-56#4": {
+      "lang": "zh",
+      "text": "有人担心麻烦，也有人觉得早该这样做。",
+      "file": "/audio/reading/cdc8c160d774939330c4a45027c96b8de503ce51.mp3",
+      "bytes": 22320,
+      "voice": "zh-CN-YunfengNeural",
+      "talker": "yunfeng"
+    },
+    "rd-b6-56#5": {
+      "lang": "zh",
+      "text": "一位居民说，她最希望的是收垃圾的车真的按时来，不然分开了也没有用。",
+      "file": "/audio/reading/066d1f4d4ca105a0f4909986f6db9c45468f73d1.mp3",
+      "bytes": 36576,
+      "voice": "zh-CN-YunfengNeural",
+      "talker": "yunfeng"
+    },
+    "rd-b6-56#6": {
+      "lang": "zh",
+      "text": "小区里已经放了四个不同颜色的桶，上面写着字，也画着图。",
+      "file": "/audio/reading/8ad38972ac6aeac421e6844ced6e135e6d50bb94.mp3",
+      "bytes": 30384,
+      "voice": "zh-CN-YunfengNeural",
+      "talker": "yunfeng"
+    },
+    "rd-b6-56#7": {
+      "lang": "zh",
+      "text": "物业说，第一个月会有人在旁边教大家怎么分。",
+      "file": "/audio/reading/59eaaa21e7ac56b0ba1b76706ce49f4c35e182e0.mp3",
+      "bytes": 24192,
+      "voice": "zh-CN-YunfengNeural",
+      "talker": "yunfeng"
+    },
+    "rd-b6-56#8": {
+      "lang": "zh",
+      "text": "居民说，只要大家都分，麻烦就不算麻烦。",
+      "file": "/audio/reading/3fd3b2a3aae4d90ee048231e31029e35e4733dd6.mp3",
+      "bytes": 23616,
+      "voice": "zh-CN-YunfengNeural",
+      "talker": "yunfeng"
+    },
+    "rd-b6-57#0": {
+      "lang": "zh",
+      "text": "教育部昨天发布通知，要求小学一、二年级不留书面作业。",
+      "file": "/audio/reading/10d20fda022a32e9f4d6a963a1a6a90436e12a10.mp3",
+      "bytes": 36576,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b6-57#1": {
+      "lang": "zh",
+      "text": "通知还说，学校不能用考试成绩给学生排队，也不建议家长让孩子参加太多课后班。",
+      "file": "/audio/reading/b552d4ab0d576425a56bd34e4f34b44f60359fd5.mp3",
+      "bytes": 47376,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b6-57#2": {
+      "lang": "zh",
+      "text": "有老师认为，减少作业以后，孩子有时间读书和运动，学习不一定变差。",
+      "file": "/audio/reading/e62bce74afcb281ffc25d7d8888703cdf5d1bd3d.mp3",
+      "bytes": 43344,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b6-57#3": {
+      "lang": "zh",
+      "text": "也有家长担心，考试还在，作业少了，孩子会不会落后。",
+      "file": "/audio/reading/df4482fb6f65de866f406ebdc2a4893666bba783.mp3",
+      "bytes": 32544,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b6-57#4": {
+      "lang": "zh",
+      "text": "一位校长说，真正要改变的不是作业多少，而是我们怎么判断一个孩子学得好不好。",
+      "file": "/audio/reading/6690692689d9c1b6eda788693fa5c384f2f20a62.mp3",
+      "bytes": 44928,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b6-57#5": {
+      "lang": "zh",
+      "text": "通知还要求学校每个学期给家长写一封信，说明孩子这学期有什么进步，而不只是分数。",
+      "file": "/audio/reading/e1a51908c10d5c1d38985362d2281e8349615e87.mp3",
+      "bytes": 49392,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b6-57#6": {
+      "lang": "zh",
+      "text": "有老师说，这封信比成绩单难写，但是家长看得更仔细。",
+      "file": "/audio/reading/4a43b66bd4f724a68c08fa096af9325c7eafe416.mp3",
+      "bytes": 37440,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b6-58#0": {
+      "lang": "zh",
+      "text": "这部纪录片拍的是一个县城的小学。",
+      "file": "/audio/reading/67257c3ba78a89863e87092e85337b2a6ad25331.mp3",
+      "bytes": 23328,
+      "voice": "zh-CN-YunjianNeural",
+      "talker": "yunjian"
+    },
+    "rd-b6-58#1": {
+      "lang": "zh",
+      "text": "镜头很慢，有时候一分钟只拍一个孩子在写字。",
+      "file": "/audio/reading/9d1e52c22d61089d72036890922d00ba6761251f.mp3",
+      "bytes": 28224,
+      "voice": "zh-CN-YunjianNeural",
+      "talker": "yunjian"
+    },
+    "rd-b6-58#2": {
+      "lang": "zh",
+      "text": "导演没有加音乐，也没有采访专家。",
+      "file": "/audio/reading/b2328d8c14b40f9095bd80affeefa7be4b1c7a05.mp3",
+      "bytes": 22608,
+      "voice": "zh-CN-YunjianNeural",
+      "talker": "yunjian"
+    },
+    "rd-b6-58#3": {
+      "lang": "zh",
+      "text": "但是看到中间，我发现自己在哭。",
+      "file": "/audio/reading/6a019d6c047884f16954c4e604869ff75291efd6.mp3",
+      "bytes": 21888,
+      "voice": "zh-CN-YunjianNeural",
+      "talker": "yunjian"
+    },
+    "rd-b6-58#4": {
+      "lang": "zh",
+      "text": "不是因为故事有多苦，而是因为我认出了那些教室、那些桌子，和我小时候的一模一样。",
+      "file": "/audio/reading/ee16e7ff3e61f2b63ce716e716bbfc31e9a8d574.mp3",
+      "bytes": 49392,
+      "voice": "zh-CN-YunjianNeural",
+      "talker": "yunjian"
+    },
+    "rd-b6-58#5": {
+      "lang": "zh",
+      "text": "电影的结尾，一个老师说，她教了三十年，学生走了又回来。",
+      "file": "/audio/reading/378f1f4e2c6f56f3cb895de1e82254ed03399a10.mp3",
+      "bytes": 35568,
+      "voice": "zh-CN-YunjianNeural",
+      "talker": "yunjian"
+    },
+    "rd-b6-58#6": {
+      "lang": "zh",
+      "text": "这句话说完，电影就结束了。",
+      "file": "/audio/reading/797498d0f79245aa57c39fb314b4ab1b50ed2d7c.mp3",
+      "bytes": 20880,
+      "voice": "zh-CN-YunjianNeural",
+      "talker": "yunjian"
+    },
+    "rd-b6-58#7": {
+      "lang": "zh",
+      "text": "散场的时候，没有人马上站起来。",
+      "file": "/audio/reading/8ed8d132fe80739cc6fd3d9389e44366ee38a8cf.mp3",
+      "bytes": 22176,
+      "voice": "zh-CN-YunjianNeural",
+      "talker": "yunjian"
+    },
+    "rd-b6-58#8": {
+      "lang": "zh",
+      "text": "我坐在最后一排，灯亮起来以后，旁边一个陌生人也一直没动。",
+      "file": "/audio/reading/99f926e973371055488c03e325d60c27974d46b1.mp3",
+      "bytes": 36144,
+      "voice": "zh-CN-YunjianNeural",
+      "talker": "yunjian"
+    },
+    "rd-b6-58#9": {
+      "lang": "zh",
+      "text": "出来以后，我给小学的老师打了个电话，只说了一句谢谢。",
+      "file": "/audio/reading/faf70036d44a9b7fee50af156ca18c688fb9c6de.mp3",
+      "bytes": 32256,
+      "voice": "zh-CN-YunjianNeural",
+      "talker": "yunjian"
+    },
+    "rd-b6-59#0": {
+      "lang": "zh",
+      "text": "一项针对三千名上班族的调查显示，超过六成的人一年没有读完一本书。",
+      "file": "/audio/reading/5abffeee2bf1812f5ba128bf479c49b1427af904.mp3",
+      "bytes": 49248,
+      "voice": "zh-CN-XiaoqiuNeural",
+      "talker": "xiaoqiu"
+    },
+    "rd-b6-59#1": {
+      "lang": "zh",
+      "text": "原因主要有两个：一是工作太累，二是手机用掉了晚上的时间。",
+      "file": "/audio/reading/8750d9edeeafaccbe8a5cc9f584b3fbb433182e1.mp3",
+      "bytes": 43344,
+      "voice": "zh-CN-XiaoqiuNeural",
+      "talker": "xiaoqiu"
+    },
+    "rd-b6-59#2": {
+      "lang": "zh",
+      "text": "但是调查也发现，读书的人并不比不读书的人空闲。",
+      "file": "/audio/reading/cf18378e260d2a499657023af07ae5a1ee6f9dfc.mp3",
+      "bytes": 36000,
+      "voice": "zh-CN-XiaoqiuNeural",
+      "talker": "xiaoqiu"
+    },
+    "rd-b6-59#3": {
+      "lang": "zh",
+      "text": "他们只是把读书放进了固定的时间，比如通勤和睡前。",
+      "file": "/audio/reading/35340fb4a4f62715078bdf386eecd38a5027169d.mp3",
+      "bytes": 34992,
+      "voice": "zh-CN-XiaoqiuNeural",
+      "talker": "xiaoqiu"
+    },
+    "rd-b6-59#4": {
+      "lang": "zh",
+      "text": "研究人员认为，问题不是有没有时间，而是读书这件事在一天里有没有位置。",
+      "file": "/audio/reading/c06b94845e84dbfd167fdfdfe136cb1b598d4d6f.mp3",
+      "bytes": 49536,
+      "voice": "zh-CN-XiaoqiuNeural",
+      "talker": "xiaoqiu"
+    },
+    "rd-b6-59#5": {
+      "lang": "zh",
+      "text": "他们的建议很简单：把书放在你看得见的地方，把手机放在另一个房间。",
+      "file": "/audio/reading/c61c9b144b86a25537a0d4cdeadd5da5ce7afe73.mp3",
+      "bytes": 43632,
+      "voice": "zh-CN-XiaoqiuNeural",
+      "talker": "xiaoqiu"
+    },
+    "rd-b6-59#6": {
+      "lang": "zh",
+      "text": "调查里还有一句话：读书最多的那部分人，也是工作最忙的那部分人。",
+      "file": "/audio/reading/f80b547b908e3b56ef8663d9ec854736d3b2b813.mp3",
+      "bytes": 43200,
+      "voice": "zh-CN-XiaoqiuNeural",
+      "talker": "xiaoqiu"
+    },
+    "rd-b6-60#0": {
+      "lang": "zh",
+      "text": "好久不见。",
+      "file": "/audio/reading/be1870117031a7625f0217712359870c97cd447e.mp3",
+      "bytes": 11520,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b6-60#1": {
+      "lang": "zh",
+      "text": "上次你问我，为什么会离开北京。",
+      "file": "/audio/reading/9d58f338eea92679b0349777b9fdc9a1f6a05a9d.mp3",
+      "bytes": 21600,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b6-60#2": {
+      "lang": "zh",
+      "text": "我当时没回答，因为我自己也没想清楚。",
+      "file": "/audio/reading/552d0ed6436762a8c74629302bfabe8c212a93e3.mp3",
+      "bytes": 24048,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b6-60#3": {
+      "lang": "zh",
+      "text": "现在可以说了：不是因为不喜欢那里，而是因为我在那里太容易变成一个只会工作的人。",
+      "file": "/audio/reading/c7e4d082be875c6d1a8263a07e3298d22d73f244.mp3",
+      "bytes": 46080,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b6-60#4": {
+      "lang": "zh",
+      "text": "搬到南方以后，我租了一个有院子的房子，种了几棵菜。",
+      "file": "/audio/reading/269a2bcc083a3a85a82d1a5a110487a3e2834b9f.mp3",
+      "bytes": 30816,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b6-60#5": {
+      "lang": "zh",
+      "text": "周末没有人约我开会，我就骑车去河边。",
+      "file": "/audio/reading/02cda4a281053224a2c093318b61ee2d9fb5926d.mp3",
+      "bytes": 22752,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b6-60#6": {
+      "lang": "zh",
+      "text": "收入少了一半，但是我第一次觉得日子是自己的。",
+      "file": "/audio/reading/d3b22ef138f4cb6903f5b691b3c3e43d84d2685b.mp3",
+      "bytes": 30672,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b6-60#7": {
+      "lang": "zh",
+      "text": "你呢？",
+      "file": "/audio/reading/e298f1a3d072ac902c32f32dc7d0b8bcfc693a00.mp3",
+      "bytes": 7920,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b6-60#8": {
+      "lang": "zh",
+      "text": "还在原来的公司吗？",
+      "file": "/audio/reading/9587df2ed53e4102a37abcd3ea0f57ffac007505.mp3",
+      "bytes": 13968,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b6-60#9": {
+      "lang": "zh",
+      "text": "如果有一天你也想换，别怕，先来看看我。",
+      "file": "/audio/reading/4ef4cf4209b742bb7c630488fca23594a64aca07.mp3",
+      "bytes": 26064,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b6-60#10": {
+      "lang": "zh",
+      "text": "对了，我现在养了一只狗，它每天六点叫我起床，比闹钟有用。",
+      "file": "/audio/reading/ae7031dfdb7a1c9feef84a8bfe75e1b333b77eb5.mp3",
+      "bytes": 38736,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b7-61#0": {
+      "lang": "zh",
+      "text": "这个城市里最后一个老市场，上个月关了。",
+      "file": "/audio/reading/ca7e0e872fd98822548d029454ce6c8554b60793.mp3",
+      "bytes": 24192,
+      "voice": "zh-CN-YunyeNeural",
+      "talker": "yunye"
+    },
+    "rd-b7-61#1": {
+      "lang": "zh",
+      "text": "市场有四十年的历史，卖菜的、修鞋的、剪头发的，都挤在一个屋顶下面。",
+      "file": "/audio/reading/ed3d08183dfea6354866049919b31d95847b49df.mp3",
+      "bytes": 41760,
+      "voice": "zh-CN-YunyeNeural",
+      "talker": "yunye"
+    },
+    "rd-b7-61#2": {
+      "lang": "zh",
+      "text": "开发商说这里要变成商业中心，居民说以后买菜要走二十分钟。",
+      "file": "/audio/reading/6178467c30df5b48250fa26f84d84f403725f3de.mp3",
+      "bytes": 36288,
+      "voice": "zh-CN-YunyeNeural",
+      "talker": "yunye"
+    },
+    "rd-b7-61#3": {
+      "lang": "zh",
+      "text": "有意思的是，两边都说自己是为了这个城市好。",
+      "file": "/audio/reading/f186694e9858e6b1915cd9748da3dea04968d8ff.mp3",
+      "bytes": 25056,
+      "voice": "zh-CN-YunyeNeural",
+      "talker": "yunye"
+    },
+    "rd-b7-61#4": {
+      "lang": "zh",
+      "text": "我去过那个市场很多次，记得卖鱼的女人怎么叫我的名字，也记得下雨天屋顶漏水，大家一边躲一边笑。",
+      "file": "/audio/reading/d4a72f8fb7c480a0c0e7787dd8ed685f65f84952.mp3",
+      "bytes": 53568,
+      "voice": "zh-CN-YunyeNeural",
+      "talker": "yunye"
+    },
+    "rd-b7-61#5": {
+      "lang": "zh",
+      "text": "新的商业中心会有空调、有停车位、有干净的厕所，这些都好。",
+      "file": "/audio/reading/fa09d5fcaa3df3170cb63c584d496f171b1b6a03.mp3",
+      "bytes": 37584,
+      "voice": "zh-CN-YunyeNeural",
+      "talker": "yunye"
+    },
+    "rd-b7-61#6": {
+      "lang": "zh",
+      "text": "但是它不会记得你叫什么。",
+      "file": "/audio/reading/e516b0b80e4be467f47d2d207a83423e00dd3a8f.mp3",
+      "bytes": 14256,
+      "voice": "zh-CN-YunyeNeural",
+      "talker": "yunye"
+    },
+    "rd-b7-61#7": {
+      "lang": "zh",
+      "text": "开张那天我去看了，灯很亮，地上很干净，人不多，也没有人认识我。",
+      "file": "/audio/reading/4f6d695be828bf08ae2562f5c7f704c8893cb5c6.mp3",
+      "bytes": 36864,
+      "voice": "zh-CN-YunyeNeural",
+      "talker": "yunye"
+    },
+    "rd-b7-61#8": {
+      "lang": "zh",
+      "text": "一个城市变好的方式不只有一种，而我们现在好像只会一种：把旧的东西换成新的，然后说这是进步。",
+      "file": "/audio/reading/eda2acf2e2ef7a0bb43e0e03ffeb9a55805eac88.mp3",
+      "bytes": 55584,
+      "voice": "zh-CN-YunyeNeural",
+      "talker": "yunye"
+    },
+    "rd-b7-61#9": {
+      "lang": "zh",
+      "text": "进步也许是，但代价常常不出现在任何一份报告里。",
+      "file": "/audio/reading/b0e1b35642cfe6903d17afb395825d8e126a8861.mp3",
+      "bytes": 27792,
+      "voice": "zh-CN-YunyeNeural",
+      "talker": "yunye"
+    },
+    "rd-b7-61#10": {
+      "lang": "zh",
+      "text": "市场关门那天，卖菜的人把剩下的菜分给了常来的老顾客。",
+      "file": "/audio/reading/18e178b6a35315dcca0c5d3d5b3d7861b420cba7.mp3",
+      "bytes": 31680,
+      "voice": "zh-CN-YunyeNeural",
+      "talker": "yunye"
+    },
+    "rd-b7-61#11": {
+      "lang": "zh",
+      "text": "没有人拍照，也没有人说话。",
+      "file": "/audio/reading/c9460560cd2a40cff904ffa88224a82722ea055b.mp3",
+      "bytes": 16560,
+      "voice": "zh-CN-YunyeNeural",
+      "talker": "yunye"
+    },
+    "rd-b7-62#0": {
+      "lang": "zh",
+      "text": "我女儿七岁，学校要求她每天读二十分钟的书。",
+      "file": "/audio/reading/a2c1be2c15854fde518dfd2bcfa0ccdd020552c7.mp3",
+      "bytes": 33840,
+      "voice": "zh-CN-XiaoqiuNeural",
+      "talker": "xiaoqiu"
+    },
+    "rd-b7-62#1": {
+      "lang": "zh",
+      "text": "她读得很慢，一个字一个字地念，念错了就停下来重来。",
+      "file": "/audio/reading/1d11bffff8dffae613a8ecbf4338740e25839a71.mp3",
+      "bytes": 35712,
+      "voice": "zh-CN-XiaoqiuNeural",
+      "talker": "xiaoqiu"
+    },
+    "rd-b7-62#2": {
+      "lang": "zh",
+      "text": "老师说她需要加快速度，不然考试会来不及。",
+      "file": "/audio/reading/007caa3d1d1e730b9debc0135ade2096f81ad2a5.mp3",
+      "bytes": 31104,
+      "voice": "zh-CN-XiaoqiuNeural",
+      "talker": "xiaoqiu"
+    },
+    "rd-b7-62#3": {
+      "lang": "zh",
+      "text": "我想了很久，没有跟老师说她的担心是错的。",
+      "file": "/audio/reading/cc50b9754040e25a0e42f2d34d9acef709099f2c.mp3",
+      "bytes": 28944,
+      "voice": "zh-CN-XiaoqiuNeural",
+      "talker": "xiaoqiu"
+    },
+    "rd-b7-62#4": {
+      "lang": "zh",
+      "text": "考试确实有时间限制。",
+      "file": "/audio/reading/934df5367bd4e62baca8426890b55fb4e144233f.mp3",
+      "bytes": 19008,
+      "voice": "zh-CN-XiaoqiuNeural",
+      "talker": "xiaoqiu"
+    },
+    "rd-b7-62#5": {
+      "lang": "zh",
+      "text": "但我更希望女儿先喜欢上书，然后再学会快。",
+      "file": "/audio/reading/2908eb943017466a22589a7961800025e098f4a9.mp3",
+      "bytes": 31392,
+      "voice": "zh-CN-XiaoqiuNeural",
+      "talker": "xiaoqiu"
+    },
+    "rd-b7-62#6": {
+      "lang": "zh",
+      "text": "喜欢一件事的人，最后都会变快；被逼着变快的人，往往最后不做了。",
+      "file": "/audio/reading/350ddb80b9419d62fea325e107afd60223eb5b99.mp3",
+      "bytes": 46080,
+      "voice": "zh-CN-XiaoqiuNeural",
+      "talker": "xiaoqiu"
+    },
+    "rd-b7-62#7": {
+      "lang": "zh",
+      "text": "这两件事的顺序，我们好像常常弄反。",
+      "file": "/audio/reading/d177e307945bbc4fed009ef1890916bd9182ccc3.mp3",
+      "bytes": 26208,
+      "voice": "zh-CN-XiaoqiuNeural",
+      "talker": "xiaoqiu"
+    },
+    "rd-b7-62#8": {
+      "lang": "zh",
+      "text": "我小时候也被这样催过，现在还记得那种感觉：不是不喜欢书，是害怕下一次念错。",
+      "file": "/audio/reading/95d265c2dfda3869aa37873954d7899b044821c8.mp3",
+      "bytes": 53712,
+      "voice": "zh-CN-XiaoqiuNeural",
+      "talker": "xiaoqiu"
+    },
+    "rd-b7-62#9": {
+      "lang": "zh",
+      "text": "后来我给她买了一套没有字的图画书，她可以自己讲给我听，讲得很快，也很高兴。",
+      "file": "/audio/reading/4d2b7cc07d1e4d5e8e7ea22837eb7d2d5c5b25d1.mp3",
+      "bytes": 52848,
+      "voice": "zh-CN-XiaoqiuNeural",
+      "talker": "xiaoqiu"
+    },
+    "rd-b7-62#10": {
+      "lang": "zh",
+      "text": "速度是可以练出来的，喜欢不行。",
+      "file": "/audio/reading/2e04986a21cb2e1f429e14c44d80e839dcffda65.mp3",
+      "bytes": 23904,
+      "voice": "zh-CN-XiaoqiuNeural",
+      "talker": "xiaoqiu"
+    },
+    "rd-b7-62#11": {
+      "lang": "zh",
+      "text": "老师后来给我回了一条信息。",
+      "file": "/audio/reading/1db721fdc9da459add24477ca107b0569d85916c.mp3",
+      "bytes": 20448,
+      "voice": "zh-CN-XiaoqiuNeural",
+      "talker": "xiaoqiu"
+    },
+    "rd-b7-62#12": {
+      "lang": "zh",
+      "text": "她说她也希望考试能改，只是这件事不由她决定。",
+      "file": "/audio/reading/7af89e335b7e4b1118d988502aa05a8c4f8dbc1e.mp3",
+      "bytes": 32832,
+      "voice": "zh-CN-XiaoqiuNeural",
+      "talker": "xiaoqiu"
+    },
+    "rd-b7-62#13": {
+      "lang": "zh",
+      "text": "我们都在等，等一个我们决定不了的东西。",
+      "file": "/audio/reading/201a8a438b352eba6a48592db12934766858e16c.mp3",
+      "bytes": 25488,
+      "voice": "zh-CN-XiaoqiuNeural",
+      "talker": "xiaoqiu"
+    },
+    "rd-b7-63#0": {
+      "lang": "zh",
+      "text": "翻译最难的从来不是一个词找不到对应的词，而是两个词都能用，但只有一个是对的。",
+      "file": "/audio/reading/6fa8293c18bd8ce80a3ee152351a4ef6187cf07a.mp3",
+      "bytes": 46944,
+      "voice": "zh-CN-XiaoyiNeural",
+      "talker": "xiaoyi"
+    },
+    "rd-b7-63#1": {
+      "lang": "zh",
+      "text": "比如英文里的 responsibility，中文可以说“责任”，也可以说“负担”。",
+      "file": "/audio/reading/6c23b96002ae4b108896617a80e094703b134d21.mp3",
+      "bytes": 39888,
+      "voice": "zh-CN-XiaoyiNeural",
+      "talker": "xiaoyi"
+    },
+    "rd-b7-63#2": {
+      "lang": "zh",
+      "text": "前者是应该做的，后者是压在身上、想放下的。",
+      "file": "/audio/reading/072799cd8bf1b429653d221bba66fea44da7617b.mp3",
+      "bytes": 28512,
+      "voice": "zh-CN-XiaoyiNeural",
+      "talker": "xiaoyi"
+    },
+    "rd-b7-63#3": {
+      "lang": "zh",
+      "text": "一个词选错，整段话的态度就变了。",
+      "file": "/audio/reading/6d4a50a7abf3d2d6604239a2a299144836e3a999.mp3",
+      "bytes": 23472,
+      "voice": "zh-CN-XiaoyiNeural",
+      "talker": "xiaoyi"
+    },
+    "rd-b7-63#4": {
+      "lang": "zh",
+      "text": "我做过一个项目，原文只是平静地说明一件事，译稿读起来却像在指责谁。",
+      "file": "/audio/reading/255fb8d5c87958ce58c6ca1d7d890e23c0637de0.mp3",
+      "bytes": 42480,
+      "voice": "zh-CN-XiaoyiNeural",
+      "talker": "xiaoyi"
+    },
+    "rd-b7-63#5": {
+      "lang": "zh",
+      "text": "我们查了很久，最后发现问题在一个连接词上。",
+      "file": "/audio/reading/3811fe2508d7d047fe0ba1078d4b5bc4931ad55b.mp3",
+      "bytes": 30096,
+      "voice": "zh-CN-XiaoyiNeural",
+      "talker": "xiaoyi"
+    },
+    "rd-b7-63#6": {
+      "lang": "zh",
+      "text": "我做了十年翻译，最大的收获不是词汇量，而是学会了不急着下笔。",
+      "file": "/audio/reading/758465f42c3a4a749c6e66270734e9b11072d4ee.mp3",
+      "bytes": 38736,
+      "voice": "zh-CN-XiaoyiNeural",
+      "talker": "xiaoyi"
+    },
+    "rd-b7-63#7": {
+      "lang": "zh",
+      "text": "先问一句：说话的人到底想让我感觉到什么？",
+      "file": "/audio/reading/5f081d040eb75d8bb735dff7b947c2c5029fc8d7.mp3",
+      "bytes": 26928,
+      "voice": "zh-CN-XiaoyiNeural",
+      "talker": "xiaoyi"
+    },
+    "rd-b7-63#8": {
+      "lang": "zh",
+      "text": "答案常常不在句子里，而在他为什么在这个时候说这句话。",
+      "file": "/audio/reading/7fd0a0f8764cafe8c000535c46ee632ebf664376.mp3",
+      "bytes": 30816,
+      "voice": "zh-CN-XiaoyiNeural",
+      "talker": "xiaoyi"
+    },
+    "rd-b7-63#9": {
+      "lang": "zh",
+      "text": "有时候一句话在两种语言里都成立，但是只有一种会让人记住。",
+      "file": "/audio/reading/804b305e8f3c391fa4ec8c4efe339b4895cd1105.mp3",
+      "bytes": 37584,
+      "voice": "zh-CN-XiaoyiNeural",
+      "talker": "xiaoyi"
+    },
+    "rd-b7-63#10": {
+      "lang": "zh",
+      "text": "那种差别不能查字典，只能靠读得多、错得多。",
+      "file": "/audio/reading/a293367dc2ce8fb3f283f7f8bcbf2f35bfe778d8.mp3",
+      "bytes": 29376,
+      "voice": "zh-CN-XiaoyiNeural",
+      "talker": "xiaoyi"
+    },
+    "rd-b7-63#11": {
+      "lang": "zh",
+      "text": "所以我常常建议学语言的人去做一点翻译，哪怕只翻一段。",
+      "file": "/audio/reading/f8823df25f94c88f46dec4829531a9fb2fe8faf5.mp3",
+      "bytes": 33552,
+      "voice": "zh-CN-XiaoyiNeural",
+      "talker": "xiaoyi"
+    },
+    "rd-b7-63#12": {
+      "lang": "zh",
+      "text": "你会第一次注意到，自己以为懂了的地方，其实只是猜对了。",
+      "file": "/audio/reading/360ca649ac59ccf5438cc8ec99e0205f0fee5ab3.mp3",
+      "bytes": 33696,
+      "voice": "zh-CN-XiaoyiNeural",
+      "talker": "xiaoyi"
+    },
+    "rd-b7-64#0": {
+      "lang": "zh",
+      "text": "一份关于远程办公的报告显示，允许员工每周两天在家工作的公司，员工离开的比例下降了近三成。",
+      "file": "/audio/reading/87f30b71f3e49668ae4a2c3cf8f0b5d1aa5f4d4a.mp3",
+      "bytes": 59904,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b7-64#1": {
+      "lang": "zh",
+      "text": "报告调查了五百多家公司，涉及二十万人。",
+      "file": "/audio/reading/97c848398d31188a8bf8c1c3d602fffca52128d9.mp3",
+      "bytes": 25776,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b7-64#2": {
+      "lang": "zh",
+      "text": "不过，报告也指出一个容易被忽略的问题：在家工作的人升职更慢。",
+      "file": "/audio/reading/ce8c29c4544df7e97f7bc3b0023c842522f001ec.mp3",
+      "bytes": 39024,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b7-64#3": {
+      "lang": "zh",
+      "text": "原因不是他们做得少，而是他们不在场。",
+      "file": "/audio/reading/7057856eba40e41f2c697c3887873c6038e9c7c1.mp3",
+      "bytes": 25344,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b7-64#4": {
+      "lang": "zh",
+      "text": "重要的决定常常产生于会议结束以后走廊里的几句闲聊。",
+      "file": "/audio/reading/2a09132d5a140c40376cd38e2c30a4baeec52da5.mp3",
+      "bytes": 35424,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b7-64#5": {
+      "lang": "zh",
+      "text": "报告建议，公司可以有弹性，但是要给不在办公室的人安排固定的、必须参加的交流时间。",
+      "file": "/audio/reading/8b86f15c8771ec8dfcaa2a7f571cecf261de3d1a.mp3",
+      "bytes": 48384,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b7-64#6": {
+      "lang": "zh",
+      "text": "否则，灵活就会变成另一种不公平。",
+      "file": "/audio/reading/b57eb3f1d099cde0c72bb1efb490c3239ec23452.mp3",
+      "bytes": 23328,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b7-64#7": {
+      "lang": "zh",
+      "text": "报告里还有一段关于年轻人：刚入职的人最需要坐在别人旁边，看别人怎么处理一件麻烦的事，而这种学习没有办法写进流程。",
+      "file": "/audio/reading/48d5599de5d241b3416c5c134f7d5b0ba1452eec.mp3",
+      "bytes": 62640,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b7-64#8": {
+      "lang": "zh",
+      "text": "报告最后写了一句很轻的话：人需要见到人。",
+      "file": "/audio/reading/a73606c88db9e7bf82ba54fef263609fde495408.mp3",
+      "bytes": 27072,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b7-64#9": {
+      "lang": "zh",
+      "text": "这句话不需要数据支持，但是我们花了很多年才重新承认它。",
+      "file": "/audio/reading/34da9f58ae47f3ff6cffb9296cf2fafa805bffaf.mp3",
+      "bytes": 36288,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b7-64#10": {
+      "lang": "zh",
+      "text": "技术能解决距离，解决不了信任。",
+      "file": "/audio/reading/538a24eb6009d63e149f2934771e2a1f8acdb703.mp3",
+      "bytes": 21744,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b7-64#11": {
+      "lang": "zh",
+      "text": "而信任，是靠一起吃过很多次饭建立的。",
+      "file": "/audio/reading/93c32a6dd7c7648f7fd047fdd25aa52b96ef1aff.mp3",
+      "bytes": 27072,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b7-65#0": {
+      "lang": "zh",
+      "text": "本市地铁从下个月起，周五和周六延长运营一小时。",
+      "file": "/audio/reading/fb875af3d6308c72efdd9278b159f625a395a69c.mp3",
+      "bytes": 34272,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b7-65#1": {
+      "lang": "zh",
+      "text": "有关部门表示，这是为了配合夜间经济的发展。",
+      "file": "/audio/reading/b3d2e10fdfe13a5532a885160d02e63242d37c3d.mp3",
+      "bytes": 27792,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b7-65#2": {
+      "lang": "zh",
+      "text": "延长的时间段内，部分车站只开放一个出口，乘客需要提前查看。",
+      "file": "/audio/reading/2f9c682430eae34f0042d23e03f9e5e60d804160.mp3",
+      "bytes": 37872,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b7-65#3": {
+      "lang": "zh",
+      "text": "有市民欢迎，说终于不用赶最后一班车了；也有市民担心，末班车以后回家不方便，出租车又贵。",
+      "file": "/audio/reading/03f4186ed72a8917e55934d395b9bfa28da42f9f.mp3",
+      "bytes": 56304,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b7-65#4": {
+      "lang": "zh",
+      "text": "地铁公司说，会跟公交公司合作，在主要车站安排夜间公交。",
+      "file": "/audio/reading/bdc21d20c929be57612a8f318443d2646c2e9b79.mp3",
+      "bytes": 38880,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b7-65#5": {
+      "lang": "zh",
+      "text": "消息发布当天，社交平台上讨论最多的问题却是：为什么只有周五和周六？",
+      "file": "/audio/reading/a2b173209ac667868b9c3f9f7e74771dde156dd7.mp3",
+      "bytes": 43632,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b7-65#6": {
+      "lang": "zh",
+      "text": "地铁公司回应说，延长运营的成本很高，先试行三个月，再根据数据决定是否继续。",
+      "file": "/audio/reading/5405b0bc91bc39281ff9957a407fc12db67c5f00.mp3",
+      "bytes": 49248,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b7-65#7": {
+      "lang": "zh",
+      "text": "车站旁边开面馆的老板倒是很高兴，他说以前十点半以后就没人了，现在能多卖二十碗。",
+      "file": "/audio/reading/3b697d21458ab8b0b5be35bfa28e3bef724755a5.mp3",
+      "bytes": 50544,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b7-65#8": {
+      "lang": "zh",
+      "text": "政策的成败，有时候就是二十碗面的事。",
+      "file": "/audio/reading/1f775fef11ff8d40705cd70e51482b7cf2909b52.mp3",
+      "bytes": 24048,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b7-65#9": {
+      "lang": "zh",
+      "text": "另一边，末班车以后还在等公交的人说，他们更关心的是能不能安全到家，而不是什么夜经济。",
+      "file": "/audio/reading/85d32079a283a2c161471180f11d930a9aeca57c.mp3",
+      "bytes": 49104,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b7-66#0": {
+      "lang": "zh",
+      "text": "这本书写的是一群在城市里种菜的人。",
+      "file": "/audio/reading/3fcb9209a870cfb96f46cca8dcaf1a6479450e02.mp3",
+      "bytes": 19728,
+      "voice": "zh-CN-XiaochenNeural",
+      "talker": "xiaochen"
+    },
+    "rd-b7-66#1": {
+      "lang": "zh",
+      "text": "作者花了三年，跟十几个家庭一起，在楼顶、阳台、废弃的院子里种西红柿和青菜。",
+      "file": "/audio/reading/570ba3b4592162fa79d1d6f49a05f51a49ab5559.mp3",
+      "bytes": 46656,
+      "voice": "zh-CN-XiaochenNeural",
+      "talker": "xiaochen"
+    },
+    "rd-b7-66#2": {
+      "lang": "zh",
+      "text": "书里有大量的细节：土怎么配，虫怎么抓，什么时候浇水。",
+      "file": "/audio/reading/9e4e1e12eebba69b71cc72eed0ae56a3e8fc1d92.mp3",
+      "bytes": 32544,
+      "voice": "zh-CN-XiaochenNeural",
+      "talker": "xiaochen"
+    },
+    "rd-b7-66#3": {
+      "lang": "zh",
+      "text": "但它真正想说的不是种菜，而是人和土地的关系是怎么断的，又能不能接上。",
+      "file": "/audio/reading/e13eed111b79fc6e023aee5ee6291947674ffb1f.mp3",
+      "bytes": 42624,
+      "voice": "zh-CN-XiaochenNeural",
+      "talker": "xiaochen"
+    },
+    "rd-b7-66#4": {
+      "lang": "zh",
+      "text": "作者没有说城市生活是错的，她自己也住在城里。",
+      "file": "/audio/reading/c479d8e99a646375b1a9415233e5e5948c2ff320.mp3",
+      "bytes": 26496,
+      "voice": "zh-CN-XiaochenNeural",
+      "talker": "xiaochen"
+    },
+    "rd-b7-66#5": {
+      "lang": "zh",
+      "text": "她只是提醒我们，一个人如果从来没有等过一颗种子长大，他对时间的理解可能是残缺的。",
+      "file": "/audio/reading/33f6403c9e57f460317f03b40418b53d5251f5f4.mp3",
+      "bytes": 44208,
+      "voice": "zh-CN-XiaochenNeural",
+      "talker": "xiaochen"
+    },
+    "rd-b7-66#6": {
+      "lang": "zh",
+      "text": "这句话我读了很久。",
+      "file": "/audio/reading/ebfab7a5a78b5b52c4813922ddb1bb6912fd5d67.mp3",
+      "bytes": 14256,
+      "voice": "zh-CN-XiaochenNeural",
+      "talker": "xiaochen"
+    },
+    "rd-b7-66#7": {
+      "lang": "zh",
+      "text": "书里我最喜欢的一段，是作者第一次收到自己种的西红柿。",
+      "file": "/audio/reading/8c08988be8ed5504ed0868198ea25499cb42afc8.mp3",
+      "bytes": 32976,
+      "voice": "zh-CN-XiaochenNeural",
+      "talker": "xiaochen"
+    },
+    "rd-b7-66#8": {
+      "lang": "zh",
+      "text": "她说她没有马上吃，而是拿在手里看了很久。",
+      "file": "/audio/reading/0d0d68cc70cedc1b3c361471318a5aa2e260643e.mp3",
+      "bytes": 23472,
+      "voice": "zh-CN-XiaochenNeural",
+      "talker": "xiaochen"
+    },
+    "rd-b7-66#9": {
+      "lang": "zh",
+      "text": "这本书的缺点也很明显：它不太愿意回答难题，比如那些没有阳台、每天工作十二个小时的人怎么办。",
+      "file": "/audio/reading/4bfd8153df700ad5315e08563a0e5f6baaa58f9c.mp3",
+      "bytes": 47664,
+      "voice": "zh-CN-XiaochenNeural",
+      "talker": "xiaochen"
+    },
+    "rd-b7-66#10": {
+      "lang": "zh",
+      "text": "但作为一本让人想动手的书，它已经够了。",
+      "file": "/audio/reading/ab45e522ead8d84978d284c7d2b31706c88a18b8.mp3",
+      "bytes": 21744,
+      "voice": "zh-CN-XiaochenNeural",
+      "talker": "xiaochen"
+    },
+    "rd-b7-66#11": {
+      "lang": "zh",
+      "text": "有意思的是，读完这本书，我最想做的不是种菜，而是去认识一下隔壁的邻居。",
+      "file": "/audio/reading/d2da8823126d2d4f00509354e732628c40c8153e.mp3",
+      "bytes": 41616,
+      "voice": "zh-CN-XiaochenNeural",
+      "talker": "xiaochen"
+    },
+    "rd-b7-67#0": {
+      "lang": "zh",
+      "text": "“你为什么想换工作？”",
+      "file": "/audio/reading/66781c26f98f9ccf61f8d7ce29907c07bdc293c1.mp3",
+      "bytes": 11808,
+      "voice": "zh-CN-YunyangNeural",
+      "talker": "yunyang"
+    },
+    "rd-b7-67#1": {
+      "lang": "zh",
+      "text": "“我在现在的公司做了五年，能学的东西越来越少。”",
+      "file": "/audio/reading/945f17304ed6d5205cb4290d5df39e0c6c612d0a.mp3",
+      "bytes": 25344,
+      "voice": "zh-CN-YunyangNeural",
+      "talker": "yunyang"
+    },
+    "rd-b7-67#2": {
+      "lang": "zh",
+      "text": "“五年不短。",
+      "file": "/audio/reading/84f9f647744f1c87b4223df5e4462da92c7fcb10.mp3",
+      "bytes": 8928,
+      "voice": "zh-CN-YunyangNeural",
+      "talker": "yunyang"
+    },
+    "rd-b7-67#3": {
+      "lang": "zh",
+      "text": "你最擅长什么？”",
+      "file": "/audio/reading/1bf68011d2e1f21262e6ea7a61b6911e03848f4a.mp3",
+      "bytes": 10368,
+      "voice": "zh-CN-YunyangNeural",
+      "talker": "yunyang"
+    },
+    "rd-b7-67#4": {
+      "lang": "zh",
+      "text": "“把复杂的事情说清楚。",
+      "file": "/audio/reading/002ec49af2b52766375cfc2ca63a9b446ce3f5cd.mp3",
+      "bytes": 14256,
+      "voice": "zh-CN-YunyangNeural",
+      "talker": "yunyang"
+    },
+    "rd-b7-67#5": {
+      "lang": "zh",
+      "text": "客户常常听不懂技术，我能让他们听懂。”",
+      "file": "/audio/reading/2e00aea6c2f128bf3a4f52b72ea51cfb565831de.mp3",
+      "bytes": 21024,
+      "voice": "zh-CN-YunyangNeural",
+      "talker": "yunyang"
+    },
+    "rd-b7-67#6": {
+      "lang": "zh",
+      "text": "“我们这里需要有人跟客户吵架。”",
+      "file": "/audio/reading/6e4d9e80e5deb0ffbe928dd07f8ae1c341606c2e.mp3",
+      "bytes": 16992,
+      "voice": "zh-CN-YunyangNeural",
+      "talker": "yunyang"
+    },
+    "rd-b7-67#7": {
+      "lang": "zh",
+      "text": "“我不喜欢吵架。”",
+      "file": "/audio/reading/e5839a9252e43946bb0d01647f6abdf06c689942.mp3",
+      "bytes": 10512,
+      "voice": "zh-CN-YunyangNeural",
+      "talker": "yunyang"
+    },
+    "rd-b7-67#8": {
+      "lang": "zh",
+      "text": "“不是真的吵，是客户着急的时候，你得让他相信你在解决他的问题。”",
+      "file": "/audio/reading/9b6a61b2ae0d8dd6e7481b5072fbb1e04ad44d75.mp3",
+      "bytes": 32688,
+      "voice": "zh-CN-YunyangNeural",
+      "talker": "yunyang"
+    },
+    "rd-b7-67#9": {
+      "lang": "zh",
+      "text": "“那我可以。",
+      "file": "/audio/reading/d2461958f0959bde15a6e1b5801202f67ef4aa78.mp3",
+      "bytes": 8208,
+      "voice": "zh-CN-YunyangNeural",
+      "talker": "yunyang"
+    },
+    "rd-b7-67#10": {
+      "lang": "zh",
+      "text": "我通常先听完，再说话。”",
+      "file": "/audio/reading/983a449e07032d19bd86b3e8bb2cf52ef9025dfa.mp3",
+      "bytes": 15696,
+      "voice": "zh-CN-YunyangNeural",
+      "talker": "yunyang"
+    },
+    "rd-b7-67#11": {
+      "lang": "zh",
+      "text": "“最后一个问题：如果项目失败，你觉得是谁的责任？”",
+      "file": "/audio/reading/058aff11410a992501a28d67cbae63a0b83bf456.mp3",
+      "bytes": 26208,
+      "voice": "zh-CN-YunyangNeural",
+      "talker": "yunyang"
+    },
+    "rd-b7-67#12": {
+      "lang": "zh",
+      "text": "“我的。",
+      "file": "/audio/reading/dc553cc24614b812059a72d7a4ee68f61a419af6.mp3",
+      "bytes": 6768,
+      "voice": "zh-CN-YunyangNeural",
+      "talker": "yunyang"
+    },
+    "rd-b7-67#13": {
+      "lang": "zh",
+      "text": "因为客户听不懂，是我的工作没做好。”",
+      "file": "/audio/reading/eaf2a8d6a30a8fe9bd0bf6f93e4e22183d0fda56.mp3",
+      "bytes": 19152,
+      "voice": "zh-CN-YunyangNeural",
+      "talker": "yunyang"
+    },
+    "rd-b7-67#14": {
+      "lang": "zh",
+      "text": "“入职以后，第一个月你跟着我。”",
+      "file": "/audio/reading/b7d6accf34640944397ab518681ac11cda27a07a.mp3",
+      "bytes": 16704,
+      "voice": "zh-CN-YunyangNeural",
+      "talker": "yunyang"
+    },
+    "rd-b7-67#15": {
+      "lang": "zh",
+      "text": "“好。”",
+      "file": "/audio/reading/71908a5e6ba939ece94dd6229da133623f322269.mp3",
+      "bytes": 6192,
+      "voice": "zh-CN-YunyangNeural",
+      "talker": "yunyang"
+    },
+    "rd-b7-67#16": {
+      "lang": "zh",
+      "text": "“还有一件事，我们这里不要求加班，但是要求你说真话。",
+      "file": "/audio/reading/907df910b6ebc08d83e5b496c73d015723cc623c.mp3",
+      "bytes": 29088,
+      "voice": "zh-CN-YunyangNeural",
+      "talker": "yunyang"
+    },
+    "rd-b7-67#17": {
+      "lang": "zh",
+      "text": "你今天说的这些，有哪一句是准备好的？”",
+      "file": "/audio/reading/527c4534d1035610aa0bb40d3a7dd5603fce5de6.mp3",
+      "bytes": 20016,
+      "voice": "zh-CN-YunyangNeural",
+      "talker": "yunyang"
+    },
+    "rd-b7-67#18": {
+      "lang": "zh",
+      "text": "“最后一句。”",
+      "file": "/audio/reading/b057153402d7bfd3ac63b0d7b0eeaddfc9350518.mp3",
+      "bytes": 8784,
+      "voice": "zh-CN-YunyangNeural",
+      "talker": "yunyang"
+    },
+    "rd-b7-67#19": {
+      "lang": "zh",
+      "text": "他笑了一下，说：“你是第一个这么回答的人。”",
+      "file": "/audio/reading/445d2e76fe512980e28026050e0d8b269d978208.mp3",
+      "bytes": 22176,
+      "voice": "zh-CN-YunyangNeural",
+      "talker": "yunyang"
+    },
+    "rd-b7-67#20": {
+      "lang": "zh",
+      "text": "面试结束以后，他在楼下站了一会儿。",
+      "file": "/audio/reading/d8d1db5a0a5ef2cd707ebf374f22815dc5960da5.mp3",
+      "bytes": 19584,
+      "voice": "zh-CN-YunyangNeural",
+      "talker": "yunyang"
+    },
+    "rd-b7-67#21": {
+      "lang": "zh",
+      "text": "他不知道这是不是一份好工作，但他第一次觉得，自己说的话有人真的在听。",
+      "file": "/audio/reading/60ffea197dd4542a2ca39b3055c6e95d393e3310.mp3",
+      "bytes": 37872,
+      "voice": "zh-CN-YunyangNeural",
+      "talker": "yunyang"
+    },
+    "rd-b7-68#0": {
+      "lang": "zh",
+      "text": "十年前的我：你正在为一次考试哭，我不打算告诉你结果，因为那件事后来一点也不重要。",
+      "file": "/audio/reading/a46cc5423cb670f550f8ca49ebc22fdbe7f9a59f.mp3",
+      "bytes": 45792,
+      "voice": "zh-CN-YunyeNeural",
+      "talker": "yunye"
+    },
+    "rd-b7-68#1": {
+      "lang": "zh",
+      "text": "我想告诉你三件别的事。",
+      "file": "/audio/reading/3773ee1600ab9aff4f15f565904e0584a560bf93.mp3",
+      "bytes": 15264,
+      "voice": "zh-CN-YunyeNeural",
+      "talker": "yunye"
+    },
+    "rd-b7-68#2": {
+      "lang": "zh",
+      "text": "第一，你会失去一个朋友，不是吵架，是慢慢不联系了，这比吵架更难受，但你会好起来。",
+      "file": "/audio/reading/41ad981e6f36d9b7673dff7e3ac3405389b81537.mp3",
+      "bytes": 45792,
+      "voice": "zh-CN-YunyeNeural",
+      "talker": "yunye"
+    },
+    "rd-b7-68#3": {
+      "lang": "zh",
+      "text": "第二，你二十五岁那年会辞掉一份很好的工作，所有人都反对，你是对的。",
+      "file": "/audio/reading/6bbd44b50abb80be58d5ab819f5184b12026d1b5.mp3",
+      "bytes": 41040,
+      "voice": "zh-CN-YunyeNeural",
+      "talker": "yunye"
+    },
+    "rd-b7-68#4": {
+      "lang": "zh",
+      "text": "第三，你会开始学中文，学得很慢，慢到你怀疑自己没有天分。",
+      "file": "/audio/reading/4b903bdbe2867a8486ab840ff05f00397d958670.mp3",
+      "bytes": 33552,
+      "voice": "zh-CN-YunyeNeural",
+      "talker": "yunye"
+    },
+    "rd-b7-68#5": {
+      "lang": "zh",
+      "text": "别放弃。",
+      "file": "/audio/reading/0ce18528b84054faabae535b0d18ac90e9b89d0b.mp3",
+      "bytes": 7344,
+      "voice": "zh-CN-YunyeNeural",
+      "talker": "yunye"
+    },
+    "rd-b7-68#6": {
+      "lang": "zh",
+      "text": "十年以后，你能用中文写这封信，这就是证据。",
+      "file": "/audio/reading/ac0380128c4b2ce5e527e9dd1b0d88e665d6e030.mp3",
+      "bytes": 26640,
+      "voice": "zh-CN-YunyeNeural",
+      "talker": "yunye"
+    },
+    "rd-b7-68#7": {
+      "lang": "zh",
+      "text": "还有，你现在觉得过不去的那些事，十年以后你连细节都想不起来。",
+      "file": "/audio/reading/293bfe9edffb02958e0197eacebe640cd35d9fbb.mp3",
+      "bytes": 35136,
+      "voice": "zh-CN-YunyeNeural",
+      "talker": "yunye"
+    },
+    "rd-b7-68#8": {
+      "lang": "zh",
+      "text": "时间不是药，但它确实会把你带到别的地方。",
+      "file": "/audio/reading/7e8c415b01ea7019bf6dac5b60f2f93844207bc2.mp3",
+      "bytes": 24192,
+      "voice": "zh-CN-YunyeNeural",
+      "talker": "yunye"
+    },
+    "rd-b7-68#9": {
+      "lang": "zh",
+      "text": "最后，替我跟妈妈说一句，她那年说的话是对的，我只是当时听不进去。",
+      "file": "/audio/reading/8b5c61487797d31b4bb804a86e5aea0902a2adb2.mp3",
+      "bytes": 37008,
+      "voice": "zh-CN-YunyeNeural",
+      "talker": "yunye"
+    },
+    "rd-b7-68#10": {
+      "lang": "zh",
+      "text": "我知道你不会完全相信这些，你那时候只相信分数。",
+      "file": "/audio/reading/4c0e20db6d3403dcbf472376e37b20449bb8bcd3.mp3",
+      "bytes": 28080,
+      "voice": "zh-CN-YunyeNeural",
+      "talker": "yunye"
+    },
+    "rd-b7-68#11": {
+      "lang": "zh",
+      "text": "没关系，先记着，慢慢用。",
+      "file": "/audio/reading/3719562295ea3e4114b3a720808281754162f4a7.mp3",
+      "bytes": 16704,
+      "voice": "zh-CN-YunyeNeural",
+      "talker": "yunye"
+    },
+    "rd-b7-69#0": {
+      "lang": "zh",
+      "text": "我关掉了所有的推荐。",
+      "file": "/audio/reading/2fd796327e0008b937fecf47a65d51de19ac9510.mp3",
+      "bytes": 16128,
+      "voice": "zh-CN-XiaoqiuNeural",
+      "talker": "xiaoqiu"
+    },
+    "rd-b7-69#1": {
+      "lang": "zh",
+      "text": "不是因为它们不好，而是因为我发现自己在看的，永远是同一个方向的东西。",
+      "file": "/audio/reading/48007bd2f30697065aa07301d22db973e00bdb00.mp3",
+      "bytes": 46224,
+      "voice": "zh-CN-XiaoqiuNeural",
+      "talker": "xiaoqiu"
+    },
+    "rd-b7-69#2": {
+      "lang": "zh",
+      "text": "算法很聪明，它给我更多我已经喜欢的，让我觉得世界和我一样。",
+      "file": "/audio/reading/3d6da27337d090b66800b0d4a3a8d3cce926bf5d.mp3",
+      "bytes": 43920,
+      "voice": "zh-CN-XiaoqiuNeural",
+      "talker": "xiaoqiu"
+    },
+    "rd-b7-69#3": {
+      "lang": "zh",
+      "text": "这很舒服，也很危险。",
+      "file": "/audio/reading/2f8bb692dccc1e4ae75d4eb16e47b361ae712886.mp3",
+      "bytes": 17856,
+      "voice": "zh-CN-XiaoqiuNeural",
+      "talker": "xiaoqiu"
+    },
+    "rd-b7-69#4": {
+      "lang": "zh",
+      "text": "关掉以后，第一个星期我很不习惯，不知道看什么。",
+      "file": "/audio/reading/605829f7165a0a0b07f5eeb34b70437b4821b286.mp3",
+      "bytes": 32400,
+      "voice": "zh-CN-XiaoqiuNeural",
+      "talker": "xiaoqiu"
+    },
+    "rd-b7-69#5": {
+      "lang": "zh",
+      "text": "第二个星期，我开始重新读以前买回来没读的书。",
+      "file": "/audio/reading/9da8df670a395d961bdf3fd79a436fece9cd43b5.mp3",
+      "bytes": 34416,
+      "voice": "zh-CN-XiaoqiuNeural",
+      "talker": "xiaoqiu"
+    },
+    "rd-b7-69#6": {
+      "lang": "zh",
+      "text": "第三个星期，我在书店里随手拿了一本完全不认识的书，读完了。",
+      "file": "/audio/reading/1cda246794eb86096e79b946e879eaeb53072a61.mp3",
+      "bytes": 42768,
+      "voice": "zh-CN-XiaoqiuNeural",
+      "talker": "xiaoqiu"
+    },
+    "rd-b7-69#7": {
+      "lang": "zh",
+      "text": "那本书讲的是海洋，我从来没对海洋感兴趣过。",
+      "file": "/audio/reading/74b170f57bffbb00c49f0c87c73c65ef533f33b7.mp3",
+      "bytes": 32112,
+      "voice": "zh-CN-XiaoqiuNeural",
+      "talker": "xiaoqiu"
+    },
+    "rd-b7-69#8": {
+      "lang": "zh",
+      "text": "我不反对技术，我只是不想让我的兴趣完全由别人决定。",
+      "file": "/audio/reading/cee36a7810b79986b77afc7b5cc5eac10566bdc2.mp3",
+      "bytes": 36720,
+      "voice": "zh-CN-XiaoqiuNeural",
+      "talker": "xiaoqiu"
+    },
+    "rd-b7-69#9": {
+      "lang": "zh",
+      "text": "品味这件事，如果不练习，是会退化的。",
+      "file": "/audio/reading/c34738438d3d61452704c1842ae905a1ae969d72.mp3",
+      "bytes": 28080,
+      "voice": "zh-CN-XiaoqiuNeural",
+      "talker": "xiaoqiu"
+    },
+    "rd-b7-69#10": {
+      "lang": "zh",
+      "text": "现在我重新打开了一部分推荐，但是每周留一天不看。",
+      "file": "/audio/reading/d714ccdc3d9642367dcce2c7aaa64bca62f444c4.mp3",
+      "bytes": 34704,
+      "voice": "zh-CN-XiaoqiuNeural",
+      "talker": "xiaoqiu"
+    },
+    "rd-b7-69#11": {
+      "lang": "zh",
+      "text": "这不是什么了不起的办法，但是够用。",
+      "file": "/audio/reading/7a0a2e2a0c3afeb468f94f5f25d3ea07f8e85866.mp3",
+      "bytes": 23904,
+      "voice": "zh-CN-XiaoqiuNeural",
+      "talker": "xiaoqiu"
+    },
+    "rd-b7-69#12": {
+      "lang": "zh",
+      "text": "有个朋友说我这是自我安慰。",
+      "file": "/audio/reading/c96bf5d3973b6cd33cc9f06949079a1be3a34a3e.mp3",
+      "bytes": 18288,
+      "voice": "zh-CN-XiaoqiuNeural",
+      "talker": "xiaoqiu"
+    },
+    "rd-b7-69#13": {
+      "lang": "zh",
+      "text": "也许吧。",
+      "file": "/audio/reading/4d042e68670aac3088430dfff66b456ca08acd4d.mp3",
+      "bytes": 9792,
+      "voice": "zh-CN-XiaoqiuNeural",
+      "talker": "xiaoqiu"
+    },
+    "rd-b7-69#14": {
+      "lang": "zh",
+      "text": "但至少现在，我打开一个东西之前，还知道自己在做什么。",
+      "file": "/audio/reading/c152d9a3dad9f877748662261e4afb37585b90e1.mp3",
+      "bytes": 37728,
+      "voice": "zh-CN-XiaoqiuNeural",
+      "talker": "xiaoqiu"
+    },
+    "rd-b7-70#0": {
+      "lang": "zh",
+      "text": "我们村里最后一个会做木桶的老人，去年不做了。",
+      "file": "/audio/reading/2aef6932dc927a4c4708c4c200d64d376cc5fef8.mp3",
+      "bytes": 28512,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b7-70#1": {
+      "lang": "zh",
+      "text": "不是他不会，是没有人买。",
+      "file": "/audio/reading/cd08463cf490db608fddbba493e8417a279feb5f.mp3",
+      "bytes": 17856,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b7-70#2": {
+      "lang": "zh",
+      "text": "塑料桶便宜、轻、不会漏。",
+      "file": "/audio/reading/4742a4f36535e3a4647e6401ae377640aedd7f9e.mp3",
+      "bytes": 21312,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b7-70#3": {
+      "lang": "zh",
+      "text": "他的儿子在城里开货车，说做木桶一天挣不到一百块。",
+      "file": "/audio/reading/fb5a133012abec401ec2c742b03c652215b75a35.mp3",
+      "bytes": 31104,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b7-70#4": {
+      "lang": "zh",
+      "text": "老人把工具挂在墙上，偶尔拿下来擦一擦。",
+      "file": "/audio/reading/2ea155883c8a4a2c6c316c97063998e8c6b75123.mp3",
+      "bytes": 26784,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b7-70#5": {
+      "lang": "zh",
+      "text": "我问他，会不会觉得可惜。",
+      "file": "/audio/reading/ab7765c6989a48d97b5446f6963bdf60daa3aec2.mp3",
+      "bytes": 18576,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b7-70#6": {
+      "lang": "zh",
+      "text": "他说，东西被更好的东西替掉，不可惜；可惜的是没有人记得它为什么好。",
+      "file": "/audio/reading/808dc8ae113ae5f53985a2036445346d5a77e89f.mp3",
+      "bytes": 39456,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b7-70#7": {
+      "lang": "zh",
+      "text": "这句话我一直记着。",
+      "file": "/audio/reading/2444dde8fa9776bf3cd69a5984df6eff236bbcec.mp3",
+      "bytes": 15552,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b7-70#8": {
+      "lang": "zh",
+      "text": "我们做事，常常只问有没有用，很少问它值不值得留下来。",
+      "file": "/audio/reading/6500031a83b5a73228b5bb4cb6e7f04c94fde57c.mp3",
+      "bytes": 34272,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b7-70#9": {
+      "lang": "zh",
+      "text": "而一个社会真正的样子，可能就在这两件事的距离里。",
+      "file": "/audio/reading/d71307e2735751fc738df55e8d018f6dfa882a58.mp3",
+      "bytes": 29376,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b7-70#10": {
+      "lang": "zh",
+      "text": "我把他的一个木桶带回了城里，放在客厅里，里面什么也不装。",
+      "file": "/audio/reading/c3fb2f943c7eac6f3b7f8d4c110b7c21a0105732.mp3",
+      "bytes": 33552,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b7-70#11": {
+      "lang": "zh",
+      "text": "有客人问那是什么，我就从头讲一遍，讲到一半常常有人打断我，说现在谁还用这个。",
+      "file": "/audio/reading/d75e7f6809b88d4359e4f39f8161d2072e2b87d4.mp3",
+      "bytes": 44640,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b7-70#12": {
+      "lang": "zh",
+      "text": "我就说，对，这就是问题。",
+      "file": "/audio/reading/88281972dd0e9f7c57ee1bb0a2a7840ce48031ed.mp3",
+      "bytes": 19296,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b7-70#13": {
+      "lang": "zh",
+      "text": "老人上个月去世了，工具被儿子收进箱子，放在货车的后面。",
+      "file": "/audio/reading/b3dae2565c7453c9589257c4d84ee1dd5309b529.mp3",
+      "bytes": 33840,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b7-70#14": {
+      "lang": "zh",
+      "text": "他说，也许有一天会拿出来。",
+      "file": "/audio/reading/95aaeb812ea9be963fd2d898bfaa7f6e6902f929.mp3",
+      "bytes": 18144,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
     }
   }
 }

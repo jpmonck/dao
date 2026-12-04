@@ -33,18 +33,24 @@ const ROOT = process.cwd();
  * hours, not the volume that makes reading comfortable. Band 7 then took the
  * chengyu corpus: ten four-character idioms told as stories, the first
  * classical-register reading in the library.
+ *
+ * Every band then went to sixty, because sixty is what a band stops being thin
+ * at: a learner reading one text a day for two months without repeating a piece.
+ * Band 7 kept going to seventy, since the top of the climb had no genres at all
+ * — no interview, no news item, no letter — and register is what the top bands
+ * read *for*.
  */
-const LIBRARY_FLOOR = 360;
+const LIBRARY_FLOOR = 430;
 
 /** Per-band minimums. Growth is fine; losing a band is not. */
 const BAND_FLOORS: Record<number, number> = {
-  1: 50,
-  2: 50,
-  3: 50,
-  4: 50,
-  5: 50,
-  6: 50,
-  7: 60,
+  1: 60,
+  2: 60,
+  3: 60,
+  4: 60,
+  5: 60,
+  6: 60,
+  7: 70,
 };
 
 function source(relative: string): string {
