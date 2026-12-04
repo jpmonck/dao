@@ -3449,6 +3449,116 @@
       "notes": "Band 2. A weekend described by its alternatives, with 有时候 doing the structure."
     },
     {
+      "id": "rd-b2-51",
+      "band": 2,
+      "genre": "notice",
+      "title": "药店",
+      "setting": "A pharmacy window in a neighbourhood, with its hours and telephone number.",
+      "hanzi": "药店：每天上午八点到晚上八点。这里有很多药，也可以问医生。星期六和星期日不休息。可以打电话：八八六六二二。谢谢！",
+      "en": "Pharmacy: open every day from eight in the morning until eight at night. There is a lot of medicine here, and you can ask the doctor. We do not close on Saturday or Sunday. You can telephone us: 886622. Thank you!",
+      "names": [],
+      "notes": "Band 2. A shop notice with hours, a phone number and no account needed — the first text where 可以 appears as permission rather than ability."
+    },
+    {
+      "id": "rd-b2-52",
+      "band": 2,
+      "genre": "message",
+      "title": "晚一点儿到",
+      "setting": "A message to a friend already waiting at a restaurant.",
+      "hanzi": "对不起，我今天要晚一点儿到。地铁人很多，我坐出租车过去。你点菜吧，不要等我。我们六点还是在饭馆门口见。",
+      "en": "Sorry, I will be a little late today. The subway is very crowded, so I am taking a taxi over. You order; do not wait for me. We will still meet at the restaurant door at six.",
+      "names": [],
+      "notes": "Band 2. Being late and fixing it: 要…一点儿, 还是 and 过去 in the order a person actually texts them."
+    },
+    {
+      "id": "rd-b2-53",
+      "band": 2,
+      "genre": "dialogue",
+      "title": "去地铁站",
+      "setting": "A passer-by asking the way to the subway, on a street corner.",
+      "hanzi": "“请问，地铁站怎么走？”“往前走，到前面往左。”“远不远？”“不远，走路五分钟。”“地铁站旁边有商店吗？”“有，就在右边。”“谢谢！”“不客气。”",
+      "en": "\"Excuse me, how do I get to the subway station?\" \"Go straight ahead, then turn left at the front.\" \"Is it far?\" \"Not far, five minutes on foot.\" \"Is there a shop beside the station?\" \"Yes, on the right.\" \"Thank you!\" \"You are welcome.\"",
+      "names": [],
+      "notes": "Band 2. Directions with 往, 前面 and 右边, where the answer is a sequence of moves rather than one place."
+    },
+    {
+      "id": "rd-b2-54",
+      "band": 2,
+      "genre": "story",
+      "title": "快要下雨",
+      "setting": "A run that starts in sunshine and ends in rain.",
+      "hanzi": "今天早上天气很好，我和朋友出去跑步。下午天阴了，快要下雨，我们跑回家。到家的时候，雨真的下了。我们很高兴。",
+      "en": "The weather was very good this morning, so my friend and I went out running. In the afternoon it turned cloudy and was about to rain, so we ran home. By the time we got there, it really was raining. We were very happy.",
+      "names": [],
+      "notes": "Band 2. Weather turning during a day: 阴, 快要 and 的时候, with a small joke at the end."
+    },
+    {
+      "id": "rd-b2-55",
+      "band": 2,
+      "genre": "schedule",
+      "title": "我的一周",
+      "setting": "A week planned one line per day, as a student would write it.",
+      "hanzi": "星期一上午上课，下午看书。星期二去商场买东西。星期三下午打篮球。星期四去机场见朋友。星期五晚上和家人吃饭。星期六在家休息。星期日出去走路。",
+      "en": "Monday morning, class; afternoon, reading. Tuesday, shopping at the mall. Wednesday afternoon, basketball. Thursday, meeting a friend at the airport. Friday evening, dinner with the family. Saturday, resting at home. Sunday, out walking.",
+      "names": [],
+      "notes": "Band 2. A week with places attached: 商场, 机场 and 篮球 put the 星期 series to use."
+    },
+    {
+      "id": "rd-b2-56",
+      "band": 2,
+      "genre": "notice",
+      "title": "游泳的地方",
+      "setting": "A sign at the entrance to a public pool.",
+      "hanzi": "这里可以游泳，水很好。星期一不休息。上午九点到晚上十点。门票二十块，小孩儿十块。我们在这儿等你。谢谢！",
+      "en": "You can swim here, and the water is good. We do not close on Monday. Open from nine in the morning until ten at night. Tickets are twenty yuan, ten for children. We will be waiting for you here. Thank you!",
+      "names": [],
+      "notes": "Band 2. A pool sign: opening times as a span (从…到…), ticket prices, and a child's rate."
+    },
+    {
+      "id": "rd-b2-57",
+      "band": 2,
+      "genre": "message",
+      "title": "我的生日",
+      "setting": "A message inviting friends to dinner at home.",
+      "hanzi": "明天是我的生日，我请你们来我家吃饭。我妈妈会做很多好吃的。下午六点开始，你们可以早一点儿来。我们还可以一起看电影。",
+      "en": "Tomorrow is my birthday, and I am inviting you to my home for dinner. My mother will make lots of good food. We start at six in the afternoon, so you can come a little early. We can watch a film together afterwards too.",
+      "names": [],
+      "notes": "Band 2. An invitation with a time, a reason and an extra plan: 请, 会 and 可以 doing different work in one short text."
+    },
+    {
+      "id": "rd-b2-58",
+      "band": 2,
+      "genre": "story",
+      "title": "门口的小狗",
+      "setting": "A short walk to school that stops for a dog.",
+      "hanzi": "我家离学校不远，所以我每天走路去。路上有一个小商店，我经常在那儿买牛奶。今天我看见一只小狗，它在商店门口等我，很有意思。",
+      "en": "My home is not far from school, so I walk there every day. There is a small shop on the way, and I often buy milk there. Today I saw a little dog waiting for me at the shop door. It was very interesting.",
+      "names": [],
+      "notes": "Band 2. 离, 路上 and 门口 in a routine the reader already knows, so the new words carry the story."
+    },
+    {
+      "id": "rd-b2-59",
+      "band": 2,
+      "genre": "dialogue",
+      "title": "喝什么",
+      "setting": "A tea and coffee counter, two people ordering.",
+      "hanzi": "“你想喝什么？”“我要一杯红茶。”“我们这儿也有奶茶，很好喝。”“好，我要奶茶。你呢？”“我要咖啡。”“多少钱？”“二十八块。”",
+      "en": "\"What would you like to drink?\" \"I will have a cup of black tea.\" \"We also have milk tea here, and it is very good.\" \"All right, I will have milk tea. And you?\" \"I will have coffee.\" \"How much is it?\" \"Twenty-eight yuan.\"",
+      "names": [],
+      "notes": "Band 2. Three drinks that are one character apart: 红茶, 奶茶 and 咖啡, with 也 and 呢 carrying the turn-taking."
+    },
+    {
+      "id": "rd-b2-60",
+      "band": 2,
+      "genre": "schedule",
+      "title": "出去几天",
+      "setting": "A short trip written out as a plan, flights included.",
+      "hanzi": "星期五下午坐飞机去外国。机票已经买了。星期六上午出去走走，下午回酒店休息。星期日去商场买东西。星期一早上坐飞机回来。",
+      "en": "Friday afternoon, flying abroad. The ticket is already bought. Saturday morning, out for a walk; afternoon, back at the hotel to rest. Sunday, shopping at the mall. Monday morning, flying back.",
+      "names": [],
+      "notes": "Band 2. Travel logistics: 机票, 酒店 and 已经, in the order a trip is actually planned."
+    },
+    {
       "id": "rd-b3-13",
       "band": 3,
       "genre": "story",
@@ -3913,6 +4023,116 @@
       "en": "This morning I went to the market with Mum. It was crowded; everyone was buying fresh vegetables and fruit. Mum bought a fish, some eggs and a lot of greens. The seller was warm and even gave us some spring onions. On the way home Mum said the market is liveliest in the morning.",
       "names": [],
       "notes": "Band 3. A market scene told by what was bought and what was given free."
+    },
+    {
+      "id": "rd-b3-51",
+      "band": 3,
+      "genre": "notice",
+      "title": "打扫通知",
+      "setting": "A notice in the lobby of an apartment block.",
+      "hanzi": "邻居们：小区星期六上午打扫。请大家把楼下的东西搬回家。电梯上午九点到十一点不能用。谢谢大家的帮助！",
+      "en": "Neighbours: the compound will be cleaned on Saturday morning. Please take the things downstairs back into your home. The lift cannot be used from nine to eleven in the morning. Thank you all for your help!",
+      "names": [],
+      "notes": "Band 3. A building notice with a restriction in it: 把, 搬 and 电梯, which is exactly where 把 stops being optional."
+    },
+    {
+      "id": "rd-b3-52",
+      "band": 3,
+      "genre": "story",
+      "title": "下午打算",
+      "setting": "A hot day with chores first and a friend coming for dinner.",
+      "hanzi": "今天很热，我打算下午去游泳。可是我得先打扫房间，然后去买菜。晚上朋友来我家吃饭，我准备做鱼和鸡蛋。",
+      "en": "It is very hot today, and I plan to go swimming this afternoon. But I have to clean my room first, then go and buy vegetables. A friend is coming to my home for dinner this evening, so I am preparing to cook fish and eggs.",
+      "names": [],
+      "notes": "Band 3. Plans and obligations in sequence: 打算, 得 and 先…然后, the shape of a day with chores in it."
+    },
+    {
+      "id": "rd-b3-53",
+      "band": 3,
+      "genre": "dialogue",
+      "title": "感冒了",
+      "setting": "Two colleagues talking at a desk, one of them unwell.",
+      "hanzi": "“你怎么了？”“我感冒了，头很疼。”“你吃药了吗？”“吃了，但是还很不舒服。”“那你今天别去上课，好好休息。”“好，谢谢你。”",
+      "en": "\"What is wrong with you?\" \"I have caught a cold and my head hurts.\" \"Have you taken medicine?\" \"I have, but I still feel very unwell.\" \"Then do not go to class today. Rest properly.\" \"All right, thank you.\"",
+      "names": [],
+      "notes": "Band 3. Illness and advice: 感冒, 药 and 别, with 但是 carrying the turn from taking medicine to still feeling bad."
+    },
+    {
+      "id": "rd-b3-54",
+      "band": 3,
+      "genre": "story",
+      "title": "公园拍照",
+      "setting": "An afternoon in a park with a camera, and a painter working by the river.",
+      "hanzi": "昨天我们去公园拍照。天气很好，河边的人很多。我们看见一个画家在画树。他说他每个周末都来这儿。我也想学画画。",
+      "en": "Yesterday we went to the park to take photographs. The weather was good and there were many people by the river. We saw a painter painting a tree. He said he comes here every weekend. I want to learn to paint too.",
+      "names": [],
+      "notes": "Band 3. Something the narrator sees and then wants to do: 画家, 拍照 and 也想, which is the first sentence in the corpus that changes the reader's mind."
+    },
+    {
+      "id": "rd-b3-55",
+      "band": 3,
+      "genre": "story",
+      "title": "邻居",
+      "setting": "A portrait of an older neighbour, told by someone who visits.",
+      "hanzi": "我的邻居是一位老人。他每天早上在小区里走路，身体很好。他喜欢养花，房子外面有很多花。有时候他请我们喝茶，讲他年轻时候的故事。",
+      "en": "My neighbour is an elderly man. He walks in the compound every morning and is in good health. He likes growing flowers, and there are many outside his home. Sometimes he invites us to drink tea and tells stories from when he was young.",
+      "names": [],
+      "notes": "Band 3. 有时候 and 的时候 in the same paragraph, with 养花 and 身体 describing a person rather than a schedule."
+    },
+    {
+      "id": "rd-b3-56",
+      "band": 3,
+      "genre": "story",
+      "title": "中文课",
+      "setting": "A student describing the first term of a language course.",
+      "hanzi": "这学期我选了中文课。老师说，学语言要多听多说，不要怕说错。我每天听十分钟新闻，周末和朋友练习对话。现在我能看懂简单的句子了。",
+      "en": "This term I chose a Chinese class. The teacher says that to learn a language you have to listen and speak a lot, and not be afraid of saying it wrong. I listen to ten minutes of news every day and practise dialogue with a friend at the weekend. Now I can understand simple sentences.",
+      "names": [],
+      "notes": "Band 3. Reported speech (老师说…) and the reason for a habit, which is where 多听多说 becomes advice rather than a slogan."
+    },
+    {
+      "id": "rd-b3-57",
+      "band": 3,
+      "genre": "story",
+      "title": "爬山",
+      "setting": "An early start, two hours in a car, and a cool mountain.",
+      "hanzi": "星期六我和同事去爬山。早上六点出发，坐了两个小时的车。山上很凉快，也很安静。我们中午在山上吃饭，下午四点回到家里。",
+      "en": "On Saturday some colleagues and I went climbing. We set off at six in the morning and spent two hours in the car. The mountain was cool and very quiet. We ate on the mountain at midday and were home by four in the afternoon.",
+      "names": [],
+      "notes": "Band 3. A trip narrated in time order: 出发, 两个小时 and 凉快, with 了 marking each completed step."
+    },
+    {
+      "id": "rd-b3-58",
+      "band": 3,
+      "genre": "dialogue",
+      "title": "周末吃饭",
+      "setting": "Two friends arranging dinner, one checking the other knows the way.",
+      "hanzi": "“这个周末你有时间吗？”“有，怎么了？”“我想请你来我家吃饭。”“好啊，几点？”“六点半，你认识路吗？”“认识，我坐地铁过去。”",
+      "en": "\"Do you have time this weekend?\" \"Yes, why?\" \"I would like to invite you to my home for dinner.\" \"Great, what time?\" \"Half past six. Do you know the way?\" \"I do, I will take the subway over.\"",
+      "names": [],
+      "notes": "Band 3. Making an arrangement in questions: 你有时间吗, 怎么了 and 认识路, the last of which no unit teaches alone."
+    },
+    {
+      "id": "rd-b3-59",
+      "band": 3,
+      "genre": "notice",
+      "title": "图书馆",
+      "setting": "A card on the second floor of a public library, beside the checkout desk.",
+      "hanzi": "图书馆二楼有很多中文书和词典。可以借四个星期。如果书还回来晚了，每天收一块钱。办卡不要钱，请带护照。",
+      "en": "The second floor of the library has many Chinese books and dictionaries. You can borrow them for four weeks. If a book comes back late, there is a one yuan charge per day. Cards are free; please bring your passport.",
+      "names": [],
+      "notes": "Band 3. Rules stated as conditions: 如果…, 可以… and a charge, which is the grammar a learner needs to use a library abroad."
+    },
+    {
+      "id": "rd-b3-60",
+      "band": 3,
+      "genre": "story",
+      "title": "开始跑步",
+      "setting": "A first-person account of a habit that got easier.",
+      "hanzi": "我最近开始跑步。一开始只能跑十分钟，现在能跑半个小时。跑步以后，我睡得好，也不容易生病。我希望明年能参加一次比赛。",
+      "en": "I started running recently. At first I could only run for ten minutes; now I can run for half an hour. Since I started, I sleep well and do not get ill easily. I hope to take part in a race next year.",
+      "names": [],
+      "notes": "Band 3. Before and after in one paragraph: 一开始…现在…, 以后 and 希望, the first text here about the learner's own change."
     },
     {
       "id": "rd-b4-07",
