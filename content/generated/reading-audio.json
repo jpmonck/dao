@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T07:45:50.249Z",
+  "generatedAt": "2026-12-04T08:09:19.812Z",
   "provider": "azure",
   "talkers": {
     "zh-CN-XiaoxiaoNeural": {
@@ -23499,6 +23499,1294 @@
       "bytes": 18288,
       "voice": "zh-CN-XiaoyiNeural",
       "talker": "xiaoyi"
+    },
+    "rd-b4-51#0": {
+      "lang": "zh",
+      "text": "这个月的部门会议改在星期五下午三点。",
+      "file": "/audio/reading/5bd0d63e8fd662b8ee22de52f6c352b6f23611f0.mp3",
+      "bytes": 24336,
+      "voice": "zh-CN-XiaozhenNeural",
+      "talker": "xiaozhen"
+    },
+    "rd-b4-51#1": {
+      "lang": "zh",
+      "text": "请各组在星期三以前把本月的工作总结发给我。",
+      "file": "/audio/reading/3f0ecdd06a662306267088c5548176e609c26ce0.mp3",
+      "bytes": 29664,
+      "voice": "zh-CN-XiaozhenNeural",
+      "talker": "xiaozhen"
+    },
+    "rd-b4-51#2": {
+      "lang": "zh",
+      "text": "下周一开始新的工作，大家要按时完成自己的部分。",
+      "file": "/audio/reading/aa82d704e65538c4bb00e203e56f3e9bff1e215f.mp3",
+      "bytes": 30240,
+      "voice": "zh-CN-XiaozhenNeural",
+      "talker": "xiaozhen"
+    },
+    "rd-b4-51#3": {
+      "lang": "zh",
+      "text": "有困难可以找我谈。",
+      "file": "/audio/reading/e4539ddc58200280574ade798d4d0710c5e75e9e.mp3",
+      "bytes": 14688,
+      "voice": "zh-CN-XiaozhenNeural",
+      "talker": "xiaozhen"
+    },
+    "rd-b4-51#4": {
+      "lang": "zh",
+      "text": "会议结束以后，请大家把表格放在我的桌子上。",
+      "file": "/audio/reading/3e52a1e61d8809f7323aac66ccafe5a162ec0d31.mp3",
+      "bytes": 27936,
+      "voice": "zh-CN-XiaozhenNeural",
+      "talker": "xiaozhen"
+    },
+    "rd-b4-51#5": {
+      "lang": "zh",
+      "text": "如果星期五不能参加，请提前告诉我。",
+      "file": "/audio/reading/1fb1848b3922e0acd35065182038aa7e9eeefa70.mp3",
+      "bytes": 24048,
+      "voice": "zh-CN-XiaozhenNeural",
+      "talker": "xiaozhen"
+    },
+    "rd-b4-51#6": {
+      "lang": "zh",
+      "text": "谢谢大家的努力。",
+      "file": "/audio/reading/9c09acc67ccd4891205a1f42454c11f1bbf582b8.mp3",
+      "bytes": 13248,
+      "voice": "zh-CN-XiaozhenNeural",
+      "talker": "xiaozhen"
+    },
+    "rd-b4-52#0": {
+      "lang": "zh",
+      "text": "上个月公司安排了体检。",
+      "file": "/audio/reading/e6d366da091f14c7943095190244cd5f8b18b499.mp3",
+      "bytes": 17136,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "talker": "xiaoxiao"
+    },
+    "rd-b4-52#1": {
+      "lang": "zh",
+      "text": "我的体重比去年少了两公斤。",
+      "file": "/audio/reading/23310f4e3dfb7874f17bbf3c001da39c68ef7ed6.mp3",
+      "bytes": 18288,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "talker": "xiaoxiao"
+    },
+    "rd-b4-52#2": {
+      "lang": "zh",
+      "text": "医生说我身体很好，多走路、少吃盐会更健康。",
+      "file": "/audio/reading/476eae53808216897f01ec3242ec84c0362edb37.mp3",
+      "bytes": 29952,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "talker": "xiaoxiao"
+    },
+    "rd-b4-52#3": {
+      "lang": "zh",
+      "text": "我打算每天早上走半个小时。",
+      "file": "/audio/reading/ce624ce136c504f0f31656a38a77d28a703318c1.mp3",
+      "bytes": 18000,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "talker": "xiaoxiao"
+    },
+    "rd-b4-52#4": {
+      "lang": "zh",
+      "text": "公司还准备了早饭，有面包、鸡蛋和水果。",
+      "file": "/audio/reading/abfcc7c33af52fff92e59e1a1110a332a9b555cc.mp3",
+      "bytes": 26496,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "talker": "xiaoxiao"
+    },
+    "rd-b4-52#5": {
+      "lang": "zh",
+      "text": "同事们都觉得这样的活动很有用。",
+      "file": "/audio/reading/944f4f26eb6872b4f4c5c53fc2e622ff30aa32a7.mp3",
+      "bytes": 19584,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "talker": "xiaoxiao"
+    },
+    "rd-b4-53#0": {
+      "lang": "zh",
+      "text": "这家餐厅在电影院旁边，环境很好，服务员也很热情。",
+      "file": "/audio/reading/9832bc1159e86b2ebe2fa9f65dd16b3fd20d0181.mp3",
+      "bytes": 33552,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b4-53#1": {
+      "lang": "zh",
+      "text": "我们点了鱼、鸡蛋和一个汤，一共八十八块。",
+      "file": "/audio/reading/90e203c3cabf7777ad07cca7b5569361a93887cd.mp3",
+      "bytes": 29952,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b4-53#2": {
+      "lang": "zh",
+      "text": "菜有点儿咸，但是味道不错。",
+      "file": "/audio/reading/133d1af8f03b3e1179d0d90c94b33967ac4353ef.mp3",
+      "bytes": 17856,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b4-53#3": {
+      "lang": "zh",
+      "text": "周末人多，最好提前订座位。",
+      "file": "/audio/reading/ea61a2c134b2e973f64860263fa6d674ecf9efd9.mp3",
+      "bytes": 20448,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b4-53#4": {
+      "lang": "zh",
+      "text": "服务员说，下个星期会有新的菜，我们打算再来一次。",
+      "file": "/audio/reading/1fd784d9241a3f9560d8c8dcd2f1e43d705f9ab3.mp3",
+      "bytes": 30672,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b4-54#0": {
+      "lang": "zh",
+      "text": "我们在网上订了这家旅馆。",
+      "file": "/audio/reading/47bcf1d30ea982348ca9964c8ab0cf8c5644f554.mp3",
+      "bytes": 15696,
+      "voice": "zh-CN-YunxiNeural",
+      "talker": "yunxi"
+    },
+    "rd-b4-54#1": {
+      "lang": "zh",
+      "text": "房间干净，离地铁站很近。",
+      "file": "/audio/reading/8b341baf8e1b7d24e4133f31a1492a6b142bf7f5.mp3",
+      "bytes": 19872,
+      "voice": "zh-CN-YunxiNeural",
+      "talker": "yunxi"
+    },
+    "rd-b4-54#2": {
+      "lang": "zh",
+      "text": "早饭有面包、鸡蛋和水果。",
+      "file": "/audio/reading/d413c6a3cd5106a5856b6830f7cec40460798c87.mp3",
+      "bytes": 19008,
+      "voice": "zh-CN-YunxiNeural",
+      "talker": "yunxi"
+    },
+    "rd-b4-54#3": {
+      "lang": "zh",
+      "text": "缺点是晚上不安静。",
+      "file": "/audio/reading/0286f9ef629e97a51b70dda23c5cf0eb188f1680.mp3",
+      "bytes": 16992,
+      "voice": "zh-CN-YunxiNeural",
+      "talker": "yunxi"
+    },
+    "rd-b4-54#4": {
+      "lang": "zh",
+      "text": "价格合适，下次还会来。",
+      "file": "/audio/reading/2db6abdcdbd7888ae9607e8f917d1961f5f94968.mp3",
+      "bytes": 18576,
+      "voice": "zh-CN-YunxiNeural",
+      "talker": "yunxi"
+    },
+    "rd-b4-54#5": {
+      "lang": "zh",
+      "text": "楼下有一个小超市，买东西很方便。",
+      "file": "/audio/reading/1baa8c6090d21fb97139bd33afa58bace16459d8.mp3",
+      "bytes": 22176,
+      "voice": "zh-CN-YunxiNeural",
+      "talker": "yunxi"
+    },
+    "rd-b4-54#6": {
+      "lang": "zh",
+      "text": "工作人员也很耐心，帮我们叫了出租车。",
+      "file": "/audio/reading/db96660c06af319d1a45f1e9d54fc9f9288103a4.mp3",
+      "bytes": 24768,
+      "voice": "zh-CN-YunxiNeural",
+      "talker": "yunxi"
+    },
+    "rd-b4-55#0": {
+      "lang": "zh",
+      "text": "星期六上午去健身房，中午和朋友吃饭。",
+      "file": "/audio/reading/edb96b45abbee77f883f1db01f3907b6b1fb1297.mp3",
+      "bytes": 30528,
+      "voice": "zh-CN-XiaoqiuNeural",
+      "talker": "xiaoqiu"
+    },
+    "rd-b4-55#1": {
+      "lang": "zh",
+      "text": "下午去书店买两本小说，晚上在家看电影。",
+      "file": "/audio/reading/5d928e663df5288fae605e40cf0f6d43569d9319.mp3",
+      "bytes": 31248,
+      "voice": "zh-CN-XiaoqiuNeural",
+      "talker": "xiaoqiu"
+    },
+    "rd-b4-55#2": {
+      "lang": "zh",
+      "text": "星期日上午去寄东西，下午收拾房间，准备下周的工作。",
+      "file": "/audio/reading/cf25ccda0873f1e62b5c3983e0d271f9a9d522e2.mp3",
+      "bytes": 38448,
+      "voice": "zh-CN-XiaoqiuNeural",
+      "talker": "xiaoqiu"
+    },
+    "rd-b4-55#3": {
+      "lang": "zh",
+      "text": "如果天气好，我们还可以去公园走走。",
+      "file": "/audio/reading/6aa51a5900c32fe25f3c46dd55a8e08f3c1afae8.mp3",
+      "bytes": 25056,
+      "voice": "zh-CN-XiaoqiuNeural",
+      "talker": "xiaoqiu"
+    },
+    "rd-b4-55#4": {
+      "lang": "zh",
+      "text": "周末过得快，但是很有意思。",
+      "file": "/audio/reading/869efa410c9ea4aa2505b1e29ef5076ef022021c.mp3",
+      "bytes": 21024,
+      "voice": "zh-CN-XiaoqiuNeural",
+      "talker": "xiaoqiu"
+    },
+    "rd-b4-56#0": {
+      "lang": "zh",
+      "text": "出去三天的安排：第一天上午坐高铁，下午去街上看看。",
+      "file": "/audio/reading/0418a181afbfa7b1d6670bd3767992909218693c.mp3",
+      "bytes": 30240,
+      "voice": "zh-CN-YunfengNeural",
+      "talker": "yunfeng"
+    },
+    "rd-b4-56#1": {
+      "lang": "zh",
+      "text": "第二天休息，晚上早点儿睡。",
+      "file": "/audio/reading/5c826badc99dc00d350a8801dfc8c162a838a377.mp3",
+      "bytes": 17856,
+      "voice": "zh-CN-YunfengNeural",
+      "talker": "yunfeng"
+    },
+    "rd-b4-56#2": {
+      "lang": "zh",
+      "text": "第三天上午买东西，下午回来。",
+      "file": "/audio/reading/235340c7e13fee0c4f201d32bd8213b38cbaac01.mp3",
+      "bytes": 18864,
+      "voice": "zh-CN-YunfengNeural",
+      "talker": "yunfeng"
+    },
+    "rd-b4-56#3": {
+      "lang": "zh",
+      "text": "记得带身份证。",
+      "file": "/audio/reading/166f48befbd9c9b4d1ce2d3c9f9cf283bc5156ae.mp3",
+      "bytes": 13248,
+      "voice": "zh-CN-YunfengNeural",
+      "talker": "yunfeng"
+    },
+    "rd-b4-56#4": {
+      "lang": "zh",
+      "text": "高铁票在网上买比较便宜。",
+      "file": "/audio/reading/6674299bc30806c5f3aa90133ffeff39bf27c534.mp3",
+      "bytes": 16560,
+      "voice": "zh-CN-YunfengNeural",
+      "talker": "yunfeng"
+    },
+    "rd-b4-56#5": {
+      "lang": "zh",
+      "text": "出发前一天把行李收拾好，别忘带药。",
+      "file": "/audio/reading/44a24ae8e3265506e052ff0894cd618d5d32bac0.mp3",
+      "bytes": 21888,
+      "voice": "zh-CN-YunfengNeural",
+      "talker": "yunfeng"
+    },
+    "rd-b4-57#0": {
+      "lang": "zh",
+      "text": "“你好，我想租一个房间。”",
+      "file": "/audio/reading/ed8bf07147a124b48794e8349116567f2a5128cb.mp3",
+      "bytes": 17424,
+      "voice": "zh-CN-YunjianNeural",
+      "talker": "yunjian"
+    },
+    "rd-b4-57#1": {
+      "lang": "zh",
+      "text": "“一个人住吗？”",
+      "file": "/audio/reading/57846449afdf33659692e879e4e1150b2b552c4e.mp3",
+      "bytes": 12960,
+      "voice": "zh-CN-YunjianNeural",
+      "talker": "yunjian"
+    },
+    "rd-b4-57#2": {
+      "lang": "zh",
+      "text": "“对，离公司近一点儿。”",
+      "file": "/audio/reading/a03612328ca79041f39d46f6001e879d26dd75d2.mp3",
+      "bytes": 15840,
+      "voice": "zh-CN-YunjianNeural",
+      "talker": "yunjian"
+    },
+    "rd-b4-57#3": {
+      "lang": "zh",
+      "text": "“这个房子不大，一个月两千八。”",
+      "file": "/audio/reading/c3683aaf28bb65f0ea49337e4a5ff85fb053e3af.mp3",
+      "bytes": 21312,
+      "voice": "zh-CN-YunjianNeural",
+      "talker": "yunjian"
+    },
+    "rd-b4-57#4": {
+      "lang": "zh",
+      "text": "“有家具吗？”",
+      "file": "/audio/reading/f7edd698ffba643677cb2959662dc4d4350d2ecb.mp3",
+      "bytes": 11664,
+      "voice": "zh-CN-YunjianNeural",
+      "talker": "yunjian"
+    },
+    "rd-b4-57#5": {
+      "lang": "zh",
+      "text": "“有床、桌子和洗衣机。”",
+      "file": "/audio/reading/34088c522ef205c720605f36a90ad46257f4dddc.mp3",
+      "bytes": 18000,
+      "voice": "zh-CN-YunjianNeural",
+      "talker": "yunjian"
+    },
+    "rd-b4-57#6": {
+      "lang": "zh",
+      "text": "“好，我考虑一下。”",
+      "file": "/audio/reading/fe16173491dba14e5253b2c9cb3dd86b083807c6.mp3",
+      "bytes": 14400,
+      "voice": "zh-CN-YunjianNeural",
+      "talker": "yunjian"
+    },
+    "rd-b4-57#7": {
+      "lang": "zh",
+      "text": "“我可以下个星期搬进来吗？”",
+      "file": "/audio/reading/111bf1f1731a3dea7c8902690904d5a855294ba0.mp3",
+      "bytes": 17280,
+      "voice": "zh-CN-YunjianNeural",
+      "talker": "yunjian"
+    },
+    "rd-b4-57#8": {
+      "lang": "zh",
+      "text": "“可以，先交一个月房租。”",
+      "file": "/audio/reading/53ffa4b9472d72646e25ec222164e97d4dc83fa0.mp3",
+      "bytes": 18144,
+      "voice": "zh-CN-YunjianNeural",
+      "talker": "yunjian"
+    },
+    "rd-b4-58#0": {
+      "lang": "zh",
+      "text": "“护士，我咳嗽好几天了。”",
+      "file": "/audio/reading/10b062efd0b652f2efb180b189a351f9ef1f8add.mp3",
+      "bytes": 18720,
+      "voice": "zh-CN-XiaozhenNeural",
+      "talker": "xiaozhen"
+    },
+    "rd-b4-58#1": {
+      "lang": "zh",
+      "text": "“发烧吗？”",
+      "file": "/audio/reading/f0a120cabd86a00ffd956697e5678ca72849a039.mp3",
+      "bytes": 10224,
+      "voice": "zh-CN-XiaozhenNeural",
+      "talker": "xiaozhen"
+    },
+    "rd-b4-58#2": {
+      "lang": "zh",
+      "text": "“不发烧，就是晚上咳得厉害。”",
+      "file": "/audio/reading/4c9407cdaedd3c925d310433d86582a7ebac8820.mp3",
+      "bytes": 19728,
+      "voice": "zh-CN-XiaozhenNeural",
+      "talker": "xiaozhen"
+    },
+    "rd-b4-58#3": {
+      "lang": "zh",
+      "text": "“先量一下体温。",
+      "file": "/audio/reading/d693a28852259c8cba5ad31af0b145cb0c4e8c70.mp3",
+      "bytes": 12384,
+      "voice": "zh-CN-XiaozhenNeural",
+      "talker": "xiaozhen"
+    },
+    "rd-b4-58#4": {
+      "lang": "zh",
+      "text": "有一点儿高，但是不严重。",
+      "file": "/audio/reading/d5e15464f7446dad812ce6fbd90b19425f363656.mp3",
+      "bytes": 16992,
+      "voice": "zh-CN-XiaozhenNeural",
+      "talker": "xiaozhen"
+    },
+    "rd-b4-58#5": {
+      "lang": "zh",
+      "text": "这个药一天三次，饭后吃。”",
+      "file": "/audio/reading/2bcbbe3d68be42673f286016fdb5e43bc9c59c6e.mp3",
+      "bytes": 20016,
+      "voice": "zh-CN-XiaozhenNeural",
+      "talker": "xiaozhen"
+    },
+    "rd-b4-58#6": {
+      "lang": "zh",
+      "text": "“谢谢。”",
+      "file": "/audio/reading/3a87ebb1f2150d6bebb77e7b7f6081852b6c034a.mp3",
+      "bytes": 8640,
+      "voice": "zh-CN-XiaozhenNeural",
+      "talker": "xiaozhen"
+    },
+    "rd-b4-58#7": {
+      "lang": "zh",
+      "text": "“这几天别喝酒，多喝热水，也别睡得太晚。”",
+      "file": "/audio/reading/01b59aa9f35b7ddd63d268976ee2cb8a33719f4d.mp3",
+      "bytes": 27648,
+      "voice": "zh-CN-XiaozhenNeural",
+      "talker": "xiaozhen"
+    },
+    "rd-b4-59#0": {
+      "lang": "zh",
+      "text": "你好：谢谢你这几天帮我照顾我的猫。",
+      "file": "/audio/reading/bdf81d4b76a3590f51d9c23b8f69bead98c758ec.mp3",
+      "bytes": 25200,
+      "voice": "zh-CN-YunxiNeural",
+      "talker": "yunxi"
+    },
+    "rd-b4-59#1": {
+      "lang": "zh",
+      "text": "它现在很好，也胖了一点儿。",
+      "file": "/audio/reading/4919e156b9da9216430c6a11b7633f7645a0f94c.mp3",
+      "bytes": 17712,
+      "voice": "zh-CN-YunxiNeural",
+      "talker": "yunxi"
+    },
+    "rd-b4-59#2": {
+      "lang": "zh",
+      "text": "它很喜欢你。",
+      "file": "/audio/reading/c8147a46eb8ba995a09b4e9afb04e82c8a9b898b.mp3",
+      "bytes": 10944,
+      "voice": "zh-CN-YunxiNeural",
+      "talker": "yunxi"
+    },
+    "rd-b4-59#3": {
+      "lang": "zh",
+      "text": "你什么时候有空？",
+      "file": "/audio/reading/c2cc717f73d9415e4a53f7ff923c8a1c8f257a6f.mp3",
+      "bytes": 12528,
+      "voice": "zh-CN-YunxiNeural",
+      "talker": "yunxi"
+    },
+    "rd-b4-59#4": {
+      "lang": "zh",
+      "text": "我想请你吃饭。",
+      "file": "/audio/reading/52eb4d50c9d6ce26b7ef67850b147b435d73dee9.mp3",
+      "bytes": 12816,
+      "voice": "zh-CN-YunxiNeural",
+      "talker": "yunxi"
+    },
+    "rd-b4-59#5": {
+      "lang": "zh",
+      "text": "这个周末我都在家，你来吧。",
+      "file": "/audio/reading/b744a778ad3ea3a4787f92b64c133e4a067ed9f4.mp3",
+      "bytes": 20160,
+      "voice": "zh-CN-YunxiNeural",
+      "talker": "yunxi"
+    },
+    "rd-b4-59#6": {
+      "lang": "zh",
+      "text": "有空的时候给我回个电话。",
+      "file": "/audio/reading/f7039053b5b42bfc30e4251474beea06a18ed762.mp3",
+      "bytes": 17568,
+      "voice": "zh-CN-YunxiNeural",
+      "talker": "yunxi"
+    },
+    "rd-b4-59#7": {
+      "lang": "zh",
+      "text": "祝好！",
+      "file": "/audio/reading/8c7dcf6edf122ece8be48a9da5eb55c91da588fa.mp3",
+      "bytes": 9216,
+      "voice": "zh-CN-YunxiNeural",
+      "talker": "yunxi"
+    },
+    "rd-b4-60#0": {
+      "lang": "zh",
+      "text": "通知：修理电梯，本楼星期五上午九点到十一点停电。",
+      "file": "/audio/reading/8e892e1586dd281ff6ec852858f6c60193fe86e7.mp3",
+      "bytes": 31536,
+      "voice": "zh-CN-XiaochenNeural",
+      "talker": "xiaochen"
+    },
+    "rd-b4-60#1": {
+      "lang": "zh",
+      "text": "请大家提前把冰箱里的东西拿出来。",
+      "file": "/audio/reading/176ce4eaa3e85d8e07005cfdc9bf9273e00c0353.mp3",
+      "bytes": 19008,
+      "voice": "zh-CN-XiaochenNeural",
+      "talker": "xiaochen"
+    },
+    "rd-b4-60#2": {
+      "lang": "zh",
+      "text": "有需要可以用楼梯。",
+      "file": "/audio/reading/ad57c8edec43184ae01fd2ea37b99c24668af1b3.mp3",
+      "bytes": 14112,
+      "voice": "zh-CN-XiaochenNeural",
+      "talker": "xiaochen"
+    },
+    "rd-b4-60#3": {
+      "lang": "zh",
+      "text": "如果家里有老人，请注意安全。",
+      "file": "/audio/reading/db60633b442bfe0bf810e8a773e1e02b60f207b6.mp3",
+      "bytes": 18144,
+      "voice": "zh-CN-XiaochenNeural",
+      "talker": "xiaochen"
+    },
+    "rd-b4-60#4": {
+      "lang": "zh",
+      "text": "下午三点以后电梯就可以用了。",
+      "file": "/audio/reading/c58395e45e6fbf84cec3a9634a9f467ef15c01b6.mp3",
+      "bytes": 18432,
+      "voice": "zh-CN-XiaochenNeural",
+      "talker": "xiaochen"
+    },
+    "rd-b4-60#5": {
+      "lang": "zh",
+      "text": "谢谢大家！",
+      "file": "/audio/reading/fa5b52d7fdce93230562ed021a9b7fa784111696.mp3",
+      "bytes": 9072,
+      "voice": "zh-CN-XiaochenNeural",
+      "talker": "xiaochen"
+    },
+    "rd-b5-51#0": {
+      "lang": "zh",
+      "text": "“你好，我想预约看医生。”",
+      "file": "/audio/reading/1a20ddfd65fc4a7d8411f2bb91154875801c7dfb.mp3",
+      "bytes": 14688,
+      "voice": "zh-CN-YunyeNeural",
+      "talker": "yunye"
+    },
+    "rd-b5-51#1": {
+      "lang": "zh",
+      "text": "“哪里不舒服？”",
+      "file": "/audio/reading/0b0249e2db3cdaf0eadbb49dae82cb0b7fc2378d.mp3",
+      "bytes": 8640,
+      "voice": "zh-CN-YunyeNeural",
+      "talker": "yunye"
+    },
+    "rd-b5-51#2": {
+      "lang": "zh",
+      "text": "“这几天胃疼，晚上睡不好。”",
+      "file": "/audio/reading/2d2b288dc747fe6e69c4dccd67fa382a89f74fd2.mp3",
+      "bytes": 16416,
+      "voice": "zh-CN-YunyeNeural",
+      "talker": "yunye"
+    },
+    "rd-b5-51#3": {
+      "lang": "zh",
+      "text": "“以前有过这种情况吗？”",
+      "file": "/audio/reading/89c32562a8bb2ecaf8e974665755878abb7886c2.mp3",
+      "bytes": 12672,
+      "voice": "zh-CN-YunyeNeural",
+      "talker": "yunye"
+    },
+    "rd-b5-51#4": {
+      "lang": "zh",
+      "text": "“没有，可能是最近加班太多。”",
+      "file": "/audio/reading/18bc8637b0034b21b1f99e2e837f9e743196e197.mp3",
+      "bytes": 17280,
+      "voice": "zh-CN-YunyeNeural",
+      "talker": "yunye"
+    },
+    "rd-b5-51#5": {
+      "lang": "zh",
+      "text": "“先挂个号，明天上午九点来。",
+      "file": "/audio/reading/8ddf692c7afa61fea40eeda9b923ae9fb15f94c5.mp3",
+      "bytes": 18000,
+      "voice": "zh-CN-YunyeNeural",
+      "talker": "yunye"
+    },
+    "rd-b5-51#6": {
+      "lang": "zh",
+      "text": "别吃太油的东西，也别喝咖啡。”",
+      "file": "/audio/reading/0c9226722649106bf4a2ab367a4d0a4367de1676.mp3",
+      "bytes": 18144,
+      "voice": "zh-CN-YunyeNeural",
+      "talker": "yunye"
+    },
+    "rd-b5-51#7": {
+      "lang": "zh",
+      "text": "“好，谢谢。",
+      "file": "/audio/reading/2a477e54bfe1cbd6168d8580036b29a083dcb60c.mp3",
+      "bytes": 9072,
+      "voice": "zh-CN-YunyeNeural",
+      "talker": "yunye"
+    },
+    "rd-b5-51#8": {
+      "lang": "zh",
+      "text": "我平时不喝酒，也不抽烟。”",
+      "file": "/audio/reading/3d1786cc742132c8d4d79c4398bc315c2fa23b5b.mp3",
+      "bytes": 15984,
+      "voice": "zh-CN-YunyeNeural",
+      "talker": "yunye"
+    },
+    "rd-b5-51#9": {
+      "lang": "zh",
+      "text": "“那就先休息两天，看看会不会好一点儿。",
+      "file": "/audio/reading/456e6a12ebd1e4a49797227149610d4e815f36ab.mp3",
+      "bytes": 21024,
+      "voice": "zh-CN-YunyeNeural",
+      "talker": "yunye"
+    },
+    "rd-b5-51#10": {
+      "lang": "zh",
+      "text": "如果还疼，再来检查。",
+      "file": "/audio/reading/3bf2961ff11e3dd590bbc143f9e7c6e18ebe5dcf.mp3",
+      "bytes": 14400,
+      "voice": "zh-CN-YunyeNeural",
+      "talker": "yunye"
+    },
+    "rd-b5-51#11": {
+      "lang": "zh",
+      "text": "看病的人不多，不用等太久。”",
+      "file": "/audio/reading/92cbfc8d20ece38e9af80818fea7e6cb8e3ae2da.mp3",
+      "bytes": 17136,
+      "voice": "zh-CN-YunyeNeural",
+      "talker": "yunye"
+    },
+    "rd-b5-51#12": {
+      "lang": "zh",
+      "text": "“我每天坐十个小时。”",
+      "file": "/audio/reading/1a8a2df449e7f43d30d9ecafb7b17c9ebd7750ee.mp3",
+      "bytes": 12384,
+      "voice": "zh-CN-YunyeNeural",
+      "talker": "yunye"
+    },
+    "rd-b5-51#13": {
+      "lang": "zh",
+      "text": "“那更要注意，每小时站起来走一走。”",
+      "file": "/audio/reading/418391b40039602e8c7fb5629526080673232ce9.mp3",
+      "bytes": 19872,
+      "voice": "zh-CN-YunyeNeural",
+      "talker": "yunye"
+    },
+    "rd-b5-52#0": {
+      "lang": "zh",
+      "text": "“这件衣服我想退。”",
+      "file": "/audio/reading/edb312189850a56a570393d1ef0cd5666369596c.mp3",
+      "bytes": 13968,
+      "voice": "zh-CN-YunfengNeural",
+      "talker": "yunfeng"
+    },
+    "rd-b5-52#1": {
+      "lang": "zh",
+      "text": "“为什么？",
+      "file": "/audio/reading/e9ec999ea6fcb40e5da2a19939c03a6ce07869e5.mp3",
+      "bytes": 10080,
+      "voice": "zh-CN-YunfengNeural",
+      "talker": "yunfeng"
+    },
+    "rd-b5-52#2": {
+      "lang": "zh",
+      "text": "是不合适吗？”",
+      "file": "/audio/reading/1056e3b4589bec17988a675be9857b7d535ee321.mp3",
+      "bytes": 12096,
+      "voice": "zh-CN-YunfengNeural",
+      "talker": "yunfeng"
+    },
+    "rd-b5-52#3": {
+      "lang": "zh",
+      "text": "“颜色比图片深，而且太小了。”",
+      "file": "/audio/reading/9b740b0431eaf46375177ed8b2aa0a70f20d487f.mp3",
+      "bytes": 18864,
+      "voice": "zh-CN-YunfengNeural",
+      "talker": "yunfeng"
+    },
+    "rd-b5-52#4": {
+      "lang": "zh",
+      "text": "“可以换，也可以退现金。",
+      "file": "/audio/reading/fcbfeb2291f830f73bf1f11edf51b1301a2548f0.mp3",
+      "bytes": 15840,
+      "voice": "zh-CN-YunfengNeural",
+      "talker": "yunfeng"
+    },
+    "rd-b5-52#5": {
+      "lang": "zh",
+      "text": "您想怎么办？”",
+      "file": "/audio/reading/21d3e1ee310d8951d759530f48d1140d97fb0e6c.mp3",
+      "bytes": 11376,
+      "voice": "zh-CN-YunfengNeural",
+      "talker": "yunfeng"
+    },
+    "rd-b5-52#6": {
+      "lang": "zh",
+      "text": "“我想换一件大一点儿的。”",
+      "file": "/audio/reading/49d5a7e5c4a5e14bbbd7b98bbe010702b66aa3fa.mp3",
+      "bytes": 14112,
+      "voice": "zh-CN-YunfengNeural",
+      "talker": "yunfeng"
+    },
+    "rd-b5-52#7": {
+      "lang": "zh",
+      "text": "“好，请跟我来。”",
+      "file": "/audio/reading/c618a1b04d942e2dac762e653762c9feb08a6882.mp3",
+      "bytes": 13536,
+      "voice": "zh-CN-YunfengNeural",
+      "talker": "yunfeng"
+    },
+    "rd-b5-52#8": {
+      "lang": "zh",
+      "text": "“如果不合适，可以再换一次吗？”",
+      "file": "/audio/reading/bd63c003bdd35e6bb2ef2f069246a00818a88d3f.mp3",
+      "bytes": 18576,
+      "voice": "zh-CN-YunfengNeural",
+      "talker": "yunfeng"
+    },
+    "rd-b5-52#9": {
+      "lang": "zh",
+      "text": "“可以的，一个月以内都行，记得带包装。”",
+      "file": "/audio/reading/f67a6bfc9716b7b143024122a30d6a816da21e77.mp3",
+      "bytes": 22608,
+      "voice": "zh-CN-YunfengNeural",
+      "talker": "yunfeng"
+    },
+    "rd-b5-52#10": {
+      "lang": "zh",
+      "text": "“我们这儿周末人比较多，您可以平常来。”",
+      "file": "/audio/reading/0bc8b46dfe9493b38e1fda5cd98fa2d3c60bf9ee.mp3",
+      "bytes": 20880,
+      "voice": "zh-CN-YunfengNeural",
+      "talker": "yunfeng"
+    },
+    "rd-b5-52#11": {
+      "lang": "zh",
+      "text": "“退的钱什么时候能收到？”",
+      "file": "/audio/reading/65f0abc0f7a6954a43097be2c191ae7c6e72ae3f.mp3",
+      "bytes": 15840,
+      "voice": "zh-CN-YunfengNeural",
+      "talker": "yunfeng"
+    },
+    "rd-b5-52#12": {
+      "lang": "zh",
+      "text": "“今天就到您的账上。”",
+      "file": "/audio/reading/1db62ae8fcc5ed6ab20761229acaa00a44b4aacb.mp3",
+      "bytes": 13968,
+      "voice": "zh-CN-YunfengNeural",
+      "talker": "yunfeng"
+    },
+    "rd-b5-52#13": {
+      "lang": "zh",
+      "text": "“好的，我下个星期再来。”",
+      "file": "/audio/reading/dc60d7dfa34492c02f982aa4b29ee8cadf3f9698.mp3",
+      "bytes": 16128,
+      "voice": "zh-CN-YunfengNeural",
+      "talker": "yunfeng"
+    },
+    "rd-b5-53#0": {
+      "lang": "zh",
+      "text": "手机让我们随时能找到人，也让我们很难安静下来。",
+      "file": "/audio/reading/b85b6cb3c8b72e5e8d4defe594ac5f56a832086c.mp3",
+      "bytes": 32112,
+      "voice": "zh-CN-XiaoqiuNeural",
+      "talker": "xiaoqiu"
+    },
+    "rd-b5-53#1": {
+      "lang": "zh",
+      "text": "以前坐地铁，人们看书、看窗外；现在每个人都看屏幕。",
+      "file": "/audio/reading/c847f2efc187a5886c921b98b09ccee9a90a85e8.mp3",
+      "bytes": 39744,
+      "voice": "zh-CN-XiaoqiuNeural",
+      "talker": "xiaoqiu"
+    },
+    "rd-b5-53#2": {
+      "lang": "zh",
+      "text": "我不是说手机不好，而是我们应该偶尔把它放下。",
+      "file": "/audio/reading/edd90bd7c22622d84d87f4d7df5e15a9d71ccd0b.mp3",
+      "bytes": 31248,
+      "voice": "zh-CN-XiaoqiuNeural",
+      "talker": "xiaoqiu"
+    },
+    "rd-b5-53#3": {
+      "lang": "zh",
+      "text": "一天里有一两个小时不看手机，你会发现时间变长了。",
+      "file": "/audio/reading/95c3735b570ce639c18cc4daec5eb0d468d4fdbe.mp3",
+      "bytes": 36720,
+      "voice": "zh-CN-XiaoqiuNeural",
+      "talker": "xiaoqiu"
+    },
+    "rd-b5-53#4": {
+      "lang": "zh",
+      "text": "我试过把手机放在另一个房间，一开始很不习惯，后来就好了。",
+      "file": "/audio/reading/eb611bde05deff98a348ed226f2458934a3f29b2.mp3",
+      "bytes": 39744,
+      "voice": "zh-CN-XiaoqiuNeural",
+      "talker": "xiaoqiu"
+    },
+    "rd-b5-53#5": {
+      "lang": "zh",
+      "text": "安静下来以后，很多想不明白的事情反而清楚了。",
+      "file": "/audio/reading/03704dac7d13cd08fc4be0667628c4f06f4b29b4.mp3",
+      "bytes": 31824,
+      "voice": "zh-CN-XiaoqiuNeural",
+      "talker": "xiaoqiu"
+    },
+    "rd-b5-53#6": {
+      "lang": "zh",
+      "text": "我朋友把手机的颜色换成了灰色，说这样不容易想看。",
+      "file": "/audio/reading/b4386ff9e856cae6c6a164828f7dbbd5077e6c46.mp3",
+      "bytes": 36432,
+      "voice": "zh-CN-XiaoqiuNeural",
+      "talker": "xiaoqiu"
+    },
+    "rd-b5-54#0": {
+      "lang": "zh",
+      "text": "旅行的意义不只是拍照。",
+      "file": "/audio/reading/44c281fc159d5b73a1afa35318b345e1783a2622.mp3",
+      "bytes": 17424,
+      "voice": "zh-CN-YunxiNeural",
+      "talker": "yunxi"
+    },
+    "rd-b5-54#1": {
+      "lang": "zh",
+      "text": "到一个陌生的地方，你会发现自己习惯了的事情并不是唯一的做法。",
+      "file": "/audio/reading/8e1c2d5af4be826f2c47114d58ca8c3c70d1bfb4.mp3",
+      "bytes": 37872,
+      "voice": "zh-CN-YunxiNeural",
+      "talker": "yunxi"
+    },
+    "rd-b5-54#2": {
+      "lang": "zh",
+      "text": "有人吃饭很晚，有人说话很直接。",
+      "file": "/audio/reading/b817f321a116673e4ab0388069e2a9ffcea6a510.mp3",
+      "bytes": 21744,
+      "voice": "zh-CN-YunxiNeural",
+      "talker": "yunxi"
+    },
+    "rd-b5-54#3": {
+      "lang": "zh",
+      "text": "回来以后，你看自己的城市也会不一样。",
+      "file": "/audio/reading/fc32604edeb09bab535868c5f7ff533a508bdfbe.mp3",
+      "bytes": 26640,
+      "voice": "zh-CN-YunxiNeural",
+      "talker": "yunxi"
+    },
+    "rd-b5-54#4": {
+      "lang": "zh",
+      "text": "所以旅行回来，我不太想马上告诉别人我去了哪里。",
+      "file": "/audio/reading/d3585489cb8a7ef7d13ace83d07410c14f68ccc2.mp3",
+      "bytes": 28224,
+      "voice": "zh-CN-YunxiNeural",
+      "talker": "yunxi"
+    },
+    "rd-b5-54#5": {
+      "lang": "zh",
+      "text": "有些变化需要时间才能说出来。",
+      "file": "/audio/reading/cafc72411e56b1f61dec34a1ea4214b11d5d0d33.mp3",
+      "bytes": 20880,
+      "voice": "zh-CN-YunxiNeural",
+      "talker": "yunxi"
+    },
+    "rd-b5-54#6": {
+      "lang": "zh",
+      "text": "走得越远，越能看清自己原来站在哪儿。",
+      "file": "/audio/reading/8ebfd83caecbba67103fd4ad67392135f3166492.mp3",
+      "bytes": 25488,
+      "voice": "zh-CN-YunxiNeural",
+      "talker": "yunxi"
+    },
+    "rd-b5-54#7": {
+      "lang": "zh",
+      "text": "以前我总觉得，去的地方越多越好。",
+      "file": "/audio/reading/47a6b1e6b52fd7fa93a2d5651e81a6e9426b7fb9.mp3",
+      "bytes": 20592,
+      "voice": "zh-CN-YunxiNeural",
+      "talker": "yunxi"
+    },
+    "rd-b5-54#8": {
+      "lang": "zh",
+      "text": "现在更愿意在一个地方多住几天。",
+      "file": "/audio/reading/f311114dde87f8a4c1b90d4a5324205a74642d16.mp3",
+      "bytes": 20448,
+      "voice": "zh-CN-YunxiNeural",
+      "talker": "yunxi"
+    },
+    "rd-b5-55#0": {
+      "lang": "zh",
+      "text": "本市地铁八号线今天开始使用。",
+      "file": "/audio/reading/ed44125fe7c9b5f856612a53aeddd50ee97cd14d.mp3",
+      "bytes": 21888,
+      "voice": "zh-CN-XiaozhenNeural",
+      "talker": "xiaozhen"
+    },
+    "rd-b5-55#1": {
+      "lang": "zh",
+      "text": "新线路把北部和市中心连在一起，从北到南大约四十分钟。",
+      "file": "/audio/reading/1b2a3b21bcb47ec2957359b6a710337fdab3ae87.mp3",
+      "bytes": 38880,
+      "voice": "zh-CN-XiaozhenNeural",
+      "talker": "xiaozhen"
+    },
+    "rd-b5-55#2": {
+      "lang": "zh",
+      "text": "早上第一班车六点出发，晚上最后一班十一点。",
+      "file": "/audio/reading/394f7efd3b300fdef92b68e4fb95da87ef5a4caa.mp3",
+      "bytes": 29376,
+      "voice": "zh-CN-XiaozhenNeural",
+      "talker": "xiaozhen"
+    },
+    "rd-b5-55#3": {
+      "lang": "zh",
+      "text": "有关部门表示，这条线路每天可以送二十万人。",
+      "file": "/audio/reading/9c17ba8a8e7eb279962a81e6c018aa17a7e2f61b.mp3",
+      "bytes": 30528,
+      "voice": "zh-CN-XiaozhenNeural",
+      "talker": "xiaozhen"
+    },
+    "rd-b5-55#4": {
+      "lang": "zh",
+      "text": "这条线路还经过两个大学和一个医院。",
+      "file": "/audio/reading/e3ea022933dc7fd5e17064b11a6ae9cdf0109014.mp3",
+      "bytes": 25200,
+      "voice": "zh-CN-XiaozhenNeural",
+      "talker": "xiaozhen"
+    },
+    "rd-b5-55#5": {
+      "lang": "zh",
+      "text": "住在这条线路旁边的人说，以后上班可以少换一次车。",
+      "file": "/audio/reading/c1a9946c2fa4622c60707705ad469a311f7b4eb0.mp3",
+      "bytes": 33696,
+      "voice": "zh-CN-XiaozhenNeural",
+      "talker": "xiaozhen"
+    },
+    "rd-b5-55#6": {
+      "lang": "zh",
+      "text": "票价和以前一样。",
+      "file": "/audio/reading/eb32beddd1f7bd09a413cdcf6e090b6cbd949de8.mp3",
+      "bytes": 13536,
+      "voice": "zh-CN-XiaozhenNeural",
+      "talker": "xiaozhen"
+    },
+    "rd-b5-55#7": {
+      "lang": "zh",
+      "text": "新线路开始使用以后，从北部到市中心不用再坐公交车。",
+      "file": "/audio/reading/1b64087115dc5aa0cf611e4038c125d7065a733c.mp3",
+      "bytes": 34560,
+      "voice": "zh-CN-XiaozhenNeural",
+      "talker": "xiaozhen"
+    },
+    "rd-b5-56#0": {
+      "lang": "zh",
+      "text": "明天的面试我有点儿紧张。",
+      "file": "/audio/reading/9bca3c9f04511c6188546dbc39929b11c997c74e.mp3",
+      "bytes": 16272,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b5-56#1": {
+      "lang": "zh",
+      "text": "公司要求九点到，我打算八点半就到门口。",
+      "file": "/audio/reading/f3c1097a7ea519a1d959ea6fb9ab968994d7ad46.mp3",
+      "bytes": 27792,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b5-56#2": {
+      "lang": "zh",
+      "text": "简历打印好了，衣服也准备好了。",
+      "file": "/audio/reading/18c63ab240ca68a0f17e10d64c8f4e3da26f7dee.mp3",
+      "bytes": 20448,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b5-56#3": {
+      "lang": "zh",
+      "text": "你说得对，回答问题的时候慢一点儿，想清楚再说，比说得快更重要。",
+      "file": "/audio/reading/3807306b64b5b242abeb9958474ba4e77ce60f1e.mp3",
+      "bytes": 35712,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b5-56#4": {
+      "lang": "zh",
+      "text": "面试完了我请你喝咖啡，给我讲讲你的经验。",
+      "file": "/audio/reading/e78ba178de6b4e4db2e08e65bd48235ea62974d2.mp3",
+      "bytes": 24912,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b5-56#5": {
+      "lang": "zh",
+      "text": "如果这次不行，我就再试一次。",
+      "file": "/audio/reading/c734a0df2f80f5321b005f7f1375127100729957.mp3",
+      "bytes": 21312,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b5-56#6": {
+      "lang": "zh",
+      "text": "反正每一次都能学到东西。",
+      "file": "/audio/reading/c44801a4c4ccd54b61826a858eb3eee52fdcf75c.mp3",
+      "bytes": 16992,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b5-56#7": {
+      "lang": "zh",
+      "text": "妈妈说我今天看起来比昨天好多了。",
+      "file": "/audio/reading/2c30cc7d125f0735bb962ab11c1d1a448066bba7.mp3",
+      "bytes": 20880,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b5-56#8": {
+      "lang": "zh",
+      "text": "晚上我早点儿睡，明天才有精神。",
+      "file": "/audio/reading/53d5f4db7b190e329d9b763b35b9b9569d558946.mp3",
+      "bytes": 18576,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b5-57#0": {
+      "lang": "zh",
+      "text": "各位邻居：本小区星期三上午八点到下午五点停水，我们要修水管。",
+      "file": "/audio/reading/09a374be10f3ef1e6cec04a3cf4b1821553681f2.mp3",
+      "bytes": 39744,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b5-57#1": {
+      "lang": "zh",
+      "text": "请提前准备生活用水。",
+      "file": "/audio/reading/b1a0c2e0e930155c9bb51c131d861646a6cd37ab.mp3",
+      "bytes": 16992,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b5-57#2": {
+      "lang": "zh",
+      "text": "老人和小孩儿如有需要，可以到办公室取水。",
+      "file": "/audio/reading/9e67536ae8b18c5f59899179704e0d6cb6975069.mp3",
+      "bytes": 26496,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b5-57#3": {
+      "lang": "zh",
+      "text": "给大家带来不便，对不起！",
+      "file": "/audio/reading/cf5958def03791fafd533dc13fd2e4fd3dde55a7.mp3",
+      "bytes": 16560,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b5-57#4": {
+      "lang": "zh",
+      "text": "如果情况有变化，我们会提前通知大家。",
+      "file": "/audio/reading/00f20c2e3ff05df62603a81bcf4c4753aecc9a1a.mp3",
+      "bytes": 25488,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b5-57#5": {
+      "lang": "zh",
+      "text": "请把这条消息告诉不在家的邻居。",
+      "file": "/audio/reading/7a734248f4e07154a3e6b0202c3963e6051616bc.mp3",
+      "bytes": 21168,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b5-57#6": {
+      "lang": "zh",
+      "text": "办公室上午八点开门。",
+      "file": "/audio/reading/a622947839f59960f61e4aec0e068b9504aa33a1.mp3",
+      "bytes": 17568,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b5-57#7": {
+      "lang": "zh",
+      "text": "维修完成以后，水会自己回来，不用打电话。",
+      "file": "/audio/reading/b7064bf64538a4ff771fbda1776422ad5f29fc38.mp3",
+      "bytes": 28512,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b5-57#8": {
+      "lang": "zh",
+      "text": "请大家互相提醒，特别是老人。",
+      "file": "/audio/reading/2959b5bb0e45fa83fa238b271e992a972666daf9.mp3",
+      "bytes": 20736,
+      "voice": "zh-CN-YunzeNeural",
+      "talker": "yunze"
+    },
+    "rd-b5-58#0": {
+      "lang": "zh",
+      "text": "这本书讲一个普通家庭三十年里的变化。",
+      "file": "/audio/reading/3e74702c69c4459c77c7c3663d776cfe0b4a396c.mp3",
+      "bytes": 26496,
+      "voice": "zh-CN-YunjianNeural",
+      "talker": "yunjian"
+    },
+    "rd-b5-58#1": {
+      "lang": "zh",
+      "text": "作者没有用很大的词，但是每一页都能让你想起自己的家人。",
+      "file": "/audio/reading/02bd0f189eb268e4f1295565be459f7254985d37.mp3",
+      "bytes": 33840,
+      "voice": "zh-CN-YunjianNeural",
+      "talker": "yunjian"
+    },
+    "rd-b5-58#2": {
+      "lang": "zh",
+      "text": "我最喜欢中间那一部分，写母亲做饭。",
+      "file": "/audio/reading/ea15188f38716cfa51a50c1ebbf3312e134a852c.mp3",
+      "bytes": 25056,
+      "voice": "zh-CN-YunjianNeural",
+      "talker": "yunjian"
+    },
+    "rd-b5-58#3": {
+      "lang": "zh",
+      "text": "看完以后，我给我妈打了个电话。",
+      "file": "/audio/reading/56bdc6a19fe8c61b67474fa656f47220f2a913d3.mp3",
+      "bytes": 20592,
+      "voice": "zh-CN-YunjianNeural",
+      "talker": "yunjian"
+    },
+    "rd-b5-58#4": {
+      "lang": "zh",
+      "text": "书里没有一句大道理，但是读完以后人会变得温柔一点儿。",
+      "file": "/audio/reading/aad971963500a1bfe0dee70fa773f8b8e8d1d0be.mp3",
+      "bytes": 31824,
+      "voice": "zh-CN-YunjianNeural",
+      "talker": "yunjian"
+    },
+    "rd-b5-58#5": {
+      "lang": "zh",
+      "text": "它不着急告诉你什么是对的，只是让你看见几个人怎样生活。",
+      "file": "/audio/reading/6c2447f90fd0858a92395c5b68ef9d22fb311f3f.mp3",
+      "bytes": 35568,
+      "voice": "zh-CN-YunjianNeural",
+      "talker": "yunjian"
+    },
+    "rd-b5-58#6": {
+      "lang": "zh",
+      "text": "我不知道作者是不是写自己的家，但是读的时候我一直想起我们厨房的桌子。",
+      "file": "/audio/reading/154859ee4881bd0508701f7c05c2fd41a78622d7.mp3",
+      "bytes": 39168,
+      "voice": "zh-CN-YunjianNeural",
+      "talker": "yunjian"
+    },
+    "rd-b5-59#0": {
+      "lang": "zh",
+      "text": "一项调查显示，超过一半的年轻人每天睡不到七个小时。",
+      "file": "/audio/reading/26bbc1d407e85af29a88b8e93f3aa4095472d79e.mp3",
+      "bytes": 33264,
+      "voice": "zh-CN-YunxiNeural",
+      "talker": "yunxi"
+    },
+    "rd-b5-59#1": {
+      "lang": "zh",
+      "text": "工作压力大、晚上看手机是主要原因。",
+      "file": "/audio/reading/03d6d3e0309e7fa72b164005fea7de5886ad57e3.mp3",
+      "bytes": 25056,
+      "voice": "zh-CN-YunxiNeural",
+      "talker": "yunxi"
+    },
+    "rd-b5-59#2": {
+      "lang": "zh",
+      "text": "专家建议，睡前一小时不要看屏幕，周末也不要睡得太晚。",
+      "file": "/audio/reading/fbda482bff9843a229e73acc94fb1cf117700724.mp3",
+      "bytes": 35568,
+      "voice": "zh-CN-YunxiNeural",
+      "talker": "yunxi"
+    },
+    "rd-b5-59#3": {
+      "lang": "zh",
+      "text": "长期缺少睡眠会影响健康和工作效率。",
+      "file": "/audio/reading/222a115ca820e5b0594d2b3dfef0f0dc815aaa32.mp3",
+      "bytes": 26352,
+      "voice": "zh-CN-YunxiNeural",
+      "talker": "yunxi"
+    },
+    "rd-b5-59#4": {
+      "lang": "zh",
+      "text": "调查还发现，周末补觉并不能解决问题。",
+      "file": "/audio/reading/147b3bd71afaa8319b9800fa3b4ab201848ecad7.mp3",
+      "bytes": 25920,
+      "voice": "zh-CN-YunxiNeural",
+      "talker": "yunxi"
+    },
+    "rd-b5-59#5": {
+      "lang": "zh",
+      "text": "真正有用的是每天差不多同一时间睡觉。",
+      "file": "/audio/reading/acc094fa0e178086468bc53935a1b486b9a780f2.mp3",
+      "bytes": 24912,
+      "voice": "zh-CN-YunxiNeural",
+      "talker": "yunxi"
+    },
+    "rd-b5-59#6": {
+      "lang": "zh",
+      "text": "如果白天很累，晚上反而更睡不着。",
+      "file": "/audio/reading/3071d7b4ebba6bcae1e6df4701d67d6f98c68bd0.mp3",
+      "bytes": 22896,
+      "voice": "zh-CN-YunxiNeural",
+      "talker": "yunxi"
+    },
+    "rd-b5-59#7": {
+      "lang": "zh",
+      "text": "医生还说，睡觉以前不要想工作的事。",
+      "file": "/audio/reading/097fc0e76bb32f37df85e31044b2ba5509be566f.mp3",
+      "bytes": 24768,
+      "voice": "zh-CN-YunxiNeural",
+      "talker": "yunxi"
+    },
+    "rd-b5-60#0": {
+      "lang": "zh",
+      "text": "老师：谢谢您这学期的帮助。",
+      "file": "/audio/reading/4fc6d13544abee4866798cc741010a3b5bf3887b.mp3",
+      "bytes": 19584,
+      "voice": "zh-CN-XiaozhenNeural",
+      "talker": "xiaozhen"
+    },
+    "rd-b5-60#1": {
+      "lang": "zh",
+      "text": "刚开始我一句也听不懂，现在能和同学聊天儿了。",
+      "file": "/audio/reading/572ef6ab4eda06ea05fb9ef36bdbf75cb8788d77.mp3",
+      "bytes": 28368,
+      "voice": "zh-CN-XiaozhenNeural",
+      "talker": "xiaozhen"
+    },
+    "rd-b5-60#2": {
+      "lang": "zh",
+      "text": "您上课讲的故事我都很喜欢，特别是关于您小时候的那些。",
+      "file": "/audio/reading/8e13d98a935e9e1798a734de7e18f77483b13dbf.mp3",
+      "bytes": 32112,
+      "voice": "zh-CN-XiaozhenNeural",
+      "talker": "xiaozhen"
+    },
+    "rd-b5-60#3": {
+      "lang": "zh",
+      "text": "下个学期我还会继续学，希望能读中文小说。",
+      "file": "/audio/reading/46c0f7d88863823c3566c3a6b497ebbdb01250a1.mp3",
+      "bytes": 28224,
+      "voice": "zh-CN-XiaozhenNeural",
+      "talker": "xiaozhen"
+    },
+    "rd-b5-60#4": {
+      "lang": "zh",
+      "text": "上课的时候您常说，学语言要脸皮厚一点儿，我一直记得。",
+      "file": "/audio/reading/e601d1d2e1930ae2969903987d39baddcdb8bf2b.mp3",
+      "bytes": 33120,
+      "voice": "zh-CN-XiaozhenNeural",
+      "talker": "xiaozhen"
+    },
+    "rd-b5-60#5": {
+      "lang": "zh",
+      "text": "同学们都说，您的课是他们最期待的。",
+      "file": "/audio/reading/478ebab26ed9817f501333173f2238902312f5af.mp3",
+      "bytes": 24480,
+      "voice": "zh-CN-XiaozhenNeural",
+      "talker": "xiaozhen"
+    },
+    "rd-b5-60#6": {
+      "lang": "zh",
+      "text": "以后有时间，我一定回来看您。",
+      "file": "/audio/reading/0d3470a9a361b7b359d86ad255b3e65775eacfb2.mp3",
+      "bytes": 20592,
+      "voice": "zh-CN-XiaozhenNeural",
+      "talker": "xiaozhen"
+    },
+    "rd-b5-60#7": {
+      "lang": "zh",
+      "text": "我会给您发邮件，告诉您我的新地址。",
+      "file": "/audio/reading/7d6976a1e85cda21f5b20577b8a6ee1762ddd034.mp3",
+      "bytes": 25344,
+      "voice": "zh-CN-XiaozhenNeural",
+      "talker": "xiaozhen"
+    },
+    "rd-b5-60#8": {
+      "lang": "zh",
+      "text": "祝您假期愉快！",
+      "file": "/audio/reading/5eed63814c50facae2c6031821703459c497ceff.mp3",
+      "bytes": 12384,
+      "voice": "zh-CN-XiaozhenNeural",
+      "talker": "xiaozhen"
     }
   }
 }

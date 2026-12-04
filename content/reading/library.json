@@ -1235,6 +1235,116 @@
       "notes": "Band 5. A community news brief that ends on the names on the board, not a slogan."
     },
     {
+      "id": "rd-b5-51",
+      "band": 5,
+      "genre": "dialogue",
+      "title": "预约看医生",
+      "setting": "Booking an appointment at a clinic, then advice about a desk job.",
+      "hanzi": "“你好，我想预约看医生。”“哪里不舒服？”“这几天胃疼，晚上睡不好。”“以前有过这种情况吗？”“没有，可能是最近加班太多。”“先挂个号，明天上午九点来。别吃太油的东西，也别喝咖啡。”“好，谢谢。我平时不喝酒，也不抽烟。”“那就先休息两天，看看会不会好一点儿。如果还疼，再来检查。看病的人不多，不用等太久。”“我每天坐十个小时。”“那更要注意，每小时站起来走一走。”",
+      "en": "\"Hello, I would like to book an appointment to see a doctor.\" \"What seems to be the problem?\" \"My stomach has hurt these past few days and I cannot sleep well at night.\" \"Have you had this before?\" \"No, probably because I have been working too much overtime.\" \"Register first, and come at nine tomorrow morning. Do not eat anything greasy, and do not drink coffee.\" \"Thank you. I do not drink alcohol or smoke.\" \"Then rest for two days and see whether it gets better. If it still hurts, come back for a check. There are not many patients, so you will not wait long.\" \"I sit for ten hours a day.\" \"Then be even more careful. Stand up and walk about every hour.\"",
+      "names": [],
+      "notes": "Band 5. A consultation that keeps going after the medicine: 预约, 挂号 and then advice about sitting all day, which is the part a learner actually needs."
+    },
+    {
+      "id": "rd-b5-52",
+      "band": 5,
+      "genre": "dialogue",
+      "title": "退衣服",
+      "setting": "Returning clothes at a shop counter because the colour and size were wrong.",
+      "hanzi": "“这件衣服我想退。”“为什么？是不合适吗？”“颜色比图片深，而且太小了。”“可以换，也可以退现金。您想怎么办？”“我想换一件大一点儿的。”“好，请跟我来。”“如果不合适，可以再换一次吗？”“可以的，一个月以内都行，记得带包装。”“我们这儿周末人比较多，您可以平常来。”“退的钱什么时候能收到？”“今天就到您的账上。”“好的，我下个星期再来。”",
+      "en": "\"I would like to return these clothes.\" \"Why? Is something wrong with them?\" \"The colour is darker than in the picture, and they are too small.\" \"You can exchange them, or take cash back. What would you like?\" \"I would like a bigger size.\" \"Certainly, come this way.\" \"If it does not fit, can I exchange it again?\" \"Yes, within a month. Just remember to bring the packaging.\" \"It is busier here at the weekend, so you can come on an ordinary day.\" \"When will the refund arrive?\" \"It will reach your account today.\" \"All right, I will come back next week.\"",
+      "names": [],
+      "notes": "Band 5. A return: 退, 换 and 退现金, with the policy stated as a limit (一个月以内) rather than a promise."
+    },
+    {
+      "id": "rd-b5-53",
+      "band": 5,
+      "genre": "essay",
+      "title": "手机",
+      "setting": "A short essay about attention, written in the first person.",
+      "hanzi": "手机让我们随时能找到人，也让我们很难安静下来。以前坐地铁，人们看书、看窗外；现在每个人都看屏幕。我不是说手机不好，而是我们应该偶尔把它放下。一天里有一两个小时不看手机，你会发现时间变长了。我试过把手机放在另一个房间，一开始很不习惯，后来就好了。安静下来以后，很多想不明白的事情反而清楚了。我朋友把手机的颜色换成了灰色，说这样不容易想看。",
+      "en": "Phones let us reach people at any time, and also make it hard to be quiet. Before, people on the subway read books or looked out of the window; now everyone looks at a screen. I am not saying phones are bad, only that we should occasionally put them down. If you go an hour or two a day without your phone, you will find the time gets longer. I tried leaving my phone in another room; at first it was very uncomfortable, and after a while it was fine. Once things are quiet, a lot of things I could not work out become clear. A friend changed his phone to grey, saying that made him want to look at it less.",
+      "names": [],
+      "notes": "Band 5. An argument with a concession in the middle (我不是说…而是…), which is the move that turns an opinion into an essay."
+    },
+    {
+      "id": "rd-b5-54",
+      "band": 5,
+      "genre": "essay",
+      "title": "旅行的意义",
+      "setting": "An essay about what travel changes in the traveller.",
+      "hanzi": "旅行的意义不只是拍照。到一个陌生的地方，你会发现自己习惯了的事情并不是唯一的做法。有人吃饭很晚，有人说话很直接。回来以后，你看自己的城市也会不一样。所以旅行回来，我不太想马上告诉别人我去了哪里。有些变化需要时间才能说出来。走得越远，越能看清自己原来站在哪儿。以前我总觉得，去的地方越多越好。现在更愿意在一个地方多住几天。",
+      "en": "The point of travel is not only photographs. In an unfamiliar place you find that what you are used to is not the only way of doing things. Some people eat very late; some speak very directly. When you come back, your own city looks different too. That is why, after a trip, I do not much want to tell people straight away where I went. Some changes need time before they can be said. The further you go, the more clearly you see where you were standing. I used to think the more places the better; now I would rather stay longer in one place.",
+      "names": [],
+      "notes": "Band 5. Abstract nouns in a real argument: 意义, 唯一 and 变化, plus 越…越… carrying the conclusion."
+    },
+    {
+      "id": "rd-b5-55",
+      "band": 5,
+      "genre": "news",
+      "title": "地铁新线",
+      "setting": "A short news report on a new subway line opening.",
+      "hanzi": "本市地铁八号线今天开始使用。新线路把北部和市中心连在一起，从北到南大约四十分钟。早上第一班车六点出发，晚上最后一班十一点。有关部门表示，这条线路每天可以送二十万人。这条线路还经过两个大学和一个医院。住在这条线路旁边的人说，以后上班可以少换一次车。票价和以前一样。新线路开始使用以后，从北部到市中心不用再坐公交车。",
+      "en": "The city's Line 8 subway opens today. The new line links the north with the city centre, about forty minutes from north to south. The first train leaves at six in the morning and the last at eleven at night. The relevant department says the line can carry two hundred thousand people a day. It also passes two universities and a hospital. People living along the line say they will need one fewer change on the way to work. Fares are the same as before. With the new line open, there is no need to take a bus from the north to the centre.",
+      "names": [],
+      "notes": "Band 5. News register: 表示, 大约 and numbers as facts, with no author visible anywhere in the report."
+    },
+    {
+      "id": "rd-b5-56",
+      "band": 5,
+      "genre": "message",
+      "title": "面试",
+      "setting": "A message to a friend the night before a job interview.",
+      "hanzi": "明天的面试我有点儿紧张。公司要求九点到，我打算八点半就到门口。简历打印好了，衣服也准备好了。你说得对，回答问题的时候慢一点儿，想清楚再说，比说得快更重要。面试完了我请你喝咖啡，给我讲讲你的经验。如果这次不行，我就再试一次。反正每一次都能学到东西。妈妈说我今天看起来比昨天好多了。晚上我早点儿睡，明天才有精神。",
+      "en": "I am a little nervous about tomorrow's interview. The company wants me there at nine, so I plan to arrive at the door at half past eight. The CV is printed and my clothes are ready. You are right: when answering, go slowly and think it through — that matters more than being quick. When it is over I will buy you a coffee and you can tell me about your experience. If it does not work out, I will try again; either way I learn something each time. Mum says I look much better than yesterday. I will go to bed early tonight so I have energy tomorrow.",
+      "names": [],
+      "notes": "Band 5. Preparation as evidence of nerves: 简历, 紧张 and 比…更, in the voice of someone talking themselves into it."
+    },
+    {
+      "id": "rd-b5-57",
+      "band": 5,
+      "genre": "notice",
+      "title": "停水通知",
+      "setting": "A notice about a water cut in a residential compound.",
+      "hanzi": "各位邻居：本小区星期三上午八点到下午五点停水，我们要修水管。请提前准备生活用水。老人和小孩儿如有需要，可以到办公室取水。给大家带来不便，对不起！如果情况有变化，我们会提前通知大家。请把这条消息告诉不在家的邻居。办公室上午八点开门。维修完成以后，水会自己回来，不用打电话。请大家互相提醒，特别是老人。",
+      "en": "Neighbours: the water in this compound will be off from eight in the morning until five in the afternoon on Wednesday, while we repair the pipes. Please prepare water in advance. If elderly people or children need it, they can collect water from the office. We are sorry for the inconvenience. If anything changes we will let you know in advance. Please tell neighbours who are not at home. The office opens at eight in the morning. When the repair is done the water comes back by itself; there is no need to telephone. Please remind each other, especially the elderly.",
+      "names": [],
+      "notes": "Band 5. An administrative notice written by someone who has done this before: 提前, 如有需要 and 对不起 without losing the information."
+    },
+    {
+      "id": "rd-b5-58",
+      "band": 5,
+      "genre": "review",
+      "title": "一本书",
+      "setting": "A review of a novel about one family over thirty years.",
+      "hanzi": "这本书讲一个普通家庭三十年里的变化。作者没有用很大的词，但是每一页都能让你想起自己的家人。我最喜欢中间那一部分，写母亲做饭。看完以后，我给我妈打了个电话。书里没有一句大道理，但是读完以后人会变得温柔一点儿。它不着急告诉你什么是对的，只是让你看见几个人怎样生活。我不知道作者是不是写自己的家，但是读的时候我一直想起我们厨房的桌子。",
+      "en": "This book is about the changes in an ordinary family over thirty years. The author does not use big words, but every page makes you think of your own family. My favourite part is in the middle, about the mother cooking. When I finished it I rang my mother. There is not a single moral in it, but afterwards you become a little gentler. It is in no hurry to tell you what is right; it just lets you watch a few people live. I do not know whether the author was writing about her own home, but while reading I kept thinking of the table in our kitchen.",
+      "names": [],
+      "notes": "Band 5. A review that argues by describing its own effect on the reader, which is what 让你想起 and 变得温柔一点儿 do here."
+    },
+    {
+      "id": "rd-b5-59",
+      "band": 5,
+      "genre": "report",
+      "title": "睡眠调查",
+      "setting": "A short report on a survey of how long young people sleep.",
+      "hanzi": "一项调查显示，超过一半的年轻人每天睡不到七个小时。工作压力大、晚上看手机是主要原因。专家建议，睡前一小时不要看屏幕，周末也不要睡得太晚。长期缺少睡眠会影响健康和工作效率。调查还发现，周末补觉并不能解决问题。真正有用的是每天差不多同一时间睡觉。如果白天很累，晚上反而更睡不着。医生还说，睡觉以前不要想工作的事。",
+      "en": "A survey shows that more than half of young people sleep less than seven hours a night. Work pressure and looking at a phone at night are the main reasons. Experts advise not looking at a screen for an hour before bed, and not sleeping too late at the weekend either. Lack of sleep over the long term affects health and how well you work. The survey also found that catching up at the weekend does not solve the problem. What actually helps is going to bed at about the same time every day. If you are very tired during the day, you sleep even worse at night. Doctors also say not to think about work before bed.",
+      "names": [],
+      "notes": "Band 5. A findings report: 调查显示, 专家建议 and 原因, where every sentence is a claim with a source behind it."
+    },
+    {
+      "id": "rd-b5-60",
+      "band": 5,
+      "genre": "letter",
+      "title": "给老师的一封信",
+      "setting": "A student writing to their teacher at the end of term.",
+      "hanzi": "老师：谢谢您这学期的帮助。刚开始我一句也听不懂，现在能和同学聊天儿了。您上课讲的故事我都很喜欢，特别是关于您小时候的那些。下个学期我还会继续学，希望能读中文小说。上课的时候您常说，学语言要脸皮厚一点儿，我一直记得。同学们都说，您的课是他们最期待的。以后有时间，我一定回来看您。我会给您发邮件，告诉您我的新地址。祝您假期愉快！",
+      "en": "Teacher: thank you for your help this term. At the beginning I could not understand a single sentence; now I can chat with my classmates. I liked all the stories you told in class, especially the ones about when you were small. I will carry on next term, and I hope to read Chinese novels. You often said in class that to learn a language you need a thicker skin, and I have always remembered it. The other students say your class is the one they look forward to most. I will certainly come back and see you when I have time. I will email you my new address. I wish you a happy holiday!",
+      "names": [],
+      "notes": "Band 5. A student's letter that reports progress as before-and-after (刚开始…现在…), which is the only honest way to thank a teacher."
+    },
+    {
       "id": "rd-b6-01",
       "band": 6,
       "genre": "story",
@@ -4657,6 +4767,116 @@
       "en": "Dear Sir at the management office, hello. I live on the third floor. Lately the lift in our building breaks often, sometimes twice a week. There are elderly people and children in the building, and the stairs are very inconvenient for them. I hope you can repair it soon and tell us when it will be done. Thank you!",
       "names": [],
       "notes": "Band 4. A complaint letter that is specific and polite, which is the hard version."
+    },
+    {
+      "id": "rd-b4-51",
+      "band": 4,
+      "genre": "report",
+      "title": "部门会议",
+      "setting": "A monthly meeting note from a team leader to their department.",
+      "hanzi": "这个月的部门会议改在星期五下午三点。请各组在星期三以前把本月的工作总结发给我。下周一开始新的工作，大家要按时完成自己的部分。有困难可以找我谈。会议结束以后，请大家把表格放在我的桌子上。如果星期五不能参加，请提前告诉我。谢谢大家的努力。",
+      "en": "This month's department meeting has been moved to three o'clock on Friday afternoon. Each team should send me this month's work summary before Wednesday. New work starts next Monday, and everyone needs to finish their part on time. If you have difficulties, come and talk to me. After the meeting, please put the forms on my desk. If you cannot attend on Friday, tell me in advance. Thank you all for your effort.",
+      "names": [],
+      "notes": "Band 4. A workplace note where nothing is negotiable: deadlines, 按时, and a summary due before a date. The band's first text with real authority in it."
+    },
+    {
+      "id": "rd-b4-52",
+      "band": 4,
+      "genre": "report",
+      "title": "体检以后",
+      "setting": "A short first-person report on a company health check.",
+      "hanzi": "上个月公司安排了体检。我的体重比去年少了两公斤。医生说我身体很好，多走路、少吃盐会更健康。我打算每天早上走半个小时。公司还准备了早饭，有面包、鸡蛋和水果。同事们都觉得这样的活动很有用。",
+      "en": "The company arranged a health check last month. My weight is two kilos less than last year. The doctor says I am in good health, and that walking more and eating less salt will make me healthier. I plan to walk for half an hour every morning. The company also prepared breakfast: bread, eggs and fruit. My colleagues all thought the activity was useful.",
+      "names": [],
+      "notes": "Band 4. Measurements and advice: 体重, 比…少, and 更, which is where a comparison stops being an exercise and becomes a health report."
+    },
+    {
+      "id": "rd-b4-53",
+      "band": 4,
+      "genre": "review",
+      "title": "一家小餐厅",
+      "setting": "A review of a restaurant beside a cinema.",
+      "hanzi": "这家餐厅在电影院旁边，环境很好，服务员也很热情。我们点了鱼、鸡蛋和一个汤，一共八十八块。菜有点儿咸，但是味道不错。周末人多，最好提前订座位。服务员说，下个星期会有新的菜，我们打算再来一次。",
+      "en": "This restaurant is beside the cinema. The setting is nice and the waiters are warm. We ordered fish, eggs and a soup, eighty-eight yuan in total. The food was a little salty, but the taste was good. It is crowded at the weekend, so it is best to book a table in advance. The waiter said there will be new dishes next week, and we plan to come again.",
+      "names": [],
+      "notes": "Band 4. A review with a complaint that does not sink it: 咸, 但是, and a reason to return. Reviews are the genre this band had fewest of."
+    },
+    {
+      "id": "rd-b4-54",
+      "band": 4,
+      "genre": "review",
+      "title": "网上订的旅馆",
+      "setting": "A review of a hotel booked online, written after the stay.",
+      "hanzi": "我们在网上订了这家旅馆。房间干净，离地铁站很近。早饭有面包、鸡蛋和水果。缺点是晚上不安静。价格合适，下次还会来。楼下有一个小超市，买东西很方便。工作人员也很耐心，帮我们叫了出租车。",
+      "en": "We booked this hotel online. The room was clean and close to the subway. Breakfast had bread, eggs and fruit. The downside is that it was not quiet at night. The price is reasonable and we will come again. There is a small supermarket downstairs, which is convenient. The staff were patient and called a taxi for us.",
+      "names": [],
+      "notes": "Band 4. 缺点是… is the sentence a review lives on, and this one balances it against a price and a helpful receptionist."
+    },
+    {
+      "id": "rd-b4-55",
+      "band": 4,
+      "genre": "schedule",
+      "title": "周末",
+      "setting": "A weekend written out as a plan, day by day.",
+      "hanzi": "星期六上午去健身房，中午和朋友吃饭。下午去书店买两本小说，晚上在家看电影。星期日上午去寄东西，下午收拾房间，准备下周的工作。如果天气好，我们还可以去公园走走。周末过得快，但是很有意思。",
+      "en": "Saturday morning, the gym; lunch with a friend at midday. In the afternoon, the bookshop for two novels; a film at home in the evening. Sunday morning, posting something; in the afternoon, tidying the room and getting ready for next week's work. If the weather is good we can also walk in the park. The weekend goes fast, but it is good.",
+      "names": [],
+      "notes": "Band 4. A plan that assumes the reader has a gym, a bookshop and a job: the first schedule in the corpus that sounds like an adult's week."
+    },
+    {
+      "id": "rd-b4-56",
+      "band": 4,
+      "genre": "schedule",
+      "title": "出去三天",
+      "setting": "A three-day trip planned before it happens, with what to pack.",
+      "hanzi": "出去三天的安排：第一天上午坐高铁，下午去街上看看。第二天休息，晚上早点儿睡。第三天上午买东西，下午回来。记得带身份证。高铁票在网上买比较便宜。出发前一天把行李收拾好，别忘带药。",
+      "en": "The plan for three days away: on the first morning, the high-speed train; in the afternoon, a look around the streets. The second day, rest and an early night. On the third morning, shopping, and back in the afternoon. Remember your ID card. High-speed tickets are cheaper bought online. Pack the day before you go, and do not forget your medicine.",
+      "names": [],
+      "notes": "Band 4. Travel instructions rather than travel feelings: 记得, 比较便宜 and 别忘, the register of a checklist."
+    },
+    {
+      "id": "rd-b4-57",
+      "band": 4,
+      "genre": "dialogue",
+      "title": "租房子",
+      "setting": "A flat being shown to a prospective tenant.",
+      "hanzi": "“你好，我想租一个房间。”“一个人住吗？”“对，离公司近一点儿。”“这个房子不大，一个月两千八。”“有家具吗？”“有床、桌子和洗衣机。”“好，我考虑一下。”“我可以下个星期搬进来吗？”“可以，先交一个月房租。”",
+      "en": "\"Hello, I would like to rent a room.\" \"Will you be living alone?\" \"Yes, and I would like it close to my company.\" \"This flat is not big; it is two thousand eight hundred a month.\" \"Is there furniture?\" \"There is a bed, a table and a washing machine.\" \"All right, let me think about it.\" \"Can I move in next week?\" \"Yes, one month's rent first.\"",
+      "names": [],
+      "notes": "Band 4. Renting: 租, 家具 and 搬进来, with a price a month and the deposit move at the end. The band had only three dialogues before this."
+    },
+    {
+      "id": "rd-b4-58",
+      "band": 4,
+      "genre": "dialogue",
+      "title": "咳嗽",
+      "setting": "A clinic counter, a cough that has lasted several days.",
+      "hanzi": "“护士，我咳嗽好几天了。”“发烧吗？”“不发烧，就是晚上咳得厉害。”“先量一下体温。有一点儿高，但是不严重。这个药一天三次，饭后吃。”“谢谢。”“这几天别喝酒，多喝热水，也别睡得太晚。”",
+      "en": "\"Nurse, I have been coughing for several days.\" \"Do you have a fever?\" \"No fever, but it is bad at night.\" \"Let me take your temperature first. It is a little high, but not serious. Take this medicine three times a day, after meals.\" \"Thank you.\" \"For the next few days, do not drink alcohol. Drink hot water and do not sleep too late.\"",
+      "names": [],
+      "notes": "Band 4. Instructions a patient has to follow: 一天三次, 饭后 and 别, with 不严重 doing the reassuring."
+    },
+    {
+      "id": "rd-b4-59",
+      "band": 4,
+      "genre": "letter",
+      "title": "谢谢",
+      "setting": "A thank-you note left for a neighbour who fed a cat.",
+      "hanzi": "你好：谢谢你这几天帮我照顾我的猫。它现在很好，也胖了一点儿。它很喜欢你。你什么时候有空？我想请你吃饭。这个周末我都在家，你来吧。有空的时候给我回个电话。祝好！",
+      "en": "Hello, thank you for looking after my cat these past few days. It is well now, and a little fatter. It likes you a lot. When do you have time? I would like to take you to dinner. I am at home all this weekend, so come over. Call me when you have a moment. Best wishes!",
+      "names": [],
+      "notes": "Band 4. A note between neighbours: 照顾, 有空 and an invitation, which is how a favour gets returned in Chinese without saying thank you twice."
+    },
+    {
+      "id": "rd-b4-60",
+      "band": 4,
+      "genre": "notice",
+      "title": "停电通知",
+      "setting": "A notice in a building lobby, with the lift out of service.",
+      "hanzi": "通知：修理电梯，本楼星期五上午九点到十一点停电。请大家提前把冰箱里的东西拿出来。有需要可以用楼梯。如果家里有老人，请注意安全。下午三点以后电梯就可以用了。谢谢大家！",
+      "en": "Notice: the lift is being repaired, so this building will have no electricity from nine to eleven on Friday morning. Please take everything out of the fridge in advance. Use the stairs if you need to. If there are elderly people at home, please take care. The lift will work again after three in the afternoon. Thank you!",
+      "names": [],
+      "notes": "Band 4. A building notice with a real consequence: the fridge, the stairs, and a request to think about older neighbours."
     },
     {
       "id": "rd-b7-51",
