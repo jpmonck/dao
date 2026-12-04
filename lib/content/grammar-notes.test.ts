@@ -139,6 +139,12 @@ describe("authored grammar notes", () => {
       withTrap(5) >= 70,
       `band 5 has traps on ${withTrap(5)} points, was 70; adding a note raises this floor`,
     );
+    // Band 6 is idioms and colloquial frames — 好不容易, 未必, 得了, 除非…才 —
+    // where a literal reading gives the opposite meaning. All 50 carry one.
+    assert.ok(
+      withTrap(6) >= 50,
+      `band 6 has traps on ${withTrap(6)} points, was 50; adding a note raises this floor`,
+    );
   });
 
   it("reaches the page through the loader, not only through the JSON", () => {
