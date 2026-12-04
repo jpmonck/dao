@@ -1303,7 +1303,7 @@
     "trap": "算了 closes a matter: 算了，别说了. It is spoken and slightly resigned, and it is not 算数 — 算了 calls something off, while 算数 means it still counts."
   },
   "g435": {
-    "trap": "得了 at the end of a sentence means \"just do it and be done\": 吃点儿得了. It is not the 得了 of 我得了一声\" I got \"— the reading and the place in the sentence both differ."
+    "trap": "得了 at the end of a sentence means \"just do it and be done\": 吃点儿得了. It is not the 得了 of 得了奖 (\"won a prize\") — the place in the sentence and the reading both differ."
   },
   "g436": {
     "trap": "Each half repeats a verb with 一 and a measure word: 你一言我一语, 你一句我一句. The measure words must match, and the pair describes people chiming in, not two actions."
@@ -1376,5 +1376,407 @@
   },
   "g459": {
     "trap": "以便 gives a purpose after the action: 请提前登记，以便安排. It follows a comma, and it is written style — speech says 这样就能 or 好."
+  },
+  "g460": {
+    "trap": "These bind to a word rather than standing alone: 后疫情时代 is post-pandemic times, 亲美 is pro-American. The prefix is written style and cannot be used as a sentence word on its own."
+  },
+  "g461": {
+    "trap": "The suffix makes the category the word belongs to: 世界观, 教育界, 公有制, 饮食文化. It cannot be added freely — 书界 is rare, 饭馆界 is not a word — so learn each whole."
+  },
+  "g462": {
+    "trap": "巴不得 wants a good thing to happen soon; 恨不得 wants to do something circumstances prevent. 并非 is the formal 并不是, and 予以 takes a noun — 予以表扬, never 予以表扬他."
+  },
+  "g463": {
+    "trap": "In institutional writing 我 plus a noun means \"our\": 我校, 我国, 我公司. It is not the personal 我的, so 我朋友 in a formal notice reads as \"our friend\", which is not what you meant."
+  },
+  "g464": {
+    "trap": "彼 is the written 那: 此起彼伏, 彼此. 兹 appears in formal notices as \"hereby\" (兹定于), and 这么着 is spoken \"like this\" — the two never mix registers."
+  },
+  "g465": {
+    "trap": "何 is the written 什么 or 哪: 何人, 何时, 何必. 怎么着 is its spoken opposite, meaning \"what about it\" and often challenging — they belong to different registers, not different meanings."
+  },
+  "g466": {
+    "trap": "若干 is the formal \"several\" and takes a measure word: 若干问题, 若干次. It is not \"a certain\" in the sense of one known thing — that is 某个."
+  },
+  "g467": {
+    "trap": "The precise ones: 一枚硬币, 一则新闻, 一幢楼, 一缕阳光, 一截木头, 一摊水, 一宗交易. 个 will be understood for all of them but marks the speaker as a learner."
+  },
+  "g468": {
+    "trap": "通 counts a whole bout of talking or scolding: 说了一通, 骂了一通. It is critical in tone, so 表扬了一通 sounds odd — a compliment is not usually a 通."
+  },
+  "g469": {
+    "trap": "人次 counts visits, not people: 一百人次 means a hundred visits by however many people. Reading it as a headcount overstates the crowd, and 人 alone is the headcount."
+  },
+  "g470": {
+    "trap": "These are formal and take no 很: 颇为重要, 尤为重要, 越发明显. 略 and 略微 need a small amount after them, and 极力 describes effort rather than feeling."
+  },
+  "g471": {
+    "trap": "皆, 均 and 一概 are written \"all\" and replace 都 rather than joining it: 众人皆知其名. 唯独 and 唯有 single one out, and 无非 is \"nothing but\" with a shrug."
+  },
+  "g472": {
+    "trap": "尚 is the written 还, usually in 尚未 and 尚可. 一经 takes 就 in the second half (一经发现就处理), and 向来 means \"all along\", so it takes no 了."
+  },
+  "g473": {
+    "trap": "These count repetition rather than occasions: 连连点头, 屡次失败, 相继离开. 一连 needs an amount after it (一连三天), and 时而 alternates rather than repeating."
+  },
+  "g474": {
+    "trap": "按说 and 按理 introduce what ought to be true, usually before a surprise: 按说他该到了. 大肆 is always critical (大肆宣传), and 断然 refuses flatly."
+  },
+  "g475": {
+    "trap": "不见得 argues against an assumption (未必 is its neutral twin). 无从 needs a verb and means there is no way to begin, 无须 is the written 不用, and 勿 appears on signs."
+  },
+  "g476": {
+    "trap": "怪不得 and 难怪 mean \"no wonder\" and come after the explanation: 下雪了，怪不得这么冷. 莫非 is a written guess, and 何必 asks why bother — neither takes 吗."
+  },
+  "g477": {
+    "trap": "乃 is the literary 是: 失败乃成功之母. It belongs on the page, so using it in conversation sounds like quoting a proverb, and it cannot take 很."
+  },
+  "g478": {
+    "trap": "打 as \"from\" is spoken and takes a time: 打今天起, 打小. It cannot mark a place — 打北京走 is dialectal — so 从 is the safe word for origin."
+  },
+  "g479": {
+    "trap": "当着 means in someone's presence and needs 面 or 着: 当着他的面说. The person comes right after 当着, and 就 here is the written 就是 rather than the adverb."
+  },
+  "g480": {
+    "trap": "These introduce a formal basis: 本着原则, 基于事实, 鉴于情况, 经研究, 依规定. 经 also means \"through\" a process, and 基于 takes a noun rather than a clause."
+  },
+  "g481": {
+    "trap": "鉴于 opens with a fact already known: 鉴于时间有限. 倘若 is the written 如果, 免得 and 以防 both head off a bad result, and 若 alone is the shortest written 如果."
+  },
+  "g482": {
+    "trap": "加之 and 乃至 are written additions: 天气不好，加之路远. 且 as \"and\" is literary — 且慢 means wait a moment — so it does not replace 和 in speech."
+  },
+  "g483": {
+    "trap": "罢了 and 也罢 close a matter as \"that is all\": 我只是说说罢了. 矣 is the classical 了 and belongs to quotations, so 好矣 is not modern Chinese."
+  },
+  "g484": {
+    "trap": "爱…不… dismisses the other person's choice with irritation: 爱来不来. The verb repeats, the tone is cold, and it is not the 爱 of affection."
+  },
+  "g485": {
+    "trap": "半…半… says two things at once, often mixed: 半信半疑, 半睡半醒. The two halves are fixed pairs rather than free combinations."
+  },
+  "g486": {
+    "trap": "不…不… with two related words describes a settled state: 不慌不忙, 不闻不问. With opposites it means \"neither too much nor too little\", so the two halves have to be read together."
+  },
+  "g487": {
+    "trap": "不A而B means the result came without the expected means: 不劳而获, 不翼而飞. 而 is required, and the pattern is written and usually disapproving."
+  },
+  "g488": {
+    "trap": "东…西… scatters the action: 东奔西走, 东张西望. It is not literal east and west, and the two halves take related verbs rather than any pair."
+  },
+  "g489": {
+    "trap": "非…非… sides with neither: 非驴非马 is neither donkey nor horse. Both halves are the same kind of noun, and the tone is critical."
+  },
+  "g490": {
+    "trap": "忽…忽… alternates quickly: 忽冷忽热, 忽明忽暗. It describes swings rather than a steady change, so 忽好忽坏 is a personality, not progress."
+  },
+  "g491": {
+    "trap": "或…或… is the written 或者…或者: 或去或留. It states alternatives rather than asking, and it cannot be used for a question — that takes 还是."
+  },
+  "g492": {
+    "trap": "可…可… means \"can be either\": 可有可无 is dispensable, 可大可小 is flexible. The two halves are adjectives, and the frame judges rather than describes."
+  },
+  "g493": {
+    "trap": "连…带… bundles two things together: 连人带车, 连哭带笑. It is not 连…都… — there is no \"even\" here, only \"together with\"."
+  },
+  "g494": {
+    "trap": "七…八… is fixed and often chaotic: 七上八下, 乱七八糟, 七嘴八舌. The numbers are part of the idiom, so they cannot be swapped for other numbers."
+  },
+  "g495": {
+    "trap": "时…时… alternates over a longer stretch: 时好时坏, 时快时慢. It is steadier than 忽…忽…, so it describes a period rather than a flicker."
+  },
+  "g496": {
+    "trap": "无…不… is a double negative meaning \"not one is left out\": 无微不至 is attentive to every detail. Reading 不 as a plain negation reverses the praise."
+  },
+  "g497": {
+    "trap": "无…可… means there is nothing to do the action with or to: 无话可说, 无可奉告. It is written and final in tone, so it closes a matter rather than opening one."
+  },
+  "g498": {
+    "trap": "自…自… is usually a fault or an extreme: 自言自语, 自暴自弃, 自由自在. Both halves take the same verb, and the pair is fixed rather than freely built."
+  },
+  "g499": {
+    "trap": "不瞒你说 opens a frank admission: 不瞒你说，我也没去过. It is spoken, takes a comma, and cannot be used to open a formal statement."
+  },
+  "g500": {
+    "trap": "不是 at the head of a spoken sentence reminds rather than negates: 不是我说你，你该休息了. It is the start of a gentle reproach, not the 不是 of \"is not\"."
+  },
+  "g501": {
+    "trap": "不是我说你 softens a criticism by disclaiming it: 不是我说你，这事你办得不对. The 我 is required, and it always precedes the criticism rather than following it."
+  },
+  "g502": {
+    "trap": "反过来 introduces the other side of the relation: 反过来，他也帮过我. It is not \"on the contrary\" in the argumentative sense — it turns the relation around, not the opinion."
+  },
+  "g503": {
+    "trap": "概括来说 introduces a summary and takes a comma: 概括来说，问题有三个. It is written style, and it belongs at the start of a paragraph rather than a sentence's end."
+  },
+  "g504": {
+    "trap": "归根到底 means \"in the end, fundamentally\": 归根到底，还是钱的问题. It is stronger than 总之 and usually names the real cause rather than listing points."
+  },
+  "g505": {
+    "trap": "话是这么说 concedes the words while doubting the practice: 话是这么说，做起来难. It agrees with what was said and then objects, so it cannot be used to agree outright."
+  },
+  "g506": {
+    "trap": "话说回来 returns to the main point after a digression, and 又说回来 is the same. It needs something to return to, so it cannot open a conversation."
+  },
+  "g507": {
+    "trap": "换句话说 restates the same idea in other words: 换句话说，他不同意. It is not 反过来 — 换句话说 changes the wording, while 反过来 reverses the relation."
+  },
+  "g508": {
+    "trap": "简言之 and 简而言之 are written shortcuts to a summary: 简言之，我们缺钱. They take a comma and belong on the page, so speech uses 简单说."
+  },
+  "g509": {
+    "trap": "可不 and 可不是嘛 agree emphatically: 可不，我也这么想. They are spoken, and 可不是嘛 is not a question despite the 嘛."
+  },
+  "g510": {
+    "trap": "老实说 opens a candid opinion: 老实说，我不喜欢. It is spoken, takes a comma, and signals that what follows may be unwelcome."
+  },
+  "g511": {
+    "trap": "还别说 introduces a fact that surprised even the speaker: 还别说，这办法真管用. It is spoken and approving, and it cannot open a formal argument."
+  },
+  "g512": {
+    "trap": "你看你 points at the listener's condition with mild reproach: 你看你，衣服都湿了. The pronoun repeats, and the tone is affectionate scolding."
+  },
+  "g513": {
+    "trap": "说到哪儿去了 rejects a misunderstanding politely: 说到哪儿去了，这是我应该做的. It is spoken and self-deprecating, and it answers an apology or thanks rather than a question."
+  },
+  "g514": {
+    "trap": "说真的 opens a sincere opinion: 说真的，我不太相信. It is spoken, takes a comma, and is a little more personal than 说实话."
+  },
+  "g515": {
+    "trap": "退一步说 grants a concession hypothetically: 退一步说，就算你有理. It takes 就算 or 即使 in the second half, and it is written rather than conversational."
+  },
+  "g516": {
+    "trap": "无论如何 means \"in any case\" and pairs with 都 or 也: 无论如何都要来. It is not \"however\" as a contrast — that is 无论如何也要, and 然而 covers the other job."
+  },
+  "g517": {
+    "trap": "要我说 introduces a personal opinion: 要我说，别去了. The 让 is optional, and it is spoken with a comma — it does not mean \"if I want to say\"."
+  },
+  "g518": {
+    "trap": "这不 presents evidence for a point already made: 这不，他来了. It is spoken and exclamatory, and the thing presented follows immediately."
+  },
+  "g519": {
+    "trap": "这样一来 introduces the consequence of a situation: 这样一来，谁都不吃亏. It takes a comma, needs a preceding situation, and cannot open a text."
+  },
+  "g520": {
+    "trap": "真是的 complains mildly: 真是的，又迟到了. It is spoken and often affectionate irritation, not a strong rebuke, and it cannot be used to praise."
+  },
+  "g521": {
+    "trap": "综上所述 introduces a formal summary in reports and papers: 综上所述，方案可行. It belongs on the page, and 总的来说 does the same job more casually."
+  },
+  "g522": {
+    "trap": "总的来说 introduces an overall judgement: 总的来说，还不错. It concedes minor flaws while giving the main verdict, so it is not the same as 总而言之's finality."
+  },
+  "g523": {
+    "trap": "总而言之 closes a list with a verdict: 总而言之，必须改. It sums up points already made, and 总之 is its shorter spoken twin."
+  },
+  "g524": {
+    "trap": "到这个地步 marks how far something has gone, usually badly: 闹到这个地步. The 地步 is required, and the tone is regretful rather than neutral."
+  },
+  "g525": {
+    "trap": "得要命 and 要死 follow an adjective or a feeling: 累得要命, 想得要死. They are spoken and emphatic, and they cannot modify a noun."
+  },
+  "g526": {
+    "trap": "都不 or 没 with a repeated verb stresses not even one: 他看都不看. The verb is copied, the negative follows 都, and the order cannot be swapped."
+  },
+  "g527": {
+    "trap": "就…个… insists on doing it thoroughly: 要走就走个痛快. The verb repeats around 就, and 个 introduces the extent — dropping either half loses the insistence."
+  },
+  "g528": {
+    "trap": "The two verbs alternate cyclically: 来了又走，走了又来. Both halves are the same pair in reverse, and it describes a cycle rather than a single event."
+  },
+  "g529": {
+    "trap": "也好…也罢 closes with indifference: 你去也好，不去也罢. It is a written twin of 也好…也好, and the second half takes 也罢 rather than 也好."
+  },
+  "g530": {
+    "trap": "别提有多…了 expresses a strong degree: 别提有多高兴了. The 别提 is not \"don't mention\" — it means \"you can't imagine how\", and the 了 closes it."
+  },
+  "g531": {
+    "trap": "不亚于 says it is no less than: 效果不亚于吃药. It is a written comparison, takes a noun, and does not mean \"not inferior to\" in a ranking."
+  },
+  "g532": {
+    "trap": "不知…才好 expresses helplessness about what to do: 不知怎么办才好. The 才好 closes it, and 不知 here is \"cannot decide\", not \"does not know a fact\"."
+  },
+  "g533": {
+    "trap": "动不动就 complains about a habit: 他动不动就生气. The 就 is required, and the tone is critical rather than descriptive."
+  },
+  "g534": {
+    "trap": "得个 adds a vivid or careless result: 忙得个不亦乐乎. It is spoken and often ironic, and 个 is required after 得."
+  },
+  "g535": {
+    "trap": "Verb plus 个 makes the action casual and indefinite: 吃个饭, 睡个觉. It softens rather than counts, so 吃个三个饭 is not possible."
+  },
+  "g536": {
+    "trap": "该X就X means do each thing when its time comes: 该说的就说. Both halves repeat the same verb, and 就 is required."
+  },
+  "g537": {
+    "trap": "何至于 asks how it could come to that: 何至于此？ It is rhetorical and often reproachful, so it takes a question mark but no 吗."
+  },
+  "g538": {
+    "trap": "仅次于 means second only to: 他的成绩仅次于我. It ranks, and it needs a clear comparison — 仅 below does not work on its own."
+  },
+  "g539": {
+    "trap": "看在…的面子上 asks a favour for someone's sake: 看在我的面子上，原谅他吧. The 面子 is required, and dropping 在…上 leaves the sentence meaningless."
+  },
+  "g540": {
+    "trap": "没什么…头儿 dismisses the value of doing something: 这事没什么看头儿. The 头儿 is required and spoken, and 动词 must come before it."
+  },
+  "g541": {
+    "trap": "没什么好…的 dismisses a reason for the action: 没什么好担心的. The 的 is required, and it is milder than 没什么…头儿 — this denies the reason, that denies the pleasure."
+  },
+  "g542": {
+    "trap": "莫过于 names the single most extreme case: 最痛苦的莫过于等待. It follows the category, and it is written rather than spoken."
+  },
+  "g543": {
+    "trap": "你说你一个… picks on the listener's role: 你说你一个学生，操什么心. The pronoun repeats, and the 什么 continues the rhetorical complaint."
+  },
+  "g544": {
+    "trap": "什么A的B的 bundles a list dismissively: 什么钱的车的问题. It needs at least two items with 的, and the tone is impatient."
+  },
+  "g545": {
+    "trap": "视…而定 means it depends on: 视天气而定. The 而定 is required, and the phrase closes the sentence rather than opening it."
+  },
+  "g546": {
+    "trap": "谈何… asks how something can even be discussed: 谈何容易. It is rhetorical, takes no subject, and needs no 吗."
+  },
+  "g547": {
+    "trap": "无非 or 不过 with 罢了 or 而已 narrows the claim to \"nothing more than\": 我无非是想帮你罢了. The closing 罢了 or 而已 is required."
+  },
+  "g548": {
+    "trap": "想…之所想 means thinking what that person thinks: 想群众之所想. The 之 is required, and the frame is formal and public-service in register."
+  },
+  "g549": {
+    "trap": "向…致以… is formal thanks or greetings: 向老师致以崇高的敬意. The 致以 takes a noun object, and it belongs in speeches rather than conversation."
+  },
+  "g550": {
+    "trap": "要X有X means it has whatever you name: 要钱有钱，要人有人. Both halves repeat the same pattern, and the frame praises rather than asks."
+  },
+  "g551": {
+    "trap": "因…而… states cause and result: 因下雨而取消. The 而 is required, and neither half takes 所以 — it is written style."
+  },
+  "g552": {
+    "trap": "有何X is the written 有什么: 有何不可 is \"why not\". It takes a noun after 何, and the tone is formal or rhetorical."
+  },
+  "g553": {
+    "trap": "有什么…头儿 asks what is the point: 有什么看头儿？ It takes 头儿 at the end, and 有什么…的 is the other pattern with a different flavour."
+  },
+  "g554": {
+    "trap": "在…之余 means besides or after something: 工作之余，他喜欢跑步. The 之余 is required, and it marks an aside rather than the main activity."
+  },
+  "g555": {
+    "trap": "值此…之际 opens formal greetings: 值此新年之际，祝大家… It is ceremonial, needs both halves, and belongs on a card or at a podium."
+  },
+  "g556": {
+    "trap": "A plus adjective plus 于 or 过 plus B compares without 比: 他高我一头, 今年冷过去年. 于 is written and 过 is spoken, and neither takes 很."
+  },
+  "g557": {
+    "trap": "一来…二来… lists reasons in order: 一来路远，二来没时间. The numbers must run in order, and the third is 三来 rather than 再来."
+  },
+  "g558": {
+    "trap": "一则…二则… is the written twin of 一来…二来…. It lists reasons in formal prose, so using it in conversation sounds like a report."
+  },
+  "g559": {
+    "trap": "所谓…就是… defines a term: 所谓内卷，就是无意义的竞争. The 所谓 marks the term being defined, and the 就是 introduces the plain definition."
+  },
+  "g560": {
+    "trap": "或…或… is the literary 或者: 或去或留，由你决定. It belongs on the page, and it states alternatives rather than asking a choice question."
+  },
+  "g561": {
+    "trap": "宁可…也不… prefers the first: 宁可饿着也不吃. The second half must be negative, and swapping the halves reverses the preference."
+  },
+  "g562": {
+    "trap": "与其…宁可… would rather: 与其等他，宁可自己去. 与其 introduces what is rejected, and 不如 is the more common partner for it."
+  },
+  "g563": {
+    "trap": "X是X了 concedes the fact before the objection: 好是好，就是太贵. The 了 softens the concession, and the second half almost always opens with 就是 or 不过."
+  },
+  "g564": {
+    "trap": "别看… introduces an appearance that is overturned: 别看他小，力气不小. The 别看 takes a fact, and the second clause contradicts the expectation."
+  },
+  "g565": {
+    "trap": "虽说 is the spoken 虽然 and pairs with 但 or 可: 虽说贵，但值得. It never pairs with 所以, and 虽 alone is the written form."
+  },
+  "g566": {
+    "trap": "无论…与否… is the formal no-matter: 无论同意与否，都要回复. The 与否 replaces the two options, and 都 or 也 is still required."
+  },
+  "g567": {
+    "trap": "凡…（者），均… states an unconditional rule: 凡报名者，均需面试. Both 者 and 均 are written, and 都 cannot take 均's place in formal prose."
+  },
+  "g568": {
+    "trap": "假若 and 假使 are the written 如果 and pair with 就: 假若明天下雨，就延期. They take a hypothetical, not a fact, so the second half stays open."
+  },
+  "g569": {
+    "trap": "幸亏…不然… says a lucky escape: 幸亏你提醒，不然我就忘了. The 不然 or 否则 half is required — without it the luck has no consequence."
+  },
+  "g570": {
+    "trap": "纵然 and 纵使 are the written 即使 and need 也: 纵然失败，也不后悔. The 也 is required, and the frame is literary rather than conversational."
+  },
+  "g571": {
+    "trap": "因…故… is the written cause and result: 因故取消. Set phrases like 因故 take no 所以, and using it in speech sounds like a notice."
+  },
+  "g572": {
+    "trap": "以至 and 以至于 mark a result that follows from the extent: 他太累了，以至于睡着了. The 于 version takes a clause, and 以致 (no 于) usually marks a bad result."
+  },
+  "g573": {
+    "trap": "别说…都… pushes to a stronger case: 别说你，我都不知道. The first half names a lesser case, and the second the stronger one — reversing them breaks the logic."
+  },
+  "g574": {
+    "trap": "…不说，还… adds a further point: 他会中文不说，还会日语. The 不说 closes the first clause, and 还 opens the addition — it is not the 不说 of \"not saying\"."
+  },
+  "g575": {
+    "trap": "连…都…，更不用说…了 escalates: 连门都没进，更不用说吃饭了. The 了 closes it, and both halves lean the same way rather than contrasting."
+  },
+  "g576": {
+    "trap": "尚且…何况… argues from a stronger case: 大人尚且做不到，何况孩子. 尚且 states the harder case, 何况 the easier one — swapping them reverses the argument."
+  },
+  "g577": {
+    "trap": "更不用说…了 follows a claim and adds the obvious further case: 他没时间，更不用说旅游了. The 了 is required, and 更 is not optional."
+  },
+  "g578": {
+    "trap": "为…起见 states a precautionary purpose: 为安全起见，请系好安全带. The 起见 is required, and the phrase opens the sentence before a comma."
+  },
+  "g579": {
+    "trap": "…以… gives a written purpose: 请提前预约，以便安排. The 以 cannot stand alone, and it links to a verb phrase rather than a noun."
+  },
+  "g580": {
+    "trap": "非得…才… means only by doing this: 非得你同意才行. The 才 is required, and 非得 never takes 就."
+  },
+  "g581": {
+    "trap": "任…也… means no matter what: 任你怎么说，我也不信. The 也 is required, and 任 here is the written 无论 rather than the 任 of 任务."
+  },
+  "g582": {
+    "trap": "A multi-clause parallel keeps the same structure in each clause: 他爱读书，爱运动，也爱交朋友. Breaking the parallel mid-list is what makes it read as a mistake."
+  },
+  "g583": {
+    "trap": "In a multi-turn concession each turn needs its own conjunction: 虽然难，但是值得，不过要时间. Dropping a conjunction leaves a clause that does not connect."
+  },
+  "g584": {
+    "trap": "In nested conditions each clause keeps its own if-word and result word: 如果下雨，就改期；如果不下，就照常. Mixing the pairs across clauses scrambles which result belongs where."
+  },
+  "g585": {
+    "trap": "A multi-clause cause chain pairs 因为 with 所以 once, then adds further results with 因此 or 于是. Repeating 所以 in every clause sounds like a list."
+  },
+  "g586": {
+    "trap": "A multi-step escalation uses 不但…而且…, then 甚至 for the last step: 不但会说，而且会写，甚至会翻译. Each step must be stronger than the one before."
+  },
+  "g587": {
+    "trap": "Time order puts the earliest event first: 他先洗手，然后吃饭，最后看电视. 先, 然后 and 最后 are the markers, and 最后 closes the sequence."
+  },
+  "g588": {
+    "trap": "Space order moves consistently: 从外到里, 从左到右. Mixing directions halfway through loses the reader, and the frame is 从…到…."
+  },
+  "g589": {
+    "trap": "Logical order puts the claim before the support, or the cause before the result: 因为下雨，所以比赛取消. Reversing logic without a marker (因此, 所以) leaves the relation unclear."
+  },
+  "g590": {
+    "trap": "Topic extension adds a related point to the same subject: 他喜欢音乐，尤其是古典音乐. The 尤其 marks the extension, and it needs a comma before it."
+  },
+  "g591": {
+    "trap": "Topic change is signalled, not silent: 至于价格，我们再谈. Without 至于 or 说到 the reader assumes the new sentence continues the old topic."
+  },
+  "g592": {
+    "trap": "承前省略 drops a subject already named: 他走进来，(他)坐下. The omitted word must be recoverable from what came before, or the sentence loses its subject."
+  },
+  "g593": {
+    "trap": "蒙后省略 drops a subject that appears later: (他)一进门就喊，他母亲正在做饭. The reader only learns the subject afterwards, which is why it belongs in narration rather than speech."
   }
 }

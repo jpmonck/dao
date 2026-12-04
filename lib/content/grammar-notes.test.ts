@@ -145,6 +145,12 @@ describe("authored grammar notes", () => {
       withTrap(6) >= 50,
       `band 6 has traps on ${withTrap(6)} points, was 50; adding a note raises this floor`,
     );
+    // Band 7 is discourse markers and written frames — 归根到底, 尚且…何况,
+    // 动不动就. All 134 carry one, so the ceiling of the ladder is covered too.
+    assert.ok(
+      withTrap(7) >= 134,
+      `band 7 has traps on ${withTrap(7)} points, was 134; adding a note raises this floor`,
+    );
   });
 
   it("reaches the page through the loader, not only through the JSON", () => {
