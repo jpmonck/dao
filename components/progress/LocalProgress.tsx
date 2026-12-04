@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 
 import { AtlasStanding } from "@/components/progress/AtlasStanding";
+import { PaceAgainstNinetyDays } from "@/components/progress/PaceAgainstNinetyDays";
 import {
   clearPracticeLog,
   readPracticeLog,
@@ -68,7 +69,7 @@ function duePhrase(date: Date | null): string {
  * Account-free progress. Everything here is evidence the learner produced in
  * this browser; nothing is inferred, synced, or padded with a fake streak.
  */
-export function LocalProgress() {
+export function LocalProgress({ unitsTotal }: { unitsTotal: number }) {
   const [log, setLog] = useState<PracticeAttempt[] | null>(null);
   const [placement, setPlacement] = useState<StoredPlacement | null>(null);
   const [reviewCards, setReviewCards] = useState<LocalReviewCard[]>([]);
@@ -179,6 +180,8 @@ export function LocalProgress() {
               : `${completedUnits.length} ${completedUnits.length === 1 ? "unit" : "units"} marked complete in this browser. The daily plan skips them.`}
           </p>
         </section>
+
+        <PaceAgainstNinetyDays completedUnits={completedUnits.length} unitsTotal={unitsTotal} />
 
         <AtlasStanding />
 

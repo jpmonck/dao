@@ -3,12 +3,15 @@ import { LocalProgress } from "@/components/progress/LocalProgress";
 import { createClient } from "@/lib/supabase/server";
 import { AchievementSystem } from "@/components/game/AchievementSystem";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { getUnits } from "@/lib/content/load";
 import { displaySerif } from "@/lib/fonts/display";
 import { Trophy, TrendingUp, Calendar, Target } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: "Progress",
 };
+
+const UNITS_TOTAL = getUnits().length;
 
 function supabaseConfigured(): boolean {
   return Boolean(
@@ -21,12 +24,12 @@ export default async function ProgressPage() {
   // Progress is not a members-only room. Without an account the page shows
   // this browser's own evidence; signed-in learners keep the full dashboard.
  if (!supabaseConfigured()) {
- return <LocalProgress />;
+ return <LocalProgress unitsTotal={UNITS_TOTAL} />;
  }
  const supabase = await createClient();
  const { data, error } = await supabase.auth.getUser();
  if (error || !data?.user) {
- return <LocalProgress />;
+ return <LocalProgress unitsTotal={UNITS_TOTAL} />;
  }
  // Fetch user progress data
  const { data: profile } = await supabase
