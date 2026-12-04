@@ -538,6 +538,7 @@ function baseExercise(
     prompt: source.en,
     explanation: point?.explanation ?? null,
     explanationSource: point?.explanationSource ?? "none",
+    trap: point?.trap ?? null,
     openEnded: false,
     unitId: unit.id,
     source: source.kind,

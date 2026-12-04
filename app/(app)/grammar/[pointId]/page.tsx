@@ -109,12 +109,31 @@ export default async function GrammarPointPage({ params }: PageProps) {
               <span className="text-xs text-muted-foreground">
                 {point.explanationSource === "official-en"
                   ? "Official English"
-                  : "Draft explanation; pattern and examples are official"}
+                  : point.explanationSource === "authored"
+                    ? "Written for this course"
+                    : "Draft explanation; pattern and examples are official"}
               </span>
             </div>
             <p className="mt-2 text-base leading-relaxed text-foreground/85">
               {point.explanation}
             </p>
+          </section>
+        ) : null}
+
+        {point.trap ? (
+          <section
+            aria-labelledby="trap-heading"
+            className="mt-4 rounded-panel border border-warning/40 bg-warning/5 p-5"
+          >
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h2 id="trap-heading" className="text-base font-semibold">
+                The usual mistake
+              </h2>
+              {point.explanationSource === "authored" ? null : (
+                <span className="text-xs text-muted-foreground">Written for this course</span>
+              )}
+            </div>
+            <p className="mt-2 text-base leading-relaxed text-foreground/85">{point.trap}</p>
           </section>
         ) : null}
 

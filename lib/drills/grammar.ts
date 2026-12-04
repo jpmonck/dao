@@ -41,6 +41,8 @@ export interface ExerciseBase {
   prompt: string;
   explanation: string | null;
   explanationSource: ExplanationSource;
+  /** The mistake this pattern usually produces, when a note exists for it. */
+  trap: string | null;
   /** True only for kinds with no options. */
   openEnded: boolean;
   /**
@@ -1019,6 +1021,7 @@ function baseExercise(
     prompt: example.en ?? "",
     explanation: point.explanation ?? null,
     explanationSource: point.explanationSource,
+    trap: point.trap ?? null,
     openEnded: kind === "translate",
   };
 }

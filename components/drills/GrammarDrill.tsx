@@ -394,6 +394,12 @@ export function GrammarDrill({ exercises }: GrammarDrillProps) {
                     </span>
                   ) : null}
                 </p>
+                {exercise.trap ? (
+                  <p className="mt-2 rounded-chip border border-warning/40 bg-warning/5 p-2 text-sm leading-relaxed">
+                    <span className="font-medium">The usual mistake: </span>
+                    {exercise.trap}
+                  </p>
+                ) : null}
               </div>
             ) : null}
           </div>

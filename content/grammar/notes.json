@@ -1,0 +1,129 @@
+{
+  "g001": {
+    "trap": "第 only works with a number after it — 第一, 第二 — and the measure word comes after that: 第一个. On its own it is never \"first\"."
+  },
+  "g002": {
+    "trap": "们 is for people only, so 书们 is not a word. And it does not follow a number: say 三个朋友, never 三个朋友们."
+  },
+  "g003": {
+    "trap": "上, 下 and 里 attach to the noun — 桌子上 — but you still need 在 in front to say where something is: 书在桌子上."
+  },
+  "g004": {
+    "trap": "不会 is the normal \"cannot\" for a skill you have not learned — 我不会说中文. 不能 usually means not allowed or not possible, so 我不能说中文 sounds like you are forbidden to speak."
+  },
+  "g005": {
+    "trap": "想 is \"would like to\"; 要 is stronger and also means \"be going to\". 不要 + verb is a command, so say 不想 + verb when you only mean you do not want to."
+  },
+  "g006": {
+    "trap": "可以 is about permission — 我可以进来吗？ For lacking the ability, use 不会 or 不能, not 不可以."
+  },
+  "g007": {
+    "trap": "When the phrase splits, the verb repeats: 我上课上了三个小时, not 我上课了三个小时."
+  },
+  "g008": {
+    "trap": "The question word stays where the answer goes — 他是谁？, not 谁是他？. English moves it to the front; Chinese does not."
+  },
+  "g011": {
+    "trap": "两 comes before a measure word — 两个人, 两点 — while the counting sequence uses 二: 一、二、三. Two o'clock is 两点, never 二点."
+  },
+  "g012": {
+    "trap": "Every counted noun takes a measure word, and it is the right one for that noun: 三本书, not 三个书."
+  },
+  "g014": {
+    "trap": "岁 counts age only — 我二十岁. Dates use 年, 月 and 日 in writing or 号 in speech: 2026年12月4日."
+  },
+  "g015": {
+    "trap": "很 usually just joins a subject to its adjective and does not mean \"very\" — 我很忙 is plain \"I am busy\". Drop it and the sentence starts to sound like a comparison."
+  },
+  "g016": {
+    "trap": "都 comes after the subject and before the verb — 我们都说 — and it needs more than one person or thing to cover."
+  },
+  "g017": {
+    "trap": "在 marks an action in progress, so it does not fit a state: 我知道, never 我在知道."
+  },
+  "g018": {
+    "trap": "再 is for a repetition still to come; for one that already happened use 又. 请再说一次, but 他又来了."
+  },
+  "g019": {
+    "trap": "也 and 还 sit before the verb, not before the subject — 我也去, never 也我去. In a negative sentence 还 means \"still\": 他还没来."
+  },
+  "g020": {
+    "trap": "Past events and possession take 没(有) — 我昨天没去, 我没有钱. 不 is for states, habits and the future."
+  },
+  "g022": {
+    "trap": "和 means \"together with\" while 对 means \"toward\". 我对他很好 is \"I am good to him\", which is not the same claim as doing things together."
+  },
+  "g023": {
+    "trap": "和 joins nouns, not clauses. 我喜欢茶和咖啡 is fine; for two sentences use 也 or a comma instead."
+  },
+  "g024": {
+    "trap": "Close family often drops 的 — 我爸爸, 我妈妈 — while a real modifier keeps it: 我的书, 中国的茶."
+  },
+  "g025": {
+    "trap": "了 goes straight after the verb and before the object: 我买了书. A negative past drops it and uses 没: 我没买书."
+  },
+  "g026": {
+    "trap": "One final particle per sentence. 吗 already asks the question, so 谁去吗？ is wrong — either 谁去？ or 他去吗？"
+  },
+  "g041": {
+    "trap": "次 counts how many occurrences; 遍 counts doing something through from start to finish. 这本书我看了两遍 means you read every page twice."
+  },
+  "g043": {
+    "trap": "No 是 before a plain adjective: 我很忙, not 我是很忙. Adding 是 turns it into an emphatic correction."
+  },
+  "g044": {
+    "trap": "Dates, weekdays, ages and prices take no 是: 今天星期一, 我二十岁, 三块钱."
+  },
+  "g047": {
+    "trap": "吗 makes a yes-no question only. A sentence that already contains 谁, 什么 or 哪 does not take 吗."
+  },
+  "g049": {
+    "trap": "The negative half follows the verb: 你去不去？ For 有 it is 有没有, never 有不有."
+  },
+  "g050": {
+    "trap": "吧 turns a command into a suggestion — 走吧 is \"let's go\". 请 makes it polite: 请进."
+  },
+  "g051": {
+    "trap": "太 needs 了 to sound finished — 太好了 — while 真 does not: 真好."
+  },
+  "g052": {
+    "trap": "是 links a thing to a category, not to an adjective: 他是老师 is right, 他是忙 is not."
+  },
+  "g053": {
+    "trap": "The negative of 有 is 没有, never 不有. And 有 does not take 了 to talk about past possession — 我以前有一辆车."
+  },
+  "g054": {
+    "trap": "Use 是 to name what is at a place (前面是银行) and 有 to say something is there (桌子上有一本书). 有 with a named place sounds like saying one exists."
+  },
+  "g056": {
+    "trap": "The purpose comes second, with no 为了: 我去商店买东西."
+  },
+  "g057": {
+    "trap": "The manner verb comes first: 我坐飞机去北京, not 我去北京坐飞机."
+  },
+  "g058": {
+    "trap": "The person comes first and the thing second: 我给他一本书, not 我给一本书他."
+  },
+  "g061": {
+    "explanation": "还 adds a second fact (\"also, in addition\") and in a negative or continuing sentence means \"still\": 我还有问题 \"I have another question\", 他还没来 \"he still has not come\".",
+    "trap": "还 and 也 are not interchangeable. 也 repeats the same fact about someone else; 还 adds another fact or continues the situation."
+  },
+  "g062": {
+    "trap": "Verb-了 reports a completed action and sentence-final 了 reports a change. Use one, not both: 我吃了饭 already says you have eaten."
+  },
+  "g063": {
+    "trap": "Sentence-final 了 means \"now it is different\" — 下雨了 is \"it is raining now\". It is not a past-tense marker on its own."
+  },
+  "g067": {
+    "trap": "块 is what people say and 元 is what a price tag says. 两块五 is two yuan fifty, not two hundred and five."
+  },
+  "g068": {
+    "trap": "第 takes a number, and the measure word follows: 第三个. Without 第 the same number is a count, not an order."
+  },
+  "g069": {
+    "trap": "Dates run biggest to smallest — 2026年12月4日. Weekdays are 星期 plus a number: 星期五."
+  },
+  "g070": {
+    "trap": "Two o'clock is 两点, not 二点. 半 means half past, so 两点半 is 2:30."
+  }
+}

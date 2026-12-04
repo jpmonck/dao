@@ -1225,6 +1225,14 @@ blocking code.
   words.
 - ~~Generate audio for bands 4–9~~ — done 2026-11-29, all seven bands are complete.
 - Author dialogues only where the corpus is thin; all 175 units have one today.
+- ~~Write the mistakes into the grammar pages~~ — done 2026-12-04:
+  `content/grammar/notes.json` carries a teacher-written trap for 42 of the 70
+  band-1 points and replaces one explanation outright. The replacement is the
+  case that justified the file: the official English glossary files 也 and 还
+  under a single row and explains only 也, so the 还 page printed a sentence
+  marked "Official English" that never mentions 还. `lib/content/grammar-notes`
+  now holds the floor at 42 band-1 traps and refuses an authored explanation
+  that never names a character from its own title.
 - Build the literary/chengyu corpus for HSK 7–9 after S6 proves selection.
 
 **Exit gate:** zero `missing-english`, review flags under 20, audio coverage 100%

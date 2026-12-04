@@ -112,8 +112,18 @@ export const GrammarPointSchema = z.object({
   titleEnglish: z.string().nullable().optional(),
   pattern: z.string().nullable(),
   explanation: z.string().nullable(),
-  /** Where the English came from. `auto-drafted` means it needs review. */
-  explanationSource: z.enum(["official-en", "auto-drafted", "none"]).default("none"),
+  /**
+   * Where the English came from. `auto-drafted` means it needs review;
+   * `authored` means a teacher wrote it for this course, which is the only
+   * thing that outranks the official glossary.
+   */
+  explanationSource: z.enum(["official-en", "authored", "auto-drafted", "none"]).default("none"),
+  /**
+   * The mistake the pattern actually produces, in plain English, written for
+   * this course. Absent for points nobody has written a note for yet — the page
+   * omits the section rather than filling it.
+   */
+  trap: z.string().nullable().optional(),
   examples: z
     .array(
       z.object({

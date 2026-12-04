@@ -641,6 +641,34 @@ const inBandExamples: Record<string, Array<{ zh: string; en: string }>> = fs.exi
     >)
   : {};
 
+/**
+ * Teacher-written notes for the points this course actually teaches.
+ *
+ * Two fields, both optional and both about Chinese rather than about the app:
+ *
+ *   - `trap` is the mistake the pattern produces. The pattern line says what a
+ *     structure *is*; nothing in the official data says what learners get wrong
+ *     with it, which is the one thing a beginner cannot infer.
+ *   - `explanation` replaces the English when the official glossary's row is
+ *     about a *different* word. The 还 row is the case that made this
+ *     necessary: the glossary files 也 and 还 together and only explains 也, so
+ *     the page was printing an official-looking sentence that never mentions
+ *     the word in the title.
+ *
+ * An absent field falls through to the generated content. That keeps the page
+ * honest: 41 of 70 band-1 points have a trap, and the other 29 simply do not
+ * show the section.
+ */
+const grammarNotesPath = path.join(ROOT, "content", "grammar", "notes.json");
+const grammarNotes: Record<string, { trap?: string; explanation?: string }> = fs.existsSync(
+  grammarNotesPath,
+)
+  ? (JSON.parse(fs.readFileSync(grammarNotesPath, "utf8")) as Record<
+      string,
+      { trap?: string; explanation?: string }
+    >)
+  : {};
+
 function findGrammarEn(band: number, content: string, subcategory: string) {
   const candidates = grammarEnByBand.get(band) ?? [];
   const target = normalizeForMatch(content);
@@ -725,6 +753,11 @@ const grammar: GrammarPoint[] = grammarRows.map((row, index) => {
   if (en) sources.push("grammar-en");
   if (!en && drafted) sources.push("grammar-enrichment (auto)");
 
+  const note = grammarNotes[id];
+  const authoredExplanation = note?.explanation?.trim() || null;
+  const trap = note?.trap?.trim() || null;
+  if (authoredExplanation || trap) sources.push("grammar-notes (authored)");
+
   return {
     id,
     band,
@@ -736,8 +769,15 @@ const grammar: GrammarPoint[] = grammarRows.map((row, index) => {
     title: row.Content || row.Subcategory || row.Category || `Grammar ${index + 1}`,
     titleEnglish: drafted?.title_en ?? null,
     pattern: en?.pattern || drafted?.pattern || row.Detail || null,
-    explanation: en?.explanation || drafted?.explanation || null,
-    explanationSource: en ? "official-en" : drafted ? "auto-drafted" : "none",
+    explanation: authoredExplanation || en?.explanation || drafted?.explanation || null,
+    explanationSource: authoredExplanation
+      ? "authored"
+      : en
+        ? "official-en"
+        : drafted
+          ? "auto-drafted"
+          : "none",
+    trap,
     examples: examples.length > 0 ? examples : [{ zh: "", en: null }],
     audioKey: id,
     sources,
