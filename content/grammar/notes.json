@@ -23,11 +23,20 @@
   "g008": {
     "trap": "The question word stays where the answer goes — 他是谁？, not 谁是他？. English moves it to the front; Chinese does not."
   },
+  "g009": {
+    "trap": "A mixed group is 他们, and 她们 is only for women. 您 is polite and singular — 您们 is unusual, so say 你们 or 大家 for a group. And 它 is for things: using 它 about a person insults them."
+  },
+  "g010": {
+    "trap": "这儿 and 那儿 already mean \"here\" and \"there\", so no measure word goes after them: 这儿, not 这个儿. 这些 and 那些 are \"these\" and \"those\" and still need a noun: 这些人."
+  },
   "g011": {
     "trap": "两 comes before a measure word — 两个人, 两点 — while the counting sequence uses 二: 一、二、三. Two o'clock is 两点, never 二点."
   },
   "g012": {
     "trap": "Every counted noun takes a measure word, and it is the right one for that noun: 三本书, not 三个书."
+  },
+  "g013": {
+    "trap": "杯 is for a cup or glass of something. A bottle is 一瓶水 and a can is 一听. Adding 子 makes it the object 杯子, so say 一杯茶, never 一杯子茶."
   },
   "g014": {
     "trap": "岁 counts age only — 我二十岁. Dates use 年, 月 and 日 in writing or 号 in speech: 2026年12月4日."
@@ -50,6 +59,9 @@
   "g020": {
     "trap": "Past events and possession take 没(有) — 我昨天没去, 我没有钱. 不 is for states, habits and the future."
   },
+  "g021": {
+    "trap": "在 before a verb means \"in the middle of\" it, so it cannot attach to a state: 我在知道 is wrong. For where you live or stand, 在 follows the verb: 我住在北京."
+  },
   "g022": {
     "trap": "和 means \"together with\" while 对 means \"toward\". 我对他很好 is \"I am good to him\", which is not the same claim as doing things together."
   },
@@ -65,8 +77,53 @@
   "g026": {
     "trap": "One final particle per sentence. 吗 already asks the question, so 谁去吗？ is wrong — either 谁去？ or 他去吗？"
   },
+  "g027": {
+    "trap": "喂 is for the phone and is said on its own. Face to face, say 你好 — 喂 to someone standing in front of you sounds as if you are answering a call instead of greeting them."
+  },
+  "g028": {
+    "trap": "和 joins two words of the same kind. A noun and a verb cannot share it: 我喜欢茶和看书 is wrong, so repeat the verb (我喜欢喝茶，也喜欢看书) or use 也."
+  },
+  "g029": {
+    "trap": "The modifier comes before what it describes: 中国茶, not 茶中国. When the modifier is longer than a word or two, keep 的: 很好喝的茶, not 很好喝茶."
+  },
+  "g030": {
+    "trap": "Some verbs already contain their object — 睡觉, 见面, 帮忙 — so they take no second one: 我跟他见面 or 见了他一面, never 见面他. The same verbs split around 了: 睡了两个小时觉."
+  },
+  "g031": {
+    "trap": "A subject-predicate phrase used to describe something needs 的: 他写的书, not 他写书. Without it the two halves stay separate statements instead of one noun."
+  },
+  "g032": {
+    "trap": "A number-measure phrase can be the whole answer, with no noun after it: 我要两个. But 两 is used before the measure word, so 两个人, and a bare number without its measure word is not a noun."
+  },
+  "g033": {
+    "trap": "A preposition cannot be left hanging at the end the way English leaves it: 我跟谁去, not 我跟去谁. The noun it introduces stays right after it, before the verb."
+  },
+  "g034": {
+    "trap": "上, 下 and 里 come after the noun, and the position word comes before them: 桌子上边. 上桌子 puts 上 in the verb position and changes the meaning to \"get up on the table\"."
+  },
+  "g035": {
+    "trap": "Chinese leaves out a subject that is obvious, so 下雨了 needs no \"it\" — 它下雨了 is wrong. Adding a pronoun to fill the English gap is the commonest beginner sentence."
+  },
+  "g036": {
+    "trap": "Age, price, date and weekday are stated as the predicate itself, with no 是: 我二十岁, 今天星期一, 三块钱. 是 turns it into an equation you did not mean."
+  },
+  "g037": {
+    "trap": "A verb is a complete predicate — 我吃饭 — but an adjective is not. 我忙 needs 很 or a comparison to stand: 我很忙. A bare adjective predicate sounds unfinished."
+  },
+  "g038": {
+    "trap": "The object follows the verb directly, with no preposition inserted as English does: 我等你, not 我等你 for. If the object is the topic, move it to the front and leave a comma: 这本书，我看过."
+  },
+  "g039": {
+    "trap": "Several modifiers keep a fixed order — possession, then demonstrative, then description: 我的这本新书. Putting the description first (新我的书) is the mistake, and 的 stays with the possessor."
+  },
+  "g040": {
+    "trap": "Time words and adverbs go before the verb, never after it: 我明天去, not 我去明天. When both a time and a place appear, the time comes first: 我明天在学校见他."
+  },
   "g041": {
     "trap": "次 counts how many occurrences; 遍 counts doing something through from start to finish. 这本书我看了两遍 means you read every page twice."
+  },
+  "g042": {
+    "trap": "The pattern is subject, verb, object, and 是 is only the verb when the sentence says what something is. 我吃饭 has no 是, and 我是吃饭 would read as \"I am eat\", which is not a sentence."
   },
   "g043": {
     "trap": "No 是 before a plain adjective: 我很忙, not 我是很忙. Adding 是 turns it into an emphatic correction."
@@ -74,8 +131,17 @@
   "g044": {
     "trap": "Dates, weekdays, ages and prices take no 是: 今天星期一, 我二十岁, 三块钱."
   },
+  "g045": {
+    "trap": "Greetings and requests are complete without a subject: 谢谢, 请进, 下雨了. Putting 我 in front turns a greeting into a report about yourself, which is why 我谢谢 sounds like an announcement."
+  },
+  "g046": {
+    "trap": "A statement takes no 吗 — adding one turns it into a question, so 我很好 is a statement and 我很好吗 is not. And a written statement ends with the full-width 。, not a Latin full stop after hanzi."
+  },
   "g047": {
     "trap": "吗 makes a yes-no question only. A sentence that already contains 谁, 什么 or 哪 does not take 吗."
+  },
+  "g048": {
+    "trap": "The question word stays exactly where the answer would be: 你叫什么名字？ It takes no 吗, and 什么 comes before the noun it asks about: 什么书, not 书什么."
   },
   "g049": {
     "trap": "The negative half follows the verb: 你去不去？ For 有 it is 有没有, never 有不有."
@@ -95,6 +161,9 @@
   "g054": {
     "trap": "Use 是 to name what is at a place (前面是银行) and 有 to say something is there (桌子上有一本书). 有 with a named place sounds like saying one exists."
   },
+  "g055": {
+    "trap": "有 with a place introduces something new, so the thing usually carries a number or measure: 桌子上有一本书. A bare 桌子上有书 sounds like a general claim about books on tables."
+  },
   "g056": {
     "trap": "The purpose comes second, with no 为了: 我去商店买东西."
   },
@@ -103,6 +172,12 @@
   },
   "g058": {
     "trap": "The person comes first and the thing second: 我给他一本书, not 我给一本书他."
+  },
+  "g059": {
+    "trap": "Two clauses can simply sit side by side with a comma: 下雨了，我们不去. Do not put 和 between them, and do not repeat the subject in the second clause when it is the same person."
+  },
+  "g060": {
+    "trap": "也 covers what follows it, so its position changes the meaning: 我也想去 is \"I want to go too\". It also needs something to echo — a sentence cannot open with 也, and 我去也 is never right."
   },
   "g061": {
     "explanation": "还 adds a second fact (\"also, in addition\") and in a negative or continuing sentence means \"still\": 我还有问题 \"I have another question\", 他还没来 \"he still has not come\".",
@@ -113,6 +188,15 @@
   },
   "g063": {
     "trap": "Sentence-final 了 means \"now it is different\" — 下雨了 is \"it is raining now\". It is not a past-tense marker on its own."
+  },
+  "g064": {
+    "trap": "在 before the verb marks right now, so it clashes with a habit: 我每天在看书 is wrong — say 我每天看书. Keep 在 for the moment you are actually describing."
+  },
+  "g065": {
+    "trap": "正在 … 呢 is the emphatic pair, and the 呢 is not making a question — it softens the statement. Adding 吗 on top of 呢 is the usual doubling mistake: 我在看书呢，别说话."
+  },
+  "g066": {
+    "trap": "呢 asks \"and what about…?\" and follows a noun on its own: 我呢？ It is not the yes-no particle — that is 吗 — and 我在看书呢 marks an action in progress rather than asking anything."
   },
   "g067": {
     "trap": "块 is what people say and 元 is what a price tag says. 两块五 is two yuan fifty, not two hundred and five."
@@ -125,5 +209,239 @@
   },
   "g070": {
     "trap": "Two o'clock is 两点, not 二点. 半 means half past, so 两点半 is 2:30."
+  },
+  "g071": {
+    "trap": "上面 and 里面 are whole words; 面 alone is a face or a bowl of noodles, never \"up\". So the location word follows the noun and keeps its second character: 在桌子上面, not 在桌面."
+  },
+  "g072": {
+    "trap": "左 and 右 take 边 or 面 when they name a place — 在左边 — but stay bare on a body part: 左手, 右手. And 左右 after a number means \"about\": 二十个左右."
+  },
+  "g073": {
+    "trap": "Reduplication already means \"for a bit\", so it cannot carry 正在 or 很. 看看 and 看一看 are the two shapes; 看了看看 is not one of them, though 看了看 is."
+  },
+  "g074": {
+    "trap": "可能 means \"maybe\", not \"is able to\". For ability use 会 or 能: 他会游泳. 他可能游泳 means he might swim, which is a guess about the future rather than a skill."
+  },
+  "g075": {
+    "trap": "帮忙 and 游泳 split when something gets in: 帮他的忙, 游了半个小时的泳. Never 帮忙他, and a duration goes inside rather than after the whole word."
+  },
+  "g076": {
+    "trap": "为什么 asks the reason and the answer opens with 因为. It is already a question, so it takes no 吗, and 为什么 sits before the verb: 你为什么不来？"
+  },
+  "g077": {
+    "trap": "自己 reflects the subject back onto itself, so 我自己去 means I go alone. It cannot stand as a subject with nothing to point back at — 自己来了 leaves the listener asking who."
+  },
+  "g078": {
+    "trap": "这么 and 那么 before an adjective mean \"so\": 这么贵 is \"so expensive\", not \"this expensive thing\". And 每 needs a measure word: 每本书, though 每天 is fixed."
+  },
+  "g079": {
+    "trap": "A doubled adjective already means \"very\", so 很 does not go with it: 高高兴兴, not 很高高兴兴. Before a noun it keeps 的: 干干净净的房间."
+  },
+  "g080": {
+    "trap": "Chinese groups numbers in 万, so 三十万 is three hundred thousand — not three million. Build the 万 block first, and reach for 亿 only at a hundred million."
+  },
+  "g081": {
+    "trap": "位 is polite for a person, 名 is for lists and forms, 条 is for long things: 一条河, 一条裤子. 一间房子 is one room, and 个 works for all of them but sounds careless."
+  },
+  "g082": {
+    "trap": "一包糖 is a bag of sweets, but 一包子 is one steamed bun — the 子 changes the word, not the amount. The measure word stays bare: 一包烟."
+  },
+  "g083": {
+    "trap": "次 counts occurrences and follows the verb: 我去过两次. For a rate the period comes first: 一个星期两次 — saying 两次一个星期 puts the count where the period belongs."
+  },
+  "g084": {
+    "trap": "最 already means \"the most\", so 很 does not go in front: 最好, not 很最好. In an exclamation 多 comes before the adjective and 啊 closes it: 多好啊."
+  },
+  "g085": {
+    "trap": "一起 goes before the verb — 我们一起去 — and needs at least two people. Paired with 一个人 it contradicts itself, so say 我一个人去."
+  },
+  "g086": {
+    "trap": "快 and 快要 both need 了 at the end to mean \"about to\": 快下雨了. Without it 快 is only \"fast\", and 快下雨 sounds like an order to hurry the rain."
+  },
+  "g087": {
+    "trap": "经常 and 常常 mean \"often\" and sit before the verb; 常 alone is mostly for set phrases like 常来. None of them means \"always\" — that is 总是."
+  },
+  "g088": {
+    "trap": "别 is a command about now, never about the past: for what already happened use 没 — 他没走. And 别 takes the verb directly, with no 是 between them."
+  },
+  "g089": {
+    "trap": "再 looks forward to a repeat or a later step, 又 looks back at one that happened: 明天再去, but 他又迟到了. In a sequence 再 comes first and 就 marks the second step: 我吃了饭就去."
+  },
+  "g090": {
+    "trap": "都 covers the subject and sits before the verb: 我们都去过. 就 also means \"only\", so 我就有一个 reads as \"I have only one\" rather than \"then I have one\"."
+  },
+  "g091": {
+    "trap": "从 marks a starting point and usually pairs with 到: 从九点到五点. It is not the word for distance — 我家离学校很近, never 我家从学校很近."
+  },
+  "g092": {
+    "trap": "往 comes before the direction word, and the verb follows: 往前走, 往左拐. It cannot follow the verb — 走往 is not a word; that job belongs to 走向."
+  },
+  "g093": {
+    "trap": "从 marks where a movement starts or passes, 往 marks where it heads: 从这儿往北走. Swapping them gives a sentence with a destination and no path."
+  },
+  "g094": {
+    "trap": "给 introduces the person who benefits and sits before the verb: 我给妈妈打电话. After the verb it also works (我打电话给妈妈), but 我给打电话妈妈 does not."
+  },
+  "g095": {
+    "trap": "A 比 sentence takes no 很 or 非常: 他比我高, never 他比我很高. The amount of difference goes after the adjective — 一点儿 — and 比 stands between the two things."
+  },
+  "g096": {
+    "trap": "跟 means \"with\" and needs the other person right after it: 我跟朋友去. With 一样 it becomes a comparison — 我跟他一样高 — and without it there is no comparison at all."
+  },
+  "g097": {
+    "trap": "因为 can introduce a noun (因为天气) or a clause (因为下雨), but the result has to arrive in the same sentence: 因为下雨，我们不去. It cannot open a sentence and stop there."
+  },
+  "g098": {
+    "trap": "As \"and\", 跟 joins nouns only: 我跟他是朋友. Two clauses cannot share it — 我去了跟他也去了 is wrong — so use 也 or a comma instead."
+  },
+  "g099": {
+    "trap": "虽然 takes 但是 or 可是 in the second half, and 因为 takes 所以. In speech 那 opens a conclusion — 那我就走了 — and is not the 哪 that asks \"where\"."
+  },
+  "g100": {
+    "trap": "得 follows the verb, 地 follows the description: 他跑得快, 他慢慢地跑. Writing 的 in either place is the slip a Chinese reader notices first."
+  },
+  "g101": {
+    "trap": "过 is experience up to now, so its negative is 没: 我没去过日本. 了 is one finished occasion — 我去年去了日本 — and the two never swap places."
+  },
+  "g102": {
+    "trap": "着 holds a state open: 门开着 is the door standing open. It does not take 了 (门开着了 is wrong), and a state verb usually carries no object before it."
+  },
+  "g103": {
+    "trap": "One final particle per sentence, not two: 他来吗吧 is not a sentence. 吧 turns a statement into a guess or a suggestion (你是老师吧), while 吗 asks a real question."
+  },
+  "g104": {
+    "trap": "The complement stays with the verb, so the object follows it: 我吃完饭了, not 我吃饭完了. With 得 the pattern describes how: 我吃得很快."
+  },
+  "g105": {
+    "trap": "A modifier plus 的 can stand in for the noun: 我的比你的大. It only works when the listener already knows what is being compared — 我要的 on its own leaves them waiting."
+  },
+  "g106": {
+    "trap": "Two verb phrases follow one subject with nothing between them: 我坐车去学校, 他笑着说. Do not join them with 和, and keep the order of what happens first."
+  },
+  "g107": {
+    "trap": "In 我请他吃饭 the person is both the object of 请 and the doer of 吃饭. Do not give the second verb its own subject: 我请他我去吃饭 is not a sentence."
+  },
+  "g108": {
+    "trap": "A noun phrase can be a subject or an object, but only names a category as a predicate: 他是老师. 他老师 on its own sounds like an item on a list, not a sentence."
+  },
+  "g109": {
+    "trap": "A verb phrase is its own predicate — 我学习中文 needs no 是. To use an action as the subject, comment on it instead: 学习中文不容易."
+  },
+  "g110": {
+    "trap": "An adjective phrase keeps 的 before a noun (很忙的人) and needs 很 to stand as a predicate. Adding 是 in front (我是很忙) turns a description into a correction."
+  },
+  "g111": {
+    "trap": "什么的 closes a list and means \"and so on\": 苹果、香蕉什么的. Do not put 和 in front of it, and it never opens a sentence — it needs something to follow."
+  },
+  "g112": {
+    "trap": "还是 does two jobs: in a question it means \"or\" (你喝茶还是咖啡？), and in a suggestion it means \"better to\" (还是你去吧). Both replace 吗 rather than adding to it."
+  },
+  "g113": {
+    "trap": "要, 快要 and 就要 all take 了 at the end. But 快要 refuses a fixed time in front — 三点就要下雨了 is right, 三点快要下雨了 is not."
+  },
+  "g114": {
+    "trap": "都…了 means \"already, by now\": 都十二点了. It is not the 都 of \"all\" — with a time or a number it marks how far things have got, and it needs 了 to close."
+  },
+  "g115": {
+    "trap": "The thing acted on often comes first with no 被 at all: 饭做好了, 书我看完了. 被 is for when something went wrong, so 饭被做好了 sounds as if the meal was a misfortune."
+  },
+  "g116": {
+    "trap": "A noun phrase can describe a feature directly: 她黄头发, 他中等个子. No 是 here — 她是黄头发 turns a description into a claim about identity."
+  },
+  "g117": {
+    "trap": "A clause used to describe a noun keeps 的: 我买的书, 他昨天写的信. Without it the two halves stay separate statements, and the time word stays inside the clause."
+  },
+  "g118": {
+    "trap": "The result comes straight after the verb, and 了 follows both: 我吃完了, 我听懂了. The negative goes before the verb — 我没听懂 — never before the complement."
+  },
+  "g119": {
+    "trap": "来 moves toward the speaker, 去 away from them: 他来了, 他去了. With a place the order is verb, place, then 来 or 去: 他回北京去了."
+  },
+  "g120": {
+    "trap": "The place sits between the verb and the direction word: 他走进教室, 我跑下楼. Separating the verb from its own complement — 他进教室走 — breaks the phrase apart."
+  },
+  "g121": {
+    "trap": "With a compound complement the object goes inside it: 他拿出一本书来. And 起来 usually means \"start to\" rather than \"stand up\": 他哭起来了."
+  },
+  "g122": {
+    "trap": "The complement after 得 says how, and its negative 不 goes inside the complement: 他跑得不快. Not 没 — 他没跑得快 is wrong — and the object comes first: 他中文说得很好."
+  },
+  "g123": {
+    "trap": "A duration follows the verb: 我睡了八个小时. With an object either repeat the verb (我学中文学了三年) or move the object in front, but never 我学三年中文了."
+  },
+  "g124": {
+    "trap": "The small amount goes after the adjective: 快一点儿, 好一些. Putting it first — 一点儿快 — moves it into the adverb slot and changes what is being described."
+  },
+  "g125": {
+    "trap": "The topic comes first and the comment is a whole clause: 我身体很好, 他中文说得好. Do not add 是, and keep the smaller subject right after the topic."
+  },
+  "g126": {
+    "trap": "A choice question uses 还是: 你喝茶还是咖啡？ A statement uses 或者: 茶或者咖啡都行. Swapping them turns a question into a statement, or the reverse."
+  },
+  "g127": {
+    "trap": "别 makes a negative command and takes the verb directly: 别着急. The fixed phrase 别忘了 does not make it past — 别 is always about now or next."
+  },
+  "g128": {
+    "trap": "是…的 highlights how, when or where something happened: 我是坐火车来的. It is about something already done, not the future, and in speech 是 often drops while 的 stays."
+  },
+  "g129": {
+    "trap": "有 before a number means \"reaches\": 他有一米八, 这条河有五百米宽. This is not possession, so do not translate it as \"has\" and do not add 是."
+  },
+  "g130": {
+    "trap": "The place comes first and the verb carries 着: 墙上挂着一张画. That describes what you see now; with 了 it reports that someone hung it."
+  },
+  "g131": {
+    "trap": "比 stands between the two things and the adjective closes the sentence: 他比我高. The order cannot flip, and 不比 is not \"not as\" — it only says \"not more than\"."
+  },
+  "g132": {
+    "trap": "The difference goes after the adjective: 他比我高三厘米, 我比他大两岁. Putting the number first — 他比我三厘米高 — uses the slot a modifier would need."
+  },
+  "g133": {
+    "trap": "有 here means \"as … as\": 他有我这么高. The negative is 没有 — 我没有他那么高 — not 不比, which only denies being taller."
+  },
+  "g134": {
+    "trap": "The comparison can sit in two places: 他比我跑得快 or 他跑得比我快. What cannot happen is 他比我跑快 — 得 is what carries the judgement."
+  },
+  "g135": {
+    "trap": "是 goes immediately before the fact being stressed, and 的 closes the sentence: 我是昨天坐火车来的 stresses the day. Moving 是 moves the emphasis with it."
+  },
+  "g136": {
+    "trap": "请 is polite, 叫 is plain, and 让 also means \"allow\": 妈妈不让我去. All three take a person and then a verb, with no 是 and no second subject."
+  },
+  "g137": {
+    "trap": "With 给 the receiver comes first and the thing second: 我寄给他一封信. The reverse also works (我寄一封信给他), but 给 must follow a verb that means giving."
+  },
+  "g138": {
+    "trap": "In a statement 还是 still offers a choice: 我们还是坐地铁吧. Without a question mark it is a decision — 或者 would make it a plain either/or instead."
+  },
+  "g139": {
+    "trap": "虽然 pairs with 但是 or 可是, never with 所以: 虽然下雨，但是我们还是去了. Either half can be left out, but the pair cannot be mismatched."
+  },
+  "g140": {
+    "trap": "因为 pairs with 所以, and either half can be dropped in speech. Do not reverse them into 所以…因为, and never pair 因为 with 但是."
+  },
+  "g141": {
+    "trap": "一…就… means \"as soon as\": 我一到家就给你打电话. The first clause takes no 了, and 就 marks the second action rather than the first."
+  },
+  "g142": {
+    "trap": "State 着 holds a position: 他站着, 她坐着. These are not actions in progress, so 正在 is redundant with them — 他站着 already says he is standing."
+  },
+  "g143": {
+    "trap": "Action 着 runs alongside another verb: 他笑着说, 外面下着雨. It is not 在 — 在 marks the main action, while 着 describes the manner or the background."
+  },
+  "g144": {
+    "trap": "过 marks experience and 次 counts it: 我去过两次北京. With 过 there is no 了 on the verb; a specific past time needs 了 instead — 我去年去了北京."
+  },
+  "g145": {
+    "trap": "A number plus a measure word can name a position: 三楼, 二号. It is still a count without context, so 我住三个 is not a sentence about a flat."
+  },
+  "g146": {
+    "trap": "几 means \"a few\" and also asks \"how many\": 你有几个孩子？ It needs a measure word, and on its own it stays under ten — for bigger guesses use 十几 or 几十."
+  },
+  "g147": {
+    "trap": "多 between the number and the measure word means \"-odd\": 十多个人 is more than ten people. Put it after the measure word and it counts in a different direction."
+  },
+  "g148": {
+    "trap": "After the measure word, 多 means a bit more: 一个多月 is over a month, 三斤多 is over three jin. The two positions are not interchangeable — 十多个人 counts people."
   }
 }

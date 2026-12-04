@@ -47,6 +47,7 @@ export default async function GrammarPage({
   const start = (page - 1) * PAGE_SIZE;
   const visible = points.slice(start, start + PAGE_SIZE);
   const categories = Array.from(new Set(points.map((point) => point.categoryEnglish)));
+  const traps = points.filter((point) => point.trap).length;
 
   return (
     <div className={`min-h-surface bg-background text-foreground ${displaySerif.variable}`}>
@@ -89,6 +90,7 @@ export default async function GrammarPage({
         <p className="mt-4 text-sm text-muted-foreground">
           {numberFormat.format(points.length)} points in {BAND_LABELS[band]} ·{" "}
           {categories.length} {categories.length === 1 ? "category" : "categories"}
+          {traps > 0 ? ` · ${numberFormat.format(traps)} name the usual mistake` : null}
         </p>
 
         {visible.length === 0 ? (
@@ -112,8 +114,15 @@ export default async function GrammarPage({
                         <span className="text-sm text-muted-foreground">{point.titleEnglish}</span>
                       ) : null}
                     </div>
-                    <span className="rounded-full border border-border px-2 py-0.5 text-xs text-muted-foreground">
-                      {point.categoryEnglish}
+                    <span className="flex items-center gap-2">
+                      {point.trap ? (
+                        <span className="rounded-full border border-warning/40 bg-warning/5 px-2 py-0.5 text-xs text-foreground/80">
+                          Usual mistake
+                        </span>
+                      ) : null}
+                      <span className="rounded-full border border-border px-2 py-0.5 text-xs text-muted-foreground">
+                        {point.categoryEnglish}
+                      </span>
                     </span>
                   </div>
                   {point.pattern ? (

@@ -108,12 +108,20 @@ describe("authored grammar notes", () => {
   });
 
   it("keeps band 1 covered, and never gives ground", () => {
-    // Measured when the notes landed: 42 of 70 band-1 points. Raise, never lower.
+    // Band 1 was finished point by point: every one of its 70 points now carries
+    // a trap, because the first band is where a habit is formed wrong once and
+    // carried for years. Raise, never lower.
     const withTrap = (band: number) =>
       entries.filter(([id, note]) => note.trap && getGrammar(id)?.band === band).length;
     assert.ok(
-      withTrap(1) >= 42,
-      `band 1 has traps on ${withTrap(1)} points, was 42; adding a note raises this floor`,
+      withTrap(1) >= 70,
+      `band 1 has traps on ${withTrap(1)} points, was 70; adding a note raises this floor`,
+    );
+    // Band 2 followed in full once its grammar started being drilled: 78 points,
+    // every one of them a mistake a learner at this level actually makes.
+    assert.ok(
+      withTrap(2) >= 78,
+      `band 2 has traps on ${withTrap(2)} points, was 78; adding a note raises this floor`,
     );
   });
 
