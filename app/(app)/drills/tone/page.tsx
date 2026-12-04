@@ -201,7 +201,9 @@ export default async function ToneDrillPage({
         </p>
         <p className="mt-1 text-xs text-muted-foreground">
           {recordedPrompts > 0
-            ? `${recordedPrompts} of ${trials.length} prompts in this set are studio recordings in six voices; the rest use your system's Mandarin voice. Only syllables whose four tones were all recorded can be played from a clip.`
+            ? `${recordedPrompts} of ${trials.length} prompts in this set are studio recordings in six voices${
+                recordedPrompts < trials.length ? "; the rest use your system's Mandarin voice" : ""
+              }.`
             : "None of the prompts in this set have a studio recording, so they use your system's Mandarin voice, and the drill says so if you have none installed."}
         </p>
 

@@ -93,6 +93,58 @@ describe("talkerForTrial", () => {
     manifest.talkers = {};
     assert.equal(talkerForTrial(manifest, 0), null);
   });
+
+  it("skips a voice whose clip fell back to a bare character", () => {
+    // A flat contour teaches the wrong tone, so the rotation moves on rather
+    // than play the clip.
+    const flagged = syllable("ma", [
+      [1, "妈", "mā"],
+      [2, "麻", "má"],
+      [3, "马", "mǎ"],
+      [4, "骂", "mà"],
+    ]);
+    flagged.words[1].audio.t1 = { file: "/x.mp3", bytes: 1, fallback: true };
+    assert.equal(talkerForTrial(manifestOf([flagged]), 0, flagged, 2), "t2");
+  });
+
+  it("declines entirely when every voice fell back for that tone", () => {
+    const flagged = syllable("ma", [
+      [1, "妈", "mā"],
+      [2, "麻", "má"],
+      [3, "马", "mǎ"],
+      [4, "骂", "mà"],
+    ]);
+    flagged.words[1].audio.t1 = { file: "/x.mp3", bytes: 1, fallback: true };
+    flagged.words[1].audio.t2 = { file: "/y.mp3", bytes: 1, fallback: true };
+    assert.equal(talkerForTrial(manifestOf([flagged]), 0, flagged, 2), null);
+  });
+});
+
+describe("indexRecordedSyllables", () => {
+  it("includes two- and three-tone bundles for the pair drill", () => {
+    // The pair drill compares two tones, so a missing third costs it nothing.
+    const twoTone = syllable("ma", [
+      [1, "妈", "mā"],
+      [2, "麻", "má"],
+    ]);
+    const manifest = manifestOf([MA]);
+    manifest.partial = [twoTone];
+    const index = indexRecordedSyllables(manifest);
+    assert.equal(index.size, 1);
+    // The complete bundle wins, because it offers more options for the sound.
+    assert.equal(index.get("ma")!.words.length, 4);
+  });
+
+  it("uses a partial bundle when that is all there is", () => {
+    const twoTone = syllable("ma", [
+      [1, "妈", "mā"],
+      [2, "麻", "má"],
+    ]);
+    const manifest = manifestOf([]);
+    manifest.partial = [twoTone];
+    const index = indexRecordedSyllables(manifest);
+    assert.equal(index.get("ma")!.words.length, 2);
+  });
 });
 
 describe("rebuildTrialFromRecording", () => {
@@ -184,7 +236,31 @@ describe("rebuildTrialFromRecording", () => {
     const index = indexRecordedSyllables(manifestOf([holed]));
     const trial = trialWith(item("麻", "má", 2), [item("麻", "má", 2), item("马", "mǎ", 3)]);
     const result = rebuildTrialFromRecording(trial, index, manifestOf([holed]), 0);
-    assert.equal(result.recorded, null, "a missing clip is missing, not a system voice");
+    // It moves to the voice that has the clip rather than synthesising or
+    // playing a hole.
+    assert.equal(result.recorded?.talker, "t2");
+  });
+
+  it("uses a two-tone bundle, offering both tones", () => {
+    const twoTone = syllable("ma", [
+      [1, "妈", "mā"],
+      [2, "麻", "má"],
+    ]);
+    const manifest = manifestOf([]);
+    manifest.partial = [twoTone];
+    const index = indexRecordedSyllables(manifest);
+    const trial = trialWith(item("麻", "má", 2), [
+      item("妈", "mā", 1),
+      item("麻", "má", 2),
+      item("马", "mǎ", 3),
+      item("骂", "mà", 4),
+    ]);
+    const result = rebuildTrialFromRecording(trial, index, manifest, 0);
+    assert.equal(result.recorded !== null, true);
+    // Only the recorded tones appear, so nothing on screen goes unvoiced.
+    assert.equal(result.options.length, 2);
+    assert.deepEqual(result.options.map((o) => o.tones[0]).sort(), [1, 2]);
+    assert.equal(result.options[result.correctIndex].hanzi, "麻");
   });
 });
 

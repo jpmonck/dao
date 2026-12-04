@@ -52,6 +52,12 @@ export interface ToneVoiceClip {
   /** Same-origin public path, e.g. `/audio/tone-voices/<sha1>.mp3`. */
   file: string;
   bytes: number;
+  /**
+   * True when the list would not cut and the clip is the bare character, whose
+   * contour "may be flat". The tone drills avoid these: a clip that does not
+   * demonstrate the tone teaches the wrong thing, and declining it is honest.
+   */
+  fallback?: boolean;
 }
 
 export interface ToneVoiceWord {
@@ -75,7 +81,21 @@ export interface ToneVoiceManifest {
   generatedAt: string;
   provider: string;
   talkers: Record<string, { gender: string; label: string }>;
+  /**
+   * Syllables recorded in all four tones. The four-option drill requires these
+   * and only these, because a missing tone would make that option a free
+   * elimination and break the uniform prior.
+   */
   syllables: ToneVoiceSyllable[];
+  /**
+   * Syllables recorded in two or three tones.
+   *
+   * The minimal-pair drill only ever compares two tones, so it does not need
+   * all four — and around two thirds of the corpus's syllables are missing one.
+   * They are kept separate rather than merged so `syllables` keeps meaning
+   * exactly what the four-option drill assumes. Never used by that drill.
+   */
+  partial?: ToneVoiceSyllable[];
 }
 
 const MANIFEST_RELATIVE = ["content", "generated", "tone-voices.json"] as const;
@@ -114,44 +134,24 @@ export function parseToneVoiceManifest(text: string | null): ToneVoiceManifest {
   const syllables: ToneVoiceSyllable[] = [];
   const syllablesRaw = Array.isArray(record.syllables) ? record.syllables : [];
   for (const value of syllablesRaw) {
-    if (typeof value !== "object" || value === null) continue;
-    const entry = value as Record<string, unknown>;
-    if (typeof entry.plain !== "string") continue;
-    const band = typeof entry.band === "number" ? Math.floor(entry.band) : 1;
-    const wordsRaw = Array.isArray(entry.words) ? entry.words : [];
-    const words: ToneVoiceWord[] = [];
-    for (const word of wordsRaw) {
-      if (typeof word !== "object" || word === null) continue;
-      const item = word as Record<string, unknown>;
-      const tone = item.tone;
-      if (tone !== 1 && tone !== 2 && tone !== 3 && tone !== 4) continue;
-      if (typeof item.hanzi !== "string" || typeof item.pinyin !== "string") continue;
-      const audio: Record<string, ToneVoiceClip> = {};
-      if (typeof item.audio === "object" && item.audio !== null) {
-        for (const [talker, clip] of Object.entries(
-          item.audio as Record<string, unknown>,
-        )) {
-          if (typeof clip !== "object" || clip === null) continue;
-          const file = (clip as Record<string, unknown>).file;
-          const bytes = (clip as Record<string, unknown>).bytes;
-          if (typeof file !== "string") continue;
-          audio[talker] = { file, bytes: typeof bytes === "number" ? bytes : 0 };
-        }
-      }
-      if (Object.keys(audio).length === 0) continue;
-      words.push({
-        tone,
-        hanzi: item.hanzi,
-        pinyin: item.pinyin,
-        gloss: typeof item.gloss === "string" ? item.gloss : "",
-        audio,
-      });
-    }
+    const parsed = parseSyllable(value);
+    if (!parsed) continue;
     // A syllable is only usable if some talker covers all four tones; the drill
     // relies on that to keep the four options equally likely.
-    const usable = words.length === 4;
-    if (!usable) continue;
-    syllables.push({ plain: entry.plain, band, words });
+    if (parsed.words.length !== 4) continue;
+    syllables.push(parsed);
+  }
+
+  // Recorded in two or three tones. Only the minimal-pair drill reads these: it
+  // compares two tones, so a missing third costs it nothing, while it would
+  // cost the four-option drill its uniform prior.
+  const partial: ToneVoiceSyllable[] = [];
+  const partialRaw = Array.isArray(record.partial) ? record.partial : [];
+  for (const value of partialRaw) {
+    const parsed = parseSyllable(value);
+    if (!parsed) continue;
+    if (parsed.words.length < 2 || parsed.words.length >= 4) continue;
+    partial.push(parsed);
   }
 
   return {
@@ -159,7 +159,50 @@ export function parseToneVoiceManifest(text: string | null): ToneVoiceManifest {
     provider: typeof record.provider === "string" ? record.provider : "",
     talkers,
     syllables,
+    partial,
   };
+}
+
+/** One syllable entry, or null when its shape is unusable. Never throws. */
+function parseSyllable(value: unknown): ToneVoiceSyllable | null {
+  if (typeof value !== "object" || value === null) return null;
+  const entry = value as Record<string, unknown>;
+  if (typeof entry.plain !== "string" || entry.plain.length === 0) return null;
+  const band = typeof entry.band === "number" ? Math.floor(entry.band) : 1;
+  const wordsRaw = Array.isArray(entry.words) ? entry.words : [];
+  const words: ToneVoiceWord[] = [];
+  for (const word of wordsRaw) {
+    if (typeof word !== "object" || word === null) continue;
+    const item = word as Record<string, unknown>;
+    const tone = item.tone;
+    if (tone !== 1 && tone !== 2 && tone !== 3 && tone !== 4) continue;
+    if (typeof item.hanzi !== "string" || typeof item.pinyin !== "string") continue;
+    const audio: Record<string, ToneVoiceClip> = {};
+    if (typeof item.audio === "object" && item.audio !== null) {
+      for (const [talker, clip] of Object.entries(item.audio as Record<string, unknown>)) {
+        if (typeof clip !== "object" || clip === null) continue;
+        const file = (clip as Record<string, unknown>).file;
+        const bytes = (clip as Record<string, unknown>).bytes;
+        if (typeof file !== "string") continue;
+        const fallback = (clip as Record<string, unknown>).fallback === true;
+        audio[talker] = {
+          file,
+          bytes: typeof bytes === "number" ? bytes : 0,
+          ...(fallback ? { fallback: true } : {}),
+        };
+      }
+    }
+    if (Object.keys(audio).length === 0) continue;
+    words.push({
+      tone,
+      hanzi: item.hanzi,
+      pinyin: item.pinyin,
+      gloss: typeof item.gloss === "string" ? item.gloss : "",
+      audio,
+    });
+  }
+  if (words.length === 0) return null;
+  return { plain: entry.plain, band, words };
 }
 
 /** Parsed manifest, read at most once per process. Never throws. */

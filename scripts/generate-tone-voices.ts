@@ -60,6 +60,10 @@ import {
   pickProvider,
   type TtsProvider,
 } from "@/lib/audio/tts";
+import type {
+  ToneVoiceManifest as ToneVoiceManifestShared,
+  ToneVoiceWord,
+} from "@/lib/audio/tone-voices";
 import { DIALOGUE_TALKERS } from "@/lib/audio/dialogue-audio";
 import { cutQuartet, encodeWavPcm16 } from "@/lib/audio/quartet-cut";
 import { decodeWavToMonoFloat32 } from "@/lib/pronunciation/tone-scorer";
@@ -292,8 +296,11 @@ function withCurated(plans: SyllablePlan[]): SyllablePlan[] {
 /**
  * Pick syllables whose four tones are all taught, easiest band first.
  *
- * A syllable missing one tone is unusable: the drill offers all four options, so
- * a tone the corpus never speaks would be a free elimination.
+ * A syllable missing one tone is unusable for the *four-option* drill: it offers
+ * all four options, so a tone the corpus never speaks would be a free
+ * elimination. The minimal-pair drill has no such constraint — it compares two
+ * tones — so those syllables are collected separately by
+ * `selectPartialSyllables` and written to the manifest's `partial` array.
  */
 function selectSyllables(wanted: number): SyllablePlan[] {
   const index = buildMinimalPairIndex();
@@ -312,27 +319,58 @@ function selectSyllables(wanted: number): SyllablePlan[] {
       if (!held || (!held.gloss && item.gloss)) byTone.set(tone, item);
     }
     if (byTone.size !== 4) continue;
-    const flat = [...byTone.values()];
-    plans.push({
-      plain,
-      band: Math.min(...flat.map((item) => item.band)),
-      tones: [1, 2, 3, 4].map((tone) => {
-        const item = byTone.get(tone)!;
-        return {
-          tone: tone as 1 | 2 | 3 | 4,
-          hanzi: item.hanzi,
-          pinyin: item.pinyin,
-          gloss: item.gloss,
-        };
-      }),
-    });
+    plans.push(planFrom(plain, byTone));
   }
 
-  plans.sort((a, b) => {
-    if (a.band !== b.band) return a.band - b.band;
-    return a.plain.localeCompare(b.plain);
-  });
+  plans.sort(byBandThenSound);
   return plans.slice(0, wanted);
+}
+
+/** One plan for each of the tones a syllable actually has, two or three of them. */
+function selectPartialSyllables(complete: ReadonlySet<string>): SyllablePlan[] {
+  const index = buildMinimalPairIndex();
+  const plans: SyllablePlan[] = [];
+
+  for (const [plain, items] of index) {
+    if (complete.has(plain)) continue;
+    const one = items.filter((item) => item.tones.length === 1);
+    if (one.length === 0) continue;
+    const byTone = new Map<number, TonePairItem>();
+    for (const item of one) {
+      const tone = item.tones[0];
+      if (tone < 1 || tone > 4) continue;
+      const held = byTone.get(tone);
+      if (!held || (!held.gloss && item.gloss)) byTone.set(tone, item);
+    }
+    if (byTone.size < 2 || byTone.size >= 4) continue;
+    plans.push(planFrom(plain, byTone));
+  }
+
+  plans.sort(byBandThenSound);
+  return plans;
+}
+
+function planFrom(plain: string, byTone: Map<number, TonePairItem>): SyllablePlan {
+  const tones = [...byTone.keys()].sort((a, b) => a - b);
+  const flat = [...byTone.values()];
+  return {
+    plain,
+    band: Math.min(...flat.map((item) => item.band)),
+    tones: tones.map((tone) => {
+      const item = byTone.get(tone)!;
+      return {
+        tone: tone as 1 | 2 | 3 | 4,
+        hanzi: item.hanzi,
+        pinyin: item.pinyin,
+        gloss: item.gloss,
+      };
+    }),
+  };
+}
+
+function byBandThenSound(a: SyllablePlan, b: SyllablePlan): number {
+  if (a.band !== b.band) return a.band - b.band;
+  return a.plain.localeCompare(b.plain);
 }
 
 interface ClipPlan {
@@ -358,21 +396,12 @@ interface ToneVoiceClip {
   bytes: number;
 }
 
-interface ToneVoiceWord {
-  tone: 1 | 2 | 3 | 4;
-  hanzi: string;
-  pinyin: string;
-  gloss: string;
-  audio: Record<string, ToneVoiceClip>;
-}
-
-interface ToneVoiceManifest {
-  generatedAt: string;
-  provider: string;
-  seed: number;
-  syllables: Array<{ plain: string; band: number; words: ToneVoiceWord[] }>;
-  talkers: Record<string, { gender: string; label: string }>;
-}
+/**
+ * The manifest shape lives in `lib/audio/tone-voices.ts` and is imported rather
+ * than re-declared: a second copy here is how the writer and the reader drift,
+ * and the drift is invisible until a drill silently finds nothing.
+ */
+type ToneVoiceManifest = ToneVoiceManifestShared & { seed: number };
 
 function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -550,6 +579,7 @@ async function main(): Promise<void> {
     provider: "azure",
     seed: SEED,
     syllables: [],
+    partial: [],
     talkers: Object.fromEntries(
       TONE_TALKERS.map((talker) => [
         talker.id,
@@ -558,7 +588,14 @@ async function main(): Promise<void> {
     ),
   };
 
-  for (const plan of plans) {
+  /**
+   * Render one plan as a spoken list cut into per-tone clips.
+   *
+   * The list length is the plan's own tone count (four for a quartet, two or
+   * three for a partial), because the cut reads pauses between list items and
+   * a count it was not told about would split the wrong place.
+   */
+  const compile = (plan: SyllablePlan) => {
     const words: ToneVoiceWord[] = plan.tones.map((entry) => {
       const audio: Record<string, ToneVoiceClip> = {};
       for (const talker of TONE_TALKERS) {
@@ -587,7 +624,7 @@ async function main(): Promise<void> {
       quartets.push(quartet);
     }
 
-    manifest.syllables.push({
+    return {
       plain: plan.plain,
       band: plan.band,
       words: words.map((word) => {
@@ -600,8 +637,15 @@ async function main(): Promise<void> {
         }
         return { ...word, audio };
       }),
-    });
-  }
+    };
+  };
+
+  for (const plan of plans) manifest.syllables.push(compile(plan));
+
+  // Two- and three-tone syllables, for the minimal-pair drill only.
+  const complete = new Set(plans.map((plan) => plan.plain));
+  const partialPlans = selectPartialSyllables(complete);
+  for (const plan of partialPlans) manifest.partial!.push(compile(plan));
 
   const clipList = quartets.flatMap((quartet) => quartet.clips);
   const totalChars = quartets.reduce(
@@ -621,14 +665,18 @@ async function main(): Promise<void> {
     });
   });
 
+  const wordCount = (list: ReadonlyArray<{ words: unknown[] }>) =>
+    list.reduce((total, entry) => total + entry.words.length, 0);
+
   console.log("Tone voice pre-generation");
-  console.log(`  syllables:       ${plans.length} (all four tones each)`);
-  console.log(`  words:           ${plans.length * 4}`);
+  console.log(`  four-tone:       ${plans.length} syllables (usable by the 4-option drill)`);
+  console.log(`  two/three-tone:  ${partialPlans.length} syllables (pair drill only)`);
+  console.log(`  words:           ${wordCount(manifest.syllables) + wordCount(manifest.partial ?? [])}`);
   console.log(`  talkers:         ${TONE_TALKERS.length} (${TONE_TALKERS.map((t) => t.label).join(", ")})`);
-  console.log(`  quartets:        ${quartets.length} (one utterance each, cut into four)`);
+  console.log(`  utterances:      ${quartets.length} (a spoken list per talker, cut into one clip per tone)`);
   console.log(`  clips:           ${clipList.length}`);
-  console.log(`  quartets to render: ${needed.length}`);
-  console.log(`  characters:      ${totalChars} (unique quartet text)`);
+  console.log(`  utterances to render: ${needed.length}`);
+  console.log(`  characters:      ${totalChars} (unique utterance text)`);
   console.log(
     `  estimated cost:  $${estimatedCost.toFixed(4)} at $${COST_PER_MILLION_CHARS}/1M characters`,
   );
@@ -656,6 +704,8 @@ async function main(): Promise<void> {
   let written = 0;
   const failures: string[] = [];
   const fallbacks: string[] = [];
+  /** `talker|tone|text` for every clip that fell back to a bare character. */
+  const fallbackKeys = new Set<string>();
 
   await runPool(needed, options.concurrency, async (quartet) => {
     const rendered = await renderQuartet(provider, quartet);
@@ -663,6 +713,12 @@ async function main(): Promise<void> {
     failures.push(...rendered.failures);
     if (rendered.fallback.length > 0) {
       fallbacks.push(`${quartet.talker.id} ${quartet.text}`);
+      // Record which clips are bare-character fallbacks. Their contour was not
+      // separable inside the list, so the clip "may be flat" — a tone drill that
+      // teaches a flat contour is worse than one that declines the clip.
+      for (const tone of rendered.fallback) {
+        fallbackKeys.add(`${quartet.talker.id}|${tone}|${quartet.text}`);
+      }
       failures.push(...(await renderBare(provider, quartet)));
     }
     done += 1;
@@ -673,9 +729,16 @@ async function main(): Promise<void> {
 
   // Bytes for every clip now on disk, including ones kept from an earlier run.
   let totalBytes = 0;
-  for (const syllable of manifest.syllables) {
+  for (const syllable of [...manifest.syllables, ...(manifest.partial ?? [])]) {
     for (const word of syllable.words) {
-      for (const clip of Object.values(word.audio)) {
+      for (const [talker, clip] of Object.entries(word.audio)) {
+        // The flag lives on the utterance plan; copy it onto the manifest entry
+        // so the drill can avoid the clip without re-deriving anything.
+        const bare = [...fallbackKeys].some((key) => {
+          const [id, tone, text] = key.split("|");
+          return id === talker && Number(tone) === word.tone && text.includes(word.hanzi);
+        });
+        if (bare) clip.fallback = true;
         try {
           clip.bytes = fs.statSync(path.join(ROOT, "public", clip.file)).size;
           totalBytes += clip.bytes;

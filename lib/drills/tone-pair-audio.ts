@@ -41,11 +41,22 @@ export interface RecordedTrial extends TonePairTrial {
   recorded: RecordedPrompt | null;
 }
 
-/** Index of recorded syllables by tone-stripped pinyin. */
+/**
+ * Index of recorded syllables by tone-stripped pinyin.
+ *
+ * Includes the two- and three-tone bundles: the pair drill compares two tones,
+ * so a missing third costs it nothing. Complete four-tone bundles are inserted
+ * first and never overwritten, because they offer more options for the same
+ * sound and are the ones the four-option drill uses.
+ */
 export function indexRecordedSyllables(
   manifest: ToneVoiceManifest,
 ): Map<string, ToneVoiceSyllable> {
   const map = new Map<string, ToneVoiceSyllable>();
+  for (const syllable of manifest.partial ?? []) {
+    if (!syllable.plain) continue;
+    map.set(syllable.plain, syllable);
+  }
   for (const syllable of manifest.syllables) {
     if (!syllable.plain) continue;
     map.set(syllable.plain, syllable);
@@ -58,15 +69,33 @@ export function indexRecordedSyllables(
  *
  * Rotating by trial index rather than at random guarantees that a ten-trial set
  * spreads across voices instead of drawing one twice, which is the point of
- * high-variability training.
+ * high-variability training. When this syllable's clip for `tone` fell back to a
+ * bare character in that voice — contour not separable from the list, so
+ * possibly flat — the rotation moves on to the next talker rather than play a
+ * clip that may teach the wrong tone.
  */
 export function talkerForTrial(
   manifest: ToneVoiceManifest,
   index: number,
+  syllable?: ToneVoiceSyllable,
+  tone?: 1 | 2 | 3 | 4,
 ): string | null {
-  const ids = Object.keys(manifest.talkers);
+  const ids = Object.keys(manifest.talkers).sort();
   if (ids.length === 0) return null;
-  return ids[((index % ids.length) + ids.length) % ids.length] ?? null;
+  const start = ((index % ids.length) + ids.length) % ids.length;
+
+  if (!syllable || !tone) return ids[start] ?? null;
+  const word = syllable.words.find((entry) => entry.tone === tone);
+  if (!word) return ids[start] ?? null;
+
+  for (let step = 0; step < ids.length; step += 1) {
+    const id = ids[(start + step) % ids.length];
+    const clip = word.audio[id];
+    if (clip && !clip.fallback) return id;
+  }
+  // Every voice fell back for this tone: no clip is better than a flat one, so
+  // the caller keeps the synthesised path.
+  return null;
 }
 
 /**
@@ -124,10 +153,10 @@ export function rebuildTrialFromRecording(
   const promptWord = syllable.words.find((entry) => entry.tone === tone);
   if (!promptWord) return unchanged;
 
-  const talker = talkerForTrial(manifest, index);
+  const talker = talkerForTrial(manifest, index, syllable, tone);
   if (!talker) return unchanged;
   const clip = promptWord.audio[talker];
-  if (!clip) return unchanged;
+  if (!clip || clip.fallback) return unchanged;
 
   // Keep the option count the caller asked for, but take the options from the
   // quartet so the spoken character is on screen and is the correct answer.
