@@ -8,6 +8,11 @@ import {
   pickTrials,
   toneName,
 } from "@/lib/drills/minimal-pairs";
+import { loadToneVoiceManifest } from "@/lib/audio/tone-voices";
+import {
+  indexRecordedSyllables,
+  rebuildTrialFromRecording,
+} from "@/lib/drills/tone-pair-audio";
 import { displaySerif } from "@/lib/fonts/display";
 
 export const metadata: Metadata = {
@@ -62,7 +67,7 @@ export default async function ToneDrillPage({
 
   const index = buildMinimalPairIndex();
   const seed = band * 7919 + 1 + (syllables === 2 ? 104_729 : 0);
-  const trials = pickTrials({
+  const picked = pickTrials({
     index,
     count: TRIAL_COUNT,
     bands: [band],
@@ -70,6 +75,15 @@ export default async function ToneDrillPage({
     syllables,
     focus,
   });
+  // Prefer the recorded quartet where one exists for the syllable: the clip and
+  // the options are then built from the same authored set, so the character the
+  // learner hears is the character marked correct. Trials without a bundle keep
+  // the synthesised path and say so.
+  const manifest = loadToneVoiceManifest();
+  const recorded = indexRecordedSyllables(manifest);
+  const trials = picked.map((trial, position) =>
+    rebuildTrialFromRecording(trial, recorded, manifest, position),
+  );
   const stats = getMinimalPairStats(index);
   const bandStats = stats.byBand[String(band)];
   const sizeStats = stats.bySyllables[String(syllables)];

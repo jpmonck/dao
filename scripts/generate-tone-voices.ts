@@ -276,11 +276,17 @@ const CURATED_SYLLABLES: SyllablePlan[] = [
   },
 ];
 
-/** Curated syllables first, then the sorted selection, de-duplicated by sound. */
+/**
+ * Curated syllables first, and they win over a derived plan for the same sound.
+ *
+ * The earlier version kept the derived plan and dropped the curated one, which
+ * was invisible until the selection grew wide enough to include `ma`: the
+ * manifest then lost its authored glosses (`mother`, `hemp; numb`) and the
+ * first-tones lesson rendered four characters with one meaning missing.
+ */
 function withCurated(plans: SyllablePlan[]): SyllablePlan[] {
-  const seen = new Set(plans.map((plan) => plan.plain));
-  const curated = CURATED_SYLLABLES.filter((plan) => !seen.has(plan.plain));
-  return [...curated, ...plans];
+  const curated = new Set(CURATED_SYLLABLES.map((plan) => plan.plain));
+  return [...CURATED_SYLLABLES, ...plans.filter((plan) => !curated.has(plan.plain))];
 }
 
 /**

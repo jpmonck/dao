@@ -14,6 +14,7 @@ import {
   toneName,
   type TonePairTrial,
 } from "@/lib/drills/minimal-pairs";
+import type { RecordedPrompt } from "@/lib/drills/tone-pair-audio";
 import { cn } from "@/lib/utils";
 
 type VoiceState = "pending" | "ready" | "missing";
@@ -116,6 +117,15 @@ export function TonePairDrill({
   const voicesRef = useRef<SpeechSynthesisVoice[]>([]);
   const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
   const mountedRef = useRef(true);
+  /**
+   * One reusable element for recorded prompts.
+   *
+   * A recorded trial must never fall through to `speechSynthesis`: the point of
+   * the clip is that it is the same voice on every device. Reusing a single
+   * element also stops a fast "next trial" from leaving a previous clip playing
+   * underneath the new one.
+   */
+  const clipRef = useRef<HTMLAudioElement | null>(null);
 
   const current = currentTrials[trialIndex] ?? null;
   const total = currentTrials.length;
@@ -126,6 +136,11 @@ export function TonePairDrill({
   const chosenTones = score?.chosen?.tones ?? [];
   const correctCount = results.filter((result) => result.correct).length;
   const isSequence = (current?.prompt.tones.length ?? mode) > 1;
+  /** The clip for this trial, when the syllable was recorded. */
+  const recording =
+    (current as (TonePairTrial & { recorded?: RecordedPrompt | null }) | null)?.recorded ??
+    null;
+  const hasRecording = recording !== null;
 
   // A new server render (for example, a band link) replaces the set.
   useEffect(() => {
@@ -145,6 +160,8 @@ export function TonePairDrill({
     mountedRef.current = true;
     return () => {
       mountedRef.current = false;
+      // A clip left playing after navigation keeps talking over the next page.
+      clipRef.current?.pause();
     };
   }, []);
 
@@ -185,7 +202,28 @@ export function TonePairDrill({
   }, []);
 
   const speakPrompt = useCallback((trial: TonePairTrial, index: number) => {
-    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+    if (typeof window === "undefined") return;
+
+    // A recorded prompt is the whole point: play the clip and never substitute
+    // a system voice, which is a different talker on every machine.
+    const recorded = (trial as TonePairTrial & { recorded?: { audio: string } | null })
+      .recorded;
+    if (recorded) {
+      if (!clipRef.current) clipRef.current = new Audio();
+      const clip = clipRef.current;
+      if (clip.getAttribute("src") !== recorded.audio) {
+        clip.setAttribute("src", recorded.audio);
+        clip.load();
+      }
+      clip.currentTime = 0;
+      void clip.play().catch(() => {
+        // Autoplay policy can refuse the first play before any interaction.
+        // The learner has "Play prompt" and Space, so this is not an error.
+      });
+      return;
+    }
+
+    if (!("speechSynthesis" in window)) return;
     if (typeof SpeechSynthesisUtterance === "undefined") return;
     if (voiceStateRef.current === "missing") return;
 
@@ -583,10 +621,10 @@ export function TonePairDrill({
         {announcement}
       </div>
 
-      {voiceState === "missing" ? (
+      {voiceState === "missing" && !hasRecording ? (
         <p role="status" className="text-xs text-warning">
-          No Mandarin voice is installed. Install a Mandarin system voice to
-          hear the prompt; this drill cannot play audio until then.
+          No Mandarin voice is installed, and this prompt has no recording. Install a
+          Mandarin system voice to hear it; nothing here is silently replaced.
         </p>
       ) : null}
 
@@ -631,7 +669,9 @@ export function TonePairDrill({
           Play prompt
         </button>
         <p className="mt-2 text-xs text-muted-foreground">
-          Space replays the audio. Keys 1 to 4 choose an option.
+          {recording
+            ? `Recorded voice: ${recording.talkerLabel}. Space replays it. Keys 1 to 4 choose an option.`
+            : "Space replays the audio. Keys 1 to 4 choose an option."}
         </p>
       </section>
       <FeedbackFlag
