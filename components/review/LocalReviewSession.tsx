@@ -324,8 +324,9 @@ export function LocalReviewSession() {
 
       <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
         {revealed ? "Press 1–4 to rate. " : "Press Space to reveal. "}
-        FSRS scheduling runs in this browser. Sign in if you want the queue to
-        follow you to another device.
+        Rating a card decides when it comes back, and that schedule is kept in
+        this browser. Sign in if you want the queue to follow you to another
+        device.
       </p>
     </div>
   );

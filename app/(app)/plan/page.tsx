@@ -104,7 +104,7 @@ export default function PlanPage() {
 
         <section className="mt-8 rounded-panel border border-dashed border-border p-4 text-sm text-muted-foreground">
           <p>
-            Review is FSRS-scheduled in this browser, so due cards appear here
+            Review is scheduled in this browser, so due cards appear here
             once you have started a queue.{" "}
             <Link href="/review" className="font-medium text-primary underline underline-offset-4">
               Open review

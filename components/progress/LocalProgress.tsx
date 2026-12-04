@@ -193,7 +193,7 @@ export function LocalProgress() {
           </div>
           <p className="mt-1 text-sm text-muted-foreground">
             {reviewCards.length === 0
-              ? "No FSRS cards in this browser yet. The queue is seeded from your placed band and never leaves this device."
+              ? "Nothing in the review queue yet. It fills from your placement result and never leaves this device."
               : `${dueLocalReviewCards(reviewCards).length} due now · ${reviewCards.length} cards in this browser · next due ${duePhrase(nextLocalReviewDue(reviewCards))}.`}
           </p>
         </section>

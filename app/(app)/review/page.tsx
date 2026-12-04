@@ -118,9 +118,9 @@ function BrowserReview({ configured }: { configured: boolean }) {
         </CardHeader>
         <CardContent className="space-y-4">
           <p className="text-sm leading-relaxed text-muted-foreground">
-            A real FSRS queue, scheduled and stored on this device. It starts
-            from your placement band. No account required, and the schedule
-            never leaves this device.
+            A real spaced-review queue, scheduled and stored on this device. It
+            starts from your placement result. No account required, and the
+            schedule never leaves this device.
           </p>
           <LocalReviewSession />
           <p className="border-t border-border pt-3 text-xs leading-relaxed text-muted-foreground">
@@ -235,7 +235,7 @@ function Shell({ children }: { children: ReactNode }) {
           </h1>
           <p className="text-sm leading-relaxed text-muted-foreground">
             Spaced retrieval of HSK words and characters. Rate each card
-            honestly; the FSRS scheduler chooses the next date.
+            honestly; the scheduler decides when it comes back.
           </p>
         </header>
         {children}

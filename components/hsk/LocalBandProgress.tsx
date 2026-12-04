@@ -74,7 +74,7 @@ export function LocalBandProgress({ units }: { units: BandUnit[] }) {
         <p className="mt-1 text-sm text-muted-foreground">
           {nextBand !== null
             ? `You have completed ${BAND_LABELS[band]}. The daily plan now works at ${BAND_LABELS[nextBand]} — the next unit is waiting on Today.`
-            : "That is the top of the spine. What is left is retention and speaking, not another unit."}
+            : "That is the end of the course. What is left is keeping it — review, reading and speaking — rather than another unit."}
         </p>
       ) : null}
       {next ? (
