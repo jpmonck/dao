@@ -2867,6 +2867,122 @@
       "notes": "Band 1. A reassuring message: the outcome, the advice, and a small question."
     },
     {
+      "id": "rd-b1-51",
+      "band": 1,
+      "genre": "notice",
+      "title": "找我的猫",
+      "setting": "A note taped to a lamp post in a residential block.",
+      "hanzi": "我的猫不见了。它很小，很漂亮。今天上午十点它还在家里，现在不在了。你看见它了吗？请给我打电话。谢谢！",
+      "en": "My cat is missing. It is small and very pretty. At ten this morning it was still at home; now it is not here. Have you seen it? Please call me. Thank you!",
+      "names": [],
+      "notes": "Band 1. A lost-pet notice: the first kind of text a beginner meets in the street, written with no word outside the first 300."
+    },
+    {
+      "id": "rd-b1-52",
+      "band": 1,
+      "genre": "message",
+      "title": "晚一点儿回家",
+      "setting": "A message sent home from school on a wet afternoon.",
+      "hanzi": "今天下雨，天很冷。我在学校，晚一点儿回家。你吃饭吧，我回家再吃。下午我们去书店，好吗？我想买两本书。",
+      "en": "It is raining today and very cold. I am at school and will be home a little late. Go ahead and eat; I will eat when I get back. Shall we go to the bookshop this afternoon? I want to buy two books.",
+      "names": [],
+      "notes": "Band 1. The everyday text message: rain, lateness, an apology, and a plan, in the order a person actually writes them."
+    },
+    {
+      "id": "rd-b1-53",
+      "band": 1,
+      "genre": "dialogue",
+      "title": "买苹果",
+      "setting": "A fruit stall outside a supermarket, with prices written on cardboard.",
+      "hanzi": "“这个苹果多少钱？” “三块钱。” “太贵了。那个呢？” “那个两块五，也很好吃。” “你要几个？” “我要两个。” “你还要什么？” “不要了，谢谢！”",
+      "en": "This apple, how much is it? — Three yuan. — That is too expensive. What about that one? — That one is two fifty, and tasty too. — How many do you want? — I will take two. — Anything else? — No, thank you!",
+      "names": [],
+      "notes": "Band 1. Bargaining at a stall: prices, 块, 两 and 几 in one exchange, with the register a beginner needs to hear."
+    },
+    {
+      "id": "rd-b1-54",
+      "band": 1,
+      "genre": "story",
+      "title": "小明的一天",
+      "setting": "A short story about a child with a free day and some shopping to do.",
+      "hanzi": "我有一个小朋友，他叫小明。他八岁。他喜欢狗，也喜欢猫。今天他不上学，他和妈妈去商店。他买了牛奶和面包。他很高兴。",
+      "en": "I have a little friend called Xiao Ming. He is eight. He likes dogs and cats. Today there is no school, so he goes to the shop with his mother. He buys milk and bread. He is very happy.",
+      "names": [
+        {
+          "hanzi": "小明",
+          "pinyin": "Xiǎo Míng",
+          "en": "Xiao Ming"
+        }
+      ],
+      "notes": "Band 1. Third person with a name in it, so the learner practises 他 without it meaning themselves."
+    },
+    {
+      "id": "rd-b1-55",
+      "band": 1,
+      "genre": "schedule",
+      "title": "我的一天",
+      "setting": "A school day written out in order, the way a timetable lists it.",
+      "hanzi": "早上七点起床，八点上课。中午十二点吃午饭。下午三点下课，四点回家。晚上七点吃饭，九点睡觉。星期日不上课。",
+      "en": "Up at seven in the morning, class at eight. Lunch at twelve. Class ends at three in the afternoon, home by four. Dinner at seven in the evening, bed at nine. No school on Sunday.",
+      "names": [],
+      "notes": "Band 1. Clock time and daily routine together: the pattern the syllabus teaches in 点, 分 and 半, used rather than explained."
+    },
+    {
+      "id": "rd-b1-56",
+      "band": 1,
+      "genre": "notice",
+      "title": "休息三天",
+      "setting": "A handwritten sign in the window of a small shop.",
+      "hanzi": "这个星期我们不开店。我们休息三天：星期一、星期二和星期三。星期四上午九点开店。你可以打电话。对不起！",
+      "en": "We are not opening this week. We are resting for three days: Monday, Tuesday and Wednesday. We open at nine on Thursday morning. You can telephone us. Sorry!",
+      "names": [],
+      "notes": "Band 1. A closure notice, which is what a learner standing outside a shut shop actually has to read."
+    },
+    {
+      "id": "rd-b1-57",
+      "band": 1,
+      "genre": "story",
+      "title": "下雨天",
+      "setting": "A rainy morning, a reluctant walk to school, and a better afternoon.",
+      "hanzi": "今天很冷，也下雨。我不想去学校。妈妈说：你要去。我穿衣服，坐车，到学校。下午不下雨了，天很好。我和同学说话，很高兴。",
+      "en": "It is cold today, and raining. I do not want to go to school. Mum says: you are going. I put on my clothes, take the bus, and get to school. In the afternoon the rain stops and the sky is good. I talk with my classmates, and I am very happy.",
+      "names": [],
+      "notes": "Band 1. Weather, clothes and transport in a story with a turn in it, so the reader has a reason to reach the last line."
+    },
+    {
+      "id": "rd-b1-58",
+      "band": 1,
+      "genre": "message",
+      "title": "明天看电影",
+      "setting": "A message making a plan and naming the place and the times.",
+      "hanzi": "明天你有时间吗？我们去看电影吧。下午三点，电影院前边见。电影七点，我们六点吃饭。你可以给我打电话。",
+      "en": "Do you have time tomorrow? Let us go and see a film. Three in the afternoon, meet in front of the cinema. The film is at seven, so we eat at six. You can call me.",
+      "names": [],
+      "notes": "Band 1. Making an arrangement: a question, a place, a time and a fallback, which is the shape of nearly every plan a learner will make."
+    },
+    {
+      "id": "rd-b1-59",
+      "band": 1,
+      "genre": "dialogue",
+      "title": "在商店",
+      "setting": "A counter in a small shop, ordering a drink and something to eat.",
+      "hanzi": "“请问，这儿有茶吗？” “有，五块钱一杯。” “有牛奶吗？” “没有。这儿的水很好。” “好，我要一杯茶，再要一个面包。多少钱？” “六块。” “给你十块。” “谢谢！”",
+      "en": "Excuse me, do you have tea here? — Yes, five yuan a cup. — Do you have milk? — No. The water here is good. — All right, I will have a cup of tea, and a bread roll as well. How much? — Six yuan. — Here is ten. — Thank you!",
+      "names": [],
+      "notes": "Band 1. Ordering and paying: 有/没有, 多少, and 块, with the learner asking rather than answering."
+    },
+    {
+      "id": "rd-b1-60",
+      "band": 1,
+      "genre": "schedule",
+      "title": "这个星期",
+      "setting": "A week planned out one line per day, as people write it in a diary.",
+      "hanzi": "星期一上学，星期二学汉语。星期三下午和朋友喝茶。星期四上午看病。星期五晚上看电影。星期六在家休息。星期日去妈妈家吃饭。",
+      "en": "Monday, school. Tuesday, Chinese. Wednesday afternoon, tea with a friend. Thursday morning, the doctor. Friday evening, a film. Saturday, resting at home. Sunday, eating at Mum's.",
+      "names": [],
+      "notes": "Band 1. Weekdays: the 星期 series put to work across seven days, which no single unit can show on its own."
+    },
+    {
       "id": "rd-b2-15",
       "band": 2,
       "genre": "schedule",

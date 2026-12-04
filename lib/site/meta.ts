@@ -26,7 +26,7 @@ export const SITE_TITLE = "Dao — free Mandarin Chinese, from zero";
  * the material it describes.
  */
 export const SITE_DESCRIPTION =
-  "Free HSK 1–9 Mandarin: 175 audio lessons, 535 graded readings, tone and dictation drills. No sign-up, no subscription — progress saves in your browser.";
+  "Free HSK 1–9 Mandarin: 175 audio lessons, 545 graded readings, tone and dictation drills. No sign-up, no subscription — progress saves in your browser.";
 
 const LOCAL = "http://localhost:3000";
 

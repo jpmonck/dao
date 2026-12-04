@@ -33,6 +33,7 @@
     "hooks": "git config core.hooksPath .githooks",
     "audio:check": "tsx scripts/check-azure.ts",
     "audio:verify": "tsx scripts/verify-audio.ts",
+    "read:measure": "tsx scripts/measure-reading.ts",
     "audio:upload": "tsx scripts/upload-audio.ts",
     "tone:golden": "tsx scripts/build-tone-golden.ts",
     "tone:eval": "tsx scripts/eval-tone.ts",
