@@ -129,6 +129,16 @@ describe("authored grammar notes", () => {
       withTrap(3) >= 96,
       `band 3 has traps on ${withTrap(3)} points, was 96; adding a note raises this floor`,
     );
+    // Bands 4 and 5 are about register and scope rather than word order: 光 and
+    // 仅, 并 before a negative, 果然 against 居然. 95 and 70 points, all covered.
+    assert.ok(
+      withTrap(4) >= 95,
+      `band 4 has traps on ${withTrap(4)} points, was 95; adding a note raises this floor`,
+    );
+    assert.ok(
+      withTrap(5) >= 70,
+      `band 5 has traps on ${withTrap(5)} points, was 70; adding a note raises this floor`,
+    );
   });
 
   it("reaches the page through the loader, not only through the JSON", () => {
