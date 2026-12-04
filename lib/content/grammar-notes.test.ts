@@ -123,6 +123,12 @@ describe("authored grammar notes", () => {
       withTrap(2) >= 78,
       `band 2 has traps on ${withTrap(2)} points, was 78; adding a note raises this floor`,
     );
+    // Band 3 is where the language stops being a set of sentences: 是……的,
+    // 把, 被, 只有……才, the complements. All 96 points carry one.
+    assert.ok(
+      withTrap(3) >= 96,
+      `band 3 has traps on ${withTrap(3)} points, was 96; adding a note raises this floor`,
+    );
   });
 
   it("reaches the page through the loader, not only through the JSON", () => {
