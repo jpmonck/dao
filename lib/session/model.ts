@@ -269,10 +269,19 @@ export interface Streak {
 export function streakOf(
   history: ReadonlyArray<Pick<SessionRecord, "date" | "finishedAt">>,
   today: string,
+  /**
+   * Other days with measured study — a graded drill, a unit finished, a card
+   * actually rated. Without this the streak only counted `/today` sessions and
+   * told a learner who had done real work that nothing had happened.
+   */
+  extraDays?: Iterable<string>,
 ): Streak {
   const attended = new Set(
     history.filter((entry) => entry.finishedAt !== null).map((entry) => entry.date),
   );
+  for (const day of extraDays ?? []) {
+    if (typeof day === "string" && day) attended.add(day);
+  }
 
   if (attended.size === 0) return { days: 0, atRisk: false, repaired: 0, sinceLast: null };
 

@@ -38,6 +38,8 @@ import {
 } from "@/lib/session/model";
 import { locateOnSpine, type SpinePosition } from "@/lib/session/spine";
 import { readState, saveCurrent, settle } from "@/lib/session/store";
+import { evidenceDays } from "@/lib/session/attendance";
+import { readUnitCompletionTimes } from "@/lib/session/unit-clock";
 import { dueLocalReviewCards, readLocalReviewCards } from "@/lib/review/local";
 import { cn } from "@/lib/utils";
 
@@ -123,6 +125,12 @@ export function TodayView({ unitsByBand, defaultBand }: TodayViewProps) {
   const [failed, setFailed] = useState<string | null>(null);
   const [streak, setStreak] = useState({ days: 0, atRisk: false, repaired: 0 });
   /**
+   * Local days with measured study outside `/today` (unit lessons, graded
+   * drills, rated cards). Held in a ref: it is read when the streak is computed
+   * and never needs to trigger a render of its own.
+   */
+  const evidenceDaySet = useRef<Set<string>>(new Set());
+  /**
    * Null until the mount effect below reads the learner's clock. The server
    * runs this initialiser in its own zone too, so it must not compute a date.
    */
@@ -165,6 +173,20 @@ export function TodayView({ unitsByBand, defaultBand }: TodayViewProps) {
     setWeak(weakTones(readPracticeLog()));
     setSpeakingFlaws(recurringCharacters(readSpeakingSessions()));
 
+    // Days with real study, beyond the `/today` session itself. A learner who
+    // does a unit lesson and clears due cards has attended; without this the
+    // streak called that day empty and told them "No streak yet".
+    evidenceDaySet.current = evidenceDays(
+      {
+        attempts: readPracticeLog(),
+        reviews: readLocalReviewCards().map((entry) => ({
+          lastReview: entry.card.lastReview ? entry.card.lastReview.toISOString() : null,
+        })),
+        unitTimes: [...readUnitCompletionTimes().values()],
+      },
+      localDate,
+    );
+
     // Pull measured drill evidence the same way the plan page does, so a
     // session and a plan never disagree about what is already cleared. Only
     // changes are written, so opening the page cannot flood the log.
@@ -184,7 +206,7 @@ export function TodayView({ unitsByBand, defaultBand }: TodayViewProps) {
     setSession(settled.current);
     // A session read back from storage was, by definition, kept.
     if (settled.current) setSessionSaved(true);
-    setStreak(streakOf(attendanceOf(settled), day));
+    setStreak(streakOf(attendanceOf(settled), day, evidenceDaySet.current));
     setReady(true);
   }, []);
 
@@ -280,7 +302,7 @@ export function TodayView({ unitsByBand, defaultBand }: TodayViewProps) {
       const { state: settled, saved } = saveCurrent(readState(), next);
       setSession(next);
       setSessionSaved(saved);
-      setStreak(streakOf(attendanceOf(settled), localDate(new Date())));
+      setStreak(streakOf(attendanceOf(settled), localDate(new Date()), evidenceDaySet.current));
       setNote(`Checked off automatically — ${result.why}`);
       setNoteStage(stage.id);
       // The session is over, so the band may move now. Never before: a band
@@ -328,7 +350,7 @@ export function TodayView({ unitsByBand, defaultBand }: TodayViewProps) {
     const { state: settled, saved } = saveCurrent(readState(), record);
     setSession(record);
     setSessionSaved(saved);
-    setStreak(streakOf(attendanceOf(settled), localDate(new Date())));
+    setStreak(streakOf(attendanceOf(settled), localDate(new Date()), evidenceDaySet.current));
     setNote(null);
     setNoteStage(null);
   }
@@ -339,7 +361,7 @@ export function TodayView({ unitsByBand, defaultBand }: TodayViewProps) {
     const { state: settled, saved } = saveCurrent(readState(), next);
     setSession(next);
     setSessionSaved(saved);
-    setStreak(streakOf(attendanceOf(settled), localDate(new Date())));
+    setStreak(streakOf(attendanceOf(settled), localDate(new Date()), evidenceDaySet.current));
     if (next.finishedAt) refreshSpine();
   }
 
