@@ -60,6 +60,12 @@ const MIN_HAN = 4;
 const MAX_HAN = 20;
 const MIN_ITEMS = 3;
 const MAX_ITEMS = 5;
+/**
+ * How many of the five slots a unit's own grammar may claim. Two lets a unit
+ * that teaches three patterns still practise two of them, without a five-item
+ * set becoming a grammar worksheet with no dialogue in it.
+ */
+const MAX_GRAMMAR_ITEMS = 2;
 const MAX_WORD_TILES = 8;
 const MIN_WORD_TILES = 3;
 const MIN_MULTI_CHAR_TILES = 2;
@@ -606,10 +612,9 @@ export function buildUnitPractice(input: PracticeInput): UnitPractice {
   const met = metCharacters(metWords);
   const earlierUnits = input.earlierDialogues.map((entry) => entry.unit);
 
-  const own = dedupeSources([
-    ...dialogueSources(dialogue, unit.id, met),
-    ...grammarSources(grammar, unit.id, met),
-  ]);
+  const ownDialogue = dialogueSources(dialogue, unit.id, met);
+  const ownGrammar = grammarSources(grammar, unit.id, met);
+  const own = dedupeSources([...ownDialogue, ...ownGrammar]);
 
   const planCache = new Map<string, Plans>();
   const plansFor = (source: PracticeSource): Plans => {
@@ -631,10 +636,34 @@ export function buildUnitPractice(input: PracticeInput): UnitPractice {
   };
 
   const chosen: PracticeSource[] = [];
+  const take = (source: PracticeSource): boolean => {
+    if (chosen.length >= MAX_ITEMS) return false;
+    const key = sourceKey(source);
+    if (chosen.some((existing) => sourceKey(existing) === key)) return false;
+    if (!usable(source)) return false;
+    chosen.push(source);
+    return true;
+  };
+
+  /**
+   * A dialogue is long enough to fill every slot, so the unit's own grammar used
+   * to lose the competition outright and appeared in 11 of 175 units. The pattern
+   * a lesson just taught is the thing most worth practising, so it is taken
+   * first: one example per grammar point, up to the quota, then dialogue.
+   */
+  const grammarSlots: PracticeSource[] = [];
+  const seenPoints = new Set<string>();
+  for (const source of ownGrammar) {
+    if (!source.point) continue;
+    if (seenPoints.has(source.point.id)) continue;
+    seenPoints.add(source.point.id);
+    grammarSlots.push(source);
+    if (grammarSlots.length >= MAX_GRAMMAR_ITEMS) break;
+  }
+  for (const source of grammarSlots) take(source);
   for (const source of own) {
     if (chosen.length >= MAX_ITEMS) break;
-    if (!usable(source)) continue;
-    chosen.push(source);
+    take(source);
   }
 
   const review: PracticeSource[] = [];

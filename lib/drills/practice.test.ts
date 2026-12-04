@@ -59,6 +59,33 @@ describe("unit practice pack", () => {
     assert.deepEqual(missing, [], "every Band 1-2 unit must offer practice");
   });
 
+  it("practises the unit's own grammar, not only its dialogue", () => {
+    // A unit dialogue is long enough to fill every slot, so grammar used to lose
+    // the competition outright and appeared in 11 of 175 units. The pattern the
+    // lesson just taught is the thing most worth practising, so this measures how
+    // many units get at least one grammar item and refuses to fall below it.
+    const withGrammar = (units: readonly (typeof bandOneAndTwo)[number][]) =>
+      units.filter((unit) => {
+        const practice = getUnitPractice(unit.id);
+        return practice?.exercises.some((exercise) => exercise.source === "grammar");
+      }).length;
+    // Measured when the quota landed: 156 of 175 across the whole course.
+    const all = getUnits();
+    assert.ok(
+      withGrammar(all) >= 156,
+      `only ${withGrammar(all)} units practise their own grammar; was 156`,
+    );
+    // And a grammar item must never take more than two of the five slots.
+    for (const unit of bandOneAndTwo) {
+      const practice = getUnitPractice(unit.id);
+      assert.ok(practice);
+      const grammarItems = practice.exercises.filter(
+        (exercise) => exercise.source === "grammar",
+      ).length;
+      assert.ok(grammarItems <= 2, `${unit.id} has ${grammarItems} grammar items in one set`);
+    }
+  });
+
   it("gives every covered unit at least three items and never more than five", () => {
     for (const unit of bandOneAndTwo) {
       const practice = getUnitPractice(unit.id);
