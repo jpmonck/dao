@@ -87,6 +87,15 @@ export function ListeningDrill({
   const answered = chosenIndex !== null;
   const correctCount = results.filter(Boolean).length;
   const recordedCount = currentItems.filter((item) => item.audio).length;
+  /**
+   * Whether the "these are our own recordings" line is true of the whole set.
+   *
+   * `recordedCount > 0` is not enough: one synthesised line inside a set the
+   * copy calls recorded is the kind of small lie that costs trust when a
+   * learner notices the voice changed. Every band currently measures 100%
+   * recorded, so this is a guard rather than a fix.
+   */
+  const allRecorded = total > 0 && recordedCount === total;
   const isCorrect = current && answered ? gradeListening(current, chosenIndex) : false;
 
   useEffect(() => {
@@ -427,10 +436,16 @@ export function ListeningDrill({
         </p>
       ) : null}
 
-      {recordedCount > 0 ? (
+      {allRecorded ? (
         <p className="text-xs text-muted-foreground">
           These lines are the course&apos;s own recordings, not the voice built into
           your browser.
+        </p>
+      ) : recordedCount > 0 ? (
+        <p className="text-xs text-muted-foreground">
+          {recordedCount} of {total} lines in this set are the course&apos;s own
+          recordings. The rest have no clip in this build and are read by your
+          browser&apos;s Mandarin voice.
         </p>
       ) : (
         <p role="status" className="text-xs text-warning">
