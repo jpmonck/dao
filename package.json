@@ -37,6 +37,7 @@
     "read:measure": "tsx scripts/measure-reading.ts",
     "audio:upload": "tsx scripts/upload-audio.ts",
     "tone:golden": "tsx scripts/build-tone-golden.ts",
+    "tone:shape": "tsx scripts/measure-tone-shape.ts",
     "tone:eval": "tsx scripts/eval-tone.ts",
     "tone:eval:v2": "tsx scripts/eval-tone-v2.ts",
     "tone:golden:frames": "tsx scripts/build-frame-golden.ts",
