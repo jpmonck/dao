@@ -15,6 +15,7 @@ import type {
 import { buildLessonScript, scriptAudioKeys, scriptCharacterCount } from "@/lib/audio/build-lesson";
 import { audioForKeys, audioIndex } from "@/lib/audio/manifest";
 import { fitSectionsToSegments, fitSegmentsToAudio } from "@/lib/audio/timing";
+import { lessonMinutes, measurableLesson } from "@/lib/audio/length";
 import { contentSignature } from "@/lib/content/content-signature";
 import { getDialogue } from "@/lib/content/dialogues";
 
@@ -330,11 +331,32 @@ export interface UnitSummary {
   wordCount: number;
   grammarCount: number;
   targetMinutes: number;
+  /**
+   * The lesson's own length when it has been built, or null when it has not.
+   *
+   * `targetMinutes` is the band average; individual lessons run from 8 to 13
+   * minutes inside HSK 1. A card that prints the band average next to "Unit 7"
+   * while the lesson's clock reads 10:36 is a number the learner can see is
+   * wrong.
+   */
+  measuredMinutes: number | null;
   sampleWords: Array<{ hanzi: string; pinyin: string; gloss: string }>;
 }
 
-export function getUnitSummaries(band?: HskBand): UnitSummary[] {
-  return getUnits(band).map((unit) => {
+/**
+ * The lesson's length in whole minutes, or null when it does not build.
+ *
+ * Wrapped rather than inlined so a lesson that fails to build for one unit
+ * cannot take the band page down: the card falls back to the band average, and
+ * `/hsk/unit/<id>` will still report the real problem.
+ */
+function measuredLessonMinutes(unitId: string): number | null {
+  const built = getLessonScript(unitId);
+  if (!built || !measurableLesson(built.script.totalMs)) return null;
+  return lessonMinutes(built.script.totalMs);
+}
+
+export function getUnitSummaries(band?: HskBand): UnitSummary[] {  return getUnits(band).map((unit) => {
     const words = getWordsForUnit(unit.id);
     return {
       id: unit.id,
@@ -346,6 +368,7 @@ export function getUnitSummaries(band?: HskBand): UnitSummary[] {
       wordCount: words.length,
       grammarCount: unit.grammarIds.length,
       targetMinutes: unit.targetMinutes,
+      measuredMinutes: measuredLessonMinutes(unit.id),
       sampleWords: words.slice(0, 3).map((w) => ({
         hanzi: w.hanzi,
         pinyin: w.pinyin,

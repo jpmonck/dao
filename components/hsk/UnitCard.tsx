@@ -30,7 +30,7 @@ export function UnitCard({
               Unit {unit.index}
             </span>
             <span className="shrink-0 text-xs tabular-nums text-muted-foreground">
-              {unit.targetMinutes} min
+              {unit.measuredMinutes ?? unit.targetMinutes} min
             </span>
           </div>
 

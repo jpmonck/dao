@@ -211,11 +211,16 @@ export default async function ToneDrillPage({
             : null}
         </p>
         <p className="mt-1 text-xs text-muted-foreground">
-          {recordedPrompts > 0
-            ? `${recordedPrompts} of ${trials.length} prompts in this set are studio recordings in six voices${
-                recordedPrompts < trials.length ? "; the rest use your system's Mandarin voice" : ""
-              }.`
-            : "None of the prompts in this set have a studio recording, so they use your system's Mandarin voice, and the drill says so if you have none installed."}
+          {trials.length === 0
+            ? // Nothing was drawn, so there is nothing to say about how it is
+              // played. "None of the prompts ... use your system's voice" reads
+              // as a broken set rather than an empty band.
+              "No prompts were drawn at this size and band, so nothing is playing yet."
+            : recordedPrompts > 0
+              ? `${recordedPrompts} of ${trials.length} prompts in this set are studio recordings in six voices${
+                  recordedPrompts < trials.length ? "; the rest use your system's Mandarin voice" : ""
+                }.`
+              : "None of the prompts in this set have a studio recording, so they use your system's Mandarin voice, and the drill says so if you have none installed."}
         </p>
 
         <section aria-labelledby="drill-heading" className="mt-8">
