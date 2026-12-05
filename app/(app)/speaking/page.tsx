@@ -126,13 +126,15 @@ export default async function SpeakingLoopPage({
             </li>
             <li>
               <span className="font-medium text-foreground">Typed answers are rehearsal.</span> They
-              are checked for content, but they are never written to the speaking log and cannot
-              count toward the milestone.
+              are checked for content, kept in your own record so a teacher can see them, and
+              labelled as typed — but they are never counted as speaking evidence and cannot count
+              toward the milestone.
             </li>
             <li>
               <span className="font-medium text-foreground">The recogniser is not everywhere.</span>{" "}
-              It exists in Chromium browsers and sends your audio to the browser vendor. Nothing is
-              sent to us and nothing is stored. Safari and Firefox fall back to typing.
+              It exists in Chromium browsers and sends your audio to the browser vendor. No audio is
+              sent to us or stored anywhere; only the text you typed or the transcript the
+              recogniser returned joins your own record. Safari and Firefox fall back to typing.
             </li>
           </ul>
         </div>
