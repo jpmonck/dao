@@ -93,11 +93,41 @@ describe("parseAudioManifest", () => {
   });
 
   it("never throws on a corrupt or absent manifest", () => {
-    assert.deepEqual(parseAudioManifest(null), { base: "", entries: {} });
-    assert.deepEqual(parseAudioManifest("{not json"), { base: "", entries: {} });
-    assert.deepEqual(parseAudioManifest('{"entries":[]}'), { base: "", entries: {} });
-    assert.deepEqual(parseAudioManifest('{"entries":null}'), { base: "", entries: {} });
-    assert.deepEqual(parseAudioManifest("null"), { base: "", entries: {} });
+    const empty = { base: "", entries: {}, durations: {} };
+    assert.deepEqual(parseAudioManifest(null), empty);
+    assert.deepEqual(parseAudioManifest("{not json"), empty);
+    assert.deepEqual(parseAudioManifest('{"entries":[]}'), empty);
+    assert.deepEqual(parseAudioManifest('{"entries":null}'), empty);
+    assert.deepEqual(parseAudioManifest("null"), empty);
+  });
+
+  it("keeps a clip's measured length, and drops nonsense ones", () => {
+    const index = parseAudioManifest(
+      JSON.stringify({
+        entries: {
+          a: { file: "/audio/zh/a.mp3", durationMs: 1392 },
+          b: { file: "/audio/zh/b.mp3" },
+          c: { file: "/audio/zh/c.mp3", durationMs: Number.NaN },
+          d: { file: "/audio/zh/d.mp3", durationMs: -5 },
+          e: { file: "/audio/zh/e.mp3", durationMs: 900_000 },
+          f: { file: "/audio/zh/f.mp3", durationMs: 1200.4 },
+        },
+      }),
+    );
+    assert.deepEqual(index.durations, { a: 1392, f: 1200 });
+    assert.ok("a" in index.entries);
+  });
+
+  it("records no length for an entry whose audio was rejected", () => {
+    // The URL guard already refuses this file; its duration must not survive as
+    // a schedule for a clip that will never play.
+    const index = parseAudioManifest(
+      JSON.stringify({
+        entries: { bad: { file: "https://evil.example/x.mp3", durationMs: 1000 } },
+      }),
+    );
+    assert.deepEqual(index.durations, {});
+    assert.deepEqual(index.entries, {});
   });
 });
 
@@ -115,6 +145,7 @@ describe("audioForKeys", () => {
   const local: AudioIndex = {
     base: "",
     entries: { a: "/audio/zh/a.mp3", b: "/audio/zh/b.mp3" },
+    durations: {},
   };
   const remote: AudioIndex = { ...local, base: "https://store.example.com" };
 
@@ -131,6 +162,6 @@ describe("audioForKeys", () => {
   it("returns undefined when nothing is generated, so the player falls back", () => {
     assert.equal(audioForKeys(["missing"], local), undefined);
     assert.equal(audioForKeys([], local), undefined);
-    assert.equal(audioForKeys(["a"], { base: "", entries: {} }), undefined);
+    assert.equal(audioForKeys(["a"], { base: "", entries: {}, durations: {} }), undefined);
   });
 });

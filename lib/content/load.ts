@@ -14,6 +14,7 @@ import type {
 } from "@/content/schema";
 import { buildLessonScript, scriptAudioKeys, scriptCharacterCount } from "@/lib/audio/build-lesson";
 import { audioForKeys, audioIndex } from "@/lib/audio/manifest";
+import { fitSectionsToSegments, fitSegmentsToAudio } from "@/lib/audio/timing";
 import { contentSignature } from "@/lib/content/content-signature";
 import { getDialogue } from "@/lib/content/dialogues";
 
@@ -289,10 +290,28 @@ export function getLessonScript(unitId: string): BuiltLesson | null {
   const audioKeys = scriptAudioKeys(script);
   // Attach only the clips that actually exist. A checkout without generated
   // audio keeps `audio` undefined and the player stays on browser speech.
-  const audio = audioForKeys(audioKeys, audioIndex(), {
+  const index = audioIndex();
+  const audio = audioForKeys(audioKeys, index, {
     preferLocal: process.env.NODE_ENV !== "production",
   });
-  if (audio) script.audio = audio;
+  if (audio) {
+    script.audio = audio;
+    // Now that the clips are known, schedule the lesson over their real
+    // lengths. See `lib/audio/timing.ts`: the script's own durations are an
+    // estimate, and an estimate cuts the last syllable off a word.
+    const fit = fitSegmentsToAudio(script.segments, {
+      audio,
+      durations: index.durations,
+    });
+    if (fit.extended > 0) {
+      script.segments = fit.segments;
+      script.sections = fitSectionsToSegments(script.sections, fit.segments);
+      script.totalMs = fit.segments.reduce(
+        (end, segment) => Math.max(end, segment.atMs + Math.max(0, segment.durationMs)),
+        0,
+      );
+    }
+  }
 
   return {
     script,

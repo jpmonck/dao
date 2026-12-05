@@ -26,9 +26,19 @@ export interface AudioIndex {
   base: string;
   /** audioKey -> `/audio/<lang>/<sha1>.mp3` */
   entries: Record<string, string>;
+  /**
+   * audioKey -> real clip length in milliseconds, when the manifest records it.
+   *
+   * The lesson timeline used to be laid out from an estimate of how long the
+   * text takes to say, and the estimate is wrong by half a second either way on
+   * ordinary words. The player advances on that timeline, so a clip longer than
+   * its slot was cut off mid-syllable and a shorter one left dead air. The
+   * length of the file is the one number that cannot be estimated.
+   */
+  durations: Record<string, number>;
 }
 
-const EMPTY: AudioIndex = { base: "", entries: {} };
+const EMPTY: AudioIndex = { base: "", entries: {}, durations: {} };
 
 let cache: AudioIndex | null = null;
 
@@ -80,6 +90,30 @@ function parseEntries(raw: unknown): Record<string, string> {
   return out;
 }
 
+/**
+ * Clip lengths, read only from entries whose audio URL was also accepted.
+ *
+ * An entry without a duration is simply absent: the timeline falls back to the
+ * estimate for it, which is the old behaviour, rather than failing the lesson.
+ */
+function parseDurations(
+  raw: unknown,
+  accepted: Readonly<Record<string, string>>,
+): Record<string, number> {
+  const out: Record<string, number> = {};
+  if (!raw || typeof raw !== "object") return out;
+  for (const [audioKey, value] of Object.entries(raw as Record<string, unknown>)) {
+    if (!(audioKey in accepted)) continue;
+    if (!value || typeof value !== "object") continue;
+    const ms = (value as { durationMs?: unknown }).durationMs;
+    if (typeof ms !== "number" || !Number.isFinite(ms) || ms <= 0) continue;
+    // A clip over ten minutes is a corrupt read, not audio.
+    if (ms > 600_000) continue;
+    out[audioKey] = Math.round(ms);
+  }
+  return out;
+}
+
 /** Parse manifest JSON. Exported for the tests; never throws. */
 export function parseAudioManifest(text: string | null): AudioIndex {
   if (!text) return EMPTY;
@@ -91,9 +125,11 @@ export function parseAudioManifest(text: string | null): AudioIndex {
   }
   if (!raw || typeof raw !== "object") return EMPTY;
   const record = raw as { entries?: unknown; base?: unknown };
+  const entries = parseEntries(record.entries);
   return {
     base: safeBase(record.base),
-    entries: parseEntries(record.entries),
+    entries,
+    durations: parseDurations(record.entries, entries),
   };
 }
 

@@ -17,6 +17,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import { execFileSync } from "node:child_process";
 
 import type { HskBand } from "@/content/schema";
 import { HSK_BANDS } from "@/content/schema";
@@ -268,6 +269,29 @@ function errorMessage(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
 }
 
+/**
+ * The clip's real length, recorded so the lesson timeline can be scheduled over
+ * it instead of over an estimate of the text.
+ *
+ * Optional on purpose: a machine without ffprobe still generates audio, and the
+ * manifest simply has no duration for those clips until `pnpm audio:durations`
+ * fills them in. A missing duration is the old behaviour, not a failure.
+ */
+function probeDurationMs(file: string): number | null {
+  try {
+    const out = execFileSync(
+      "ffprobe",
+      ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", file],
+      { encoding: "utf8" },
+    );
+    const seconds = Number(out.trim());
+    if (!Number.isFinite(seconds) || seconds <= 0) return null;
+    return Math.round(seconds * 1000);
+  } catch {
+    return null;
+  }
+}
+
 async function synthesizeWithRetry(
   provider: TtsProvider,
   item: PlanItem,
@@ -450,12 +474,14 @@ async function main(): Promise<void> {
       }
 
       const bytes = fs.statSync(file).size;
+      const durationMs = probeDurationMs(file);
       for (const audioKey of item.audioKeys) {
         manifest.entries[audioKey] = {
           lang: item.lang,
           text: item.text,
           file: urlPathFor(item.slug),
           bytes,
+          ...(durationMs ? { durationMs } : {}),
           voice: item.voice,
         };
       }

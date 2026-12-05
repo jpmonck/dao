@@ -51,14 +51,28 @@ export const BAND_UNIT_SIZE: Record<HskBand, number> = {
 };
 
 /** Target length of one audio lesson, in minutes. */
+/**
+ * Average length of one audio lesson, in minutes — measured, not chosen.
+ *
+ * These were assertions: 10, 12, 15, 18, 20, 24, 25, picked to feel right. Then
+ * the player started scheduling over real clip lengths instead of an estimate,
+ * and the lessons could be timed. Band 4 ran 20.4 minutes against a declared
+ * 18, band 7 ran 32.9 against 25 — the planner was handing a learner a 25-minute
+ * evening containing a 33-minute lesson.
+ *
+ * The numbers below are the measured means as of the audio in
+ * `content/generated/audio-manifest.json`, rounded. `lib/audio/length.test.ts`
+ * re-measures them and fails when a band drifts more than a quarter away, so
+ * this cannot silently rot the next time the lessons grow.
+ */
 export const BAND_TARGET_MINUTES: Record<HskBand, number> = {
-  1: 10,
-  2: 12,
-  3: 15,
-  4: 18,
-  5: 20,
-  6: 24,
-  7: 25,
+  1: 11,
+  2: 9,
+  3: 16,
+  4: 20,
+  5: 25,
+  6: 28,
+  7: 33,
 };
 
 export const bandCounts = (): Record<HskBand, number> => {

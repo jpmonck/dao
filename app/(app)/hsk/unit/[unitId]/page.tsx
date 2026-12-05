@@ -15,6 +15,7 @@ import {
 } from "@/content/schema";
 import { readableExample } from "@/lib/content/grammar-readiness";
 import { dialogueAudioForText } from "@/lib/audio/dialogue-audio";
+import { lessonClock, lessonMinutes, measurableLesson } from "@/lib/audio/length";
 import { grammarTitle } from "@/lib/grammar/display";
 import {
   getDialogue,
@@ -109,6 +110,18 @@ export default async function HskUnitPage({
   if (!lesson) notFound();
 
   const { script } = lesson;
+  /**
+   * The length of this lesson, not the band's average.
+   *
+   * `unit.targetMinutes` is the band mean the planner budgets with; individual
+   * lessons run from 8 to 13 minutes inside HSK 1 alone. Printing the average
+   * next to a player whose clock reads 10:36 is a number the learner can see is
+   * wrong, so the interface uses the measurement when there is one.
+   */
+  const minutes = measurableLesson(script.totalMs)
+    ? lessonMinutes(script.totalMs)
+    : unit.targetMinutes;
+  const clock = measurableLesson(script.totalMs) ? lessonClock(script.totalMs) : null;
   const dialogue = getDialogue(unitId);
   /**
    * Resolve each turn's recorded clip here, on the server.
@@ -303,7 +316,7 @@ export default async function HskUnitPage({
             <dl className="mt-9 grid grid-cols-3 border-y border-border">
               <div className="py-4 pr-3 sm:pr-6">
                 <dt className="text-micro uppercase text-text-muted">Minutes</dt>
-                <dd className="mt-1 text-h2 tabular-nums">{unit.targetMinutes}</dd>
+                <dd className="mt-1 text-h2 tabular-nums">{minutes}</dd>
               </div>
               <div className="border-l border-border py-4 px-3 sm:px-6">
                 <dt className="text-micro uppercase text-text-muted">Words</dt>
@@ -336,7 +349,7 @@ export default async function HskUnitPage({
                 Listen
               </h2>
               <p className="text-micro uppercase text-text-muted tabular-nums">
-                {unit.targetMinutes} min
+                {clock ?? `${minutes} min`}
               </p>
             </div>
             <p className="mt-2 max-w-[64ch] text-body leading-[1.625] text-text-muted">
