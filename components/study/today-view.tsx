@@ -39,6 +39,7 @@ import {
 import { locateOnSpine, type SpinePosition } from "@/lib/session/spine";
 import { readState, saveCurrent, settle } from "@/lib/session/store";
 import { evidenceDays } from "@/lib/session/attendance";
+import { measureToday } from "@/lib/session/today-measure";
 import { readUnitCompletionTimes } from "@/lib/session/unit-clock";
 import { dueLocalReviewCards, readLocalReviewCards } from "@/lib/review/local";
 import { cn } from "@/lib/utils";
@@ -57,6 +58,12 @@ export interface TodayViewProps {
 }
 
 const BUDGETS = [10, 25, 45] as const;
+
+/** `0` when there are none, so the caption never says "0 review cards and". */
+function countPhrase(count: number, one: string, many: string): string | null {
+  if (count <= 0) return null;
+  return `${count} ${count === 1 ? one : many}`;
+}
 
 const KIND_LABEL: Record<string, string> = {
   review: "Retrieval",
@@ -125,6 +132,16 @@ export function TodayView({ unitsByBand, defaultBand }: TodayViewProps) {
   const [failed, setFailed] = useState<string | null>(null);
   const [streak, setStreak] = useState({ days: 0, atRisk: false, repaired: 0 });
   /**
+   * The stores the day's measurement reads. Held in state rather than read
+   * during render because they are browser-only, and because the strip has to
+   * recompute when a stage completes without re-reading storage each time.
+   */
+  const [todayBase, setTodayBase] = useState<{
+    attempts: ReadonlyArray<{ at: string }>;
+    reviews: ReadonlyArray<{ lastReview: string | null }>;
+    unitTimes: Map<string, number>;
+  } | null>(null);
+  /**
    * Local days with measured study outside `/today` (unit lessons, graded
    * drills, rated cards). Held in a ref: it is read when the streak is computed
    * and never needs to trigger a render of its own.
@@ -170,7 +187,17 @@ export function TodayView({ unitsByBand, defaultBand }: TodayViewProps) {
 
     const due = dueLocalReviewCards(readLocalReviewCards()).length;
     setDueCount(due);
-    setWeak(weakTones(readPracticeLog()));
+
+    // Read the evidence once and share it with both the streak and the day's
+    // measurement: two reads of the same store could otherwise disagree.
+    const attempts = readPracticeLog();
+    const reviews = readLocalReviewCards().map((entry) => ({
+      lastReview: entry.card.lastReview ? entry.card.lastReview.toISOString() : null,
+    }));
+    const unitTimes = readUnitCompletionTimes();
+    setTodayBase({ attempts, reviews, unitTimes });
+
+    setWeak(weakTones(attempts));
     setSpeakingFlaws(recurringCharacters(readSpeakingSessions()));
 
     // Days with real study, beyond the `/today` session itself. A learner who
@@ -178,11 +205,9 @@ export function TodayView({ unitsByBand, defaultBand }: TodayViewProps) {
     // streak called that day empty and told them "No streak yet".
     evidenceDaySet.current = evidenceDays(
       {
-        attempts: readPracticeLog(),
-        reviews: readLocalReviewCards().map((entry) => ({
-          lastReview: entry.card.lastReview ? entry.card.lastReview.toISOString() : null,
-        })),
-        unitTimes: [...readUnitCompletionTimes().values()],
+        attempts,
+        reviews,
+        unitTimes: [...unitTimes.values()],
       },
       localDate,
     );
@@ -405,7 +430,47 @@ export function TodayView({ unitsByBand, defaultBand }: TodayViewProps) {
     hasSession: Boolean(session),
     saved: sessionSaved,
   });
-  const minutesToday = progress?.minutesDone ?? 0;
+
+  /**
+   * Today's work, from evidence rather than from the session alone.
+   *
+   * `progressOf(session).minutesDone` counts completed stages of the guided
+   * session, which is why a learner who spent the evening on dictation and
+   * review saw `0` next to a streak that said "earned today". The measurement
+   * separates what has a real duration (declared lesson minutes, measured
+   * stages) from what has none (drill answers, review cards).
+   */
+  const allUnits = Object.values(unitsByBand)
+    .flat()
+    .map((unit) => ({ id: unit.id, minutes: unit.targetMinutes }));
+  const measure =
+    today && todayBase
+      ? measureToday({
+          day: today,
+          toLocalDay: localDate,
+          stages: (session?.stages ?? []).map((entry) => ({
+            id: entry.id,
+            kind: entry.kind,
+            minutes: entry.minutes,
+          })),
+          completed: (session?.completed ?? []).map((entry) => ({
+            id: entry.id,
+            at: entry.at,
+            minutes: entry.minutes,
+          })),
+          units: allUnits,
+          unitTimes: todayBase.unitTimes,
+          attempts: todayBase.attempts,
+          reviews: todayBase.reviews,
+        })
+      : null;
+
+  const minutesToday = measure?.minutes ?? 0;
+  const untimedToday = measure?.untimed ?? 0;
+  // When nothing timed happened but real work did, the count is the honest
+  // headline. Showing `0` next to a streak that says the day counted was the
+  // contradiction this replaces.
+  const showItems = minutesToday === 0 && untimedToday > 0;
 
   return (
     <>
@@ -489,11 +554,15 @@ export function TodayView({ unitsByBand, defaultBand }: TodayViewProps) {
           ) : null}
         </header>
 
-        {/* Three facts, one strip: minutes today / units finished / cards due. */}
+        {/* Three facts, one strip: what was done today / units finished / cards due. */}
         <dl className="mt-8 grid grid-cols-3 border-y border-border">
           <div className="py-4 pr-3 sm:pr-6">
-            <dt className="text-micro uppercase text-text-muted">Minutes today</dt>
-            <dd className="mt-1 text-h2 tabular-nums text-text">{minutesToday}</dd>
+            <dt className="text-micro uppercase text-text-muted">
+              {showItems ? "Items today" : "Minutes today"}
+            </dt>
+            <dd className="mt-1 text-h2 tabular-nums text-text">
+              {showItems ? untimedToday : minutesToday}
+            </dd>
           </div>
           <div className="border-l border-border py-4 px-3 sm:px-6">
             <dt className="text-micro uppercase text-text-muted">Units finished</dt>
@@ -509,6 +578,23 @@ export function TodayView({ unitsByBand, defaultBand }: TodayViewProps) {
             <dd className="mt-1 text-h2 tabular-nums text-text">{dueCount}</dd>
           </div>
         </dl>
+        {untimedToday > 0 ? (
+          <p className="mt-3 text-small leading-relaxed text-text-muted">
+            {(() => {
+              const parts = [
+                countPhrase(measure?.attempts ?? 0, "drill answer", "drill answers"),
+                countPhrase(measure?.reviews ?? 0, "review card", "review cards"),
+              ].filter((part): part is string => part !== null);
+              const list =
+                parts.length > 1 ? `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}` : parts[0];
+              return showItems
+                ? `${list} today. Nothing records how long a drill answer takes, so this counts what you did rather than guessing minutes.`
+                : `${minutesToday} ${
+                    minutesToday === 1 ? "minute" : "minutes"
+                  } of lessons and session blocks, plus ${list}, which record no duration.`;
+            })()}
+          </p>
+        ) : null}
 
         {/* --- Not started ------------------------------------------------- */}
         {!session && preview ? (
