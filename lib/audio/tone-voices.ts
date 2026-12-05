@@ -69,12 +69,30 @@ export interface ToneVoiceWord {
   audio: Record<string, ToneVoiceClip>;
 }
 
-export interface ToneVoiceSyllable {
-  /** Tone-stripped pinyin, e.g. `"ma"`. Two syllables never share this. */
+export interface ToneVoiceSyllable {  /** Tone-stripped pinyin, e.g. `"ma"`. Two syllables never share this. */
   plain: string;
   /** Lowest HSK band in which these characters are taught. */
   band: number;
   words: ToneVoiceWord[];
+}
+
+/**
+ * A two-syllable word recorded as one utterance.
+ *
+ * No cutting is involved: the prompt *is* the whole recording, so there is no
+ * boundary to misplace. The drill attaches this clip only when the prompt's
+ * written word matches `hanzi` exactly, because options are shown as text and
+ * the clip is the only claim about sound.
+ */
+export interface ToneVoiceWordEntry {
+  hanzi: string;
+  pinyin: string;
+  /** Tone-stripped pinyin. */
+  plain: string;
+  /** Surface tones per syllable, sandhi already applied. */
+  tones: number[];
+  band: number;
+  audio: Record<string, ToneVoiceClip>;
 }
 
 export interface ToneVoiceManifest {
@@ -96,6 +114,11 @@ export interface ToneVoiceManifest {
    * exactly what the four-option drill assumes. Never used by that drill.
    */
   partial?: ToneVoiceSyllable[];
+  /**
+   * Two-syllable words, one whole-utterance recording per voice. Used by the
+   * pair drill's sequence mode; the four-option drill never reads these.
+   */
+  words?: ToneVoiceWordEntry[];
 }
 
 const MANIFEST_RELATIVE = ["content", "generated", "tone-voices.json"] as const;
@@ -154,12 +177,52 @@ export function parseToneVoiceManifest(text: string | null): ToneVoiceManifest {
     partial.push(parsed);
   }
 
+  // Whole-word recordings for the pair drill's two-syllable mode.
+  const words: ToneVoiceWordEntry[] = [];
+  const wordsRaw = Array.isArray(record.words) ? record.words : [];
+  for (const value of wordsRaw) {
+    if (typeof value !== "object" || value === null) continue;
+    const entry = value as Record<string, unknown>;
+    if (typeof entry.hanzi !== "string" || !entry.hanzi) continue;
+    if (typeof entry.pinyin !== "string") continue;
+    if (!Array.isArray(entry.tones)) continue;
+    const tones = entry.tones.filter(
+      (tone): tone is number => typeof tone === "number" && tone >= 1 && tone <= 4,
+    );
+    if (tones.length !== 2) continue;
+    const audio: Record<string, ToneVoiceClip> = {};
+    if (typeof entry.audio === "object" && entry.audio !== null) {
+      for (const [talker, clip] of Object.entries(entry.audio as Record<string, unknown>)) {
+        if (typeof clip !== "object" || clip === null) continue;
+        const file = (clip as Record<string, unknown>).file;
+        if (typeof file !== "string" || !file) continue;
+        const bytes = (clip as Record<string, unknown>).bytes;
+        const fallback = (clip as Record<string, unknown>).fallback === true;
+        audio[talker] = {
+          file,
+          bytes: typeof bytes === "number" ? bytes : 0,
+          ...(fallback ? { fallback: true } : {}),
+        };
+      }
+    }
+    if (Object.keys(audio).length === 0) continue;
+    words.push({
+      hanzi: entry.hanzi,
+      pinyin: entry.pinyin,
+      plain: typeof entry.plain === "string" ? entry.plain : "",
+      tones,
+      band: typeof entry.band === "number" ? Math.floor(entry.band) : 1,
+      audio,
+    });
+  }
+
   return {
     generatedAt: typeof record.generatedAt === "string" ? record.generatedAt : "",
     provider: typeof record.provider === "string" ? record.provider : "",
     talkers,
     syllables,
     partial,
+    words,
   };
 }
 

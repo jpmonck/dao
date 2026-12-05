@@ -110,6 +110,45 @@ test("a talker missing a clip disqualifies every syllable from that voice", () =
   assert.equal(talkers.length, 5);
 });
 
+test("two-syllable words parse only when they really have two labelled tones", () => {
+  const raw = {
+    talkers: { a1: { gender: "female", label: "A1" } },
+    syllables: [],
+    words: [
+      { hanzi: "可以", pinyin: "kěyǐ", plain: "keyi", tones: [3, 3], band: 1, audio: { a1: clip() } },
+      // Three tones is a different drill; one is a syllable.
+      { hanzi: "办公室", pinyin: "bàngōngshì", plain: "bangongshi", tones: [4, 1, 4], band: 1, audio: { a1: clip() } },
+      { hanzi: "妈", pinyin: "mā", plain: "ma", tones: [1], band: 1, audio: { a1: clip() } },
+      // No audio is nothing to play.
+      { hanzi: "刻意", pinyin: "kèyì", plain: "keyi", tones: [4, 4], band: 1, audio: {} },
+    ],
+  };
+  const parsed = parseToneVoiceManifest(JSON.stringify(raw));
+  assert.deepEqual(parsed.words?.map((word) => word.hanzi), ["可以"]);
+  assert.equal(parsed.syllables.length, 0);
+});
+
+test("a bare-character fallback flag survives the round trip", () => {
+  // The drill declines these, so losing the flag would start teaching flat
+  // contours again.
+  const raw = {
+    talkers: { a1: { gender: "female", label: "A1" } },
+    syllables: [],
+    words: [
+      {
+        hanzi: "可以",
+        pinyin: "kěyǐ",
+        plain: "keyi",
+        tones: [3, 3],
+        band: 1,
+        audio: { a1: { file: "/x.mp3", bytes: 10, fallback: true } },
+      },
+    ],
+  };
+  const parsed = parseToneVoiceManifest(JSON.stringify(raw));
+  assert.equal(parsed.words?.[0].audio.a1.fallback, true);
+});
+
 test("malformed manifests degrade to empty rather than throwing", () => {
   assert.equal(parseToneVoiceManifest(null).syllables.length, 0);
   assert.equal(parseToneVoiceManifest("not json").syllables.length, 0);

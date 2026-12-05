@@ -10,8 +10,8 @@ import {
 } from "@/lib/drills/minimal-pairs";
 import { loadToneVoiceManifest } from "@/lib/audio/tone-voices";
 import {
-  indexRecordedSyllables,
-  rebuildTrialFromRecording,
+  indexRecorded,
+  rebuildTrial,
   recordedCount,
 } from "@/lib/drills/tone-pair-audio";
 import { displaySerif } from "@/lib/fonts/display";
@@ -76,17 +76,28 @@ export default async function ToneDrillPage({
     syllables,
     focus,
   });
-  // Prefer the recorded quartet where one exists for the syllable: the clip and
-  // the options are then built from the same authored set, so the character the
-  // learner hears is the character marked correct. Trials without a bundle keep
-  // the synthesised path and say so.
+  // Prefer the recording wherever one exists for what is actually spoken: for a
+  // single syllable, the quartet it came from; for a two-syllable word, the
+  // whole-word clip. Either way the audio and the marked answer come from the
+  // same authored source. Trials with nothing recorded keep the synthesised
+  // path and say so.
   const manifest = loadToneVoiceManifest();
-  const recorded = indexRecordedSyllables(manifest);
+  const recorded = indexRecorded(manifest);
   const trials = picked.map((trial, position) =>
-    rebuildTrialFromRecording(trial, recorded, manifest, position),
+    rebuildTrial(trial, recorded, manifest, position),
   );
   const recordedPrompts = recordedCount(trials);
   const stats = getMinimalPairStats(index);
+  // When this band has nothing to draw, find the ones that do. Asking the same
+  // picker the drill uses is the only way to be sure a suggested band is real.
+  const elsewhere =
+    trials.length === 0
+      ? BANDS.filter(
+          (candidate) =>
+            pickTrials({ index, count: 1, bands: [candidate], seed, syllables, focus })
+              .length > 0,
+        )
+      : [];
   const bandStats = stats.byBand[String(band)];
   const sizeStats = stats.bySyllables[String(syllables)];
 
@@ -211,14 +222,60 @@ export default async function ToneDrillPage({
           <h2 id="drill-heading" className="sr-only">
             Tone pair drill
           </h2>
-          <TonePairDrill
-            trials={trials}
-            band={band}
-            count={TRIAL_COUNT}
-            initialSeed={seed}
-            syllables={syllables}
-            focus={focus}
-          />
+          {trials.length === 0 ? (
+            <div className="rounded-card border border-border bg-muted/40 p-5">
+              <p className="text-sm text-foreground">
+                {BAND_LABELS[band]} has no {syllables === 1 ? "single-tone" : "two-syllable"}{" "}
+                contrasts yet: a minimal pair needs two words that differ only in tone, and
+                this band does not have two at the same level.
+              </p>
+              {elsewhere.length > 0 ? (
+                <>
+                  <p className="mt-2 text-sm text-muted-foreground">
+                    These bands do have {syllables === 1 ? "single-tone" : "two-syllable"} pairs:
+                  </p>
+                  <ul className="mt-3 flex flex-wrap gap-2">
+                    {elsewhere.map((candidate) => (
+                      <li key={candidate}>
+                        <Link
+                          href={`/drills/tone?band=${candidate}&syllables=${syllables}`}
+                          className="rounded-chip border border-border bg-background px-3 py-1.5 text-sm text-foreground underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                        >
+                          {BAND_LABELS[candidate]}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              ) : null}
+              <p className="mt-3 text-sm text-muted-foreground">
+                {syllables === 2 ? (
+                  <Link
+                    href={`/drills/tone?band=${band}&syllables=1`}
+                    className="underline underline-offset-4 hover:text-foreground"
+                  >
+                    Practise single tones at this band instead.
+                  </Link>
+                ) : (
+                  <Link
+                    href="/drills/tone"
+                    className="underline underline-offset-4 hover:text-foreground"
+                  >
+                    Back to the tone drill.
+                  </Link>
+                )}
+              </p>
+            </div>
+          ) : (
+            <TonePairDrill
+              trials={trials}
+              band={band}
+              count={TRIAL_COUNT}
+              initialSeed={seed}
+              syllables={syllables}
+              focus={focus}
+            />
+          )}
         </section>
       </div>
     </div>

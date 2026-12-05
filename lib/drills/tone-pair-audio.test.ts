@@ -1,14 +1,23 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import type { ToneVoiceManifest, ToneVoiceSyllable } from "@/lib/audio/tone-voices";
+import type {
+  ToneVoiceManifest,
+  ToneVoiceSyllable,
+  ToneVoiceWordEntry,
+} from "@/lib/audio/tone-voices";
 import type { TonePairItem, TonePairTrial } from "@/lib/drills/minimal-pairs";
 import {
+  attachWordRecording,
+  indexRecorded,
   indexRecordedSyllables,
+  indexRecordedWords,
   plainOf,
   recordedCount,
+  rebuildTrial,
   rebuildTrialFromRecording,
   talkerForTrial,
+  talkerForWord,
 } from "./tone-pair-audio";
 
 /**
@@ -44,6 +53,49 @@ function syllable(
 
 function manifestOf(syllables: ToneVoiceSyllable[]): ToneVoiceManifest {
   return { generatedAt: "2026-12-04T00:00:00.000Z", provider: "test", talkers: TALKERS, syllables };
+}
+
+/** A two-syllable word recorded whole, one utterance per voice. */
+function wordEntry(
+  hanzi: string,
+  pinyin: string,
+  tones: Array<1 | 2 | 3 | 4>,
+  overrides: Record<string, { file: string; bytes: number; fallback?: boolean }> = {},
+): ToneVoiceWordEntry {
+  return {
+    hanzi,
+    pinyin,
+    plain: plainOf(pinyin),
+    tones,
+    band: 1,
+    audio: {
+      t1: { file: `/audio/tone-voices/${hanzi}-t1.mp3`, bytes: 100 },
+      t2: { file: `/audio/tone-voices/${hanzi}-t2.mp3`, bytes: 100 },
+      ...overrides,
+    },
+  };
+}
+
+function wordTrial(
+  prompt: TonePairItem,
+  options: TonePairItem[],
+): TonePairTrial {
+  return {
+    id: "word-1",
+    prompt: {
+      hanzi: prompt.hanzi,
+      pinyin: prompt.pinyin,
+      tones: prompt.tones,
+      gloss: prompt.gloss,
+    },
+    options,
+    correctIndex: options.findIndex((option) => option.hanzi === prompt.hanzi),
+    contrast: "same-syllable",
+  };
+}
+
+function two(hanzi: string, pinyin: string, tones: Array<1 | 2 | 3 | 4>): TonePairItem {
+  return { hanzi, pinyin, plain: plainOf(pinyin), key: plainOf(pinyin), tones, band: 1, gloss: "" };
 }
 
 function item(hanzi: string, pinyin: string, tone: 1 | 2 | 3 | 4): TonePairItem {
@@ -261,6 +313,109 @@ describe("rebuildTrialFromRecording", () => {
     assert.equal(result.options.length, 2);
     assert.deepEqual(result.options.map((o) => o.tones[0]).sort(), [1, 2]);
     assert.equal(result.options[result.correctIndex].hanzi, "麻");
+  });
+});
+
+describe("attachWordRecording", () => {
+  const KE_YI = wordEntry("可以", "kěyǐ", [3, 3]);
+  const manifest = (): ToneVoiceManifest => ({ ...manifestOf([MA]), words: [KE_YI] });
+
+  it("attaches the whole-word clip and leaves the options alone", () => {
+    // The clip is the prompt, so nothing on screen needs rebuilding: the options
+    // are text and are never played.
+    const trial = wordTrial(two("可以", "kěyǐ", [3, 3]), [
+      two("可以", "kěyǐ", [3, 3]),
+      two("刻意", "kèyì", [4, 4]),
+    ]);
+    const result = attachWordRecording(trial, indexRecordedWords(manifest()), manifest(), 0);
+    assert.equal(result.recorded?.audio, "/audio/tone-voices/可以-t1.mp3");
+    assert.equal(result.options.length, 2);
+    assert.equal(result.correctIndex, 0);
+    assert.equal(result.prompt.hanzi, "可以");
+  });
+
+  it("refuses a word that speaks a different tone sequence", () => {
+    // Same characters, different label: marking against a contour nobody spoke.
+    const trial = wordTrial(two("可以", "kěyǐ", [2, 3]), [
+      two("可以", "kěyǐ", [2, 3]),
+      two("刻意", "kèyì", [4, 4]),
+    ]);
+    const result = attachWordRecording(trial, indexRecordedWords(manifest()), manifest(), 0);
+    assert.equal(result.recorded, null);
+  });
+
+  it("refuses a word that was never recorded", () => {
+    const trial = wordTrial(two("刻意", "kèyì", [4, 4]), [
+      two("可以", "kěyǐ", [3, 3]),
+      two("刻意", "kèyì", [4, 4]),
+    ]);
+    assert.equal(
+      attachWordRecording(trial, indexRecordedWords(manifest()), manifest(), 0).recorded,
+      null,
+    );
+  });
+
+  it("refuses a clip flagged as a bare-character fallback", () => {
+    const flagged = wordEntry("可以", "kěyǐ", [3, 3], {
+      t1: { file: "/a.mp3", bytes: 1, fallback: true },
+      t2: { file: "/b.mp3", bytes: 1, fallback: true },
+    });
+    const m: ToneVoiceManifest = { ...manifestOf([MA]), words: [flagged] };
+    const trial = wordTrial(two("可以", "kěyǐ", [3, 3]), [two("可以", "kěyǐ", [3, 3])]);
+    assert.equal(attachWordRecording(trial, indexRecordedWords(m), m, 0).recorded, null);
+  });
+
+  it("refuses a clip that was never written", () => {
+    // A failed synthesis leaves bytes 0; playing it is a 404 in the learner's
+    // ear, which is worse than the synthesised fallback.
+    const missing = wordEntry("可以", "kěyǐ", [3, 3], {
+      t1: { file: "/a.mp3", bytes: 0 },
+      t2: { file: "/b.mp3", bytes: 0 },
+    });
+    const m: ToneVoiceManifest = { ...manifestOf([MA]), words: [missing] };
+    const trial = wordTrial(two("可以", "kěyǐ", [3, 3]), [two("可以", "kěyǐ", [3, 3])]);
+    assert.equal(attachWordRecording(trial, indexRecordedWords(m), m, 0).recorded, null);
+  });
+
+  it("rotates past a voice with no clip", () => {
+    const partial = wordEntry("可以", "kěyǐ", [3, 3]);
+    delete (partial.audio as Record<string, unknown>).t1;
+    const m: ToneVoiceManifest = { ...manifestOf([MA]), words: [partial] };
+    assert.equal(talkerForWord(m, 0, partial), "t2");
+  });
+});
+
+describe("rebuildTrial", () => {
+  it("routes one syllable to the quartet path", () => {
+    const m = manifestOf([MA]);
+    const index = indexRecorded(m);
+    const result = rebuildTrial(
+      trialWith(item("麻", "má", 2), [item("麻", "má", 2), item("马", "mǎ", 3)]),
+      index,
+      m,
+      0,
+    );
+    assert.equal(result.recorded?.talker, "t1");
+    assert.equal(result.prompt.hanzi, "麻");
+  });
+
+  it("routes two syllables to the whole-word path", () => {
+    const m: ToneVoiceManifest = { ...manifestOf([MA]), words: [wordEntry("可以", "kěyǐ", [3, 3])] };
+    const result = rebuildTrial(
+      wordTrial(two("可以", "kěyǐ", [3, 3]), [two("可以", "kěyǐ", [3, 3])]),
+      indexRecorded(m),
+      m,
+      0,
+    );
+    assert.equal(result.recorded?.audio, "/audio/tone-voices/可以-t1.mp3");
+  });
+
+  it("leaves a longer trial synthesised rather than guessing", () => {
+    const m = manifestOf([MA]);
+    const three = wordTrial(two("办公室", "bàngōngshì", [4, 1, 4]), [
+      two("办公室", "bàngōngshì", [4, 1, 4]),
+    ]);
+    assert.equal(rebuildTrial(three, indexRecorded(m), m, 0).recorded, null);
   });
 });
 

@@ -44,6 +44,7 @@
     "tone:sheet": "tsx scripts/tone-recording-sheet.ts",
     "tone:ingest": "tsx scripts/ingest-tone-recordings.ts",
     "tone:eval:human": "tsx scripts/eval-tone-human.ts",
+    "tone:verify": "tsx scripts/verify-tone-clips.ts",
     "vocab:build": "tsx scripts/build-vocab-order.ts",
     "audio:sandhi": "tsx scripts/generate-sandhi-audio.ts",
     "audio:news": "tsx scripts/generate-sandhi-audio.ts --kind news",

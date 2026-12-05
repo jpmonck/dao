@@ -12,7 +12,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { cutQuartet, encodeWavPcm16 } from "./quartet-cut";
+import { cutQuartet, encodeWavPcm16, trimToVoiced } from "./quartet-cut";
 import { decodeWavToMonoFloat32 } from "../pronunciation/tone-scorer";
 
 const RATE = 16_000;
@@ -66,6 +66,40 @@ test("refuses audio with fewer syllables than asked for", () => {
   assert.equal(cutQuartet(single, RATE), null);
   assert.equal(cutQuartet(new Float32Array(0), RATE), null);
   assert.equal(cutQuartet(new Float32Array(RATE), RATE), null);
+});
+
+test("trims the padding a synthesiser leaves around a word", () => {
+  // Measured on these voices: about 0.2 s before and 0.9 s after a
+  // two-syllable word. Left in, the drill plays the prompt and then waits.
+  const lead = Math.round(0.2 * RATE);
+  const body = Math.round(0.4 * RATE);
+  const tail = Math.round(0.9 * RATE);
+  const padded = new Float32Array(lead + body + tail);
+  for (let index = 0; index < body; index += 1) {
+    padded[lead + index] = 0.5 * Math.sin((2 * Math.PI * 220 * index) / RATE);
+  }
+
+  const cut = trimToVoiced(padded, RATE);
+  assert.ok(cut, "a padded word must trim");
+  const kept = (cut.to - cut.from) / RATE;
+  assert.ok(kept >= 0.4 && kept < 0.5, `kept ${kept}s, expected the 0.4s body`);
+  assert.ok(cut.from <= lead, `lead kept ${cut.from / RATE}s, expected at most 0.2s`);
+  assert.ok(cut.to < padded.length - tail / 2, "the 0.9s tail must go");
+});
+
+test("refuses to trim audio that is silent throughout", () => {
+  assert.equal(trimToVoiced(new Float32Array(RATE), RATE), null);
+  assert.equal(trimToVoiced(new Float32Array(0), RATE), null);
+});
+
+test("trimming an already-trimmed clip is a no-op", () => {
+  const samples = bursts([0.5], 300, 0);
+  const once = trimToVoiced(samples, RATE);
+  assert.ok(once);
+  const twice = trimToVoiced(samples.slice(once.from, once.to), RATE);
+  assert.ok(twice);
+  // Within a frame of hopping: the second pass must not eat the word.
+  assert.ok(Math.abs(twice.from) <= Math.round(0.05 * RATE));
 });
 
 test("wav encoder round-trips through the corpus decoder", () => {

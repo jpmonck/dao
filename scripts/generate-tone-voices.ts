@@ -63,15 +63,51 @@ import {
 import type {
   ToneVoiceManifest as ToneVoiceManifestShared,
   ToneVoiceWord,
+  ToneVoiceWordEntry,
 } from "@/lib/audio/tone-voices";
 import { DIALOGUE_TALKERS } from "@/lib/audio/dialogue-audio";
-import { cutQuartet, encodeWavPcm16 } from "@/lib/audio/quartet-cut";
+import { cutQuartet, encodeWavPcm16, trimToVoiced } from "@/lib/audio/quartet-cut";
 import { decodeWavToMonoFloat32 } from "@/lib/pronunciation/tone-scorer";
 import { buildMinimalPairIndex, type TonePairItem } from "@/lib/drills/minimal-pairs";
 
 const ROOT = process.cwd();
 const AUDIO_DIR = path.join(ROOT, "public", "audio", "tone-voices");
 const MANIFEST_PATH = path.join(ROOT, "content", "generated", "tone-voices.json");
+/**
+ * Clips that fell back to a bare character, as `talker|tone|text`.
+ *
+ * Persisted because a run only learns about fallbacks it renders: a second run
+ * over existing files would otherwise write a manifest with the flags erased.
+ */
+const FALLBACK_LOG_PATH = path.join(ROOT, "content", "generated", "tone-voice-fallbacks.json");
+
+function readFallbackLog(): string[] {
+  try {
+    const raw: unknown = JSON.parse(fs.readFileSync(FALLBACK_LOG_PATH, "utf8"));
+    if (!Array.isArray(raw)) return [];
+    return raw.filter((entry): entry is string => typeof entry === "string" && entry.includes("|"));
+  } catch {
+    return [];
+  }
+}
+
+function writeFallbackLog(keys: Iterable<string>): void {
+  const list = [...keys].sort();
+  fs.mkdirSync(path.dirname(FALLBACK_LOG_PATH), { recursive: true });
+  fs.writeFileSync(FALLBACK_LOG_PATH, `${JSON.stringify(list, null, 2)}\n`, "utf8");
+}
+
+/** Word entries from the manifest already on disk, or an empty list. */
+function readExistingManifestWords(): ToneVoiceWordEntry[] {
+  try {
+    const raw: unknown = JSON.parse(fs.readFileSync(MANIFEST_PATH, "utf8"));
+    if (typeof raw !== "object" || raw === null) return [];
+    const words = (raw as Record<string, unknown>).words;
+    return Array.isArray(words) ? (words as ToneVoiceWordEntry[]) : [];
+  } catch {
+    return [];
+  }
+}
 const SAMPLE_RATE = 16_000;
 
 const SEED = 20261128;
@@ -120,6 +156,10 @@ interface Options {
   concurrency: number;
   force: boolean;
   help: boolean;
+  /** Leave the two-syllable word clips alone, e.g. to re-derive syllable flags. */
+  skipWords: boolean;
+  /** Trim padding from word clips already on disk; no synthesis, no network. */
+  retrimWords: boolean;
 }
 
 const HELP = `Four-tone, six-voice pre-generation
@@ -133,6 +173,8 @@ Options:
   --dry-run          Report files/characters/cost; no network, no writes
   --concurrency N    Parallel synthesis jobs (default 4)
   --force            Re-synthesise files that already exist
+  --skip-words       Leave the two-syllable word clips untouched
+  --retrim-words     Trim padding from word clips on disk; no synthesis
   -h, --help         Show this help
 
 Environment:
@@ -155,6 +197,8 @@ function parseArgs(argv: string[]): Options {
     concurrency: 4,
     force: false,
     help: false,
+    skipWords: false,
+    retrimWords: false,
   };
 
   const args = [...argv];
@@ -182,6 +226,12 @@ function parseArgs(argv: string[]): Options {
         break;
       case "--force":
         options.force = true;
+        break;
+      case "--skip-words":
+        options.skipWords = true;
+        break;
+      case "--retrim-words":
+        options.retrimWords = true;
         break;
       case "-h":
       case "--help":
@@ -243,6 +293,17 @@ function sha1(value: string): string {
  */
 function slugFor(quartet: string, tone: number, voice: string): string {
   return `tone-voices/${sha1(`tone-voices|zh|${voice}|${quartet}|${tone}`)}.mp3`;
+}
+
+/**
+ * Clip name for a whole-word recording.
+ *
+ * A separate hash namespace from the syllable clips: the same two characters
+ * can be a syllable pair *and* appear in a list, and the two files are made
+ * differently, so they must not share a name.
+ */
+function slugForWord(word: string, voice: string): string {
+  return `tone-voices/${sha1(`tone-words|zh|${voice}|${word}`)}.mp3`;
 }
 
 interface SyllablePlan {
@@ -371,6 +432,58 @@ function planFrom(plain: string, byTone: Map<number, TonePairItem>): SyllablePla
 function byBandThenSound(a: SyllablePlan, b: SyllablePlan): number {
   if (a.band !== b.band) return a.band - b.band;
   return a.plain.localeCompare(b.plain);
+}
+
+/**
+ * Two-syllable words for the pair drill's sequence mode.
+ *
+ * Unlike a single syllable, a word needs no cutting: the whole utterance *is*
+ * the prompt, so whatever the voice says becomes the clip and there is no
+ * boundary to get wrong. That is why this half of the drill needs no
+ * segmentation research — only a contour check, which `scripts/verify-tone-clips.ts`
+ * performs.
+ */
+interface WordPlan {
+  hanzi: string;
+  pinyin: string;
+  plain: string;
+  tones: Array<1 | 2 | 3 | 4>;
+  band: number;
+}
+
+function selectTwoSyllableWords(bands?: ReadonlySet<number>): WordPlan[] {
+  const index = buildMinimalPairIndex();
+  const words: WordPlan[] = [];
+  const seen = new Set<string>();
+
+  for (const [, items] of index) {
+    for (const item of items) {
+      if (item.tones.length !== 2) continue;
+      if (item.hanzi.length !== 2) continue;
+      if (bands && !bands.has(item.band)) continue;
+      // Keyed by the written word: the clip must speak exactly these two
+      // characters, so the hanzi is the only safe identity.
+      if (seen.has(item.hanzi)) continue;
+      const tones = item.tones.filter(
+        (tone): tone is 1 | 2 | 3 | 4 => tone >= 1 && tone <= 4,
+      );
+      if (tones.length !== 2) continue;
+      seen.add(item.hanzi);
+      words.push({
+        hanzi: item.hanzi,
+        pinyin: item.pinyin,
+        plain: item.plain,
+        tones,
+        band: item.band,
+      });
+    }
+  }
+
+  words.sort((a, b) => {
+    if (a.band !== b.band) return a.band - b.band;
+    return a.hanzi.localeCompare(b.hanzi);
+  });
+  return words;
 }
 
 interface ClipPlan {
@@ -552,8 +665,62 @@ async function runPool<T>(
   await Promise.all(runners);
 }
 
-function formatBytes(bytes: number): string {
-  if (bytes < 1024) return `${bytes} B`;
+/**
+ * Trim the padding out of word clips already on disk.
+ *
+ * The first render wrote the synthesiser's bytes as they came, so those files
+ * carry about a second of trailing silence each. Trimming them here rather than
+ * re-synthesising costs nothing, needs no network, and is idempotent — running
+ * it twice trims an already-trimmed clip to itself.
+ */
+async function retrimWordClips(): Promise<void> {
+  requireFfmpeg();
+  const manuscript = readExistingManifestWords();
+  if (manuscript.length === 0) {
+    console.error("No two-syllable words in the manifest; nothing to trim.");
+    process.exitCode = 1;
+    return;
+  }
+  let done = 0;
+  let trimmed = 0;
+  let before = 0;
+  let after = 0;
+  for (const word of manuscript) {
+    for (const clip of Object.values(word.audio)) {
+      const absolute = path.join(ROOT, "public", clip.file.replace(/^\//, ""));
+      let bytes: Uint8Array;
+      try {
+        bytes = fs.readFileSync(absolute);
+      } catch {
+        continue;
+      }
+      before += bytes.length;
+      const samples = decodeMp3(bytes);
+      const cut = trimToVoiced(samples, SAMPLE_RATE);
+      if (cut && (cut.from > 0 || cut.to < samples.length)) {
+        const out = encodeMp3(samples.slice(cut.from, cut.to));
+        if (out.length < bytes.length) {
+          fs.writeFileSync(absolute, out);
+          trimmed += 1;
+          after += out.length;
+        } else {
+          after += bytes.length;
+        }
+      } else {
+        after += bytes.length;
+      }
+      done += 1;
+      if (done % 500 === 0) console.log(`  ${done} clips inspected`);
+    }
+  }
+  console.log("\nDone");
+  console.log(`  clips inspected: ${done}`);
+  console.log(`  clips trimmed:   ${trimmed}`);
+  console.log(`  size:            ${formatBytes(before)} -> ${formatBytes(after)}`);
+  console.log("  manifest:        bytes changed; regenerate to record them");
+}
+
+function formatBytes(bytes: number): string {  if (bytes < 1024) return `${bytes} B`;
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
@@ -563,6 +730,10 @@ async function main(): Promise<void> {
   const options = parseArgs(process.argv.slice(2));
   if (options.help) {
     console.log(HELP);
+    return;
+  }
+  if (options.retrimWords) {
+    await retrimWordClips();
     return;
   }
 
@@ -647,12 +818,67 @@ async function main(): Promise<void> {
   const partialPlans = selectPartialSyllables(complete);
   for (const plan of partialPlans) manifest.partial!.push(compile(plan));
 
+  // Whole-word recordings for the pair drill's two-syllable mode. Each word is
+  // one utterance per voice, written as-is: there is no list to cut, so the
+  // only thing that can go wrong is the contour, which the verifier measures.
+interface WordJob {
+  absolute: string;
+  text: string;
+  voice: string;
+  talker: string;
+}
+
+/**
+ * Write a synthesised word after trimming its padding.
+ *
+ * Falls back to writing the raw audio if the trim finds nothing voiced: a clip
+ * with dead air is worse than it should be, but an absent clip is worse than
+ * that, because the drill then synthesises in the learner's own OS voice.
+ */
+function writeTrimmedWord(job: WordJob, audio: Uint8Array): void {
+  fs.mkdirSync(path.dirname(job.absolute), { recursive: true });
+  try {
+    const samples = decodeMp3(audio);
+    const cut = trimToVoiced(samples, SAMPLE_RATE);
+    if (cut) {
+      fs.writeFileSync(job.absolute, encodeMp3(samples.slice(cut.from, cut.to)));
+      return;
+    }
+  } catch {
+    /* fall through to the untrimmed bytes */
+  }
+  fs.writeFileSync(job.absolute, audio);
+}
+  const wordJobs: WordJob[] = [];
+  const wordPlans = options.skipWords ? [] : selectTwoSyllableWords();
+  // Keep the words already in the manifest when this run is not touching them:
+  // writing an empty array would orphan every clip and make the drill synthesise.
+  const previousWords = options.skipWords ? readExistingManifestWords() : null;
+  manifest.words =
+    previousWords ??
+    wordPlans.map((word) => {
+      const audio: Record<string, ToneVoiceClip> = {};
+      for (const talker of TONE_TALKERS) {
+        const slug = slugForWord(word.hanzi, talker.voice);
+        audio[talker.id] = { file: `/audio/${slug}`, bytes: 0 };
+        wordJobs.push({
+          absolute: path.join(ROOT, "public", "audio", slug),
+          text: word.hanzi,
+          voice: talker.voice,
+          talker: talker.id,
+        });
+      }
+      return { ...word, audio };
+    });
+
   const clipList = quartets.flatMap((quartet) => quartet.clips);
   const totalChars = quartets.reduce(
     (total, quartet) => total + Array.from(quartet.text).length,
     0,
   );
-  const estimatedCost = estimateCostUsd(totalChars);
+  // Words are billed too: a short estimate is a lie that shows up on the bill.
+  const wordChars = wordPlans.reduce((total, word) => total + Array.from(word.hanzi).length, 0);
+  const estimatedCost = estimateCostUsd(totalChars + wordChars);
 
   const needed = quartets.filter((quartet) => {
     if (options.force) return true;
@@ -665,6 +891,15 @@ async function main(): Promise<void> {
     });
   });
 
+  const neededWords = wordJobs.filter((job) => {
+    if (options.force) return true;
+    try {
+      return fs.statSync(job.absolute).size <= 0;
+    } catch {
+      return true;
+    }
+  });
+
   const wordCount = (list: ReadonlyArray<{ words: unknown[] }>) =>
     list.reduce((total, entry) => total + entry.words.length, 0);
 
@@ -672,11 +907,12 @@ async function main(): Promise<void> {
   console.log(`  four-tone:       ${plans.length} syllables (usable by the 4-option drill)`);
   console.log(`  two/three-tone:  ${partialPlans.length} syllables (pair drill only)`);
   console.log(`  words:           ${wordCount(manifest.syllables) + wordCount(manifest.partial ?? [])}`);
+  console.log(`  two-syllable:    ${wordPlans.length} words, spoken whole (pair drill only)`);
   console.log(`  talkers:         ${TONE_TALKERS.length} (${TONE_TALKERS.map((t) => t.label).join(", ")})`);
-  console.log(`  utterances:      ${quartets.length} (a spoken list per talker, cut into one clip per tone)`);
-  console.log(`  clips:           ${clipList.length}`);
-  console.log(`  utterances to render: ${needed.length}`);
-  console.log(`  characters:      ${totalChars} (unique utterance text)`);
+  console.log(`  utterances:      ${quartets.length + wordJobs.length} (list per talker, or one word)`);
+  console.log(`  clips:           ${clipList.length + wordJobs.length}`);
+  console.log(`  utterances to render: ${needed.length + neededWords.length}`);
+  console.log(`  characters:      ${totalChars + wordPlans.reduce((t, w) => t + Array.from(w.hanzi).length, 0)} (unique utterance text)`);
   console.log(
     `  estimated cost:  $${estimatedCost.toFixed(4)} at $${COST_PER_MILLION_CHARS}/1M characters`,
   );
@@ -695,7 +931,7 @@ async function main(): Promise<void> {
     return;
   }
   requireFfmpeg();
-  if (needed.length === 0) {
+  if (needed.length === 0 && neededWords.length === 0) {
     console.log("\nAll clips present; writing the manifest only.");
   }
 
@@ -706,6 +942,11 @@ async function main(): Promise<void> {
   const fallbacks: string[] = [];
   /** `talker|tone|text` for every clip that fell back to a bare character. */
   const fallbackKeys = new Set<string>();
+  // A run that renders nothing finds nothing, so the list is persisted rather
+  // than re-derived: without this, a second run would erase the flags and start
+  // teaching flat contours again. It is a property of the generation history,
+  // so it is stored next to the manifest and read back on every run.
+  for (const key of readFallbackLog()) fallbackKeys.add(key);
 
   await runPool(needed, options.concurrency, async (quartet) => {
     const rendered = await renderQuartet(provider, quartet);
@@ -724,6 +965,26 @@ async function main(): Promise<void> {
     done += 1;
     if (done % 10 === 0 || done === needed.length) {
       console.log(`  ${done}/${needed.length} quartets rendered`);
+    }
+  });
+
+  // Whole words: synthesised, trimmed to their voiced core, then written. A
+  // word that will not render is reported and left absent, which makes the
+  // drill synthesise rather than play a wrong clip.
+  let wordsDone = 0;
+  await runPool(neededWords, options.concurrency, async (job) => {
+    try {
+      const audio = await synthesizeWithRetry(provider, job.text, job.voice);
+      writeTrimmedWord(job, audio);
+      written += 1;
+    } catch (error) {
+      failures.push(
+        `${job.talker} ${job.text}: ${error instanceof Error ? error.message : String(error)}`,
+      );
+    }
+    wordsDone += 1;
+    if (wordsDone % 50 === 0 || wordsDone === neededWords.length) {
+      console.log(`  ${wordsDone}/${neededWords.length} words rendered`);
     }
   });
 
@@ -749,8 +1010,20 @@ async function main(): Promise<void> {
     }
   }
 
+  for (const word of manifest.words ?? []) {
+    for (const clip of Object.values(word.audio)) {
+      try {
+        clip.bytes = fs.statSync(path.join(ROOT, "public", clip.file)).size;
+        totalBytes += clip.bytes;
+      } catch {
+        clip.bytes = 0;
+      }
+    }
+  }
+
   fs.mkdirSync(path.dirname(MANIFEST_PATH), { recursive: true });
   fs.writeFileSync(MANIFEST_PATH, `${JSON.stringify(manifest, null, 2)}\n`, "utf8");
+  writeFallbackLog(fallbackKeys);
 
   console.log("\nDone");
   console.log(`  clips written:   ${written}`);

@@ -167,6 +167,46 @@ export function cutQuartet(
   return cuts;
 }
 
+/**
+ * Trim leading and trailing room tone from one clip, or null when nothing
+ * voiced is left.
+ *
+ * A cut quartet piece is trimmed by `cutQuartet` because the list supplies its
+ * own edges. A whole word has no cut, so the synthesiser's padding is whatever
+ * it chose: measured on these voices, roughly 0.2 s before and 0.9 s after a
+ * two-syllable word. Left in, the learner hears the prompt and then waits — and
+ * the file is three times the size it needs to be.
+ *
+ * The same 15% of local peak threshold as the cut, so both paths agree on where
+ * speech starts.
+ */
+export function trimToVoiced(
+  samples: Float32Array,
+  sampleRate: number,
+): QuartetCut | null {
+  if (samples.length === 0) return null;
+  const frames = rmsFrames(samples, sampleRate);
+  if (frames.length === 0) return null;
+  const peak = Math.max(...frames);
+  if (peak < 1e-6) return null;
+
+  const hop = Math.max(1, Math.round((HOP_MS / 1000) * sampleRate));
+  const frame = Math.max(1, Math.round((FRAME_MS / 1000) * sampleRate));
+  const floor = peak * LOCAL_FLOOR;
+
+  let from = frames.findIndex((value) => value >= floor);
+  let to = frames.length - 1 - [...frames].reverse().findIndex((value) => value >= floor);
+  if (from < 0 || to < from) return null;
+
+  // A 20 ms pad keeps the attack and release from being clipped off, which
+  // would click.
+  const pad = Math.round(0.02 * sampleRate);
+  return {
+    from: Math.max(0, from * hop - pad),
+    to: Math.min(samples.length, (to - 1) * hop + frame + pad),
+  };
+}
+
 /** 16-bit mono WAV. Browser-safe: no `Buffer`, no `node:` imports. */
 export function encodeWavPcm16(samples: Float32Array, sampleRate: number): Uint8Array {
   const bytes = 44 + samples.length * 2;

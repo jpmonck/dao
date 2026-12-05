@@ -102,6 +102,18 @@ interface AzureTokenCache {
 let azureTokenCache: AzureTokenCache | null = null;
 let azureTokenInFlight: Promise<string> | null = null;
 
+/**
+ * How long a single network call may take before it is abandoned.
+ *
+ * Without this a hung socket never settles: `fetch` has no default timeout, so
+ * one stalled request blocks a generation worker forever and the run sits at
+ * zero CPU looking healthy. A bounded failure is recoverable — the retry loop
+ * sees an error and tries again, and a run that ends with a reported failure is
+ * honest about what it did not do.
+ */
+const TOKEN_TIMEOUT_MS = 15_000;
+const SYNTH_TIMEOUT_MS = 45_000;
+
 async function requestAzureToken(region: string, key: string): Promise<string> {
   const response = await fetch(AZURE_TOKEN_URL(region), {
     method: "POST",
@@ -109,6 +121,7 @@ async function requestAzureToken(region: string, key: string): Promise<string> {
       "Ocp-Apim-Subscription-Key": key,
       "Content-Type": "application/x-www-form-urlencoded",
     },
+    signal: AbortSignal.timeout(TOKEN_TIMEOUT_MS),
   });
 
   if (!response.ok) {
@@ -211,6 +224,7 @@ export function azureProvider(): TtsProvider {
             "User-Agent": "dao-audio-generator",
           },
           body: ssml,
+          signal: AbortSignal.timeout(SYNTH_TIMEOUT_MS),
         });
 
       let token = await getAzureToken(region, key);
@@ -291,6 +305,7 @@ export function elevenlabsProvider(): TtsProvider {
             text: req.text,
             model_id: ELEVENLABS_MODEL,
           }),
+          signal: AbortSignal.timeout(SYNTH_TIMEOUT_MS),
         },
       );
 
