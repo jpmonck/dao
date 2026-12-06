@@ -35,6 +35,21 @@
  * in-memory slice before MP3 encoding: frame padding around a 300 ms clip moves
  * the contour enough to flip a verdict, and a generator optimising that reading
  * would be tuning a file nobody plays.
+ *
+ * ## What this does not measure: register
+ *
+ * The verdict is a shape, in semitones relative to the clip's own median pitch,
+ * so it says nothing about *how high* the syllable sat in the voice. That matters
+ * for one case: a third tone realised as a low level — the half-third tone, which
+ * is what a non-final third tone actually is — reads as `level` here and counts
+ * as a miss, even though it is audibly not a first tone. Measured on 包: Xiaoxiao
+ * sings T3 as a level 9.2 st below her T1, and Yunxi 7.7 st below, which is a
+ * correct low tone by any ear and a miss by this classifier.
+ *
+ * Worth knowing when reading the numbers: the corpus's 62% is a *floor* on how
+ * many third tones are usable, not a ceiling. Teaching those low levels as first
+ * tones would be the error; the drills pair the shape with the syllable's own
+ * take, never with a first tone.
  */
 
 export type ToneShape = "level" | "rise" | "dip" | "fall" | "unclear";

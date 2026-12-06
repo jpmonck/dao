@@ -93,7 +93,11 @@ export interface ToneVoiceWord {
  * measured instead of asserting that every clip is good.
  */
 export interface ToneVoiceTake {
-  /** The carrier that won, e.g. `plain` or `t3+啊`. */
+  /**
+   * The carrier that won: `plain`, `t3+呢`, or `mixed(...)` when no single take
+   * read correctly on all four tones and the best-measuring clip was taken per
+   * tone.
+   */
   carrier: string;
   /** How many of the syllable's tones read as their own contour (0–4). */
   matched: number;

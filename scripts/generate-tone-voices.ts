@@ -69,7 +69,7 @@ import type {
 import { DIALOGUE_TALKERS } from "@/lib/audio/dialogue-audio";
 import { cutQuartet, encodeWavPcm16, trimToVoiced } from "@/lib/audio/quartet-cut";
 import { readToneShape } from "@/lib/audio/tone-shape-audio";
-import { quartetScore, type ShapeReading } from "@/lib/audio/tone-shape";
+import { matchesTone, quartetScore, type ShapeReading } from "@/lib/audio/tone-shape";
 import { decodeWavToMonoFloat32 } from "@/lib/pronunciation/tone-scorer";
 import { buildMinimalPairIndex, type TonePairItem } from "@/lib/drills/minimal-pairs";
 
@@ -581,6 +581,16 @@ interface QuartetPlan {
   clips: ClipPlan[];
 }
 
+/** One utterance that can supply one or more of a quartet's tones. */
+interface CarrierCandidate {
+  label: string;
+  text: string;
+  /** How many items the utterance is cut into (1 = a whole utterance). */
+  count: number;
+  /** Tone → item index, in the order the clips are produced. */
+  slots: Array<{ tone: number; index: number }>;
+}
+
 /**
  * Carrier variants for one quartet, best-known first.
  *
@@ -590,23 +600,48 @@ interface QuartetPlan {
  * `马` measures as falling in 48% of the shipped clips and sounds like `骂`. That
  * is the drill's largest confusion and it is the audio's fault, not the ear's.
  *
- * Lengthening the syllable with a modal particle restores the dip — measured at
- * 4 of 6 voices with `马啊` and 4 of 6 with `马呀`, against 1 of 6 for the plain
- * list. No single particle fixes every voice, which is why these are candidates
- * that get measured rather than a replacement carrier that gets asserted.
+ * Measured on 马 across the six voices, third-tones by carrier: plain 1 of 6,
+ * `马呢` 6 of 6, `马啊` 4, `马哟` 4, `马呀` 3, `马哇` 3, `马儿` 1. A syllable spoken
+ * alone as `马呢。` dips in 5 of 6, which is why the last candidate is the third
+ * syllable on its own: phrase-final position is where the full contour is
+ * obligatory, and 呢 keeps the syllable from being a clipped citation form.
+ *
+ * No single carrier is best for every syllable in every voice, so these are
+ * candidates that get measured rather than a replacement that gets asserted.
  */
-function carrierCandidates(tones: ReadonlyArray<{ hanzi: string; tone: number }>): Array<{ label: string; text: string }> {
+function carrierCandidates(
+  tones: ReadonlyArray<{ hanzi: string; tone: number }>,
+): CarrierCandidate[] {
   const hanzi = tones.map((entry) => entry.hanzi);
-  const plain = `${hanzi.join("，")}。`;
-  const candidates = [{ label: "plain", text: plain }];
+  // A partial syllable has two or three tones, not four, and the utterance is
+  // cut into that many pieces — so the slots come from the plan's own tones.
+  // Assuming four read past the end of the clip array and crashed the run.
+  const all = tones.map((entry, index) => ({ tone: entry.tone, index }));
+  const candidates: CarrierCandidate[] = [
+    { label: "plain", text: `${hanzi.join("，")}。`, count: tones.length, slots: all },
+  ];
 
   const third = tones.findIndex((entry) => entry.tone === 3);
   if (third >= 0) {
-    for (const particle of ["啊", "呀"]) {
+    for (const particle of ["呢", "啊", "呀"]) {
       const lengthened = [...hanzi];
       lengthened[third] = `${lengthened[third]}${particle}`;
-      candidates.push({ label: `t3+${particle}`, text: `${lengthened.join("，")}。` });
+      candidates.push({
+        label: `t3+${particle}`,
+        text: `${lengthened.join("，")}。`,
+        count: tones.length,
+        slots: all,
+      });
     }
+    // The third syllable alone, followed by a neutral particle: one utterance,
+    // one clip. It supplies only the third tone, and the selection mixes it with
+    // the list's other three when it is the only carrier that dips.
+    candidates.push({
+      label: "t3-final",
+      text: `${hanzi[third]}呢。`,
+      count: 1,
+      slots: [{ tone: 3, index: 0 }],
+    });
   }
   return candidates;
 }
@@ -701,14 +736,22 @@ async function synthesizeWithRetry(
 /**
  * Render one quartet: synthesise the four-tone phrase, cut it, write four clips.
  *
- * With `measureCarriers`, a take whose third tone reads as falling is re-rendered
- * with a lengthened third tone and the best-measuring take is kept. A pairing of
- * four clips is worth using only if its contours sound like the tones they are
- * filed under, and that is cheaper to check here than to discover in a learner's
- * ears. Ties keep the plain list.
+ * With `measureCarriers`, the phrase is rendered in up to four carriers — the
+ * plain list and the third syllable lengthened with a particle — and each take is
+ * measured on the bytes that will be written. Selection is:
+ *
+ *   1. a single take that reads correctly on all four tones, which keeps the
+ *      quartet one recording (same voice, level and room) as designed; else
+ *   2. the best-measuring clip *per tone*, which may mix takes.
+ *
+ * The second path exists because one voice can want a particle on the third tone
+ * and a plain list on the second: requiring one carrier for all four means the
+ * take that fixes 马 is rejected for spoiling 麻. Mixing is the lesser evil —
+ * each clip stands alone, and a learner hears one clip per trial, never two clips
+ * of the same syllable side by side.
  *
  * Returns the tones that had to fall back to a bare character, if any, plus what
- * the winning take measured.
+ * the chosen clips measured.
  */
 async function renderQuartet(
   provider: TtsProvider,
@@ -724,18 +767,31 @@ async function renderQuartet(
   const failures: string[] = [];
   /** Candidates that produced audio; a network failure is not a cut failure. */
   let synthesised = 0;
+
   interface Take {
     label: string;
+    /** Tone of each clip, in the order the clips were produced. */
+    tones: number[];
     clips: Uint8Array[];
     readings: ShapeReading[];
-    score: number;
   }
-  let best: Take | null = null;
+  const takes: Take[] = [];
 
   const tones = plan.clips.map((clip) => ({ hanzi: clip.text, tone: clip.tone }));
-  const candidates = options.measureCarriers
+  const candidates: CarrierCandidate[] = options.measureCarriers
     ? carrierCandidates(tones)
-    : [{ label: "plain", text: plan.text }];
+    : [
+        {
+          label: "plain",
+          text: plan.text,
+          count: plan.clips.length,
+          slots: plan.clips.map((clip, index) => ({ tone: clip.tone, index })),
+        },
+      ];
+
+  /** Clip options for each tone, in the order candidates were rendered. */
+  const optionsForTone = new Map<number, Array<{ label: string; bytes: Uint8Array; reading: ShapeReading }>>();
+  for (const clip of plan.clips) optionsForTone.set(clip.tone, []);
 
   for (const candidate of candidates) {
     let samples: Float32Array;
@@ -749,8 +805,15 @@ async function renderQuartet(
       continue;
     }
     synthesised += 1;
-    const cuts = cutQuartet(samples, SAMPLE_RATE, plan.clips.length);
-    if (!cuts || cuts.length !== plan.clips.length) continue;
+
+    let regions: Array<{ from: number; to: number }> | null;
+    if (candidate.count === 1) {
+      const cut = trimToVoiced(samples, SAMPLE_RATE);
+      regions = cut ? [cut] : null;
+    } else {
+      regions = cutQuartet(samples, SAMPLE_RATE, candidate.count);
+    }
+    if (!regions || regions.length !== candidate.count) continue;
 
     // Measure the bytes that will be written, not the in-memory slice they came
     // from. MP3 frames pad the start and end of a 300 ms clip, and that padding
@@ -758,23 +821,39 @@ async function renderQuartet(
     // samples measured `fall,unclear` once encoded. Measuring the decoder's
     // output and writing those same bytes is the only way the verdict describes
     // what a learner hears.
-    const encoded = cuts.map((cut) => encodeMp3(samples.slice(cut.from, cut.to)));
+    const encoded = regions.map((region) => encodeMp3(samples.slice(region.from, region.to)));
     const readings = encoded.map((clip) => readToneShape(decodeMp3(clip), SAMPLE_RATE));
-    const score = quartetScore(plan.clips.map((clip, index) => ({ tone: clip.tone, reading: readings[index] })));
+
+    const take: Take = {
+      label: candidate.label,
+      tones: candidate.slots.map((slot) => slot.tone),
+      clips: candidate.slots.map((slot) => encoded[slot.index]),
+      readings: candidate.slots.map((slot) => readings[slot.index]),
+    };
+    takes.push(take);
+
     if (process.env.DAO_DEBUG_TAKES) {
       console.log(
-        `    ${plan.plain}/${plan.talker.id} ${candidate.label}: ${score}/4 ${readings.map((r) => r.shape).join(",")}`,
+        `    ${plan.plain}/${plan.talker.id} ${candidate.label}: ${take.readings.map((r) => r.shape).join(",")}`,
       );
     }
-    if (!best || score > best.score) {
-      best = { label: candidate.label, clips: encoded, readings, score };
-    }
-    // Nothing can beat a take that reads correctly on all four tones, and every
-    // extra candidate costs a synthesis call.
-    if (best.score === plan.clips.length) break;
+    candidate.slots.forEach((slot) => {
+      optionsForTone.get(slot.tone)?.push({
+        label: candidate.label,
+        bytes: encoded[slot.index],
+        reading: readings[slot.index],
+      });
+    });
+
+    // Stop as soon as every tone has a clip measured as its own contour: one
+    // more synthesis call cannot improve on that.
+    const done = [...optionsForTone.entries()].every(([tone, choices]) =>
+      choices.some((choice) => matchesTone(tone, choice.reading)),
+    );
+    if (done) break;
   }
 
-  if (!best) {
+  if (takes.length === 0) {
     // Two different failures, and conflating them corrupts the record.
     //
     // A quartet that synthesised but would not cut is a *fallback*: the bare
@@ -792,18 +871,31 @@ async function renderQuartet(
     };
   }
 
-  best.clips.forEach((bytes, index) => {
-    const clip = plan.clips[index];
-    fs.mkdirSync(path.dirname(clip.absolute), { recursive: true });
-    fs.writeFileSync(clip.absolute, bytes);
+  const chosen = plan.clips.map((clip) => {
+    const choices = optionsForTone.get(clip.tone) ?? [];
+    return (
+      choices.find((choice) => matchesTone(clip.tone, choice.reading)) ??
+      choices[0] ?? {
+        label: takes[0].label,
+        bytes: takes[0].clips[0],
+        reading: takes[0].readings[0],
+      }
+    );
   });
 
+  chosen.forEach((choice, index) => {
+    const clip = plan.clips[index];
+    fs.mkdirSync(path.dirname(clip.absolute), { recursive: true });
+    fs.writeFileSync(clip.absolute, choice.bytes);
+  });
+
+  const labels = [...new Set(chosen.map((choice) => choice.label))];
   return {
     fallback: [],
     failures,
-    carrier: best.label,
-    matched: best.score,
-    shapes: plan.clips.map((clip, index) => ({ tone: clip.tone, shape: best!.readings[index].shape })),
+    carrier: labels.length === 1 ? labels[0] : `mixed(${labels.join("+")})`,
+    matched: plan.clips.filter((clip, index) => matchesTone(clip.tone, chosen[index].reading)).length,
+    shapes: plan.clips.map((clip, index) => ({ tone: clip.tone, shape: chosen[index].reading.shape })),
   };
 }
 
