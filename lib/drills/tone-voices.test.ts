@@ -257,6 +257,25 @@ test("never asks about a tone the clip was measured not to be", () => {
   }
 });
 
+test("asks nothing rather than play a clip measured as another tone", () => {
+  // The hole this closes: when every take of a tone measured wrong, a lenient
+  // pass used to take one anyway on the grounds that it was not a bare-character
+  // fallback. Serving a measured fall as the prompt for "is this tone 3" is the
+  // 3→4 confusion, only now with a measurement vouching that it is wrong.
+  const manifest = manifestOf();
+  const syllable = manifest.syllables[0];
+  syllable.takes = Object.fromEntries(
+    Object.keys(manifest.talkers).map((id) => [
+      id,
+      { carrier: "plain", matched: 2, shapes: "level,rise,fall,fall" },
+    ]),
+  );
+
+  const trials = generateToneVoiceTrials({ count: 24, seed: 7 }, manifest);
+  assert.equal(trials.filter((trial) => trial.tone === 3).length, 0);
+  assert.ok(trials.length > 0, "the other three tones must still be asked");
+});
+
 test("never plays a bare-character fallback", () => {
   const manifest = manifestOf();
   const syllable = manifest.syllables[0];

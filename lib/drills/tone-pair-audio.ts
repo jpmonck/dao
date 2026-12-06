@@ -145,17 +145,22 @@ export function talkerForTrial(
   const word = syllable.words.find((entry) => entry.tone === tone);
   if (!word) return ids[start] ?? null;
 
-  // Prefer a take whose prompt tone was measured to match the tone, then any
-  // take that is not a bare-character fallback. Rotation decides the order
-  // within each tier, so a set still spreads across voices.
+  // Prefer a take whose prompt tone was measured to match the tone, then a take
+  // with no measurement at all. A take measured to be the wrong contour is never
+  // used in either tier: a fall played as a third tone teaches the wrong tone.
+  // Rotation decides the order within each tier, so a set still spreads across
+  // voices.
   for (const requireShape of [true, false]) {
     for (let step = 0; step < ids.length; step += 1) {
       const id = ids[(start + step) % ids.length];
       const clip = word.audio[id];
       if (!playable(clip)) continue;
-      if (requireShape) {
-        const shape = toneTakeShape(syllable, id, tone);
-        if (!shape || !shapeMatchesTone(tone, shape)) continue;
+      const shape = toneTakeShape(syllable, id, tone);
+      if (shape === null) {
+        // Unmeasured: only the lenient tier may use it.
+        if (requireShape) continue;
+      } else if (!shapeMatchesTone(tone, shape)) {
+        continue;
       }
       return id;
     }

@@ -120,10 +120,10 @@ export function generateToneVoiceTrials(
       //
       // The first only takes a clip whose contour was measured to match the tone
       // it is asking about, so a third tone that came out as a fall cannot be the
-      // prompt for "is this tone 3". The second accepts any clip that is not a
-      // bare-character fallback: an unmeasured clip might be fine, and refusing
-      // every unmeasured one would empty the drill on a fresh manifest. A
-      // fallback clip is never played — a flat contour teaches the wrong tone,
+      // prompt for "is this tone 3". The second accepts a clip with no
+      // measurement at all: refusing unmeasured clips would empty the drill on a
+      // fresh manifest. A clip measured to be the *wrong* contour is never played
+      // in either pass — a fall presented as a third tone teaches the wrong tone,
       // and a shorter set is the honest trade.
       let syllable: (typeof order)[number] | null = null;
       let word: (typeof order)[number]["words"][number] | null = null;
@@ -136,9 +136,12 @@ export function generateToneVoiceTrials(
           const candidateClip = candidateWord.audio[talker];
           if (!candidateClip || candidateClip.fallback) continue;
           if (used.has(`${candidate.plain}|${tone}|${talker}`)) continue;
-          if (strict) {
-            const shape = toneTakeShape(candidate, talker, tone);
-            if (!shape || !shapeMatchesTone(tone, shape)) continue;
+          const shape = toneTakeShape(candidate, talker, tone);
+          if (shape === null) {
+            // Unmeasured: only the lenient pass may use it.
+            if (strict) continue;
+          } else if (!shapeMatchesTone(tone, shape)) {
+            continue;
           }
           syllable = candidate;
           word = candidateWord;

@@ -187,6 +187,33 @@ describe("talkerForTrial", () => {
     };
     assert.equal(talkerForTrial(manifestOf([measured]), 0, measured, 2), "t2");
   });
+
+  it("returns null rather than play a clip measured as another tone", () => {
+    // With no matching voice, the honest answer is the synthesised path, not a
+    // measured fall presented as a second tone.
+    const measured = syllable("ma", [
+      [1, "妈", "mā"],
+      [2, "麻", "má"],
+      [3, "马", "mǎ"],
+      [4, "骂", "mà"],
+    ]);
+    measured.takes = {
+      t1: { carrier: "plain", matched: 2, shapes: "level,fall,fall,fall" },
+      t2: { carrier: "plain", matched: 1, shapes: "level,fall,fall,fall" },
+    };
+    assert.equal(talkerForTrial(manifestOf([measured]), 0, measured, 2), null);
+  });
+
+  it("still accepts a take that was never measured", () => {
+    // A fresh manifest has no shapes yet; refusing those would empty the drill.
+    const unmeasured = syllable("ma", [
+      [1, "妈", "mā"],
+      [2, "麻", "má"],
+      [3, "马", "mǎ"],
+      [4, "骂", "mà"],
+    ]);
+    assert.equal(talkerForTrial(manifestOf([unmeasured]), 0, unmeasured, 2), "t1");
+  });
 });
 
 describe("indexRecordedSyllables", () => {
