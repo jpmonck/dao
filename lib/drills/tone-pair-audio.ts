@@ -25,7 +25,7 @@
  * for that trial only.
  */
 
-import { expectedShape } from "../audio/tone-shape";
+import { shapeMatchesTone } from "../audio/tone-shape";
 import {
   toneTakeShape,
   type ToneVoiceClip,
@@ -153,7 +153,10 @@ export function talkerForTrial(
       const id = ids[(start + step) % ids.length];
       const clip = word.audio[id];
       if (!playable(clip)) continue;
-      if (requireShape && toneTakeShape(syllable, id, tone) !== expectedShape(tone)) continue;
+      if (requireShape) {
+        const shape = toneTakeShape(syllable, id, tone);
+        if (!shape || !shapeMatchesTone(tone, shape)) continue;
+      }
       return id;
     }
   }

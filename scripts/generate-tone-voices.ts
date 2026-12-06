@@ -69,7 +69,7 @@ import type {
 import { DIALOGUE_TALKERS } from "@/lib/audio/dialogue-audio";
 import { cutQuartet, encodeWavPcm16, trimToVoiced } from "@/lib/audio/quartet-cut";
 import { readToneShape } from "@/lib/audio/tone-shape-audio";
-import { matchesTone, quartetScore, type ShapeReading } from "@/lib/audio/tone-shape";
+import { applyRegister, matchesTone, quartetScore, type ShapeReading } from "@/lib/audio/tone-shape";
 import { decodeWavToMonoFloat32 } from "@/lib/pronunciation/tone-scorer";
 import { buildMinimalPairIndex, type TonePairItem } from "@/lib/drills/minimal-pairs";
 
@@ -822,7 +822,13 @@ async function renderQuartet(
     // output and writing those same bytes is the only way the verdict describes
     // what a learner hears.
     const encoded = regions.map((region) => encodeMp3(samples.slice(region.from, region.to)));
-    const readings = encoded.map((clip) => readToneShape(decodeMp3(clip), SAMPLE_RATE));
+    // Register is judged on the take, not the clip: a level has no height on its
+    // own. `applyRegister` compares each clip's median pitch with the highest in
+    // the same take, which is what turns a half-third tone from a miscounted
+    // `level` into a correct `low`.
+    const readings = applyRegister(
+      encoded.map((clip) => readToneShape(decodeMp3(clip), SAMPLE_RATE)),
+    );
 
     const take: Take = {
       label: candidate.label,

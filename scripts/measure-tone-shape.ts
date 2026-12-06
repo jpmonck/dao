@@ -41,7 +41,13 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
-import { expectedShape, matchesTone, type ShapeReading, type ToneShape } from "@/lib/audio/tone-shape";
+import {
+  applyRegister,
+  expectedShape,
+  matchesTone,
+  type ShapeReading,
+  type ToneShape,
+} from "@/lib/audio/tone-shape";
 import { readToneShape } from "@/lib/audio/tone-shape-audio";
 import { loadToneVoiceManifest } from "@/lib/audio/tone-voices";
 import { decodeWavToMonoFloat32 } from "@/lib/pronunciation/tone-scorer";
@@ -85,8 +91,13 @@ function main(): void {
   let unreadable = 0;
 
   for (const syllable of syllables) {
-    for (const word of syllable.words) {
-      for (const [talker, clip] of Object.entries(word.audio)) {
+    // Measured per talker, because register is a property of the take: a low
+    // level is only low relative to that voice's own high tone.
+    for (const talker of Object.keys(syllable.takes ?? {})) {
+      const measured: Array<{ tone: number; reading: ShapeReading }> = [];
+      for (const word of syllable.words) {
+        const clip = word.audio[talker];
+        if (!clip?.file) continue;
         const file = path.join("public", clip.file.replace(/^\//, ""));
         if (!fs.existsSync(file)) {
           unreadable += 1;
@@ -97,20 +108,24 @@ function main(): void {
           unreadable += 1;
           continue;
         }
-        const shape = reading.shape;
-        const row = perTone.get(word.tone) ?? new Map<Shape, number>();
-        row.set(shape, (row.get(shape) ?? 0) + 1);
-        perTone.set(word.tone, row);
+        measured.push({ tone: word.tone, reading });
+      }
+      const readings = applyRegister(measured.map((entry) => entry.reading));
+      measured.forEach((entry, index) => {
+        const reading = readings[index];
+        const row = perTone.get(entry.tone) ?? new Map<Shape, number>();
+        row.set(reading.shape, (row.get(reading.shape) ?? 0) + 1);
+        perTone.set(entry.tone, row);
 
         const stat = perTalker.get(talker) ?? { total: 0, matches: 0 };
         stat.total += 1;
         total += 1;
-        if (matchesTone(word.tone, reading)) {
+        if (matchesTone(entry.tone, reading)) {
           stat.matches += 1;
           matches += 1;
         }
         perTalker.set(talker, stat);
-      }
+      });
     }
   }
 
@@ -127,7 +142,8 @@ function main(): void {
     if (!row) continue;
     const n = [...row.values()].reduce((a, b) => a + b, 0);
     const ordered = [...row.entries()].sort((a, b) => b[1] - a[1]);
-    const ok = row.get(expectedShape(tone)) ?? 0;
+    // The ideal contour, plus the low level a third tone legitimately becomes.
+    const ok = (row.get(expectedShape(tone)) ?? 0) + (tone === 3 ? row.get("low") ?? 0 : 0);
     console.log(
       `tone ${tone}: ${((100 * ok) / n).toFixed(0)}% ${expectedShape(tone)} (n=${n}) — ` +
         ordered.map(([shape, count]) => `${shape} ${((100 * count) / n).toFixed(0)}%`).join(", "),

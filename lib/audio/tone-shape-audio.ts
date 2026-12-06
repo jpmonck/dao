@@ -17,6 +17,8 @@ import { classifySemitones, type ShapeReading } from "./tone-shape";
 
 export function readToneShape(samples: Float32Array, sampleRate: number): ShapeReading {
   const contour = extractPitchContour(samples, sampleRate);
+  const voiced = contour.hz.filter((hz) => Number.isFinite(hz) && hz > 0).sort((a, b) => a - b);
+  const medianHz = voiced.length > 0 ? voiced[Math.floor(voiced.length / 2)] : 0;
   const semitones = stabiliseOctaves(toSemitones(contour.hz));
-  return classifySemitones(semitones);
+  return classifySemitones(semitones, medianHz);
 }

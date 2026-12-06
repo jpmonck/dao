@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { classifySemitones, expectedShape, matchesTone, quartetScore } from "./tone-shape";
+import { applyRegister, classifySemitones, expectedShape, matchesTone, quartetScore, shapeMatchesTone } from "./tone-shape";
 
 /**
  * Synthetic contours, because the classifier decides every number measured on
@@ -87,6 +87,7 @@ describe("quartetScore", () => {
       span: 0,
       frames: 30,
       dipDepth: 0,
+      medianHz: 0,
     });
     const score = quartetScore([
       { tone: 1, reading: reading("level") },
@@ -95,5 +96,47 @@ describe("quartetScore", () => {
       { tone: 4, reading: reading("fall") },
     ]);
     assert.equal(score, 3);
+  });
+});
+
+describe("applyRegister", () => {
+  const reading = (shape: "level" | "rise" | "dip" | "fall", medianHz: number) => ({
+    shape,
+    rise: 0,
+    span: 0,
+    frames: 30,
+    dipDepth: 0,
+    medianHz,
+  });
+
+  it("relabels a level that sits well below the take's highest tone", () => {
+    // 200 Hz first tone, 120 Hz third: 8.8 semitones down, which is the half-third
+    // tone and not a first tone.
+    const [first, , third] = applyRegister([
+      reading("level", 200),
+      reading("rise", 150),
+      reading("level", 120),
+      reading("fall", 210),
+    ]);
+    assert.equal(first.shape, "level");
+    assert.equal(third.shape, "low");
+  });
+
+  it("leaves a level alone when it is close to the reference", () => {
+    const [, , third] = applyRegister([reading("level", 200), reading("rise", 150), reading("level", 190)]);
+    assert.equal(third.shape, "level");
+  });
+
+  it("counts a low level as a third tone but not as a first", () => {
+    const low = { ...reading("level", 120), shape: "low" as const };
+    assert.equal(matchesTone(3, low), true);
+    assert.equal(matchesTone(1, low), false);
+    assert.equal(shapeMatchesTone(3, "low"), true);
+    assert.equal(shapeMatchesTone(3, "fall"), false);
+  });
+
+  it("does nothing without at least two voiced clips", () => {
+    const input = [reading("level", 120)];
+    assert.deepEqual(applyRegister(input), input);
   });
 });

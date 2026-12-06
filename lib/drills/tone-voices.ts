@@ -17,7 +17,7 @@
  * voice would technically pass while testing one talker.
  */
 
-import { expectedShape } from "../audio/tone-shape";
+import { shapeMatchesTone } from "../audio/tone-shape";
 import {
   loadToneVoiceManifest,
   toneTakeShape,
@@ -136,7 +136,10 @@ export function generateToneVoiceTrials(
           const candidateClip = candidateWord.audio[talker];
           if (!candidateClip || candidateClip.fallback) continue;
           if (used.has(`${candidate.plain}|${tone}|${talker}`)) continue;
-          if (strict && toneTakeShape(candidate, talker, tone) !== expectedShape(tone)) continue;
+          if (strict) {
+            const shape = toneTakeShape(candidate, talker, tone);
+            if (!shape || !shapeMatchesTone(tone, shape)) continue;
+          }
           syllable = candidate;
           word = candidateWord;
           clip = candidateClip;

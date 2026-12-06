@@ -4,7 +4,7 @@ import path from "node:path";
 import { describe, it } from "node:test";
 
 import { loadToneVoiceManifest } from "./tone-voices";
-import { matchesTone, type ToneShape } from "./tone-shape";
+import { matchesTone, shapeMatchesTone, type ToneShape } from "./tone-shape";
 import { buildMinimalPairIndex } from "../drills/minimal-pairs";
 import { indexRecorded } from "../drills/tone-pair-audio";
 
@@ -144,7 +144,7 @@ describe("tone voice manifest", () => {
         syllable.words.forEach((word, index) => {
           if (!shapes[index]) return;
           total += 1;
-          if (matchesTone(word.tone, { shape: shapes[index] as ToneShape, rise: 0, span: 0, frames: 30, dipDepth: 0 })) {
+          if (matchesTone(word.tone, { shape: shapes[index] as ToneShape, rise: 0, span: 0, frames: 30, dipDepth: 0, medianHz: 0 })) {
             matched += 1;
           }
         });
