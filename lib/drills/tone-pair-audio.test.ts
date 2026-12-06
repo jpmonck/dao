@@ -170,6 +170,23 @@ describe("talkerForTrial", () => {
     flagged.words[1].audio.t2 = { file: "/y.mp3", bytes: 1, fallback: true };
     assert.equal(talkerForTrial(manifestOf([flagged]), 0, flagged, 2), null);
   });
+
+  it("prefers a take whose prompt tone was measured to match", () => {
+    // Rotation would say t1. t1's second tone was measured as a fall, so
+    // playing it as the prompt for "tone 2" teaches the wrong contour; the
+    // matching voice is chosen instead.
+    const measured = syllable("ma", [
+      [1, "妈", "mā"],
+      [2, "麻", "má"],
+      [3, "马", "mǎ"],
+      [4, "骂", "mà"],
+    ]);
+    measured.takes = {
+      t1: { carrier: "plain", matched: 2, shapes: "level,fall,fall,fall" },
+      t2: { carrier: "plain", matched: 3, shapes: "level,rise,dip,fall" },
+    };
+    assert.equal(talkerForTrial(manifestOf([measured]), 0, measured, 2), "t2");
+  });
 });
 
 describe("indexRecordedSyllables", () => {

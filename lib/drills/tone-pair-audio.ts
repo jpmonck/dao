@@ -25,11 +25,13 @@
  * for that trial only.
  */
 
-import type {
-  ToneVoiceClip,
-  ToneVoiceManifest,
-  ToneVoiceSyllable,
-  ToneVoiceWordEntry,
+import { expectedShape } from "../audio/tone-shape";
+import {
+  toneTakeShape,
+  type ToneVoiceClip,
+  type ToneVoiceManifest,
+  type ToneVoiceSyllable,
+  type ToneVoiceWordEntry,
 } from "../audio/tone-voices";
 import type { TonePairItem, TonePairTrial } from "./minimal-pairs";
 
@@ -143,10 +145,17 @@ export function talkerForTrial(
   const word = syllable.words.find((entry) => entry.tone === tone);
   if (!word) return ids[start] ?? null;
 
-  for (let step = 0; step < ids.length; step += 1) {
-    const id = ids[(start + step) % ids.length];
-    const clip = word.audio[id];
-    if (playable(clip)) return id;
+  // Prefer a take whose prompt tone was measured to match the tone, then any
+  // take that is not a bare-character fallback. Rotation decides the order
+  // within each tier, so a set still spreads across voices.
+  for (const requireShape of [true, false]) {
+    for (let step = 0; step < ids.length; step += 1) {
+      const id = ids[(start + step) % ids.length];
+      const clip = word.audio[id];
+      if (!playable(clip)) continue;
+      if (requireShape && toneTakeShape(syllable, id, tone) !== expectedShape(tone)) continue;
+      return id;
+    }
   }
   // Every voice fell back for this tone: no clip is better than a flat one, so
   // the caller keeps the synthesised path.

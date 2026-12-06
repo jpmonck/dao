@@ -359,6 +359,27 @@ export function toneVoiceTalkers(
     .sort();
 }
 
+/**
+ * The contour a talker's clip for `tone` was measured to have, or null when it
+ * was never measured.
+ *
+ * Read from the take recorded at render time, not from the audio: the drill runs
+ * in the browser and cannot run a pitch tracker before every prompt. A null
+ * means "not measured", which is different from "measured wrong" — the caller
+ * may still play it.
+ */
+export function toneTakeShape(
+  syllable: ToneVoiceSyllable,
+  talker: string,
+  tone: 1 | 2 | 3 | 4,
+): string | null {
+  const take = syllable.takes?.[talker];
+  if (!take) return null;
+  const index = syllable.words.findIndex((word) => word.tone === tone);
+  if (index < 0) return null;
+  return take.shapes.split(",")[index] ?? null;
+}
+
 /** Clip for one syllable/tone/talker, or null when it was never rendered. */
 export function toneVoiceClip(
   plain: string,

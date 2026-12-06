@@ -17,8 +17,10 @@
  * voice would technically pass while testing one talker.
  */
 
+import { expectedShape } from "../audio/tone-shape";
 import {
   loadToneVoiceManifest,
+  toneTakeShape,
   toneVoiceTalkers,
   type ToneVoiceManifest,
 } from "../audio/tone-voices";
@@ -114,23 +116,34 @@ export function generateToneVoiceTrials(
     const tone = (pass + 1) as 1 | 2 | 3 | 4;
     for (let step = 0; step < talkers.length && trials.length < wanted; step += 1) {
       const talker = talkers[step];
-      // Walk forward from the cursor until an unused syllable/tone/talker
-      // combination turns up; every combination is unique, so this terminates.
+      // Two searches, in order of what they are allowed to play.
+      //
+      // The first only takes a clip whose contour was measured to match the tone
+      // it is asking about, so a third tone that came out as a fall cannot be the
+      // prompt for "is this tone 3". The second accepts any clip that is not a
+      // bare-character fallback: an unmeasured clip might be fine, and refusing
+      // every unmeasured one would empty the drill on a fresh manifest. A
+      // fallback clip is never played — a flat contour teaches the wrong tone,
+      // and a shorter set is the honest trade.
       let syllable: (typeof order)[number] | null = null;
       let word: (typeof order)[number]["words"][number] | null = null;
       let clip: { file: string } | null = null;
-      for (let probe = 0; probe < order.length; probe += 1) {
-        const candidate = order[(cursor + probe) % order.length];
-        const candidateWord = candidate.words.find((entry) => entry.tone === tone);
-        if (!candidateWord) continue;
-        const candidateClip = candidateWord.audio[talker];
-        if (!candidateClip) continue;
-        if (used.has(`${candidate.plain}|${tone}|${talker}`)) continue;
-        syllable = candidate;
-        word = candidateWord;
-        clip = candidateClip;
-        cursor = (cursor + probe + 1) % order.length;
-        break;
+      for (const strict of [true, false]) {
+        for (let probe = 0; probe < order.length; probe += 1) {
+          const candidate = order[(cursor + probe) % order.length];
+          const candidateWord = candidate.words.find((entry) => entry.tone === tone);
+          if (!candidateWord) continue;
+          const candidateClip = candidateWord.audio[talker];
+          if (!candidateClip || candidateClip.fallback) continue;
+          if (used.has(`${candidate.plain}|${tone}|${talker}`)) continue;
+          if (strict && toneTakeShape(candidate, talker, tone) !== expectedShape(tone)) continue;
+          syllable = candidate;
+          word = candidateWord;
+          clip = candidateClip;
+          cursor = (cursor + probe + 1) % order.length;
+          break;
+        }
+        if (syllable && word && clip) break;
       }
       if (!syllable || !word || !clip) continue;
       used.add(`${syllable.plain}|${tone}|${talker}`);
