@@ -62,11 +62,14 @@ import {
 } from "@/lib/audio/tts";
 import type {
   ToneVoiceManifest as ToneVoiceManifestShared,
+  ToneVoiceTake,
   ToneVoiceWord,
   ToneVoiceWordEntry,
 } from "@/lib/audio/tone-voices";
 import { DIALOGUE_TALKERS } from "@/lib/audio/dialogue-audio";
 import { cutQuartet, encodeWavPcm16, trimToVoiced } from "@/lib/audio/quartet-cut";
+import { readToneShape } from "@/lib/audio/tone-shape-audio";
+import { quartetScore, type ShapeReading } from "@/lib/audio/tone-shape";
 import { decodeWavToMonoFloat32 } from "@/lib/pronunciation/tone-scorer";
 import { buildMinimalPairIndex, type TonePairItem } from "@/lib/drills/minimal-pairs";
 
@@ -97,6 +100,42 @@ function writeFallbackLog(keys: Iterable<string>): void {
   fs.writeFileSync(FALLBACK_LOG_PATH, `${JSON.stringify(list, null, 2)}\n`, "utf8");
 }
 
+/**
+ * What each talker's take measured, as `plain|talker` -> verdict.
+ *
+ * Persisted for the same reason the fallback flags are: a run only measures the
+ * quartets it renders, so a later run over existing files would otherwise write
+ * a manifest with no record of what was chosen and why.
+ */
+const TAKE_LOG_PATH = path.join(ROOT, "content", "generated", "tone-voice-takes.json");
+
+function readTakeLog(): Map<string, ToneVoiceTake> {
+  const takes = new Map<string, ToneVoiceTake>();
+  try {
+    const raw: unknown = JSON.parse(fs.readFileSync(TAKE_LOG_PATH, "utf8"));
+    if (typeof raw !== "object" || raw === null) return takes;
+    for (const [key, value] of Object.entries(raw as Record<string, unknown>)) {
+      const take = value as Partial<ToneVoiceTake>;
+      if (typeof take?.carrier !== "string" || typeof take?.matched !== "number") continue;
+      takes.set(key, {
+        carrier: take.carrier,
+        matched: take.matched,
+        shapes: typeof take.shapes === "string" ? take.shapes : "",
+      });
+    }
+  } catch {
+    // No log yet is a valid state: the next render fills it.
+  }
+  return takes;
+}
+
+function writeTakeLog(takes: Map<string, ToneVoiceTake>): void {
+  const ordered: Record<string, ToneVoiceTake> = {};
+  for (const key of [...takes.keys()].sort()) ordered[key] = takes.get(key)!;
+  fs.mkdirSync(path.dirname(TAKE_LOG_PATH), { recursive: true });
+  fs.writeFileSync(TAKE_LOG_PATH, `${JSON.stringify(ordered, null, 2)}\n`, "utf8");
+}
+
 /** Word entries from the manifest already on disk, or an empty list. */
 function readExistingManifestWords(): ToneVoiceWordEntry[] {
   try {
@@ -108,10 +147,21 @@ function readExistingManifestWords(): ToneVoiceWordEntry[] {
     return [];
   }
 }
-const SAMPLE_RATE = 16_000;
+/**
+ * Native rate of the synthesiser's MP3 (`audio-24khz-48kbitrate-mono-mp3`).
+ *
+ * Decoding at the file's own rate means the pitch tracker reads what was
+ * recorded, not a resample of it, and `measure-tone-shape.ts` measures at the
+ * same rate — the generator must optimise the number the report prints.
+ */
+const SAMPLE_RATE = 24_000;
 
 const SEED = 20261128;
-const DEFAULT_SYLLABLES = 16;
+/**
+ * Render scope default. The manifest is always complete (see `main`), so this
+ * only decides how many syllables an unqualified run will synthesise.
+ */
+const DEFAULT_SYLLABLES = 104;
 const MAX_ATTEMPTS = 3;
 
 interface ToneTalker {
@@ -160,6 +210,13 @@ interface Options {
   skipWords: boolean;
   /** Trim padding from word clips already on disk; no synthesis, no network. */
   retrimWords: boolean;
+  /**
+   * Try carrier variants when a take's third tone does not dip, and keep the
+   * best-measuring take. Off only for a deliberate byte-identical re-render.
+   */
+  measureCarriers: boolean;
+  /** Only render these tone-stripped syllables, e.g. `--only ma,ni`. */
+  only: Set<string> | null;
 }
 
 const HELP = `Four-tone, six-voice pre-generation
@@ -169,12 +226,16 @@ Usage:
 
 Options:
   --syllables N      Syllables to render, all four tones x six talkers
-                     (default ${DEFAULT_SYLLABLES})
+                     (default ${DEFAULT_SYLLABLES}); the manifest always lists
+                     every syllable the corpus can drill
   --dry-run          Report files/characters/cost; no network, no writes
   --concurrency N    Parallel synthesis jobs (default 4)
   --force            Re-synthesise files that already exist
   --skip-words       Leave the two-syllable word clips untouched
   --retrim-words     Trim padding from word clips on disk; no synthesis
+  --no-measure-carriers
+                     Render the plain list only, without trying variants
+  --only A,B         Only render these tone-stripped syllables (ma,ni,...)
   -h, --help         Show this help
 
 Environment:
@@ -199,6 +260,8 @@ function parseArgs(argv: string[]): Options {
     help: false,
     skipWords: false,
     retrimWords: false,
+    measureCarriers: true,
+    only: null,
   };
 
   const args = [...argv];
@@ -232,6 +295,18 @@ function parseArgs(argv: string[]): Options {
         break;
       case "--retrim-words":
         options.retrimWords = true;
+        break;
+      case "--no-measure-carriers":
+        options.measureCarriers = false;
+        break;
+      case "--only":
+        options.only = new Set(
+          takeValue()
+            .split(",")
+            .map((entry) => entry.trim().toLowerCase())
+            .filter((entry) => entry.length > 0),
+        );
+        if (options.only.size === 0) throw new Error("--only needs at least one syllable.");
         break;
       case "-h":
       case "--help":
@@ -499,9 +574,41 @@ interface ClipPlan {
 
 interface QuartetPlan {
   talker: ToneTalker;
+  /** Tone-stripped pinyin of the syllable, the key takes are logged under. */
+  plain: string;
   /** `妈，麻，马，骂。` — one utterance, four tones. */
   text: string;
   clips: ClipPlan[];
+}
+
+/**
+ * Carrier variants for one quartet, best-known first.
+ *
+ * The plain list is the baseline and stays the tie-breaker, because it is the
+ * citation order the learner is being taught. A third tone in non-final list
+ * position, though, is a *half*-third tone: it falls to low and never rises, so
+ * `马` measures as falling in 48% of the shipped clips and sounds like `骂`. That
+ * is the drill's largest confusion and it is the audio's fault, not the ear's.
+ *
+ * Lengthening the syllable with a modal particle restores the dip — measured at
+ * 4 of 6 voices with `马啊` and 4 of 6 with `马呀`, against 1 of 6 for the plain
+ * list. No single particle fixes every voice, which is why these are candidates
+ * that get measured rather than a replacement carrier that gets asserted.
+ */
+function carrierCandidates(tones: ReadonlyArray<{ hanzi: string; tone: number }>): Array<{ label: string; text: string }> {
+  const hanzi = tones.map((entry) => entry.hanzi);
+  const plain = `${hanzi.join("，")}。`;
+  const candidates = [{ label: "plain", text: plain }];
+
+  const third = tones.findIndex((entry) => entry.tone === 3);
+  if (third >= 0) {
+    for (const particle of ["啊", "呀"]) {
+      const lengthened = [...hanzi];
+      lengthened[third] = `${lengthened[third]}${particle}`;
+      candidates.push({ label: `t3+${particle}`, text: `${lengthened.join("，")}。` });
+    }
+  }
+  return candidates;
 }
 
 interface ToneVoiceClip {
@@ -594,36 +701,110 @@ async function synthesizeWithRetry(
 /**
  * Render one quartet: synthesise the four-tone phrase, cut it, write four clips.
  *
- * Returns the tones that had to fall back to a bare character, if any.
+ * With `measureCarriers`, a take whose third tone reads as falling is re-rendered
+ * with a lengthened third tone and the best-measuring take is kept. A pairing of
+ * four clips is worth using only if its contours sound like the tones they are
+ * filed under, and that is cheaper to check here than to discover in a learner's
+ * ears. Ties keep the plain list.
+ *
+ * Returns the tones that had to fall back to a bare character, if any, plus what
+ * the winning take measured.
  */
 async function renderQuartet(
   provider: TtsProvider,
   plan: QuartetPlan,
-): Promise<{ fallback: number[]; failures: string[] }> {
+  options: { measureCarriers: boolean },
+): Promise<{
+  fallback: number[];
+  failures: string[];
+  carrier: string;
+  matched: number;
+  shapes: Array<{ tone: number; shape: string }>;
+}> {
   const failures: string[] = [];
-  const written: number[] = [];
-  try {
-    const audio = await synthesizeWithRetry(provider, plan.text, plan.talker.voice);
-    const samples = decodeMp3(audio);
-    const cuts = cutQuartet(samples, SAMPLE_RATE, plan.clips.length);
-    if (!cuts) {
-      return { fallback: plan.clips.map((clip) => clip.tone), failures };
+  /** Candidates that produced audio; a network failure is not a cut failure. */
+  let synthesised = 0;
+  interface Take {
+    label: string;
+    clips: Uint8Array[];
+    readings: ShapeReading[];
+    score: number;
+  }
+  let best: Take | null = null;
+
+  const tones = plan.clips.map((clip) => ({ hanzi: clip.text, tone: clip.tone }));
+  const candidates = options.measureCarriers
+    ? carrierCandidates(tones)
+    : [{ label: "plain", text: plan.text }];
+
+  for (const candidate of candidates) {
+    let samples: Float32Array;
+    try {
+      const audio = await synthesizeWithRetry(provider, candidate.text, plan.talker.voice);
+      samples = decodeMp3(audio);
+    } catch (error) {
+      failures.push(
+        `${plan.talker.id} ${candidate.text}: ${error instanceof Error ? error.message : String(error)}`,
+      );
+      continue;
     }
-    cuts.forEach((cut, index) => {
-      const clip = plan.clips[index];
-      fs.mkdirSync(path.dirname(clip.absolute), { recursive: true });
-      fs.writeFileSync(clip.absolute, encodeMp3(samples.slice(cut.from, cut.to)));
-      written.push(clip.tone);
-    });
-    return { fallback: [], failures };
-  } catch (error) {
+    synthesised += 1;
+    const cuts = cutQuartet(samples, SAMPLE_RATE, plan.clips.length);
+    if (!cuts || cuts.length !== plan.clips.length) continue;
+
+    // Measure the bytes that will be written, not the in-memory slice they came
+    // from. MP3 frames pad the start and end of a 300 ms clip, and that padding
+    // moves the contour the tracker reads: a take that measured `dip,fall` on raw
+    // samples measured `fall,unclear` once encoded. Measuring the decoder's
+    // output and writing those same bytes is the only way the verdict describes
+    // what a learner hears.
+    const encoded = cuts.map((cut) => encodeMp3(samples.slice(cut.from, cut.to)));
+    const readings = encoded.map((clip) => readToneShape(decodeMp3(clip), SAMPLE_RATE));
+    const score = quartetScore(plan.clips.map((clip, index) => ({ tone: clip.tone, reading: readings[index] })));
+    if (process.env.DAO_DEBUG_TAKES) {
+      console.log(
+        `    ${plan.plain}/${plan.talker.id} ${candidate.label}: ${score}/4 ${readings.map((r) => r.shape).join(",")}`,
+      );
+    }
+    if (!best || score > best.score) {
+      best = { label: candidate.label, clips: encoded, readings, score };
+    }
+    // Nothing can beat a take that reads correctly on all four tones, and every
+    // extra candidate costs a synthesis call.
+    if (best.score === plan.clips.length) break;
+  }
+
+  if (!best) {
+    // Two different failures, and conflating them corrupts the record.
+    //
+    // A quartet that synthesised but would not cut is a *fallback*: the bare
+    // character is written and the drill should decline the clip. A quartet that
+    // never reached the network is not — the files already on disk are untouched
+    // and fine. Recording the second as the first once marked 413 healthy clips
+    // "may be flat" after a burst of `fetch failed`, which teaches the drill to
+    // skip audio that is correct.
     return {
-      fallback: [],
-      failures: [
-        `${plan.talker.id} ${plan.text}: ${error instanceof Error ? error.message : String(error)}`,
-      ],
+      fallback: synthesised > 0 ? plan.clips.map((clip) => clip.tone) : [],
+      failures,
+      carrier: "none",
+      matched: 0,
+      shapes: [],
     };
   }
+
+  best.clips.forEach((bytes, index) => {
+    const clip = plan.clips[index];
+    fs.mkdirSync(path.dirname(clip.absolute), { recursive: true });
+    fs.writeFileSync(clip.absolute, bytes);
+  });
+
+  return {
+    fallback: [],
+    failures,
+    carrier: best.label,
+    matched: best.score,
+    shapes: plan.clips.map((clip, index) => ({ tone: clip.tone, shape: best!.readings[index].shape })),
+  };
 }
 
 /** Bare-character render, used only when a quartet refuses to cut. */
@@ -737,7 +918,18 @@ async function main(): Promise<void> {
     return;
   }
 
-  const plans = withCurated(selectSyllables(options.syllables));
+  /**
+   * The manifest is always written from the *whole* plan set, and `--syllables`
+   * only narrows what gets rendered.
+   *
+   * Writing it from a narrowed set was a data-loss bug: a run of
+   * `--syllables 16` rewrote the manifest to sixteen syllables and dropped the
+   * other eighty-eight from the drill, with the clips still sitting on disk. The
+   * drift is invisible at the console and obvious to a learner only as a drill
+   * with half the prompts they used to have.
+   */
+  const plans = withCurated(selectSyllables(Number.MAX_SAFE_INTEGER));
+  const scoped = new Set(plans.slice(0, options.syllables).map((plan) => plan.plain));
   if (plans.length === 0) {
     console.error("No four-tone syllables found; is content/generated populated?");
     process.exitCode = 1;
@@ -790,7 +982,7 @@ async function main(): Promise<void> {
           tone: entry.tone,
         };
       });
-      const quartet = { talker, text, clips };
+      const quartet = { talker, plain: plan.plain, text, clips };
       byTalker.set(talker.id, quartet);
       quartets.push(quartet);
     }
@@ -816,6 +1008,7 @@ async function main(): Promise<void> {
   // Two- and three-tone syllables, for the minimal-pair drill only.
   const complete = new Set(plans.map((plan) => plan.plain));
   const partialPlans = selectPartialSyllables(complete);
+  const partialPlains = new Set(partialPlans.map((plan) => plan.plain));
   for (const plan of partialPlans) manifest.partial!.push(compile(plan));
 
   // Whole-word recordings for the pair drill's two-syllable mode. Each word is
@@ -880,7 +1073,16 @@ function writeTrimmedWord(job: WordJob, audio: Uint8Array): void {
   const wordChars = wordPlans.reduce((total, word) => total + Array.from(word.hanzi).length, 0);
   const estimatedCost = estimateCostUsd(totalChars + wordChars);
 
+  // Partials are always in scope: they are the pair drill's clips, they are not
+  // part of the `--syllables` count, and leaving them out left 226 syllables
+  // rendered but unmeasured.
+  const wantedQuartet = (quartet: QuartetPlan): boolean => {
+    if (options.only) return options.only.has(quartet.plain);
+    return scoped.has(quartet.plain) || partialPlains.has(quartet.plain);
+  };
+
   const needed = quartets.filter((quartet) => {
+    if (!wantedQuartet(quartet)) return false;
     if (options.force) return true;
     return quartet.clips.some((clip) => {
       try {
@@ -892,6 +1094,7 @@ function writeTrimmedWord(job: WordJob, audio: Uint8Array): void {
   });
 
   const neededWords = wordJobs.filter((job) => {
+    if (options.only) return false;
     if (options.force) return true;
     try {
       return fs.statSync(job.absolute).size <= 0;
@@ -947,9 +1150,16 @@ function writeTrimmedWord(job: WordJob, audio: Uint8Array): void {
   // teaching flat contours again. It is a property of the generation history,
   // so it is stored next to the manifest and read back on every run.
   for (const key of readFallbackLog()) fallbackKeys.add(key);
+  const takes = readTakeLog();
+  /** Quartets whose take never rendered, keyed `plain|talker`, for the log line. */
+  const unmeasured: string[] = [];
+  /** Takes where a lengthened syllable beat the plain list, for the summary. */
+  const pickedVariants: string[] = [];
 
   await runPool(needed, options.concurrency, async (quartet) => {
-    const rendered = await renderQuartet(provider, quartet);
+    const rendered = await renderQuartet(provider, quartet, {
+      measureCarriers: options.measureCarriers,
+    });
     written += quartet.clips.length - rendered.fallback.length;
     failures.push(...rendered.failures);
     if (rendered.fallback.length > 0) {
@@ -961,6 +1171,18 @@ function writeTrimmedWord(job: WordJob, audio: Uint8Array): void {
         fallbackKeys.add(`${quartet.talker.id}|${tone}|${quartet.text}`);
       }
       failures.push(...(await renderBare(provider, quartet)));
+    }
+    if (rendered.shapes.length > 0) {
+      takes.set(`${quartet.plain}|${quartet.talker.id}`, {
+        carrier: rendered.carrier,
+        matched: rendered.matched,
+        shapes: rendered.shapes.map((entry) => entry.shape).join(","),
+      });
+      if (rendered.carrier !== "plain") {
+        pickedVariants.push(`${quartet.plain}/${quartet.talker.id} ${rendered.carrier}`);
+      }
+    } else {
+      unmeasured.push(`${quartet.plain}/${quartet.talker.id}`);
     }
     done += 1;
     if (done % 10 === 0 || done === needed.length) {
@@ -1021,9 +1243,31 @@ function writeTrimmedWord(job: WordJob, audio: Uint8Array): void {
     }
   }
 
+  for (const syllable of [...manifest.syllables, ...(manifest.partial ?? [])]) {
+    const recorded: Record<string, ToneVoiceTake> = {};
+    for (const talker of TONE_TALKERS) {
+      const take = takes.get(`${syllable.plain}|${talker.id}`);
+      if (take) recorded[talker.id] = take;
+    }
+    if (Object.keys(recorded).length > 0) syllable.takes = recorded;
+  }
+
   fs.mkdirSync(path.dirname(MANIFEST_PATH), { recursive: true });
   fs.writeFileSync(MANIFEST_PATH, `${JSON.stringify(manifest, null, 2)}\n`, "utf8");
   writeFallbackLog(fallbackKeys);
+  writeTakeLog(takes);
+
+  const chosen = [...manifest.syllables, ...(manifest.partial ?? [])].flatMap((syllable) =>
+    Object.values(syllable.takes ?? {}),
+  );
+  const matching = chosen.filter((take) => take.matched >= 3).length;
+  console.log("\nMeasured takes");
+  console.log(`  takes recorded:  ${chosen.length}`);
+  console.log(`  three or more:   ${matching}/${chosen.length}`);
+  console.log(`  lengthened T3:   ${pickedVariants.length}`);
+  if (unmeasured.length > 0) {
+    console.log(`  unmeasured:      ${unmeasured.length} (${unmeasured.slice(0, 4).join(", ")})`);
+  }
 
   console.log("\nDone");
   console.log(`  clips written:   ${written}`);

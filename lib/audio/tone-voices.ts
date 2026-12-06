@@ -20,6 +20,20 @@
  * gives four clips from one take — same voice, same level, only the tone
  * differs — which is exactly the comparison the drill asks for.
  *
+ * ## The half-third tone, and what the generator does about it
+ *
+ * A third tone in non-final list position is a *half*-third tone: it falls to
+ * low and never rises. Measured across the corpus as first rendered, only 11% of
+ * T3 clips dipped while 48% measured as a fall, which is what makes 马 and 骂
+ * sound alike and 3→4 the drill's largest confusion.
+ *
+ * Lengthening the syllable with a modal particle (`马啊`) restores the dip, but
+ * no single particle fixes every voice. So the generator renders the plain list
+ * and the lengthened variants, measures each take with the same classifier the
+ * report uses, and keeps the take that reads correctly on the most tones — only
+ * ever comparing verdicts taken from the encoded bytes that get written.
+ * What it chose is recorded here, per syllable and talker, in `takes`.
+ *
  * As with `dialogue-audio.ts`, a missing manifest is a valid state: the reader
  * never throws, and the drill degrades to "not measured" rather than inventing
  * audio.
@@ -69,11 +83,31 @@ export interface ToneVoiceWord {
   audio: Record<string, ToneVoiceClip>;
 }
 
+/**
+ * What one talker's take measured, recorded at render time.
+ *
+ * A pairing of four clips is worth playing only if its contours sound like the
+ * tones they are filed under, and that is a property of the take, not of the
+ * syllable: one voice dips its third tone in a plain list and another needs a
+ * lengthened syllable to do it. Storing the verdict lets the drill say what was
+ * measured instead of asserting that every clip is good.
+ */
+export interface ToneVoiceTake {
+  /** The carrier that won, e.g. `plain` or `t3+啊`. */
+  carrier: string;
+  /** How many of the syllable's tones read as their own contour (0–4). */
+  matched: number;
+  /** Per-tone shape, in the syllable's tone order, e.g. `level,rise,fall,fall`. */
+  shapes: string;
+}
+
 export interface ToneVoiceSyllable {  /** Tone-stripped pinyin, e.g. `"ma"`. Two syllables never share this. */
   plain: string;
   /** Lowest HSK band in which these characters are taught. */
   band: number;
   words: ToneVoiceWord[];
+  /** Talker id -> what its take measured. Absent on manifests written before this. */
+  takes?: Record<string, ToneVoiceTake>;
 }
 
 /**
@@ -265,7 +299,26 @@ function parseSyllable(value: unknown): ToneVoiceSyllable | null {
     });
   }
   if (words.length === 0) return null;
-  return { plain: entry.plain, band, words };
+
+  // What each talker's take measured. Dropped here once, which made a manifest
+  // that recorded the measurement read back as though it never happened.
+  const takes: Record<string, ToneVoiceTake> = {};
+  if (typeof entry.takes === "object" && entry.takes !== null) {
+    for (const [talker, value] of Object.entries(entry.takes as Record<string, unknown>)) {
+      if (typeof value !== "object" || value === null) continue;
+      const take = value as Record<string, unknown>;
+      if (typeof take.carrier !== "string" || typeof take.matched !== "number") continue;
+      if (typeof take.shapes !== "string") continue;
+      takes[talker] = { carrier: take.carrier, matched: take.matched, shapes: take.shapes };
+    }
+  }
+
+  return {
+    plain: entry.plain,
+    band,
+    words,
+    ...(Object.keys(takes).length > 0 ? { takes } : {}),
+  };
 }
 
 /** Parsed manifest, read at most once per process. Never throws. */

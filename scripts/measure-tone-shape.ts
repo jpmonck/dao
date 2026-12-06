@@ -13,57 +13,44 @@
  * but being different is not the same as being *usable*. A minimal-pair drill
  * only works if the contrast it asks about is audible.
  *
- * This asks each clip the phonetic question for its tone, independently of
- * `lib/pronunciation/tone-scorer` (which is tuned for learner speech, not for
- * judging published audio):
+ * This asks each clip the phonetic question for its tone:
  *
  *   tone 1 → level      tone 2 → rising      tone 3 → dipping      tone 4 → falling
  *
- * Measured on the corpus as shipped (`妈，麻，马，骂。` cut into four):
+ * The classifier lives in `lib/audio/tone-shape.ts` and is shared with the
+ * generator, which renders carrier variants and keeps the take that measures
+ * best. It is deliberately not `lib/pronunciation/tone-scorer`, which is tuned
+ * for learner speech and would bless a clip that teaches the wrong contour.
+ *
+ * Measured on the corpus as originally shipped (`妈，麻，马，骂。` cut into four):
  *
  *   tone 1  68% level     tone 2  83% rise
- *   tone 3  48% FALL      tone 4  68% fall
+ *   tone 3  11% dip       tone 4  68% fall
  *
- * Tone 3 is the outlier: in the list carrier 马 is non-final, where a third tone
- * is a half-third tone — a fall to low, no rise. That makes 马 and 骂 sound
- * alike, which is why 3→4 is the largest confusion. A carrier that adds 啊
- * ("妈，麻，马啊，骂。") produces a real dip in both voices tested (rise +7.2
- * and +3.3 semitones), so the fix is understood; whether to ship it is a content
- * decision, not a measurement one.
+ * Tone 3 was the outlier: in the list carrier 马 is non-final, where a third tone
+ * is a half-third tone — a fall to low, no rise — so 马 measured as falling and
+ * sounded like 骂. That is why 3→4 was the largest confusion in the drill, and
+ * it was the audio, not the learner.
  *
  * Exit code is always 0: this is a measurement, not a gate. The gate for
- * presence is `lib/audio/tone-voices.test.ts`.
+ * presence is `lib/audio/tone-voices.test.ts`, and the floor for contour shape
+ * is asserted there against the takes recorded at render time.
  */
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
+import { expectedShape, matchesTone, type ShapeReading, type ToneShape } from "@/lib/audio/tone-shape";
+import { readToneShape } from "@/lib/audio/tone-shape-audio";
 import { loadToneVoiceManifest } from "@/lib/audio/tone-voices";
-import {
-  decodeWavToMonoFloat32,
-  extractPitchContour,
-  stabiliseOctaves,
-  toSemitones,
-} from "@/lib/pronunciation/tone-scorer";
+import { decodeWavToMonoFloat32 } from "@/lib/pronunciation/tone-scorer";
 
 const SAMPLE_RATE = 24000;
 
-type Shape = "level" | "rise" | "dip" | "fall" | "unclear";
+type Shape = ToneShape;
 
-function smooth(xs: number[], width = 5): number[] {
-  const half = Math.floor(width / 2);
-  return xs.map((_, i) => {
-    const window = xs.slice(Math.max(0, i - half), Math.min(xs.length, i + half + 1));
-    return [...window].sort((a, b) => a - b)[Math.floor(window.length / 2)];
-  });
-}
-
-function median(xs: number[]): number {
-  return [...xs].sort((a, b) => a - b)[Math.floor(xs.length / 2)];
-}
-
-function semitonesOf(file: string): number[] | null {
+function readShape(file: string): ShapeReading | null {
   const wav = path.join(os.tmpdir(), `dao-shape-${process.pid}-${Date.now()}.wav`);
   try {
     const r = spawnSync(
@@ -74,38 +61,10 @@ function semitonesOf(file: string): number[] | null {
     if (r.status !== 0) return null;
     const decoded = decodeWavToMonoFloat32(new Uint8Array(fs.readFileSync(wav)));
     if (!decoded) return null;
-    const contour = extractPitchContour(decoded.samples, SAMPLE_RATE);
-    const semis = toSemitones(contour.hz.filter((hz) => hz > 0));
-    if (semis.length < 8) return null;
-    return smooth(stabiliseOctaves(semis));
+    return readToneShape(decoded.samples, SAMPLE_RATE);
   } finally {
     fs.rmSync(wav, { force: true });
   }
-}
-
-function classify(semis: number[]): Shape {
-  // Onset and offset are where tracking is least reliable; read the body.
-  const trim = Math.max(1, Math.round(semis.length * 0.12));
-  const body = semis.slice(trim, semis.length - trim);
-  if (body.length < 4) return "unclear";
-  const third = Math.max(1, Math.floor(body.length / 3));
-  const head = median(body.slice(0, third));
-  const tail = median(body.slice(-third));
-  const sorted = [...body].sort((a, b) => a - b);
-  const low = sorted[Math.floor(sorted.length * 0.15)];
-  const high = sorted[Math.floor(sorted.length * 0.85)];
-  const rise = tail - head;
-  const span = high - low;
-
-  if (low <= Math.min(head, tail) - 1.2 && rise > -1.5) return "dip";
-  if (span <= 3.5 && Math.abs(rise) <= 1.5) return "level";
-  if (rise >= 1.8) return "rise";
-  if (rise <= -1.8) return "fall";
-  return "unclear";
-}
-
-function expected(tone: number): Shape {
-  return tone === 1 ? "level" : tone === 2 ? "rise" : tone === 3 ? "dip" : "fall";
 }
 
 function main(): void {
@@ -133,12 +92,12 @@ function main(): void {
           unreadable += 1;
           continue;
         }
-        const semis = semitonesOf(file);
-        if (!semis) {
+        const reading = readShape(file);
+        if (!reading) {
           unreadable += 1;
           continue;
         }
-        const shape = classify(semis);
+        const shape = reading.shape;
         const row = perTone.get(word.tone) ?? new Map<Shape, number>();
         row.set(shape, (row.get(shape) ?? 0) + 1);
         perTone.set(word.tone, row);
@@ -146,7 +105,7 @@ function main(): void {
         const stat = perTalker.get(talker) ?? { total: 0, matches: 0 };
         stat.total += 1;
         total += 1;
-        if (shape === expected(word.tone)) {
+        if (matchesTone(word.tone, reading)) {
           stat.matches += 1;
           matches += 1;
         }
@@ -168,9 +127,9 @@ function main(): void {
     if (!row) continue;
     const n = [...row.values()].reduce((a, b) => a + b, 0);
     const ordered = [...row.entries()].sort((a, b) => b[1] - a[1]);
-    const ok = row.get(expected(tone)) ?? 0;
+    const ok = row.get(expectedShape(tone)) ?? 0;
     console.log(
-      `tone ${tone}: ${((100 * ok) / n).toFixed(0)}% ${expected(tone)} (n=${n}) — ` +
+      `tone ${tone}: ${((100 * ok) / n).toFixed(0)}% ${expectedShape(tone)} (n=${n}) — ` +
         ordered.map(([shape, count]) => `${shape} ${((100 * count) / n).toFixed(0)}%`).join(", "),
     );
   }
