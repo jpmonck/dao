@@ -38,6 +38,15 @@ export interface ReviewWordSeed {
   gloss: string;
   band: number;
   unitId: string;
+  /**
+   * The recorded clip for this word, when the syllabus has one.
+   *
+   * Cards live in localStorage so they survive a lost connection, and the clip
+   * path is content-addressed and never changes, so storing it is safe. A card
+   * seeded before this field existed simply plays browser speech until the
+   * word is re-seeded; nothing breaks.
+   */
+  audioUrl?: string;
 }
 
 export interface LocalReviewCard {
@@ -47,6 +56,7 @@ export interface LocalReviewCard {
   gloss: string;
   band: number;
   unitId: string;
+  audioUrl?: string;
   card: FsrsCard;
 }
 
@@ -57,6 +67,7 @@ interface StoredCard {
   gloss: string;
   band: number;
   unitId: string;
+  audioUrl?: string;
   due: string;
   stability: number;
   difficulty: number;
@@ -84,6 +95,20 @@ function finite(value: unknown, fallback = 0): number {
   return typeof value === "number" && Number.isFinite(value) ? value : fallback;
 }
 
+/**
+ * A clip path from storage, validated before it reaches an `<audio src>`.
+ *
+ * The value round-trips through localStorage, which any script on the origin
+ * can write, so it is treated as untrusted: same-origin `/audio/…` or an https
+ * URL, nothing else.
+ */
+function clipUrl(value: unknown): string | null {
+  if (typeof value !== "string" || value.length === 0 || value.length > 200) return null;
+  if (value.startsWith("/audio/")) return value.includes("..") ? null : value;
+  if (value.startsWith("https://")) return value;
+  return null;
+}
+
 function iso(value: unknown): string | null {
   return typeof value === "string" && !Number.isNaN(Date.parse(value)) ? value : null;
 }
@@ -96,6 +121,7 @@ function serialize(card: LocalReviewCard): StoredCard {
     gloss: card.gloss,
     band: card.band,
     unitId: card.unitId,
+    ...(card.audioUrl ? { audioUrl: card.audioUrl } : {}),
     due: card.card.due.toISOString(),
     stability: card.card.stability,
     difficulty: card.card.difficulty,
@@ -133,6 +159,7 @@ function parseCard(value: unknown): LocalReviewCard | null {
     gloss: record.gloss,
     band: record.band,
     unitId: record.unitId,
+    ...(clipUrl(record.audioUrl) ? { audioUrl: clipUrl(record.audioUrl) as string } : {}),
     card: {
       due: new Date(due),
       stability: Math.max(0, finite(record.stability)),
@@ -232,6 +259,7 @@ export function seedLocalReviewCards(
       gloss: word.gloss,
       band: word.band,
       unitId: word.unitId,
+      ...(clipUrl(word.audioUrl) ? { audioUrl: clipUrl(word.audioUrl) as string } : {}),
       card: createEmptyCard(now),
     }));
   return [...existing, ...additions].slice(-MAX_CARDS);

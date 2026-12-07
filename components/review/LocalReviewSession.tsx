@@ -35,6 +35,7 @@ interface ApiWord {
   band: number;
   gloss: string;
   unitId: string;
+  audioUrl?: string | null;
 }
 
 function dueLabel(date: Date | null): string {
@@ -105,6 +106,7 @@ export function LocalReviewSession() {
           gloss: word.gloss,
           band: word.band,
           unitId: word.unitId,
+          audioUrl: word.audioUrl ?? undefined,
         }));
         const nextCards = seedLocalReviewCards(words, existing);
         writeLocalReviewCards(nextCards);
@@ -280,7 +282,11 @@ export function LocalReviewSession() {
           {current.hanzi}
         </p>
         <div className="mt-3 flex justify-center">
-          <SpeakButton text={current.hanzi} label={`Hear ${current.hanzi}`} />
+          <SpeakButton
+            text={current.hanzi}
+            src={current.audioUrl}
+            label={`Hear ${current.hanzi}`}
+          />
         </div>
 
         {revealed ? (

@@ -15,6 +15,7 @@ import {
 } from "@/content/schema";
 import { readableExample } from "@/lib/content/grammar-readiness";
 import { dialogueAudioForText } from "@/lib/audio/dialogue-audio";
+import { audioUrlForKey } from "@/lib/audio/manifest";
 import { lessonClock, lessonMinutes, measurableLesson } from "@/lib/audio/length";
 import { grammarTitle } from "@/lib/grammar/display";
 import {
@@ -201,6 +202,7 @@ export default async function HskUnitPage({
             gloss: word.meanings[0] ?? "",
             band: word.band,
             unitId: word.unitId,
+            audioUrl: audioUrlForKey(word.audioKey) ?? undefined,
           }))}
         />
         {/* ---------------------------------------------------------- place */}

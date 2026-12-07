@@ -1,8 +1,13 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
+import { getUnits, getWordsForUnit } from "@/lib/content/load";
+
 import {
   audioForKeys,
+  audioIndex,
+  audioUrlForKey,
+  localClipExists,
   parseAudioManifest,
   resolveAudioUrl,
   safeAudioUrl,
@@ -163,5 +168,51 @@ describe("audioForKeys", () => {
     assert.equal(audioForKeys(["missing"], local), undefined);
     assert.equal(audioForKeys([], local), undefined);
     assert.equal(audioForKeys(["a"], { base: "", entries: {}, durations: {} }), undefined);
+  });
+});
+
+describe("single-clip lookup", () => {
+  const index: AudioIndex = {
+    base: "",
+    entries: { w00001: "/audio/zh/a.mp3" },
+    durations: {},
+  };
+
+  it("returns the clip for one key, for pages that render one word", () => {
+    assert.equal(audioUrlForKey("w00001", index), "/audio/zh/a.mp3");
+  });
+
+  it("returns null rather than an empty string so the caller can fall back", () => {
+    assert.equal(audioUrlForKey("w99999", index), null);
+    assert.equal(audioUrlForKey(undefined, index), null);
+    assert.equal(audioUrlForKey(null, index), null);
+    assert.equal(audioUrlForKey("", index), null);
+  });
+});
+
+describe("every word has a clip", () => {
+  /**
+   * The unit page, the vocabulary pages and the review deck show words the
+   * lesson does not drill — 3,024 of 10,940 at the time this was written. Those
+   * surfaces used browser speech, which on a machine without a Mandarin voice
+   * reads hanzi in English. The syllabus now records every word, and this gate
+   * keeps it that way: a new word without a clip fails here rather than being
+   * discovered by a learner whose flashcard makes no sound.
+   */
+  it("resolves every syllabus word's audio key, on disk", () => {
+    const index = audioIndex();
+    if (Object.keys(index.entries).length === 0) return; // checkout with no audio at all
+    const missing: string[] = [];
+    const seen = new Set<string>();
+    for (const unit of getUnits()) {
+      for (const word of getWordsForUnit(unit.id)) {
+        if (seen.has(word.id)) continue;
+        seen.add(word.id);
+        const url = audioUrlForKey(word.audioKey, index);
+        if (!url) missing.push(`${word.id} ${word.hanzi}`);
+        else if (!index.base && !localClipExists(url)) missing.push(`${word.id} ${word.hanzi} (no file)`);
+      }
+    }
+    assert.deepEqual(missing.slice(0, 10), []);
   });
 });

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { SpeakButton } from "@/components/vocabulary/SpeakButton";
+import { audioUrlForKey } from "@/lib/audio/manifest";
 import {
   getCharacterGraph,
   getCharacterRow,
@@ -154,7 +155,12 @@ export default async function CharacterPage({
                 ? ` · frequency rank ${numberFormat.format(row.frequencyRank)}`
                 : ""}
             </p>
-            <SpeakButton text={hanzi} />
+            <SpeakButton
+              text={hanzi}
+              src={audioUrlForKey(
+                `c${Array.from(hanzi)[0]?.codePointAt(0)?.toString(16) ?? ""}`,
+              )}
+            />
           </div>
         </header>
 

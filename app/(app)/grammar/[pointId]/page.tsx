@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { SpeakButton } from "@/components/vocabulary/SpeakButton";
+import { audioUrlForKey } from "@/lib/audio/manifest";
 import { BAND_LABELS, type HskBand } from "@/content/schema";
 import { getGrammar, getGrammarPoints, getUnitsForGrammar } from "@/lib/content/load";
 import { grammarTitle } from "@/lib/grammar/display";
@@ -155,7 +156,11 @@ export default async function GrammarPointPage({ params }: PageProps) {
                   <p lang="zh-CN" className="text-lg leading-relaxed">
                     {example.zh}
                   </p>
-                  <SpeakButton text={example.zh} label="Hear example" />
+                  <SpeakButton
+                    text={example.zh}
+                    src={audioUrlForKey(`s:${example.zh}`)}
+                    label="Hear example"
+                  />
                 </div>
                 {example.en ? (
                   <p className="mt-1 text-sm text-muted-foreground">{example.en}</p>

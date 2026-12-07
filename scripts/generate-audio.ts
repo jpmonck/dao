@@ -21,7 +21,7 @@ import { execFileSync } from "node:child_process";
 
 import type { HskBand } from "@/content/schema";
 import { HSK_BANDS } from "@/content/schema";
-import { getLessonScript, getUnits } from "@/lib/content/load";
+import { getLessonScript, getUnits, getWordsForUnit } from "@/lib/content/load";
 import {
   COST_PER_MILLION_CHARS,
   estimateCostUsd,
@@ -48,6 +48,7 @@ interface Options {
   dryRun: boolean;
   concurrency: number;
   force: boolean;
+  wordsOnly: boolean;
   help: boolean;
 }
 
@@ -92,6 +93,7 @@ Options:
   --dry-run           Report files/characters/cost; no network, no writes
   --concurrency N     Parallel synthesis jobs (default 4)
   --force             Re-synthesise files that already exist
+  --words-only        Only word clips (skip lesson sentences)
   -h, --help          Show this help
 
 Environment:
@@ -112,6 +114,7 @@ function parseArgs(argv: string[]): Options {
     dryRun: false,
     concurrency: 4,
     force: false,
+    wordsOnly: false,
     help: false,
   };
 
@@ -154,6 +157,9 @@ function parseArgs(argv: string[]): Options {
         break;
       case "--force":
         options.force = true;
+        break;
+      case "--words-only":
+        options.wordsOnly = true;
         break;
       case "-h":
       case "--help":
@@ -219,6 +225,43 @@ function collectItems(scripts: LessonScript[]): PlanItem[] {
 
 function absolutePathFor(slug: string): string {
   return path.join(AUDIO_DIR, slug);
+}
+
+/**
+ * One clip per word, independent of whether a lesson happens to drill it.
+ *
+ * A lesson presents between ten and seventy of its unit's words, but the unit
+ * page, the vocabulary pages and the review deck show every one of them. Those
+ * surfaces could only fall back to the browser's speech synthesiser, which on a
+ * machine without a Mandarin voice reads the hanzi with an English voice — or
+ * refuses and says so. 3,024 of the syllabus's 10,940 words had no clip for
+ * exactly this reason, so the flashcard for 爱护 could sound like nothing at
+ * all while the lesson's own audio for it was already recorded.
+ *
+ * The word voice is the tutor, which is the voice a lesson uses to reveal a
+ * word, so a card and its lesson agree.
+ */
+function collectWordItems(units: ReturnType<typeof getUnits>): PlanItem[] {
+  const bySlug = new Map<string, PlanItem>();
+  for (const unit of units) {
+    for (const word of getWordsForUnit(unit.id)) {
+      if (!word.audioKey || !word.hanzi) continue;
+      const slug = slugFor(word.hanzi, "zh");
+      const existing = bySlug.get(slug);
+      if (existing) {
+        existing.audioKeys.add(word.audioKey);
+        continue;
+      }
+      bySlug.set(slug, {
+        slug,
+        lang: "zh",
+        text: word.hanzi,
+        voice: voiceFor("tutor", "zh"),
+        audioKeys: new Set([word.audioKey]),
+      });
+    }
+  }
+  return Array.from(bySlug.values());
 }
 
 function urlPathFor(slug: string): string {
@@ -388,7 +431,17 @@ async function main(): Promise<void> {
     if (built) scripts.push(built.script);
   }
 
-  let items = collectItems(scripts);
+  let items = options.wordsOnly ? [] : collectItems(scripts);
+  // Word clips: the unit page, vocabulary pages and review deck show words the
+  // lesson does not drill. Merge by slug so a word already recorded as part of
+  // a lesson keeps that clip rather than a second copy.
+  const wordItems = collectWordItems(units);
+  const lessonSlugs = new Set(items.map((item) => item.slug));
+  const wordsOnly = wordItems.filter((item) => !lessonSlugs.has(item.slug));
+  for (const item of wordItems) {
+    if (lessonSlugs.has(item.slug)) continue;
+    items.push(item);
+  }
   const allCount = items.length;
   if (options.limit !== undefined) items = items.slice(0, options.limit);
 
@@ -399,6 +452,7 @@ async function main(): Promise<void> {
     `  unique files:    ${formatNumber(items.length)}` +
       (options.limit !== undefined ? ` (of ${formatNumber(allCount)}, --limit ${options.limit})` : ""),
   );
+  console.log(`  word-only clips: ${formatNumber(wordsOnly.length)}`);
 
   if (items.length === 0) {
     console.log("  nothing to do: no segments with both speak.text and audioKey.");

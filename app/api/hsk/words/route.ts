@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 
 import { HSK_BANDS, type HskBand } from "@/content/schema";
 import { getWords } from "@/lib/content/load";
+import { audioUrlForKey } from "@/lib/audio/manifest";
 
 /**
  * A shallow slice of the syllabus for browser-only features (local review).
@@ -30,6 +31,9 @@ export function GET(req: NextRequest) {
       band: word.band,
       gloss: word.meanings[0] ?? "",
       unitId: word.unitId,
+      // Every word has a studio clip, so the review deck can play the same voice
+      // the lesson used instead of depending on the browser having one.
+      audioUrl: audioUrlForKey(word.audioKey),
     }));
 
   return NextResponse.json(

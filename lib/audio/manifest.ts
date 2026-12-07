@@ -159,6 +159,23 @@ export function localClipExists(pathname: string): boolean {
   }
 }
 
+/**
+ * One clip by key, for a page that renders a single word or sentence.
+ *
+ * `audioForKeys` returns a record because a lesson needs many clips at once;
+ * a vocabulary page needs one, and `undefined` must be distinguishable from
+ * an empty string so the caller can fall back to browser speech.
+ */
+export function audioUrlForKey(
+  key: string | undefined | null,
+  index: AudioIndex = audioIndex(),
+  options: AudioResolveOptions = {},
+): string | null {
+  if (!key) return null;
+  const resolved = audioForKeys([key], index, options);
+  return resolved?.[key] ?? null;
+}
+
 export interface AudioResolveOptions {
   /**
    * Development only: prefer a clip that is on disk over the storage base, so

@@ -113,10 +113,12 @@ Counting rules mirror the generator: spoken characters count every `speak.text`;
 
 ```bash
 pnpm audio:generate [--band N] [--unit hsk1-u001] [--limit N]
-                    [--dry-run] [--concurrency 4] [--force] [-h]
+                    [--dry-run] [--concurrency 4] [--force] [--words-only] [-h]
 ```
 
-`--band N` restricts to one band; `--unit ID` to one unit; `--limit N` caps unique files; `--dry-run` reports files, characters and cost with no network or writes; `--concurrency N` defaults to 4; `--force` re-synthesises existing files.
+`--band N` restricts to one band; `--unit ID` to one unit; `--limit N` caps unique files; `--dry-run` reports files, characters and cost with no network or writes; `--concurrency N` defaults to 4; `--force` re-synthesises existing files; `--words-only` skips lesson sentences and records only the word list.
+
+The plan is not limited to lesson segments. Every word in the syllabus gets a clip even when no lesson drills it, because the unit page, the vocabulary pages and the review deck show the whole list: a lesson presents ten words in Band 2 and about sixty-six in Band 7, while the list is 139. Those extra words are recorded in the tutor voice, which is the voice a lesson uses to reveal a word, so a flashcard and its unit agree. `lib/audio/manifest.test.ts` fails if a word's key has no entry. Today that is 10,896 distinct word texts and 13,706 manifest entries.
 
 Providers: Azure first (`AZURE_SPEECH_KEY` + `AZURE_SPEECH_REGION`), ElevenLabs second (`ELEVENLABS_API_KEY`), otherwise a null provider that errors. The script loads `.env.local` then `.env`; each synthesis is retried up to three times (500 ms, then 1 s backoff). Files go to `public/audio/<lang>/<sha1>.mp3`; existing files are skipped unless `--force`.
 

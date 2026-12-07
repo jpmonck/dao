@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { SpeakButton } from "@/components/vocabulary/SpeakButton";
+import { audioUrlForKey } from "@/lib/audio/manifest";
 import { BAND_LABELS, type HskBand } from "@/content/schema";
 import {
   getCharacter,
@@ -86,7 +87,11 @@ export default async function WordPage({ params }: PageProps) {
             <p className="text-xl text-muted-foreground">{word.pinyin}</p>
           </div>
           <div className="mt-3 flex flex-wrap items-center gap-2">
-            <SpeakButton text={word.hanzi} label={`Hear ${word.hanzi}`} />
+            <SpeakButton
+              text={word.hanzi}
+              src={audioUrlForKey(word.audioKey)}
+              label={`Hear ${word.hanzi}`}
+            />
             <span className="text-xs text-muted-foreground">
               {word.tones.map((tone) => TONE_LABEL[tone] ?? `tone ${tone}`).join(" · ")}
             </span>
@@ -164,7 +169,11 @@ export default async function WordPage({ params }: PageProps) {
                 <p className="mt-1 text-sm text-muted-foreground">{example.en}</p>
               ) : null}
             </blockquote>
-            <SpeakButton text={example.zh} label="Hear the example sentence" />
+            <SpeakButton
+              text={example.zh}
+              src={audioUrlForKey(`s:${example.zh}`)}
+              label="Hear the example sentence"
+            />
           </section>
         ) : null}
 
