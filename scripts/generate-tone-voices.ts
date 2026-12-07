@@ -162,7 +162,24 @@ const SEED = 20261128;
  * only decides how many syllables an unqualified run will synthesise.
  */
 const DEFAULT_SYLLABLES = 104;
-const MAX_ATTEMPTS = 3;
+/**
+ * Attempts per utterance.
+ *
+ * Higher than it looks necessary because throttling is not a failure to retry
+ * quickly: a run with three attempts and sub-second backoff lost 7,060 of roughly
+ * 8,000 utterances to `fetch failed` and `operation aborted due to timeout`, and
+ * every lost utterance is a take that keeps a verdict measured before the tracker
+ * was fixed.
+ */
+const MAX_ATTEMPTS = 5;
+
+/** Wait before retry `attempt`, longer when the provider is rate limiting. */
+function retryDelayMs(attempt: number, error: unknown): number {
+  const message = error instanceof Error ? error.message : String(error);
+  const throttled = /429|too many|quota|throttl|timeout|aborted/i.test(message);
+  const base = throttled ? 4000 : 500;
+  return base * 2 ** (attempt - 1) + Math.round(Math.random() * 250);
+}
 
 interface ToneTalker {
   id: string;
@@ -739,7 +756,7 @@ async function synthesizeWithRetry(
       return result.audio;
     } catch (error) {
       lastError = error;
-      if (attempt < MAX_ATTEMPTS) await sleep(500 * 2 ** (attempt - 1));
+      if (attempt < MAX_ATTEMPTS) await sleep(retryDelayMs(attempt, error));
     }
   }
   throw lastError;

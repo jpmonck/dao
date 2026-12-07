@@ -153,11 +153,11 @@ describe("tone voice manifest", () => {
     assert.ok(total > 0, "no takes recorded, so nothing is measured");
     const share = matched / total;
     // Measured on this corpus after carrier selection, register relabelling and
-    // the octave-tracker repair: 79.9% of 6,048 clips. The floor sits just under
+    // the octave-tracker repair: 81.9% of 6,048 clips. The floor sits just under
     // that, so a change that trades one tone's accuracy for another fails here
     // rather than in a learner's ear.
     assert.ok(
-      share >= 0.78,
+      share >= 0.8,
       `only ${(100 * share).toFixed(1)}% of recorded clips match their tone (${matched}/${total}); the corpus regressed`,
     );
     assert.ok(dips > 0, "no third tone dips anywhere in the corpus");
@@ -167,7 +167,7 @@ describe("tone voice manifest", () => {
   it("keeps most third tones usable, counting the half-third tone", () => {
     // Third tone is the one that regressed hardest in the original corpus: a
     // non-final 马 was synthesised as a flat fall and measured 11% dip. It now
-    // stands at 76.9% usable — 47% dip and 30% low, where `low` is the half-third
+    // stands at 79.9% usable — 50% dip and 30% low, where `low` is the half-third
     // tone a non-final third tone genuinely is. Both count: a low level is
     // correct Chinese, and only a first tone is a high level.
     let matched = 0;
@@ -185,7 +185,7 @@ describe("tone voice manifest", () => {
     assert.ok(total > 0);
     const share = matched / total;
     assert.ok(
-      share >= 0.75,
+      share >= 0.78,
       `only ${(100 * share).toFixed(1)}% of recorded third tones are usable (${matched}/${total})`,
     );
   });

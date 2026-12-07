@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T07:35:19.040Z",
+  "generatedAt": "2026-12-07T09:30:03.767Z",
   "provider": "azure",
   "seed": 20261128,
   "syllables": [
@@ -193,11 +193,11 @@
             },
             "xiaorui": {
               "file": "/audio/tone-voices/b23af94b95237ff3eb7ef02cc16b5a819ef05269.mp3",
-              "bytes": 1820
+              "bytes": 1964
             },
             "yunxi": {
               "file": "/audio/tone-voices/e020b468297f0c44fea5764dd77f78238fa35c98.mp3",
-              "bytes": 2540
+              "bytes": 2396
             },
             "yunhao": {
               "file": "/audio/tone-voices/6c4a27853a64f479fd05efe9f68c3c9111d4ff22.mp3",
@@ -225,7 +225,7 @@
             },
             "xiaorui": {
               "file": "/audio/tone-voices/2a0d21cebb7844741046e64f46bb6678f309efe8.mp3",
-              "bytes": 1820
+              "bytes": 1964
             },
             "yunxi": {
               "file": "/audio/tone-voices/c5ad9b277fec54698b306418e687cfad1ea0d257.mp3",
@@ -265,7 +265,7 @@
             },
             "yunhao": {
               "file": "/audio/tone-voices/a7223542cf8777b7e76a06c4acd60ff18c246ef6.mp3",
-              "bytes": 1820
+              "bytes": 2540
             }
           }
         },
@@ -319,19 +319,19 @@
           "shapes": "level,rise,low,level"
         },
         "xiaorui": {
-          "carrier": "mixed(plain+t3+呢)",
+          "carrier": "t3+呀",
           "matched": 1,
           "shapes": "unclear,unclear,dip,unclear"
         },
         "yunxi": {
-          "carrier": "mixed(t3+呢+t3+呀+plain)",
-          "matched": 3,
-          "shapes": "level,rise,dip,unclear"
+          "carrier": "mixed(t3+啊+t3+呀)",
+          "matched": 2,
+          "shapes": "level,level,dip,unclear"
         },
         "yunhao": {
-          "carrier": "mixed(plain+t3+呀+t3+呢)",
+          "carrier": "mixed(t3+呢+t3+呀)",
           "matched": 3,
-          "shapes": "level,rise,unclear,fall"
+          "shapes": "level,rise,rise,fall"
         }
       }
     },
@@ -913,7 +913,7 @@
             },
             "xiaoxiao": {
               "file": "/audio/tone-voices/c165f8982037c4dd1577665ca383409b50de1afc.mp3",
-              "bytes": 2396
+              "bytes": 3116
             },
             "xiaozhen": {
               "file": "/audio/tone-voices/16417ebc726320826c31b0d3462c601162ce849d.mp3",
@@ -973,9 +973,9 @@
           "shapes": "level,rise,dip,fall"
         },
         "xiaoxiao": {
-          "carrier": "plain",
-          "matched": 3,
-          "shapes": "level,rise,fall,fall"
+          "carrier": "mixed(plain+t3+啊)",
+          "matched": 4,
+          "shapes": "level,rise,dip,fall"
         },
         "xiaozhen": {
           "carrier": "plain",
@@ -4869,7 +4869,7 @@
             },
             "xiaozhen": {
               "file": "/audio/tone-voices/b1314c9705a12fd742687382b9002e227953b4da.mp3",
-              "bytes": 2108
+              "bytes": 1964
             },
             "xiaorui": {
               "file": "/audio/tone-voices/aa045afa37dc82fc6bd7de84347d1622ed3ddf53.mp3",
@@ -4962,12 +4962,12 @@
           "shapes": "level,rise,fall,fall"
         },
         "xiaozhen": {
-          "carrier": "t3+呢",
+          "carrier": "mixed(plain+t3+呢)",
           "matched": 3,
-          "shapes": "level,low,dip,fall"
+          "shapes": "level,unclear,dip,fall"
         },
         "xiaorui": {
-          "carrier": "mixed(plain+t3-final)",
+          "carrier": "mixed(plain+t3+啊)",
           "matched": 4,
           "shapes": "level,rise,dip,fall"
         },
@@ -5197,7 +5197,7 @@
             },
             "xiaoxiao": {
               "file": "/audio/tone-voices/a8b7429caf17370266c16d67f5a2c4b3b4bedcbb.mp3",
-              "bytes": 2252
+              "bytes": 2108
             },
             "xiaozhen": {
               "file": "/audio/tone-voices/2d924e038cab5b643615601352b4fa99e1d604ec.mp3",
@@ -5225,7 +5225,7 @@
           "audio": {
             "xiaoshuang": {
               "file": "/audio/tone-voices/2be478d110e98b645f79c8973c40a6752c1b3ec0.mp3",
-              "bytes": 2396
+              "bytes": 3548
             },
             "xiaoxiao": {
               "file": "/audio/tone-voices/12833985c1a19cc9f2b3b65066b7b44f0684dd1d.mp3",
@@ -5284,9 +5284,9 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "plain",
-          "matched": 1,
-          "shapes": "rise,rise,fall,dip"
+          "carrier": "mixed(plain+t3+呢)",
+          "matched": 2,
+          "shapes": "rise,rise,dip,dip"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3+呢)",
@@ -5299,9 +5299,9 @@
           "shapes": "level,rise,low,fall"
         },
         "xiaorui": {
-          "carrier": "plain",
+          "carrier": "mixed(t3+呢+plain)",
           "matched": 3,
-          "shapes": "rise,rise,dip,fall"
+          "shapes": "low,rise,dip,fall"
         },
         "yunxi": {
           "carrier": "mixed(plain+t3-final)",
@@ -5423,7 +5423,7 @@
           "audio": {
             "xiaoshuang": {
               "file": "/audio/tone-voices/9de7a54bca722f86151c5531f2e5705232646323.mp3",
-              "bytes": 2396
+              "bytes": 2252
             },
             "xiaoxiao": {
               "file": "/audio/tone-voices/3e4ec390a0efec94641eba07cfeed8e859e079a0.mp3",
@@ -5450,9 +5450,9 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "mixed(plain+t3+呢)",
-          "matched": 3,
-          "shapes": "level,rise,dip,level"
+          "carrier": "mixed(plain+t3+呢+t3+呀)",
+          "matched": 4,
+          "shapes": "level,rise,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3+呢)",
@@ -5711,7 +5711,7 @@
             },
             "yunhao": {
               "file": "/audio/tone-voices/7eb890a3d5f1451553113ad74ee70acf4b4fb806.mp3",
-              "bytes": 2540
+              "bytes": 2684
             }
           }
         },
@@ -5735,7 +5735,7 @@
             },
             "xiaorui": {
               "file": "/audio/tone-voices/2f6fb21575b7a11b1995a63ddcd386adfcb9c29c.mp3",
-              "bytes": 2540
+              "bytes": 3260
             },
             "yunxi": {
               "file": "/audio/tone-voices/53e7ec011d5017ebb92078a3055e952c0f1d0c17.mp3",
@@ -5782,7 +5782,7 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "mixed(t3+呀+plain)",
+          "carrier": "plain",
           "matched": 3,
           "shapes": "level,rise,fall,fall"
         },
@@ -5797,9 +5797,9 @@
           "shapes": "level,rise,low,fall"
         },
         "xiaorui": {
-          "carrier": "plain",
-          "matched": 3,
-          "shapes": "level,rise,rise,fall"
+          "carrier": "mixed(plain+t3+呢)",
+          "matched": 4,
+          "shapes": "level,rise,dip,fall"
         },
         "yunxi": {
           "carrier": "t3+啊",
@@ -5808,8 +5808,8 @@
         },
         "yunhao": {
           "carrier": "mixed(t3+呢+plain)",
-          "matched": 2,
-          "shapes": "level,unclear,low,unclear"
+          "matched": 3,
+          "shapes": "level,rise,low,unclear"
         }
       }
     },
@@ -5937,7 +5937,7 @@
             },
             "yunxi": {
               "file": "/audio/tone-voices/932a618942479b08458b56afb8eb75c8aadc3a5b.mp3",
-              "bytes": 1820
+              "bytes": 1964
             },
             "yunhao": {
               "file": "/audio/tone-voices/3ddbc6a7c01be95dec657bc31581f6f6d3643263.mp3",
@@ -5968,7 +5968,7 @@
           "shapes": "level,rise,dip,fall"
         },
         "yunxi": {
-          "carrier": "mixed(plain+t3+啊)",
+          "carrier": "plain",
           "matched": 3,
           "shapes": "level,rise,fall,fall"
         },
@@ -6395,7 +6395,7 @@
             },
             "xiaozhen": {
               "file": "/audio/tone-voices/729629d755887dc57f242273c99a7b1d2076c027.mp3",
-              "bytes": 2252
+              "bytes": 2972
             },
             "xiaorui": {
               "file": "/audio/tone-voices/d6718097221cb3331d51bed0775b2ba11ab06bd0.mp3",
@@ -6456,14 +6456,14 @@
           "shapes": "level,rise,fall,fall"
         },
         "xiaozhen": {
-          "carrier": "plain",
-          "matched": 2,
-          "shapes": "level,rise,fall,unclear"
+          "carrier": "mixed(plain+t3+呀)",
+          "matched": 3,
+          "shapes": "level,rise,low,unclear"
         },
         "xiaorui": {
-          "carrier": "mixed(plain+t3+呢)",
-          "matched": 3,
-          "shapes": "level,rise,rise,fall"
+          "carrier": "mixed(plain+t3+呀)",
+          "matched": 4,
+          "shapes": "level,rise,dip,fall"
         },
         "yunxi": {
           "carrier": "mixed(plain+t3-final)",
@@ -6533,7 +6533,7 @@
             },
             "xiaorui": {
               "file": "/audio/tone-voices/55c0db84527e324e600a4024b67146a3cdfb4ae7.mp3",
-              "bytes": 2972
+              "bytes": 3116
             },
             "yunxi": {
               "file": "/audio/tone-voices/b73c76cfe0cafcaec2ba01d48e5013e82fe8a826.mp3",
@@ -6565,7 +6565,7 @@
             },
             "xiaorui": {
               "file": "/audio/tone-voices/fe8d37ba8ee65b3bfacee97dc41fb7bb8fad1d90.mp3",
-              "bytes": 4124
+              "bytes": 3116
             },
             "yunxi": {
               "file": "/audio/tone-voices/801bcdc5ea6dbc7b8b8a5e018a9ed0161925c310.mp3",
@@ -6627,9 +6627,9 @@
           "shapes": "level,level,dip,fall"
         },
         "xiaorui": {
-          "carrier": "mixed(plain+t3+呢+t3+呀)",
-          "matched": 0,
-          "shapes": "low,fall,fall,unclear"
+          "carrier": "plain",
+          "matched": 1,
+          "shapes": "low,rise,fall,unclear"
         },
         "yunxi": {
           "carrier": "mixed(plain+t3+呢+t3+啊)",
@@ -7071,7 +7071,7 @@
             },
             "yunhao": {
               "file": "/audio/tone-voices/1052e8f95f4300f683bf881886648f5cea10645f.mp3",
-              "bytes": 3260
+              "bytes": 2684
             }
           }
         },
@@ -7135,9 +7135,9 @@
           "shapes": "level,rise,fall,fall"
         },
         "yunhao": {
-          "carrier": "mixed(plain+t3+呀+t3+啊)",
-          "matched": 4,
-          "shapes": "level,rise,low,fall"
+          "carrier": "mixed(plain+t3+啊)",
+          "matched": 3,
+          "shapes": "level,rise,unclear,fall"
         }
       }
     },
@@ -7197,7 +7197,7 @@
             },
             "xiaorui": {
               "file": "/audio/tone-voices/55029b95d67197b1b073d5b0b853ff514e66c36f.mp3",
-              "bytes": 3116
+              "bytes": 2972
             },
             "yunxi": {
               "file": "/audio/tone-voices/a098a9c822b54313ebf240d018c647bc5a163b3d.mp3",
@@ -7217,7 +7217,7 @@
           "audio": {
             "xiaoshuang": {
               "file": "/audio/tone-voices/833b3320e071b04b4e33ee276ebd4f346cb4a6ee.mp3",
-              "bytes": 3692
+              "bytes": 2828
             },
             "xiaoxiao": {
               "file": "/audio/tone-voices/9adadd15c85c523291bccae5da496d93f4241979.mp3",
@@ -7276,7 +7276,7 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "mixed(plain+t3+啊)",
+          "carrier": "plain",
           "matched": 3,
           "shapes": "level,rise,fall,fall"
         },
@@ -7291,9 +7291,9 @@
           "shapes": "level,level,low,fall"
         },
         "xiaorui": {
-          "carrier": "plain",
-          "matched": 3,
-          "shapes": "level,fall,dip,fall"
+          "carrier": "mixed(plain+t3+呢)",
+          "matched": 4,
+          "shapes": "level,rise,dip,fall"
         },
         "yunxi": {
           "carrier": "plain",
@@ -7301,9 +7301,9 @@
           "shapes": "level,rise,fall,fall"
         },
         "yunhao": {
-          "carrier": "mixed(t3+啊+plain)",
-          "matched": 3,
-          "shapes": "level,fall,low,fall"
+          "carrier": "mixed(t3+啊+t3+呢+plain)",
+          "matched": 4,
+          "shapes": "level,rise,low,fall"
         }
       }
     },
@@ -7457,9 +7457,9 @@
           "shapes": "level,rise,dip,fall"
         },
         "xiaorui": {
-          "carrier": "mixed(t3+呀+plain)",
+          "carrier": "plain",
           "matched": 3,
-          "shapes": "fall,rise,dip,fall"
+          "shapes": "low,rise,dip,fall"
         },
         "yunxi": {
           "carrier": "mixed(plain+t3+呢)",
@@ -7703,7 +7703,7 @@
             },
             "yunhao": {
               "file": "/audio/tone-voices/5af729c0887472b72a715eedc3f5dac08e48ec5c.mp3",
-              "bytes": 2540
+              "bytes": 2684
             }
           }
         },
@@ -8272,7 +8272,7 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "mixed(plain+t3+呢+t3+啊)",
+          "carrier": "mixed(plain+t3+呢)",
           "matched": 2,
           "shapes": "rise,rise,dip,level"
         },
@@ -8367,7 +8367,7 @@
             },
             "yunhao": {
               "file": "/audio/tone-voices/28d52b8c941e03dec3f8c5a2efa51d8945b93628.mp3",
-              "bytes": 2396
+              "bytes": 2540
             }
           }
         },
@@ -8463,9 +8463,9 @@
           "shapes": "level,rise,low,fall"
         },
         "yunhao": {
-          "carrier": "plain",
-          "matched": 2,
-          "shapes": "rise,fall,low,fall"
+          "carrier": "mixed(plain+t3+呢)",
+          "matched": 3,
+          "shapes": "rise,rise,low,fall"
         }
       }
     },
@@ -8723,7 +8723,7 @@
             },
             "xiaorui": {
               "file": "/audio/tone-voices/f0d009fb706488dd1daca532654287137be6c5e2.mp3",
-              "bytes": 3692
+              "bytes": 3116
             },
             "yunxi": {
               "file": "/audio/tone-voices/4d126f7fe17f5b9c7d8be85297055647bcf595c8.mp3",
@@ -8785,9 +8785,9 @@
           "shapes": "level,rise,dip,fall"
         },
         "xiaorui": {
-          "carrier": "mixed(t3+呢+plain)",
+          "carrier": "mixed(t3+呀+plain)",
           "matched": 3,
-          "shapes": "fall,rise,dip,fall"
+          "shapes": "low,rise,dip,fall"
         },
         "yunxi": {
           "carrier": "mixed(plain+t3+啊)",
@@ -9055,7 +9055,7 @@
             },
             "xiaorui": {
               "file": "/audio/tone-voices/7f2edf348e79389a445b905c36479acc58bfe8df.mp3",
-              "bytes": 3116
+              "bytes": 3836
             },
             "yunxi": {
               "file": "/audio/tone-voices/d5efcc8d1d8b7b31316edeea9f55dd1a02d119f8.mp3",
@@ -9117,9 +9117,9 @@
           "shapes": "level,level,low,fall"
         },
         "xiaorui": {
-          "carrier": "mixed(plain+t3+啊)",
-          "matched": 1,
-          "shapes": "fall,rise,fall,unclear"
+          "carrier": "mixed(plain+t3+呢)",
+          "matched": 2,
+          "shapes": "fall,rise,dip,unclear"
         },
         "yunxi": {
           "carrier": "mixed(plain+t3+啊)",
@@ -9221,7 +9221,7 @@
             },
             "xiaorui": {
               "file": "/audio/tone-voices/974e7163d66013dccd1f3563e68bad8769052228.mp3",
-              "bytes": 3692
+              "bytes": 3980
             },
             "yunxi": {
               "file": "/audio/tone-voices/880b4839e8a9f6ab7a4efea78cde5c63cf2d29d2.mp3",
@@ -9241,7 +9241,7 @@
           "audio": {
             "xiaoshuang": {
               "file": "/audio/tone-voices/babf22e1487e40c39dcdf2aabbf681da685c69bd.mp3",
-              "bytes": 2684
+              "bytes": 2540
             },
             "xiaoxiao": {
               "file": "/audio/tone-voices/a10e8657adb643bab164923a8a33595292c2c0dd.mp3",
@@ -9268,9 +9268,9 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "mixed(plain+t3+啊)",
-          "matched": 3,
-          "shapes": "level,rise,dip,unclear"
+          "carrier": "mixed(plain+t3+啊+t3+呢)",
+          "matched": 4,
+          "shapes": "level,rise,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -9283,9 +9283,9 @@
           "shapes": "level,low,dip,fall"
         },
         "xiaorui": {
-          "carrier": "mixed(plain+t3+呢)",
-          "matched": 2,
-          "shapes": "fall,rise,fall,fall"
+          "carrier": "mixed(plain+t3+啊)",
+          "matched": 3,
+          "shapes": "fall,rise,dip,fall"
         },
         "yunxi": {
           "carrier": "plain",
@@ -9294,8 +9294,8 @@
         },
         "yunhao": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 3,
-          "shapes": "level,fall,low,fall"
+          "matched": 4,
+          "shapes": "level,rise,low,fall"
         }
       }
     },
@@ -9311,7 +9311,7 @@
           "audio": {
             "xiaoshuang": {
               "file": "/audio/tone-voices/3b1a7f11626d7cb2be377fc1c7b936977c5d22ee.mp3",
-              "bytes": 2684
+              "bytes": 2828
             },
             "xiaoxiao": {
               "file": "/audio/tone-voices/177f6552dd3cf8b938f2f21fbde661dc145befd8.mp3",
@@ -9383,7 +9383,7 @@
             },
             "xiaozhen": {
               "file": "/audio/tone-voices/e3e0b2e5aa81b7c62358078fb6ac5789e9837cc8.mp3",
-              "bytes": 2396
+              "bytes": 2828
             },
             "xiaorui": {
               "file": "/audio/tone-voices/a954d8fb9b80d7aafbe4d7c9b6e971ea9067f5fe.mp3",
@@ -9434,7 +9434,7 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "mixed(t3+呀+plain+t3+啊)",
+          "carrier": "mixed(plain+t3+啊)",
           "matched": 3,
           "shapes": "level,rise,dip,rise"
         },
@@ -9444,9 +9444,9 @@
           "shapes": "level,rise,fall,level"
         },
         "xiaozhen": {
-          "carrier": "mixed(plain+t3+啊)",
+          "carrier": "mixed(plain+t3+呢)",
           "matched": 3,
-          "shapes": "level,rise,low,level"
+          "shapes": "level,rise,dip,level"
         },
         "xiaorui": {
           "carrier": "plain",
@@ -9541,7 +9541,7 @@
           "audio": {
             "xiaoshuang": {
               "file": "/audio/tone-voices/f8ade6782ccf6559c8cfcbc39cf26ea5477182eb.mp3",
-              "bytes": 3692
+              "bytes": 2972
             },
             "xiaoxiao": {
               "file": "/audio/tone-voices/29d78a549b379148de19d73fb5861e8d9d7b63a7.mp3",
@@ -9573,7 +9573,7 @@
           "audio": {
             "xiaoshuang": {
               "file": "/audio/tone-voices/3f151658a3b1270381bd77531035f5f5aacdc164.mp3",
-              "bytes": 3404
+              "bytes": 2684
             },
             "xiaoxiao": {
               "file": "/audio/tone-voices/9f78297e27852411fb55948432d035090628c27a.mp3",
@@ -9600,9 +9600,9 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "mixed(plain+t3+啊+t3+呢)",
-          "matched": 2,
-          "shapes": "low,rise,fall,fall"
+          "carrier": "plain",
+          "matched": 3,
+          "shapes": "level,rise,fall,fall"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3+呀)",
@@ -9615,7 +9615,7 @@
           "shapes": "level,rise,dip,fall"
         },
         "xiaorui": {
-          "carrier": "mixed(t3+啊+plain)",
+          "carrier": "plain",
           "matched": 3,
           "shapes": "dip,rise,dip,fall"
         },
@@ -9655,7 +9655,7 @@
             },
             "xiaorui": {
               "file": "/audio/tone-voices/e87ad3dc11eee135b4f31e06efa26b9a4ee89e02.mp3",
-              "bytes": 2540
+              "bytes": 2684
             },
             "yunxi": {
               "file": "/audio/tone-voices/1e82f2ebdec77d08336d15126b6226c30d0a223b.mp3",
@@ -9781,7 +9781,7 @@
           "shapes": "level,rise,dip,level"
         },
         "xiaorui": {
-          "carrier": "mixed(t3+啊+plain)",
+          "carrier": "plain",
           "matched": 3,
           "shapes": "level,dip,dip,fall"
         },
@@ -10098,9 +10098,9 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "mixed(plain+t3+呢)",
-          "matched": 2,
-          "shapes": "rise,rise,dip,level"
+          "carrier": "mixed(plain+t3+呢+t3+啊)",
+          "matched": 3,
+          "shapes": "rise,rise,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -10213,7 +10213,7 @@
             },
             "xiaozhen": {
               "file": "/audio/tone-voices/8b137713a07ffcef386ead8c7e0738b1a59deac7.mp3",
-              "bytes": 3404
+              "bytes": 2396
             },
             "xiaorui": {
               "file": "/audio/tone-voices/d7e69d55492d8f4dbb172ab50000a4277354c77e.mp3",
@@ -10264,9 +10264,9 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "plain",
-          "matched": 1,
-          "shapes": "rise,rise,fall,level"
+          "carrier": "mixed(plain+t3+呢)",
+          "matched": 2,
+          "shapes": "rise,rise,fall,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -10274,9 +10274,9 @@
           "shapes": "level,rise,unclear,fall"
         },
         "xiaozhen": {
-          "carrier": "mixed(t3+啊+plain+t3+呢)",
-          "matched": 3,
-          "shapes": "level,rise,fall,fall"
+          "carrier": "mixed(t3+啊+plain+t3-final+t3+呢)",
+          "matched": 4,
+          "shapes": "level,rise,dip,fall"
         },
         "xiaorui": {
           "carrier": "mixed(plain+t3+呢)",
@@ -10432,7 +10432,7 @@
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
           "matched": 2,
-          "shapes": "rise,rise,dip,dip"
+          "shapes": "rise,rise,dip,level"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -10549,7 +10549,7 @@
             },
             "xiaorui": {
               "file": "/audio/tone-voices/07fbb964ba23464a05d49eb91a938bb7506a36ca.mp3",
-              "bytes": 2684
+              "bytes": 3404
             },
             "yunxi": {
               "file": "/audio/tone-voices/4e90997110c60e7874631a8a63163a2378126f96.mp3",
@@ -10611,9 +10611,9 @@
           "shapes": "level,rise,dip,fall"
         },
         "xiaorui": {
-          "carrier": "mixed(t3+呀+plain)",
-          "matched": 3,
-          "shapes": "level,rise,unclear,fall"
+          "carrier": "mixed(t3+呀+plain+t3+啊)",
+          "matched": 4,
+          "shapes": "level,rise,dip,fall"
         },
         "yunxi": {
           "carrier": "mixed(plain+t3+呢)",
@@ -10762,7 +10762,7 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "mixed(t3+呢+plain+t3+啊)",
+          "carrier": "mixed(plain+t3+呢+t3+啊)",
           "matched": 4,
           "shapes": "level,rise,dip,fall"
         },
@@ -10929,8 +10929,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呀+t3+呢)",
-          "matched": 3,
-          "shapes": "level,rise,dip,level"
+          "matched": 4,
+          "shapes": "level,rise,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3+呢)",
@@ -11181,7 +11181,7 @@
             },
             "xiaorui": {
               "file": "/audio/tone-voices/bbcc5cf0fee0a5400caa9e39e3fc25995bd4db38.mp3",
-              "bytes": 2684
+              "bytes": 2540
             },
             "yunxi": {
               "file": "/audio/tone-voices/4570346034b253dba42144213be3a02a65574ae7.mp3",
@@ -11275,9 +11275,9 @@
           "shapes": "level,rise,low,fall"
         },
         "xiaorui": {
-          "carrier": "plain",
-          "matched": 2,
-          "shapes": "low,fall,dip,fall"
+          "carrier": "mixed(plain+t3+呢)",
+          "matched": 3,
+          "shapes": "low,rise,dip,fall"
         },
         "yunxi": {
           "carrier": "mixed(t3+呢+plain+t3-final)",
@@ -11415,7 +11415,7 @@
             },
             "yunxi": {
               "file": "/audio/tone-voices/6487ce9d2989ff129dd76dc5277d4f500f58ff99.mp3",
-              "bytes": 1532
+              "bytes": 1964
             },
             "yunhao": {
               "file": "/audio/tone-voices/a9bc14545e69d665b6b4567467b8dcd093b5c2ad.mp3",
@@ -11651,7 +11651,7 @@
             },
             "yunxi": {
               "file": "/audio/tone-voices/e169b81eb62f15993a702e6e2b69cfadf4bbc715.mp3",
-              "bytes": 2108
+              "bytes": 1532
             },
             "yunhao": {
               "file": "/audio/tone-voices/e537475dc42610748ee3711d5b199d70a863302d.mp3",
@@ -11683,7 +11683,7 @@
             },
             "yunxi": {
               "file": "/audio/tone-voices/37d42551d19c1831fa7db85feca98351e71af2db.mp3",
-              "bytes": 1964
+              "bytes": 2396
             },
             "yunhao": {
               "file": "/audio/tone-voices/e9d1ecdaeacd863445fec7e8e1d742be410018e8.mp3",
@@ -11778,7 +11778,7 @@
           "shapes": "level,rise,dip,fall"
         },
         "yunxi": {
-          "carrier": "mixed(t3+呢+plain)",
+          "carrier": "mixed(plain+t3+呢)",
           "matched": 3,
           "shapes": "level,rise,fall,fall"
         },
@@ -11924,9 +11924,9 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "mixed(plain+t3+呢)",
-          "matched": 2,
-          "shapes": "unclear,rise,dip,unclear"
+          "carrier": "mixed(t3+呢+plain)",
+          "matched": 4,
+          "shapes": "level,rise,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3-final)",
@@ -11939,9 +11939,9 @@
           "shapes": "fall,rise,dip,fall"
         },
         "xiaorui": {
-          "carrier": "mixed(plain+t3+呢)",
-          "matched": 2,
-          "shapes": "fall,rise,fall,fall"
+          "carrier": "mixed(plain+t3+啊)",
+          "matched": 3,
+          "shapes": "fall,rise,dip,fall"
         },
         "yunxi": {
           "carrier": "mixed(t3+呢+plain)",
@@ -12043,7 +12043,7 @@
             },
             "xiaorui": {
               "file": "/audio/tone-voices/d95f0ffd9d78e7dbc3a9df4431018f8038c69704.mp3",
-              "bytes": 3692
+              "bytes": 3404
             },
             "yunxi": {
               "file": "/audio/tone-voices/a3c7e9cc970371561bf8b11993ce1b4d51564a7c.mp3",
@@ -12105,9 +12105,9 @@
           "shapes": "level,rise,dip,fall"
         },
         "xiaorui": {
-          "carrier": "mixed(plain+t3+呢)",
-          "matched": 3,
-          "shapes": "level,rise,rise,fall"
+          "carrier": "mixed(plain+t3+啊)",
+          "matched": 4,
+          "shapes": "level,rise,low,fall"
         },
         "yunxi": {
           "carrier": "plain",
@@ -12424,7 +12424,7 @@
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
           "matched": 3,
-          "shapes": "level,rise,dip,rise"
+          "shapes": "level,rise,dip,level"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3+呢)",
@@ -12699,7 +12699,7 @@
             },
             "xiaoxiao": {
               "file": "/audio/tone-voices/98104ed2f6e8f38fff9af07fd97558149dfd28a1.mp3",
-              "bytes": 2396
+              "bytes": 2972
             },
             "xiaozhen": {
               "file": "/audio/tone-voices/44ba3f65c6bc1e757848c96c9feca784aeb3e1bc.mp3",
@@ -12754,14 +12754,14 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "mixed(t3+呢+plain)",
+          "carrier": "mixed(plain+t3+呢)",
           "matched": 3,
           "shapes": "level,rise,dip,level"
         },
         "xiaoxiao": {
-          "carrier": "plain",
-          "matched": 3,
-          "shapes": "level,rise,fall,fall"
+          "carrier": "mixed(plain+t3+啊)",
+          "matched": 4,
+          "shapes": "level,rise,dip,fall"
         },
         "xiaozhen": {
           "carrier": "mixed(plain+t3+呢)",
@@ -12861,7 +12861,7 @@
           "audio": {
             "xiaoshuang": {
               "file": "/audio/tone-voices/cc1f4f1c0f807121b45386949ff82820bea7a1ee.mp3",
-              "bytes": 3692
+              "bytes": 3548
             },
             "xiaoxiao": {
               "file": "/audio/tone-voices/1a3e3a9b79b7573d2fbed934e192f1f944f445bf.mp3",
@@ -12873,7 +12873,7 @@
             },
             "xiaorui": {
               "file": "/audio/tone-voices/8ecbebcdabaffa19fd798e47bde5c0d096f43392.mp3",
-              "bytes": 3404
+              "bytes": 2684
             },
             "yunxi": {
               "file": "/audio/tone-voices/9eb3891f355de1f8b271d06b362a0603ddf81f3b.mp3",
@@ -12920,7 +12920,7 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "mixed(t3+呢+plain+t3+呀)",
+          "carrier": "mixed(t3+呢+plain+t3+啊)",
           "matched": 4,
           "shapes": "level,rise,dip,fall"
         },
@@ -12935,7 +12935,7 @@
           "shapes": "level,rise,dip,fall"
         },
         "xiaorui": {
-          "carrier": "mixed(plain+t3+呢)",
+          "carrier": "plain",
           "matched": 3,
           "shapes": "low,rise,dip,fall"
         },
@@ -13039,7 +13039,7 @@
             },
             "xiaorui": {
               "file": "/audio/tone-voices/83fe168f06120a54257a0c62252e54ab38450a52.mp3",
-              "bytes": 4124
+              "bytes": 3980
             },
             "yunxi": {
               "file": "/audio/tone-voices/233723002cd959fd629e5186155e771057a054b6.mp3",
@@ -13059,7 +13059,7 @@
           "audio": {
             "xiaoshuang": {
               "file": "/audio/tone-voices/f0a0498d5c259a84aa15993c0d33900a57aee532.mp3",
-              "bytes": 2396
+              "bytes": 2252
             },
             "xiaoxiao": {
               "file": "/audio/tone-voices/c2a0e164776b1aa3c6fa677898af6a19d93de9ad.mp3",
@@ -13086,9 +13086,9 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "plain",
-          "matched": 2,
-          "shapes": "level,rise,fall,level"
+          "carrier": "mixed(plain+t3+呢)",
+          "matched": 3,
+          "shapes": "level,rise,fall,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -13101,9 +13101,9 @@
           "shapes": "level,rise,low,fall"
         },
         "xiaorui": {
-          "carrier": "mixed(plain+t3+呀)",
+          "carrier": "mixed(plain+t3+啊)",
           "matched": 3,
-          "shapes": "low,rise,dip,fall"
+          "shapes": "low,rise,low,fall"
         },
         "yunxi": {
           "carrier": "mixed(plain+t3+呢)",
@@ -13252,9 +13252,9 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "plain",
-          "matched": 2,
-          "shapes": "unclear,rise,fall,fall"
+          "carrier": "mixed(t3+呢+plain)",
+          "matched": 3,
+          "shapes": "level,rise,fall,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -13604,7 +13604,7 @@
           "shapes": "level,rise,dip,fall"
         },
         "yunxi": {
-          "carrier": "mixed(plain+t3+啊)",
+          "carrier": "plain",
           "matched": 4,
           "shapes": "level,rise,low,fall"
         },
@@ -13869,7 +13869,7 @@
             },
             "xiaorui": {
               "file": "/audio/tone-voices/e69cf124faafc718833af06add7c64855168b267.mp3",
-              "bytes": 3548
+              "bytes": 3836
             },
             "yunxi": {
               "file": "/audio/tone-voices/f6764f1bb6086e56ae65ae45597c4af9eb2ea66c.mp3",
@@ -13931,9 +13931,9 @@
           "shapes": "level,rise,dip,fall"
         },
         "xiaorui": {
-          "carrier": "mixed(plain+t3+呢)",
-          "matched": 3,
-          "shapes": "level,rise,fall,fall"
+          "carrier": "mixed(plain+t3-final+t3+呢)",
+          "matched": 4,
+          "shapes": "level,rise,dip,fall"
         },
         "yunxi": {
           "carrier": "plain",
@@ -14039,7 +14039,7 @@
             },
             "yunxi": {
               "file": "/audio/tone-voices/aa893d6e6026ee33433254e1722e913d8d9107a3.mp3",
-              "bytes": 3404
+              "bytes": 2540
             },
             "yunhao": {
               "file": "/audio/tone-voices/0b2ec7deb8689d6abc2cf878a01b7ac43558da29.mp3",
@@ -14067,7 +14067,7 @@
             },
             "xiaorui": {
               "file": "/audio/tone-voices/6542d0c1ec09de849635261dc9174777852960e2.mp3",
-              "bytes": 2252
+              "bytes": 2540
             },
             "yunxi": {
               "file": "/audio/tone-voices/3c5d53bb51cb97a863a35dadf18bcdc0c16ca114.mp3",
@@ -14097,14 +14097,14 @@
           "shapes": "level,rise,low,fall"
         },
         "xiaorui": {
-          "carrier": "mixed(plain+t3+呢)",
+          "carrier": "plain",
           "matched": 4,
           "shapes": "level,rise,dip,fall"
         },
         "yunxi": {
-          "carrier": "mixed(plain+t3-final)",
+          "carrier": "plain",
           "matched": 4,
-          "shapes": "level,rise,dip,fall"
+          "shapes": "level,rise,low,fall"
         },
         "yunhao": {
           "carrier": "plain",
@@ -14201,7 +14201,7 @@
             },
             "xiaorui": {
               "file": "/audio/tone-voices/caee681677577ad03238434c8e997bc410565760.mp3",
-              "bytes": 3980
+              "bytes": 4412
             },
             "yunxi": {
               "file": "/audio/tone-voices/cb2fd5abbdfebe25940cf1ecd7d33078208a8594.mp3",
@@ -14263,9 +14263,9 @@
           "shapes": "level,rise,dip,fall"
         },
         "xiaorui": {
-          "carrier": "mixed(plain+t3+啊)",
-          "matched": 3,
-          "shapes": "level,rise,fall,fall"
+          "carrier": "mixed(plain+t3+呀)",
+          "matched": 4,
+          "shapes": "level,rise,dip,fall"
         },
         "yunxi": {
           "carrier": "mixed(plain+t3+呢)",
@@ -14399,11 +14399,11 @@
             },
             "xiaorui": {
               "file": "/audio/tone-voices/3c0c83c982008ad982d75bcfa5e6bc826875a730.mp3",
-              "bytes": 1820
+              "bytes": 1676
             },
             "yunxi": {
               "file": "/audio/tone-voices/d1e813961569b97f00ec654503f9e31f4a5a60b0.mp3",
-              "bytes": 1388
+              "bytes": 1532
             },
             "yunhao": {
               "file": "/audio/tone-voices/fe7ac0a5bc78cc8e69624d9930cbfef0c288c7e0.mp3",
@@ -14414,7 +14414,7 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "mixed(t3+呢+plain)",
+          "carrier": "mixed(plain+t3+呢)",
           "matched": 4,
           "shapes": "level,rise,dip,fall"
         },
@@ -14429,9 +14429,9 @@
           "shapes": "level,rise,low,fall"
         },
         "xiaorui": {
-          "carrier": "mixed(plain+t3+啊)",
-          "matched": 2,
-          "shapes": "low,rise,dip,level"
+          "carrier": "mixed(plain+t3+啊+t3+呀)",
+          "matched": 3,
+          "shapes": "low,rise,dip,fall"
         },
         "yunxi": {
           "carrier": "mixed(plain+t3+呢)",
@@ -14761,9 +14761,9 @@
           "shapes": "level,rise,low,fall"
         },
         "xiaorui": {
-          "carrier": "plain",
-          "matched": 3,
-          "shapes": "fall,rise,dip,fall"
+          "carrier": "mixed(t3+啊+plain)",
+          "matched": 4,
+          "shapes": "level,rise,dip,fall"
         },
         "yunxi": {
           "carrier": "mixed(plain+t3+呢)",
@@ -15093,9 +15093,9 @@
           "shapes": "level,rise,dip,fall"
         },
         "xiaorui": {
-          "carrier": "plain",
-          "matched": 3,
-          "shapes": "fall,rise,dip,fall"
+          "carrier": "mixed(t3+呢+plain)",
+          "matched": 4,
+          "shapes": "level,rise,dip,fall"
         },
         "yunxi": {
           "carrier": "mixed(plain+t3+呢+t3+啊)",
@@ -15201,7 +15201,7 @@
             },
             "yunxi": {
               "file": "/audio/tone-voices/8f9222b5748ca463cd69f639d461e4104288f05d.mp3",
-              "bytes": 3404
+              "bytes": 3836
             },
             "yunhao": {
               "file": "/audio/tone-voices/102893988f7ee7abfeec08937033133d5b665b87.mp3",
@@ -15264,9 +15264,9 @@
           "shapes": "rise,low,low,level"
         },
         "yunxi": {
-          "carrier": "mixed(plain+t3+呢)",
-          "matched": 2,
-          "shapes": "level,rise,rise,level"
+          "carrier": "mixed(plain+t3+呀)",
+          "matched": 3,
+          "shapes": "level,rise,dip,level"
         },
         "yunhao": {
           "carrier": "mixed(plain+t3+啊+t3+呢)",
@@ -15410,7 +15410,7 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "mixed(t3+呢+plain)",
+          "carrier": "plain",
           "matched": 3,
           "shapes": "level,rise,fall,fall"
         },
@@ -15435,9 +15435,9 @@
           "shapes": "level,rise,fall,unclear"
         },
         "yunhao": {
-          "carrier": "mixed(plain+t3+呀)",
-          "matched": 4,
-          "shapes": "level,rise,low,fall"
+          "carrier": "plain",
+          "matched": 3,
+          "shapes": "level,rise,low,unclear"
         }
       }
     },
@@ -15576,7 +15576,7 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "mixed(t3+呢+plain)",
+          "carrier": "mixed(plain+t3+呢)",
           "matched": 4,
           "shapes": "level,rise,dip,fall"
         },
@@ -15742,7 +15742,7 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "mixed(t3+呀+plain+t3+啊)",
+          "carrier": "mixed(t3+啊+plain)",
           "matched": 3,
           "shapes": "low,rise,dip,fall"
         },
@@ -15928,9 +15928,9 @@
           "shapes": "level,rise,dip,fall"
         },
         "yunxi": {
-          "carrier": "mixed(t3+呢+plain+t3+呀)",
-          "matched": 1,
-          "shapes": "low,rise,fall,unclear"
+          "carrier": "mixed(t3+呢+plain)",
+          "matched": 2,
+          "shapes": "low,rise,fall,fall"
         },
         "yunhao": {
           "carrier": "mixed(t3+呢+t3+呀)",
@@ -16181,7 +16181,7 @@
           "audio": {
             "xiaoshuang": {
               "file": "/audio/tone-voices/5b24f8b5d10a7c6dbb492096ae929aa384f786ca.mp3",
-              "bytes": 2540
+              "bytes": 3980
             },
             "xiaoxiao": {
               "file": "/audio/tone-voices/7a73bb37dcd57f45241e87b8229c99457e2561fa.mp3",
@@ -16193,11 +16193,11 @@
             },
             "xiaorui": {
               "file": "/audio/tone-voices/1505c822e1e2aa3308720af2be914bc51cce41bb.mp3",
-              "bytes": 3692
+              "bytes": 4124
             },
             "yunxi": {
               "file": "/audio/tone-voices/d95990725add1889f241b1f45f9e0f7a52cf3ebe.mp3",
-              "bytes": 3692
+              "bytes": 2540
             },
             "yunhao": {
               "file": "/audio/tone-voices/c0e9564ab3422806da9236296ab4c25bdf5b70e1.mp3",
@@ -16213,7 +16213,7 @@
           "audio": {
             "xiaoshuang": {
               "file": "/audio/tone-voices/c76fafb96375f639a79cd08c3de4c15e11aa578f.mp3",
-              "bytes": 2540
+              "bytes": 2396
             },
             "xiaoxiao": {
               "file": "/audio/tone-voices/79c085be29eb8a2daaa6414d5d5670d8ff0f7bbb.mp3",
@@ -16240,9 +16240,9 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "mixed(plain+t3+呢)",
-          "matched": 2,
-          "shapes": "level,rise,fall,rise"
+          "carrier": "mixed(plain+t3+呢+t3+啊)",
+          "matched": 4,
+          "shapes": "level,rise,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -16255,12 +16255,12 @@
           "shapes": "level,rise,low,fall"
         },
         "xiaorui": {
-          "carrier": "mixed(plain+t3+呢)",
-          "matched": 3,
-          "shapes": "level,rise,fall,fall"
+          "carrier": "mixed(plain+t3+啊)",
+          "matched": 4,
+          "shapes": "level,rise,dip,fall"
         },
         "yunxi": {
-          "carrier": "mixed(t3+呢+plain+t3+啊)",
+          "carrier": "mixed(t3+呢+plain)",
           "matched": 3,
           "shapes": "level,rise,fall,fall"
         },
@@ -16291,7 +16291,7 @@
             },
             "xiaozhen": {
               "file": "/audio/tone-voices/caab3916a16b8913e7efb3cd4a0319d111aa8517.mp3",
-              "bytes": 2684
+              "bytes": 2252
             },
             "xiaorui": {
               "file": "/audio/tone-voices/d6b9cb4939d7c58dbffe8e19e40e102185aef9dd.mp3",
@@ -16315,7 +16315,7 @@
           "audio": {
             "xiaoshuang": {
               "file": "/audio/tone-voices/d92db62580ecfd5d3b659854bbd9a26e273b696c.mp3",
-              "bytes": 1964
+              "bytes": 2684
             },
             "xiaoxiao": {
               "file": "/audio/tone-voices/3984242c5d029c87cffdc5f19ee312aa0b858491.mp3",
@@ -16359,7 +16359,7 @@
             },
             "xiaorui": {
               "file": "/audio/tone-voices/73efec0f950e0231fba5333b1c9be62574789a60.mp3",
-              "bytes": 3836
+              "bytes": 3404
             },
             "yunxi": {
               "file": "/audio/tone-voices/f0f9579441a215da1d95b28c2d05caa0ddc4a2c4.mp3",
@@ -16406,9 +16406,9 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "mixed(t3+呢+plain)",
-          "matched": 1,
-          "shapes": "low,fall,dip,unclear"
+          "carrier": "mixed(plain+t3+呢)",
+          "matched": 4,
+          "shapes": "level,rise,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3+呢)",
@@ -16416,12 +16416,12 @@
           "shapes": "level,rise,low,fall"
         },
         "xiaozhen": {
-          "carrier": "mixed(t3+呢+plain)",
+          "carrier": "mixed(plain+t3+呢)",
           "matched": 4,
           "shapes": "level,rise,low,fall"
         },
         "xiaorui": {
-          "carrier": "mixed(plain+t3+呢+t3+呀)",
+          "carrier": "mixed(plain+t3+呢+t3+啊)",
           "matched": 3,
           "shapes": "low,rise,dip,fall"
         },
@@ -16525,7 +16525,7 @@
             },
             "xiaorui": {
               "file": "/audio/tone-voices/1c366e7818d40f8fc295d33fdfdd5c402d8110e8.mp3",
-              "bytes": 2684
+              "bytes": 3404
             },
             "yunxi": {
               "file": "/audio/tone-voices/9d5a1b3230f185983c78cb251569200e10e04872.mp3",
@@ -16577,7 +16577,7 @@
           "shapes": "level,rise,dip,fall"
         },
         "xiaoxiao": {
-          "carrier": "mixed(plain+t3+呢)",
+          "carrier": "plain",
           "matched": 4,
           "shapes": "level,rise,low,fall"
         },
@@ -16587,9 +16587,9 @@
           "shapes": "level,low,low,fall"
         },
         "xiaorui": {
-          "carrier": "mixed(plain+t3+呀)",
-          "matched": 2,
-          "shapes": "low,rise,rise,fall"
+          "carrier": "mixed(plain+t3+啊+t3+呀)",
+          "matched": 3,
+          "shapes": "low,rise,low,fall"
         },
         "yunxi": {
           "carrier": "plain",
@@ -16597,7 +16597,7 @@
           "shapes": "rise,rise,low,fall"
         },
         "yunhao": {
-          "carrier": "mixed(plain+t3+呀+t3+呢)",
+          "carrier": "mixed(plain+t3+呀)",
           "matched": 4,
           "shapes": "level,rise,low,fall"
         }
@@ -16781,7 +16781,7 @@
           "audio": {
             "xiaoshuang": {
               "file": "/audio/tone-voices/1bbc5087d2c8e78c16fb763bc685f97c5c476a70.mp3",
-              "bytes": 2396
+              "bytes": 2252
             },
             "xiaoxiao": {
               "file": "/audio/tone-voices/3d6269be857b712b958346dbb96d96904797850f.mp3",
@@ -16801,7 +16801,7 @@
             },
             "yunhao": {
               "file": "/audio/tone-voices/4b22e694ca9a1eafed2d6c5ab0f9ea3ec787ae2d.mp3",
-              "bytes": 2540
+              "bytes": 2396
             }
           }
         },
@@ -16833,7 +16833,7 @@
             },
             "yunhao": {
               "file": "/audio/tone-voices/c64de9a2fb75b818fa8cba59e04ca577094efbe1.mp3",
-              "bytes": 2540
+              "bytes": 2396
             }
           }
         },
@@ -16857,7 +16857,7 @@
             },
             "xiaorui": {
               "file": "/audio/tone-voices/077316ceeeefa855e435c488b1d0c53a36cf1c1e.mp3",
-              "bytes": 3548
+              "bytes": 2828
             },
             "yunxi": {
               "file": "/audio/tone-voices/d3e90b6451ab5c851a781a129dbcaaa9e6adb15c.mp3",
@@ -16904,7 +16904,7 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "mixed(t3+呢+plain)",
+          "carrier": "mixed(plain+t3+呢)",
           "matched": 4,
           "shapes": "level,rise,dip,fall"
         },
@@ -16919,9 +16919,9 @@
           "shapes": "fall,level,dip,fall"
         },
         "xiaorui": {
-          "carrier": "mixed(t3+呢+plain)",
-          "matched": 1,
-          "shapes": "level,low,fall,level"
+          "carrier": "mixed(t3+呢+plain+t3+啊)",
+          "matched": 2,
+          "shapes": "level,low,dip,level"
         },
         "yunxi": {
           "carrier": "mixed(plain+t3+呢)",
@@ -16929,9 +16929,9 @@
           "shapes": "fall,rise,dip,level"
         },
         "yunhao": {
-          "carrier": "mixed(plain+t3+呢)",
-          "matched": 3,
-          "shapes": "fall,rise,low,fall"
+          "carrier": "mixed(t3+呢+plain)",
+          "matched": 4,
+          "shapes": "level,rise,low,fall"
         }
       }
     },
@@ -17133,7 +17133,7 @@
             },
             "yunhao": {
               "file": "/audio/tone-voices/49965814d22807242fa4b801b696efcc042b79c1.mp3",
-              "bytes": 2252
+              "bytes": 2396
             }
           }
         },
@@ -17251,9 +17251,9 @@
           "shapes": "level,rise,dip,level"
         },
         "xiaorui": {
-          "carrier": "mixed(plain+t3+呢+t3+呀)",
-          "matched": 1,
-          "shapes": "unclear,fall,dip,unclear"
+          "carrier": "mixed(plain+t3+啊+t3+呀)",
+          "matched": 2,
+          "shapes": "unclear,rise,dip,unclear"
         },
         "yunxi": {
           "carrier": "mixed(plain+t3-final+t3+呢)",
@@ -17261,7 +17261,7 @@
           "shapes": "level,rise,dip,fall"
         },
         "yunhao": {
-          "carrier": "mixed(t3+啊+plain+t3-final)",
+          "carrier": "mixed(t3+呢+plain+t3-final)",
           "matched": 4,
           "shapes": "level,rise,dip,fall"
         }
@@ -17325,7 +17325,7 @@
             },
             "xiaorui": {
               "file": "/audio/tone-voices/c8bb2f517e96c323e84d88f8b183424bff72387e.mp3",
-              "bytes": 2252
+              "bytes": 3116
             },
             "yunxi": {
               "file": "/audio/tone-voices/2aad3c9356ed70e8fec3dfd0568bbecef1353172.mp3",
@@ -17373,8 +17373,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 2,
-          "shapes": "level,dip,level"
+          "matched": 3,
+          "shapes": "level,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -17387,9 +17387,9 @@
           "shapes": "level,dip,fall"
         },
         "xiaorui": {
-          "carrier": "plain",
-          "matched": 0,
-          "shapes": "low,unclear,unclear"
+          "carrier": "mixed(plain+t3+呢)",
+          "matched": 1,
+          "shapes": "low,dip,unclear"
         },
         "yunxi": {
           "carrier": "mixed(plain+t3+呢)",
@@ -17447,7 +17447,7 @@
           "audio": {
             "xiaoshuang": {
               "file": "/audio/tone-voices/b5428c4814517eb6a2f2337da29b4564407144b0.mp3",
-              "bytes": 2252
+              "bytes": 3548
             },
             "xiaoxiao": {
               "file": "/audio/tone-voices/f30aa9ee81ff1f4b53904035e6af6a047079a0e6.mp3",
@@ -17506,9 +17506,9 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "plain",
-          "matched": 1,
-          "shapes": "unclear,fall,fall"
+          "carrier": "mixed(plain+t3+啊)",
+          "matched": 2,
+          "shapes": "unclear,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3+呢)",
@@ -17521,9 +17521,9 @@
           "shapes": "level,dip,fall"
         },
         "xiaorui": {
-          "carrier": "mixed(t3+呢+plain)",
-          "matched": 2,
-          "shapes": "fall,dip,fall"
+          "carrier": "plain",
+          "matched": 3,
+          "shapes": "level,dip,fall"
         },
         "yunxi": {
           "carrier": "mixed(t3+呢+t3-final+plain)",
@@ -18010,9 +18010,9 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "plain",
-          "matched": 0,
-          "shapes": "level,unclear"
+          "carrier": "mixed(plain+t3+呢)",
+          "matched": 1,
+          "shapes": "level,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -18150,8 +18150,8 @@
         },
         "xiaoxiao": {
           "carrier": "plain",
-          "matched": 2,
-          "shapes": "level,unclear,fall"
+          "matched": 3,
+          "shapes": "level,rise,fall"
         },
         "xiaozhen": {
           "carrier": "plain",
@@ -18263,7 +18263,7 @@
             },
             "xiaorui": {
               "file": "/audio/tone-voices/2d886dc59443b2888b6412dfbf9fffea16c7c8cb.mp3",
-              "bytes": 2972
+              "bytes": 3692
             },
             "yunxi": {
               "file": "/audio/tone-voices/755e8133453b264904af302986aef4c1ec1db51b.mp3",
@@ -18293,9 +18293,9 @@
           "shapes": "level,rise,low"
         },
         "xiaorui": {
-          "carrier": "plain",
-          "matched": 2,
-          "shapes": "level,rise,rise"
+          "carrier": "mixed(plain+t3+啊)",
+          "matched": 3,
+          "shapes": "level,rise,dip"
         },
         "yunxi": {
           "carrier": "plain",
@@ -18353,7 +18353,7 @@
           "audio": {
             "xiaoshuang": {
               "file": "/audio/tone-voices/b33b153bd7bc242ff2e5f4ad877b3c2711001ad6.mp3",
-              "bytes": 3692
+              "bytes": 3980
             },
             "xiaoxiao": {
               "file": "/audio/tone-voices/2060729bd0086b9a119a874f0d25fc89fb93b8c1.mp3",
@@ -18369,7 +18369,7 @@
             },
             "yunxi": {
               "file": "/audio/tone-voices/a1c8113008fb93cac3a198052e8c27b67bd8fff4.mp3",
-              "bytes": 3692
+              "bytes": 2684
             },
             "yunhao": {
               "file": "/audio/tone-voices/5d85c1cd0016bebca0d79911dd429bc2bb683c26.mp3",
@@ -18412,9 +18412,9 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "mixed(plain+t3+呢)",
-          "matched": 3,
-          "shapes": "level,dip,fall"
+          "carrier": "mixed(plain+t3+啊)",
+          "matched": 2,
+          "shapes": "low,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -18432,9 +18432,9 @@
           "shapes": "level,dip,fall"
         },
         "yunxi": {
-          "carrier": "mixed(plain+t3-final)",
+          "carrier": "mixed(plain+t3+啊)",
           "matched": 3,
-          "shapes": "level,dip,fall"
+          "shapes": "level,low,fall"
         },
         "yunhao": {
           "carrier": "plain",
@@ -18495,7 +18495,7 @@
             },
             "xiaozhen": {
               "file": "/audio/tone-voices/ae16902f40f74451f82a862828f64b4cb78ac45b.mp3",
-              "bytes": 3116
+              "bytes": 2108
             },
             "xiaorui": {
               "file": "/audio/tone-voices/1baf8f21c04b8ec240928a79798bcbb1b163a032.mp3",
@@ -18556,9 +18556,9 @@
           "shapes": "level,unclear,fall"
         },
         "xiaozhen": {
-          "carrier": "mixed(plain+t3+呢)",
+          "carrier": "plain",
           "matched": 2,
-          "shapes": "level,fall,fall"
+          "shapes": "level,unclear,fall"
         },
         "xiaorui": {
           "carrier": "mixed(t3+呢+plain)",
@@ -18609,7 +18609,7 @@
             },
             "yunhao": {
               "file": "/audio/tone-voices/fe4b06702efb8d2cb5c37b72a054e5bac02366c0.mp3",
-              "bytes": 2396
+              "bytes": 2252
             }
           }
         },
@@ -18653,7 +18653,7 @@
           "audio": {
             "xiaoshuang": {
               "file": "/audio/tone-voices/971fb1e8c2ed0b9faa7923bd8844cb4f408d2acf.mp3",
-              "bytes": 2108
+              "bytes": 1964
             },
             "xiaoxiao": {
               "file": "/audio/tone-voices/4e10806329f91c4e828430a93802fd52421a7123.mp3",
@@ -18680,9 +18680,9 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "mixed(plain+t3+呢)",
-          "matched": 1,
-          "shapes": "unclear,dip,level"
+          "carrier": "mixed(plain+t3+呢+t3+呀)",
+          "matched": 2,
+          "shapes": "unclear,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -18705,7 +18705,7 @@
           "shapes": "rise,low,fall"
         },
         "yunhao": {
-          "carrier": "mixed(t3+呢+plain)",
+          "carrier": "plain",
           "matched": 3,
           "shapes": "level,low,fall"
         }
@@ -18814,7 +18814,7 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "mixed(plain+t3+呢)",
+          "carrier": "mixed(t3+啊+t3+呢)",
           "matched": 2,
           "shapes": "low,dip,fall"
         },
@@ -18923,7 +18923,7 @@
           "audio": {
             "xiaoshuang": {
               "file": "/audio/tone-voices/b4c9859b00b5b17c8d11ceb12dbdf57133b6bf2e.mp3",
-              "bytes": 1820
+              "bytes": 1964
             },
             "xiaoxiao": {
               "file": "/audio/tone-voices/40608a2184d17737977ce5ec7f7fa2e99abea9fe.mp3",
@@ -18952,8 +18952,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 1,
-          "shapes": "rise,dip,unclear"
+          "matched": 2,
+          "shapes": "rise,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -18994,7 +18994,7 @@
           "audio": {
             "xiaoshuang": {
               "file": "/audio/tone-voices/fbc1fdb4e46d94cbbb9bf3389cb4b88c72179d7d.mp3",
-              "bytes": 2108
+              "bytes": 1964
             },
             "xiaoxiao": {
               "file": "/audio/tone-voices/29e3ee0ab94ff5b7789e5824ad1f5743f49c13f7.mp3",
@@ -19042,7 +19042,7 @@
             },
             "yunxi": {
               "file": "/audio/tone-voices/6607020bb5d7989fcbf7d50ebec1d52128aa2056.mp3",
-              "bytes": 1820
+              "bytes": 2828
             },
             "yunhao": {
               "file": "/audio/tone-voices/84d5549e33c693a9d0d63e457c8a6f06dd9886e8.mp3",
@@ -19058,7 +19058,7 @@
           "audio": {
             "xiaoshuang": {
               "file": "/audio/tone-voices/1f3cb946e9f1d0c8a52c4ddf7e47c02f76216b6e.mp3",
-              "bytes": 1964
+              "bytes": 2108
             },
             "xiaoxiao": {
               "file": "/audio/tone-voices/acc6ff62bd47fe713ed65dc90191d9c8251920d0.mp3",
@@ -19085,9 +19085,9 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "mixed(t3+呀+t3+呢+plain)",
-          "matched": 1,
-          "shapes": "unclear,dip,level"
+          "carrier": "mixed(plain+t3+呢+t3+呀)",
+          "matched": 2,
+          "shapes": "rise,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -19105,9 +19105,9 @@
           "shapes": "low,dip,fall"
         },
         "yunxi": {
-          "carrier": "mixed(t3+呀+plain)",
-          "matched": 2,
-          "shapes": "level,fall,fall"
+          "carrier": "mixed(t3+呀+t3+啊+plain)",
+          "matched": 3,
+          "shapes": "level,dip,fall"
         },
         "yunhao": {
           "carrier": "mixed(plain+t3+呀)",
@@ -19336,9 +19336,9 @@
           "shapes": "rise,dip,fall"
         },
         "xiaorui": {
-          "carrier": "plain",
-          "matched": 2,
-          "shapes": "rise,low,level"
+          "carrier": "mixed(plain+t3+呀)",
+          "matched": 3,
+          "shapes": "rise,low,fall"
         },
         "yunxi": {
           "carrier": "mixed(plain+t3+呢)",
@@ -19408,7 +19408,7 @@
             },
             "xiaorui": {
               "file": "/audio/tone-voices/c3ce6dcb510186137fcc33594370db27b4462ef3.mp3",
-              "bytes": 2540
+              "bytes": 3404
             },
             "yunxi": {
               "file": "/audio/tone-voices/8816ece9dd7f2c367ff7bc6716bea00c1f475384.mp3",
@@ -19470,9 +19470,9 @@
           "shapes": "level,low,fall"
         },
         "xiaorui": {
-          "carrier": "mixed(plain+t3+呀)",
-          "matched": 2,
-          "shapes": "level,fall,fall"
+          "carrier": "mixed(plain+t3+呢+t3+呀)",
+          "matched": 3,
+          "shapes": "level,dip,fall"
         },
         "yunxi": {
           "carrier": "mixed(t3+啊+t3+呢)",
@@ -19766,7 +19766,7 @@
           "audio": {
             "xiaoshuang": {
               "file": "/audio/tone-voices/1571583eec30896a955e908bd94c7fea020ceae0.mp3",
-              "bytes": 2108
+              "bytes": 2252
             },
             "xiaoxiao": {
               "file": "/audio/tone-voices/4e704a0547801d5eb0597d8c12552733d27867c2.mp3",
@@ -19798,7 +19798,7 @@
           "audio": {
             "xiaoshuang": {
               "file": "/audio/tone-voices/b25b032ab4699ba26728ee2b5c3b0d87f08f5d19.mp3",
-              "bytes": 3404
+              "bytes": 2108
             },
             "xiaoxiao": {
               "file": "/audio/tone-voices/1a5adc08a6e62bfae68a14d088c6cb244c9b9b2d.mp3",
@@ -19857,9 +19857,9 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "mixed(plain+t3+啊)",
-          "matched": 1,
-          "shapes": "rise,rise,fall"
+          "carrier": "mixed(t3+呀+plain)",
+          "matched": 2,
+          "shapes": "level,fall,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -19877,9 +19877,9 @@
           "shapes": "rise,dip,fall"
         },
         "yunxi": {
-          "carrier": "plain",
-          "matched": 2,
-          "shapes": "level,dip,dip"
+          "carrier": "mixed(plain+t3+呀)",
+          "matched": 3,
+          "shapes": "level,dip,fall"
         },
         "yunhao": {
           "carrier": "plain",
@@ -19940,7 +19940,7 @@
             },
             "xiaozhen": {
               "file": "/audio/tone-voices/65f59f11c4e38447173e2b7f5048282decfe504a.mp3",
-              "bytes": 3260
+              "bytes": 3116
             },
             "xiaorui": {
               "file": "/audio/tone-voices/f232070af63518d5f08811e979f4915d02d9e815.mp3",
@@ -19991,9 +19991,9 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "mixed(plain+t3+呢)",
-          "matched": 1,
-          "shapes": "rise,dip,level"
+          "carrier": "mixed(t3+呀+t3+呢+plain)",
+          "matched": 2,
+          "shapes": "level,dip,level"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -20001,9 +20001,9 @@
           "shapes": "level,low,fall"
         },
         "xiaozhen": {
-          "carrier": "mixed(plain+t3+呢)",
-          "matched": 2,
-          "shapes": "level,fall,fall"
+          "carrier": "mixed(plain+t3-final)",
+          "matched": 3,
+          "shapes": "level,dip,fall"
         },
         "xiaorui": {
           "carrier": "plain",
@@ -20631,7 +20631,7 @@
             },
             "yunxi": {
               "file": "/audio/tone-voices/bdd9f7c51a2eb36cfc61b9cb8b58554ed0ffe64a.mp3",
-              "bytes": 2828,
+              "bytes": 2684,
               "fallback": true
             },
             "yunhao": {
@@ -20696,9 +20696,9 @@
           "shapes": "rise,dip,fall"
         },
         "yunxi": {
-          "carrier": "t3+呢",
-          "matched": 2,
-          "shapes": "rise,rise,fall"
+          "carrier": "mixed(t3+呢+t3+啊)",
+          "matched": 3,
+          "shapes": "rise,low,fall"
         },
         "yunhao": {
           "carrier": "plain",
@@ -21503,7 +21503,7 @@
             },
             "xiaorui": {
               "file": "/audio/tone-voices/896f4b0d2cf3cb33be8abe68e4020caeec13f155.mp3",
-              "bytes": 2540
+              "bytes": 3260
             },
             "yunxi": {
               "file": "/audio/tone-voices/0bd16b7029ae4e3bff69dfb806088f6d733d34aa.mp3",
@@ -21565,9 +21565,9 @@
           "shapes": "level,low,fall"
         },
         "xiaorui": {
-          "carrier": "plain",
-          "matched": 0,
-          "shapes": "low,rise,level"
+          "carrier": "mixed(plain+t3+啊)",
+          "matched": 1,
+          "shapes": "low,low,level"
         },
         "yunxi": {
           "carrier": "plain",
@@ -21637,7 +21637,7 @@
             },
             "xiaorui": {
               "file": "/audio/tone-voices/db0af0207f806e4c70367c9c59b2822a9ed6a3fb.mp3",
-              "bytes": 2684
+              "bytes": 3260
             },
             "yunxi": {
               "file": "/audio/tone-voices/55c36f60275f85cc924c23e4134b3410aba15f73.mp3",
@@ -21699,9 +21699,9 @@
           "shapes": "level,fall,fall"
         },
         "xiaorui": {
-          "carrier": "plain",
-          "matched": 2,
-          "shapes": "level,rise,fall"
+          "carrier": "mixed(plain+t3+啊)",
+          "matched": 3,
+          "shapes": "level,dip,fall"
         },
         "yunxi": {
           "carrier": "plain",
@@ -22409,7 +22409,7 @@
             },
             "xiaorui": {
               "file": "/audio/tone-voices/fdfa530b01ce7afd932b8018bb419d179ab37388.mp3",
-              "bytes": 3692
+              "bytes": 2684
             },
             "yunxi": {
               "file": "/audio/tone-voices/b196e4f388a3896a93f121a67231a473ba672a9d.mp3",
@@ -22456,9 +22456,9 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "mixed(plain+t3+呢)",
-          "matched": 2,
-          "shapes": "rise,dip,dip"
+          "carrier": "mixed(plain+t3+呢+t3+呀)",
+          "matched": 3,
+          "shapes": "rise,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3+呢)",
@@ -22471,9 +22471,9 @@
           "shapes": "rise,low,fall"
         },
         "xiaorui": {
-          "carrier": "mixed(plain+t3+呢)",
-          "matched": 1,
-          "shapes": "dip,dip,level"
+          "carrier": "mixed(t3+呢+plain)",
+          "matched": 2,
+          "shapes": "rise,dip,level"
         },
         "yunxi": {
           "carrier": "mixed(plain+t3+呢)",
@@ -23149,7 +23149,7 @@
             },
             "xiaorui": {
               "file": "/audio/tone-voices/5644a9fe3d04bd9370bf4ca4868d23c5e6c9b0a7.mp3",
-              "bytes": 3404
+              "bytes": 3260
             },
             "yunxi": {
               "file": "/audio/tone-voices/f9ca1eba30ccd4614e552fc4e7a06ce0f2f1fce4.mp3",
@@ -23197,8 +23197,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 2,
-          "shapes": "rise,dip,level"
+          "matched": 3,
+          "shapes": "rise,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3+呢)",
@@ -23211,9 +23211,9 @@
           "shapes": "rise,dip,fall"
         },
         "xiaorui": {
-          "carrier": "mixed(plain+t3+呢)",
-          "matched": 1,
-          "shapes": "dip,fall,fall"
+          "carrier": "mixed(plain+t3+啊)",
+          "matched": 2,
+          "shapes": "dip,dip,fall"
         },
         "yunxi": {
           "carrier": "mixed(plain+t3+啊)",
@@ -23324,8 +23324,8 @@
         },
         "yunhao": {
           "carrier": "plain",
-          "matched": 1,
-          "shapes": "low,level"
+          "matched": 2,
+          "shapes": "low,fall"
         }
       }
     },
@@ -24081,7 +24081,7 @@
           "audio": {
             "xiaoshuang": {
               "file": "/audio/tone-voices/1a627e10b15fd94981a55ca1cf9b36fd718b694a.mp3",
-              "bytes": 2396
+              "bytes": 2252
             },
             "xiaoxiao": {
               "file": "/audio/tone-voices/2cc4c8c8d668d862e140421d4b6bb0470a506dc0.mp3",
@@ -24108,9 +24108,9 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "mixed(t3+啊+plain)",
-          "matched": 1,
-          "shapes": "dip,unclear"
+          "carrier": "mixed(t3+啊+t3+呢)",
+          "matched": 2,
+          "shapes": "dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -24243,8 +24243,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 2,
-          "shapes": "rise,dip,unclear"
+          "matched": 3,
+          "shapes": "rise,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -24431,7 +24431,7 @@
             },
             "xiaorui": {
               "file": "/audio/tone-voices/a61e51437dd31f35890e0bda6fe9e177a61016bf.mp3",
-              "bytes": 2540
+              "bytes": 2684
             },
             "yunxi": {
               "file": "/audio/tone-voices/dd6c5ebd186262d123bb1c7382c587852ef9e489.mp3",
@@ -24525,9 +24525,9 @@
           "shapes": "level,dip,fall"
         },
         "xiaorui": {
-          "carrier": "mixed(t3+呢+plain)",
+          "carrier": "plain",
           "matched": 2,
-          "shapes": "fall,low,fall"
+          "shapes": "dip,low,fall"
         },
         "yunxi": {
           "carrier": "mixed(plain+t3+呢)",
@@ -24601,7 +24601,7 @@
             },
             "yunxi": {
               "file": "/audio/tone-voices/b9cd9bcce1efaa6aa317668ad7b2e93460a8e5fb.mp3",
-              "bytes": 2396
+              "bytes": 3116
             },
             "yunhao": {
               "file": "/audio/tone-voices/14772378ab435157e067992565fefde182443d68.mp3",
@@ -24664,9 +24664,9 @@
           "shapes": "low,dip,fall"
         },
         "yunxi": {
-          "carrier": "mixed(plain+t3+呢)",
+          "carrier": "mixed(plain+t3+啊+t3+呢)",
           "matched": 2,
-          "shapes": "level,fall,fall"
+          "shapes": "level,level,fall"
         },
         "yunhao": {
           "carrier": "mixed(plain+t3+呢)",
@@ -24955,7 +24955,7 @@
           "audio": {
             "xiaoshuang": {
               "file": "/audio/tone-voices/87e6a2730b1b244660f66c781a83c95f2371a930.mp3",
-              "bytes": 2684
+              "bytes": 2972
             },
             "xiaoxiao": {
               "file": "/audio/tone-voices/6481b0afaefdcb381c5632e995609b9c4b0e8e81.mp3",
@@ -24982,9 +24982,9 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "mixed(plain+t3+啊)",
-          "matched": 1,
-          "shapes": "low,fall,fall"
+          "carrier": "plain",
+          "matched": 2,
+          "shapes": "level,fall,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -25369,7 +25369,7 @@
             },
             "xiaorui": {
               "file": "/audio/tone-voices/d34de3b9bcd3644be6c15ab5f3da18446bf6c8a5.mp3",
-              "bytes": 2828
+              "bytes": 3260
             },
             "yunxi": {
               "file": "/audio/tone-voices/86db817281c19642e9dfbb851ebd3ff99231a270.mp3",
@@ -25399,9 +25399,9 @@
           "shapes": "level,rise,fall"
         },
         "xiaorui": {
-          "carrier": "plain",
-          "matched": 2,
-          "shapes": "level,rise,fall"
+          "carrier": "mixed(plain+t3+呢)",
+          "matched": 3,
+          "shapes": "level,rise,dip"
         },
         "yunxi": {
           "carrier": "plain",
@@ -26211,7 +26211,7 @@
             },
             "xiaorui": {
               "file": "/audio/tone-voices/659742994f3dc3567efd57482b3d912f2cda3d58.mp3",
-              "bytes": 3836
+              "bytes": 3980
             },
             "yunxi": {
               "file": "/audio/tone-voices/e9a60813fec4a2b944698ba6b8cb9ba182cc7b5f.mp3",
@@ -26273,9 +26273,9 @@
           "shapes": "level,dip,fall"
         },
         "xiaorui": {
-          "carrier": "mixed(plain+t3+呢)",
-          "matched": 1,
-          "shapes": "low,fall,fall"
+          "carrier": "mixed(plain+t3+呀)",
+          "matched": 2,
+          "shapes": "low,dip,fall"
         },
         "yunxi": {
           "carrier": "mixed(t3+呢+plain)",
@@ -26447,7 +26447,7 @@
             },
             "xiaorui": {
               "file": "/audio/tone-voices/964faec112d90e797f567ab741d456b81fdc3794.mp3",
-              "bytes": 3836
+              "bytes": 2540
             },
             "yunxi": {
               "file": "/audio/tone-voices/03098bfeae46da04c3194b023595578e3234e633.mp3",
@@ -26509,9 +26509,9 @@
           "shapes": "level,low,fall"
         },
         "xiaorui": {
-          "carrier": "mixed(plain+t3-final)",
+          "carrier": "plain",
           "matched": 0,
-          "shapes": "low,rise,unclear"
+          "shapes": "low,unclear,unclear"
         },
         "yunxi": {
           "carrier": "plain",
@@ -26715,7 +26715,7 @@
             },
             "xiaorui": {
               "file": "/audio/tone-voices/b86ba5251d29f067a2c3cd15302819a01ebe5216.mp3",
-              "bytes": 2684
+              "bytes": 3116
             },
             "yunxi": {
               "file": "/audio/tone-voices/294cb3937a3ae192d850adbbeb2debd952861fae.mp3",
@@ -26735,7 +26735,7 @@
           "audio": {
             "xiaoshuang": {
               "file": "/audio/tone-voices/baccd545944bbf6b7a26ea23d64731f735454f08.mp3",
-              "bytes": 2108
+              "bytes": 1964
             },
             "xiaoxiao": {
               "file": "/audio/tone-voices/9cf5263a52962f3e5898a0d59599fca94b17578a.mp3",
@@ -26763,8 +26763,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 1,
-          "shapes": "rise,dip,level"
+          "matched": 2,
+          "shapes": "rise,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -26777,9 +26777,9 @@
           "shapes": "level,dip,fall"
         },
         "xiaorui": {
-          "carrier": "plain",
-          "matched": 2,
-          "shapes": "level,fall,fall"
+          "carrier": "mixed(plain+t3+呢)",
+          "matched": 3,
+          "shapes": "level,dip,fall"
         },
         "yunxi": {
           "carrier": "mixed(plain+t3+呀)",
@@ -26850,7 +26850,7 @@
             },
             "xiaorui": {
               "file": "/audio/tone-voices/bc2a99d0d1fa87980cc9b8c4f8f3d9866d96c545.mp3",
-              "bytes": 2684
+              "bytes": 3404
             },
             "yunxi": {
               "file": "/audio/tone-voices/38f8eb6aa254f15230a5a6e933f39832cf7aa508.mp3",
@@ -26914,9 +26914,9 @@
           "shapes": "level,dip,fall"
         },
         "xiaorui": {
-          "carrier": "plain",
-          "matched": 1,
-          "shapes": "low,fall,fall"
+          "carrier": "mixed(plain+t3+呢)",
+          "matched": 2,
+          "shapes": "low,dip,fall"
         },
         "yunxi": {
           "carrier": "plain",
@@ -27108,7 +27108,7 @@
           "audio": {
             "xiaoshuang": {
               "file": "/audio/tone-voices/aee5cf5882408c013de538e8cdd0ae8c05876894.mp3",
-              "bytes": 1820
+              "bytes": 3260
             },
             "xiaoxiao": {
               "file": "/audio/tone-voices/f6d5da70901c78ffed03d2e36797f448945b28cd.mp3",
@@ -27167,9 +27167,9 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "plain",
-          "matched": 2,
-          "shapes": "level,fall,fall"
+          "carrier": "mixed(plain+t3+啊)",
+          "matched": 3,
+          "shapes": "level,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -27805,9 +27805,9 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "mixed(t3+呢+plain)",
-          "matched": 2,
-          "shapes": "level,dip,low"
+          "carrier": "t3+呢",
+          "matched": 3,
+          "shapes": "level,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -28348,8 +28348,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 2,
-          "shapes": "level,dip,unclear"
+          "matched": 3,
+          "shapes": "level,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3+呢)",
@@ -28792,7 +28792,7 @@
           "audio": {
             "xiaoshuang": {
               "file": "/audio/tone-voices/4d76bc9b352854a1613f9e352da62ef9c47e7fb6.mp3",
-              "bytes": 3116
+              "bytes": 3980
             },
             "xiaoxiao": {
               "file": "/audio/tone-voices/a3b3e99320c6ce379f8b00f5de165490a637e245.mp3",
@@ -28819,9 +28819,9 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "plain",
-          "matched": 1,
-          "shapes": "level,level"
+          "carrier": "mixed(plain+t3+啊)",
+          "matched": 2,
+          "shapes": "level,dip"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -28878,7 +28878,7 @@
             },
             "yunxi": {
               "file": "/audio/tone-voices/5417bbdb2e7b4fa03371d0c8214cea3af7032b14.mp3",
-              "bytes": 3116
+              "bytes": 2108
             },
             "yunhao": {
               "file": "/audio/tone-voices/2952ebd2f0fe968db104759cb05145dcce9da837.mp3",
@@ -28921,9 +28921,9 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "plain",
-          "matched": 0,
-          "shapes": "level,rise"
+          "carrier": "mixed(plain+t3+呢)",
+          "matched": 1,
+          "shapes": "level,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -28941,7 +28941,7 @@
           "shapes": "rise,fall"
         },
         "yunxi": {
-          "carrier": "mixed(t3+啊+plain)",
+          "carrier": "plain",
           "matched": 0,
           "shapes": "rise,level"
         },
@@ -28996,7 +28996,7 @@
           "audio": {
             "xiaoshuang": {
               "file": "/audio/tone-voices/2fa2fc7402fe93be8c1dbdd762dad0730826666c.mp3",
-              "bytes": 3116
+              "bytes": 2828
             },
             "xiaoxiao": {
               "file": "/audio/tone-voices/1b451aa78389eb47a5491cf574a53aa2cc3bfd8c.mp3",
@@ -29055,7 +29055,7 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "mixed(plain+t3+啊)",
+          "carrier": "plain",
           "matched": 2,
           "shapes": "level,fall,fall"
         },
@@ -29189,9 +29189,9 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "mixed(plain+t3+呢+t3+呀)",
+          "carrier": "mixed(plain+t3+呢)",
           "matched": 2,
-          "shapes": "rise,dip,rise"
+          "shapes": "rise,dip,level"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -29276,7 +29276,7 @@
             },
             "xiaorui": {
               "file": "/audio/tone-voices/dfbd04fc3bc5141a7a47ed34aed97b0a3c6278f3.mp3",
-              "bytes": 2684
+              "bytes": 3692
             },
             "yunxi": {
               "file": "/audio/tone-voices/82589a97222b5e00fe81e61d5bd006f36d759360.mp3",
@@ -29338,9 +29338,9 @@
           "shapes": "rise,low,fall"
         },
         "xiaorui": {
-          "carrier": "plain",
-          "matched": 2,
-          "shapes": "rise,fall,fall"
+          "carrier": "mixed(plain+t3+呢)",
+          "matched": 3,
+          "shapes": "rise,dip,fall"
         },
         "yunxi": {
           "carrier": "mixed(plain+t3+呢+t3+啊)",
@@ -29410,7 +29410,7 @@
             },
             "xiaorui": {
               "file": "/audio/tone-voices/de6c0490900e15753f2da661bdc8d49f35a713fb.mp3",
-              "bytes": 3836
+              "bytes": 3980
             },
             "yunxi": {
               "file": "/audio/tone-voices/79c0b46eb555d6e13198254def20f58b0d80e96d.mp3",
@@ -29472,9 +29472,9 @@
           "shapes": "rise,fall,fall"
         },
         "xiaorui": {
-          "carrier": "mixed(plain+t3+呢)",
-          "matched": 2,
-          "shapes": "rise,fall,fall"
+          "carrier": "mixed(plain+t3+啊)",
+          "matched": 3,
+          "shapes": "rise,dip,fall"
         },
         "yunxi": {
           "carrier": "plain",
@@ -30812,7 +30812,7 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "t3+啊",
+          "carrier": "mixed(plain+t3+啊)",
           "matched": 2,
           "shapes": "level,dip"
         },
@@ -30832,9 +30832,9 @@
           "shapes": "level,dip"
         },
         "yunxi": {
-          "carrier": "mixed(plain+t3+啊)",
+          "carrier": "plain",
           "matched": 1,
-          "shapes": "level,fall"
+          "shapes": "level,rise"
         },
         "yunhao": {
           "carrier": "plain",
@@ -30914,9 +30914,9 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "plain",
-          "matched": 0,
-          "shapes": "rise,fall"
+          "carrier": "mixed(t3+呢+plain)",
+          "matched": 1,
+          "shapes": "level,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -31135,7 +31135,7 @@
             },
             "xiaorui": {
               "file": "/audio/tone-voices/9b4eed2f128beee374237bf4622a28aaadcb3b7c.mp3",
-              "bytes": 2828
+              "bytes": 3836
             },
             "yunxi": {
               "file": "/audio/tone-voices/95220b082f45493adcce440d1792f268562f1625.mp3",
@@ -31197,9 +31197,9 @@
           "shapes": "level,dip,fall"
         },
         "xiaorui": {
-          "carrier": "plain",
-          "matched": 1,
-          "shapes": "rise,fall,fall"
+          "carrier": "mixed(plain+t3+呢)",
+          "matched": 2,
+          "shapes": "rise,dip,fall"
         },
         "yunxi": {
           "carrier": "mixed(plain+t3+呢)",
@@ -31289,7 +31289,7 @@
           "audio": {
             "xiaoshuang": {
               "file": "/audio/tone-voices/e3572336af5d2e13b8082e8f9c95a4a49dea6bd3.mp3",
-              "bytes": 2252
+              "bytes": 2108
             },
             "xiaoxiao": {
               "file": "/audio/tone-voices/7749f6bb5ffcf1b25d625e7b8be0c1e575499cea.mp3",
@@ -31317,8 +31317,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 1,
-          "shapes": "rise,dip,unclear"
+          "matched": 2,
+          "shapes": "rise,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -31450,9 +31450,9 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "plain",
-          "matched": 1,
-          "shapes": "level,rise,unclear"
+          "carrier": "mixed(plain+t3+呢)",
+          "matched": 2,
+          "shapes": "level,rise,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -32363,8 +32363,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 1,
-          "shapes": "unclear,dip,level"
+          "matched": 2,
+          "shapes": "unclear,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -32496,9 +32496,9 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "mixed(plain+t3+呢)",
-          "matched": 1,
-          "shapes": "rise,dip,low"
+          "carrier": "mixed(plain+t3+呢+t3+啊)",
+          "matched": 2,
+          "shapes": "rise,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -32511,9 +32511,9 @@
           "shapes": "level,dip,level"
         },
         "xiaorui": {
-          "carrier": "mixed(plain+t3+啊)",
-          "matched": 2,
-          "shapes": "rise,dip,fall"
+          "carrier": "mixed(t3+呢+plain+t3+啊)",
+          "matched": 3,
+          "shapes": "level,dip,fall"
         },
         "yunxi": {
           "carrier": "mixed(plain+t3+呀)",
@@ -32775,7 +32775,7 @@
           "audio": {
             "xiaoshuang": {
               "file": "/audio/tone-voices/a1d3a9b68569cceb10eabc1053c13e2dd809b7c2.mp3",
-              "bytes": 2108
+              "bytes": 2252
             },
             "xiaoxiao": {
               "file": "/audio/tone-voices/d995ca6eb0b7dae3337a3770cf1a9f4af20d12da.mp3",
@@ -32807,7 +32807,7 @@
           "audio": {
             "xiaoshuang": {
               "file": "/audio/tone-voices/80dc07aa1de4245ed37760b4d1e5c3c68156ca4c.mp3",
-              "bytes": 3404
+              "bytes": 3548
             },
             "xiaoxiao": {
               "file": "/audio/tone-voices/a501e99a5f6ccf82ef710a63b9ebffe301d9721b.mp3",
@@ -32823,7 +32823,7 @@
             },
             "yunxi": {
               "file": "/audio/tone-voices/5d9977cbe64de919027920488bf771c9d64687ea.mp3",
-              "bytes": 3260
+              "bytes": 3548
             },
             "yunhao": {
               "file": "/audio/tone-voices/5702935e1bf1561e56129bf45fea1d6b306534ba.mp3",
@@ -32866,7 +32866,7 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "mixed(plain+t3+呢)",
+          "carrier": "mixed(t3+呢+plain)",
           "matched": 2,
           "shapes": "low,dip,fall"
         },
@@ -32886,7 +32886,7 @@
           "shapes": "level,dip,fall"
         },
         "yunxi": {
-          "carrier": "mixed(plain+t3+呢)",
+          "carrier": "mixed(plain+t3+呀)",
           "matched": 3,
           "shapes": "level,dip,fall"
         },
@@ -33189,7 +33189,7 @@
             },
             "xiaorui": {
               "file": "/audio/tone-voices/f39dd0d1450e93ecc964bbbf2a7794bd76cb104f.mp3",
-              "bytes": 3260
+              "bytes": 3116
             },
             "yunxi": {
               "file": "/audio/tone-voices/1a46265e99e83d9d3dbd91dd3b5f8b0cb52a93da.mp3",
@@ -33236,9 +33236,9 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "mixed(plain+t3+呢)",
-          "matched": 1,
-          "shapes": "unclear,dip,level"
+          "carrier": "mixed(t3+呢+t3+啊)",
+          "matched": 3,
+          "shapes": "level,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -33251,9 +33251,9 @@
           "shapes": "level,dip,fall"
         },
         "xiaorui": {
-          "carrier": "mixed(plain+t3+呢)",
-          "matched": 1,
-          "shapes": "level,fall,unclear"
+          "carrier": "mixed(plain+t3+啊)",
+          "matched": 2,
+          "shapes": "level,low,unclear"
         },
         "yunxi": {
           "carrier": "mixed(t3+呢+plain)",
@@ -33370,9 +33370,9 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "mixed(plain+t3+呢)",
-          "matched": 1,
-          "shapes": "unclear,dip,rise"
+          "carrier": "mixed(t3+啊+t3+呢+plain)",
+          "matched": 2,
+          "shapes": "level,dip,rise"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3+呢)",
@@ -33477,7 +33477,7 @@
           "audio": {
             "xiaoshuang": {
               "file": "/audio/tone-voices/783df6e51057c245939efab7ac9d569f9f3681fd.mp3",
-              "bytes": 2108
+              "bytes": 1964
             },
             "xiaoxiao": {
               "file": "/audio/tone-voices/647847c1b03490d56beb3917266fcd0eda75441d.mp3",
@@ -33505,8 +33505,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 1,
-          "shapes": "rise,dip,low"
+          "matched": 2,
+          "shapes": "rise,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -33547,7 +33547,7 @@
           "audio": {
             "xiaoshuang": {
               "file": "/audio/tone-voices/83ba303ffcb492c510a99026d4fe8b9792c77e4f.mp3",
-              "bytes": 2252
+              "bytes": 2108
             },
             "xiaoxiao": {
               "file": "/audio/tone-voices/eecadabf2e59612b9c080d6cc153f07f69b524bf.mp3",
@@ -33638,9 +33638,9 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "mixed(plain+t3+呢)",
-          "matched": 2,
-          "shapes": "rise,dip,fall"
+          "carrier": "mixed(t3+呢+plain)",
+          "matched": 3,
+          "shapes": "level,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -33792,9 +33792,9 @@
           "shapes": "level,dip,fall"
         },
         "yunxi": {
-          "carrier": "mixed(t3+呀+t3+呢+t3+啊)",
-          "matched": 2,
-          "shapes": "low,dip,fall"
+          "carrier": "mixed(t3+呀+t3+呢+plain)",
+          "matched": 3,
+          "shapes": "level,dip,fall"
         },
         "yunhao": {
           "carrier": "plain",
@@ -33815,7 +33815,7 @@
           "audio": {
             "xiaoshuang": {
               "file": "/audio/tone-voices/6e46da6b0bb2e782966992fe416c8d8b5ac34961.mp3",
-              "bytes": 2252
+              "bytes": 2396
             },
             "xiaoxiao": {
               "file": "/audio/tone-voices/e8dd7f8c4cd09a1cc7e50493a402e297a2b087a0.mp3",
@@ -33855,7 +33855,7 @@
             },
             "xiaozhen": {
               "file": "/audio/tone-voices/6cc2e9a62495332760d3d1e22b662da2cc8d3cd0.mp3",
-              "bytes": 3548
+              "bytes": 3692
             },
             "xiaorui": {
               "file": "/audio/tone-voices/f47d6fe6bc0be1e760b4b3a55965554e613cd7a3.mp3",
@@ -33906,9 +33906,9 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "mixed(plain+t3+呢)",
-          "matched": 1,
-          "shapes": "unclear,dip,low"
+          "carrier": "mixed(t3+呢+plain)",
+          "matched": 2,
+          "shapes": "level,dip,low"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3+呢)",
@@ -33916,9 +33916,9 @@
           "shapes": "level,low,fall"
         },
         "xiaozhen": {
-          "carrier": "mixed(plain+t3+呢)",
-          "matched": 2,
-          "shapes": "level,rise,fall"
+          "carrier": "mixed(plain+t3+呀)",
+          "matched": 3,
+          "shapes": "level,dip,fall"
         },
         "xiaorui": {
           "carrier": "mixed(plain+t3+呀+t3+啊)",
@@ -33997,7 +33997,7 @@
             },
             "yunxi": {
               "file": "/audio/tone-voices/08470845439cbc6c95e16ac0d642c6163cdcede1.mp3",
-              "bytes": 3116
+              "bytes": 3548
             },
             "yunhao": {
               "file": "/audio/tone-voices/65e6d5f81d775ec5a5bcf1667e76b7bdf53da0e1.mp3",
@@ -34040,9 +34040,9 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "mixed(plain+t3+呢)",
-          "matched": 2,
-          "shapes": "unclear,dip,fall"
+          "carrier": "mixed(t3+啊+t3+呢+plain)",
+          "matched": 3,
+          "shapes": "level,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -34060,9 +34060,9 @@
           "shapes": "low,dip,unclear"
         },
         "yunxi": {
-          "carrier": "mixed(plain+t3+啊+t3+呢)",
-          "matched": 2,
-          "shapes": "level,rise,fall"
+          "carrier": "mixed(plain+t3-final+t3+呢)",
+          "matched": 3,
+          "shapes": "level,dip,fall"
         },
         "yunhao": {
           "carrier": "mixed(plain+t3+呢)",
@@ -34351,7 +34351,7 @@
           "audio": {
             "xiaoshuang": {
               "file": "/audio/tone-voices/51b33e7d7cabf52a4bf4b85533a9b9493a407a34.mp3",
-              "bytes": 2396
+              "bytes": 2252
             },
             "xiaoxiao": {
               "file": "/audio/tone-voices/81f80b58987b705ce80e65fda536cf2c5b53a414.mp3",
@@ -34415,7 +34415,7 @@
           "audio": {
             "xiaoshuang": {
               "file": "/audio/tone-voices/4c99cbcbb63865cf01a6eafd008a734fd40480f1.mp3",
-              "bytes": 3116
+              "bytes": 2108
             },
             "xiaoxiao": {
               "file": "/audio/tone-voices/921e6f0adba4d5cdb6710edcf717974865919fb6.mp3",
@@ -34442,9 +34442,9 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "mixed(plain+t3+呢)",
-          "matched": 1,
-          "shapes": "unclear,dip,rise"
+          "carrier": "mixed(t3+啊+t3+呢+t3+呀)",
+          "matched": 3,
+          "shapes": "level,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3+呀)",
@@ -35319,9 +35319,9 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "plain",
-          "matched": 1,
-          "shapes": "low,unclear"
+          "carrier": "mixed(plain+t3+呀)",
+          "matched": 2,
+          "shapes": "low,fall"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3+啊)",
@@ -35426,7 +35426,7 @@
           "audio": {
             "xiaoshuang": {
               "file": "/audio/tone-voices/14998a2dd9e46a6aca0089ded9621c9c0d62181f.mp3",
-              "bytes": 2252
+              "bytes": 2108
             },
             "xiaoxiao": {
               "file": "/audio/tone-voices/fa0395c7fbce1ca20e7ccda07c93a3703da26a97.mp3",
@@ -35453,9 +35453,9 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "mixed(plain+t3+呢)",
-          "matched": 2,
-          "shapes": "rise,dip,level"
+          "carrier": "mixed(plain+t3+呢+t3+呀)",
+          "matched": 3,
+          "shapes": "rise,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3+呢)",
@@ -36000,7 +36000,7 @@
           "audio": {
             "xiaoshuang": {
               "file": "/audio/tone-voices/d2a6a3675b85e0de1f500d63f8c7d4d9537684f2.mp3",
-              "bytes": 2540
+              "bytes": 2684
             },
             "xiaoxiao": {
               "file": "/audio/tone-voices/b57a1c8917dd61f9724f6471ee61253e8abd4689.mp3",
@@ -36048,7 +36048,7 @@
             },
             "yunxi": {
               "file": "/audio/tone-voices/3b1717cef61eaeba63b5b5b7440e1feb8e6f6d53.mp3",
-              "bytes": 3116
+              "bytes": 2972
             },
             "yunhao": {
               "file": "/audio/tone-voices/a14f087b3964c34fc44accab6bb46e0fdaecb27c.mp3",
@@ -36059,7 +36059,7 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "mixed(t3+呀+t3+啊)",
+          "carrier": "mixed(plain+t3+啊)",
           "matched": 2,
           "shapes": "level,dip"
         },
@@ -36079,9 +36079,9 @@
           "shapes": "level,dip"
         },
         "yunxi": {
-          "carrier": "mixed(plain+t3+呀)",
+          "carrier": "plain",
           "matched": 0,
-          "shapes": "fall,rise"
+          "shapes": "fall,fall"
         },
         "yunhao": {
           "carrier": "mixed(t3+呢+t3+呀)",
@@ -36295,7 +36295,7 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "mixed(plain+t3+呢+t3+啊)",
+          "carrier": "mixed(plain+t3+呢)",
           "matched": 3,
           "shapes": "rise,dip,fall"
         },
@@ -36452,7 +36452,7 @@
             },
             "xiaorui": {
               "file": "/audio/tone-voices/2bd58cb4c2fd898a1886d550cf84256c71a1c544.mp3",
-              "bytes": 2684
+              "bytes": 2540
             },
             "yunxi": {
               "file": "/audio/tone-voices/ec7fca56b5f5dc157ca6d2ab908229c1cbbcb946.mp3",
@@ -36488,7 +36488,7 @@
             },
             "yunxi": {
               "file": "/audio/tone-voices/a989b94e91bbb6bb6f673e4ffbde32f632859393.mp3",
-              "bytes": 2972
+              "bytes": 2540
             },
             "yunhao": {
               "file": "/audio/tone-voices/68157104062e25a8ba5935a9bf9ff5309e3447b3.mp3",
@@ -36514,14 +36514,14 @@
           "shapes": "level,dip"
         },
         "xiaorui": {
-          "carrier": "mixed(t3+呢+t3+啊)",
-          "matched": 1,
-          "shapes": "fall,dip"
+          "carrier": "mixed(t3+呀+t3+啊)",
+          "matched": 2,
+          "shapes": "level,dip"
         },
         "yunxi": {
-          "carrier": "mixed(plain+t3+啊)",
+          "carrier": "plain",
           "matched": 1,
-          "shapes": "level,rise"
+          "shapes": "level,fall"
         },
         "yunhao": {
           "carrier": "mixed(t3+呢+plain)",
@@ -36590,7 +36590,7 @@
             },
             "yunxi": {
               "file": "/audio/tone-voices/d73a5480ad2559713ba14f0e426d0af3c060a577.mp3",
-              "bytes": 2828
+              "bytes": 2252
             },
             "yunhao": {
               "file": "/audio/tone-voices/108703b3a459c06c2113b942c96cb119c914dbd2.mp3",
@@ -36653,9 +36653,9 @@
           "shapes": "unclear,unclear,unclear"
         },
         "yunxi": {
-          "carrier": "mixed(plain+t3+啊)",
+          "carrier": "plain",
           "matched": 1,
-          "shapes": "level,fall,unclear"
+          "shapes": "level,unclear,unclear"
         },
         "yunhao": {
           "carrier": "plain",
@@ -36720,7 +36720,7 @@
             },
             "xiaorui": {
               "file": "/audio/tone-voices/01c1e785fe65ba2504005f76085d18407126d17d.mp3",
-              "bytes": 3260
+              "bytes": 3836
             },
             "yunxi": {
               "file": "/audio/tone-voices/22c75baa077de885709ab1e6e7cdab5b8b75a137.mp3",
@@ -36782,9 +36782,9 @@
           "shapes": "level,low,fall"
         },
         "xiaorui": {
-          "carrier": "mixed(plain+t3+啊)",
-          "matched": 1,
-          "shapes": "low,rise,fall"
+          "carrier": "mixed(plain+t3+呢+t3+啊)",
+          "matched": 2,
+          "shapes": "low,dip,fall"
         },
         "yunxi": {
           "carrier": "plain",
@@ -36924,7 +36924,7 @@
             },
             "xiaorui": {
               "file": "/audio/tone-voices/669d1add0840b529652aaba1d8950cf855a3d172.mp3",
-              "bytes": 2828
+              "bytes": 2684
             },
             "yunxi": {
               "file": "/audio/tone-voices/d66e9635b397192a5b01c92cf6e2a0eb2ea012c3.mp3",
@@ -36986,9 +36986,9 @@
           "shapes": "level,dip"
         },
         "xiaorui": {
-          "carrier": "plain",
-          "matched": 1,
-          "shapes": "unclear,dip"
+          "carrier": "mixed(t3+呢+plain)",
+          "matched": 2,
+          "shapes": "level,dip"
         },
         "yunxi": {
           "carrier": "plain",
@@ -37310,8 +37310,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 2,
-          "shapes": "rise,dip,level"
+          "matched": 3,
+          "shapes": "rise,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -37550,7 +37550,7 @@
           "audio": {
             "xiaoshuang": {
               "file": "/audio/tone-voices/d36b0c238caeba7302e28372dfc0b57799f049e0.mp3",
-              "bytes": 2252
+              "bytes": 2108
             },
             "xiaoxiao": {
               "file": "/audio/tone-voices/81c96663ac8235577f2d9aae6a6ddec7d66497bd.mp3",
@@ -37579,7 +37579,7 @@
         "xiaoshuang": {
           "carrier": "plain",
           "matched": 1,
-          "shapes": "rise,rise,level"
+          "shapes": "rise,rise,unclear"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -37696,7 +37696,7 @@
             },
             "xiaorui": {
               "file": "/audio/tone-voices/8090f90292f152cf02f4c29f009ec34e21431ee9.mp3",
-              "bytes": 3260
+              "bytes": 3548
             },
             "yunxi": {
               "file": "/audio/tone-voices/cd65bf83c278e12a01d31685715ddb20fbf0e6ad.mp3",
@@ -37726,12 +37726,12 @@
           "shapes": "level,rise,low"
         },
         "xiaorui": {
-          "carrier": "mixed(plain+t3+呢)",
-          "matched": 2,
-          "shapes": "level,rise,fall"
+          "carrier": "mixed(plain+t3+呀)",
+          "matched": 3,
+          "shapes": "level,rise,dip"
         },
         "yunxi": {
-          "carrier": "mixed(t3+呢+plain+t3+呀)",
+          "carrier": "mixed(plain+t3+呀)",
           "matched": 3,
           "shapes": "level,rise,dip"
         },
@@ -38317,9 +38317,9 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "mixed(plain+t3+呢)",
-          "matched": 2,
-          "shapes": "rise,dip,fall"
+          "carrier": "mixed(t3+啊+t3+呢+plain)",
+          "matched": 3,
+          "shapes": "level,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -38451,9 +38451,9 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "mixed(plain+t3+呢)",
+          "carrier": "mixed(t3+呢+plain)",
           "matched": 2,
-          "shapes": "unclear,dip,fall"
+          "shapes": "low,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -38794,7 +38794,7 @@
           "audio": {
             "xiaoshuang": {
               "file": "/audio/tone-voices/6d5c9ffc60f9ad27d7bfda0d9d3e364f07ed1c47.mp3",
-              "bytes": 2396
+              "bytes": 2540
             },
             "xiaoxiao": {
               "file": "/audio/tone-voices/906385075c386081a9310b88fefcd0ca5b2276af.mp3",
@@ -38821,9 +38821,9 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "mixed(plain+t3+呢+t3+啊)",
-          "matched": 1,
-          "shapes": "rise,dip,low"
+          "carrier": "mixed(plain+t3+呢)",
+          "matched": 2,
+          "shapes": "rise,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3+呢)",
@@ -38836,9 +38836,9 @@
           "shapes": "level,low,fall"
         },
         "xiaorui": {
-          "carrier": "mixed(t3+呀+plain)",
-          "matched": 2,
-          "shapes": "level,low,level"
+          "carrier": "mixed(t3+啊+plain)",
+          "matched": 1,
+          "shapes": "low,low,level"
         },
         "yunxi": {
           "carrier": "mixed(plain+t3+呢)",
@@ -38908,7 +38908,7 @@
             },
             "xiaorui": {
               "file": "/audio/tone-voices/93c85ee7b692aad256e954b2171ec991af4e0f46.mp3",
-              "bytes": 2684
+              "bytes": 3692
             },
             "yunxi": {
               "file": "/audio/tone-voices/0dd350448cf8e5d08a6ae94b3246cdee54be3e35.mp3",
@@ -38970,9 +38970,9 @@
           "shapes": "rise,low,fall"
         },
         "xiaorui": {
-          "carrier": "plain",
-          "matched": 2,
-          "shapes": "rise,fall,fall"
+          "carrier": "mixed(plain+t3+呢)",
+          "matched": 3,
+          "shapes": "rise,dip,fall"
         },
         "yunxi": {
           "carrier": "mixed(plain+t3+呢)",
@@ -39030,7 +39030,7 @@
           "audio": {
             "xiaoshuang": {
               "file": "/audio/tone-voices/4dbc452b6fbd1953203546aadef9d4e9a7c1c187.mp3",
-              "bytes": 2252
+              "bytes": 2108
             },
             "xiaoxiao": {
               "file": "/audio/tone-voices/75248ace5a8668ce8cd0f1438d946f124462b4f5.mp3",
@@ -39057,9 +39057,9 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "mixed(t3+呢+plain)",
-          "matched": 1,
-          "shapes": "dip,rise"
+          "carrier": "t3+呢",
+          "matched": 2,
+          "shapes": "dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -39144,7 +39144,7 @@
             },
             "xiaorui": {
               "file": "/audio/tone-voices/de2e17c9591bc212746fc965b2a0392d213e9682.mp3",
-              "bytes": 2972
+              "bytes": 3836
             },
             "yunxi": {
               "file": "/audio/tone-voices/8d24e4e0af37ec47a3e187fa0c8aba7a80fea8cf.mp3",
@@ -39164,7 +39164,7 @@
           "audio": {
             "xiaoshuang": {
               "file": "/audio/tone-voices/8e1f82ff2183e441ee06f56722e5173448710be5.mp3",
-              "bytes": 2396
+              "bytes": 2252
             },
             "xiaoxiao": {
               "file": "/audio/tone-voices/e02295af1f1a707a115875fb7ee0d7f7b686a8a2.mp3",
@@ -39191,9 +39191,9 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "mixed(plain+t3+呢)",
-          "matched": 2,
-          "shapes": "rise,dip,level"
+          "carrier": "mixed(plain+t3+呢+t3+呀)",
+          "matched": 3,
+          "shapes": "rise,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3+呢)",
@@ -39206,9 +39206,9 @@
           "shapes": "rise,dip,fall"
         },
         "xiaorui": {
-          "carrier": "mixed(plain+t3+啊)",
-          "matched": 2,
-          "shapes": "rise,fall,fall"
+          "carrier": "mixed(plain+t3+呢+t3+啊)",
+          "matched": 3,
+          "shapes": "rise,dip,fall"
         },
         "yunxi": {
           "carrier": "mixed(plain+t3+呢)",
@@ -40060,7 +40060,7 @@
             },
             "yunxi": {
               "file": "/audio/tone-voices/ab37e77c718eeda3ed832a391331cf7bd1791b8a.mp3",
-              "bytes": 1820
+              "bytes": 1964
             },
             "yunhao": {
               "file": "/audio/tone-voices/227828faa7ac880d72b354ccd9e82bf0bd4c0f47.mp3",
@@ -40123,9 +40123,9 @@
           "shapes": "level,dip"
         },
         "yunxi": {
-          "carrier": "mixed(t3+啊+t3+呢)",
-          "matched": 1,
-          "shapes": "fall,dip"
+          "carrier": "mixed(t3+呀+t3+呢)",
+          "matched": 2,
+          "shapes": "level,dip"
         },
         "yunhao": {
           "carrier": "mixed(plain+t3+呢)",
@@ -40892,7 +40892,7 @@
             },
             "xiaorui": {
               "file": "/audio/tone-voices/f4545a530818d2b01ddb46d0e7e2268f36a8b10c.mp3",
-              "bytes": 2108
+              "bytes": 1964
             },
             "yunxi": {
               "file": "/audio/tone-voices/fb951334eb56c443e2867815afe81d0bfc647b9d.mp3",
@@ -40922,9 +40922,9 @@
           "shapes": "rise,dip,fall"
         },
         "xiaorui": {
-          "carrier": "plain",
-          "matched": 2,
-          "shapes": "rise,dip,level"
+          "carrier": "mixed(plain+t3+呢)",
+          "matched": 3,
+          "shapes": "rise,dip,fall"
         },
         "yunxi": {
           "carrier": "mixed(plain+t3+呢)",
@@ -41096,7 +41096,7 @@
             },
             "xiaorui": {
               "file": "/audio/tone-voices/bbbfe6b683138d30ec8b3f98cebe28752d4a90ef.mp3",
-              "bytes": 4412
+              "bytes": 3404
             },
             "yunxi": {
               "file": "/audio/tone-voices/801293637f2b23f80cfc6392c3fbef432f46711a.mp3",
@@ -41158,7 +41158,7 @@
           "shapes": "level,low,fall"
         },
         "xiaorui": {
-          "carrier": "mixed(plain+t3+呢)",
+          "carrier": "plain",
           "matched": 1,
           "shapes": "unclear,dip,unclear"
         },
@@ -41332,7 +41332,7 @@
             },
             "xiaorui": {
               "file": "/audio/tone-voices/80e3389caa04b773f98032fdf0b4243c6fce1388.mp3",
-              "bytes": 3548
+              "bytes": 2684
             },
             "yunxi": {
               "file": "/audio/tone-voices/d4a738cbe7f33932668fe99956478d61d8682bad.mp3",
@@ -41362,7 +41362,7 @@
           "shapes": "level,dip"
         },
         "xiaorui": {
-          "carrier": "mixed(plain+t3+呢)",
+          "carrier": "plain",
           "matched": 2,
           "shapes": "level,dip"
         },
@@ -41585,9 +41585,9 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "mixed(plain+t3+呢)",
-          "matched": 2,
-          "shapes": "unclear,dip,fall"
+          "carrier": "mixed(t3+呢+plain)",
+          "matched": 3,
+          "shapes": "level,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -41946,7 +41946,7 @@
             },
             "xiaorui": {
               "file": "/audio/tone-voices/c32aa1a689a72c9764d9986cf16d8518debf085e.mp3",
-              "bytes": 2684
+              "bytes": 2540
             },
             "yunxi": {
               "file": "/audio/tone-voices/958496af6efbb4e20ff5193d98027eb47ed5f91f.mp3",
@@ -42040,9 +42040,9 @@
           "shapes": "level,dip,fall"
         },
         "xiaorui": {
-          "carrier": "plain",
-          "matched": 2,
-          "shapes": "fall,dip,fall"
+          "carrier": "mixed(t3+呢+plain)",
+          "matched": 3,
+          "shapes": "level,dip,fall"
         },
         "yunxi": {
           "carrier": "mixed(plain+t3+呢)",
@@ -42229,9 +42229,9 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "mixed(t3+呢+plain)",
-          "matched": 1,
-          "shapes": "dip,unclear"
+          "carrier": "mixed(t3+呢+t3+呀)",
+          "matched": 2,
+          "shapes": "dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -42467,9 +42467,9 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "mixed(plain+t3+呢)",
-          "matched": 2,
-          "shapes": "level,dip,unclear"
+          "carrier": "mixed(plain+t3+呢+t3+啊)",
+          "matched": 3,
+          "shapes": "level,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3+呢)",
@@ -42994,7 +42994,7 @@
             },
             "xiaorui": {
               "file": "/audio/tone-voices/28831f5884149c157643e0e6d327b3daa3892415.mp3",
-              "bytes": 2684
+              "bytes": 3692
             },
             "yunxi": {
               "file": "/audio/tone-voices/d6dd0eb29ce0d3329804dc831cd5a504dbec4b8d.mp3",
@@ -43024,9 +43024,9 @@
           "shapes": "level,dip"
         },
         "xiaorui": {
-          "carrier": "plain",
-          "matched": 1,
-          "shapes": "rise,fall"
+          "carrier": "mixed(plain+t3+呀)",
+          "matched": 2,
+          "shapes": "rise,dip"
         },
         "yunxi": {
           "carrier": "mixed(plain+t3+呢)",
@@ -43202,7 +43202,7 @@
             },
             "yunxi": {
               "file": "/audio/tone-voices/a29e49bf66e9e37567176ad36beb73f43918f057.mp3",
-              "bytes": 3692
+              "bytes": 3404
             },
             "yunhao": {
               "file": "/audio/tone-voices/a509e9d5666b64213cbd0cd5a4688d6a4b8b40f3.mp3",
@@ -43256,8 +43256,8 @@
         },
         "xiaozhen": {
           "carrier": "mixed(t3+呢+t3+呀+plain)",
-          "matched": 3,
-          "shapes": "level,low,fall"
+          "matched": 2,
+          "shapes": "low,low,fall"
         },
         "xiaorui": {
           "carrier": "mixed(plain+t3+呢)",
@@ -43265,9 +43265,9 @@
           "shapes": "unclear,dip,unclear"
         },
         "yunxi": {
-          "carrier": "mixed(plain+t3+啊+t3+呀)",
-          "matched": 1,
-          "shapes": "low,fall,fall"
+          "carrier": "mixed(plain+t3-final+t3+呀)",
+          "matched": 2,
+          "shapes": "low,dip,fall"
         },
         "yunhao": {
           "carrier": "plain",
@@ -43600,7 +43600,7 @@
             },
             "xiaorui": {
               "file": "/audio/tone-voices/f741e332b62cbe098f36c82309b804ee76e60ebd.mp3",
-              "bytes": 3548
+              "bytes": 2540
             },
             "yunxi": {
               "file": "/audio/tone-voices/8ad71ccfd4afb3a12441ca53a0de5024b6c293be.mp3",
@@ -43615,7 +43615,7 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "mixed(t3+啊+plain)",
+          "carrier": "mixed(plain+t3+啊)",
           "matched": 2,
           "shapes": "level,fall,dip"
         },
@@ -43630,9 +43630,9 @@
           "shapes": "level,fall,dip"
         },
         "xiaorui": {
-          "carrier": "mixed(plain+t3+呢)",
+          "carrier": "plain",
           "matched": 1,
-          "shapes": "level,unclear,rise"
+          "shapes": "level,unclear,unclear"
         },
         "yunxi": {
           "carrier": "mixed(plain+t3+啊)",
@@ -43760,7 +43760,7 @@
           "audio": {
             "xiaoshuang": {
               "file": "/audio/tone-voices/c8326e23cceceb72545a447ba382dba56b6e976a.mp3",
-              "bytes": 2540
+              "bytes": 2396
             },
             "xiaoxiao": {
               "file": "/audio/tone-voices/9e4b7e01ea94ab7a5ec6b8eb17d8b907a38432eb.mp3",
@@ -43824,7 +43824,7 @@
           "audio": {
             "xiaoshuang": {
               "file": "/audio/tone-voices/4789ad231f8d2b5c26f8b407a623982b5b391524.mp3",
-              "bytes": 1964
+              "bytes": 2540
             },
             "xiaoxiao": {
               "file": "/audio/tone-voices/0d12e63037782140c1355645adae76502db5c81f.mp3",
@@ -43851,9 +43851,9 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "mixed(t3+啊+t3+呢)",
-          "matched": 2,
-          "shapes": "level,dip,rise"
+          "carrier": "mixed(plain+t3+呢)",
+          "matched": 3,
+          "shapes": "level,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -44162,7 +44162,7 @@
           "audio": {
             "xiaoshuang": {
               "file": "/audio/tone-voices/15c9110598ac205359a45841f4c18350bdc1f3e7.mp3",
-              "bytes": 1964
+              "bytes": 1820
             },
             "xiaoxiao": {
               "file": "/audio/tone-voices/2b6658c2c7927c238151b05c35ef12abd93df578.mp3",
@@ -44189,9 +44189,9 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "mixed(plain+t3+呢)",
-          "matched": 1,
-          "shapes": "unclear,dip,low"
+          "carrier": "t3+呢",
+          "matched": 3,
+          "shapes": "level,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",

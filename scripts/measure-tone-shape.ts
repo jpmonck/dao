@@ -35,24 +35,23 @@
  * Measured after carrier selection, register relabelling and the octave-tracker
  * repair (6,048 clips):
  *
- *   tone 1  75% level     tone 2  87% rise
- *   tone 3  77% usable    tone 4  82% fall
- *   overall 79.9%
+ *   tone 1  76% level     tone 2  87% rise
+ *   tone 3  80% usable    tone 4  85% fall
+ *   overall 81.9%
  *
- * Tone 3 went from 11% to 77% usable — 47% dip and 30% low. "Usable" includes the
+ * Tone 3 went from 11% to 80% usable — 50% dip and 30% low. "Usable" includes the
  * low level because a non-final third tone *is* a low level; judging shape alone
  * counted every honest half-third tone as a miss. See `applyRegister` in
  * `lib/audio/tone-shape.ts`.
  *
- * The first tone reads 75% rather than higher because the register pass is honest
+ * The first tone reads 76% rather than higher because the register pass is honest
  * in both directions: a first tone that sits low in its own take is relabelled
  * too, and a low first tone is the very thing that sounds like a third tone.
  *
- * These numbers are *lower* than an earlier report on the same audio — 78% overall
- * and 80% third tone — and that is a fix working, not a regression.
- * `stabiliseOctaves` used to skip the commonest tracker error because the slip
- * landed just under its threshold, and some of those misreadings read as dips.
- * See the note in `lib/pronunciation/tone-scorer.ts`.
+ * An earlier report on the same audio claimed 78% overall and 80% third tone, and
+ * that was too kind: `stabiliseOctaves` used to skip the commonest tracker error
+ * because the slip landed just under its threshold, and some of those misreadings
+ * read as dips. See the note in `lib/pronunciation/tone-scorer.ts`.
  *
  * Exit code is always 0: this is a measurement, not a gate. The gate for
  * presence is `lib/audio/tone-voices.test.ts`, and the floor for contour shape
