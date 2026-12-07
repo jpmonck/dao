@@ -153,6 +153,25 @@ class Timeline {
     return this.add({ kind, durationMs: ms, speaker: "narrator" });
   }
 
+  /**
+   * Every word hanzi this timeline has actually presented or asked for.
+   *
+   * Used to close the gap between the unit's word list and the lesson: a unit
+   * lists every word it owns, but the drills present a subset, and a word that
+   * never appears is a word the lesson claimed and never taught.
+   */
+  presented(): Set<string> {
+    const shown = new Set<string>();
+    for (const segment of this.segments) {
+      const display = segment.display;
+      if (display?.kind === "word" && "hanzi" in display && display.hanzi) {
+        shown.add(display.hanzi);
+      }
+      if (segment.expect?.answer) shown.add(segment.expect.answer);
+    }
+    return shown;
+  }
+
   finish(body: Omit<LessonScript, "segments" | "sections" | "totalMs">): LessonScript {
     this.closeSection();
     return {
@@ -710,6 +729,40 @@ export function buildLessonScript(sources: LessonSources): LessonScript {
     });
   }
 
+  // ---- Every listed word, once -------------------------------------------
+  //
+  // A unit page lists every word the unit owns, but the drills present a subset.
+  // In bands 1-4 the shortfall is a handful — 0, 0, 2, then 9 at worst — so those
+  // words get one presentation each rather than a promise that quietly does not
+  // hold: twelve words is thirty-five seconds, against a twenty-minute lesson.
+  // Above that the shortfall is structural (a Band 7 unit lists 140 and presents
+  // under 70), so it is disclosed in the opening line instead of doubling the
+  // lesson length.
+  const CLOSE_THE_GAP_MAX = 12;
+  const missing = words.filter((word) => !t.presented().has(word.hanzi));
+  if (missing.length > 0 && missing.length <= CLOSE_THE_GAP_MAX) {
+    // No `begin` here: the recall section is already open, and opening it again
+    // emits a second section with the same id, which the rail renders twice.
+    t.add({
+      kind: "narrate",
+      speak: {
+        text: `${missing.length === 1 ? "One word" : `${missing.length} words`} from this unit has not come up yet. Once each, and then you are done.`,
+        lang: "en",
+      },
+      durationMs: 3800,
+    });
+    for (const word of missing) {
+      t.add({
+        kind: "reveal",
+        speaker: "tutor",
+        speak: { text: word.hanzi, lang: "zh", rate: 0.9 },
+        display: { kind: "word", hanzi: word.hanzi, pinyin: word.pinyin, gloss: glossOf(word) },
+        audioKey: word.audioKey,
+        durationMs: 2600,
+      });
+    }
+  }
+
   // ---- Close -------------------------------------------------------------
   t.begin("close");
   t.add({
@@ -748,6 +801,41 @@ export function buildLessonScript(sources: LessonSources): LessonScript {
         g.examples.find((e) => e.zh && usesOnlyMetVocabulary(e.zh, metWords))?.zh ?? null,
     })),
   });
+
+  /**
+   * Words the lesson actually presents, not the ones the unit lists.
+   *
+   * Band 2 lists ten words and presents all ten. Band 7 lists 139 and presents
+   * 68, because 139 words is 25 minutes of explanation before any practice. The
+   * opening line used to promise the whole list regardless, which made the first
+   * sentence of roughly half the Band 7 lessons false.
+   */
+  const presented = new Set<string>();
+  for (const segment of script.segments) {
+    const display = segment.display;
+    if (display?.kind === "word" && "hanzi" in display && display.hanzi) {
+      presented.add(display.hanzi);
+    }
+    const answer = segment.expect?.answer;
+    if (answer) presented.add(answer);
+  }
+  const taught = words.filter((word) => presented.has(word.hanzi));
+
+  if (taught.length < words.length) {
+    // The full list is on the unit page, so say where the rest is rather than
+    // implying the lesson covers it. The learner can then choose to read the
+    // remaining words instead of wondering why they never came up.
+    const opening = script.segments.find(
+      (segment) => segment.kind === "narrate" && segment.speak?.text?.includes("you will recognise"),
+    );
+    if (opening?.speak) {
+      opening.speak.text =
+        `This unit has ${words.length} new words. This lesson works through ${taught.length} of them, and the rest are listed on the unit page. No writing yet. Just listen and answer out loud.`;
+      // English narration has no recorded clip — the player uses browser speech —
+      // so the length just needs to stay plausible for the new sentence.
+      opening.durationMs = Math.max(7000, Math.round(opening.speak.text.length * 55));
+    }
+  }
 
   return script;
 }

@@ -322,3 +322,71 @@ describe("recall prompts", () => {
     assert.equal(hello, "hello; hi");
   });
 });
+
+describe("the opening promise", () => {
+  const unitWords = (unitId: string) => {
+    const unit = getUnit(unitId);
+    assert.ok(unit);
+    return unit.wordIds
+      .map((id) => getWord(id))
+      .filter((word): word is NonNullable<typeof word> => Boolean(word));
+  };
+
+  /** Words a lesson explicitly presents: a word display, or an answer it asks for. */
+  function presented(unitId: string): Set<string> {
+    const built = getLessonScript(unitId);
+    assert.ok(built, `${unitId} builds`);
+    const shown = new Set<string>();
+    for (const segment of built.script.segments) {
+      const display = segment.display;
+      if (display?.kind === "word" && "hanzi" in display && display.hanzi) {
+        shown.add(display.hanzi);
+      }
+      if (segment.expect?.answer) shown.add(segment.expect.answer);
+    }
+    return shown;
+  }
+
+  it("never claims more words than the lesson presents", () => {
+    const overclaims: string[] = [];
+    for (const unit of getUnits()) {
+      const built = getLessonScript(unit.id);
+      if (!built) continue;
+      const opening = built.script.segments.find(
+        (segment) =>
+          segment.kind === "narrate" && segment.speak?.text?.includes("you will recognise"),
+      );
+      if (!opening?.speak?.text) continue;
+      const claimed = Number(opening.speak.text.match(/recognise (\d+) new words/)?.[1]);
+      if (!Number.isFinite(claimed)) continue;
+      const shown = presented(unit.id);
+      const words = unitWords(unit.id);
+      const real = words.filter((word) => shown.has(word.hanzi)).length;
+      if (claimed > real) overclaims.push(`${unit.id}: claims ${claimed}, presents ${real}`);
+    }
+    assert.deepEqual(overclaims.slice(0, 8), []);
+  });
+
+  it("states both numbers when the unit lists more words than the lesson covers", () => {
+    // Band 7 lists 139 words and presents about 68, so the opening must say so
+    // rather than promising the list. The unit page carries the rest.
+    const built = getLessonScript("hsk7-u001");
+    assert.ok(built);
+    const opening = built.script.segments.find((segment) =>
+      segment.speak?.text?.includes("new words"),
+    );
+    assert.ok(opening?.speak?.text);
+    assert.match(opening.speak.text, /This unit has \d+ new words\./);
+    assert.match(opening.speak.text, /works through \d+ of them/);
+    assert.match(opening.speak.text, /unit page/);
+  });
+
+  it("keeps the original sentence when the lesson does cover every word", () => {
+    const built = getLessonScript("hsk1-u001");
+    assert.ok(built);
+    const opening = built.script.segments.find((segment) =>
+      segment.speak?.text?.includes("new words"),
+    );
+    assert.match(opening?.speak?.text ?? "", /By the end you will recognise/);
+  });
+});
