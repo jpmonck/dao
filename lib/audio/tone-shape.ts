@@ -26,10 +26,11 @@
  * the audio, not the learner.
  *
  * Lengthening the syllable with a particle (`马啊`) restores the dip in 4 of 6
- * voices against 1 of 6 for the plain list, which is why the generator now
- * renders candidates and keeps the best-measuring take rather than asserting
- * that one carrier is right. Across the re-rendered corpus the third tone went
- * from 11% dip to 40%, and the whole corpus from 57% matching its label to 68%.
+ * voices against 1 of 6 for the plain list, which is why the generator renders
+ * candidates and keeps the best-measuring take rather than asserting that one
+ * carrier is right. After carrier selection, register relabelling and the
+ * octave-tracker repair, the corpus reads 75% level, 87% rise, 77% usable third
+ * tone, 82% fall — 79.9% overall, against 57% as shipped.
  *
  * Both numbers are measured on the encoded bytes a learner hears, never on the
  * in-memory slice before MP3 encoding: frame padding around a 300 ms clip moves
@@ -48,11 +49,11 @@
  *
  * That is why `applyRegister` exists: given a take, it relabels a level that sits
  * at least 4 semitones below the take's highest clip as `low`, and `matchesTone`
- * accepts `low` for the third tone. Measured across 6,030 clips, 30% of third tones
- * are low levels; counting them takes third-tone usability from 62% to 80%.
+ * accepts `low` for the third tone. Measured across 6,048 clips, 30% of third
+ * tones are low levels; counting them takes third-tone usability from 62% to 77%.
  *
- * The pass is honest in both directions, which is why the first tone reads 71%
- * rather than 77%: a first tone that sits low in its own take is relabelled too,
+ * The pass is honest in both directions, which is why the first tone reads 75%
+ * rather than 82%: a first tone that sits low in its own take is relabelled too,
  * and a low first tone is the very thing that sounds like a third tone.
  */
 

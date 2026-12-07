@@ -211,6 +211,12 @@ interface Options {
   /** Trim padding from word clips already on disk; no synthesis, no network. */
   retrimWords: boolean;
   /**
+   * Re-measure clips already on disk and refresh the take log from them. No
+   * synthesis, no network — used when the measurement itself changed, so that a
+   * recorded verdict stops describing a tracker that no longer exists.
+   */
+  remeasure: boolean;
+  /**
    * Try carrier variants when a take's third tone does not dip, and keep the
    * best-measuring take. Off only for a deliberate byte-identical re-render.
    */
@@ -233,6 +239,8 @@ Options:
   --force            Re-synthesise files that already exist
   --skip-words       Leave the two-syllable word clips untouched
   --retrim-words     Trim padding from word clips on disk; no synthesis
+  --remeasure        Re-measure clips on disk and refresh the take log; no
+                     synthesis, no network
   --no-measure-carriers
                      Render the plain list only, without trying variants
   --only A,B         Only render these tone-stripped syllables (ma,ni,...)
@@ -260,6 +268,7 @@ function parseArgs(argv: string[]): Options {
     help: false,
     skipWords: false,
     retrimWords: false,
+    remeasure: false,
     measureCarriers: true,
     only: null,
   };
@@ -298,6 +307,9 @@ function parseArgs(argv: string[]): Options {
         break;
       case "--no-measure-carriers":
         options.measureCarriers = false;
+        break;
+      case "--remeasure":
+        options.remeasure = true;
         break;
       case "--only":
         options.only = new Set(
@@ -789,8 +801,19 @@ async function renderQuartet(
         },
       ];
 
-  /** Clip options for each tone, in the order candidates were rendered. */
-  const optionsForTone = new Map<number, Array<{ label: string; bytes: Uint8Array; reading: ShapeReading }>>();
+  /**
+   * Clip options for each tone, in the order candidates were rendered.
+   *
+   * `raw` is the reading before register relabelling. It is kept because which
+   * clip ends up in the final take is not known yet, and register only means
+   * something relative to the clips that end up together — a level that was `low`
+   * against its own candidate may be an ordinary first tone against the take that
+   * was chosen.
+   */
+  const optionsForTone = new Map<
+    number,
+    Array<{ label: string; bytes: Uint8Array; reading: ShapeReading; raw: ShapeReading }>
+  >();
   for (const clip of plan.clips) optionsForTone.set(clip.tone, []);
 
   for (const candidate of candidates) {
@@ -826,9 +849,8 @@ async function renderQuartet(
     // own. `applyRegister` compares each clip's median pitch with the highest in
     // the same take, which is what turns a half-third tone from a miscounted
     // `level` into a correct `low`.
-    const readings = applyRegister(
-      encoded.map((clip) => readToneShape(decodeMp3(clip), SAMPLE_RATE)),
-    );
+    const raw = encoded.map((clip) => readToneShape(decodeMp3(clip), SAMPLE_RATE));
+    const readings = applyRegister(raw);
 
     const take: Take = {
       label: candidate.label,
@@ -848,6 +870,7 @@ async function renderQuartet(
         label: candidate.label,
         bytes: encoded[slot.index],
         reading: readings[slot.index],
+        raw: raw[slot.index],
       });
     });
 
@@ -885,6 +908,7 @@ async function renderQuartet(
         label: takes[0].label,
         bytes: takes[0].clips[0],
         reading: takes[0].readings[0],
+        raw: takes[0].readings[0],
       }
     );
   });
@@ -895,13 +919,21 @@ async function renderQuartet(
     fs.writeFileSync(clip.absolute, choice.bytes);
   });
 
+  // Register is finally judged across the clips that now sit together, not across
+  // the candidate each one came from. A mixed take draws its tones from different
+  // utterances, so the reference that decided `low` for one of them was a
+  // different highest tone: recorded as-is, the manifest described a set that was
+  // never played, and a re-measure of the same files disagreed with it by 0.6
+  // points.
+  const finalReadings = applyRegister(chosen.map((choice) => choice.raw));
+
   const labels = [...new Set(chosen.map((choice) => choice.label))];
   return {
     fallback: [],
     failures,
     carrier: labels.length === 1 ? labels[0] : `mixed(${labels.join("+")})`,
-    matched: plan.clips.filter((clip, index) => matchesTone(clip.tone, chosen[index].reading)).length,
-    shapes: plan.clips.map((clip, index) => ({ tone: clip.tone, shape: chosen[index].reading.shape })),
+    matched: plan.clips.filter((clip, index) => matchesTone(clip.tone, finalReadings[index])).length,
+    shapes: plan.clips.map((clip, index) => ({ tone: clip.tone, shape: finalReadings[index].shape })),
   };
 }
 
@@ -1253,6 +1285,28 @@ function writeTrimmedWord(job: WordJob, audio: Uint8Array): void {
   const unmeasured: string[] = [];
   /** Takes where a lengthened syllable beat the plain list, for the summary. */
   const pickedVariants: string[] = [];
+
+  if (options.remeasure) {
+    // Refresh verdicts for takes that are already on disk. Needed when the
+    // measurement changes rather than the audio: a stored verdict that was
+    // computed by a tracker with a known flaw describes a file nobody has.
+    const neededSet = new Set(needed);
+    const stale = quartets.filter((quartet) => !neededSet.has(quartet));
+    for (const quartet of stale) {
+      const readings = applyRegister(
+        quartet.clips.map((clip) =>
+          readToneShape(decodeMp3(fs.readFileSync(clip.absolute)), SAMPLE_RATE),
+        ),
+      );
+      const key = `${quartet.plain}|${quartet.talker.id}`;
+      takes.set(key, {
+        carrier: takes.get(key)?.carrier ?? "unknown",
+        matched: quartet.clips.filter((clip, index) => matchesTone(clip.tone, readings[index])).length,
+        shapes: readings.map((reading) => reading.shape).join(","),
+      });
+    }
+    if (stale.length > 0) console.log(`  re-measured:     ${stale.length} takes from disk`);
+  }
 
   await runPool(needed, options.concurrency, async (quartet) => {
     const rendered = await renderQuartet(provider, quartet, {

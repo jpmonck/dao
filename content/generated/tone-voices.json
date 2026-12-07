@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T10:56:05.086Z",
+  "generatedAt": "2026-12-07T07:35:19.040Z",
   "provider": "azure",
   "seed": 20261128,
   "syllables": [
@@ -59,7 +59,7 @@
             },
             "xiaorui": {
               "file": "/audio/tone-voices/e6968725ee2a12e9b419ba2cded918625c2e269a.mp3",
-              "bytes": 2396
+              "bytes": 2540
             },
             "yunxi": {
               "file": "/audio/tone-voices/a8133b11e3202fb84ce94c40f962cbd51c732606.mp3",
@@ -139,8 +139,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 2,
-          "shapes": "fall,rise,dip,rise"
+          "matched": 3,
+          "shapes": "level,rise,dip,low"
         },
         "xiaoxiao": {
           "carrier": "mixed(t3+呢+t3+啊+t3+呀)",
@@ -153,9 +153,9 @@
           "shapes": "level,low,dip,fall"
         },
         "xiaorui": {
-          "carrier": "mixed(t3+呢+t3+呀+plain)",
-          "matched": 3,
-          "shapes": "level,rise,dip,rise"
+          "carrier": "mixed(t3+呢+plain+t3+呀)",
+          "matched": 2,
+          "shapes": "low,dip,dip,fall"
         },
         "yunxi": {
           "carrier": "mixed(plain+t3+呢)",
@@ -261,7 +261,7 @@
             },
             "yunxi": {
               "file": "/audio/tone-voices/862f80409f839541ef67991e9eaa4888b80dd943.mp3",
-              "bytes": 2540
+              "bytes": 2972
             },
             "yunhao": {
               "file": "/audio/tone-voices/a7223542cf8777b7e76a06c4acd60ff18c246ef6.mp3",
@@ -324,7 +324,7 @@
           "shapes": "unclear,unclear,dip,unclear"
         },
         "yunxi": {
-          "carrier": "mixed(t3+呢+t3+啊+plain)",
+          "carrier": "mixed(t3+呢+t3+呀+plain)",
           "matched": 3,
           "shapes": "level,rise,dip,unclear"
         },
@@ -367,7 +367,7 @@
             },
             "yunhao": {
               "file": "/audio/tone-voices/47b654116b49f88aac15385590eea8eea666e1fc.mp3",
-              "bytes": 2396
+              "bytes": 2252
             }
           }
         },
@@ -472,7 +472,7 @@
         "xiaoshuang": {
           "carrier": "mixed(t3+啊+plain+t3+呢)",
           "matched": 3,
-          "shapes": "level,rise,dip,rise"
+          "shapes": "level,rise,dip,level"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -486,8 +486,8 @@
         },
         "xiaorui": {
           "carrier": "mixed(plain+t3+啊)",
-          "matched": 2,
-          "shapes": "unclear,rise,low,unclear"
+          "matched": 1,
+          "shapes": "unclear,unclear,low,unclear"
         },
         "yunxi": {
           "carrier": "mixed(t3+呢+plain)",
@@ -495,9 +495,9 @@
           "shapes": "level,rise,unclear,unclear"
         },
         "yunhao": {
-          "carrier": "mixed(plain+t3+呢)",
-          "matched": 3,
-          "shapes": "unclear,rise,low,fall"
+          "carrier": "mixed(t3+啊+t3+呢+plain)",
+          "matched": 4,
+          "shapes": "level,rise,low,fall"
         }
       }
     },
@@ -636,9 +636,9 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "mixed(plain+t3+呢)",
-          "matched": 2,
-          "shapes": "fall,rise,low,rise"
+          "carrier": "mixed(plain+t3+呢+t3+啊)",
+          "matched": 4,
+          "shapes": "level,rise,low,fall"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3+呢)",
@@ -658,7 +658,7 @@
         "yunxi": {
           "carrier": "mixed(plain+t3+啊)",
           "matched": 2,
-          "shapes": "rise,rise,low,unclear"
+          "shapes": "rise,rise,low,level"
         },
         "yunhao": {
           "carrier": "plain",
@@ -755,7 +755,7 @@
             },
             "xiaorui": {
               "file": "/audio/tone-voices/3525cada7f25c5c0108035494c44a52f109634ec.mp3",
-              "bytes": 3116
+              "bytes": 3548
             },
             "yunxi": {
               "file": "/audio/tone-voices/c13c837d55c4460871f24c8199c68d8ff0857041.mp3",
@@ -803,8 +803,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+啊)",
-          "matched": 3,
-          "shapes": "level,rise,dip,level"
+          "matched": 4,
+          "shapes": "level,rise,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -817,9 +817,9 @@
           "shapes": "level,level,dip,fall"
         },
         "xiaorui": {
-          "carrier": "mixed(plain+t3+啊)",
+          "carrier": "mixed(plain+t3+呀)",
           "matched": 3,
-          "shapes": "unclear,rise,dip,fall"
+          "shapes": "fall,rise,dip,fall"
         },
         "yunxi": {
           "carrier": "plain",
@@ -913,7 +913,7 @@
             },
             "xiaoxiao": {
               "file": "/audio/tone-voices/c165f8982037c4dd1577665ca383409b50de1afc.mp3",
-              "bytes": 3116
+              "bytes": 2396
             },
             "xiaozhen": {
               "file": "/audio/tone-voices/16417ebc726320826c31b0d3462c601162ce849d.mp3",
@@ -921,7 +921,7 @@
             },
             "xiaorui": {
               "file": "/audio/tone-voices/e22a758d069ed259c1fb4961c1a81c8f8fdf3cf7.mp3",
-              "bytes": 2972
+              "bytes": 3692
             },
             "yunxi": {
               "file": "/audio/tone-voices/6e7284a51571734d1aa77e8d7126979b01587424.mp3",
@@ -941,7 +941,7 @@
           "audio": {
             "xiaoshuang": {
               "file": "/audio/tone-voices/b91188056adfc07ff2a023ae63a39e85f223db2c.mp3",
-              "bytes": 2540
+              "bytes": 2252
             },
             "xiaoxiao": {
               "file": "/audio/tone-voices/0ef458f6ce5d85dbad400097225245b6f8855985.mp3",
@@ -968,14 +968,14 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "mixed(plain+t3+啊)",
-          "matched": 3,
-          "shapes": "level,rise,dip,rise"
-        },
-        "xiaoxiao": {
-          "carrier": "mixed(plain+t3+啊)",
+          "carrier": "mixed(plain+t3+啊+t3+呢)",
           "matched": 4,
           "shapes": "level,rise,dip,fall"
+        },
+        "xiaoxiao": {
+          "carrier": "plain",
+          "matched": 3,
+          "shapes": "level,rise,fall,fall"
         },
         "xiaozhen": {
           "carrier": "plain",
@@ -983,14 +983,14 @@
           "shapes": "level,low,low,level"
         },
         "xiaorui": {
-          "carrier": "plain",
+          "carrier": "mixed(plain+t3+啊)",
           "matched": 1,
-          "shapes": "low,rise,rise,unclear"
+          "shapes": "low,rise,level,unclear"
         },
         "yunxi": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 3,
-          "shapes": "level,rise,low,unclear"
+          "matched": 2,
+          "shapes": "level,rise,fall,unclear"
         },
         "yunhao": {
           "carrier": "mixed(plain+t3+呢)",
@@ -1134,7 +1134,7 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "mixed(t3+呢+plain)",
+          "carrier": "mixed(t3+呢+plain+t3+呀)",
           "matched": 3,
           "shapes": "level,rise,fall,fall"
         },
@@ -1300,9 +1300,9 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "mixed(plain+t3+呢)",
-          "matched": 2,
-          "shapes": "fall,rise,low,rise"
+          "carrier": "mixed(t3+呢+plain+t3+啊)",
+          "matched": 4,
+          "shapes": "level,rise,low,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -1423,7 +1423,7 @@
             },
             "yunxi": {
               "file": "/audio/tone-voices/c5a16d4b791831acd8006ce2ab3c1cda02d9728f.mp3",
-              "bytes": 2540
+              "bytes": 2828
             },
             "yunhao": {
               "file": "/audio/tone-voices/c96b0503cbcbcf3bfef308e79ecb72d65d1c36a2.mp3",
@@ -1467,8 +1467,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 2,
-          "shapes": "level,rise,fall,rise"
+          "matched": 3,
+          "shapes": "level,rise,fall,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -1486,9 +1486,9 @@
           "shapes": "low,rise,dip,fall"
         },
         "yunxi": {
-          "carrier": "mixed(plain+t3+啊)",
-          "matched": 3,
-          "shapes": "level,rise,low,rise"
+          "carrier": "mixed(plain+t3-final)",
+          "matched": 4,
+          "shapes": "level,rise,dip,fall"
         },
         "yunhao": {
           "carrier": "plain",
@@ -1633,8 +1633,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 2,
-          "shapes": "fall,rise,dip,level"
+          "matched": 3,
+          "shapes": "rise,rise,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -1771,7 +1771,7 @@
           "audio": {
             "xiaoshuang": {
               "file": "/audio/tone-voices/a0497b7136aab13a3f491d291dd8616bc5ece12c.mp3",
-              "bytes": 2540
+              "bytes": 2396
             },
             "xiaoxiao": {
               "file": "/audio/tone-voices/00e2be63c47c4f441f51558bc479b621cc73054c.mp3",
@@ -1798,9 +1798,9 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "plain",
-          "matched": 2,
-          "shapes": "fall,rise,fall,fall"
+          "carrier": "mixed(plain+t3+呢)",
+          "matched": 3,
+          "shapes": "level,rise,fall,fall"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3+呢)",
@@ -1917,7 +1917,7 @@
             },
             "xiaorui": {
               "file": "/audio/tone-voices/e5933da6191cfc07a29e3f2a7325309bb90c5e39.mp3",
-              "bytes": 2396
+              "bytes": 3260
             },
             "yunxi": {
               "file": "/audio/tone-voices/e75a7f9fc90c01069e7f114bf5855d8af49658e2.mp3",
@@ -1965,8 +1965,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 2,
-          "shapes": "fall,rise,dip,rise"
+          "matched": 3,
+          "shapes": "rise,rise,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -1981,7 +1981,7 @@
         "xiaorui": {
           "carrier": "mixed(plain+t3+啊)",
           "matched": 1,
-          "shapes": "unclear,rise,unclear,unclear"
+          "shapes": "unclear,fall,dip,unclear"
         },
         "yunxi": {
           "carrier": "plain",
@@ -2281,7 +2281,7 @@
             },
             "xiaorui": {
               "file": "/audio/tone-voices/adb315f97d6e77477e295b11b40c484c4452a7f8.mp3",
-              "bytes": 1676
+              "bytes": 2684
             },
             "yunxi": {
               "file": "/audio/tone-voices/0d2546c0f2f5f8d5675e5b073256dda90bb2234a.mp3",
@@ -2311,17 +2311,17 @@
           "shapes": "level,level,dip,fall"
         },
         "xiaorui": {
-          "carrier": "mixed(plain+t3+呢)",
+          "carrier": "plain",
           "matched": 4,
           "shapes": "level,rise,dip,fall"
         },
         "yunxi": {
-          "carrier": "mixed(plain+t3+啊)",
+          "carrier": "mixed(plain+t3+呢)",
           "matched": 4,
           "shapes": "level,rise,low,fall"
         },
         "yunhao": {
-          "carrier": "mixed(plain+t3+呀+t3+呢)",
+          "carrier": "mixed(plain+t3+呀)",
           "matched": 3,
           "shapes": "rise,rise,dip,fall"
         }
@@ -2415,7 +2415,7 @@
             },
             "xiaorui": {
               "file": "/audio/tone-voices/6f2cf95b38b79ce8d93c524cb14023d9d6d6438e.mp3",
-              "bytes": 2396
+              "bytes": 3404
             },
             "yunxi": {
               "file": "/audio/tone-voices/8ede7c993a79107046724b7fbaacc7fa100c949a.mp3",
@@ -2464,7 +2464,7 @@
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
           "matched": 3,
-          "shapes": "fall,rise,dip,fall"
+          "shapes": "rise,rise,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3+呢)",
@@ -2477,7 +2477,7 @@
           "shapes": "level,rise,dip,fall"
         },
         "xiaorui": {
-          "carrier": "plain",
+          "carrier": "mixed(plain+t3+呢)",
           "matched": 3,
           "shapes": "low,rise,dip,fall"
         },
@@ -2581,7 +2581,7 @@
             },
             "xiaorui": {
               "file": "/audio/tone-voices/e6e2fb77f4ac95c6611cffbc3677c03702ab66c6.mp3",
-              "bytes": 2540
+              "bytes": 3548
             },
             "yunxi": {
               "file": "/audio/tone-voices/f1fcc5e5b8e903e1b940df677eae3bd573411571.mp3",
@@ -2629,8 +2629,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 2,
-          "shapes": "fall,rise,dip,rise"
+          "matched": 4,
+          "shapes": "level,rise,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3+呀)",
@@ -2643,7 +2643,7 @@
           "shapes": "level,rise,low,fall"
         },
         "xiaorui": {
-          "carrier": "plain",
+          "carrier": "mixed(plain+t3+呀)",
           "matched": 3,
           "shapes": "low,rise,dip,fall"
         },
@@ -2794,9 +2794,9 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "mixed(plain+t3+呢)",
-          "matched": 2,
-          "shapes": "fall,rise,dip,rise"
+          "carrier": "mixed(t3+呢+plain)",
+          "matched": 4,
+          "shapes": "level,rise,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -2849,7 +2849,7 @@
             },
             "xiaorui": {
               "file": "/audio/tone-voices/f48d8d0a607bd984e13295b83bb1a9bc0493d528.mp3",
-              "bytes": 2252
+              "bytes": 2108
             },
             "yunxi": {
               "file": "/audio/tone-voices/114f3263a98c58cd002b1d76f3f5a95f43d58235.mp3",
@@ -2961,8 +2961,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+啊)",
-          "matched": 2,
-          "shapes": "fall,rise,dip,rise"
+          "matched": 3,
+          "shapes": "unclear,rise,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -2975,9 +2975,9 @@
           "shapes": "level,rise,low,fall"
         },
         "xiaorui": {
-          "carrier": "plain",
-          "matched": 4,
-          "shapes": "level,rise,dip,fall"
+          "carrier": "mixed(t3+呢+plain)",
+          "matched": 3,
+          "shapes": "low,rise,dip,fall"
         },
         "yunxi": {
           "carrier": "mixed(plain+t3+啊)",
@@ -3127,8 +3127,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 2,
-          "shapes": "dip,rise,dip,rise"
+          "matched": 4,
+          "shapes": "level,rise,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -3249,7 +3249,7 @@
             },
             "yunxi": {
               "file": "/audio/tone-voices/ba7b71922fdf954c42ed7465331b04bbf4219434.mp3",
-              "bytes": 2252
+              "bytes": 2540
             },
             "yunhao": {
               "file": "/audio/tone-voices/030e36e31d91e0a8a2f66bfa3d6f35e76b6e5caa.mp3",
@@ -3293,8 +3293,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 2,
-          "shapes": "level,rise,fall,rise"
+          "matched": 3,
+          "shapes": "level,rise,fall,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -3312,9 +3312,9 @@
           "shapes": "level,rise,dip,fall"
         },
         "yunxi": {
-          "carrier": "plain",
-          "matched": 3,
-          "shapes": "level,rise,fall,fall"
+          "carrier": "mixed(plain+t3+啊)",
+          "matched": 4,
+          "shapes": "level,rise,low,fall"
         },
         "yunhao": {
           "carrier": "plain",
@@ -3474,8 +3474,8 @@
         },
         "xiaorui": {
           "carrier": "mixed(t3+呢+plain)",
-          "matched": 4,
-          "shapes": "level,rise,dip,fall"
+          "matched": 3,
+          "shapes": "low,rise,dip,fall"
         },
         "yunxi": {
           "carrier": "mixed(t3+呀+plain)",
@@ -3625,8 +3625,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 1,
-          "shapes": "rise,rise,fall,rise"
+          "matched": 2,
+          "shapes": "rise,rise,fall,fall"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3+啊)",
@@ -3763,7 +3763,7 @@
           "audio": {
             "xiaoshuang": {
               "file": "/audio/tone-voices/33f5253548215ac52e6803382a778ff09caf6561.mp3",
-              "bytes": 1964
+              "bytes": 1820
             },
             "xiaoxiao": {
               "file": "/audio/tone-voices/94fcae85138ffb696b19d34a01cc206e2cce00e5.mp3",
@@ -3792,7 +3792,7 @@
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+啊)",
           "matched": 3,
-          "shapes": "level,rise,dip,rise"
+          "shapes": "low,rise,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -3812,7 +3812,7 @@
         "yunxi": {
           "carrier": "mixed(plain+t3+呢)",
           "matched": 3,
-          "shapes": "level,rise,fall,fall"
+          "shapes": "level,rise,rise,fall"
         },
         "yunhao": {
           "carrier": "plain",
@@ -3909,7 +3909,7 @@
             },
             "xiaorui": {
               "file": "/audio/tone-voices/f73321ca8032e3ca3a9dbeabd0b7e59b7dc05a93.mp3",
-              "bytes": 2540
+              "bytes": 3260
             },
             "yunxi": {
               "file": "/audio/tone-voices/01f14e3c2221676e5c7173e4554360b2786b65f1.mp3",
@@ -3929,7 +3929,7 @@
           "audio": {
             "xiaoshuang": {
               "file": "/audio/tone-voices/ca6d54e86850a41349d6c90565ba5204cd916d25.mp3",
-              "bytes": 1964
+              "bytes": 1820
             },
             "xiaoxiao": {
               "file": "/audio/tone-voices/7ae0ab82778b8dd5d43f0f7856322e07434ed353.mp3",
@@ -3956,9 +3956,9 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "mixed(plain+t3+啊)",
-          "matched": 3,
-          "shapes": "level,rise,dip,rise"
+          "carrier": "mixed(plain+t3+啊+t3+呢)",
+          "matched": 4,
+          "shapes": "level,rise,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -3971,7 +3971,7 @@
           "shapes": "level,rise,dip,fall"
         },
         "xiaorui": {
-          "carrier": "plain",
+          "carrier": "mixed(plain+t3+呢)",
           "matched": 3,
           "shapes": "low,rise,dip,fall"
         },
@@ -4123,8 +4123,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 3,
-          "shapes": "level,rise,dip,rise"
+          "matched": 4,
+          "shapes": "level,rise,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3+呢)",
@@ -4137,12 +4137,12 @@
           "shapes": "level,low,dip,fall"
         },
         "xiaorui": {
-          "carrier": "mixed(t3+呀+plain)",
+          "carrier": "plain",
           "matched": 4,
           "shapes": "level,rise,dip,fall"
         },
         "yunxi": {
-          "carrier": "plain",
+          "carrier": "mixed(plain+t3+呀)",
           "matched": 4,
           "shapes": "level,rise,low,fall"
         },
@@ -4241,7 +4241,7 @@
             },
             "xiaorui": {
               "file": "/audio/tone-voices/11e975191b3883fbaa1c33ee0129a9457d7c26be.mp3",
-              "bytes": 3116
+              "bytes": 2396
             },
             "yunxi": {
               "file": "/audio/tone-voices/e887cb4ff36bc7a69bfe34d28f802c9f025d188e.mp3",
@@ -4261,7 +4261,7 @@
           "audio": {
             "xiaoshuang": {
               "file": "/audio/tone-voices/c1dd24cec5bba91dacf22588cef7294438d7baad.mp3",
-              "bytes": 1964
+              "bytes": 1820
             },
             "xiaoxiao": {
               "file": "/audio/tone-voices/13b9f399a24322c8dc17d37fcd0408404c73077f.mp3",
@@ -4288,9 +4288,9 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "mixed(t3+呢+plain)",
-          "matched": 3,
-          "shapes": "level,rise,low,rise"
+          "carrier": "mixed(plain+t3+呢)",
+          "matched": 4,
+          "shapes": "level,rise,low,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -4303,7 +4303,7 @@
           "shapes": "fall,rise,dip,fall"
         },
         "xiaorui": {
-          "carrier": "mixed(plain+t3+呢)",
+          "carrier": "plain",
           "matched": 4,
           "shapes": "level,rise,dip,fall"
         },
@@ -4454,7 +4454,7 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "mixed(t3+呢+plain)",
+          "carrier": "plain",
           "matched": 3,
           "shapes": "level,rise,fall,fall"
         },
@@ -4479,7 +4479,7 @@
           "shapes": "level,rise,low,fall"
         },
         "yunhao": {
-          "carrier": "mixed(t3+啊+plain+t3+呢)",
+          "carrier": "mixed(t3+啊+t3+呢+plain)",
           "matched": 4,
           "shapes": "level,rise,low,fall"
         }
@@ -4621,8 +4621,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+啊)",
-          "matched": 2,
-          "shapes": "fall,rise,dip,rise"
+          "matched": 4,
+          "shapes": "level,rise,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3+啊)",
@@ -4637,7 +4637,7 @@
         "xiaorui": {
           "carrier": "mixed(plain+t3+呢)",
           "matched": 1,
-          "shapes": "rise,unclear,dip,level"
+          "shapes": "fall,unclear,dip,level"
         },
         "yunxi": {
           "carrier": "plain",
@@ -4739,7 +4739,7 @@
             },
             "xiaorui": {
               "file": "/audio/tone-voices/8160d335d80f4a90e8a8b490c3dcfab658b4a1b9.mp3",
-              "bytes": 3692
+              "bytes": 3836
             },
             "yunxi": {
               "file": "/audio/tone-voices/ef212577c908680b6d7c2b55aab8a2ddb7fbd9ce.mp3",
@@ -4787,8 +4787,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+啊)",
-          "matched": 2,
-          "shapes": "fall,rise,dip,rise"
+          "matched": 4,
+          "shapes": "level,rise,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -4801,7 +4801,7 @@
           "shapes": "level,rise,low,fall"
         },
         "xiaorui": {
-          "carrier": "mixed(plain+t3+呢)",
+          "carrier": "mixed(plain+t3-final+t3+呢)",
           "matched": 3,
           "shapes": "low,rise,dip,fall"
         },
@@ -4869,7 +4869,7 @@
             },
             "xiaozhen": {
               "file": "/audio/tone-voices/b1314c9705a12fd742687382b9002e227953b4da.mp3",
-              "bytes": 1964
+              "bytes": 2108
             },
             "xiaorui": {
               "file": "/audio/tone-voices/aa045afa37dc82fc6bd7de84347d1622ed3ddf53.mp3",
@@ -4905,7 +4905,7 @@
             },
             "xiaorui": {
               "file": "/audio/tone-voices/2c25caf06ff092aeb652422a6d7daed57f07e02e.mp3",
-              "bytes": 3404
+              "bytes": 3692
             },
             "yunxi": {
               "file": "/audio/tone-voices/b0d0109bf950ba1a6b6fa42d6f7aba1b821654f9.mp3",
@@ -4925,7 +4925,7 @@
           "audio": {
             "xiaoshuang": {
               "file": "/audio/tone-voices/b799a6a1969c0106f883ca72c9310cd46381c13c.mp3",
-              "bytes": 2252
+              "bytes": 2108
             },
             "xiaoxiao": {
               "file": "/audio/tone-voices/f5e6c12fff8eb6063f4fbf730ee42b63a4c28cf8.mp3",
@@ -4952,9 +4952,9 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "mixed(plain+t3+啊)",
-          "matched": 2,
-          "shapes": "fall,rise,dip,rise"
+          "carrier": "mixed(plain+t3+啊+t3+呀)",
+          "matched": 3,
+          "shapes": "rise,rise,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -4962,12 +4962,12 @@
           "shapes": "level,rise,fall,fall"
         },
         "xiaozhen": {
-          "carrier": "mixed(plain+t3+呢)",
+          "carrier": "t3+呢",
           "matched": 3,
-          "shapes": "level,unclear,dip,fall"
+          "shapes": "level,low,dip,fall"
         },
         "xiaorui": {
-          "carrier": "mixed(plain+t3+呢)",
+          "carrier": "mixed(plain+t3-final)",
           "matched": 4,
           "shapes": "level,rise,dip,fall"
         },
@@ -5039,7 +5039,7 @@
             },
             "xiaorui": {
               "file": "/audio/tone-voices/189118f62da3d2c1d3f1b1603e2f3d7b11e18d69.mp3",
-              "bytes": 2252
+              "bytes": 2540
             },
             "yunxi": {
               "file": "/audio/tone-voices/50d32150fb69fd11203f3c5e96256e883fd3dbc6.mp3",
@@ -5118,9 +5118,9 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "plain",
-          "matched": 1,
-          "shapes": "fall,rise,fall,rise"
+          "carrier": "mixed(t3+呢+plain+t3+啊)",
+          "matched": 3,
+          "shapes": "level,rise,fall,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -5133,14 +5133,14 @@
           "shapes": "level,rise,low,fall"
         },
         "xiaorui": {
-          "carrier": "mixed(plain+t3+呢)",
+          "carrier": "plain",
           "matched": 4,
           "shapes": "level,rise,dip,fall"
         },
         "yunxi": {
           "carrier": "plain",
-          "matched": 4,
-          "shapes": "level,rise,dip,fall"
+          "matched": 3,
+          "shapes": "level,rise,dip,level"
         },
         "yunhao": {
           "carrier": "plain",
@@ -5225,7 +5225,7 @@
           "audio": {
             "xiaoshuang": {
               "file": "/audio/tone-voices/2be478d110e98b645f79c8973c40a6752c1b3ec0.mp3",
-              "bytes": 3548
+              "bytes": 2396
             },
             "xiaoxiao": {
               "file": "/audio/tone-voices/12833985c1a19cc9f2b3b65066b7b44f0684dd1d.mp3",
@@ -5284,9 +5284,9 @@
       ],
       "takes": {
         "xiaoshuang": {
-          "carrier": "mixed(plain+t3+呢)",
-          "matched": 3,
-          "shapes": "fall,rise,dip,fall"
+          "carrier": "plain",
+          "matched": 1,
+          "shapes": "rise,rise,fall,dip"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3+呢)",
@@ -5305,8 +5305,8 @@
         },
         "yunxi": {
           "carrier": "mixed(plain+t3-final)",
-          "matched": 2,
-          "shapes": "rise,rise,dip,level"
+          "matched": 3,
+          "shapes": "rise,rise,dip,fall"
         },
         "yunhao": {
           "carrier": "mixed(t3+呢+plain)",
@@ -5451,8 +5451,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 2,
-          "shapes": "fall,rise,dip,unclear"
+          "matched": 3,
+          "shapes": "level,rise,dip,level"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3+呢)",
@@ -5783,8 +5783,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(t3+呀+plain)",
-          "matched": 2,
-          "shapes": "level,rise,fall,rise"
+          "matched": 3,
+          "shapes": "level,rise,fall,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -5798,8 +5798,8 @@
         },
         "xiaorui": {
           "carrier": "plain",
-          "matched": 4,
-          "shapes": "level,rise,dip,fall"
+          "matched": 3,
+          "shapes": "level,rise,rise,fall"
         },
         "yunxi": {
           "carrier": "t3+啊",
@@ -5808,8 +5808,8 @@
         },
         "yunhao": {
           "carrier": "mixed(t3+呢+plain)",
-          "matched": 3,
-          "shapes": "level,rise,low,unclear"
+          "matched": 2,
+          "shapes": "level,unclear,low,unclear"
         }
       }
     },
@@ -5949,8 +5949,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 1,
-          "shapes": "fall,rise,fall,rise"
+          "matched": 2,
+          "shapes": "unclear,rise,fall,fall"
         },
         "xiaoxiao": {
           "carrier": "mixed(t3+呀+plain)",
@@ -6115,8 +6115,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 3,
-          "shapes": "level,rise,dip,rise"
+          "matched": 4,
+          "shapes": "level,rise,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -6281,8 +6281,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(t3+啊+plain)",
-          "matched": 2,
-          "shapes": "level,rise,fall,rise"
+          "matched": 3,
+          "shapes": "level,rise,fall,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -6448,7 +6448,7 @@
         "xiaoshuang": {
           "carrier": "plain",
           "matched": 2,
-          "shapes": "fall,rise,fall,fall"
+          "shapes": "unclear,rise,fall,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -6462,8 +6462,8 @@
         },
         "xiaorui": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 4,
-          "shapes": "level,rise,dip,fall"
+          "matched": 3,
+          "shapes": "level,rise,rise,fall"
         },
         "yunxi": {
           "carrier": "mixed(plain+t3-final)",
@@ -6613,8 +6613,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 2,
-          "shapes": "fall,rise,dip,rise"
+          "matched": 4,
+          "shapes": "level,rise,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -6628,8 +6628,8 @@
         },
         "xiaorui": {
           "carrier": "mixed(plain+t3+呢+t3+呀)",
-          "matched": 2,
-          "shapes": "low,rise,dip,unclear"
+          "matched": 0,
+          "shapes": "low,fall,fall,unclear"
         },
         "yunxi": {
           "carrier": "mixed(plain+t3+呢+t3+啊)",
@@ -6779,8 +6779,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 2,
-          "shapes": "fall,rise,dip,rise"
+          "matched": 3,
+          "shapes": "rise,rise,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -6945,8 +6945,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 2,
-          "shapes": "level,rise,fall,rise"
+          "matched": 3,
+          "shapes": "level,rise,fall,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -7111,8 +7111,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 2,
-          "shapes": "dip,rise,low,rise"
+          "matched": 4,
+          "shapes": "level,rise,low,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -7278,7 +7278,7 @@
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+啊)",
           "matched": 3,
-          "shapes": "level,rise,dip,rise"
+          "shapes": "level,rise,fall,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -7292,8 +7292,8 @@
         },
         "xiaorui": {
           "carrier": "plain",
-          "matched": 4,
-          "shapes": "level,rise,dip,fall"
+          "matched": 3,
+          "shapes": "level,fall,dip,fall"
         },
         "yunxi": {
           "carrier": "plain",
@@ -7302,8 +7302,8 @@
         },
         "yunhao": {
           "carrier": "mixed(t3+啊+plain)",
-          "matched": 4,
-          "shapes": "level,rise,low,fall"
+          "matched": 3,
+          "shapes": "level,fall,low,fall"
         }
       }
     },
@@ -7443,8 +7443,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 1,
-          "shapes": "fall,rise,fall,rise"
+          "matched": 2,
+          "shapes": "unclear,rise,fall,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -7458,8 +7458,8 @@
         },
         "xiaorui": {
           "carrier": "mixed(t3+呀+plain)",
-          "matched": 4,
-          "shapes": "level,rise,dip,fall"
+          "matched": 3,
+          "shapes": "fall,rise,dip,fall"
         },
         "yunxi": {
           "carrier": "mixed(plain+t3+呢)",
@@ -7609,8 +7609,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 1,
-          "shapes": "fall,rise,fall,rise"
+          "matched": 2,
+          "shapes": "unclear,rise,fall,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -7775,8 +7775,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 1,
-          "shapes": "fall,rise,fall,rise"
+          "matched": 2,
+          "shapes": "rise,rise,fall,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -7790,8 +7790,8 @@
         },
         "xiaorui": {
           "carrier": "mixed(t3+啊+plain)",
-          "matched": 4,
-          "shapes": "level,rise,dip,fall"
+          "matched": 3,
+          "shapes": "low,rise,dip,fall"
         },
         "yunxi": {
           "carrier": "plain",
@@ -7941,8 +7941,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 2,
-          "shapes": "fall,rise,dip,unclear"
+          "matched": 3,
+          "shapes": "level,rise,dip,level"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -8107,8 +8107,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 2,
-          "shapes": "fall,rise,dip,rise"
+          "matched": 3,
+          "shapes": "rise,rise,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3+呢)",
@@ -8273,8 +8273,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢+t3+啊)",
-          "matched": 3,
-          "shapes": "fall,rise,dip,fall"
+          "matched": 2,
+          "shapes": "rise,rise,dip,level"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3+呢)",
@@ -8464,8 +8464,8 @@
         },
         "yunhao": {
           "carrier": "plain",
-          "matched": 3,
-          "shapes": "rise,rise,low,fall"
+          "matched": 2,
+          "shapes": "rise,fall,low,fall"
         }
       }
     },
@@ -8605,8 +8605,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 1,
-          "shapes": "fall,rise,fall,rise"
+          "matched": 2,
+          "shapes": "unclear,rise,fall,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -8771,8 +8771,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 3,
-          "shapes": "level,rise,dip,rise"
+          "matched": 4,
+          "shapes": "level,rise,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -8786,8 +8786,8 @@
         },
         "xiaorui": {
           "carrier": "mixed(t3+呢+plain)",
-          "matched": 4,
-          "shapes": "level,rise,dip,fall"
+          "matched": 3,
+          "shapes": "fall,rise,dip,fall"
         },
         "yunxi": {
           "carrier": "mixed(plain+t3+啊)",
@@ -8937,8 +8937,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 3,
-          "shapes": "level,rise,dip,rise"
+          "matched": 4,
+          "shapes": "level,rise,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -9104,7 +9104,7 @@
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+啊)",
           "matched": 3,
-          "shapes": "level,rise,dip,rise"
+          "shapes": "low,rise,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -9118,8 +9118,8 @@
         },
         "xiaorui": {
           "carrier": "mixed(plain+t3+啊)",
-          "matched": 2,
-          "shapes": "fall,rise,low,unclear"
+          "matched": 1,
+          "shapes": "fall,rise,fall,unclear"
         },
         "yunxi": {
           "carrier": "mixed(plain+t3+啊)",
@@ -9269,8 +9269,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+啊)",
-          "matched": 2,
-          "shapes": "fall,rise,dip,level"
+          "matched": 3,
+          "shapes": "level,rise,dip,unclear"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -9284,8 +9284,8 @@
         },
         "xiaorui": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 3,
-          "shapes": "fall,rise,dip,fall"
+          "matched": 2,
+          "shapes": "fall,rise,fall,fall"
         },
         "yunxi": {
           "carrier": "plain",
@@ -9294,8 +9294,8 @@
         },
         "yunhao": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 4,
-          "shapes": "level,rise,low,fall"
+          "matched": 3,
+          "shapes": "level,fall,low,fall"
         }
       }
     },
@@ -9435,8 +9435,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(t3+呀+plain+t3+啊)",
-          "matched": 4,
-          "shapes": "level,rise,dip,fall"
+          "matched": 3,
+          "shapes": "level,rise,dip,rise"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -9601,8 +9601,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+啊+t3+呢)",
-          "matched": 3,
-          "shapes": "fall,rise,dip,fall"
+          "matched": 2,
+          "shapes": "low,rise,fall,fall"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3+呀)",
@@ -9616,8 +9616,8 @@
         },
         "xiaorui": {
           "carrier": "mixed(t3+啊+plain)",
-          "matched": 4,
-          "shapes": "level,rise,dip,fall"
+          "matched": 3,
+          "shapes": "dip,rise,dip,fall"
         },
         "yunxi": {
           "carrier": "mixed(plain+t3+啊)",
@@ -9768,7 +9768,7 @@
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
           "matched": 2,
-          "shapes": "fall,rise,dip,level"
+          "shapes": "rise,rise,dip,level"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3+呢)",
@@ -9933,8 +9933,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 2,
-          "shapes": "fall,rise,dip,low"
+          "matched": 3,
+          "shapes": "level,rise,dip,low"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3+呢)",
@@ -10100,7 +10100,7 @@
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
           "matched": 2,
-          "shapes": "fall,rise,dip,rise"
+          "shapes": "rise,rise,dip,level"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -10266,7 +10266,7 @@
         "xiaoshuang": {
           "carrier": "plain",
           "matched": 1,
-          "shapes": "fall,rise,fall,level"
+          "shapes": "rise,rise,fall,level"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -10275,8 +10275,8 @@
         },
         "xiaozhen": {
           "carrier": "mixed(t3+啊+plain+t3+呢)",
-          "matched": 4,
-          "shapes": "level,rise,dip,fall"
+          "matched": 3,
+          "shapes": "level,rise,fall,fall"
         },
         "xiaorui": {
           "carrier": "mixed(plain+t3+呢)",
@@ -10431,8 +10431,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 3,
-          "shapes": "fall,rise,dip,fall"
+          "matched": 2,
+          "shapes": "rise,rise,dip,dip"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -10597,8 +10597,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+啊)",
-          "matched": 3,
-          "shapes": "level,rise,dip,rise"
+          "matched": 4,
+          "shapes": "level,rise,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -10612,8 +10612,8 @@
         },
         "xiaorui": {
           "carrier": "mixed(t3+呀+plain)",
-          "matched": 4,
-          "shapes": "level,rise,low,fall"
+          "matched": 3,
+          "shapes": "level,rise,unclear,fall"
         },
         "yunxi": {
           "carrier": "mixed(plain+t3+呢)",
@@ -10930,7 +10930,7 @@
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呀+t3+呢)",
           "matched": 3,
-          "shapes": "fall,rise,dip,fall"
+          "shapes": "level,rise,dip,level"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3+呢)",
@@ -11095,8 +11095,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 2,
-          "shapes": "fall,rise,dip,rise"
+          "matched": 4,
+          "shapes": "level,rise,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -11111,7 +11111,7 @@
         "xiaorui": {
           "carrier": "mixed(plain+t3+呢)",
           "matched": 2,
-          "shapes": "fall,rise,fall,fall"
+          "shapes": "low,rise,rise,fall"
         },
         "yunxi": {
           "carrier": "plain",
@@ -11261,8 +11261,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 2,
-          "shapes": "fall,rise,dip,rise"
+          "matched": 4,
+          "shapes": "level,rise,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -11276,8 +11276,8 @@
         },
         "xiaorui": {
           "carrier": "plain",
-          "matched": 3,
-          "shapes": "low,rise,dip,fall"
+          "matched": 2,
+          "shapes": "low,fall,dip,fall"
         },
         "yunxi": {
           "carrier": "mixed(t3+呢+plain+t3-final)",
@@ -11427,8 +11427,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 2,
-          "shapes": "level,rise,fall,rise"
+          "matched": 3,
+          "shapes": "level,rise,fall,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -11608,8 +11608,8 @@
         },
         "xiaorui": {
           "carrier": "mixed(t3+啊+plain)",
-          "matched": 4,
-          "shapes": "level,rise,dip,fall"
+          "matched": 3,
+          "shapes": "low,rise,dip,fall"
         },
         "yunxi": {
           "carrier": "plain",
@@ -11759,8 +11759,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 2,
-          "shapes": "rise,rise,fall,fall"
+          "matched": 3,
+          "shapes": "level,rise,fall,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -11926,7 +11926,7 @@
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
           "matched": 2,
-          "shapes": "rise,rise,dip,rise"
+          "shapes": "unclear,rise,dip,unclear"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3-final)",
@@ -11940,8 +11940,8 @@
         },
         "xiaorui": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 3,
-          "shapes": "fall,rise,dip,fall"
+          "matched": 2,
+          "shapes": "fall,rise,fall,fall"
         },
         "yunxi": {
           "carrier": "mixed(t3+呢+plain)",
@@ -12091,8 +12091,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+啊)",
-          "matched": 3,
-          "shapes": "level,rise,dip,rise"
+          "matched": 4,
+          "shapes": "level,rise,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3+呢)",
@@ -12106,8 +12106,8 @@
         },
         "xiaorui": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 4,
-          "shapes": "level,rise,dip,fall"
+          "matched": 3,
+          "shapes": "level,rise,rise,fall"
         },
         "yunxi": {
           "carrier": "plain",
@@ -12258,7 +12258,7 @@
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+啊)",
           "matched": 2,
-          "shapes": "unclear,rise,dip,unclear"
+          "shapes": "unclear,rise,dip,low"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3+啊)",
@@ -12424,7 +12424,7 @@
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
           "matched": 3,
-          "shapes": "fall,rise,dip,fall"
+          "shapes": "level,rise,dip,rise"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3+呢)",
@@ -12589,8 +12589,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3-final)",
-          "matched": 3,
-          "shapes": "fall,rise,dip,fall"
+          "matched": 2,
+          "shapes": "rise,rise,dip,level"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -12756,7 +12756,7 @@
         "xiaoshuang": {
           "carrier": "mixed(t3+呢+plain)",
           "matched": 3,
-          "shapes": "level,rise,dip,dip"
+          "shapes": "level,rise,dip,level"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -12921,8 +12921,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(t3+呢+plain+t3+呀)",
-          "matched": 3,
-          "shapes": "level,rise,dip,rise"
+          "matched": 4,
+          "shapes": "level,rise,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -13088,7 +13088,7 @@
         "xiaoshuang": {
           "carrier": "plain",
           "matched": 2,
-          "shapes": "level,rise,fall,rise"
+          "shapes": "level,rise,fall,level"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -13253,8 +13253,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 1,
-          "shapes": "unclear,rise,fall,rise"
+          "matched": 2,
+          "shapes": "unclear,rise,fall,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -13419,8 +13419,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 2,
-          "shapes": "fall,rise,dip,rise"
+          "matched": 3,
+          "shapes": "rise,rise,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -13585,8 +13585,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 3,
-          "shapes": "level,rise,low,rise"
+          "matched": 4,
+          "shapes": "level,rise,low,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -13932,8 +13932,8 @@
         },
         "xiaorui": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 4,
-          "shapes": "level,rise,dip,fall"
+          "matched": 3,
+          "shapes": "level,rise,fall,fall"
         },
         "yunxi": {
           "carrier": "plain",
@@ -14083,8 +14083,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 2,
-          "shapes": "level,rise,fall,rise"
+          "matched": 3,
+          "shapes": "level,rise,fall,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -14249,8 +14249,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 3,
-          "shapes": "level,rise,dip,rise"
+          "matched": 4,
+          "shapes": "level,rise,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3+呀+t3+呢)",
@@ -14264,8 +14264,8 @@
         },
         "xiaorui": {
           "carrier": "mixed(plain+t3+啊)",
-          "matched": 4,
-          "shapes": "level,rise,dip,fall"
+          "matched": 3,
+          "shapes": "level,rise,fall,fall"
         },
         "yunxi": {
           "carrier": "mixed(plain+t3+呢)",
@@ -14415,8 +14415,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(t3+呢+plain)",
-          "matched": 3,
-          "shapes": "level,rise,dip,rise"
+          "matched": 4,
+          "shapes": "level,rise,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -14581,8 +14581,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 3,
-          "shapes": "level,rise,dip,rise"
+          "matched": 4,
+          "shapes": "level,rise,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -14747,8 +14747,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 3,
-          "shapes": "level,rise,dip,rise"
+          "matched": 4,
+          "shapes": "level,rise,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -14762,8 +14762,8 @@
         },
         "xiaorui": {
           "carrier": "plain",
-          "matched": 4,
-          "shapes": "level,rise,dip,fall"
+          "matched": 3,
+          "shapes": "fall,rise,dip,fall"
         },
         "yunxi": {
           "carrier": "mixed(plain+t3+呢)",
@@ -14913,8 +14913,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 1,
-          "shapes": "fall,rise,fall,rise"
+          "matched": 2,
+          "shapes": "unclear,rise,fall,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -14928,13 +14928,13 @@
         },
         "xiaorui": {
           "carrier": "mixed(t3+啊+plain)",
-          "matched": 4,
-          "shapes": "level,rise,dip,fall"
+          "matched": 3,
+          "shapes": "low,rise,dip,fall"
         },
         "yunxi": {
           "carrier": "plain",
           "matched": 3,
-          "shapes": "rise,rise,low,fall"
+          "shapes": "low,rise,low,fall"
         },
         "yunhao": {
           "carrier": "plain",
@@ -15079,8 +15079,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 3,
-          "shapes": "level,rise,dip,rise"
+          "matched": 4,
+          "shapes": "level,rise,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -15094,8 +15094,8 @@
         },
         "xiaorui": {
           "carrier": "plain",
-          "matched": 4,
-          "shapes": "level,rise,dip,fall"
+          "matched": 3,
+          "shapes": "fall,rise,dip,fall"
         },
         "yunxi": {
           "carrier": "mixed(plain+t3+呢+t3+啊)",
@@ -15245,8 +15245,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 2,
-          "shapes": "fall,rise,dip,rise"
+          "matched": 4,
+          "shapes": "level,rise,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -15265,8 +15265,8 @@
         },
         "yunxi": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 3,
-          "shapes": "level,rise,dip,level"
+          "matched": 2,
+          "shapes": "level,rise,rise,level"
         },
         "yunhao": {
           "carrier": "mixed(plain+t3+啊+t3+呢)",
@@ -15411,8 +15411,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(t3+呢+plain)",
-          "matched": 2,
-          "shapes": "level,rise,fall,rise"
+          "matched": 3,
+          "shapes": "level,rise,fall,fall"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3+呢)",
@@ -15426,8 +15426,8 @@
         },
         "xiaorui": {
           "carrier": "mixed(t3+呢+plain)",
-          "matched": 3,
-          "shapes": "level,rise,rise,fall"
+          "matched": 2,
+          "shapes": "low,rise,rise,fall"
         },
         "yunxi": {
           "carrier": "plain",
@@ -15577,8 +15577,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(t3+呢+plain)",
-          "matched": 3,
-          "shapes": "level,rise,dip,rise"
+          "matched": 4,
+          "shapes": "level,rise,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3+呢)",
@@ -15592,8 +15592,8 @@
         },
         "xiaorui": {
           "carrier": "mixed(t3+啊+plain+t3-final)",
-          "matched": 4,
-          "shapes": "level,rise,dip,fall"
+          "matched": 3,
+          "shapes": "low,rise,dip,fall"
         },
         "yunxi": {
           "carrier": "mixed(plain+t3+呢)",
@@ -15744,7 +15744,7 @@
         "xiaoshuang": {
           "carrier": "mixed(t3+呀+plain+t3+啊)",
           "matched": 3,
-          "shapes": "level,rise,dip,rise"
+          "shapes": "low,rise,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -15909,8 +15909,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 2,
-          "shapes": "level,rise,fall,rise"
+          "matched": 3,
+          "shapes": "level,rise,fall,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -15929,8 +15929,8 @@
         },
         "yunxi": {
           "carrier": "mixed(t3+呢+plain+t3+呀)",
-          "matched": 3,
-          "shapes": "level,rise,fall,fall"
+          "matched": 1,
+          "shapes": "low,rise,fall,unclear"
         },
         "yunhao": {
           "carrier": "mixed(t3+呢+t3+呀)",
@@ -16075,8 +16075,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 2,
-          "shapes": "fall,rise,dip,level"
+          "matched": 3,
+          "shapes": "level,rise,dip,level"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -16090,13 +16090,13 @@
         },
         "xiaorui": {
           "carrier": "mixed(t3+呢+plain+t3-final)",
-          "matched": 4,
-          "shapes": "level,rise,dip,fall"
+          "matched": 3,
+          "shapes": "low,rise,dip,fall"
         },
         "yunxi": {
           "carrier": "mixed(t3+呀+plain)",
-          "matched": 3,
-          "shapes": "level,rise,fall,fall"
+          "matched": 2,
+          "shapes": "low,rise,fall,fall"
         },
         "yunhao": {
           "carrier": "mixed(t3+呢+plain)",
@@ -16241,8 +16241,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 1,
-          "shapes": "fall,rise,rise,rise"
+          "matched": 2,
+          "shapes": "level,rise,fall,rise"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -16256,13 +16256,13 @@
         },
         "xiaorui": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 4,
-          "shapes": "level,rise,dip,fall"
+          "matched": 3,
+          "shapes": "level,rise,fall,fall"
         },
         "yunxi": {
           "carrier": "mixed(t3+呢+plain+t3+啊)",
-          "matched": 4,
-          "shapes": "level,rise,dip,fall"
+          "matched": 3,
+          "shapes": "level,rise,fall,fall"
         },
         "yunhao": {
           "carrier": "plain",
@@ -16407,8 +16407,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(t3+呢+plain)",
-          "matched": 4,
-          "shapes": "level,rise,dip,fall"
+          "matched": 1,
+          "shapes": "low,fall,dip,unclear"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3+呢)",
@@ -16573,8 +16573,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+啊)",
-          "matched": 3,
-          "shapes": "level,rise,dip,rise"
+          "matched": 4,
+          "shapes": "level,rise,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3+呢)",
@@ -16588,8 +16588,8 @@
         },
         "xiaorui": {
           "carrier": "mixed(plain+t3+呀)",
-          "matched": 3,
-          "shapes": "low,rise,dip,fall"
+          "matched": 2,
+          "shapes": "low,rise,rise,fall"
         },
         "yunxi": {
           "carrier": "plain",
@@ -16739,8 +16739,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 1,
-          "shapes": "fall,rise,fall,rise"
+          "matched": 3,
+          "shapes": "level,rise,fall,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -16905,8 +16905,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(t3+呢+plain)",
-          "matched": 3,
-          "shapes": "level,rise,dip,rise"
+          "matched": 4,
+          "shapes": "level,rise,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3+呢)",
@@ -16920,8 +16920,8 @@
         },
         "xiaorui": {
           "carrier": "mixed(t3+呢+plain)",
-          "matched": 2,
-          "shapes": "level,low,dip,level"
+          "matched": 1,
+          "shapes": "level,low,fall,level"
         },
         "yunxi": {
           "carrier": "mixed(plain+t3+呢)",
@@ -17071,8 +17071,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 2,
-          "shapes": "level,rise,fall,rise"
+          "matched": 3,
+          "shapes": "level,rise,fall,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -17086,8 +17086,8 @@
         },
         "xiaorui": {
           "carrier": "mixed(t3+呢+plain+t3+啊)",
-          "matched": 4,
-          "shapes": "level,rise,dip,fall"
+          "matched": 3,
+          "shapes": "low,rise,dip,fall"
         },
         "yunxi": {
           "carrier": "plain",
@@ -17237,8 +17237,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 2,
-          "shapes": "fall,rise,dip,rise"
+          "matched": 3,
+          "shapes": "rise,rise,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3+呀+t3+呢)",
@@ -17252,8 +17252,8 @@
         },
         "xiaorui": {
           "carrier": "mixed(plain+t3+呢+t3+呀)",
-          "matched": 2,
-          "shapes": "unclear,rise,dip,unclear"
+          "matched": 1,
+          "shapes": "unclear,fall,dip,unclear"
         },
         "yunxi": {
           "carrier": "mixed(plain+t3-final+t3+呢)",
@@ -17373,8 +17373,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 1,
-          "shapes": "fall,dip,level"
+          "matched": 2,
+          "shapes": "level,dip,level"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -17388,8 +17388,8 @@
         },
         "xiaorui": {
           "carrier": "plain",
-          "matched": 1,
-          "shapes": "low,low,unclear"
+          "matched": 0,
+          "shapes": "low,unclear,unclear"
         },
         "yunxi": {
           "carrier": "mixed(plain+t3+呢)",
@@ -17507,8 +17507,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 0,
-          "shapes": "fall,fall,rise"
+          "matched": 1,
+          "shapes": "unclear,fall,fall"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3+呢)",
@@ -17522,8 +17522,8 @@
         },
         "xiaorui": {
           "carrier": "mixed(t3+呢+plain)",
-          "matched": 3,
-          "shapes": "level,dip,fall"
+          "matched": 2,
+          "shapes": "fall,dip,fall"
         },
         "yunxi": {
           "carrier": "mixed(t3+呢+t3-final+plain)",
@@ -17641,8 +17641,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 1,
-          "shapes": "fall,dip,rise"
+          "matched": 2,
+          "shapes": "level,dip,low"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -17775,8 +17775,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 2,
-          "shapes": "fall,dip,fall"
+          "matched": 1,
+          "shapes": "unclear,dip,level"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -17910,7 +17910,7 @@
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
           "matched": 2,
-          "shapes": "level,dip,dip"
+          "shapes": "level,dip,level"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -18012,7 +18012,7 @@
         "xiaoshuang": {
           "carrier": "plain",
           "matched": 0,
-          "shapes": "level,rise"
+          "shapes": "level,unclear"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -18146,7 +18146,7 @@
         "xiaoshuang": {
           "carrier": "plain",
           "matched": 2,
-          "shapes": "level,rise,rise"
+          "shapes": "level,rise,low"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -18294,8 +18294,8 @@
         },
         "xiaorui": {
           "carrier": "plain",
-          "matched": 3,
-          "shapes": "level,rise,dip"
+          "matched": 2,
+          "shapes": "level,rise,rise"
         },
         "yunxi": {
           "carrier": "plain",
@@ -18413,8 +18413,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 1,
-          "shapes": "fall,dip,rise"
+          "matched": 3,
+          "shapes": "level,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -18548,7 +18548,7 @@
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
           "matched": 1,
-          "shapes": "fall,dip,rise"
+          "shapes": "unclear,dip,low"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -18557,13 +18557,13 @@
         },
         "xiaozhen": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 3,
-          "shapes": "level,dip,fall"
+          "matched": 2,
+          "shapes": "level,fall,fall"
         },
         "xiaorui": {
           "carrier": "mixed(t3+呢+plain)",
-          "matched": 3,
-          "shapes": "level,dip,fall"
+          "matched": 2,
+          "shapes": "low,dip,fall"
         },
         "yunxi": {
           "carrier": "mixed(plain+t3+呢)",
@@ -18682,7 +18682,7 @@
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
           "matched": 1,
-          "shapes": "fall,dip,level"
+          "shapes": "unclear,dip,level"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -18697,7 +18697,7 @@
         "xiaorui": {
           "carrier": "plain",
           "matched": 1,
-          "shapes": "fall,dip,level"
+          "shapes": "rise,dip,level"
         },
         "yunxi": {
           "carrier": "plain",
@@ -18816,7 +18816,7 @@
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
           "matched": 2,
-          "shapes": "fall,dip,fall"
+          "shapes": "low,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -18953,7 +18953,7 @@
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
           "matched": 1,
-          "shapes": "fall,dip,rise"
+          "shapes": "rise,dip,unclear"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -19086,8 +19086,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(t3+呀+t3+呢+plain)",
-          "matched": 2,
-          "shapes": "level,dip,rise"
+          "matched": 1,
+          "shapes": "unclear,dip,level"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -19188,8 +19188,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 0,
-          "shapes": "fall,rise"
+          "matched": 2,
+          "shapes": "level,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -19323,7 +19323,7 @@
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
           "matched": 2,
-          "shapes": "rise,low,dip"
+          "shapes": "rise,low,level"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -19457,7 +19457,7 @@
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
           "matched": 1,
-          "shapes": "fall,dip,rise"
+          "shapes": "rise,dip,low"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -19471,8 +19471,8 @@
         },
         "xiaorui": {
           "carrier": "mixed(plain+t3+呀)",
-          "matched": 3,
-          "shapes": "level,dip,fall"
+          "matched": 2,
+          "shapes": "level,fall,fall"
         },
         "yunxi": {
           "carrier": "mixed(t3+啊+t3+呢)",
@@ -19590,8 +19590,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 1,
-          "shapes": "fall,rise,rise"
+          "matched": 2,
+          "shapes": "rise,rise,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -19724,8 +19724,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 1,
-          "shapes": "level,fall,rise"
+          "matched": 2,
+          "shapes": "level,fall,fall"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3+呢)",
@@ -19859,7 +19859,7 @@
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+啊)",
           "matched": 1,
-          "shapes": "fall,dip,rise"
+          "shapes": "rise,rise,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -19878,8 +19878,8 @@
         },
         "yunxi": {
           "carrier": "plain",
-          "matched": 3,
-          "shapes": "level,dip,fall"
+          "matched": 2,
+          "shapes": "level,dip,dip"
         },
         "yunhao": {
           "carrier": "plain",
@@ -19993,7 +19993,7 @@
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
           "matched": 1,
-          "shapes": "rise,dip,rise"
+          "shapes": "rise,dip,level"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -20002,8 +20002,8 @@
         },
         "xiaozhen": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 3,
-          "shapes": "level,dip,fall"
+          "matched": 2,
+          "shapes": "level,fall,fall"
         },
         "xiaorui": {
           "carrier": "plain",
@@ -20126,8 +20126,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 1,
-          "shapes": "fall,dip,rise"
+          "matched": 2,
+          "shapes": "rise,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -20263,8 +20263,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+啊)",
-          "matched": 2,
-          "shapes": "rise,dip,rise"
+          "matched": 3,
+          "shapes": "rise,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -20403,8 +20403,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 2,
-          "shapes": "level,rise,rise"
+          "matched": 3,
+          "shapes": "level,rise,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -20415,6 +20415,16 @@
           "carrier": "plain",
           "matched": 2,
           "shapes": "fall,rise,fall"
+        },
+        "xiaorui": {
+          "carrier": "unknown",
+          "matched": 2,
+          "shapes": "unclear,rise,fall"
+        },
+        "yunxi": {
+          "carrier": "unknown",
+          "matched": 1,
+          "shapes": "fall,unclear,fall"
         },
         "yunhao": {
           "carrier": "plain",
@@ -20530,8 +20540,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 1,
-          "shapes": "rise,fall,rise"
+          "matched": 2,
+          "shapes": "rise,fall,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -20667,8 +20677,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 1,
-          "shapes": "rise,fall,rise"
+          "matched": 2,
+          "shapes": "rise,fall,fall"
         },
         "xiaoxiao": {
           "carrier": "mixed(t3+呢+plain+t3+呀)",
@@ -20801,8 +20811,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 1,
-          "shapes": "fall,rise,rise"
+          "matched": 3,
+          "shapes": "level,rise,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -20935,8 +20945,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 2,
-          "shapes": "level,dip,rise"
+          "matched": 3,
+          "shapes": "level,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -21069,8 +21079,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 1,
-          "shapes": "low,dip,rise"
+          "matched": 2,
+          "shapes": "unclear,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -21203,8 +21213,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+啊)",
-          "matched": 1,
-          "shapes": "fall,dip,rise"
+          "matched": 2,
+          "shapes": "unclear,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3+呀)",
@@ -21305,8 +21315,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 1,
-          "shapes": "rise,rise"
+          "matched": 2,
+          "shapes": "rise,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -21422,8 +21432,8 @@
         },
         "xiaorui": {
           "carrier": "plain",
-          "matched": 2,
-          "shapes": "level,low"
+          "matched": 1,
+          "shapes": "level,rise"
         },
         "yunxi": {
           "carrier": "mixed(t3+呢+plain)",
@@ -21542,7 +21552,7 @@
         "xiaoshuang": {
           "carrier": "plain",
           "matched": 1,
-          "shapes": "level,fall,rise"
+          "shapes": "level,fall,level"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -21675,8 +21685,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 0,
-          "shapes": "fall,fall,rise"
+          "matched": 2,
+          "shapes": "level,fall,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -21685,13 +21695,13 @@
         },
         "xiaozhen": {
           "carrier": "plain",
-          "matched": 3,
-          "shapes": "level,low,fall"
+          "matched": 2,
+          "shapes": "level,fall,fall"
         },
         "xiaorui": {
           "carrier": "plain",
-          "matched": 3,
-          "shapes": "level,low,fall"
+          "matched": 2,
+          "shapes": "level,rise,fall"
         },
         "yunxi": {
           "carrier": "plain",
@@ -21792,8 +21802,8 @@
         },
         "xiaorui": {
           "carrier": "plain",
-          "matched": 1,
-          "shapes": "rise,level"
+          "matched": 0,
+          "shapes": "fall,level"
         },
         "yunxi": {
           "carrier": "plain",
@@ -21912,7 +21922,7 @@
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
           "matched": 2,
-          "shapes": "rise,dip,unclear"
+          "shapes": "rise,dip,dip"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -22180,7 +22190,7 @@
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
           "matched": 2,
-          "shapes": "rise,dip,unclear"
+          "shapes": "rise,dip,level"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3+呀+t3+啊)",
@@ -22314,7 +22324,7 @@
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
           "matched": 2,
-          "shapes": "rise,dip,dip"
+          "shapes": "rise,dip,level"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -22447,8 +22457,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 3,
-          "shapes": "rise,dip,fall"
+          "matched": 2,
+          "shapes": "rise,dip,dip"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3+呢)",
@@ -22684,7 +22694,7 @@
         "xiaoshuang": {
           "carrier": "plain",
           "matched": 1,
-          "shapes": "fall,rise,rise"
+          "shapes": "unclear,rise,low"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -22818,7 +22828,7 @@
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
           "matched": 2,
-          "shapes": "rise,dip,unclear"
+          "shapes": "rise,dip,level"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3+呢+t3+啊)",
@@ -22951,8 +22961,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 3,
-          "shapes": "rise,dip,fall"
+          "matched": 2,
+          "shapes": "rise,dip,level"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3+呢)",
@@ -23054,7 +23064,7 @@
         "xiaoshuang": {
           "carrier": "plain",
           "matched": 1,
-          "shapes": "rise,rise"
+          "shapes": "rise,unclear"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -23188,7 +23198,7 @@
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
           "matched": 2,
-          "shapes": "rise,dip,low"
+          "shapes": "rise,dip,level"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3+呢)",
@@ -23202,8 +23212,8 @@
         },
         "xiaorui": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 2,
-          "shapes": "unclear,dip,fall"
+          "matched": 1,
+          "shapes": "dip,fall,fall"
         },
         "yunxi": {
           "carrier": "mixed(plain+t3+啊)",
@@ -23290,7 +23300,7 @@
         "xiaoshuang": {
           "carrier": "mixed(t3+呢+plain)",
           "matched": 1,
-          "shapes": "dip,rise"
+          "shapes": "dip,level"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -23423,8 +23433,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 3,
-          "shapes": "rise,dip,fall"
+          "matched": 2,
+          "shapes": "rise,dip,dip"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3+啊)",
@@ -23557,8 +23567,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 2,
-          "shapes": "rise,fall,fall"
+          "matched": 1,
+          "shapes": "rise,fall,level"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3-final)",
@@ -23691,8 +23701,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 3,
-          "shapes": "rise,dip,fall"
+          "matched": 2,
+          "shapes": "rise,dip,level"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3+呢)",
@@ -23895,8 +23905,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 0,
-          "shapes": "fall,level"
+          "matched": 1,
+          "shapes": "level,level"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -23998,7 +24008,7 @@
         "xiaoshuang": {
           "carrier": "plain",
           "matched": 1,
-          "shapes": "fall,rise"
+          "shapes": "unclear,rise"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -24100,7 +24110,7 @@
         "xiaoshuang": {
           "carrier": "mixed(t3+啊+plain)",
           "matched": 1,
-          "shapes": "dip,rise"
+          "shapes": "dip,unclear"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -24234,7 +24244,7 @@
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
           "matched": 2,
-          "shapes": "rise,dip,rise"
+          "shapes": "rise,dip,unclear"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -24367,8 +24377,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 2,
-          "shapes": "fall,dip,fall"
+          "matched": 3,
+          "shapes": "level,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3+啊)",
@@ -24501,8 +24511,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 1,
-          "shapes": "fall,dip,rise"
+          "matched": 3,
+          "shapes": "level,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -24516,8 +24526,8 @@
         },
         "xiaorui": {
           "carrier": "mixed(t3+呢+plain)",
-          "matched": 3,
-          "shapes": "level,low,fall"
+          "matched": 2,
+          "shapes": "fall,low,fall"
         },
         "yunxi": {
           "carrier": "mixed(plain+t3+呢)",
@@ -24635,8 +24645,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+啊)",
-          "matched": 1,
-          "shapes": "fall,dip,rise"
+          "matched": 3,
+          "shapes": "level,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -24650,8 +24660,8 @@
         },
         "xiaorui": {
           "carrier": "mixed(t3+呢+plain)",
-          "matched": 3,
-          "shapes": "level,dip,fall"
+          "matched": 2,
+          "shapes": "low,dip,fall"
         },
         "yunxi": {
           "carrier": "mixed(plain+t3+呢)",
@@ -24737,8 +24747,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 0,
-          "shapes": "fall,rise"
+          "matched": 1,
+          "shapes": "fall,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -24839,8 +24849,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 1,
-          "shapes": "level,rise"
+          "matched": 2,
+          "shapes": "level,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -24855,7 +24865,7 @@
         "xiaorui": {
           "carrier": "plain",
           "matched": 1,
-          "shapes": "unclear,fall"
+          "shapes": "low,fall"
         },
         "yunxi": {
           "carrier": "plain",
@@ -24973,8 +24983,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+啊)",
-          "matched": 2,
-          "shapes": "level,fall,fall"
+          "matched": 1,
+          "shapes": "low,fall,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -24993,8 +25003,8 @@
         },
         "yunxi": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 1,
-          "shapes": "fall,fall,fall"
+          "matched": 2,
+          "shapes": "fall,low,fall"
         },
         "yunhao": {
           "carrier": "mixed(t3+呢+plain)",
@@ -25107,8 +25117,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 2,
-          "shapes": "level,dip,rise"
+          "matched": 3,
+          "shapes": "level,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -25241,8 +25251,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 2,
-          "shapes": "level,rise,rise"
+          "matched": 3,
+          "shapes": "level,rise,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -25390,8 +25400,8 @@
         },
         "xiaorui": {
           "carrier": "plain",
-          "matched": 3,
-          "shapes": "level,rise,dip"
+          "matched": 2,
+          "shapes": "level,rise,fall"
         },
         "yunxi": {
           "carrier": "plain",
@@ -25509,8 +25519,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 1,
-          "shapes": "fall,rise,level"
+          "matched": 2,
+          "shapes": "level,rise,level"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -25644,7 +25654,7 @@
         "xiaoshuang": {
           "carrier": "plain",
           "matched": 1,
-          "shapes": "fall,rise,fall"
+          "shapes": "rise,rise,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -25745,8 +25755,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 0,
-          "shapes": "fall,level"
+          "matched": 1,
+          "shapes": "level,unclear"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -26013,8 +26023,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 1,
-          "shapes": "fall,rise,rise"
+          "matched": 3,
+          "shapes": "level,rise,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -26115,8 +26125,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 0,
-          "shapes": "fall,rise"
+          "matched": 1,
+          "shapes": "rise,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -26250,7 +26260,7 @@
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+啊)",
           "matched": 2,
-          "shapes": "level,dip,rise"
+          "shapes": "low,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -26264,13 +26274,13 @@
         },
         "xiaorui": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 2,
-          "shapes": "low,dip,fall"
+          "matched": 1,
+          "shapes": "low,fall,fall"
         },
         "yunxi": {
           "carrier": "mixed(t3+呢+plain)",
-          "matched": 2,
-          "shapes": "level,rise,fall"
+          "matched": 3,
+          "shapes": "level,low,fall"
         },
         "yunhao": {
           "carrier": "mixed(t3+啊+plain+t3+呢)",
@@ -26351,8 +26361,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 0,
-          "shapes": "fall,rise"
+          "matched": 2,
+          "shapes": "level,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -26485,8 +26495,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 1,
-          "shapes": "fall,dip,rise"
+          "matched": 3,
+          "shapes": "level,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -26500,8 +26510,8 @@
         },
         "xiaorui": {
           "carrier": "mixed(plain+t3-final)",
-          "matched": 1,
-          "shapes": "low,dip,unclear"
+          "matched": 0,
+          "shapes": "low,rise,unclear"
         },
         "yunxi": {
           "carrier": "plain",
@@ -26619,8 +26629,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 1,
-          "shapes": "fall,dip,rise"
+          "matched": 2,
+          "shapes": "unclear,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -26754,7 +26764,7 @@
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
           "matched": 1,
-          "shapes": "unclear,dip,level"
+          "shapes": "rise,dip,level"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -26768,8 +26778,8 @@
         },
         "xiaorui": {
           "carrier": "plain",
-          "matched": 3,
-          "shapes": "level,dip,fall"
+          "matched": 2,
+          "shapes": "level,fall,fall"
         },
         "yunxi": {
           "carrier": "mixed(plain+t3+呀)",
@@ -26890,8 +26900,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 2,
-          "shapes": "level,dip,rise"
+          "matched": 3,
+          "shapes": "level,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3+呢)",
@@ -26905,8 +26915,8 @@
         },
         "xiaorui": {
           "carrier": "plain",
-          "matched": 2,
-          "shapes": "low,dip,fall"
+          "matched": 1,
+          "shapes": "low,fall,fall"
         },
         "yunxi": {
           "carrier": "plain",
@@ -27024,8 +27034,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 1,
-          "shapes": "unclear,rise,rise"
+          "matched": 2,
+          "shapes": "low,rise,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -27158,8 +27168,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 1,
-          "shapes": "level,rise,rise"
+          "matched": 2,
+          "shapes": "level,fall,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -27260,8 +27270,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 1,
-          "shapes": "fall,rise"
+          "matched": 2,
+          "shapes": "level,rise"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -27394,8 +27404,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 0,
-          "shapes": "fall,fall,rise"
+          "matched": 1,
+          "shapes": "unclear,fall,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -27662,8 +27672,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+啊)",
-          "matched": 2,
-          "shapes": "rise,dip,rise"
+          "matched": 3,
+          "shapes": "rise,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3+呢)",
@@ -27797,7 +27807,7 @@
         "xiaoshuang": {
           "carrier": "mixed(t3+呢+plain)",
           "matched": 2,
-          "shapes": "level,dip,rise"
+          "shapes": "level,dip,low"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -27898,8 +27908,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 1,
-          "shapes": "fall,dip"
+          "matched": 2,
+          "shapes": "level,dip"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3+呢)",
@@ -28001,7 +28011,7 @@
         "xiaoshuang": {
           "carrier": "plain",
           "matched": 1,
-          "shapes": "fall,rise"
+          "shapes": "rise,rise"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -28102,8 +28112,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 1,
-          "shapes": "fall,rise"
+          "matched": 2,
+          "shapes": "level,rise"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -28204,8 +28214,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 0,
-          "shapes": "fall,rise"
+          "matched": 2,
+          "shapes": "level,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -28338,8 +28348,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 1,
-          "shapes": "fall,dip,rise"
+          "matched": 2,
+          "shapes": "level,dip,unclear"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3+呢)",
@@ -28353,8 +28363,8 @@
         },
         "xiaorui": {
           "carrier": "mixed(t3+呢+plain)",
-          "matched": 3,
-          "shapes": "level,dip,fall"
+          "matched": 2,
+          "shapes": "low,dip,fall"
         },
         "yunxi": {
           "carrier": "plain",
@@ -28575,7 +28585,7 @@
         "xiaoshuang": {
           "carrier": "plain",
           "matched": 1,
-          "shapes": "rise,rise"
+          "shapes": "rise,unclear"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -28589,8 +28599,8 @@
         },
         "xiaorui": {
           "carrier": "plain",
-          "matched": 1,
-          "shapes": "rise,unclear"
+          "matched": 0,
+          "shapes": "fall,unclear"
         },
         "yunxi": {
           "carrier": "plain",
@@ -28708,8 +28718,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(t3+呢+plain)",
-          "matched": 2,
-          "shapes": "level,dip,rise"
+          "matched": 3,
+          "shapes": "level,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -28821,7 +28831,7 @@
         "xiaozhen": {
           "carrier": "plain",
           "matched": 2,
-          "shapes": "level,low"
+          "shapes": "level,dip"
         },
         "xiaorui": {
           "carrier": "plain",
@@ -28928,12 +28938,12 @@
         "xiaorui": {
           "carrier": "plain",
           "matched": 1,
-          "shapes": "unclear,fall"
+          "shapes": "rise,fall"
         },
         "yunxi": {
           "carrier": "mixed(t3+啊+plain)",
-          "matched": 1,
-          "shapes": "low,level"
+          "matched": 0,
+          "shapes": "rise,level"
         },
         "yunhao": {
           "carrier": "plain",
@@ -29047,7 +29057,7 @@
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+啊)",
           "matched": 2,
-          "shapes": "level,dip,rise"
+          "shapes": "level,fall,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -29180,8 +29190,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢+t3+呀)",
-          "matched": 3,
-          "shapes": "rise,dip,fall"
+          "matched": 2,
+          "shapes": "rise,dip,rise"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -29314,8 +29324,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 2,
-          "shapes": "rise,dip,rise"
+          "matched": 3,
+          "shapes": "rise,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3+呢)",
@@ -29329,8 +29339,8 @@
         },
         "xiaorui": {
           "carrier": "plain",
-          "matched": 3,
-          "shapes": "rise,dip,fall"
+          "matched": 2,
+          "shapes": "rise,fall,fall"
         },
         "yunxi": {
           "carrier": "mixed(plain+t3+呢+t3+啊)",
@@ -29448,8 +29458,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 2,
-          "shapes": "rise,dip,rise"
+          "matched": 3,
+          "shapes": "rise,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -29463,8 +29473,8 @@
         },
         "xiaorui": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 3,
-          "shapes": "rise,dip,fall"
+          "matched": 2,
+          "shapes": "rise,fall,fall"
         },
         "yunxi": {
           "carrier": "plain",
@@ -29550,8 +29560,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(t3-final+plain)",
-          "matched": 1,
-          "shapes": "dip,rise"
+          "matched": 2,
+          "shapes": "dip,fall"
         },
         "xiaoxiao": {
           "carrier": "mixed(t3+呢+plain)",
@@ -29684,8 +29694,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 3,
-          "shapes": "rise,dip,fall"
+          "matched": 2,
+          "shapes": "rise,dip,rise"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3+呢)",
@@ -29787,7 +29797,7 @@
         "xiaoshuang": {
           "carrier": "plain",
           "matched": 1,
-          "shapes": "fall,rise"
+          "shapes": "rise,rise"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -30025,8 +30035,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 1,
-          "shapes": "level,low,rise"
+          "matched": 2,
+          "shapes": "level,low,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -30042,6 +30052,11 @@
           "carrier": "plain",
           "matched": 2,
           "shapes": "unclear,rise,fall"
+        },
+        "yunxi": {
+          "carrier": "unknown",
+          "matched": 2,
+          "shapes": "level,low,fall"
         },
         "yunhao": {
           "carrier": "plain",
@@ -30336,8 +30351,8 @@
         },
         "xiaozhen": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 2,
-          "shapes": "low,fall"
+          "matched": 1,
+          "shapes": "level,fall"
         },
         "xiaorui": {
           "carrier": "plain",
@@ -30428,8 +30443,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 1,
-          "shapes": "rise,rise"
+          "matched": 2,
+          "shapes": "rise,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -30448,8 +30463,8 @@
         },
         "yunxi": {
           "carrier": "plain",
-          "matched": 2,
-          "shapes": "rise,fall"
+          "matched": 1,
+          "shapes": "rise,dip"
         },
         "yunhao": {
           "carrier": "plain",
@@ -30562,8 +30577,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 0,
-          "shapes": "fall,fall,rise"
+          "matched": 1,
+          "shapes": "rise,fall,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -30696,8 +30711,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 1,
-          "shapes": "fall,rise,rise"
+          "matched": 3,
+          "shapes": "level,rise,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -30818,8 +30833,8 @@
         },
         "yunxi": {
           "carrier": "mixed(plain+t3+啊)",
-          "matched": 2,
-          "shapes": "level,dip"
+          "matched": 1,
+          "shapes": "level,fall"
         },
         "yunhao": {
           "carrier": "plain",
@@ -30901,7 +30916,7 @@
         "xiaoshuang": {
           "carrier": "plain",
           "matched": 0,
-          "shapes": "fall,fall"
+          "shapes": "rise,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -31034,13 +31049,13 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 1,
-          "shapes": "fall,rise,rise"
+          "matched": 3,
+          "shapes": "level,rise,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
-          "matched": 2,
-          "shapes": "level,rise,level"
+          "matched": 3,
+          "shapes": "level,rise,fall"
         },
         "xiaozhen": {
           "carrier": "plain",
@@ -31168,8 +31183,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(t3+啊+t3+呢+plain)",
-          "matched": 2,
-          "shapes": "level,dip,rise"
+          "matched": 3,
+          "shapes": "level,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3+呢)",
@@ -31183,8 +31198,8 @@
         },
         "xiaorui": {
           "carrier": "plain",
-          "matched": 2,
-          "shapes": "rise,dip,fall"
+          "matched": 1,
+          "shapes": "rise,fall,fall"
         },
         "yunxi": {
           "carrier": "mixed(plain+t3+呢)",
@@ -31303,7 +31318,7 @@
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
           "matched": 1,
-          "shapes": "rise,dip,rise"
+          "shapes": "rise,dip,unclear"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -31436,8 +31451,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 0,
-          "shapes": "fall,rise,rise"
+          "matched": 1,
+          "shapes": "level,rise,unclear"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -31538,8 +31553,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 0,
-          "shapes": "fall,rise"
+          "matched": 1,
+          "shapes": "fall,fall"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3+啊)",
@@ -31554,7 +31569,7 @@
         "xiaorui": {
           "carrier": "plain",
           "matched": 2,
-          "shapes": "low,fall"
+          "shapes": "dip,fall"
         },
         "yunxi": {
           "carrier": "plain",
@@ -31640,8 +31655,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 0,
-          "shapes": "unclear,rise"
+          "matched": 1,
+          "shapes": "unclear,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -31743,7 +31758,7 @@
         "xiaoshuang": {
           "carrier": "plain",
           "matched": 0,
-          "shapes": "rise,rise"
+          "shapes": "rise,level"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -31876,8 +31891,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 2,
-          "shapes": "fall,rise,low"
+          "matched": 3,
+          "shapes": "level,rise,low"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -31892,7 +31907,7 @@
         "xiaorui": {
           "carrier": "plain",
           "matched": 2,
-          "shapes": "level,rise,fall"
+          "shapes": "level,rise,rise"
         },
         "yunxi": {
           "carrier": "mixed(t3+呢+plain+t3+啊)",
@@ -31978,8 +31993,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 1,
-          "shapes": "rise,rise"
+          "matched": 2,
+          "shapes": "rise,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -32215,7 +32230,7 @@
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
           "matched": 2,
-          "shapes": "fall,rise,dip"
+          "shapes": "rise,rise,dip"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -32349,7 +32364,7 @@
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
           "matched": 1,
-          "shapes": "rise,dip,rise"
+          "shapes": "unclear,dip,level"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -32483,7 +32498,7 @@
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
           "matched": 1,
-          "shapes": "fall,dip,rise"
+          "shapes": "rise,dip,low"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -32585,7 +32600,7 @@
         "xiaoshuang": {
           "carrier": "plain",
           "matched": 0,
-          "shapes": "fall,rise"
+          "shapes": "unclear,low"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -32600,7 +32615,7 @@
         "xiaorui": {
           "carrier": "plain",
           "matched": 0,
-          "shapes": "rise,level"
+          "shapes": "low,level"
         },
         "yunxi": {
           "carrier": "plain",
@@ -32719,7 +32734,7 @@
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
           "matched": 1,
-          "shapes": "fall,dip,dip"
+          "shapes": "rise,dip,level"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -32852,8 +32867,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 1,
-          "shapes": "fall,dip,rise"
+          "matched": 2,
+          "shapes": "low,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -32955,7 +32970,7 @@
         "xiaoshuang": {
           "carrier": "plain",
           "matched": 1,
-          "shapes": "rise,dip"
+          "shapes": "rise,level"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -33088,8 +33103,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 2,
-          "shapes": "fall,rise,dip"
+          "matched": 3,
+          "shapes": "level,rise,dip"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -33223,7 +33238,7 @@
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
           "matched": 1,
-          "shapes": "fall,dip,level"
+          "shapes": "unclear,dip,level"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -33237,8 +33252,8 @@
         },
         "xiaorui": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 2,
-          "shapes": "level,dip,unclear"
+          "matched": 1,
+          "shapes": "level,fall,unclear"
         },
         "yunxi": {
           "carrier": "mixed(t3+呢+plain)",
@@ -33356,8 +33371,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 2,
-          "shapes": "fall,dip,fall"
+          "matched": 1,
+          "shapes": "unclear,dip,rise"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3+呢)",
@@ -33371,8 +33386,8 @@
         },
         "xiaorui": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 2,
-          "shapes": "level,dip,level"
+          "matched": 3,
+          "shapes": "level,dip,fall"
         },
         "yunxi": {
           "carrier": "mixed(t3+啊+plain+t3+呢)",
@@ -33491,7 +33506,7 @@
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
           "matched": 1,
-          "shapes": "fall,dip,rise"
+          "shapes": "rise,dip,low"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -33624,8 +33639,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 1,
-          "shapes": "fall,dip,rise"
+          "matched": 2,
+          "shapes": "rise,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -33778,8 +33793,8 @@
         },
         "yunxi": {
           "carrier": "mixed(t3+呀+t3+呢+t3+啊)",
-          "matched": 3,
-          "shapes": "level,dip,fall"
+          "matched": 2,
+          "shapes": "low,dip,fall"
         },
         "yunhao": {
           "carrier": "plain",
@@ -33893,7 +33908,7 @@
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
           "matched": 1,
-          "shapes": "fall,dip,rise"
+          "shapes": "unclear,dip,low"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3+呢)",
@@ -33902,8 +33917,8 @@
         },
         "xiaozhen": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 3,
-          "shapes": "level,dip,fall"
+          "matched": 2,
+          "shapes": "level,rise,fall"
         },
         "xiaorui": {
           "carrier": "mixed(plain+t3+呀+t3+啊)",
@@ -34026,8 +34041,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 1,
-          "shapes": "unclear,dip,rise"
+          "matched": 2,
+          "shapes": "unclear,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -34046,8 +34061,8 @@
         },
         "yunxi": {
           "carrier": "mixed(plain+t3+啊+t3+呢)",
-          "matched": 3,
-          "shapes": "level,low,fall"
+          "matched": 2,
+          "shapes": "level,rise,fall"
         },
         "yunhao": {
           "carrier": "mixed(plain+t3+呢)",
@@ -34175,8 +34190,8 @@
         },
         "xiaorui": {
           "carrier": "mixed(t3+呢+plain)",
-          "matched": 2,
-          "shapes": "level,rise,fall"
+          "matched": 1,
+          "shapes": "low,rise,fall"
         },
         "yunxi": {
           "carrier": "plain",
@@ -34295,7 +34310,7 @@
         "xiaoshuang": {
           "carrier": "plain",
           "matched": 1,
-          "shapes": "fall,rise,rise"
+          "shapes": "rise,rise,rise"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -34429,7 +34444,7 @@
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
           "matched": 1,
-          "shapes": "fall,dip,rise"
+          "shapes": "unclear,dip,rise"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3+呀)",
@@ -34696,8 +34711,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 1,
-          "shapes": "unclear,low,rise"
+          "matched": 2,
+          "shapes": "unclear,low,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -34833,8 +34848,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 1,
-          "shapes": "fall,level,fall"
+          "matched": 2,
+          "shapes": "level,level,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -34850,6 +34865,11 @@
           "carrier": "plain",
           "matched": 3,
           "shapes": "level,rise,fall"
+        },
+        "yunxi": {
+          "carrier": "unknown",
+          "matched": 2,
+          "shapes": "level,low,fall"
         },
         "yunhao": {
           "carrier": "plain",
@@ -34962,8 +34982,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 3,
-          "shapes": "rise,dip,fall"
+          "matched": 2,
+          "shapes": "rise,dip,level"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3+呢)",
@@ -35089,8 +35109,8 @@
         },
         "yunhao": {
           "carrier": "plain",
-          "matched": 2,
-          "shapes": "rise,fall"
+          "matched": 1,
+          "shapes": "fall,fall"
         }
       }
     },
@@ -35198,8 +35218,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 0,
-          "shapes": "fall,unclear,rise"
+          "matched": 1,
+          "shapes": "rise,unclear,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -35301,7 +35321,7 @@
         "xiaoshuang": {
           "carrier": "plain",
           "matched": 1,
-          "shapes": "low,rise"
+          "shapes": "low,unclear"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3+啊)",
@@ -35435,7 +35455,7 @@
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
           "matched": 2,
-          "shapes": "rise,dip,dip"
+          "shapes": "rise,dip,level"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3+呢)",
@@ -35568,13 +35588,13 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 2,
-          "shapes": "level,rise,rise"
+          "matched": 3,
+          "shapes": "level,rise,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
-          "matched": 3,
-          "shapes": "level,rise,fall"
+          "matched": 2,
+          "shapes": "level,rise,level"
         },
         "xiaozhen": {
           "carrier": "plain",
@@ -35594,7 +35614,7 @@
         "yunhao": {
           "carrier": "plain",
           "matched": 1,
-          "shapes": "level,fall,unclear"
+          "shapes": "level,dip,unclear"
         }
       }
     },
@@ -35702,8 +35722,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 1,
-          "shapes": "fall,rise,rise"
+          "matched": 3,
+          "shapes": "level,rise,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -35836,8 +35856,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 0,
-          "shapes": "fall,unclear,rise"
+          "matched": 2,
+          "shapes": "level,unclear,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -35938,8 +35958,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 0,
-          "shapes": "fall,rise"
+          "matched": 2,
+          "shapes": "level,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -36060,8 +36080,8 @@
         },
         "yunxi": {
           "carrier": "mixed(plain+t3+呀)",
-          "matched": 1,
-          "shapes": "fall,low"
+          "matched": 0,
+          "shapes": "fall,rise"
         },
         "yunhao": {
           "carrier": "mixed(t3+呢+t3+呀)",
@@ -36378,8 +36398,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 0,
-          "shapes": "fall,rise"
+          "matched": 2,
+          "shapes": "level,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -36393,8 +36413,8 @@
         },
         "xiaorui": {
           "carrier": "plain",
-          "matched": 1,
-          "shapes": "level,unclear"
+          "matched": 0,
+          "shapes": "fall,unclear"
         },
         "yunxi": {
           "carrier": "plain",
@@ -36480,8 +36500,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+啊)",
-          "matched": 1,
-          "shapes": "fall,dip"
+          "matched": 2,
+          "shapes": "level,dip"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -36495,13 +36515,13 @@
         },
         "xiaorui": {
           "carrier": "mixed(t3+呢+t3+啊)",
-          "matched": 2,
-          "shapes": "level,dip"
+          "matched": 1,
+          "shapes": "fall,dip"
         },
         "yunxi": {
           "carrier": "mixed(plain+t3+啊)",
-          "matched": 2,
-          "shapes": "level,dip"
+          "matched": 1,
+          "shapes": "level,rise"
         },
         "yunhao": {
           "carrier": "mixed(t3+呢+plain)",
@@ -36614,8 +36634,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 1,
-          "shapes": "fall,dip,rise"
+          "matched": 3,
+          "shapes": "level,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3+呢)",
@@ -36634,8 +36654,8 @@
         },
         "yunxi": {
           "carrier": "mixed(plain+t3+啊)",
-          "matched": 2,
-          "shapes": "level,dip,unclear"
+          "matched": 1,
+          "shapes": "level,fall,unclear"
         },
         "yunhao": {
           "carrier": "plain",
@@ -36748,8 +36768,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 1,
-          "shapes": "fall,dip,rise"
+          "matched": 3,
+          "shapes": "level,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -36763,8 +36783,8 @@
         },
         "xiaorui": {
           "carrier": "mixed(plain+t3+啊)",
-          "matched": 2,
-          "shapes": "low,dip,fall"
+          "matched": 1,
+          "shapes": "low,rise,fall"
         },
         "yunxi": {
           "carrier": "plain",
@@ -36850,8 +36870,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 1,
-          "shapes": "fall,dip"
+          "matched": 2,
+          "shapes": "level,dip"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -36967,8 +36987,8 @@
         },
         "xiaorui": {
           "carrier": "plain",
-          "matched": 2,
-          "shapes": "level,dip"
+          "matched": 1,
+          "shapes": "unclear,dip"
         },
         "yunxi": {
           "carrier": "plain",
@@ -37054,8 +37074,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 0,
-          "shapes": "fall,rise"
+          "matched": 2,
+          "shapes": "level,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -37070,7 +37090,7 @@
         "xiaorui": {
           "carrier": "plain",
           "matched": 1,
-          "shapes": "low,fall"
+          "shapes": "fall,fall"
         },
         "yunxi": {
           "carrier": "plain",
@@ -37157,7 +37177,7 @@
         "xiaoshuang": {
           "carrier": "plain",
           "matched": 1,
-          "shapes": "fall,rise"
+          "shapes": "rise,rise"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -37424,8 +37444,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 1,
-          "shapes": "fall,dip,rise"
+          "matched": 2,
+          "shapes": "rise,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -37559,12 +37579,12 @@
         "xiaoshuang": {
           "carrier": "plain",
           "matched": 1,
-          "shapes": "rise,rise,dip"
+          "shapes": "rise,rise,level"
         },
         "xiaoxiao": {
           "carrier": "plain",
-          "matched": 2,
-          "shapes": "level,rise,level"
+          "matched": 3,
+          "shapes": "level,rise,fall"
         },
         "xiaozhen": {
           "carrier": "plain",
@@ -37574,7 +37594,7 @@
         "xiaorui": {
           "carrier": "plain",
           "matched": 2,
-          "shapes": "level,rise,level"
+          "shapes": "level,fall,fall"
         },
         "yunxi": {
           "carrier": "plain",
@@ -37707,8 +37727,8 @@
         },
         "xiaorui": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 3,
-          "shapes": "level,rise,dip"
+          "matched": 2,
+          "shapes": "level,rise,fall"
         },
         "yunxi": {
           "carrier": "mixed(t3+呢+plain+t3+呀)",
@@ -37826,8 +37846,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 3,
-          "shapes": "level,rise,dip"
+          "matched": 2,
+          "shapes": "level,fall,dip"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -37929,7 +37949,7 @@
         "xiaoshuang": {
           "carrier": "plain",
           "matched": 1,
-          "shapes": "fall,rise"
+          "shapes": "rise,rise"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -38030,8 +38050,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 1,
-          "shapes": "level,rise"
+          "matched": 2,
+          "shapes": "level,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -38165,7 +38185,7 @@
         "xiaoshuang": {
           "carrier": "plain",
           "matched": 1,
-          "shapes": "fall,rise,rise"
+          "shapes": "rise,rise,unclear"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -38298,8 +38318,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 1,
-          "shapes": "fall,dip,rise"
+          "matched": 2,
+          "shapes": "rise,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -38432,8 +38452,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 1,
-          "shapes": "fall,dip,rise"
+          "matched": 2,
+          "shapes": "unclear,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -38534,8 +38554,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 1,
-          "shapes": "fall,rise"
+          "matched": 2,
+          "shapes": "level,rise"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -38668,8 +38688,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(t3+啊+plain)",
-          "matched": 1,
-          "shapes": "level,fall,rise"
+          "matched": 2,
+          "shapes": "level,fall,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -38802,8 +38822,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢+t3+啊)",
-          "matched": 2,
-          "shapes": "fall,dip,fall"
+          "matched": 1,
+          "shapes": "rise,dip,low"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3+呢)",
@@ -38936,8 +38956,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 3,
-          "shapes": "rise,dip,fall"
+          "matched": 2,
+          "shapes": "rise,dip,level"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -38951,8 +38971,8 @@
         },
         "xiaorui": {
           "carrier": "plain",
-          "matched": 3,
-          "shapes": "rise,dip,fall"
+          "matched": 2,
+          "shapes": "rise,fall,fall"
         },
         "yunxi": {
           "carrier": "mixed(plain+t3+呢)",
@@ -39038,8 +39058,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(t3+呢+plain)",
-          "matched": 2,
-          "shapes": "dip,fall"
+          "matched": 1,
+          "shapes": "dip,rise"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -39173,7 +39193,7 @@
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
           "matched": 2,
-          "shapes": "rise,dip,unclear"
+          "shapes": "rise,dip,level"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3+呢)",
@@ -39187,8 +39207,8 @@
         },
         "xiaorui": {
           "carrier": "mixed(plain+t3+啊)",
-          "matched": 3,
-          "shapes": "rise,dip,fall"
+          "matched": 2,
+          "shapes": "rise,fall,fall"
         },
         "yunxi": {
           "carrier": "mixed(plain+t3+呢)",
@@ -39306,8 +39326,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 0,
-          "shapes": "fall,low,rise"
+          "matched": 1,
+          "shapes": "unclear,low,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -39441,7 +39461,7 @@
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
           "matched": 1,
-          "shapes": "rise,dip,rise"
+          "shapes": "rise,dip,unclear"
         },
         "xiaoxiao": {
           "carrier": "mixed(t3+呢+t3+啊)",
@@ -39574,8 +39594,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 3,
-          "shapes": "rise,dip,fall"
+          "matched": 2,
+          "shapes": "rise,dip,level"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3+呢)",
@@ -39982,8 +40002,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 1,
-          "shapes": "rise,rise"
+          "matched": 2,
+          "shapes": "rise,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -40104,8 +40124,8 @@
         },
         "yunxi": {
           "carrier": "mixed(t3+啊+t3+呢)",
-          "matched": 2,
-          "shapes": "level,dip"
+          "matched": 1,
+          "shapes": "fall,dip"
         },
         "yunhao": {
           "carrier": "mixed(plain+t3+呢)",
@@ -40218,8 +40238,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 2,
-          "shapes": "level,rise,rise"
+          "matched": 3,
+          "shapes": "level,rise,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -40234,7 +40254,7 @@
         "xiaorui": {
           "carrier": "plain",
           "matched": 2,
-          "shapes": "rise,rise,fall"
+          "shapes": "fall,rise,fall"
         },
         "yunxi": {
           "carrier": "plain",
@@ -40352,8 +40372,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 0,
-          "shapes": "dip,unclear,low"
+          "matched": 1,
+          "shapes": "level,unclear,low"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -40487,7 +40507,7 @@
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+啊)",
           "matched": 2,
-          "shapes": "fall,rise,dip"
+          "shapes": "unclear,rise,dip"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -40621,7 +40641,7 @@
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
           "matched": 2,
-          "shapes": "fall,rise,low"
+          "shapes": "unclear,rise,low"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -40754,8 +40774,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 0,
-          "shapes": "fall,level,rise"
+          "matched": 1,
+          "shapes": "unclear,level,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -40888,8 +40908,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 2,
-          "shapes": "rise,dip,rise"
+          "matched": 3,
+          "shapes": "rise,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3+呢)",
@@ -40990,8 +41010,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 1,
-          "shapes": "dip,rise"
+          "matched": 2,
+          "shapes": "level,rise"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -41124,8 +41144,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(t3+呢+plain)",
-          "matched": 2,
-          "shapes": "level,dip,rise"
+          "matched": 3,
+          "shapes": "level,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -41226,8 +41246,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 0,
-          "shapes": "fall,rise"
+          "matched": 2,
+          "shapes": "level,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -41329,7 +41349,7 @@
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
           "matched": 1,
-          "shapes": "fall,dip"
+          "shapes": "rise,dip"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -41432,8 +41452,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 0,
-          "shapes": "fall,rise"
+          "matched": 2,
+          "shapes": "level,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -41449,6 +41469,11 @@
           "carrier": "plain",
           "matched": 2,
           "shapes": "level,fall"
+        },
+        "yunxi": {
+          "carrier": "unknown",
+          "matched": 1,
+          "shapes": "fall,fall"
         },
         "yunhao": {
           "carrier": "plain",
@@ -41562,7 +41587,7 @@
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
           "matched": 2,
-          "shapes": "level,dip,rise"
+          "shapes": "unclear,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -41663,8 +41688,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 0,
-          "shapes": "fall,rise"
+          "matched": 1,
+          "shapes": "unclear,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -41883,7 +41908,7 @@
         "xiaorui": {
           "carrier": "plain",
           "matched": 1,
-          "shapes": "level,low"
+          "shapes": "level,fall"
         },
         "yunxi": {
           "carrier": "plain",
@@ -42001,8 +42026,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(t3+呀+t3+呢+plain)",
-          "matched": 2,
-          "shapes": "level,dip,rise"
+          "matched": 3,
+          "shapes": "level,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -42016,8 +42041,8 @@
         },
         "xiaorui": {
           "carrier": "plain",
-          "matched": 3,
-          "shapes": "level,dip,fall"
+          "matched": 2,
+          "shapes": "fall,dip,fall"
         },
         "yunxi": {
           "carrier": "mixed(plain+t3+呢)",
@@ -42104,7 +42129,7 @@
         "xiaoshuang": {
           "carrier": "plain",
           "matched": 1,
-          "shapes": "fall,rise"
+          "shapes": "rise,rise"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -42206,7 +42231,7 @@
         "xiaoshuang": {
           "carrier": "mixed(t3+呢+plain)",
           "matched": 1,
-          "shapes": "dip,rise"
+          "shapes": "dip,unclear"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -42321,6 +42346,11 @@
           "carrier": "plain",
           "matched": 1,
           "shapes": "fall,rise"
+        },
+        "xiaorui": {
+          "carrier": "unknown",
+          "matched": 1,
+          "shapes": "unclear,rise"
         },
         "yunxi": {
           "carrier": "plain",
@@ -42439,7 +42469,7 @@
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
           "matched": 2,
-          "shapes": "level,dip,level"
+          "shapes": "level,dip,unclear"
         },
         "xiaoxiao": {
           "carrier": "mixed(plain+t3+呢)",
@@ -42540,8 +42570,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 0,
-          "shapes": "fall,rise"
+          "matched": 2,
+          "shapes": "level,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -42776,8 +42806,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 1,
-          "shapes": "unclear,rise,rise"
+          "matched": 2,
+          "shapes": "unclear,rise,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -42787,7 +42817,7 @@
         "xiaozhen": {
           "carrier": "plain",
           "matched": 2,
-          "shapes": "level,low,fall"
+          "shapes": "level,dip,fall"
         },
         "xiaorui": {
           "carrier": "plain",
@@ -42995,8 +43025,8 @@
         },
         "xiaorui": {
           "carrier": "plain",
-          "matched": 2,
-          "shapes": "rise,dip"
+          "matched": 1,
+          "shapes": "rise,fall"
         },
         "yunxi": {
           "carrier": "mixed(plain+t3+呢)",
@@ -43082,8 +43112,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 1,
-          "shapes": "fall,rise"
+          "matched": 2,
+          "shapes": "level,rise"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -43216,8 +43246,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 2,
-          "shapes": "level,dip,rise"
+          "matched": 3,
+          "shapes": "level,dip,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -43236,8 +43266,8 @@
         },
         "yunxi": {
           "carrier": "mixed(plain+t3+啊+t3+呀)",
-          "matched": 2,
-          "shapes": "low,dip,fall"
+          "matched": 1,
+          "shapes": "low,fall,fall"
         },
         "yunhao": {
           "carrier": "plain",
@@ -43319,7 +43349,7 @@
         "xiaoshuang": {
           "carrier": "plain",
           "matched": 0,
-          "shapes": "fall,low"
+          "shapes": "unclear,unclear"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -43452,8 +43482,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 1,
-          "shapes": "fall,rise,rise"
+          "matched": 2,
+          "shapes": "rise,rise,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -43586,8 +43616,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(t3+啊+plain)",
-          "matched": 3,
-          "shapes": "level,rise,dip"
+          "matched": 2,
+          "shapes": "level,fall,dip"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -43601,8 +43631,8 @@
         },
         "xiaorui": {
           "carrier": "mixed(plain+t3+呢)",
-          "matched": 2,
-          "shapes": "level,unclear,low"
+          "matched": 1,
+          "shapes": "level,unclear,rise"
         },
         "yunxi": {
           "carrier": "mixed(plain+t3+啊)",
@@ -43688,8 +43718,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 0,
-          "shapes": "fall,rise"
+          "matched": 1,
+          "shapes": "unclear,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -43822,8 +43852,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "mixed(t3+啊+t3+呢)",
-          "matched": 3,
-          "shapes": "level,dip,fall"
+          "matched": 2,
+          "shapes": "level,dip,rise"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -43838,12 +43868,12 @@
         "xiaorui": {
           "carrier": "plain",
           "matched": 0,
-          "shapes": "dip,fall,unclear"
+          "shapes": "low,fall,unclear"
         },
         "yunxi": {
           "carrier": "mixed(t3+呢+plain)",
-          "matched": 1,
-          "shapes": "level,rise,unclear"
+          "matched": 0,
+          "shapes": "low,rise,unclear"
         },
         "yunhao": {
           "carrier": "plain",
@@ -43924,8 +43954,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 1,
-          "shapes": "rise,rise"
+          "matched": 2,
+          "shapes": "rise,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -44026,8 +44056,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 0,
-          "shapes": "fall,level"
+          "matched": 1,
+          "shapes": "level,level"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -44161,7 +44191,7 @@
         "xiaoshuang": {
           "carrier": "mixed(plain+t3+呢)",
           "matched": 1,
-          "shapes": "fall,dip,low"
+          "shapes": "unclear,dip,low"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -44176,7 +44206,7 @@
         "xiaorui": {
           "carrier": "mixed(plain+t3+啊)",
           "matched": 2,
-          "shapes": "unclear,dip,fall"
+          "shapes": "fall,dip,fall"
         },
         "yunxi": {
           "carrier": "plain",
@@ -44366,8 +44396,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 1,
-          "shapes": "level,rise"
+          "matched": 2,
+          "shapes": "level,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -44383,6 +44413,11 @@
           "carrier": "plain",
           "matched": 1,
           "shapes": "low,fall"
+        },
+        "yunxi": {
+          "carrier": "unknown",
+          "matched": 1,
+          "shapes": "fall,fall"
         },
         "yunhao": {
           "carrier": "plain",
@@ -44463,8 +44498,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 0,
-          "shapes": "fall,level"
+          "matched": 2,
+          "shapes": "level,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -44479,7 +44514,7 @@
         "xiaorui": {
           "carrier": "plain",
           "matched": 0,
-          "shapes": "low,level"
+          "shapes": "fall,level"
         },
         "yunxi": {
           "carrier": "plain",
@@ -44565,8 +44600,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 1,
-          "shapes": "level,rise"
+          "matched": 2,
+          "shapes": "level,fall"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -44581,7 +44616,7 @@
         "xiaorui": {
           "carrier": "plain",
           "matched": 1,
-          "shapes": "low,fall"
+          "shapes": "fall,fall"
         },
         "yunxi": {
           "carrier": "plain",
@@ -44667,8 +44702,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 2,
-          "shapes": "rise,fall"
+          "matched": 1,
+          "shapes": "rise,level"
         },
         "xiaoxiao": {
           "carrier": "plain",
@@ -44769,8 +44804,8 @@
       "takes": {
         "xiaoshuang": {
           "carrier": "plain",
-          "matched": 0,
-          "shapes": "fall,level"
+          "matched": 1,
+          "shapes": "level,level"
         },
         "xiaoxiao": {
           "carrier": "plain",

@@ -1,0 +1,41 @@
+Repair the octave-tracker bug that hid a third of the corpus
+
+The pitch tracker skips to half frequency on creak and breathy onsets. In
+Xiaoshuang's 妈 it holds ~390 Hz for eleven frames, drops to ~205 Hz for nine,
+then returns — a 10.8-semitone "fall" in a first tone. `stabiliseOctaves` should
+have caught it and could not: the slip was 11.6 semitones and the guard skipped
+anything at or under 12, so the commonest error in the corpus was the one case
+the repair was blind to. Her first tone measured as a fourth tone in 84% of
+clips, her fourth as a first, and the corpus looked worse than it is.
+
+A slip is now identified by two properties a real pitch movement does not have
+together: it is abrupt (>= 7 semitones from the previous frame, which speech
+never is) and it lands within 2.5 semitones of a whole octave. A low third tone
+followed by a high first really is nine semitones apart, and that is 3 from an
+octave, so it survives untouched — the property a flat threshold could not
+express, and why tightening the old one used to flatten third tones.
+
+Also fixed, both found while measuring:
+
+- A mixed take draws each tone from a different utterance, so the register
+  reference that decided `low` for one clip belonged to a set that never existed.
+  Verdicts are now recomputed across the clips that actually sit together, which
+  removed a 0.6-point disagreement between the manifest and the files on disk.
+- `--remeasure` re-derives the take log from clips already on disk, with no
+  synthesis and no network. Needed because a stored verdict computed by a broken
+  tracker describes a file nobody has; it also means a network outage can no
+  longer leave a corpus whose measurements are stale.
+
+Re-measured on unchanged audio, the repair alone took the corpus 78.0% -> 79.5%
+and fourth tones 75% -> 82%. After re-rendering what the throttled run could and
+re-measuring all 1,980 takes from disk: 75% level, 87% rise, 77% usable third
+tone (47% dip, 30% low), 82% fall, 79.9% overall.
+
+The third tone reads 77% where an earlier report said 80%, and that is the fix
+working: some misreadings had read as dips. The ratchets now assert 78% of clips
+and 75% of third tones, replacing a 65% floor that the previous commit message
+claimed to have raised but never did.
+
+Verified: learner tone scoring still separates all four contours, 840 generated
+drill trials across seven bands serve no clip measured as the wrong contour, and
+the full suite passes at 1,795 tests.

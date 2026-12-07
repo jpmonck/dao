@@ -239,6 +239,36 @@ test('extractPitchContour follows a falling glide through the WAV decoder', () =
   );
 });
 
+test('stabiliseOctaves repairs a whole run of slipped frames, not just one', () => {
+  // Measured on Xiaoshuang's 妈: the tracker holds ~390 Hz for eleven frames,
+  // drops to ~205 Hz — a half-frequency lock, 11.6 semitones down — for nine
+  // frames, then returns. Read as a contour that is a 10.8-semitone fall, which is
+  // why her first tone measured as a fourth tone in 84% of clips.
+  //
+  // The old threshold was 12 semitones, so a gap of 11.6 was *under* it and was
+  // skipped: the commonest slip in the corpus was the one case the repair could
+  // not see.
+  const slip = toSemitones([
+    363, 361, 379, 385, 383, 383, 384, 385, 387, 390, 395, 400, 400, 205, 206,
+    206, 206, 206, 207, 208, 209, 209, 400,
+  ]);
+  const repaired = stabiliseOctaves(slip);
+  const body = repaired.slice(2, 22);
+  assert.ok(
+    Math.max(...body.map(Math.abs)) < 2,
+    `the slipped frames should sit with the rest of the tone, got ${body.map((v) => v.toFixed(1)).join(',')}`,
+  );
+});
+
+test('stabiliseOctaves keeps a real leap that is not near an octave', () => {
+  // A low third tone followed by a high first really is nine semitones apart. That
+  // is 3 away from an octave, so it is movement, not a tracker error — the
+  // property a flat threshold cannot express and the reason T3 recall used to
+  // collapse when the threshold was tightened.
+  const leap = stabiliseOctaves([0, 0, 0, 0, 0, 9, 9, 9, 9]);
+  assert.deepEqual(leap, [0, 0, 0, 0, 0, 9, 9, 9, 9]);
+});
+
 test('stabiliseOctaves repairs single-frame octave slips and keeps real movement', () => {
   // A flat tone with two frames that dropped an octave: creak or a breathy
   // onset, the most common tracker failure in real speech.

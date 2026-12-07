@@ -328,25 +328,31 @@ export function dtwDistance(a: number[], b: number[]): number {
  * report "unavailable" instead of showing the learner a failure.
  */
 /**
- * Remove single-frame octave errors left by the pitch tracker.
+ * Remove octave errors left by the pitch tracker.
  *
  * A tracker that has locked onto the second harmonic is harmless here: every
  * frame is displaced by the same factor, and `toSemitones` is referenced to the
  * speaker's own median, so a uniform octave shift is invisible to the score.
- * What is *not* harmless is an occasional frame that jumps an octave or two —
- * creak at the end of a syllable, a breathy onset — because DTW pays for it as
- * a genuine pitch movement and the tone templates never contain such a step.
+ * What is *not* harmless is a frame that jumps an octave or two — creak at the
+ * end of a syllable, a breathy onset — because DTW pays for it as a genuine
+ * pitch movement and the tone templates never contain such a step.
  *
- * This pass compares each frame with the median of the five that precede it and,
- * when the gap reaches a whole octave, moves the frame by whole octaves towards
- * that reference. The threshold is one octave (12 semitones) on purpose: the
- * repair only has jurisdiction over gaps that are exactly the failure it is
- * named for. A tighter threshold clips T3, whose dip can legitimately reach
- * eight or nine semitones below the syllable's own median — measured on the
- * golden set, tightening to 8 dropped T3 recall from 33% to 20%. Excursions
- * beyond an octave inside one syllable are not modelled; nothing in Mandarin
- * needs them.
+ * A slip is identified by two properties together, and both are required:
  *
+ * - **Abrupt.** The frame is at least `maxStepSemitones` (7) from the one before
+ *   it. Speech does not move a whole octave in 20 ms; a real leap is spread over
+ *   many frames.
+ * - **Near a whole octave.** The jump lands within `OCTAVE_TOLERANCE` (2.5) of a
+ *   multiple of twelve. This is what keeps genuine movement intact: a low third
+ *   tone followed by a high first is a real 9-semitone leap, which is 3 away from
+ *   an octave and is therefore left alone. A flat threshold cannot tell the two
+ *   apart, and that is why the old one had to be set at 12 and why it then
+ *   silently skipped the commonest slip of all.
+ *
+ * The frame is snapped to the octave nearest the local reference rather than
+ * moved by the observed gap, so a run of slipped frames heals one frame at a
+ * time as the reference catches up.
+ * 
  * Non-finite values are dropped, matching the other contour helpers.
  *
  * **Input is semitones, never Hz.** The threshold is a semitone count and the
@@ -357,22 +363,32 @@ export function dtwDistance(a: number[], b: number[]): number {
  * `toSemitones` first, and use `anchorOctaves` in `speaker-space.ts` for a
  * whole-clip offset.
  */
-export function stabiliseOctaves(contour: ReadonlyArray<number>, maxStepSemitones = 12): number[] {
+export function stabiliseOctaves(contour: ReadonlyArray<number>, maxStepSemitones = 7): number[] {
   const values = contour.filter((value) => Number.isFinite(value));
   if (values.length < 3) return values;
 
   const out = [...values];
   for (let index = 1; index < out.length; index++) {
-    const reference = median(out.slice(Math.max(0, index - 5), index));
-    const gap = out[index] - reference;
-    if (Math.abs(gap) <= maxStepSemitones) continue;
-    const octaves = Math.round(gap / 12);
+    const step = out[index] - out[index - 1];
+    if (Math.abs(step) < maxStepSemitones) continue;
+    const octaves = Math.round(step / 12);
     if (octaves === 0) continue;
-    const corrected = out[index] - octaves * 12;
-    if (Math.abs(corrected - reference) < Math.abs(gap)) out[index] = corrected;
+    if (Math.abs(step - octaves * 12) > OCTAVE_TOLERANCE) continue;
+    // Anchor on the previous frame, which has already been corrected, rather than
+    // on a five-frame median: at the end of a syllable the median still remembers
+    // the high frames, and snapping towards it can move a genuine closing creak
+    // further from the truth than it started.
+    const anchor = out[index - 1];
+    const candidate = out[index] - Math.round((out[index] - anchor) / 12) * 12;
+    if (Math.abs(candidate - anchor) < Math.abs(out[index] - anchor)) {
+      out[index] = candidate;
+    }
   }
   return out;
 }
+
+/** How close to a whole octave an abrupt jump must land to count as a slip. */
+const OCTAVE_TOLERANCE = 2.5;
 
 export function scoreTone(
   observed: number[],
