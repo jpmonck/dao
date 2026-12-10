@@ -20,6 +20,7 @@
 import type { CharacterEntry, GrammarPoint, HskBand, Unit, Word } from "@/content/schema";
 import type { DialogueInput } from "@/lib/content/dialogues";
 import { applyToneSandhi, primaryTone, splitSyllables, tonePairKey, toneSequence } from "@/lib/content/pinyin";
+import { buildLexicon, segment, type Lexicon } from "@/lib/reading/segment";
 import {
   TONE_TEMPLATES,
   type AudioSegment,
@@ -40,6 +41,15 @@ export interface LessonSources {
   reviewGrammar?: GrammarPoint[];
   /** Words from earlier units of the same band, used for cross-day review. */
   reviewWords?: Word[];
+  /**
+   * The whole syllabus, used only to place word boundaries in a sentence.
+   *
+   * Segmenting with the learner's own vocabulary split 里面 into 里 + 面,
+   * because 里面 is not taught until later, and the backward build then asked
+   * the learner to say "面有什么". Word boundaries are a property of Chinese,
+   * not of what the learner knows yet, so this uses the full list.
+   */
+  syllabusWords?: Word[];
   /**
    * Every word taught before this unit, in syllabus order.
    *
@@ -203,8 +213,36 @@ function glossOf(word: Word): string {
 }
 
 function cleanGloss(gloss: string): string {
-  return gloss.replace(/^to\s+/i, "").replace(/\s*\(.*?\)\s*$/, "").trim();
+  const base = gloss.replace(/^to\s+/i, "").trim();
+  // The trailing-parenthetical strip used to match from the FIRST "(" once a
+  // gloss began with one, deleting the whole string: 也's meaning is
+  // "(adverb) also; both ... and ... (before predicates only)", which cleaned to
+  // "" and produced an empty spoken prompt.
+  const stripped = base.replace(/\s*\(.*?\)\s*$/, "").trim();
+  return stripped.length > 0 ? stripped : base;
 }
+
+/**
+ * A gloss short enough to say out loud as a cue.
+ *
+ * The dictionary writes 吗 as "question particle for yes-no questions" and 的
+ * as "possessive particle". That is the right amount of information on a
+ * vocabulary page and the wrong amount in an instruction the learner has four
+ * seconds to act on, so a cue keeps the first clause and drops the rest.
+ */
+function cueGloss(gloss: string): string {
+  const cleaned = cleanGloss(gloss);
+  if (cleaned.length <= 24) return cleaned;
+  // "question particle for yes-no questions" -> "question particle": the
+  // learner needs the category, not the definition.
+  const [head] = cleaned.split(/\s+for\s+/);
+  if (head && head.trim().length >= 8 && head.trim().length <= 28) return head.trim();
+  const firstClause = cleaned.split(/[;,]/)[0]?.trim() ?? cleaned;
+  if (firstClause.length > 0 && firstClause.length <= 24) return firstClause;
+  const short = cleaned.split(/\s+/).slice(0, 4).join(" ");
+  return short.length > 0 ? short : cleaned;
+}
+
 
 const HAN = /[\u3400-\u9fff]/;
 
@@ -245,19 +283,42 @@ export function usesOnlyMetVocabulary(zh: string, words: Word[]): boolean {
  * problem, not a cleaning one.
  */
 export function promptGlosses(words: Word[]): Map<string, string> {
-  const counts = new Map<string, number>();
-  for (const word of words) {
-    const key = cleanGloss(glossOf(word)).toLowerCase();
-    counts.set(key, (counts.get(key) ?? 0) + 1);
+  // Two cascades, because shortening a cue can create a collision that the
+  // cleaned gloss did not have: 只 ("classifier for certain animals") and 本
+  // ("classifier for books, periodicals, files, etc.") are distinct until both
+  // cues are cut to "classifier", at which point the learner hears one word and
+  // two answers are right.
+  const cues = new Map<string, string>();
+  for (const word of words) cues.set(word.id, cueGloss(glossOf(word)));
+  const cueCounts = new Map<string, number>();
+  for (const cue of cues.values()) {
+    const key = cue.toLowerCase();
+    cueCounts.set(key, (cueCounts.get(key) ?? 0) + 1);
   }
+
+  const cleaned = new Map<string, string>();
+  for (const word of words) {
+    const cue = cues.get(word.id) ?? "";
+    cleaned.set(
+      word.id,
+      (cueCounts.get(cue.toLowerCase()) ?? 0) > 1 ? cleanGloss(glossOf(word)) : cue,
+    );
+  }
+  const cleanedCounts = new Map<string, number>();
+  for (const value of cleaned.values()) {
+    const key = value.toLowerCase();
+    cleanedCounts.set(key, (cleanedCounts.get(key) ?? 0) + 1);
+  }
+
   const out = new Map<string, string>();
   for (const word of words) {
-    const key = cleanGloss(glossOf(word)).toLowerCase();
-    const prompt =
-      (counts.get(key) ?? 0) > 1
+    const value = cleaned.get(word.id) ?? "";
+    out.set(
+      word.id,
+      (cleanedCounts.get(value.toLowerCase()) ?? 0) > 1
         ? glossOf(word).replace(/^to\s+/i, "").trim()
-        : cleanGloss(glossOf(word));
-    out.set(word.id, prompt);
+        : value,
+    );
   }
   return out;
 }
@@ -266,17 +327,33 @@ export function promptGlosses(words: Word[]): Map<string, string> {
  * Rebuild a sentence backwards: the last chunk is taught first, then extended
  * leftwards. Pimsleur's backwards build-up targets prosody and final particles,
  * which is where learners most often lose the tone contour.
+ *
+ * Cuts land on word boundaries. The first version divided by character count,
+ * so a six-character question was split 你是老 / 师吗: the learner was asked to
+ * say "nǐ shì lǎo", a fragment that is not a word, and then got the rest. 56 of
+ * 175 lessons did that. A chunk the learner cannot parse teaches a wrong
+ * grouping, which is worse than no build at all.
  */
-function backwardChunks(sentence: string, maxChunks = 3): string[] {
-  const chars = Array.from(sentence);
-  if (chars.length <= 5) return [sentence];
-  const chunks = Math.min(maxChunks, Math.max(2, Math.round(chars.length / 6)));
-  const size = Math.ceil(chars.length / chunks);
-  const parts: string[] = [];
-  for (let i = chars.length; i > 0; i -= size) {
-    parts.push(chars.slice(Math.max(0, i - size), i).join(""));
+function backwardChunks(sentence: string, lexicon: Lexicon, maxChunks = 3): string[] {
+  const starts = segment(sentence, lexicon)
+    .filter((token) => token.kind === "word" || token.kind === "char")
+    .map((token) => token.start);
+  if (starts.length <= 1) return [sentence];
+
+  const groups = Math.min(maxChunks, starts.length);
+  const starts_descending = new Set<number>();
+  for (let group = 1; group < groups; group += 1) {
+    const at = starts[Math.min(Math.round((group * starts.length) / groups), starts.length - 1)];
+    if (at !== undefined && at > 0) starts_descending.add(at);
   }
-  return parts; // rightmost first
+  const chunks = [...starts_descending]
+    .sort((a, b) => b - a)
+    // A suffix can begin on punctuation ("，我们明天再来吧"); drop it so the
+    // learner is not asked to say a comma.
+    .map((at) => sentence.slice(at).replace(/^[，、。；：！？\s]+/, ""))
+    .filter((chunk) => chunk.length > 0);
+  chunks.push(sentence);
+  return chunks;
 }
 
 function sentenceToneHint(sentence: string): string {
@@ -398,8 +475,12 @@ export function buildLessonScript(sources: LessonSources): LessonScript {
   }
 
   // ---- Ear: tone identification ------------------------------------------
-  t.begin("ear");
   const earWords = pickEvenly(toneAskingWords(words), Math.min(4, words.length));
+  // A unit of nothing but multi-syllable mixed-tone words has no honest
+  // "which tone did you hear?" question (hsk2-u014 is the one), so the section
+  // is skipped rather than opened with a promise it cannot keep.
+  if (earWords.length > 0) {
+  t.begin("ear");
   t.add({
     kind: "narrate",
     speak: {
@@ -456,33 +537,46 @@ export function buildLessonScript(sources: LessonSources): LessonScript {
       durationMs: 3000,
     });
   }
+  }
 
   // ---- Mouth: backward build-up ------------------------------------------
   t.begin("mouth");
   const buildSentence = chooseSentence(grammar, metWords, sources.dialogue);
+  const lexicon = buildLexicon(
+    (sources.syllabusWords ?? metWords).map((word) => ({
+      hanzi: word.hanzi,
+      frequency: word.frequency,
+    })),
+  );
+  const chunks = buildSentence ? backwardChunks(buildSentence.zh, lexicon) : [];
+  // Only claim a build-up when there is more than one step. A short line is one
+  // chunk, and telling the learner "we build it from the end" and then playing
+  // the whole line makes them think they missed a step.
+  const mouthIntro =
+    chunks.length > 1
+      ? "Now your mouth. We build the sentence from the end, the way you actually produce it under pressure."
+      : "Now your mouth. One line, then you say it back.";
   t.add({
     kind: "narrate",
-    speak: {
-      text: "Now your mouth. We build the sentence from the end, the way you actually produce it under pressure.",
-      lang: "en",
-    },
-    durationMs: 6600,
+    speak: { text: mouthIntro, lang: "en" },
+    durationMs: Math.max(4000, Math.round(mouthIntro.length * 55)),
   });
 
   if (buildSentence) {
-    const chunks = backwardChunks(buildSentence.zh);
-    let assembled = "";
     chunks.forEach((chunk, index) => {
-      assembled = chunk + assembled;
+      // Each chunk is a suffix of the whole line, so it is its own display: the
+      // assembled text is the chunk, not a concatenation of the pieces.
       t.add({
         kind: index === 0 ? "model" : "chunk",
         speaker: "tutor",
         speak: { text: chunk, lang: "zh", rate: 0.78 },
         display: {
           kind: "sentence",
-          hanzi: assembled,
+          hanzi: chunk,
           pinyin: undefined,
-          gloss: index === 0 ? buildSentence.en ?? undefined : undefined,
+          // The English belongs to the whole line, so it goes on the last
+          // chunk: putting "I am a student" beside 学生 alone is a mistranslation.
+          gloss: index === chunks.length - 1 ? buildSentence.en ?? undefined : undefined,
         },
         audioKey: `s:${chunk}`,
         prompt: index === 0 ? "Listen, then repeat." : "Add the front. Say the whole line.",
@@ -533,6 +627,23 @@ export function buildLessonScript(sources: LessonSources): LessonScript {
     const tones = toneSequence(word.pinyin);
     const sandhi = applyToneSandhi(tones);
     const changed = sandhi.some((tone, i) => tone !== tones[i]);
+    // One prompt for every contour was wrong: 学生 (2 + light) was introduced
+    // with "including the drop", and 什么 has no drop either. Name the shape the
+    // learner is actually being asked to copy.
+    const shapeHint = (() => {
+      const tones = sandhi.filter((tone) => tone !== 0);
+      const neutral = sandhi.some((tone) => tone === 0);
+      const names: string[] = [];
+      for (const tone of tones) {
+        names.push(
+          tone === 1 ? "level" : tone === 2 ? "rising" : tone === 3 ? "dipping" : "falling",
+        );
+      }
+      const described = names.length > 0 ? names.join(" then ") : "flat";
+      return neutral
+        ? `Copy the contour: ${described}, then a light final syllable.`
+        : `Copy the contour: ${described}.`;
+    })();
     t.add({
       kind: "contrast",
       speaker: "tutor",
@@ -547,8 +658,8 @@ export function buildLessonScript(sources: LessonSources): LessonScript {
       toneTemplate: TONE_TEMPLATES[primaryTone(word.pinyin)],
       audioKey: word.audioKey,
       prompt: changed
-        ? `Note: written ${tones.join("-")}, spoken ${sandhi.join("-")} because of third-tone sandhi.`
-        : "Copy the contour exactly, including the drop.",
+        ? `Note: written ${tones.join("-")}, spoken ${sandhi.join("-")} because of third-tone sandhi. ${shapeHint}`
+        : shapeHint,
     });
     t.wait(3200);
   }
@@ -556,7 +667,27 @@ export function buildLessonScript(sources: LessonSources): LessonScript {
   // ---- Chunks: vocabulary with expanding recall --------------------------
   t.begin("chunk");
   const budget = TEACH_BUDGET[band] ?? 20;
-  const ordered = pickTeachOrder(words);
+  // The lesson's own sentences are the context a word is taught in, so they set
+  // the order — but only the sentences it will actually speak: the mouth line,
+  // the shadowing lines, the dialogue the exchange is built from. Every grammar
+  // example in the unit is not the same thing; 的 appears in an example this
+  // unit never reads aloud, which is how it became the first word taught.
+  const shadowSentences = grammar
+    .flatMap((point) => point.examples)
+    .filter(
+      (example) =>
+        example.zh &&
+        isSpeakableExample(example.zh) &&
+        Array.from(example.zh).length >= 4 &&
+        usesOnlyMetVocabulary(example.zh, metWords),
+    )
+    .slice(0, 4);
+  const lessonSentences = [
+    buildSentence?.zh,
+    ...shadowSentences.map((example) => example.zh),
+    ...(sources.dialogue?.turns.map((turn) => turn.hanzi) ?? []),
+  ].filter((sentence): sentence is string => Boolean(sentence));
+  const ordered = pickTeachOrder(words, lessonSentences, unit.canDo ?? []);
   const coreWords = ordered.slice(0, Math.min(budget, ordered.length));
   t.add({
     kind: "narrate",
@@ -639,17 +770,6 @@ export function buildLessonScript(sources: LessonSources): LessonScript {
 
   // Shadowing: full sentences at natural speed. Perception of connected speech
   // is a separate skill from word recognition, so it gets its own block.
-  const shadowSentences = grammar
-    .flatMap((g) => g.examples)
-    .filter(
-      (e) =>
-        e.zh &&
-        isSpeakableExample(e.zh) &&
-        Array.from(e.zh).length >= 4 &&
-        usesOnlyMetVocabulary(e.zh, metWords),
-    )
-    .slice(0, 4);
-
   if (shadowSentences.length > 0) {
     t.add({
       kind: "narrate",
@@ -769,7 +889,16 @@ export function buildLessonScript(sources: LessonSources): LessonScript {
     kind: "summary",
     speaker: "narrator",
     speak: {
-      text: `That is unit ${unit.index}. ${words.length} words, ${grammar.length || "no new"} grammar pattern${grammar.length === 1 ? "" : "s"}. These now go into your review queue on a schedule, so nothing here depends on you remembering today.`,
+      // The close used to say "N words, M grammar patterns. These now go into
+      // your review queue", which is true of the words and false of the
+      // grammar: the review deck is words only, and the grammar points are
+      // read on the unit page, not scheduled for recall. Saying both now go
+      // into the queue invites a learner to wait for grammar cards that never
+      // arrive.
+      text:
+        grammar.length > 0
+          ? `That is unit ${unit.index}. ${words.length} words are now in your review queue on a schedule, so nothing here depends on you remembering today. The ${grammar.length} grammar pattern${grammar.length === 1 ? "" : "s"} from this unit ${grammar.length === 1 ? "is" : "are"} written out on the unit page whenever you want to look.`
+          : `That is unit ${unit.index}. ${words.length} words are now in your review queue on a schedule, so nothing here depends on you remembering today.`,
       lang: "en",
     },
     display: {
@@ -868,25 +997,28 @@ function pickEvenly<T>(items: T[], count: number): T[] {
  */
 export function toneAskingWords(words: Word[]): Word[] {
   const askable = (word: Word): boolean => {
-    const tones = toneSequence(word.pinyin).filter((tone) => tone !== 0);
+    const tones = toneSequence(word.pinyin);
     if (tones.length === 0) return false;
+    // A neutral syllable is a second pitch inside the same word: 谢谢 is a
+    // fourth tone then a light one, 爸爸 likewise. Dropping the neutral before
+    // comparing made those look like single-tone words, so the lesson asked
+    // "which tone did you hear?" about a word that plainly has two.
+    if (tones.some((tone) => tone === 0)) return false;
     if (!tones.every((tone) => tone === tones[0])) return false;
-    const spoken = applyToneSandhi(toneSequence(word.pinyin)).filter((tone) => tone !== 0);
+    const spoken = applyToneSandhi(tones);
     return spoken.length === tones.length && spoken.every((tone, index) => tone === tones[index]);
   };
 
   const same = words.filter(askable);
   if (same.length > 0) return same;
 
-  // Falling back to the unit's own words is only safe while the words are
-  // sandhi-stable; a unit of nothing but 3-3 pairs still yields a single-answer
-  // trial from its single syllables.
-  const stable = words.filter((word) => {
+  // One syllable has one tone and cannot undergo sandhi, so it is always
+  // honest to ask about. This is the fallback for a unit of nothing but
+  // multi-syllable mixed-tone words.
+  return words.filter((word) => {
     const tones = toneSequence(word.pinyin);
-    const spoken = applyToneSandhi(tones);
-    return tones.length === spoken.length && tones.every((tone, index) => tone === spoken[index]);
+    return tones.length === 1 && tones[0] !== 0;
   });
-  return stable.length > 0 ? stable : words;
 }
 
 function pickCoreWords(words: Word[], count: number): Word[] {
@@ -896,11 +1028,46 @@ function pickCoreWords(words: Word[], count: number): Word[] {
 }
 
 /**
- * Teaching order: frequent, short, and concrete words first. Frequency data is
- * sparse for the newest syllabus entries, so unknown frequency sorts last.
+ * Teaching order.
+ *
+ * Frequency order is right for a dictionary and wrong for a lesson: 的 is the
+ * most frequent character in Chinese, so Unit 1 used to open by asking a
+ * complete beginner to say "possessive particle". Meanwhile 你好 — the word the
+ * unit's own can-do statement promises ("说你好、再见") — arrived seven minutes
+ * in.
+ *
+ * So: words the unit's can-do statement names come first, then words the lesson
+ * actually uses, in the order it uses them, then the rest by frequency. A word
+ * with no context in this lesson lands last, which is where 的 belongs in a
+ * unit that never puts it in a sentence.
  */
-function pickTeachOrder(words: Word[]): Word[] {
+function pickTeachOrder(words: Word[], sentences: string[] = [], canDo: string[] = []): Word[] {
+  // Only phrases count. A single character matches inside longer strings by
+  // coincidence: "说出自己的名字" contains 的, which is how the possessive
+  // particle still came first in Unit 1.
+  const namedInCanDo = (word: Word): boolean =>
+    Array.from(word.hanzi).length >= 2 && canDo.some((line) => line.includes(word.hanzi));
+  const firstUse = new Map<string, number>();
+  sentences.forEach((sentence, index) => {
+    for (const word of words) {
+      if (!firstUse.has(word.id) && sentence.includes(word.hanzi)) firstUse.set(word.id, index);
+    }
+  });
+
+  const tier = (word: Word): number => {
+    if (namedInCanDo(word)) return 0;
+    return firstUse.has(word.id) ? 1 : 2;
+  };
+
   return [...words].sort((a, b) => {
+    const ta = tier(a);
+    const tb = tier(b);
+    if (ta !== tb) return ta - tb;
+    if (ta === 1) {
+      const ua = firstUse.get(a.id) ?? 0;
+      const ub = firstUse.get(b.id) ?? 0;
+      if (ua !== ub) return ua - ub;
+    }
     const fa = a.frequency ?? Number.MAX_SAFE_INTEGER;
     const fb = b.frequency ?? Number.MAX_SAFE_INTEGER;
     if (fa !== fb) return fa - fb;

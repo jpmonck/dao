@@ -7,6 +7,8 @@ import {
   toneAskingWords,
   usesOnlyMetVocabulary,
 } from "@/lib/audio/build-lesson";
+import { toneSequence } from "@/lib/content/pinyin";
+import { buildLexicon, segment } from "@/lib/reading/segment";
 import {
   getLessonScript,
   getReviewGrammar,
@@ -14,6 +16,7 @@ import {
   getUnit,
   getUnits,
   getWord,
+  getWords,
   getWordsTaughtBefore,
 } from "@/lib/content/load";
 
@@ -235,7 +238,11 @@ describe("ear training items", () => {
   const word = (hanzi: string, pinyin: string) =>
     ({ hanzi, pinyin } as unknown as Parameters<typeof toneAskingWords>[0][number]);
 
-  it("never asks which tone a mixed-tone word is", () => {
+  it("never asks which tone a word with two pitches is", () => {
+    // 谢谢 is a fourth tone then a light one, 学生 a second then a light one.
+    // Asking "which tone did you hear?" about either has no single true answer,
+    // and the old filter hid this by deleting the neutral syllable before
+    // checking that the remaining tones agreed.
     const asked = toneAskingWords([
       word("大家", "dà jiā"),
       word("谢谢", "xiè xie"),
@@ -244,16 +251,15 @@ describe("ear training items", () => {
     ]);
     assert.deepEqual(
       asked.map((entry) => entry.hanzi),
-      ["谢谢", "学生", "一"],
+      ["一"],
     );
   });
 
-  it("falls back to the unit's own words when nothing is askable", () => {
-    const asked = toneAskingWords([word("大家", "dà jiā")]);
-    assert.deepEqual(
-      asked.map((entry) => entry.hanzi),
-      ["大家"],
-    );
+  it("asks nothing rather than asking a question with no right answer", () => {
+    // A unit of only multi-syllable mixed-tone words has no honest tone trial.
+    // The section is skipped; the alternative is a 50/50 guess marked wrong.
+    const asked = toneAskingWords([word("大家", "dà jiā"), word("学生", "xué sheng")]);
+    assert.deepEqual(asked, []);
   });
 
   it("never asks a tone that sandhi has already changed", () => {
@@ -388,5 +394,162 @@ describe("the opening promise", () => {
       segment.speak?.text?.includes("new words"),
     );
     assert.match(opening?.speak?.text ?? "", /By the end you will recognise/);
+  });
+});
+
+describe("the beginner's first ten minutes", () => {
+  /** The chunks of the backward build, oldest first. */
+  function mouthChunks(unitId: string): string[] {
+    const built = getLessonScript(unitId);
+    assert.ok(built);
+    return built.script.segments
+      .filter((s) => s.section === "mouth" && (s.kind === "model" || s.kind === "chunk"))
+      .map((s) => s.speak?.text ?? "");
+  }
+
+  it("cuts the backward build on word boundaries, never mid-word", () => {
+    // Character-count chunking split 你是老师吗 as 你是老 / 师吗, asking the
+    // learner to say "nǐ shì lǎo" — a fragment that is not a word. 56 of 175
+    // lessons did this. A chunk boundary has to be a boundary in Chinese.
+    const lexicon = buildLexicon(
+      getWords().map((word) => ({ hanzi: word.hanzi, frequency: word.frequency })),
+    );
+    const broken: string[] = [];
+    for (const unit of getUnits()) {
+      const chunks = mouthChunks(unit.id);
+      if (chunks.length < 2) continue;
+      const full = chunks[chunks.length - 1];
+      const starts = new Set<number>([0]);
+      let offset = 0;
+      for (const token of segment(full, lexicon)) {
+        starts.add(offset);
+        offset += token.text.length;
+      }
+      for (const chunk of chunks) {
+        const at = full.indexOf(chunk);
+        if (at < 0 || !starts.has(at)) {
+          broken.push(`${unit.id}: "${chunk}" inside "${full}"`);
+          break;
+        }
+      }
+    }
+    assert.deepEqual(broken.slice(0, 6), []);
+  });
+
+  it("puts the English gloss on the whole line, not on its last fragment", () => {
+    // 学生。 was displayed as "I am a student." when it was the first chunk of
+    // 我是学生。 — a mistranslation shown to someone who cannot yet tell.
+    const built = getLessonScript("hsk1-u001");
+    assert.ok(built);
+    const mouth = built.script.segments.filter(
+      (s) => s.section === "mouth" && (s.kind === "model" || s.kind === "chunk"),
+    );
+    assert.ok(mouth.length >= 2);
+    const first = mouth[0];
+    const last = mouth[mouth.length - 1];
+    assert.equal(first.display?.kind === "sentence" ? first.display.gloss : "x", undefined);
+    assert.ok(last.display?.kind === "sentence" && last.display.gloss);
+  });
+
+  it("teaches the word the unit promises before a bare particle", () => {
+    // Unit 1's can-do list starts with 说你好、再见, but frequency order opened
+    // the lesson with 的, glossed "possessive particle", seven minutes before
+    // 你好 — the first Chinese a beginner should hear.
+    const built = getLessonScript("hsk1-u001");
+    assert.ok(built);
+    const taught = built.script.segments
+      .filter((s) => s.section === "chunk" && s.kind === "model")
+      .map((s) => s.display?.kind === "word" ? s.display.hanzi : "");
+    const hello = taught.indexOf("你好");
+    const particle = taught.indexOf("的");
+    assert.ok(hello >= 0, "你好 is taught");
+    assert.ok(particle === -1 || hello < particle, `你好 before 的 in ${taught.join(" ")}`);
+  });
+
+  it("never opens the ear section when no word has one answer", () => {
+    for (const unit of getUnits()) {
+      const built = getLessonScript(unit.id);
+      if (!built) continue;
+      const trials = built.script.segments.filter((s) => s.kind === "toneTrial");
+      const narrations = built.script.segments.filter(
+        (s) => s.section === "ear" && s.kind === "narrate",
+      );
+      if (trials.length === 0) {
+        assert.deepEqual(narrations, [], `${unit.id} promises ears with no question`);
+      }
+      for (const trial of trials) {
+        const pinyin = trial.expect?.pinyin ?? "";
+        assert.ok(
+          !toneSequence(pinyin).includes(0),
+          `${unit.id}: ${trial.display?.kind === "tone" ? trial.display.character : "?"} has a neutral syllable`,
+        );
+      }
+    }
+  });
+});
+
+describe("spoken prompts a learner can act on", () => {
+  const unitWords = (unitId: string) => {
+    const unit = getUnit(unitId);
+    assert.ok(unit);
+    return unit.wordIds
+      .map((id) => getWord(id))
+      .filter((word): word is NonNullable<typeof word> => Boolean(word));
+  };
+
+  it("never says an empty prompt", () => {
+    const empty: string[] = [];
+    for (const unit of getUnits()) {
+      const built = getLessonScript(unit.id);
+      if (!built) continue;
+      for (const segment of built.script.segments) {
+        const spoken = segment.speak?.lang === "en" ? segment.speak.text : undefined;
+        if (spoken !== undefined && spoken.trim().length === 0) {
+          empty.push(`${unit.id}: ${segment.kind}`);
+        }
+      }
+    }
+    assert.deepEqual(empty.slice(0, 6), []);
+  });
+
+  it("keeps a cue short enough to answer in four seconds", () => {
+    // 吗 used to be prompted as "question particle for yes-no questions":
+    // thirteen words spoken while a four-second clock ran.
+    const prompts = promptGlosses(unitWords("hsk1-u001"));
+    const ma = unitWords("hsk1-u001").find((word) => word.hanzi === "吗");
+    assert.ok(ma);
+    assert.equal(prompts.get(ma.id), "question particle");
+  });
+
+  it("never gives two words in one unit the same cue", () => {
+    for (const unit of getUnits()) {
+      const words = unitWords(unit.id);
+      const prompts = promptGlosses(words);
+      const seen = new Map<string, string>();
+      for (const word of words) {
+        const prompt = (prompts.get(word.id) ?? "").toLowerCase();
+        const previous = seen.get(prompt);
+        assert.equal(previous, undefined, `${unit.id}: ${previous} and ${word.hanzi} both "${prompt}"`);
+        seen.set(prompt, word.hanzi);
+      }
+    }
+  });
+});
+
+describe("the closing summary", () => {
+  it("does not promise grammar cards in the review queue", () => {
+    // The deck holds words only. Saying "16 words, 4 grammar patterns. These
+    // now go into your review queue" told a learner to wait for cards that do
+    // not exist.
+    for (const unit of getUnits()) {
+      const built = getLessonScript(unit.id);
+      if (!built) continue;
+      const close = built.script.segments.find((s) => s.kind === "summary" && s.section === "close");
+      const text = close?.speak?.text ?? "";
+      assert.ok(!/grammar patterns?\. These now go/.test(text), unit.id);
+      if (text) {
+        assert.ok(!/grammar/i.test(text) || /unit page/i.test(text), `${unit.id}: ${text}`);
+      }
+    }
   });
 });

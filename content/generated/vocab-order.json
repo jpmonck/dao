@@ -13,7 +13,7 @@
     "droppedWithoutGloss": 10004,
     "droppedUnreadable": 435,
     "droppedOutsideRange": 10,
-    "sharedGlosses": 3222
+    "sharedGlosses": 3223
   },
   "entries": [
     {
@@ -27555,7 +27555,7 @@
     {
       "hanzi": "金子",
       "pinyin": "Jīn zǐ",
-      "gloss": "Kaneko",
+      "gloss": "gold",
       "count": 1352,
       "rank": 3443,
       "band": 6

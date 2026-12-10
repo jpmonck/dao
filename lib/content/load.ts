@@ -286,6 +286,7 @@ export function getLessonScript(unitId: string): BuiltLesson | null {
     reviewWords: getReviewWords(unit),
     reviewGrammar: getReviewGrammar(unit),
     earlierWords: getWordsTaughtBefore(unit),
+    syllabusWords: load().words,
     dialogue: getDialogue(unitId),
   });
   const audioKeys = scriptAudioKeys(script);
