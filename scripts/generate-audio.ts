@@ -21,7 +21,12 @@ import { execFileSync } from "node:child_process";
 
 import type { HskBand } from "@/content/schema";
 import { HSK_BANDS } from "@/content/schema";
-import { getLessonScript, getUnits, getWordsForUnit } from "@/lib/content/load";
+import {
+  getCharacters,
+  getLessonScript,
+  getUnits,
+  getWordsForUnit,
+} from "@/lib/content/load";
 import {
   COST_PER_MILLION_CHARS,
   estimateCostUsd,
@@ -220,6 +225,36 @@ function collectItems(scripts: LessonScript[]): PlanItem[] {
     }
   }
 
+  return Array.from(bySlug.values());
+}
+
+/**
+ * One clip per character, keyed `c<codepoint>`.
+ *
+ * The character page is where a learner meets a character on its own, before
+ * any word contains it, and it had no recorded audio at all: 3,088 characters
+ * played through browser speech, or said nothing when no Mandarin voice was
+ * installed. A character's clip is usually the same sound as the one-syllable
+ * word for it, so most of these files already exist and only the key is new.
+ */
+function collectCharacterItems(): PlanItem[] {
+  const bySlug = new Map<string, PlanItem>();
+  for (const character of getCharacters()) {
+    if (!character.audioKey || !character.hanzi) continue;
+    const slug = slugFor(character.hanzi, "zh");
+    const existing = bySlug.get(slug);
+    if (existing) {
+      existing.audioKeys.add(character.audioKey);
+      continue;
+    }
+    bySlug.set(slug, {
+      slug,
+      lang: "zh",
+      text: character.hanzi,
+      voice: voiceFor("tutor", "zh"),
+      audioKeys: new Set([character.audioKey]),
+    });
+  }
   return Array.from(bySlug.values());
 }
 
@@ -436,12 +471,33 @@ async function main(): Promise<void> {
   // lesson does not drill. Merge by slug so a word already recorded as part of
   // a lesson keeps that clip rather than a second copy.
   const wordItems = collectWordItems(units);
-  const lessonSlugs = new Set(items.map((item) => item.slug));
-  const wordsOnly = wordItems.filter((item) => !lessonSlugs.has(item.slug));
-  for (const item of wordItems) {
-    if (lessonSlugs.has(item.slug)) continue;
-    items.push(item);
-  }
+  const characterItems = collectCharacterItems();
+  /**
+   * Merge by file, never drop.
+   *
+   * Two keys can name the same sound: the word 一 and the character 一 are one
+   * file, and so is a one-syllable word and its character. Dropping the second
+   * key would leave the manifest without a mapping for the character page even
+   * though the audio exists, which is exactly the bug this collection was
+   * written to find.
+   */
+  const bySlug = new Map(items.map((item) => [item.slug, item]));
+  const countNew = (incoming: PlanItem[]): number => {
+    let added = 0;
+    for (const item of incoming) {
+      const existing = bySlug.get(item.slug);
+      if (existing) {
+        for (const key of item.audioKeys) existing.audioKeys.add(key);
+        continue;
+      }
+      bySlug.set(item.slug, item);
+      items.push(item);
+      added += 1;
+    }
+    return added;
+  };
+  const wordsOnly = countNew(wordItems);
+  const characterOnly = countNew(characterItems);
   const allCount = items.length;
   if (options.limit !== undefined) items = items.slice(0, options.limit);
 
@@ -452,7 +508,8 @@ async function main(): Promise<void> {
     `  unique files:    ${formatNumber(items.length)}` +
       (options.limit !== undefined ? ` (of ${formatNumber(allCount)}, --limit ${options.limit})` : ""),
   );
-  console.log(`  word-only clips: ${formatNumber(wordsOnly.length)}`);
+  console.log(`  word-only clips: ${formatNumber(wordsOnly)}`);
+  console.log(`  char-only clips: ${formatNumber(characterOnly)}`);
 
   if (items.length === 0) {
     console.log("  nothing to do: no segments with both speak.text and audioKey.");

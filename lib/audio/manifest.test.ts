@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { getUnits, getWordsForUnit } from "@/lib/content/load";
+import { getCharacters, getUnits, getWordsForUnit } from "@/lib/content/load";
 
 import {
   audioForKeys,
@@ -212,6 +212,26 @@ describe("every word has a clip", () => {
         if (!url) missing.push(`${word.id} ${word.hanzi}`);
         else if (!index.base && !localClipExists(url)) missing.push(`${word.id} ${word.hanzi} (no file)`);
       }
+    }
+    assert.deepEqual(missing.slice(0, 10), []);
+  });
+});
+
+describe("every character has a clip", () => {
+  /**
+   * The character page is where a character is met on its own, before any word
+   * that contains it, and it had no recorded audio: 3,088 characters fell back
+   * to browser speech. Most character clips are the same sound as the
+   * one-syllable word for them, so only the `c<codepoint>` key was missing.
+   */
+  it("resolves every syllabus character's audio key, on disk", () => {
+    const index = audioIndex();
+    if (Object.keys(index.entries).length === 0) return;
+    const missing: string[] = [];
+    for (const character of getCharacters()) {
+      const url = audioUrlForKey(character.audioKey, index);
+      if (!url) missing.push(`${character.id} ${character.hanzi}`);
+      else if (!index.base && !localClipExists(url)) missing.push(`${character.id} ${character.hanzi} (no file)`);
     }
     assert.deepEqual(missing.slice(0, 10), []);
   });
