@@ -212,14 +212,35 @@ function glossOf(word: Word): string {
   return word.meanings[0] ?? "";
 }
 
+/** Dictionary part-of-speech tags are not meaning: "(pronoun) this; these". */
+const PART_OF_SPEECH =
+  /^\((?:pronoun|adverb|adjective|noun|verb|conjunction|preposition|particle|interjection|numeral|measure word|classifier|auxiliary|suffix|prefix|onomatopoeia|idiom|surname|name|literary|informal|formal|colloquial|dialect|euphemism|courteous|honorific|archaic|old)\)\s*/i;
+
+/** Words that mark a bracket as a usage note rather than part of the meaning. */
+const USAGE_NOTE =
+  /\b(?:only|used|before|after|often|usually|as opposed|instead|esp\.|especially|lit\.|literal|fig\.|figurative|when|if|in questions|rhetorical)\b/i;
+
 function cleanGloss(gloss: string): string {
-  const base = gloss.replace(/^to\s+/i, "").trim();
-  // The trailing-parenthetical strip used to match from the FIRST "(" once a
-  // gloss began with one, deleting the whole string: 也's meaning is
-  // "(adverb) also; both ... and ... (before predicates only)", which cleaned to
-  // "" and produced an empty spoken prompt.
-  const stripped = base.replace(/\s*\(.*?\)\s*$/, "").trim();
-  return stripped.length > 0 ? stripped : base;
+  const base = gloss.replace(/^to\s+/i, "").replace(PART_OF_SPEECH, "").trim();
+  // A trailing parenthetical is a usage note only when it is one: "(before
+  // predicates only)", "(as opposed to informal 你)". Stripping every trailing
+  // bracket also deleted grammar the prompt needs: 你们 is "you (plural)", and
+  // "you" tells a beginner nothing about which 你 to say. Short brackets are
+  // part of the meaning and stay.
+  const note = base.match(/\s*\((.*?)\)\s*$/);
+  if (note && ((note[1]?.length ?? 0) > 12 || USAGE_NOTE.test(note[1] ?? ""))) {
+    // Register is meaning, not usage. 您 is "you (courteous, as opposed to
+    // informal 你)"; dropping the whole note leaves "you", which is exactly the
+    // word the learner must not use with a teacher.
+    const register = /courteous|polite/i.test(note[1] ?? "")
+      ? " (polite)"
+      : /informal|colloquial/i.test(note[1] ?? "")
+        ? " (informal)"
+        : "";
+    const stripped = base.replace(/\s*\(.*?\)\s*$/, "").trim();
+    if (stripped.length > 0) return `${stripped}${register}`;
+  }
+  return base;
 }
 
 /**
@@ -324,36 +345,138 @@ export function promptGlosses(words: Word[]): Map<string, string> {
 }
 
 /**
+ * Characters that cannot begin an utterance: grammatical particles, and the
+ * measure words that only ever attach to a numeral. A chunk starting with one
+ * of these is not a phrase, so it is not a step in a build-up. This applies to
+ * the word-boundary fallback only — a chunk that begins after a comma is a
+ * phrase by construction, even if it opens with 只 ("only") or 本 ("this").
+ */
+/** Characters that attach a position to a noun: 桌子上, 房间里, 前面. */
+const LOCALIZER = /^[上下里外前后中边面左右旁]$/;
+
+/** Numerals and question words that turn the next token into a measure word. */
+const QUANTITY = /^(?:[0-9零〇一二两三四五六七八九十百千万半几多]|多少)$/;
+
+/** Degree and question adverbs that can open a predicate. */
+const PREDICATE_OPENER = /^(?:很|真|太|非常|最|更|比较|挺|特别|有点儿|多|怎么|怎么样|多少|几)/;
+
+const BOUND_START = /^[们的了吗呢吧啊呀个儿地得着过口张件条辆台杯碗双遍岁块元角秒号些层]/;
+
+/**
  * Rebuild a sentence backwards: the last chunk is taught first, then extended
  * leftwards. Pimsleur's backwards build-up targets prosody and final particles,
  * which is where learners most often lose the tone contour.
  *
- * Cuts land on word boundaries. The first version divided by character count,
+ * Cuts land on phrase boundaries. The first version divided by character count,
  * so a six-character question was split 你是老 / 师吗: the learner was asked to
- * say "nǐ shì lǎo", a fragment that is not a word, and then got the rest. 56 of
- * 175 lessons did that. A chunk the learner cannot parse teaches a wrong
- * grouping, which is worse than no build at all.
+ * say "nǐ shì lǎo", a fragment that is not a word. 56 of 175 lessons did that.
+ *
+ * Cutting only on word boundaries fixed the nonsense syllables but still began
+ * 43 lessons on a clitic or a one-character stub: 同学们，你们好！ was built as
+ * 好！ → 们，你们好！ → 同学们，你们好！. 们 is a plural suffix, so "men, nǐmen
+ * hǎo" is not something anyone says, and a learner copying it learns a wrong
+ * grouping. So a comma, question mark or full stop is the preferred cut — that
+ * is where a speaker actually breathes — and word boundaries are the fallback
+ * for a line with no internal punctuation.
  */
-function backwardChunks(sentence: string, lexicon: Lexicon, maxChunks = 3): string[] {
-  const starts = segment(sentence, lexicon)
-    .filter((token) => token.kind === "word" || token.kind === "char")
-    .map((token) => token.start);
-  if (starts.length <= 1) return [sentence];
+export function backwardChunks(
+  sentence: string,
+  lexicon: Lexicon,
+  verbs: ReadonlySet<string> = new Set(),
+  maxChunks = 3,
+): string[] {
+  const tokens = segment(sentence, lexicon);
 
-  const groups = Math.min(maxChunks, starts.length);
-  const starts_descending = new Set<number>();
-  for (let group = 1; group < groups; group += 1) {
-    const at = starts[Math.min(Math.round((group * starts.length) / groups), starts.length - 1)];
-    if (at !== undefined && at > 0) starts_descending.add(at);
+  // Start of each phrase: the first word of the line, and the first word after
+  // any punctuation.
+  const phraseStarts: number[] = [];
+  let pendingBreak = true;
+  for (const token of tokens) {
+    if (token.kind === "other") {
+      pendingBreak = true;
+      continue;
+    }
+    if (pendingBreak) phraseStarts.push(token.start);
+    pendingBreak = false;
   }
-  const chunks = [...starts_descending]
+
+  const wordStarts = tokens
+    .filter((token) => token.kind === "word" || token.kind === "char")
+    .map((token) => token.start)
+    // Nothing that cannot open an utterance is a place to begin one: particles
+    // (的 了 吗 们 吧), and the measure words that only ever follow a number
+    // (口 只 本 张 件 条…). 你家有几口人？ used to be built as 口人？ → 有几口人？
+    // → the whole line, so the learner's first step was "kǒu rén".
+    .filter((at) => !BOUND_START.test(sentence.slice(at)));
+
+  const candidates = phraseStarts.length >= 2 ? phraseStarts : wordStarts;
+  if (candidates.length <= 1) return [sentence];
+
+  // A build whose first step is one character (多。 for 书店里的人很多。) is not a
+  // build: there is no contour to hold and nothing to extend. Drop cuts that
+  // would leave a one-word stub, and only reintroduce them if that leaves no
+  // build at all.
+  const wordTokens = tokens.filter((token) => token.kind === "word" || token.kind === "char");
+  // A base is substantial when it holds two words, or one word of two or more
+  // syllables: 怎么样？ is a complete question on its own, while 来？ is not.
+  const substantive = (at: number): boolean =>
+    wordTokens.filter((token) => token.start >= at).length >= 2 ||
+    Array.from(sentence.slice(at).replace(/[^\u4e00-\u9fff]/g, "")).length >= 2;
+  const roomy = candidates.filter((at) => at > 0 && substantive(at));
+
+  // A fragment with no predicate is not a phrase anyone says: 你看这个电影了吗？
+  // was built as 电影了吗？ → the whole line, and 书在桌子上吗？ as 上吗？, so the
+  // learner's first step left the verb behind. When an option exists that keeps
+  // a verb in the remaining chunk, take it. Sentences with no verb at all (a
+  // counting line, a list) fall through to the plain candidates.
+  // A base may also open on a degree or question adverb: 今天天气很好 builds as
+  // 很好, 这个商场真大 as 真大. Those are closed classes, unlike adjectives,
+  // which cannot be told apart from nouns without part-of-speech data.
+  const atWord = (start: number) => wordTokens.find((candidate) => candidate.start === start);
+  const opensPredicate = (at: number): boolean => {
+    const token = atWord(at);
+    if (!token) return false;
+    const text = sentence.slice(token.start, token.end);
+    if (LOCALIZER.test(text)) return false;
+    // 点 is a verb ("to order") and also the measure word in 几点 ("what time"),
+    // 上 is a verb and also the localizer in 桌子上, 电 is a verb ("to be
+    // electrocuted") and also the first char of 电影. Only a whole-token verb
+    // counts, and never one acting as a measure word after a quantity.
+    const before = wordTokens[wordTokens.indexOf(token) - 1];
+    const afterQuantity = before ? QUANTITY.test(sentence.slice(before.start, before.end)) : false;
+    if (afterQuantity) return false;
+    return verbs.has(text) || PREDICATE_OPENER.test(text);
+  };
+  const predicated = roomy.filter(opensPredicate);
+  // Three acceptable bases, in order: the final clause beginning at a verb
+  // (看电影了吗？), a clause that begins after punctuation (对不起！), and — when
+  // neither exists — no build at all. A cut that leaves the verb behind is not
+  // an option: 你看这个电影了吗？ was built as 电影了吗？ and the learner rehearsed
+  // a fragment that cannot stand alone.
+  const pool =
+    predicated.length >= 2
+      ? [predicated[0] as number, predicated[predicated.length - 1] as number]
+      : predicated.length === 1
+        ? predicated
+        : phraseStarts.length >= 2
+          ? phraseStarts.filter((at) => at > 0)
+          : [];
+  if (pool.length === 0) return [sentence];
+
+  // Build leftwards from the final clause: the last cut is the base, and an
+  // earlier one is the middle step. Taking the last `maxChunks - 1` keeps the
+  // base short even when a line has five comma-separated phrases.
+  const cuts = new Set<number>();
+  const ascending = [...pool].sort((a, b) => a - b).filter((at) => at > 0);
+  for (const at of ascending.slice(-(maxChunks - 1))) cuts.add(at);
+
+  const chunks = [...cuts]
     .sort((a, b) => b - a)
-    // A suffix can begin on punctuation ("，我们明天再来吧"); drop it so the
-    // learner is not asked to say a comma.
-    .map((at) => sentence.slice(at).replace(/^[，、。；：！？\s]+/, ""))
+    .map((at) => sentence.slice(at).trim())
     .filter((chunk) => chunk.length > 0);
   chunks.push(sentence);
-  return chunks;
+  // Suffixes are built leftwards, so the shortest must come first.
+  return chunks.sort((a, b) => a.length - b.length);
 }
 
 function sentenceToneHint(sentence: string): string {
@@ -548,7 +671,12 @@ export function buildLessonScript(sources: LessonSources): LessonScript {
       frequency: word.frequency,
     })),
   );
-  const chunks = buildSentence ? backwardChunks(buildSentence.zh, lexicon) : [];
+  const verbWords = new Set(
+    (sources.syllabusWords ?? metWords)
+      .filter((word) => word.meanings.some((meaning) => /^to\s+/i.test(meaning)))
+      .map((word) => word.hanzi),
+  );
+  const chunks = buildSentence ? backwardChunks(buildSentence.zh, lexicon, verbWords) : [];
   // Only claim a build-up when there is more than one step. A short line is one
   // chunk, and telling the learner "we build it from the end" and then playing
   // the whole line makes them think they missed a step.
@@ -672,16 +800,31 @@ export function buildLessonScript(sources: LessonSources): LessonScript {
   // the shadowing lines, the dialogue the exchange is built from. Every grammar
   // example in the unit is not the same thing; 的 appears in an example this
   // unit never reads aloud, which is how it became the first word taught.
-  const shadowSentences = grammar
-    .flatMap((point) => point.examples)
-    .filter(
-      (example) =>
-        example.zh &&
-        isSpeakableExample(example.zh) &&
-        Array.from(example.zh).length >= 4 &&
-        usesOnlyMetVocabulary(example.zh, metWords),
-    )
-    .slice(0, 4);
+  // Shadowing is repetition of somebody else's speech, so the meaning matters
+  // less than in the build — but shadowing Chinese you cannot parse teaches
+  // rhythm and nothing else. The syllabus leaves `en` empty on most examples,
+  // so translated lines (examples, then the authored dialogue) are taken first;
+  // untranslated ones fill the remaining slots.
+  const shadowOk = (zh: string | null | undefined): boolean =>
+    Boolean(zh) &&
+    isSpeakableExample(zh as string) &&
+    Array.from(zh as string).length >= 4 &&
+    usesOnlyMetVocabulary(zh as string, metWords);
+  const shadowPool: { zh: string; en: string | null }[] = [];
+  const seenShadow = new Set<string>();
+  const addShadow = (zh: string | null | undefined, en: string | null | undefined) => {
+    if (!zh || seenShadow.has(zh) || !shadowOk(zh)) return;
+    seenShadow.add(zh);
+    shadowPool.push({ zh, en: en ?? null });
+  };
+  for (const point of grammar) {
+    for (const example of point.examples) if (example.en?.trim()) addShadow(example.zh, example.en);
+  }
+  for (const turn of sources.dialogue?.turns ?? []) if (turn.en?.trim()) addShadow(turn.hanzi, turn.en);
+  for (const point of grammar) {
+    for (const example of point.examples) addShadow(example.zh, example.en);
+  }
+  const shadowSentences = shadowPool.slice(0, 4);
   const lessonSentences = [
     buildSentence?.zh,
     ...shadowSentences.map((example) => example.zh),
@@ -996,7 +1139,14 @@ function pickEvenly<T>(items: T[], count: number): T[] {
  * even when every written syllable agrees.
  */
 export function toneAskingWords(words: Word[]): Word[] {
+  // 一 and 不 change tone with what follows (yī/yí/yì, bù/bú). Asking "which
+  // tone did you hear" about a clip of 一 teaches "one is first tone", then the
+  // learner meets 一个 (yí ge) and 一天 (yì tiān) and has to unlearn it. The
+  // isolated recording is not wrong; the question is.
+  const shifts = (word: Word): boolean => word.hanzi === "一" || word.hanzi === "不";
+
   const askable = (word: Word): boolean => {
+    if (shifts(word)) return false;
     const tones = toneSequence(word.pinyin);
     if (tones.length === 0) return false;
     // A neutral syllable is a second pitch inside the same word: 谢谢 is a
@@ -1015,10 +1165,12 @@ export function toneAskingWords(words: Word[]): Word[] {
   // One syllable has one tone and cannot undergo sandhi, so it is always
   // honest to ask about. This is the fallback for a unit of nothing but
   // multi-syllable mixed-tone words.
-  return words.filter((word) => {
-    const tones = toneSequence(word.pinyin);
-    return tones.length === 1 && tones[0] !== 0;
-  });
+  return words
+    .filter((word) => !shifts(word))
+    .filter((word) => {
+      const tones = toneSequence(word.pinyin);
+      return tones.length === 1 && tones[0] !== 0;
+    });
 }
 
 function pickCoreWords(words: Word[], count: number): Word[] {
@@ -1085,30 +1237,41 @@ function chooseSentence(
   metWords: Word[] = [],
   dialogue: DialogueInput | null | undefined = null,
 ): { zh: string; en: string | null } | null {
-  for (const point of grammar) {
-    const example = point.examples.find(
-      (e) =>
-        e.zh &&
-        Array.from(e.zh).length >= 4 &&
-        isSpeakableExample(e.zh) &&
-        usesOnlyMetVocabulary(e.zh, metWords),
-    );
-    if (example) return example;
-  }
+  const usable = (zh: string): boolean =>
+    Boolean(zh) &&
+    Array.from(zh).length >= 4 &&
+    isSpeakableExample(zh) &&
+    usesOnlyMetVocabulary(zh, metWords);
 
-  // Every official example for this unit uses a word the learner has not met.
-  // The authored dialogue is written to the unit's own vocabulary, so a line
-  // from it is a better model than a sentence from unit 12. Character coverage
-  // is still checked: the dialogue constraint is word-level, and a name or a
-  // stray character can fall outside the met set.
+  // The authored dialogue is written for this unit's situation and always has a
+  // translation, so its first usable line is the best model to build. The
+  // syllabus examples are a fallback: they are translated unevenly, and taking
+  // a translated one regardless of topic made the numbers unit build
+  // 你叫什么名字？ — the line Unit 1 had already taught.
   if (dialogue) {
     const turn = dialogue.turns.find(
-      (candidate) =>
-        Array.from(candidate.hanzi).length >= 4 &&
-        isSpeakableExample(candidate.hanzi) &&
-        usesOnlyMetVocabulary(candidate.hanzi, metWords),
+      (candidate) => usable(candidate.hanzi) && Boolean(candidate.en?.trim()),
     );
     if (turn) return { zh: turn.hanzi, en: turn.en };
+  }
+
+  // 118 of 175 lessons used to build a sentence and then announce "that is the
+  // whole line": the syllabus leaves `en` empty on most of its examples, so the
+  // learner rehearsed something with no meaning. A translated example is
+  // preferred; an untranslated one is the last resort.
+  for (const point of grammar) {
+    const example = point.examples.find((e) => usable(e.zh) && Boolean(e.en?.trim()));
+    if (example) return { zh: example.zh, en: example.en ?? null };
+  }
+
+  if (dialogue) {
+    const turn = dialogue.turns.find((candidate) => usable(candidate.hanzi));
+    if (turn) return { zh: turn.hanzi, en: turn.en };
+  }
+
+  for (const point of grammar) {
+    const example = point.examples.find((e) => usable(e.zh));
+    if (example) return { zh: example.zh, en: example.en ?? null };
   }
 
   return null;

@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import {
+  backwardChunks,
   isSpeakableExample,
   promptGlosses,
   toneAskingWords,
@@ -247,11 +248,11 @@ describe("ear training items", () => {
       word("大家", "dà jiā"),
       word("谢谢", "xiè xie"),
       word("学生", "xué sheng"),
-      word("一", "yī"),
+      word("是", "shì"),
     ]);
     assert.deepEqual(
       asked.map((entry) => entry.hanzi),
-      ["一"],
+      ["是"],
     );
   });
 
@@ -272,8 +273,30 @@ describe("ear training items", () => {
     ]);
     assert.deepEqual(
       asked.map((entry) => entry.hanzi),
-      ["一", "是"],
+      ["是"],
     );
+  });
+
+  it("never asks about a morpheme whose tone belongs to its neighbour", () => {
+    // 一 is yī alone but yí in 一个 and yì in 一天; 不 is bù alone but bú in
+    // 不是. A clip of either teaches a rule the learner must then unlearn, so
+    // they are never the target of "which tone did you hear" — an isolated
+    // single-syllable 是 is a better question in the same unit.
+    const asked = toneAskingWords([
+      word("一", "yī"),
+      word("不", "bù"),
+      word("是", "shì"),
+      word("二", "èr"),
+    ]);
+    assert.deepEqual(
+      asked.map((entry) => entry.hanzi),
+      ["是", "二"],
+    );
+  });
+
+  it("drops 一 and 不 from the single-syllable fallback too", () => {
+    const asked = toneAskingWords([word("一", "yī"), word("不", "bù")]);
+    assert.deepEqual(asked, []);
   });
 
   it("keeps a sandhi-free single syllable even when a whole unit is 3-3 pairs", () => {
@@ -434,6 +457,50 @@ describe("the beginner's first ten minutes", () => {
       }
     }
     assert.deepEqual(broken.slice(0, 6), []);
+  });
+
+  it("never opens the build on a particle or a measure word", () => {
+    // 同学们，你们好！ was built as 好！ → 们，你们好！ → the whole line, so the
+    // learner's first step was "men, nǐmen hǎo" — a plural suffix, not a word.
+    const lexicon = buildLexicon(
+      getWords().map((word) => ({ hanzi: word.hanzi, frequency: word.frequency })),
+    );
+    const bound = /^[们的了吗呢吧啊呀个儿地得着过口张件条辆台杯碗双遍岁块元角秒号些层]/;
+    const broken: string[] = [];
+    for (const unit of getUnits()) {
+      const chunks = mouthChunks(unit.id);
+      if (chunks.length < 2) continue;
+      for (const chunk of chunks.slice(0, -1)) {
+        if (bound.test(chunk)) broken.push(`${unit.id}: "${chunk}" in "${chunks[chunks.length - 1]}"`);
+      }
+    }
+    assert.deepEqual(broken.slice(0, 6), []);
+  });
+
+  it("never leaves the verb behind in the first step", () => {
+    // 你看这个电影了吗？ was built as 电影了吗？ and 书在桌子上吗？ as 上吗？ — the
+    // learner rehearsed a fragment with no predicate, which is not a phrase.
+    const lexicon = buildLexicon(
+      getWords().map((word) => ({ hanzi: word.hanzi, frequency: word.frequency })),
+    );
+    const verbs = new Set(
+      getWords()
+        .filter((word) => word.meanings.some((meaning) => /^to\s+/i.test(meaning)))
+        .map((word) => word.hanzi),
+    );
+    const sentence = "你看这个电影了吗？";
+    assert.deepEqual(backwardChunks(sentence, lexicon, verbs)[0], "看这个电影了吗？");
+    const place = "书在桌子上吗？";
+    assert.deepEqual(backwardChunks(place, lexicon, verbs)[0], "在桌子上吗？");
+  });
+
+  it("says the whole line rather than a fragment it cannot cut cleanly", () => {
+    // 这个电影有意思吗？ has no verb-initial cut and no punctuation. One honest
+    // step beats two steps where the first is 意思吗.
+    const lexicon = buildLexicon(
+      getWords().map((word) => ({ hanzi: word.hanzi, frequency: word.frequency })),
+    );
+    assert.deepEqual(backwardChunks("这个电影有意思吗？", lexicon), ["这个电影有意思吗？"]);
   });
 
   it("puts the English gloss on the whole line, not on its last fragment", () => {
