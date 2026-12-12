@@ -708,3 +708,54 @@ describe("cue hygiene", () => {
     assert.equal(prompts.get(du.id), "read out; read aloud");
   });
 });
+
+describe("spoken cues stay speakable", () => {
+  const unitWords = (unitId: string) => {
+    const unit = getUnit(unitId);
+    assert.ok(unit);
+    return unit.wordIds
+      .map((id) => getWord(id))
+      .filter((word): word is NonNullable<typeof word> => Boolean(word));
+  };
+
+  it("never ends a cue on a determiner or preposition", () => {
+    // 地 was cued as "adverbial particle: links a modifier to its verb", then
+    // cut to four words and spoken as "adverbial particle: links a" — a
+    // sentence that stops mid-thought.
+    for (const unit of getUnits()) {
+      const words = unit.wordIds
+        .map((id) => getWord(id))
+        .filter((word): word is NonNullable<typeof word> => Boolean(word));
+      for (const [id, cue] of promptGlosses(words)) {
+        assert.ok(
+          // "pass on" is a whole phrasal verb, so prepositions that can end one
+          // are not flagged; articles and conjunctions never can.
+          // "pass on" and "approve of" are whole phrasal verbs, so only
+          // articles and conjunctions are flagged: they never end an English
+          // phrase that is complete.
+          !/\s(?:a|an|the|and|or|that|which)$/i.test(cue),
+          `${unit.id}: ${id} cue ends mid-phrase: "${cue}"`,
+        );
+      }
+    }
+  });
+
+  it("names a grammatical category, not its definition", () => {
+    // 得 was cued as "structural particle linking"; the category alone is the
+    // usable cue.
+    const words = unitWords("hsk2-u020");
+    const prompts = promptGlosses(words);
+    const de = words.find((word) => word.hanzi === "得");
+    assert.ok(de);
+    assert.equal(prompts.get(de.id), "structural particle");
+  });
+
+  it("does not truncate a cue that fits the clock", () => {
+    // "celebrate the Chinese New Year" is about two seconds of speech, well
+    // inside the four-second window; the old budget cut it to "…Chinese New".
+    const words = unitWords("hsk2-u020");
+    const guo = words.find((word) => word.hanzi === "过年");
+    assert.ok(guo);
+    assert.equal(promptGlosses(words).get(guo.id), "celebrate the Chinese New Year");
+  });
+});

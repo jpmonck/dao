@@ -261,16 +261,44 @@ function cleanGloss(gloss: string): string {
  * vocabulary page and the wrong amount in an instruction the learner has four
  * seconds to act on, so a cue keeps the first clause and drops the rest.
  */
-/** Cut a shortened cue without leaving it hanging on a separator. */
+/** Words a cue must not end on, or it reads as a sentence cut off mid-thought. */
+const DANGLING_TAIL =
+  /\s+(?:a|an|the|of|to|for|with|and|or|in|on|at|by|from|that|which|who|as|into|about|than|then|is|are|be|its|their|his|her)$/i;
+
+/** Cut a shortened cue without leaving it hanging on a separator or a determiner. */
 function tidyCue(text: string): string {
-  return text.replace(/[\s;,、·]+$/, "").trim();
+  let out = text.replace(/[\s;,、·]+$/, "").trim();
+  let guard = 0;
+  while (DANGLING_TAIL.test(out) && guard < 4) {
+    out = out.replace(DANGLING_TAIL, "").replace(/[\s;,、·]+$/, "").trim();
+    guard += 1;
+  }
+  return out;
 }
+
+/**
+ * Grammatical labels that are complete on their own: "structural particle",
+ * "polite classifier", "aspect particle". A learner needs the category, not the
+ * explanation that follows it.
+ */
+const CATEGORY_LABEL =
+  /^(?:(?:structural|adverbial|aspect|modal|possessive|question|plural|general|polite|verbal|nominal|degree|comparative|exclamatory|directional|resultative|potential|ordinal)\s+(?:particle|classifier|counter|marker|auxiliary|suffix|prefix|adverb))/i;
 
 function cueGloss(gloss: string): string {
   const cleaned = tidyCue(cleanGloss(gloss));
-  if (cleaned.length <= 24) return cleaned;
+  const category = cleaned.match(CATEGORY_LABEL);
+  if (category) return tidyCue(category[0]);
+  // A cue is spoken, not read: 30 characters is about two seconds of speech,
+  // which fits the four-second answer window. The old 24-character budget cut
+  // 过年 down to "celebrate the Chinese New".
+  if (cleaned.length <= 32) return cleaned;
   // "question particle for yes-no questions" -> "question particle": the
   // learner needs the category, not the definition.
+  // "adverbial particle: links a modifier to its verb" -> "adverbial particle":
+  // the text before the colon is the category label, and it is the only part
+  // that survives contact with a four-second clock.
+  const label = tidyCue(cleaned.split(":")[0] ?? "");
+  if (label.length >= 4 && label.length <= 28) return label;
   const [head] = cleaned.split(/\s+for\s+/);
   if (head && head.trim().length >= 8 && head.trim().length <= 28) return tidyCue(head);
   // Splitting on the comma used to leave the separator behind: 吧 was spoken as
