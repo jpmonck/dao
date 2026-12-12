@@ -759,3 +759,27 @@ describe("spoken cues stay speakable", () => {
     assert.equal(promptGlosses(words).get(guo.id), "celebrate the Chinese New Year");
   });
 });
+
+describe("the build never splits a phrase in half", () => {
+  const lexicon = () =>
+    buildLexicon(getWords().map((word) => ({ hanzi: word.hanzi, frequency: word.frequency })));
+  const verbs = () =>
+    new Set(
+      getWords()
+        .filter((word) => word.meanings.some((meaning) => /^to\s+/i.test(meaning)))
+        .map((word) => word.hanzi),
+    );
+
+  it("does not separate a determiner from its noun", () => {
+    // 这周你上了几次课？ was built as 周你上了几次课？ — "zhōu nǐ shàng le jǐ cì
+    // kè", where 周 is not a word but the noun inside 这周.
+    const chunks = backwardChunks("这周你上了几次课？", lexicon(), verbs());
+    assert.ok(!chunks.includes("周你上了几次课？"), chunks.join(" -> "));
+  });
+
+  it("does not cut open the 是…的 construction", () => {
+    // 这些旧照片从哪儿来的？ was built as 来的？ — 的 belongs to the question.
+    const chunks = backwardChunks("这些旧照片从哪儿来的？", lexicon(), verbs());
+    assert.ok(!chunks.some((chunk) => /^[\u4e00-\u9fff]的/.test(chunk)), chunks.join(" -> "));
+  });
+});

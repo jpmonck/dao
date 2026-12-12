@@ -402,6 +402,9 @@ const LOCALIZER = /^[上下里外前后中边面左右旁]$/;
 /** Numerals and question words that turn the next token into a measure word. */
 const QUANTITY = /^(?:[0-9零〇一二两三四五六七八九十百千万半几多]|多少)$/;
 
+/** A determiner immediately before the cut, e.g. 这|周, 那|天, 每|次. */
+const DETACHED_DETERMINER = /^[这那哪每各几第][^，。！？、；：\s]/;
+
 /** Degree and question adverbs that can open a predicate. */
 const PREDICATE_OPENER = /^(?:很|真|太|非常|最|更|比较|挺|特别|有点儿|多|怎么|怎么样|多少|几)/;
 
@@ -452,7 +455,16 @@ export function backwardChunks(
     // (的 了 吗 们 吧), and the measure words that only ever follow a number
     // (口 只 本 张 件 条…). 你家有几口人？ used to be built as 口人？ → 有几口人？
     // → the whole line, so the learner's first step was "kǒu rén".
-    .filter((at) => !BOUND_START.test(sentence.slice(at)));
+    .filter((at) => !BOUND_START.test(sentence.slice(at)))
+    // Nor may a cut separate a determiner from what it determines: 这周你上了
+    // 几次课？ was built as 周你上了几次课？, so the first step was "zhōu nǐ
+    // shàng le jǐ cì kè" — 周 is not a word on its own there, it is the noun
+    // inside 这周.
+    .filter((at) => !DETACHED_DETERMINER.test(sentence.slice(Math.max(0, at - 1), at + 1)))
+    // A verb followed by 的 is the 是…的 construction cut open: 从哪儿来的？
+    // was built as 来的？, which cannot stand alone because 的 is doing the
+    // work of the question it belongs to.
+    .filter((at) => !/^[\u4e00-\u9fff]的/.test(sentence.slice(at)));
 
   const candidates = phraseStarts.length >= 2 ? phraseStarts : wordStarts;
   if (candidates.length <= 1) return [sentence];
