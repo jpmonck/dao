@@ -576,14 +576,6 @@
     ],
     "note": "Add the common American word."
   },
-  "面": {
-    "meanings": [
-      "face",
-      "surface",
-      "side"
-    ],
-    "note": "Keep the three HSK senses together."
-  },
   "起来": {
     "meanings": [
       "to get up",
@@ -1708,11 +1700,10 @@
   },
   "位": {
     "meanings": [
-      "position",
-      "seat",
-      "classifier for people (polite)"
+      "polite classifier for people",
+      "position"
     ],
-    "note": "Drop the binary-bit classifier."
+    "note": "Taught as 这位是… ('this is…'), a polite counter for people. The literal sense 'position' is useless in that sentence."
   },
   "发": {
     "meanings": [
@@ -1770,10 +1761,9 @@
   },
   "次": {
     "meanings": [
-      "time, occurrence",
-      "next in order"
+      "time; occurrence"
     ],
-    "note": "HSK 次 is the occurrence classifier 三次. The dictionary leads with 'next in sequence'."
+    "note": "Matches 几次课; 'time, occurrence' was punctuation soup."
   },
   "时": {
     "meanings": [
@@ -2837,5 +2827,157 @@
       "money"
     ],
     "note": "CC-CEDICT's first sense here is the Japanese surname Kaneko, which is useless to a learner: the word is gold. The surname reading is Jīn zǐ; the common noun takes a neutral 子."
+  },
+  "不错": {
+    "meanings": [
+      "not bad",
+      "pretty good"
+    ],
+    "note": "CC-CEDICT leads with 'correct', which is the opposite emphasis: 不错 is understatement for 'good'. Unit 2.1 teaches it as praise."
+  },
+  "本子": {
+    "meanings": [
+      "notebook",
+      "exercise book"
+    ],
+    "note": "'book' collides with 书, which the learner already has, and 本子 is specifically a notebook."
+  },
+  "开学": {
+    "meanings": [
+      "school starts",
+      "the new term begins"
+    ],
+    "note": "CC-CEDICT's leading sense here is 'foundation of a University or College', an archaic usage. Unit 2.2 is titled 快开学了 — the term starting."
+  },
+  "题": {
+    "meanings": [
+      "question",
+      "exam question"
+    ],
+    "note": "Taught with 考试; 'topic' points the learner at 话题 instead."
+  },
+  "爱好": {
+    "meanings": [
+      "hobby",
+      "to be fond of"
+    ],
+    "note": "Unit 2.5 asks 你的爱好是什么 — the noun, not the verb."
+  },
+  "运动": {
+    "meanings": [
+      "sport",
+      "exercise"
+    ],
+    "note": "Unit 2.5 is about sports; the verb sense 'to move' is not what is being named."
+  },
+  "楼": {
+    "meanings": [
+      "building",
+      "floor (of a building)"
+    ],
+    "note": "'house with more than 1 story' is a definition, not a gloss."
+  },
+  "间": {
+    "meanings": [
+      "classifier for rooms",
+      "between"
+    ],
+    "note": "Taught with 房间; the learner needs the counter."
+  },
+  "离": {
+    "meanings": [
+      "from (a place)",
+      "to be away from"
+    ],
+    "note": "Taught in 离…远. As a bare verb 'to leave' it misreads the pattern."
+  },
+  "还是": {
+    "meanings": [
+      "or (in a question)",
+      "still"
+    ],
+    "note": "Unit 2.8 uses the choice-question sense; 'still (as before)' is the other 还是 entirely."
+  },
+  "打车": {
+    "meanings": [
+      "to take a taxi"
+    ],
+    "note": "'to hitch a lift' is not what 打车 means."
+  },
+  "酒店": {
+    "meanings": [
+      "hotel"
+    ],
+    "note": "CC-CEDICT leads with 'wine shop'. In modern Mandarin a 酒店 is where a traveller sleeps; unit 2.10 books one."
+  },
+  "包": {
+    "meanings": [
+      "bag",
+      "to wrap"
+    ],
+    "note": "Taught while shopping for a bag, not as the verb 'to cover'."
+  },
+  "意思": {
+    "meanings": [
+      "meaning",
+      "interest"
+    ],
+    "note": "'idea' is the wrong noun for 什么意思 and 有意思."
+  },
+  "坏": {
+    "meanings": [
+      "broken",
+      "bad"
+    ],
+    "note": "Unit 2.19 is 我的手表坏了 — broken, not morally bad."
+  },
+  "正": {
+    "meanings": [
+      "just; in the middle of (正在)",
+      "straight"
+    ],
+    "note": "Taught with 着 and 呢 as the progressive marker; 'straight' is a different 正."
+  },
+  "送": {
+    "meanings": [
+      "to give (a gift)",
+      "to see someone off"
+    ],
+    "note": "Unit 2.13 gives a birthday present; 'to deliver' misses the social act."
+  },
+  "往": {
+    "meanings": [
+      "toward",
+      "to go"
+    ],
+    "note": "Taught in 往左走 — a preposition of direction."
+  },
+  "面|1": {
+    "meanings": [
+      "noodles",
+      "face; surface"
+    ],
+    "note": "Sense 1 is the Band 2 restaurant listing, taught with 肉 and 鱼: 面 is noodles there."
+  },
+  "面|2": {
+    "meanings": [
+      "face; surface",
+      "side"
+    ],
+    "note": "Sense 2 is the Band 5 listing among 明显/明星/命运, where 面 is the noun 'face, surface', not the food."
+  },
+  "打|1": {
+    "meanings": [
+      "to play (a ball game)",
+      "to hit"
+    ],
+    "note": "Sense 1 is taught in 打篮球/打球. 'to beat' describes the wrong action for a ball game."
+  },
+  "打|2": {
+    "meanings": [
+      "to hit",
+      "to do (as in 打扫, 打听)"
+    ],
+    "note": "Sense 2 is the Band 7 listing of 打-compounds (打倒, 打量, 打猎), where 打 is the base verb 'to hit / to perform', not ball games."
   }
 }
