@@ -72,6 +72,32 @@ export interface LessonSources {
 // Timing
 // ---------------------------------------------------------------------------
 
+/**
+ * The last thing the lesson says.
+ *
+ * It has to be true of the words only: the review deck holds words, and the
+ * grammar points are read on the unit page, never scheduled for recall. It
+ * also has to not be the same sentence every night, so the ending rotates by
+ * unit with the unit's own title in it.
+ */
+function closeLine(unit: Unit, wordCount: number, grammarCount: number): string {
+  // The narration is spoken with an English voice, so the unit's Chinese title
+  // stays on screen (the summary display shows it) and out of the audio: an
+  // English voice reading 快开学了 is noise, not a title.
+  const endings = [
+    `That is unit ${unit.index}. ${wordCount} words are now in your review queue on a schedule, so nothing here depends on you remembering today.`,
+    `Unit ${unit.index} is done. ${wordCount} words are on a review schedule; you do not have to hold them today.`,
+    `That is unit ${unit.index}. ${wordCount} words are scheduled for review, so today's work is done.`,
+    `End of unit ${unit.index}. ${wordCount} words now come back to you on a schedule — none of this rests on remembering it tonight.`,
+    `That is unit ${unit.index}. ${wordCount} words have gone into your review queue on a schedule, so today's learning is already safe.`,
+  ];
+  const ending = endings[unit.index % endings.length] ?? endings[0]!;
+  if (grammarCount === 0) return ending;
+  const pattern = grammarCount === 1 ? "pattern" : "patterns";
+  const verb = grammarCount === 1 ? "is" : "are";
+  return `${ending} The ${grammarCount} grammar ${pattern} from this unit ${verb} written out on the unit page whenever you want to look.`;
+}
+
 const TONE_LABELS: Record<0 | 1 | 2 | 3 | 4, string> = {
   0: "neutral",
   1: "first tone",
@@ -1102,10 +1128,12 @@ export function buildLessonScript(sources: LessonSources): LessonScript {
       // read on the unit page, not scheduled for recall. Saying both now go
       // into the queue invites a learner to wait for grammar cards that never
       // arrive.
-      text:
-        grammar.length > 0
-          ? `That is unit ${unit.index}. ${words.length} words are now in your review queue on a schedule, so nothing here depends on you remembering today. The ${grammar.length} grammar pattern${grammar.length === 1 ? "" : "s"} from this unit ${grammar.length === 1 ? "is" : "are"} written out on the unit page whenever you want to look.`
-          : `That is unit ${unit.index}. ${words.length} words are now in your review queue on a schedule, so nothing here depends on you remembering today.`,
+      // Same fact, five endings. The exact paragraph used to be identical in
+      // all 175 lessons: "That is unit 7. 9 words are now in your review
+      // queue..." as the last thing every day. Rotating it by unit keeps the
+      // numbers honest while stopping the close from sounding like a template
+      // the learner has already heard a hundred times.
+      text: closeLine(unit, words.length, grammar.length),
       lang: "en",
     },
     display: {

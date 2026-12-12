@@ -783,3 +783,31 @@ describe("the build never splits a phrase in half", () => {
     assert.ok(!chunks.some((chunk) => /^[\u4e00-\u9fff]的/.test(chunk)), chunks.join(" -> "));
   });
 });
+
+describe("the closing does not sound like a template", () => {
+  it("does not end five different lessons with the same sentence", () => {
+    const openings = new Set<string>();
+    for (const unit of getUnits().slice(0, 5)) {
+      const built = getLessonScript(unit.id);
+      const text =
+        built?.script.segments.find((s) => s.section === "close" && s.kind === "summary")?.speak
+          ?.text ?? "";
+      openings.add(text.split(".")[0] ?? text);
+    }
+    assert.ok(openings.size >= 4, `only ${openings.size} distinct closings in five lessons`);
+  });
+
+  it("keeps the Chinese title out of the English narration", () => {
+    // The summary is spoken with an English voice; 快开学了 read by an English
+    // voice is noise. It stays on screen instead.
+    for (const unit of getUnits().slice(0, 20)) {
+      const built = getLessonScript(unit.id);
+      const close = built?.script.segments.find(
+        (s) => s.section === "close" && s.kind === "summary",
+      );
+      const text = close?.speak?.text ?? "";
+      assert.ok(!/[\u4e00-\u9fff]/.test(text), `${unit.id}: ${text}`);
+      assert.equal(close?.display?.kind === "summary" ? close.display.hanzi : "", unit.title);
+    }
+  });
+});
