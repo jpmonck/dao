@@ -659,6 +659,35 @@ const inBandExamples: Record<string, Array<{ zh: string; en: string }>> = fs.exi
  * honest: 41 of 70 band-1 points have a trap, and the other 29 simply do not
  * show the section.
  */
+/**
+ * English for the examples the official sources leave untranslated.
+ *
+ * The syllabus translates exactly one example per point — the first — and
+ * sometimes not even that. That left 633 of 2,410 examples with no English at
+ * all, which is fine for a reference list and useless for the beginner the
+ * course is for: 她高高的个子，大大的眼睛 on a unit page with no gloss is a
+ * wall of characters. Keyed by sentence so re-ordering cannot mis-pair.
+ *
+ * `corrections` repairs the two sentences that are corrupt in the syllabus
+ * itself (a displaced 我儿子, a stray 我 before 走进).
+ */
+const exampleTranslationsPath = path.join(VENDOR, "grammar-example-translations.json");
+const exampleTranslationFile: {
+  translations?: Record<string, string>;
+  corrections?: Record<string, { zh: string; en: string }>;
+} = fs.existsSync(exampleTranslationsPath)
+  ? (JSON.parse(fs.readFileSync(exampleTranslationsPath, "utf8")) as {
+      translations?: Record<string, string>;
+      corrections?: Record<string, { zh: string; en: string }>;
+    })
+  : {};
+const exampleTranslations = exampleTranslationFile.translations ?? {};
+const exampleCorrections = exampleTranslationFile.corrections ?? {};
+/** Corrected sentence -> its English, since the examples now carry the fixed text. */
+const correctedEnglish: Record<string, string> = Object.fromEntries(
+  Object.values(exampleCorrections).map((fix) => [fix.zh, fix.en]),
+);
+
 const grammarNotesPath = path.join(ROOT, "content", "grammar", "notes.json");
 const grammarNotes: Record<string, { trap?: string; explanation?: string }> = fs.existsSync(
   grammarNotesPath,
@@ -711,7 +740,8 @@ const grammar: GrammarPoint[] = grammarRows.map((row, index) => {
   const rawExamples = (row.Examples || "")
     .split("\n")
     .map((line) => line.trim())
-    .filter(Boolean);
+    .filter(Boolean)
+    .map((line) => exampleCorrections[line]?.zh ?? line);
 
   const sameSentence = (a: string, b: string) =>
     normalizeForMatch(a) === normalizeForMatch(b);
@@ -719,11 +749,12 @@ const grammar: GrammarPoint[] = grammarRows.map((row, index) => {
   const examples: GrammarPoint["examples"] = rawExamples.map((zh, i) => ({
     zh,
     en:
-      i !== 0
-        ? null
-        : en?.exampleChinese && sameSentence(en.exampleChinese, zh)
-          ? en.exampleEnglish
-          : (drafted?.example_en ?? null),
+      (i === 0 && en?.exampleChinese && sameSentence(en.exampleChinese, zh)
+        ? en.exampleEnglish
+        : null) ??
+      correctedEnglish[zh] ??
+      exampleTranslations[zh] ??
+      (i === 0 ? (drafted?.example_en ?? null) : null),
     source: "syllabus" as const,
   }));
 

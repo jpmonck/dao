@@ -1084,21 +1084,27 @@ export function generateExercises(options: GenerateOptions): Exercise[] {
   const picks: Array<{ point: GrammarPoint; index: number; forcedKind?: ExerciseKind }> = [];
 
   // If the band can order clauses at all, guarantee one ordering item in a real
-  // set so the three kinds are exercised rather than left to luck.
+  // set so the three kinds are exercised rather than left to luck. The round
+  // robin below then starts *after* that bucket: starting from the top gave the
+  // forced bucket a second turn inside the same round, so a 20-item set covered
+  // 19 points instead of 20.
+  let roundRobinFrom = 0;
   if (wanted >= 5) {
-    for (const bucket of buckets) {
+    for (const [position, bucket] of buckets.entries()) {
       const ordering = bucket.examples.find(({ example }) => orderPlan(example.zh, band) !== null);
       if (!ordering) continue;
       usedExamples.add(keyOf(bucket.point, ordering.index));
       picks.push({ point: bucket.point, index: ordering.index, forcedKind: "order" });
+      roundRobinFrom = position + 1;
       break;
     }
   }
+  const roundRobin = [...buckets.slice(roundRobinFrom), ...buckets.slice(0, roundRobinFrom)];
 
   let progress = true;
   while (picks.length < wanted && progress) {
     progress = false;
-    for (const bucket of buckets) {
+    for (const bucket of roundRobin) {
       if (picks.length >= wanted) break;
       const next = nextFromBucket(bucket);
       if (!next) continue;

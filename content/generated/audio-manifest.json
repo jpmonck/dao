@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T03:10:08.535Z",
+  "generatedAt": "2026-12-12T22:28:59.347Z",
   "provider": "azure",
   "entries": {
     "w00004": {
@@ -10447,8 +10447,8 @@
       "text": "她是老师。",
       "file": "/audio/zh/986ac40526bbba56889cad2af036410266825816.mp3",
       "bytes": 10512,
-      "voice": "zh-CN-XiaoxiaoNeural",
-      "durationMs": 1752
+      "durationMs": 1752,
+      "voice": "zh-CN-XiaoxiaoNeural"
     },
     "s:现在八点": {
       "lang": "zh",
@@ -139424,6 +139424,94 @@
       "file": "/audio/zh/5b4c2631bf42f053f20397b06ec07fa1dec1e665.mp3",
       "bytes": 21312,
       "durationMs": 3552,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:学校外边有一家书店。": {
+      "lang": "zh",
+      "text": "学校外边有一家书店。",
+      "file": "/audio/zh/71165adc6b947cf523478fcf933636f8115e0a0a.mp3",
+      "bytes": 15264,
+      "durationMs": 2544,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:前边是不是电影院？": {
+      "lang": "zh",
+      "text": "前边是不是电影院？",
+      "file": "/audio/zh/f901fb9399a0c8ea643e1e3fa33d807b144de2a7.mp3",
+      "bytes": 13392,
+      "durationMs": 2232,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我问你一个问题。": {
+      "lang": "zh",
+      "text": "我问你一个问题。",
+      "file": "/audio/zh/9057c5dee847bc5b8ddfe5a696d49ea746295b6a.mp3",
+      "bytes": 11088,
+      "durationMs": 1848,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:这家饭店的饺子很好吃，也很便宜。": {
+      "lang": "zh",
+      "text": "这家饭店的饺子很好吃，也很便宜。",
+      "file": "/audio/zh/f51c85c8ccccc271d5387892a7c40af4fa4b0eac.mp3",
+      "bytes": 21456,
+      "durationMs": 3576,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我没看电视，学习呢。": {
+      "lang": "zh",
+      "text": "我没看电视，学习呢。",
+      "file": "/audio/zh/4f2ced7b37df9e65f963a186824ff60f212a8388.mp3",
+      "bytes": 15696,
+      "durationMs": 2616,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我哥哥比我大两岁。": {
+      "lang": "zh",
+      "text": "我哥哥比我大两岁。",
+      "file": "/audio/zh/b6c48ad32fe8f57e2212af57df77dd37215e4f54.mp3",
+      "bytes": 15264,
+      "durationMs": 2544,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我学会游泳了。": {
+      "lang": "zh",
+      "text": "我学会游泳了。",
+      "file": "/audio/zh/40338566dd4dc7cf0f8791ba2e5c562fe269b409.mp3",
+      "bytes": 12096,
+      "durationMs": 2016,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:咖啡比奶茶贵一点儿。": {
+      "lang": "zh",
+      "text": "咖啡比奶茶贵一点儿。",
+      "file": "/audio/zh/1bc7bbcd0ed30bfb6717b04766e802eed1b6b759.mp3",
+      "bytes": 15408,
+      "durationMs": 2568,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:你多吃一点儿。": {
+      "lang": "zh",
+      "text": "你多吃一点儿。",
+      "file": "/audio/zh/9efafd84026d858e1e56a9c6ef0f57820c90bb5c.mp3",
+      "bytes": 11088,
+      "durationMs": 1848,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:今天比昨天冷多了。": {
+      "lang": "zh",
+      "text": "今天比昨天冷多了。",
+      "file": "/audio/zh/4dd7bc62842390b87c4b2ad6ce7b2f9074725db1.mp3",
+      "bytes": 15408,
+      "durationMs": 2568,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:课文有点儿难，我读了三遍才明白。": {
+      "lang": "zh",
+      "text": "课文有点儿难，我读了三遍才明白。",
+      "file": "/audio/zh/71835ba4df1a86adc19ff4ce287b2394c9a2cbfb.mp3",
+      "bytes": 19584,
+      "durationMs": 3264,
       "voice": "zh-CN-XiaoxiaoNeural"
     }
   }
