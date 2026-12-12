@@ -620,3 +620,91 @@ describe("the closing summary", () => {
     }
   });
 });
+
+describe("the opening review", () => {
+  it("does not open consecutive lessons with the same line", () => {
+    // 现在十点半。 opened Units 5 through 20 in a row: the pick was the first
+    // usable example of the newest grammar point, which is stable for a whole
+    // stretch of units. "A line you have heard before" twenty times is a stuck
+    // record, not review.
+    const openers = getUnits()
+      .map((unit) => {
+        const built = getLessonScript(unit.id);
+        const opener = built?.script.segments.find(
+          (segment) => segment.kind === "recall" && segment.prompt?.startsWith("You have heard"),
+        );
+        return { id: unit.id, zh: opener?.speak?.text ?? null };
+      })
+      .filter((entry) => entry.zh !== null);
+
+    for (let index = 1; index < openers.length; index += 1) {
+      const previous = openers[index - 1];
+      const current = openers[index];
+      assert.notEqual(
+        current?.zh,
+        previous?.zh,
+        `${current?.id} opens with the same line as ${previous?.id}`,
+      );
+    }
+
+    const distinct = new Set(openers.map((entry) => entry.zh));
+    assert.ok(
+      distinct.size > openers.length * 0.6,
+      `${distinct.size} distinct openers for ${openers.length} lessons`,
+    );
+  });
+});
+
+describe("tone pair drill", () => {
+  it("spends its slots on different contours", () => {
+    // 出租车 (1-1-1), 飞机 (1-1) and 下班 (4-1) put two level-to-level joins in a
+    // drill whose heading says tone mistakes happen at the join.
+    for (const unit of getUnits()) {
+      const built = getLessonScript(unit.id);
+      if (!built) continue;
+      const hints = built.script.segments
+        .filter((segment) => segment.kind === "contrast")
+        .map((segment) => segment.display?.kind === "word" ? segment.display.hint ?? "" : "")
+        .filter((hint) => hint.length > 0);
+      assert.equal(
+        new Set(hints).size,
+        hints.length,
+        `${unit.id} repeats a contour: ${hints.join(", ")}`,
+      );
+    }
+  });
+});
+
+describe("cue hygiene", () => {
+  const unitWords = (unitId: string) => {
+    const unit = getUnit(unitId);
+    assert.ok(unit);
+    return unit.wordIds
+      .map((id) => getWord(id))
+      .filter((word): word is NonNullable<typeof word> => Boolean(word));
+  };
+
+  it("never leaves a cue hanging on a separator", () => {
+    // 吧 was spoken as "modal particle: suggestion, agreement," — the comma
+    // survived the shortening.
+    for (const unit of getUnits()) {
+      const words = unit.wordIds
+        .map((id) => getWord(id))
+        .filter((word): word is NonNullable<typeof word> => Boolean(word));
+      const prompts = promptGlosses(words);
+      for (const [id, prompt] of prompts) {
+        assert.ok(!/[\s;,、·]$/.test(prompt), `${unit.id}: ${id} cue "${prompt}"`);
+        assert.ok(prompt.trim().length > 0, `${unit.id}: ${id} has an empty cue`);
+      }
+    }
+  });
+
+  it("says one verb, not a verb phrase with two infinitives", () => {
+    // 读 is "to read out; to read aloud", spoken as "read out; to read aloud".
+    const words = unitWords("hsk1-u010");
+    const prompts = promptGlosses(words);
+    const du = words.find((word) => word.hanzi === "读");
+    assert.ok(du);
+    assert.equal(prompts.get(du.id), "read out; read aloud");
+  });
+});

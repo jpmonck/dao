@@ -12,7 +12,12 @@ import type {
   Unit,
   Word,
 } from "@/content/schema";
-import { buildLessonScript, scriptAudioKeys, scriptCharacterCount } from "@/lib/audio/build-lesson";
+import {
+  buildLessonScript,
+  chooseOpening,
+  scriptAudioKeys,
+  scriptCharacterCount,
+} from "@/lib/audio/build-lesson";
 import { audioForKeys, audioIndex } from "@/lib/audio/manifest";
 import { fitSectionsToSegments, fitSegmentsToAudio } from "@/lib/audio/timing";
 import { lessonMinutes, measurableLesson } from "@/lib/audio/length";
@@ -273,6 +278,44 @@ export interface BuiltLesson {
   characterCount: number;
 }
 
+/**
+ * The review line each unit opens with, sequenced across the whole syllabus.
+ *
+ * The line has to be one the learner has already met, so it is drawn from
+ * grammar taught earlier. Choosing it inside the builder cannot see the
+ * previous unit, and rotating by unit alone collided: 我哥哥是大学生。 opened
+ * both Unit 8 and Unit 9, because the two units' candidate pools have different
+ * lengths, so the same line landed on the same offset twice. Sequenced here,
+ * each pick can skip whatever the unit before it opened with.
+ */
+const openingLineCache = new Map<string, { zh: string; en: string | null } | null>();
+
+export function getOpeningLine(unitId: string): { zh: string; en: string | null } | null {
+  const { units } = load();
+  const target = units.findIndex((candidate) => candidate.id === unitId);
+  if (target < 0) return null;
+
+  let previous: string | null = null;
+  for (let index = 0; index <= target; index += 1) {
+    const unit = units[index];
+    if (!unit) break;
+    const cached = openingLineCache.get(unit.id);
+    if (cached !== undefined) {
+      previous = cached?.zh ?? null;
+      continue;
+    }
+    const pick = chooseOpening(
+      getReviewGrammar(unit),
+      getWordsTaughtBefore(unit),
+      unit,
+      previous,
+    );
+    openingLineCache.set(unit.id, pick);
+    previous = pick?.zh ?? null;
+  }
+  return openingLineCache.get(unitId) ?? null;
+}
+
 export function getLessonScript(unitId: string): BuiltLesson | null {
   const unit = getUnit(unitId);
   if (!unit) return null;
@@ -288,6 +331,7 @@ export function getLessonScript(unitId: string): BuiltLesson | null {
     earlierWords: getWordsTaughtBefore(unit),
     syllabusWords: load().words,
     dialogue: getDialogue(unitId),
+    openingLine: getOpeningLine(unitId),
   });
   const audioKeys = scriptAudioKeys(script);
   // Attach only the clips that actually exist. A checkout without generated

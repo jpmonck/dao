@@ -61,6 +61,11 @@ export interface LessonSources {
   earlierWords?: Word[];
   /** Authored mini-dialogue for this unit, when one exists. */
   dialogue?: DialogueInput | null;
+  /**
+   * The review line to open with, chosen by the caller so that it can see the
+   * previous unit. Absent in tests that build one lesson in isolation.
+   */
+  openingLine?: { zh: string; en: string | null } | null;
 }
 
 // ---------------------------------------------------------------------------
@@ -214,14 +219,19 @@ function glossOf(word: Word): string {
 
 /** Dictionary part-of-speech tags are not meaning: "(pronoun) this; these". */
 const PART_OF_SPEECH =
-  /^\((?:pronoun|adverb|adjective|noun|verb|conjunction|preposition|particle|interjection|numeral|measure word|classifier|auxiliary|suffix|prefix|onomatopoeia|idiom|surname|name|literary|informal|formal|colloquial|dialect|euphemism|courteous|honorific|archaic|old)\)\s*/i;
+  /^\((?:pronoun|adverb|adjective|noun|verb|conjunction|preposition|particle|interjection|numeral|measure word|classifier|auxiliary|suffix|prefix|onomatopoeia|idiom|surname|name|literary|informal|formal|colloquial|dialect|euphemism|courteous|honorific|archaic|old|loanword|tw|jocular|vulgar|slang|abbreviation|neologism|numeric)\)\s*/i;
 
 /** Words that mark a bracket as a usage note rather than part of the meaning. */
 const USAGE_NOTE =
   /\b(?:only|used|before|after|often|usually|as opposed|instead|esp\.|especially|lit\.|literal|fig\.|figurative|when|if|in questions|rhetorical)\b/i;
 
 function cleanGloss(gloss: string): string {
-  const base = gloss.replace(/^to\s+/i, "").replace(PART_OF_SPEECH, "").trim();
+  // "to read out; to read aloud" is one meaning, and the second "to" is noise
+  // in a spoken cue: "Say: read out; to read aloud".
+  const base = gloss
+    .replace(/(^|;\s*)to\s+/gi, "$1")
+    .replace(PART_OF_SPEECH, "")
+    .trim();
   // A trailing parenthetical is a usage note only when it is one: "(before
   // predicates only)", "(as opposed to informal 你)". Stripping every trailing
   // bracket also deleted grammar the prompt needs: 你们 is "you (plural)", and
@@ -251,16 +261,23 @@ function cleanGloss(gloss: string): string {
  * vocabulary page and the wrong amount in an instruction the learner has four
  * seconds to act on, so a cue keeps the first clause and drops the rest.
  */
+/** Cut a shortened cue without leaving it hanging on a separator. */
+function tidyCue(text: string): string {
+  return text.replace(/[\s;,、·]+$/, "").trim();
+}
+
 function cueGloss(gloss: string): string {
-  const cleaned = cleanGloss(gloss);
+  const cleaned = tidyCue(cleanGloss(gloss));
   if (cleaned.length <= 24) return cleaned;
   // "question particle for yes-no questions" -> "question particle": the
   // learner needs the category, not the definition.
   const [head] = cleaned.split(/\s+for\s+/);
-  if (head && head.trim().length >= 8 && head.trim().length <= 28) return head.trim();
-  const firstClause = cleaned.split(/[;,]/)[0]?.trim() ?? cleaned;
+  if (head && head.trim().length >= 8 && head.trim().length <= 28) return tidyCue(head);
+  // Splitting on the comma used to leave the separator behind: 吧 was spoken as
+  // "modal particle: suggestion, agreement," — a prompt that trails off.
+  const firstClause = tidyCue(cleaned.split(/[;,]/)[0] ?? "");
   if (firstClause.length > 0 && firstClause.length <= 24) return firstClause;
-  const short = cleaned.split(/\s+/).slice(0, 4).join(" ");
+  const short = tidyCue(cleaned.split(/\s+/).slice(0, 4).join(" "));
   return short.length > 0 ? short : cleaned;
 }
 
@@ -546,7 +563,9 @@ export function buildLessonScript(sources: LessonSources): LessonScript {
 
   // Review: one sentence from an earlier band, if available. It may only use
   // words from earlier units — the tutor says "you have heard this before".
-  const reviewSentence = firstExample(sources.reviewGrammar, earlierWords);
+  const reviewSentence =
+    sources.openingLine ??
+    firstExample(sources.reviewGrammar, earlierWords, unit);
   if (reviewSentence) {
     t.add({
       kind: "recall",
@@ -781,7 +800,12 @@ export function buildLessonScript(sources: LessonSources): LessonScript {
         hanzi: word.hanzi,
         pinyin: word.pinyin,
         gloss: glossOf(word),
-        hint: `tone pair ${tonePairKey(word.pinyin)}`,
+        // 不客气 is 2-4-0, not a pair, and tonePairKey keeps only the first and
+        // last tone — so it labelled both 不客气 and 没关系 "tone pair 2-0".
+        hint:
+          tones.length === 2
+            ? `tone pair ${tones.join("-")}`
+            : `tones ${tones.join("-")}`,
       },
       toneTemplate: TONE_TEMPLATES[primaryTone(word.pinyin)],
       audioKey: word.audioKey,
@@ -1227,9 +1251,33 @@ function pickTeachOrder(words: Word[], sentences: string[] = [], canDo: string[]
   });
 }
 
+/**
+ * Three words to practise the join between syllables.
+ *
+ * This used to take evenly spaced multi-syllable words, which in the numbers unit
+ * gave 出租车 (1-1-1), 飞机 (1-1) and 下班 (4-1): two of the three were the same
+ * level-to-level join, under a heading that says tone mistakes happen at the
+ * join. The drill now spends its slots on distinct contours, and prefers a word
+ * whose two syllables are *different* tones — that is the join it is teaching.
+ */
 function pickTonePairs(words: Word[], count: number): Word[] {
   const pairs = words.filter((w) => w.tones.length >= 2);
-  return pickEvenly(pairs.length > 0 ? pairs : words, Math.min(count, (pairs.length > 0 ? pairs : words).length));
+  const pool = pairs.length > 0 ? pairs : words;
+  // Dedupe on the whole contour, and take two-syllable words first: this block
+  // is called "tone pairs", and 不客气 is three tones, not a pair.
+  const signature = (word: Word): string => word.tones.join("-");
+  const pairsOnly = pool.filter((word) => word.tones.length === 2);
+  const contrasting = pairsOnly.filter((word) => word.tones[0] !== word.tones[1]);
+  const chosen: Word[] = [];
+  const seen = new Set<string>();
+  for (const word of [...contrasting, ...pairsOnly, ...pool]) {
+    if (chosen.length >= count) break;
+    const key = signature(word);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    chosen.push(word);
+  }
+  return chosen;
 }
 
 function chooseSentence(
@@ -1299,18 +1347,59 @@ export function isSpeakableExample(zh: string): boolean {
   return true;
 }
 
+export function openingCandidates(
+  grammar: GrammarPoint[] | undefined,
+  metWords: Word[],
+): { zh: string; en: string | null }[] {
+  if (!grammar) return [];
+  const usable: { zh: string; en: string | null }[] = [];
+  const seen = new Set<string>();
+  for (const point of grammar) {
+    for (const example of point.examples) {
+      if (!example.zh || seen.has(example.zh)) continue;
+      if (!isSpeakableExample(example.zh) || !usesOnlyMetVocabulary(example.zh, metWords)) continue;
+      seen.add(example.zh);
+      usable.push({ zh: example.zh, en: example.en ?? null });
+    }
+  }
+  const translated = usable.filter((entry) => entry.en?.trim());
+  return translated.length > 0 ? translated : usable;
+}
+
+/**
+ * Which line the lesson opens with.
+ *
+ * The opening review used to take the first usable example of the newest
+ * grammar point, which is stable for a whole stretch of units: 现在十点半。
+ * opened Units 5 through 20 in a row. A learner who hears the same "line you
+ * have heard before" twenty times is not reviewing, they are hearing a stuck
+ * record.
+ *
+ * The pick now rotates by unit, deterministically, and skips whatever the
+ * previous unit opened with: rotating alone still collided across a band
+ * boundary, because the candidate pools differ in length, so the same line
+ * could land on the same offset twice.
+ */
+export function chooseOpening(
+  grammar: GrammarPoint[] | undefined,
+  metWords: Word[],
+  unit?: Unit,
+  avoid?: string | null,
+): { zh: string; en: string | null } | null {
+  const pool = openingCandidates(grammar, metWords);
+  if (pool.length === 0) return null;
+  const seed = unit ? unit.band * 100 + unit.index : 0;
+  const start = ((seed % pool.length) + pool.length) % pool.length;
+  const rotated = [...pool.slice(start), ...pool.slice(0, start)];
+  return rotated.find((entry) => entry.zh !== avoid) ?? pool[0] ?? null;
+}
+
 function firstExample(
   grammar: GrammarPoint[] | undefined,
   metWords: Word[],
+  unit?: Unit,
 ): { zh: string; en: string | null } | null {
-  if (!grammar) return null;
-  for (const point of grammar) {
-    const example = point.examples.find(
-      (e) => e.zh && isSpeakableExample(e.zh) && usesOnlyMetVocabulary(e.zh, metWords),
-    );
-    if (example) return example;
-  }
-  return null;
+  return chooseOpening(grammar, metWords, unit);
 }
 
 interface ExchangeTurn {

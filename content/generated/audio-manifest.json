@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T00:30:04.119Z",
+  "generatedAt": "2026-12-11T03:10:08.535Z",
   "provider": "azure",
   "entries": {
     "w00004": {
@@ -2615,8 +2615,8 @@
       "text": "今天我们学习第六课。",
       "file": "/audio/zh/e4ebebf7af82c708dc835e920dea116e804fb937.mp3",
       "bytes": 14400,
-      "voice": "zh-CN-XiaoxiaoNeural",
-      "durationMs": 2400
+      "durationMs": 2400,
+      "voice": "zh-CN-XiaoxiaoNeural"
     },
     "w00301": {
       "lang": "zh",
@@ -139392,6 +139392,38 @@
       "file": "/audio/zh/79dd95f9a018a8108037e3d4c0a5f089c7d7b68d.mp3",
       "bytes": 22464,
       "durationMs": 3744,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我哥哥是大学生。": {
+      "lang": "zh",
+      "text": "我哥哥是大学生。",
+      "file": "/audio/zh/7b63bbe14ac5cad0ef424f499c2e37db3a0d09a9.mp3",
+      "bytes": 13968,
+      "durationMs": 2328,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我是老师，你呢？": {
+      "lang": "zh",
+      "text": "我是老师，你呢？",
+      "file": "/audio/zh/93e0808a59c0f31346c06f6cb9e987b1796f8a1b.mp3",
+      "bytes": 13104,
+      "durationMs": 2184,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:哭什么啊，没事了。": {
+      "lang": "zh",
+      "text": "哭什么啊，没事了。",
+      "file": "/audio/zh/975c47e567000a20c7aefe5274026aa765e1380b.mp3",
+      "bytes": 14400,
+      "durationMs": 2400,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:他买了一串葡萄和两串香蕉。": {
+      "lang": "zh",
+      "text": "他买了一串葡萄和两串香蕉。",
+      "file": "/audio/zh/5b4c2631bf42f053f20397b06ec07fa1dec1e665.mp3",
+      "bytes": 21312,
+      "durationMs": 3552,
       "voice": "zh-CN-XiaoxiaoNeural"
     }
   }
