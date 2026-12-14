@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-28T23:13:55.286Z",
+  "generatedAt": "2026-12-14T12:09:47.979Z",
   "provider": "azure",
   "voice": "zh-CN-XiaoxiaoNeural",
   "rate": 1,
@@ -10,7 +10,9 @@
       "segment": 1,
       "file": "fast/fs-01-1.mp3",
       "bytes": 24912,
-      "seconds": 4.152
+      "seconds": 4.152,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": 1
     },
     {
       "id": "fs-01-2",
@@ -18,7 +20,9 @@
       "segment": 2,
       "file": "fast/fs-01-2.mp3",
       "bytes": 30240,
-      "seconds": 5.04
+      "seconds": 5.04,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": 1
     },
     {
       "id": "fs-01-3",
@@ -36,7 +40,9 @@
       "segment": 4,
       "file": "fast/fs-01-4.mp3",
       "bytes": 25776,
-      "seconds": 4.296
+      "seconds": 4.296,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": 1
     },
     {
       "id": "fs-01-5",
@@ -44,7 +50,9 @@
       "segment": 5,
       "file": "fast/fs-01-5.mp3",
       "bytes": 26208,
-      "seconds": 4.368
+      "seconds": 4.368,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": 1
     },
     {
       "id": "fs-01-6",
@@ -52,7 +60,9 @@
       "segment": 6,
       "file": "fast/fs-01-6.mp3",
       "bytes": 25920,
-      "seconds": 4.32
+      "seconds": 4.32,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": 1
     },
     {
       "id": "fs-02-1",
@@ -60,7 +70,9 @@
       "segment": 1,
       "file": "fast/fs-02-1.mp3",
       "bytes": 28800,
-      "seconds": 4.8
+      "seconds": 4.8,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": 1
     },
     {
       "id": "fs-02-2",
@@ -68,7 +80,9 @@
       "segment": 2,
       "file": "fast/fs-02-2.mp3",
       "bytes": 30240,
-      "seconds": 5.04
+      "seconds": 5.04,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": 1
     },
     {
       "id": "fs-02-3",
@@ -76,7 +90,9 @@
       "segment": 3,
       "file": "fast/fs-02-3.mp3",
       "bytes": 24192,
-      "seconds": 4.032
+      "seconds": 4.032,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": 1
     },
     {
       "id": "fs-02-4",
@@ -84,7 +100,9 @@
       "segment": 4,
       "file": "fast/fs-02-4.mp3",
       "bytes": 22176,
-      "seconds": 3.696
+      "seconds": 3.696,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": 1
     },
     {
       "id": "fs-02-5",
@@ -92,7 +110,9 @@
       "segment": 5,
       "file": "fast/fs-02-5.mp3",
       "bytes": 25776,
-      "seconds": 4.296
+      "seconds": 4.296,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": 1
     },
     {
       "id": "fs-02-6",
@@ -100,7 +120,69 @@
       "segment": 6,
       "file": "fast/fs-02-6.mp3",
       "bytes": 23040,
-      "seconds": 3.84
+      "seconds": 3.84,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": 1
+    },
+    {
+      "id": "fs-03-1",
+      "itemId": "fs-03",
+      "segment": 1,
+      "file": "fast/fs-03-1.mp3",
+      "bytes": 27648,
+      "seconds": 4.608,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": 1
+    },
+    {
+      "id": "fs-03-2",
+      "itemId": "fs-03",
+      "segment": 2,
+      "file": "fast/fs-03-2.mp3",
+      "bytes": 22608,
+      "seconds": 3.768,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": 1
+    },
+    {
+      "id": "fs-03-3",
+      "itemId": "fs-03",
+      "segment": 3,
+      "file": "fast/fs-03-3.mp3",
+      "bytes": 26064,
+      "seconds": 4.344,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": 1
+    },
+    {
+      "id": "fs-03-4",
+      "itemId": "fs-03",
+      "segment": 4,
+      "file": "fast/fs-03-4.mp3",
+      "bytes": 20880,
+      "seconds": 3.48,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": 1
+    },
+    {
+      "id": "fs-03-5",
+      "itemId": "fs-03",
+      "segment": 5,
+      "file": "fast/fs-03-5.mp3",
+      "bytes": 27504,
+      "seconds": 4.584,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": 1
+    },
+    {
+      "id": "fs-03-6",
+      "itemId": "fs-03",
+      "segment": 6,
+      "file": "fast/fs-03-6.mp3",
+      "bytes": 30816,
+      "seconds": 5.136,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": 1
     }
   ]
 }

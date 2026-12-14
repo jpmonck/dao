@@ -148,6 +148,80 @@
           "because": "下一场比赛将在本周六晚上七点半进行"
         }
       ]
+    },
+    {
+      "id": "bc-03",
+      "title": "Evening bulletin",
+      "hanzi": "各位听众，晚上好，欢迎收听今晚的新闻。\n先来看天气。市气象台说，明天白天晴，最高气温二十度，最低气温十二度，比今天暖和一点儿。后天下午会有一股冷空气，温度下降五六度，请大家注意添衣服。\n第二条消息。本市从下个月开始，在三十个小区试行垃圾分类新办法，居民可以在手机上查询每天收垃圾的时间。环卫部门说，希望试行以后，小区里的垃圾能减少百分之二十。\n再来看交通。为了方便市民晚上出行，地铁二号线从本周五起，周五和周六两天延长半个小时，最后一班车从晚上十一点改到十一点半。地铁公司提醒乘客，其他时间不变。\n文化生活方面，市美术馆明天开始举办青年画家作品展，展出一百多幅画，门票免费，但是需要提前在网上预约。美术馆每周一关门，周末参观的人比较多，建议大家错开高峰。\n最后是健康消息。市医院这个星期天上午在人民公园举办免费检查眼睛的活动，主要面向六十岁以上的老人，不用预约。医生说，老人眼睛有问题不容易发现，最好每年检查一次。\n另外，市中心的新华书店正在装修，预计装修两个月。装修期间，书店在旁边的临时店继续营业，营业时间不变。书店负责人说，装修以后会增加一个可以坐着看书的地方。\n以上就是今晚的新闻，感谢收听。",
+      "en": "Good evening, listeners, and welcome to tonight's news.\nFirst the weather. The city weather station says tomorrow will be sunny, with a high of twenty degrees and a low of twelve, a little warmer than today. The day after tomorrow in the afternoon a cold front will arrive and the temperature will fall by five or six degrees, so please remember to add a layer.\nSecond item. Starting next month the city will trial a new rubbish-sorting scheme in thirty residential compounds. Residents can check on their phones what time rubbish is collected each day. The sanitation department says it hopes the trial will cut the rubbish in these compounds by twenty per cent.\nNext, transport. To make evening travel easier, from this Friday Subway Line 2 will run half an hour later on Fridays and Saturdays, with the last train moving from eleven at night to half past eleven. The subway company reminds passengers that other times are unchanged.\nOn the cultural side, the city art museum opens an exhibition of young painters from tomorrow, showing more than a hundred paintings. Entry is free, but you need to book online in advance. The museum closes on Mondays, and visits are busier at weekends, so it suggests avoiding the peak.\nFinally, health. This Sunday morning the city hospital is holding a free eye examination in People's Park, aimed mainly at people over sixty. No booking is needed. Doctors say eye problems in older people are easy to miss, so it is best to have them checked once a year.\nAlso, the Xinhua bookshop in the city centre is being renovated and the work is expected to take two months. During that time the bookshop continues to trade from a temporary shop next door, with the same opening hours. The manager says that after the renovation there will be a place where visitors can sit and read.\nThat is tonight's news. Thank you for listening.",
+      "questions": [
+        {
+          "prompt": "What will the weather be like tomorrow?",
+          "options": [
+            "Sunny, with a high of twenty degrees",
+            "Rainy and cold all day",
+            "Snow in the morning",
+            "Cloudy with strong wind"
+          ],
+          "answer": 0,
+          "because": "明天白天晴，最高气温二十度，最低气温十二度"
+        },
+        {
+          "prompt": "When is the cold front expected?",
+          "options": [
+            "Tomorrow evening",
+            "Next Monday",
+            "The day after tomorrow in the afternoon",
+            "This weekend"
+          ],
+          "answer": 2,
+          "because": "后天下午会有一股冷空气"
+        },
+        {
+          "prompt": "What can residents check on their phones during the trial?",
+          "options": [
+            "When rubbish is collected each day",
+            "How much their rent will increase",
+            "Which shops are open late",
+            "Whether the building is clean"
+          ],
+          "answer": 0,
+          "because": "居民可以在手机上查询每天收垃圾的时间"
+        },
+        {
+          "prompt": "On which days will Subway Line 2 run half an hour later?",
+          "options": [
+            "Every day",
+            "Sunday and Monday",
+            "Weekends and holidays",
+            "Friday and Saturday"
+          ],
+          "answer": 3,
+          "because": "周五和周六两天延长半个小时"
+        },
+        {
+          "prompt": "What is needed to visit the art exhibition?",
+          "options": [
+            "A twenty-yuan ticket",
+            "A student card",
+            "A booking online in advance",
+            "A reservation by phone"
+          ],
+          "answer": 2,
+          "because": "需要提前在网上预约"
+        },
+        {
+          "prompt": "Who is the free eye examination mainly for?",
+          "options": [
+            "People over sixty",
+            "Children under twelve",
+            "Anyone who comes",
+            "Office workers"
+          ],
+          "answer": 0,
+          "because": "主要面向六十岁以上的老人"
+        }
+      ]
     }
   ]
 }

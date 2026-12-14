@@ -266,6 +266,317 @@
           "because": "一室一厅，四十平左右"
         }
       ]
+    },
+    {
+      "id": "pc-02",
+      "title": "The parents' visit",
+      "setting": "Two friends on the phone. One's parents are coming to Shanghai for the first time, and the other is asking about the plan. Nothing is stated twice, and nothing is written down.",
+      "speakers": {
+        "A": "female",
+        "B": "male"
+      },
+      "turns": [
+        {
+          "speaker": "A",
+          "hanzi": "你爸妈下个月来，是不是？"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "对，下个月十二号到。他们第一次来上海，我想让他们好好玩几天。"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "你请假了吗？"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "请了三天。加上周末，一共五天。就是回来以后要赶一份报告。"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "他们坐飞机还是火车？"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "高铁。从老家到上海四个多小时，比坐飞机方便，也不用担心晚点。"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "几点的车？"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "早上八点半出发，下午一点左右到。我去虹桥站接他们。"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "住哪儿？你家不是只有一间卧室吗？"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "住我家附近的酒店。我订了四晚，一个晚上三百八，还带早餐。"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "那还不太贵。你们打算去哪儿？"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "第一天先在家休息，晚上带他们去外滩看看夜景。"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "第二天呢？"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "第二天去博物馆，我妈喜欢看老东西。下午去老城隍庙，顺便吃小笼包。"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "那边人多，最好早点去。"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "我知道。我打算早上九点就到，避开旅行团。"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "你爸不是腿不太好吗？走太多行不行？"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "所以我安排了一天坐船游江，可以坐着看风景，不累。"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "想得挺周到。吃饭有什么打算？"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "我妈吃不惯太甜的，我想除了本帮菜，也带他们试试云南菜。"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "云南菜不错，不过有的菜挺辣。"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "到时候点微辣就行。我还查了一家评价很好的，离酒店走路十分钟。"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "下个月上海还热吗？"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "白天还有三十度左右，所以我把下午的行程都安排在有空调的地方。"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "那让他们带件薄外套，地铁里冷。"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "已经跟他们说了。"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "第五天他们就回去了吗？"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "对，第五天下午三点的车。上午带他们去附近公园走走，不安排别的地方。"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "挺好的，别太赶。老人出来玩，休息好比去的地方多更重要。"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "我也是这么想的。要不要给他们买点特产带回去？"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "可以啊，买什么？"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "打算最后一天买。茶叶和点心，轻一点，好拿。"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "那得提前准备袋子。"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "对了，你爸妈会用手机叫车吗？"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "不太会，所以我提前把路线写在一张纸上，让他们随身带着。"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "想得真细。酒店离外滩远吗？"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "不远，坐地铁两站，走路也就二十多分钟。"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "那你爸妈打算在上海买什么东西吗？"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "我妈想买一件丝绸的围巾，送给我姨。我说周末带她去商场挑。"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "对了，你能帮我个忙吗？周四晚上我要加班，能不能麻烦你去车站接他们？"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "没问题。把车次和他们的电话发给我。"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "太谢谢了。他们普通话不太标准，我提前跟我妈说好。"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "放心，我会举着写有名字的牌子。"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "好主意。回头请你吃饭。"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "客气什么。对了，你这次花了不少钱吧？"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "酒店一千五百多，车票和吃饭加起来可能三千。不过他们年纪大了，能来一次不容易。"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "说得对。等他们到了告诉我一声，我请他们喝早茶。"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "When are B's parents arriving?",
+          "options": [
+            "Next month on the twelfth",
+            "This weekend",
+            "Next Friday evening",
+            "The day after tomorrow"
+          ],
+          "answer": 0,
+          "because": "下个月十二号到"
+        },
+        {
+          "prompt": "How many days will B be away from work in total, including the weekend?",
+          "options": [
+            "Three days",
+            "Four days",
+            "Five days",
+            "A whole week"
+          ],
+          "answer": 2,
+          "because": "加上周末，一共五天"
+        },
+        {
+          "prompt": "How will B's parents travel?",
+          "options": [
+            "By plane",
+            "By high-speed train",
+            "By coach",
+            "By car"
+          ],
+          "answer": 1,
+          "because": "高铁。从老家到上海四个多小时"
+        },
+        {
+          "prompt": "How long does the journey take?",
+          "options": [
+            "About two hours",
+            "About three hours",
+            "A whole day",
+            "More than four hours"
+          ],
+          "answer": 3,
+          "because": "四个多小时"
+        },
+        {
+          "prompt": "Where will B's parents stay?",
+          "options": [
+            "At B's flat",
+            "In a hotel near B's flat",
+            "At a friend's house",
+            "In a hotel by the station"
+          ],
+          "answer": 1,
+          "because": "住我家附近的酒店"
+        },
+        {
+          "prompt": "How much does the hotel cost per night?",
+          "options": [
+            "380 yuan",
+            "280 yuan",
+            "180 yuan",
+            "800 yuan"
+          ],
+          "answer": 0,
+          "because": "一个晚上三百八"
+        },
+        {
+          "prompt": "What does B's mother like?",
+          "options": [
+            "Modern art",
+            "Mountain climbing",
+            "Old things",
+            "Shopping"
+          ],
+          "answer": 2,
+          "because": "我妈喜欢看老东西"
+        },
+        {
+          "prompt": "Why did B plan a day on a boat?",
+          "options": [
+            "It costs less than the museum",
+            "His mother gets seasick easily",
+            "The museum is closed that day",
+            "His father cannot walk too much"
+          ],
+          "answer": 3,
+          "because": "可以坐着看风景，不累"
+        },
+        {
+          "prompt": "What does A offer to do on Thursday evening?",
+          "options": [
+            "Cook dinner",
+            "Meet the parents at the station",
+            "Book the hotel",
+            "Buy gifts for them"
+          ],
+          "answer": 1,
+          "because": "能不能麻烦你去车站接他们"
+        },
+        {
+          "prompt": "How much does B expect the visits to cost in all?",
+          "options": [
+            "Around 3,000 yuan",
+            "Around 1,500 yuan",
+            "Around 5,000 yuan",
+            "Under 1,000 yuan"
+          ],
+          "answer": 0,
+          "because": "加起来可能三千"
+        }
+      ]
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-28T23:07:04.489Z",
+  "generatedAt": "2026-12-14T12:09:18.215Z",
   "provider": "azure",
   "rate": 1,
   "gapSeconds": 0.45,
@@ -10,7 +10,15 @@
       "file": "podcast/pc-01.mp3",
       "bytes": 1248188,
       "seconds": 220.422,
-      "turns": 36,
+      "turns": 36
+    },
+    {
+      "id": "pc-02",
+      "title": "The parents' visit",
+      "file": "podcast/pc-02.mp3",
+      "bytes": 1262108,
+      "seconds": 235.044,
+      "turns": 47,
       "voices": {
         "A": "zh-CN-YunxiNeural",
         "B": "zh-CN-XiaoxiaoNeural"
