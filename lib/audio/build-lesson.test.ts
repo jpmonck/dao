@@ -579,6 +579,37 @@ describe("spoken prompts a learner can act on", () => {
     assert.deepEqual(empty.slice(0, 6), []);
   });
 
+  it("never puts Han characters in an English prompt", () => {
+    // The narrator is an English voice, and the prompt is printed inside the
+    // answer window: "Say: abbr. for 体格检查" for 体检 was both misread aloud
+    // and a visible leak of the characters the learner was asked to produce.
+    const marked: string[] = [];
+    for (const unit of getUnits()) {
+      const built = getLessonScript(unit.id);
+      if (!built) continue;
+      for (const segment of built.script.segments) {
+        const spoken = segment.speak?.lang === "en" ? segment.speak.text : "";
+        if (/[\u3400-\u9fff]/.test(spoken)) marked.push(`${unit.id}: ${spoken}`);
+        if (segment.prompt && /[\u3400-\u9fff]/.test(segment.prompt)) {
+          marked.push(`${unit.id}: prompt ${segment.prompt}`);
+        }
+      }
+    }
+    assert.deepEqual(marked.slice(0, 6), [], `${marked.length} English prompts carry Han characters`);
+  });
+
+  it("gives every word a non-empty English cue with no Han characters", () => {
+    const bad: string[] = [];
+    for (const unit of getUnits()) {
+      for (const [id, cue] of promptGlosses(unitWords(unit.id))) {
+        if (cue.trim().length === 0 || /[\u3400-\u9fff]/.test(cue)) {
+          bad.push(`${unit.id}: ${id} "${cue}"`);
+        }
+      }
+    }
+    assert.deepEqual(bad.slice(0, 6), []);
+  });
+
   it("keeps a cue short enough to answer in four seconds", () => {
     // 吗 used to be prompted as "question particle for yes-no questions":
     // thirteen words spoken while a four-second clock ran.

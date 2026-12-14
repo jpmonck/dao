@@ -251,6 +251,25 @@ const PART_OF_SPEECH =
 const USAGE_NOTE =
   /\b(?:only|used|before|after|often|usually|as opposed|instead|esp\.|especially|lit\.|literal|fig\.|figurative|when|if|in questions|rhetorical)\b/i;
 
+/**
+ * A spoken English cue never contains Han characters.
+ *
+ * The narrator is an English voice, so a bracket like "(正在)" is either
+ * mangled or read as a different language, and the prompt is printed in the
+ * four-second answer window, so characters from the dictionary's own gloss
+ * hand the learner the answer ("Say: abbr. for 体格检查" for 体检). Cross-
+ * references and usage notes are meaning on the word card and noise in a cue.
+ */
+function withoutHan(text: string): string {
+  return text
+    .replace(/\s*\([^()]*[\u3400-\u9fff][^()]*\)/g, " ")
+    .replace(/\s*\[[^\]]*\d[^\]]*\]/g, " ")
+    .replace(/\s*[\u3400-\u9fff|]+/g, " ")
+    .replace(/\s+([;,.;:!?])/g, "$1")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+}
+
 function cleanGloss(gloss: string): string {
   // "to read out; to read aloud" is one meaning, and the second "to" is noise
   // in a spoken cue: "Say: read out; to read aloud".
@@ -274,9 +293,9 @@ function cleanGloss(gloss: string): string {
         ? " (informal)"
         : "";
     const stripped = base.replace(/\s*\(.*?\)\s*$/, "").trim();
-    if (stripped.length > 0) return `${stripped}${register}`;
+    if (stripped.length > 0) return withoutHan(`${stripped}${register}`);
   }
-  return base;
+  return withoutHan(base);
 }
 
 /**
@@ -310,7 +329,35 @@ function tidyCue(text: string): string {
 const CATEGORY_LABEL =
   /^(?:(?:structural|adverbial|aspect|modal|possessive|question|plural|general|polite|verbal|nominal|degree|comparative|exclamatory|directional|resultative|potential|ordinal)\s+(?:particle|classifier|counter|marker|auxiliary|suffix|prefix|adverb))/i;
 
+/**
+ * Drop a bracket the 32-character budget cut in half.
+ *
+ * "be convinced (that sth" cannot be spoken as an instruction and a narrator
+ * reads it as a fragment. If an opening bracket has no matching close, the
+ * bracket and everything after it go; a bracket that opens the cue loses only
+ * the bracket, so "of a contagious disease" survives.
+ */
+function closeCue(text: string): string {
+  let out = text;
+  for (;;) {
+    const open = out.lastIndexOf("(");
+    if (open === -1) break;
+    if (out.indexOf(")", open) !== -1) break;
+    out = open === 0 ? out.slice(1) : out.slice(0, open).trim();
+  }
+  return out.trim();
+}
+
+function finishCue(text: string): string {
+  return tidyCue(closeCue(tidyCue(text)));
+}
+
 function cueGloss(gloss: string): string {
+  const finished = finishCue(rawCue(gloss));
+  return finished.length > 0 ? finished : tidyCue(cleanGloss(gloss));
+}
+
+function rawCue(gloss: string): string {
   const cleaned = tidyCue(cleanGloss(gloss));
   const category = cleaned.match(CATEGORY_LABEL);
   if (category) return tidyCue(category[0]);
@@ -374,6 +421,54 @@ export function usesOnlyMetVocabulary(zh: string, words: Word[]): boolean {
  * is answerable. Words whose glosses are identical even then are a curation
  * problem, not a cleaning one.
  */
+/**
+ * English cues for words whose dictionary gloss is a cross-reference or a note
+ * written in Chinese.
+ *
+ * Stripping the Han characters is enough for most of them, but not for the
+ * senses that are only a pointer to another entry: "see 主", "variant of 老伴",
+ * "abbr. for 体格检查". What is left after the characters go ("see", "variant
+ * of") is not a meaning, so these carry the same sense said as a prompt.
+ */
+const SPOKEN_CUES: Record<string, string> = {
+  正: "in the middle of doing",
+  体检: "medical check-up",
+  之: "literary possessive particle",
+  呀: "surprise particle",
+  师父: "master; teacher",
+  下功夫: "put in effort",
+  得意扬扬: "elated; smug",
+  即可: "can then; that will do",
+  老伴儿: "old spouse",
+  没准儿: "maybe; perhaps",
+  啰唆: "long-winded; wordy",
+  磨炼: "temper oneself",
+  纳闷儿: "puzzled; bewildered",
+  入手: "begin with; use as a start",
+  取决: "hinge on; depend on",
+  人缘儿: "popularity; good relations",
+  泰斗: "revered authority; doyen",
+  玩意儿: "toy; thing",
+  无可厚非: "nothing to blame",
+  效仿: "imitate; follow suit",
+  星系: "galaxy",
+  揠苗助长: "pulling up seedlings to help them grow",
+  抑扬顿挫: "cadence; rise and fall of voice",
+  一并: "together; all at once",
+  做主: "decide; take charge",
+  做证: "testify; bear witness",
+  起到: "play a role; have an effect",
+  大厦: "tall building; edifice",
+  生肖: "zodiac animal",
+  属相: "animal sign of the year",
+  萝卜: "radish",
+  喜怒哀乐: "joy, anger, sorrow and delight",
+};
+
+function promptSource(word: Word): string {
+  return SPOKEN_CUES[word.hanzi] ?? glossOf(word);
+}
+
 export function promptGlosses(words: Word[]): Map<string, string> {
   // Two cascades, because shortening a cue can create a collision that the
   // cleaned gloss did not have: 只 ("classifier for certain animals") and 本
@@ -381,7 +476,7 @@ export function promptGlosses(words: Word[]): Map<string, string> {
   // cues are cut to "classifier", at which point the learner hears one word and
   // two answers are right.
   const cues = new Map<string, string>();
-  for (const word of words) cues.set(word.id, cueGloss(glossOf(word)));
+  for (const word of words) cues.set(word.id, cueGloss(promptSource(word)));
   const cueCounts = new Map<string, number>();
   for (const cue of cues.values()) {
     const key = cue.toLowerCase();
@@ -393,7 +488,7 @@ export function promptGlosses(words: Word[]): Map<string, string> {
     const cue = cues.get(word.id) ?? "";
     cleaned.set(
       word.id,
-      (cueCounts.get(cue.toLowerCase()) ?? 0) > 1 ? cleanGloss(glossOf(word)) : cue,
+      (cueCounts.get(cue.toLowerCase()) ?? 0) > 1 ? cleanGloss(promptSource(word)) : cue,
     );
   }
   const cleanedCounts = new Map<string, number>();
@@ -408,7 +503,7 @@ export function promptGlosses(words: Word[]): Map<string, string> {
     out.set(
       word.id,
       (cleanedCounts.get(value.toLowerCase()) ?? 0) > 1
-        ? glossOf(word).replace(/^to\s+/i, "").trim()
+        ? withoutHan(promptSource(word).replace(/^to\s+/i, "").trim())
         : value,
     );
   }
