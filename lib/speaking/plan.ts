@@ -21,46 +21,23 @@ import { getDialogue } from "@/lib/content/dialogues";
 import { getUnit, getUnits, getWordsForUnit, getWordsTaughtBefore } from "@/lib/content/load";
 import { resolveDialogueTurnAudio } from "@/lib/audio/dialogue-audio";
 import { usesOnlyMetVocabulary } from "@/lib/audio/build-lesson";
+import {
+  acceptsFor,
+  dialogueContentLength as contentLength,
+  dialogueContent as content,
+  namePrefix,
+} from "@/lib/dialogue/accept";
 import type { SpeakingExchange, SpeakingPlan } from "./types";
 
 /** Four is enough to need a second reply, and cheap enough to finish in a minute. */
 export const MAX_EXCHANGES = 4;
 
-const PUNCTUATION = /[\s，。！？、；：""''（）《》〈〉…—·,\.!\?;:'"()\[\]{}\-]/g;
 const HAN = /[\u3400-\u9fff]/;
-const CLAUSE = /[，。！？、；：""''（）《》〈〉…—!?,;:]/;
 
-function contentLength(text: string): number {
-  return [...text.replace(PUNCTUATION, "")].length;
-}
-
-function content(text: string): string {
-  return text.replace(PUNCTUATION, "");
-}
-
-/** Prefixes of the authored answer that are still a complete reply. */
-export function acceptsFor(expectedHanzi: string): string[] {
-  const full = content(expectedHanzi);
-  const clauses = expectedHanzi
-    .split(CLAUSE)
-    .map((clause) => content(clause))
-    .filter((clause) => clause.length > 0);
-
-  const accepts: string[] = [];
-  for (let index = 1; index < clauses.length; index += 1) {
-    const prefix = clauses.slice(0, index).join("");
-    if (prefix.length >= 3 && prefix.length < full.length) accepts.push(prefix);
-  }
-  return [...new Set(accepts)];
-}
-
-function namePrefix(expectedHanzi: string): string | null {
-  const text = content(expectedHanzi);
-  for (const prefix of ["我叫", "我姓"]) {
-    if (text.startsWith(prefix)) return prefix;
-  }
-  return null;
-}
+// Kept as a re-export: the plan's own tests and the speaking route import the
+// answer-prefix rule from here, while the tutor session imports the same rule
+// from `lib/dialogue/accept` without loading this server module.
+export { acceptsFor };
 
 interface Pair {
   promptIndex: number;

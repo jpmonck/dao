@@ -13,6 +13,7 @@
 
 import type { GrammarPoint, Unit, Word } from "@/content/schema";
 import type { Dialogue } from "@/lib/content/dialogues";
+import { acceptsFor, namePrefix } from "@/lib/dialogue/accept";
 import type { LearnerMemory, Tone } from "@/lib/tutors/memory";
 import { summaryForTutor, weakestTones } from "@/lib/tutors/memory";
 import type { Tutor } from "@/lib/tutors/roster";
@@ -40,6 +41,14 @@ export interface SessionTurn {
   answer: SessionAnswer | null;
   /** Additional forms that count as correct (pinyin, toneless pinyin). */
   accept: string[];
+  /**
+   * A name question: the learner may answer "我叫…" or "我姓…" with their own
+   * name, so anything that starts with this prefix and adds a name is correct.
+   * Set only on role-play turns built from a dialogue line that opens that way.
+   */
+  acceptPrefix?: string | null;
+  /** A yes/no prompt: bare 是/不是 (Hanzi or pinyin) count as an answer. */
+  acceptYesNo?: boolean;
   /** Scaffolding, ordered least to most explicit; shown on request. */
   hints: string[];
   /** What the tutor says after a wrong answer, in this tutor's style. */
@@ -266,6 +275,24 @@ function tonesEqual(left: readonly number[], right: readonly number[]): boolean 
  * the right syllables with the wrong tone. That is a different problem from not
  * knowing the word, and it gets different feedback.
  */
+/** Bare answers to a yes/no prompt, in the two scripts a learner may type. */
+const YES_NO_HANZI = new Set(["是", "不是", "对", "不对", "好", "好的", "行"]);
+const YES_NO_PINYIN = new Set([
+  "shi",
+  "bushi",
+  "dui",
+  "budui",
+  "hao",
+  "haode",
+  "xing",
+  "bu",
+  "meiyou",
+  "mei",
+]);
+
+/** Plain pinyin of the only two name-slot prefixes, for typed pinyin answers. */
+const NAME_PREFIX_PINYIN: Record<string, string> = { 我叫: "wojiao", 我姓: "woxing" };
+
 export function gradeResponse(turn: SessionTurn, response: string): GradedResponse {
   const raw = typeof response === "string" ? response.trim() : "";
   if (!turn.answer) {
@@ -296,6 +323,47 @@ export function gradeResponse(turn: SessionTurn, response: string): GradedRespon
       toneNote: null,
       feedback: turn.praise ?? "对了。",
     };
+  }
+
+  const correct = (): GradedResponse => ({
+    verdict: "correct",
+    correct: true,
+    toneNote: null,
+    feedback: turn.praise ?? "对了。",
+  });
+
+  // A name question accepts any name in its slot. Marking "我叫大卫" wrong
+  // against the authored 我叫小明 taught a learner that their own name was a
+  // mistake. The speaking loop has always treated the slot this way.
+  const nameSlot = turn.acceptPrefix ? normalizeAnswer(turn.acceptPrefix) : "";
+  if (nameSlot) {
+    if (HANZI.test(raw)) {
+      if (normalized.startsWith(nameSlot) && normalized.length > nameSlot.length) {
+        return correct();
+      }
+    } else {
+      const heard = parsePinyin(raw);
+      const prefixPlain = NAME_PREFIX_PINYIN[turn.acceptPrefix ?? ""];
+      if (
+        heard &&
+        prefixPlain &&
+        heard.plain.startsWith(prefixPlain) &&
+        heard.plain.length > prefixPlain.length
+      ) {
+        return correct();
+      }
+    }
+  }
+
+  // "Are you a student?" has the answer "Yes" or "No"; the learner does not
+  // have to recite the whole authored line to be understood.
+  if (turn.acceptYesNo) {
+    if (HANZI.test(raw)) {
+      if (YES_NO_HANZI.has(normalized)) return correct();
+    } else {
+      const heard = parsePinyin(raw);
+      if (heard && YES_NO_PINYIN.has(heard.plain)) return correct();
+    }
   }
 
   // Hanzi that is a real attempt but not the target: wrong word, not wrong tone.
@@ -505,10 +573,22 @@ export function buildTutorSession(input: BuildSessionInput): TutorSession {
         prompt: previous ? `${previous.hanzi}` : "我先说。",
         speakZh: previous?.hanzi ?? null,
         promptEn: previous
-          ? `${previous.hanzi} (${previous.en}) — how do you answer, in the role of B?`
+          ? `“${previous.en}” — how do you answer, in the role of B?`
           : "Your turn as B.",
         answer,
-        accept: [...new Set([turn.hanzi, turn.pinyin, turn.pinyin.replace(/\s+/g, "")])],
+        // Clause prefixes ("是，我是学生") are complete replies, exactly as in
+        // the speaking loop. A name question accepts the learner's own name in
+        // place of the authored one, and a yes/no question accepts 是 or 不是.
+        accept: [
+          ...new Set([
+            turn.hanzi,
+            turn.pinyin,
+            turn.pinyin.replace(/\s+/g, ""),
+            ...acceptsFor(turn.hanzi),
+          ]),
+        ],
+        acceptPrefix: namePrefix(turn.hanzi),
+        acceptYesNo: previous ? /[吗呢]/.test(previous.hanzi) : false,
         hints: [`Meaning: ${turn.en}`, `It begins with ${turn.hanzi.slice(0, 1)}.`],
         correction: `B 会说：${turn.hanzi}。`,
         praise: "对，这样接就自然。",
@@ -523,9 +603,12 @@ export function buildTutorSession(input: BuildSessionInput): TutorSession {
     turns.push({
       id: `${unit.id}:${tutor.id}:transform:${point.id}`,
       kind: "transform",
-      prompt: `用「${point.title}」说一句。${example.en}`,
+      // The title of a grammar point is often a list of twelve pronouns; a
+      // beginner cannot read "用「…」说一句" in week one. Ask for the English
+      // sentence in Mandarin, which is what the answer actually is.
+      prompt: `把 “${example.en}” 用中文说一句。`,
       speakZh: null,
-      promptEn: `Make one sentence with ${point.title}: “${example.en}”`,
+      promptEn: `Say “${example.en}” in Mandarin${point.titleEnglish ? ` — ${point.titleEnglish}` : ""}.`,
       answer: {
         hanzi: example.zh,
         pinyin: "",

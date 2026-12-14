@@ -248,6 +248,7 @@ export function TutorSessionChat({
  <TutorBubble
  tutor={tutor}
  text={askedTurn.prompt}
+ translation={askedTurn.promptEn}
  onSpeak={askedTurn.speakZh ? () => speak(askedTurn.speakZh as string) : null}
  />
  ) : null}
@@ -278,6 +279,7 @@ export function TutorSessionChat({
  <TutorBubble
  tutor={tutor}
  text={turn.prompt}
+ translation={turn.promptEn}
  onSpeak={turn.speakZh ? () => speak(turn.speakZh as string) : null}
  />
  ) : null}
@@ -433,10 +435,13 @@ export function TutorSessionChat({
 function TutorBubble({
  tutor,
  text,
+ translation,
  onSpeak,
 }: {
  tutor: Tutor;
  text: string;
+ /** English version of the prompt, so a beginner is never staring at Chinese alone. */
+ translation?: string | null;
  onSpeak: (() => void) | null;
 }) {
  return (
@@ -455,6 +460,11 @@ function TutorBubble({
  <p lang="zh-Hans" className="text-base leading-relaxed">
  {text}
  </p>
+ {translation ? (
+ <p lang="en" className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
+ {translation}
+ </p>
+ ) : null}
  {onSpeak ? (
  <button
  type="button"

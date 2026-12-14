@@ -142,6 +142,65 @@ test("role-play uses an authored dialogue and asks only for the learner's lines"
   }
 });
 
+test("role-play accepts the learner's own name in a name slot", () => {
+  const dialogue = {
+    unitId: unit.id,
+    title: "Test scene",
+    setting: "test",
+    targetWords: [],
+    notes: null,
+    turns: [
+      { speaker: "A" as const, hanzi: "您好！您叫什么名字？", pinyin: "nín hǎo！nín jiào shén me míng zi？", en: "Hello! What is your name?" },
+      { speaker: "B" as const, hanzi: "我叫小明。您是老师吗？", pinyin: "wǒ jiào Xiǎo Míng。nín shì lǎo shī ma？", en: "My name is Xiaoming. Are you the teacher?" },
+    ],
+  };
+
+  const session = build({ dialogue, length: 12 });
+  const roleplay = session.turns.find((turn) => turn.kind === "roleplay");
+  assert.ok(roleplay, "the name exchange should be a role-play turn");
+  assert.equal(roleplay.acceptPrefix, "我叫");
+
+  for (const answer of ["我叫大卫", "我叫大卫。您是老师吗？", "wo jiao David", "我叫小明"]) {
+    const graded = gradeResponse(roleplay, answer);
+    assert.equal(graded.verdict, "correct", `${answer} should be accepted`);
+  }
+  // The prefix alone is not a name, and a different sentence is still wrong.
+  assert.equal(gradeResponse(roleplay, "我叫").correct, false);
+  assert.equal(gradeResponse(roleplay, "我是老师").correct, false);
+});
+
+test("role-play accepts a bare yes or no on a yes/no question", () => {
+  const dialogue = {
+    unitId: unit.id,
+    title: "Test scene",
+    setting: "test",
+    targetWords: [],
+    notes: null,
+    turns: [
+      { speaker: "A" as const, hanzi: "你是学生吗？", pinyin: "nǐ shì xué sheng ma？", en: "Are you a student?" },
+      { speaker: "B" as const, hanzi: "是，我是学生。你好！", pinyin: "shì，wǒ shì xué sheng。nǐ hǎo！", en: "Yes, I'm a student. Hello!" },
+    ],
+  };
+
+  const session = build({ dialogue, length: 12 });
+  const roleplay = session.turns.find((turn) => turn.kind === "roleplay");
+  assert.ok(roleplay);
+  assert.equal(roleplay.acceptYesNo, true);
+
+  for (const answer of ["是", "不是", "对", "shi", "bushi", "bu shi", "是，我是学生"]) {
+    assert.equal(gradeResponse(roleplay, answer).correct, true, `${answer} should be accepted`);
+  }
+  assert.equal(gradeResponse(roleplay, "我是老师").correct, false);
+});
+
+test("the transform prompt asks for the English sentence, not the grammar title", () => {
+  const session = build({ length: 12 });
+  const transform = session.turns.find((turn) => turn.kind === "transform");
+  assert.ok(transform);
+  assert.match(transform.prompt, /用中文说一句/);
+  assert.match(transform.promptEn, /^Say “.+” in Mandarin/);
+});
+
 /**
  * One single-syllable word, passed explicitly.
  *
