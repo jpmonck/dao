@@ -1260,9 +1260,11 @@ printed in the heading immediately above the sentence. The allowance is now
 exactly the heading's hanzi and nothing else — not the pattern field, which is
 full of 动词 and 名词, and not the compound, only the character — and it is the
 same function the page calls, so the number a test asserts is the number a
-learner sees. 88.7% → 97.0%, every band at 94% or better. The remaining 18 need
-a Mandarin teacher's eyes, or a word-order change; no example can rescue a
-point whose key character arrives eight units later.
+learner sees. 88.7% → 97.0%, every band at 94% or better. Closed 2026-12-14:
+the remaining 18 points now carry authored in-band examples using only the
+characters already met at that unit (`content/vendor/grammar-examples-in-band.json`),
+so 593/593 points have a readable example where they are introduced and the
+ratchet in `grammar-readiness.test.ts` stands at 593.
 
 ---
 

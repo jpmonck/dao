@@ -136,5 +136,153 @@
       "zh": "写汉字、写名字",
       "en": "write Chinese characters; write a name"
     }
+  ],
+  "g001": [
+    {
+      "zh": "小明是我的同学。",
+      "en": "Xiao Ming is my classmate."
+    },
+    {
+      "zh": "第一、第二、第三",
+      "en": "first, second, third"
+    }
+  ],
+  "g013": [
+    {
+      "zh": "我想喝杯茶。",
+      "en": "I would like a cup of tea."
+    }
+  ],
+  "g055": [
+    {
+      "zh": "我家有三口人。",
+      "en": "There are three people in my family."
+    }
+  ],
+  "g058": [
+    {
+      "zh": "我买你一杯茶。",
+      "en": "I will buy you a cup of tea."
+    }
+  ],
+  "g028": [
+    {
+      "zh": "爸爸妈妈都是老师。",
+      "en": "Mum and Dad are both teachers."
+    }
+  ],
+  "g081": [
+    {
+      "zh": "我们班有三十名学生。",
+      "en": "There are thirty students in our class."
+    },
+    {
+      "zh": "这位老师是我的朋友。",
+      "en": "This teacher is my friend."
+    }
+  ],
+  "g092": [
+    {
+      "zh": "请往前走。",
+      "en": "Please walk forward."
+    },
+    {
+      "zh": "请往前看。",
+      "en": "Please look ahead."
+    }
+  ],
+  "g093": [
+    {
+      "zh": "他从学校来。",
+      "en": "He is coming from school."
+    },
+    {
+      "zh": "我从这儿来。",
+      "en": "I come from here."
+    }
+  ],
+  "g104": [
+    {
+      "zh": "他走远了。",
+      "en": "He walked far away."
+    },
+    {
+      "zh": "请走近一点儿。",
+      "en": "Please come a little closer."
+    }
+  ],
+  "g149": [
+    {
+      "zh": "老高是我的好朋友。",
+      "en": "Lao Gao is a good friend of mine."
+    }
+  ],
+  "g180": [
+    {
+      "zh": "我们学生都很努力。",
+      "en": "We students all work hard."
+    }
+  ],
+  "g181": [
+    {
+      "zh": "他累坏了。",
+      "en": "He is worn out."
+    },
+    {
+      "zh": "这个字我写完了。",
+      "en": "I have finished writing this character."
+    }
+  ],
+  "g192": [
+    {
+      "zh": "除了苹果，他还买了茶。",
+      "en": "Besides apples, he also bought tea."
+    }
+  ],
+  "g227": [
+    {
+      "zh": "我家走丢了一只猫。",
+      "en": "A cat got lost from my house."
+    }
+  ],
+  "g256": [
+    {
+      "zh": "明天也许下雨。",
+      "en": "It may rain tomorrow."
+    },
+    {
+      "zh": "恐怕他今天不来了。",
+      "en": "I am afraid he will not come today."
+    }
+  ],
+  "g260": [
+    {
+      "zh": "由于下雨，我们下午没去公园。",
+      "en": "Because of the rain, we did not go to the park this afternoon."
+    }
+  ],
+  "g263": [
+    {
+      "zh": "我们讨论并通过了计划。",
+      "en": "We discussed and approved the plan."
+    },
+    {
+      "zh": "她热情而友好。",
+      "en": "She is warm and friendly."
+    },
+    {
+      "zh": "学校与公司都很近。",
+      "en": "The school and the company are both close."
+    }
+  ],
+  "g268": [
+    {
+      "zh": "我买了两大包茶叶。",
+      "en": "I bought two big bags of tea leaves."
+    },
+    {
+      "zh": "他吃了一小碗米饭。",
+      "en": "He ate a small bowl of rice."
+    }
   ]
 }

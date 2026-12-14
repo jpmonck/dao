@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T09:20:27.602Z",
+  "generatedAt": "2026-12-14T11:38:37.898Z",
   "provider": "azure",
   "entries": {
     "w00004": {
@@ -139840,6 +139840,86 @@
       "file": "/audio/zh/045816e968e2fdf9c9879b319d5d74a9e63a9d23.mp3",
       "bytes": 57456,
       "durationMs": 9576,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我买你一杯茶。": {
+      "lang": "zh",
+      "text": "我买你一杯茶。",
+      "file": "/audio/zh/f983081d2980c83d9018f123ad835da0fe187781.mp3",
+      "bytes": 10800,
+      "durationMs": 1800,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我家有三口人。": {
+      "lang": "zh",
+      "text": "我家有三口人。",
+      "file": "/audio/zh/c73138414cf3a4249521b1b4971e5d624ad720cb.mp3",
+      "bytes": 11376,
+      "durationMs": 1896,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:爸爸妈妈都是老师。": {
+      "lang": "zh",
+      "text": "爸爸妈妈都是老师。",
+      "file": "/audio/zh/01fa40806145b7fba2c20ed9c3bfa2254378e9a5.mp3",
+      "bytes": 13536,
+      "durationMs": 2256,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:老高是我的好朋友。": {
+      "lang": "zh",
+      "text": "老高是我的好朋友。",
+      "file": "/audio/zh/526cb3992073a1c572055641dd89243c75958b6e.mp3",
+      "bytes": 13104,
+      "durationMs": 2184,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:除了苹果，他还买了茶。": {
+      "lang": "zh",
+      "text": "除了苹果，他还买了茶。",
+      "file": "/audio/zh/d25847df4f870c56b393013046e60e4109209af1.mp3",
+      "bytes": 15984,
+      "durationMs": 2664,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:他累坏了。": {
+      "lang": "zh",
+      "text": "他累坏了。",
+      "file": "/audio/zh/6de13b92c7b827c1f48620f330f560c6d88d1da0.mp3",
+      "bytes": 10512,
+      "durationMs": 1752,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:你今天上课上得怎么样？": {
+      "lang": "zh",
+      "text": "你今天上课上得怎么样？",
+      "file": "/audio/zh/f340c34681cb4315c324cacba20443340c2f20b8.mp3",
+      "bytes": 15552,
+      "durationMs": 2592,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我家走丢了一只猫。": {
+      "lang": "zh",
+      "text": "我家走丢了一只猫。",
+      "file": "/audio/zh/7026dc2dd173e57fd8100385421666c1da9c8662.mp3",
+      "bytes": 13824,
+      "durationMs": 2304,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:明天也许下雨。": {
+      "lang": "zh",
+      "text": "明天也许下雨。",
+      "file": "/audio/zh/97faa80a3b90c80be0bb1a01b5cbe3f7f6668a6d.mp3",
+      "bytes": 11664,
+      "durationMs": 1944,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我买了两大包茶叶。": {
+      "lang": "zh",
+      "text": "我买了两大包茶叶。",
+      "file": "/audio/zh/d10b49008f03cf973e3f255c2d3af40ab2b47dc2.mp3",
+      "bytes": 13536,
+      "durationMs": 2256,
       "voice": "zh-CN-XiaoxiaoNeural"
     }
   }

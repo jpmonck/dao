@@ -23,16 +23,18 @@ import type { GrammarPoint, Unit, Word } from "@/content/schema";
  * to make an unrelated change pass — rewrite the example instead.
  */
 const FLOOR: Record<number, number> = {
-  1: 65,
-  2: 74,
-  3: 91,
-  4: 91,
+  1: 70,
+  2: 78,
+  3: 96,
+  4: 95,
   5: 70,
   6: 50,
   7: 134,
 };
 
-const TOTAL_FLOOR = 575;
+// Every one of the 593 points now has at least one example readable at the
+// unit that introduces it.
+const TOTAL_FLOOR = 593;
 
 const points = grammar as unknown as GrammarPoint[];
 const allUnits = (units as unknown as Unit[])
