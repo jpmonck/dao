@@ -13,6 +13,15 @@ describe("the idiom bank", () => {
     assert.equal(idiomQuestions().length, IDIOM_ITEMS);
   });
 
+  it("tells the story behind every idiom", () => {
+    // The milestone is not recognising a gap-fill but knowing where the idiom
+    // comes from; an item with no story can only ever teach half of that.
+    for (const idiom of idiomBank()) {
+      assert.ok(idiom.story.trim().length >= 30, `${idiom.hanzi} has no story to tell`);
+      assert.ok(!/TODO|TBD|placeholder/i.test(idiom.story), `${idiom.hanzi} story is a placeholder`);
+    }
+  });
+
   it("never repeats an idiom or an id", () => {
     const bank = idiomBank();
     assert.equal(new Set(bank.map((entry) => entry.id)).size, bank.length);

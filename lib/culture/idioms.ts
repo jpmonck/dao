@@ -23,6 +23,8 @@ export interface Idiom {
   pinyin: string;
   gloss: string;
   sentence: string;
+  /** Where the image comes from, shown once the learner has answered. */
+  story: string;
 }
 
 export interface IdiomQuestion {
@@ -50,6 +52,8 @@ function readBank(): Idiom[] {
           typeof row.hanzi === "string" &&
           typeof row.gloss === "string" &&
           typeof row.sentence === "string" &&
+          typeof row.story === "string" &&
+          (row.story as string).trim().length > 0 &&
           (row.sentence as string).includes(row.hanzi as string),
       )
       .map((row) => ({
@@ -58,6 +62,7 @@ function readBank(): Idiom[] {
         pinyin: typeof row.pinyin === "string" ? row.pinyin : "",
         gloss: row.gloss as string,
         sentence: row.sentence as string,
+        story: (row.story as string).trim(),
       }));
   } catch {
     return [];

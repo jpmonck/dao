@@ -92,8 +92,8 @@ export function IdiomDrill({ questions }: IdiomDrillProps) {
           idiom is recognised; it does not mean it can be used, and this drill will not claim it.
         </p>
         <p className="mt-1 text-xs text-muted-foreground">
-          Answering shows the gloss and the full sentence. A wrong pick and a right one both teach you
-          the pair — that is why nothing stays hidden.
+          Answering shows the gloss, the full sentence and the story behind the image. A wrong pick and
+          a right one both teach you the pair — that is why nothing stays hidden.
         </p>
       </article>
 
@@ -157,6 +157,10 @@ export function IdiomDrill({ questions }: IdiomDrillProps) {
                   </p>
                   <p lang="zh-Hans" className="mt-1 text-muted-foreground">
                     {question.idiom.sentence}
+                  </p>
+                  <p className="mt-1 leading-relaxed text-muted-foreground">
+                    <span className="font-medium text-foreground">Where it comes from: </span>
+                    {question.idiom.story}
                   </p>
                 </div>
               ) : null}

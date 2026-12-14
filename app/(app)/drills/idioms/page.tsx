@@ -46,8 +46,8 @@ export default function IdiomsPage() {
           </h1>
           <p className="text-base leading-relaxed text-muted-foreground">
             The milestone asks for fifty idioms used correctly with the story behind each one. This
-            page can only test the first half of that, badly: recognising which idiom belongs in a
-            sentence.
+            page tests recognition — which idiom belongs in a sentence — and after each answer shows
+            the story behind the image. It still cannot see you reach for one in speech.
           </p>
         </header>
 
