@@ -182,22 +182,31 @@ function toExchange(scene: Scene, pair: Pair, position: number): SpeakingExchang
   };
 }
 
+/** How many of the closest scenes the seed is allowed to rotate between. */
+const NEAR_WINDOW = 5;
+
 /**
  * The scenes in the order this learner should meet them.
  *
- * Near scenes lead outright, and the seed rotates *inside* each group rather than
- * across the whole band. Rotating across the band was the bug: `position` would
- * have reordered the list while seed 15 still walked into unit seventeen first,
- * so the ordering only helped the seeds that already happened to be near.
+ * The seed rotates *inside* a small window of genuinely near scenes rather than
+ * across the whole band. Rotating across the band was the first bug: `position`
+ * reordered the list while a later seed still walked into unit seventeen first.
  *
- * Near means "at or one unit behind the learner, plus two ahead" — enough that a
- * unit just finished and the one being taught both count as current. A learner
- * with no position, or one past the end of the band, has every scene near and
- * gets the plain syllabus walk, exactly as before.
+ * "Near" means the five scenes closest to the learner's own unit — the unit
+ * being taught, the one just finished, and the two ahead. Everything up to two
+ * units ahead is the pool the window is drawn from, and a first-week learner's
+ * pool is units 1–3, which is small enough that the rotation is just variety
+ * between them.
  *
- * The far group is never dropped: it is the fallback that keeps a first-week
- * loop non-empty, because unit 1 has sixteen words and a dialogue that names a
- * person — a shadowing exercise, not a conversation.
+ * An earlier version put *every* unit at or below `position + 2` in the near
+ * group and rotated the whole list from its start. A learner at unit 10 with
+ * seed 1 therefore opened on unit 1's "Two new students" scene and only reached
+ * unit 9 after several loops. The window fixes that: near scenes lead, older
+ * units follow in reverse (most recently taught first), and the future units
+ * stay at the end as the fallback that keeps a first-week loop non-empty.
+ *
+ * A learner with no position, or one at or past the end of the band, has every
+ * scene behind them and gets the plain syllabus walk, exactly as before.
  */
 function rotateNear(scenes: ReadonlyArray<Scene>, position: number | undefined, seed: number): Scene[] {
   const rotate = (group: ReadonlyArray<Scene>): Scene[] => {
@@ -207,13 +216,34 @@ function rotateNear(scenes: ReadonlyArray<Scene>, position: number | undefined, 
   };
   if (position === undefined) return rotate(scenes);
 
-  const near: Scene[] = [];
-  const far: Scene[] = [];
-  for (const scene of scenes) {
-    const index = getUnit(scene.unitId)?.index ?? 0;
-    (index <= position + 2 ? near : far).push(scene);
-  }
-  return [...rotate(near), ...rotate(far)];
+  const withIndex = scenes.map((scene) => ({
+    scene,
+    index: getUnit(scene.unitId)?.index ?? 0,
+  }));
+  const maxIndex = withIndex.reduce((highest, entry) => Math.max(highest, entry.index), 0);
+  if (maxIndex === 0 || position >= maxIndex) return rotate(scenes);
+
+  // Order the near pool by distance from the learner's unit, tie-breaking
+  // toward the earlier unit so a review scene comes before an unseen one at the
+  // same distance. Units more than two ahead are never in the window.
+  const byDistance = withIndex
+    .filter((entry) => entry.index <= position + 2)
+    .sort(
+      (a, b) => Math.abs(a.index - position) - Math.abs(b.index - position) || a.index - b.index,
+    );
+  const window = byDistance.slice(0, NEAR_WINDOW).map((entry) => entry.scene);
+  const windowIds = new Set(window.map((scene) => scene.unitId));
+
+  const older = withIndex
+    .filter((entry) => !windowIds.has(entry.scene.unitId) && entry.index <= position + 2)
+    .sort((a, b) => b.index - a.index)
+    .map((entry) => entry.scene);
+  const future = withIndex
+    .filter((entry) => entry.index > position + 2)
+    .sort((a, b) => a.index - b.index)
+    .map((entry) => entry.scene);
+
+  return [...rotate(window), ...older, ...future];
 }
 
 /**

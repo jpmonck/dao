@@ -45,11 +45,11 @@ function parseSeed(raw: string | undefined): number {
  * page's own parameter, and mixing the two would pick a position that has no
  * meaning in this syllabus.
  */
-function parsePosition(raw: string | undefined, band: HskBand): number | undefined {
+function parseUnit(raw: string | undefined, band: HskBand) {
   if (!raw) return undefined;
   const unit = getUnit(raw);
   if (!unit || unit.band !== band) return undefined;
-  return unit.index;
+  return unit;
 }
 
 export default async function SpeakingLoopPage({
@@ -60,7 +60,8 @@ export default async function SpeakingLoopPage({
   const { band: bandParam, seed: seedParam, unit: unitParam } = await searchParams;
   const band = parseBand(bandParam);
   const seed = parseSeed(seedParam);
-  const position = parsePosition(unitParam, band);
+  const unit = parseUnit(unitParam, band);
+  const position = unit?.index;
   const plan = buildSpeakingPlan({ band, seed, ...(position === undefined ? {} : { position }) });
   const modelConfigured = Boolean(process.env.DEEPSEEK_API_KEY);
 
@@ -149,7 +150,7 @@ export default async function SpeakingLoopPage({
               return (
                 <li key={entry}>
                   <Link
-                    href={`/speaking?band=${entry}&seed=${seed}`}
+                    href={`/speaking?band=${entry}&seed=${seed}${active && unit ? `&unit=${unit.id}` : ""}`}
                     aria-current={active ? "page" : undefined}
                     className={
                       active
@@ -173,7 +174,8 @@ export default async function SpeakingLoopPage({
               loop's index and scorecard cannot survive the client navigation. */}
           <SpeakingLoop
             position={position ?? null}
-            key={`${band}-${seed}`}
+            unitId={unit?.id ?? null}
+            key={`${band}-${seed}-${unit?.id ?? ""}`}
             plan={plan}
             band={band}
             seed={seed}

@@ -121,6 +121,31 @@ describe("the learner's own position", () => {
     assert.ok(early.exchanges.length >= 2, "a beginner must not be left with an empty loop");
   });
 
+  it("opens near the learner's current unit, even at seed 1 in the middle of a band", () => {
+    // Regression: the near group used to be every unit up to two ahead, rotated
+    // from its start. A learner at unit 10 opened on unit 1's scene and waited
+    // several loops to hear a unit near their own.
+    for (let seed = 1; seed <= 10; seed += 1) {
+      const plan = buildSpeakingPlan({ band: 1, seed, position: 9 });
+      const first = plan.exchanges[0];
+      assert.ok(first, `seed ${seed} produced no loop`);
+      const index = unitIndex(first.unitId);
+      assert.ok(
+        Math.abs(index - 9) <= 2,
+        `seed ${seed} opened at unit index ${index}, not near unit 9`,
+      );
+    }
+  });
+
+  it("puts more recently learned units ahead of ancient ones once the near window is spent", () => {
+    const plan = buildSpeakingPlan({ band: 1, seed: 1, position: 9 });
+    const indices = plan.exchanges.map((entry) => unitIndex(entry.unitId));
+    assert.ok(indices.length >= 2);
+    // Every exchange in a four-exchange loop comes from the window or the most
+    // recent older unit; nothing reaches back to unit 1 while recent scenes exist.
+    for (const index of indices) assert.ok(index >= 6, `fell back to unit index ${index}`);
+  });
+
   it("is deterministic for a position", () => {
     const first = buildSpeakingPlan({ band: 2, seed: 3, position: 12 });
     const again = buildSpeakingPlan({ band: 2, seed: 3, position: 12 });

@@ -109,6 +109,7 @@ export function SpeakingLoop({
   band,
   seed,
   position,
+  unitId,
   bandLabel,
   modelConfigured,
 }: {
@@ -121,6 +122,12 @@ export function SpeakingLoop({
    * that it did.
    */
   position: number | null;
+  /**
+   * The unit the position came from, carried into the next-loop links. Without
+   * it the first loop opens near the learner and every loop after it goes back
+   * to the start of the band, because `unit` was dropped from the href.
+   */
+  unitId: string | null;
   bandLabel: string;
   modelConfigured: boolean;
 }) {
@@ -672,6 +679,7 @@ export function SpeakingLoop({
             card={scorecard}
             band={band}
             seed={seed}
+            unitId={unitId}
             bandLabel={bandLabel}
             progress={progress}
             repairSaved={repairSaved}
@@ -1033,6 +1041,7 @@ function Scorecard({
   card,
   band,
   seed,
+  unitId,
   bandLabel,
   progress,
   repairSaved,
@@ -1041,6 +1050,7 @@ function Scorecard({
   card: LoopScorecard;
   band: number;
   seed: number;
+  unitId: string | null;
   bandLabel: string;
   progress: SpeakingProgress | null;
   repairSaved: boolean | null;
@@ -1169,10 +1179,16 @@ function Scorecard({
       )}
 
       <div className="flex flex-wrap gap-2">
-        <Link href={`/speaking?band=${band}&seed=${seed + 1}`} className={PRIMARY}>
+        <Link
+          href={`/speaking?band=${band}&seed=${seed + 1}${unitId ? `&unit=${unitId}` : ""}`}
+          className={PRIMARY}
+        >
           New scene set
         </Link>
-        <Link href={`/speaking?band=${band}&seed=${seed}`} className={SECONDARY}>
+        <Link
+          href={`/speaking?band=${band}&seed=${seed}${unitId ? `&unit=${unitId}` : ""}`}
+          className={SECONDARY}
+        >
           Repeat this set
         </Link>
         <Link href="/progress#atlas-heading" className={SECONDARY}>

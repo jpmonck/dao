@@ -68,6 +68,46 @@ export type AcceptableExchange = Pick<
 const YES = new Set(["是", "对", "好", "好的", "行"]);
 const NO = new Set(["不", "不是", "不对", "没有", "没"]);
 
+/**
+ * The same two answers typed in pinyin, for a learner who cannot type 是 yet.
+ * The typed field accepts pinyin by design, so a bare "shi" has to mean the
+ * same thing it does when written in characters. Each entry carries the tones
+ * of its syllables, so a learner who types tones is still held to them.
+ */
+const YES_PINYIN: Record<string, readonly number[]> = {
+  shi: [4],
+  shide: [4],
+  dui: [4],
+  duide: [4],
+  hao: [3],
+  haode: [3],
+  xing: [2],
+};
+const NO_PINYIN: Record<string, readonly number[]> = {
+  bu: [4],
+  bushi: [4, 4],
+  budui: [4, 4],
+  meiyou: [2, 3],
+  mei: [2],
+  buxing: [4, 2],
+  bude: [2],
+};
+
+function toneMatch(heardTones: readonly number[], expected: readonly number[]): boolean {
+  const typed = heardTones.some((tone) => tone !== 0);
+  if (!typed) return true;
+  return (
+    heardTones.length === expected.length &&
+    heardTones.every((tone, index) => tone === expected[index])
+  );
+}
+
+/** The plain pinyin of the name-answer prefixes, computed once. */
+function plainPinyinOfHanzi(hanzi: string): string | null {
+  const spoken = pinyin(hanzi, { toneType: "symbol", type: "string" });
+  return plainPinyin(spoken)?.plain ?? null;
+}
+
 function content(text: string): string {
   return normaliseDraft(text);
 }
@@ -265,6 +305,54 @@ export function evaluateUtterance(
       diagnostic,
       intelligibility: 0,
       matchedBy: "none",
+      ...diagnostics,
+    };
+  }
+
+  // A typed "shi" or "bu shi" is the same answer as 是 or 不是. Without this
+  // the pinyin path compares one syllable with the whole authored line and
+  // calls a correct reply unclear.
+  const bareTones = exchange.yesNo
+    ? (YES_PINYIN[heard.plain] ?? NO_PINYIN[heard.plain])
+    : undefined;
+  if (bareTones) {
+    const tonesRight = toneMatch(heard.tones, bareTones);
+    const failedTones = tonesRight
+      ? diagnostics.failedTones
+      : bareTones.filter(
+          (tone, index) => tone >= 1 && tone <= 4 && heard.tones[index] !== tone,
+        );
+    return {
+      verdict: tonesRight ? "understood" : "partial",
+      transcript: raw,
+      target: heard.plain,
+      alignment: { ...diagnostic, correct: 1, total: 1, score: 1, exact: true },
+      diagnostic,
+      intelligibility: 1,
+      matchedBy: "yes-no",
+      failedCharacters: diagnostics.failedCharacters,
+      failedTones: failedTones.length > 0 ? failedTones : diagnostics.failedTones,
+    };
+  }
+
+  // "wo jiao David" answers 你叫什么名字? the same way 我叫大卫 does: any name
+  // is plausible, so only the prefix has to match.
+  const prefixPlain = exchange.acceptPrefix
+    ? plainPinyinOfHanzi(exchange.acceptPrefix)
+    : null;
+  if (
+    prefixPlain &&
+    heard.plain.startsWith(prefixPlain) &&
+    heard.plain.length > prefixPlain.length
+  ) {
+    return {
+      verdict: "understood",
+      transcript: raw,
+      target: exchange.acceptPrefix ?? "",
+      alignment: { ...diagnostic, correct: 1, total: 1, score: 1, exact: true },
+      diagnostic,
+      intelligibility: 1,
+      matchedBy: "name",
       ...diagnostics,
     };
   }
