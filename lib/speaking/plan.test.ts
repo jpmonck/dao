@@ -3,6 +3,7 @@ import { describe, it } from "node:test";
 
 import { usesOnlyMetVocabulary } from "@/lib/audio/build-lesson";
 import { getUnit, getWordsForUnit, getWordsTaughtBefore } from "@/lib/content/load";
+import { evaluateUtterance } from "./evaluate";
 import { acceptsFor, buildSpeakingPlan, MAX_EXCHANGES, metCharactersForUnits } from "./plan";
 
 /** A unit's position inside its band, which is what `position` means. */
@@ -45,12 +46,28 @@ describe("speaking plan", () => {
   });
 
   it("uses only characters the learner has met in the exchange's own unit", () => {
+    // The authored name in a name slot ("我叫小明。…") is replaced by the
+    // learner's own name, so it is the one part of an expected line the unit
+    // does not have to have taught.
+    const withoutNameSlot = (expected: string, prefix: string | null): string => {
+      if (!prefix) return expected;
+      const start = expected.indexOf(prefix);
+      if (start === -1) return expected;
+      const rest = expected.slice(start + prefix.length);
+      const boundary = rest.search(/[，。！？、；：,!?;:]/);
+      const name = boundary === -1 ? rest : rest.slice(0, boundary);
+      return expected.replace(name, "");
+    };
     for (const seed of [1, 2, 3]) {
       for (const entry of buildSpeakingPlan({ band: 1, seed }).exchanges) {
         const unit = getUnit(entry.unitId);
         assert.ok(unit, `missing unit ${entry.unitId}`);
         const met = [...getWordsTaughtBefore(unit!), ...getWordsForUnit(unit!.id)];
-        for (const line of [entry.promptHanzi, entry.expectedHanzi, entry.followUpHanzi ?? ""]) {
+        for (const line of [
+          entry.promptHanzi,
+          withoutNameSlot(entry.expectedHanzi, entry.acceptPrefix),
+          entry.followUpHanzi ?? "",
+        ]) {
           assert.ok(
             usesOnlyMetVocabulary(line, met),
             `${entry.id}: 「${line}」 uses a character from outside ${entry.unitId}`,
@@ -81,6 +98,63 @@ describe("speaking plan", () => {
     assert.deepEqual(acceptsFor("是，我是学生。你好！"), ["是我是学生"]);
     assert.deepEqual(acceptsFor("没关系。同学们，请。"), ["没关系", "没关系同学们"]);
     assert.deepEqual(acceptsFor("再见！"), []);
+  });
+
+  it("opens HSK 1 unit 1 on its actual opening question, with a name slot", () => {
+    // Regression: the name in 我叫小明 was rejected as an outside name and the
+    // name slot was never allowed, so the first exchange a beginner ever saw
+    // was "不是，我是学生。你是学生吗？" — a reply to a question they had not
+    // been asked.
+    const first = buildSpeakingPlan({ band: 1, seed: 1 }).exchanges[0]!;
+    assert.equal(first.id, "hsk1-u001.0");
+    assert.equal(first.promptHanzi, "您好！您叫什么名字？");
+    assert.equal(first.expectedHanzi, "我叫小明。您是老师吗？");
+    assert.equal(first.acceptPrefix, "我叫");
+  });
+
+  it("keeps HSK 2 unit 1's introduction exchange usable", () => {
+    const intro = buildSpeakingPlan({ band: 2, seed: 1 }).exchanges.find(
+      (entry) => entry.unitId === "hsk2-u001",
+    );
+    assert.ok(intro, "the 你好！请问你的姓名？ exchange disappeared");
+    assert.equal(intro!.acceptPrefix, "我姓");
+  });
+
+  it("never opens a scene mid-conversation or skips an exchange inside one", () => {
+    // A dialogue that opens with an unusable turn should not contribute its
+    // later pairs, and a skipped pair (a name, a 28-character line) must not be
+    // jumped over: the following prompt replies to a line the learner never said.
+    for (const band of [1, 2, 3, 4, 5, 6, 7] as const) {
+      for (let seed = 1; seed <= 6; seed += 1) {
+        const seen = new Set<string>();
+        for (const entry of buildSpeakingPlan({ band, seed }).exchanges) {
+          const turn = Number(entry.id.split(".")[1]);
+          assert.ok(Number.isInteger(turn), `${entry.id} has no turn index`);
+          if (turn > 0) {
+            const previous = `${entry.unitId}.${turn - 2}`;
+            assert.ok(seen.has(previous), `${entry.id} appears without ${previous}`);
+          }
+          seen.add(entry.id);
+        }
+      }
+    }
+  });
+
+  it("leaves out a scene whose opening exchange is unusable", () => {
+    // hsk2-u020 lists 北京 as a name, so its opening "你小时候在哪儿？" exchange
+    // cannot be asked. It used to contribute only its fourth pair
+    // ("她现在正做着饭呢。"), which opens on a 她 the learner never introduced.
+    for (let seed = 1; seed <= 10; seed += 1) {
+      const ids = buildSpeakingPlan({ band: 2, seed }).exchanges.map((entry) => entry.unitId);
+      assert.equal(ids.includes("hsk2-u020"), false, `seed ${seed} included hsk2-u020`);
+    }
+  });
+
+  it("accepts a learner's own name in the real opening exchange", () => {
+    const first = buildSpeakingPlan({ band: 1, seed: 1 }).exchanges[0]!;
+    const check = evaluateUtterance(first, "我叫大卫。您是老师吗？");
+    assert.equal(check.verdict, "understood");
+    assert.equal(check.matchedBy, "name");
   });
 
   it("builds the met-character set from the words a unit taught", () => {

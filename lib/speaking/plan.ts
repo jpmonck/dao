@@ -82,9 +82,27 @@ function usable(
   turn: DialogueTurn,
   met: Parameters<typeof usesOnlyMetVocabulary>[1],
   names: readonly string[],
+  /** True only for the learner's turn: "我叫…" and "我姓…" are name slots. */
+  learnerTurn = false,
 ): boolean {
-  if (names.some((name) => name.length > 0 && turn.hanzi.includes(name))) return false;
-  if (!usesOnlyMetVocabulary(turn.hanzi, met)) return false;
+  const named = names.some((name) => name.length > 0 && turn.hanzi.includes(name));
+  // The authored name in "我叫小明。您是老师吗？" is the learner's own name
+  // slot, not a reason to drop the turn. Dropping it made the name-answer rule
+  // unreachable everywhere and deleted the opening exchange of HSK 1 unit 1,
+  // so the first loop a beginner saw opened mid-conversation on
+  // "不是，我是学生。你是学生吗？".
+  const nameSlot = learnerTurn && namePrefix(turn.hanzi) !== null;
+  if (named && !nameSlot) return false;
+  // The authored name is replaced by the learner's own name, so its characters
+  // are not part of what the unit has to have taught. Longer names come out
+  // first so 王明 is not left as 明 after 王 is removed.
+  const line = nameSlot
+    ? [...names]
+        .filter((name) => name.length > 0)
+        .sort((left, right) => right.length - left.length)
+        .reduce((text, name) => text.split(name).join(""), turn.hanzi)
+    : turn.hanzi;
+  if (!usesOnlyMetVocabulary(line, met)) return false;
   const length = contentLength(turn.hanzi);
   return length >= 2 && length <= 24;
 }
@@ -97,7 +115,12 @@ function pairsOf(dialogue: Dialogue, met: Parameters<typeof usesOnlyMetVocabular
     const expected = dialogue.turns[index + 1];
     if (!prompt || !expected) continue;
     if (prompt.speaker !== "A" || expected.speaker !== "B") continue;
-    if (!usable(prompt, met, names) || !usable(expected, met, names)) continue;
+    // A scene only works from its opening. Once one exchange is unusable the
+    // next prompt is a reply to something the learner never said — "她现在正
+    // 做着饭呢。" was the only usable pair in hsk2-u020, and "有，写着三十一号
+    // 晚上七点。" followed the skipped 我姓王 line in hsk5-u023 — so stop
+    // there instead of continuing a conversation from the middle.
+    if (!usable(prompt, met, names) || !usable(expected, met, names, true)) break;
 
     const candidate = dialogue.turns[index + 2];
     const followUp =
