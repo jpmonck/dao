@@ -2979,5 +2979,150 @@
       "to do (as in 打扫, 打听)"
     ],
     "note": "Sense 2 is the Band 7 listing of 打-compounds (打倒, 打量, 打猎), where 打 is the base verb 'to hit / to perform', not ball games."
+  },
+  "体检": {
+    "meanings": [
+      "medical check-up; physical examination"
+    ],
+    "note": "Only sense in the dictionary was the abbreviation pointer 'abbr. for 体格检查', which tells a learner nothing."
+  },
+  "生肖": {
+    "meanings": [
+      "one of the twelve Chinese zodiac animals",
+      "zodiac animal of one's birth year"
+    ],
+    "note": "The dictionary sense named terrestrial branches (地支) first; a learner needs the zodiac animal."
+  },
+  "下功夫": {
+    "meanings": [
+      "to put in effort; to work hard at something"
+    ],
+    "note": "Dictionary entry was only the cross-reference 'see 夫'."
+  },
+  "得意扬扬": {
+    "meanings": [
+      "elated; smug; full of oneself"
+    ],
+    "note": "Dictionary entry was only 'variant of 洋'. Same idiom as 得意洋洋."
+  },
+  "老伴儿": {
+    "meanings": [
+      "old spouse; husband or wife (of an old couple)"
+    ],
+    "note": "Erhua form of 老伴; the sense with '(coll.)' is clearer without the label."
+  },
+  "啰唆": {
+    "meanings": [
+      "long-winded; wordy; to nag"
+    ],
+    "note": "Dictionary entry was only 'variant of 啰嗦'."
+  },
+  "磨炼": {
+    "meanings": [
+      "to temper oneself; to toughen up through hardship"
+    ],
+    "note": "Dictionary entry was only 'variant of 磨练'."
+  },
+  "情商": {
+    "meanings": [
+      "emotional intelligence (EQ)"
+    ],
+    "note": "The second dictionary sense '(Tw) to ask a special favor' is not the word a learner meets in 情商."
+  },
+  "取决": {
+    "meanings": [
+      "to depend on; to hinge on",
+      "to be decided by"
+    ],
+    "note": "Dictionary gloss led with a usage note about the 于 complement."
+  },
+  "人缘儿": {
+    "meanings": [
+      "popularity; good relations with people"
+    ],
+    "note": "Erhua form of 人缘; the dictionary's 'relations with other people' misses the sense of being well liked."
+  },
+  "属相": {
+    "meanings": [
+      "zodiac animal of one's birth year",
+      "animal sign in the Chinese zodiac"
+    ],
+    "note": "Dictionary gloss was a pointer to 生肖 rather than the meaning."
+  },
+  "无可厚非": {
+    "meanings": [
+      "not open to criticism; understandable; nothing to blame"
+    ],
+    "note": "Dictionary entry was only 'see 非'."
+  },
+  "效仿": {
+    "meanings": [
+      "to imitate; to follow suit"
+    ],
+    "note": "Dictionary entry was only 'see 仿效'."
+  },
+  "星系": {
+    "meanings": [
+      "galaxy"
+    ],
+    "note": "Dictionary entry was only 'see 恒星系'."
+  },
+  "旬": {
+    "meanings": [
+      "ten-day period",
+      "ten years (of age, as in 六旬)"
+    ],
+    "note": "Dictionary glosses were full of usage brackets; the two senses are simpler."
+  },
+  "揠苗助长": {
+    "meanings": [
+      "to pull up seedlings to help them grow; to rush things and ruin them"
+    ],
+    "note": "Dictionary entry was only 'see 拔苗助长'. Same idiom, also written 拔苗助长."
+  },
+  "一并": {
+    "meanings": [
+      "together; all at once; along with"
+    ],
+    "note": "Dictionary entry was only 'variant of 一并'."
+  },
+  "抑扬顿挫": {
+    "meanings": [
+      "cadence; rise and fall of the voice"
+    ],
+    "note": "Dictionary entry was only 'see 顿挫抑扬'."
+  },
+  "直辖市": {
+    "meanings": [
+      "municipality directly under the central government (Beijing, Tianjin, Shanghai, Chongqing)"
+    ],
+    "note": "Dictionary gloss was a list of cities with traditional/simplified pairs."
+  },
+  "状元": {
+    "meanings": [
+      "top scorer in the imperial palace examination",
+      "top scorer in the national college entrance exam (高考)",
+      "(fig.) the most outstanding person in a field"
+    ],
+    "note": "The dictionary's 'top scorer in college entrance examination 考' had the 高 truncated away."
+  },
+  "做证": {
+    "meanings": [
+      "to testify; to bear witness"
+    ],
+    "note": "Dictionary entry was only 'variant of 作证'."
+  },
+  "做主": {
+    "meanings": [
+      "to decide; to take charge; to have the final say"
+    ],
+    "note": "Dictionary entry was only 'see 主'."
+  },
+  "先天": {
+    "meanings": [
+      "inborn; innate; congenital",
+      "embryonic period (contrasted with 后天)"
+    ],
+    "note": "The dictionary listed the medical/philosophical 'embryonic period' first; a learner needs 'inborn'."
   }
 }

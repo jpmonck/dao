@@ -345,6 +345,27 @@ export function validateSpine(packs: SpinePacks): ValidationReport {
     );
   }
 
+  // A gloss is the English sense a learner reads on a card. Dictionary
+  // reference notation — classifier codes ("CL:张"), bracketed numeric pinyin
+  // ("地支[di4 zhi1]"), traditional/simplified pairs ("動車組|动车组"), a
+  // cross-reference that points at another headword ("see 仿效"), or a
+  // pronunciation note ("Taiwan pr. [...]") — is not a sense, and one of these
+  // was the only gloss of 体检. Treat it as a defect rather than card copy.
+  const GLOSS_ARTIFACT =
+    /\[[a-zü]+[0-9]|[A-Za-z]+\|[\u4e00-\u9fff]|^CL:|^see [\u4e00-\u9fff]|^variant of [\u4e00-\u9fff]|^erhua variant of |\bpr\.\s*\[/i;
+  const artifactGlosses = words.filter(
+    (word) =>
+      Array.isArray(word.meanings) &&
+      word.meanings.some(
+        (meaning) => typeof meaning === "string" && GLOSS_ARTIFACT.test(meaning.trim()),
+      ),
+  );
+  if (artifactGlosses.length > 0) {
+    warnings.push(
+      `${artifactGlosses.length} word(s) print dictionary reference notation as a gloss (ids: ${listIds(artifactGlosses)})`,
+    );
+  }
+
   // 12. Mixed ü/v spellings are a data inconsistency, not a tone problem.
   const umlautWords = words.filter(
     (word) => typeof word.pinyin === "string" && UMLAUT.test(word.pinyin),

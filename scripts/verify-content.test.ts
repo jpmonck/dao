@@ -95,3 +95,17 @@ test("a non-contiguous unit index is reported", () => {
   assert.match(errors, /unit "hsk1-u002" has index 5/);
   assert.match(errors, /contiguous from 1/);
 });
+
+test("the real glosses carry no dictionary reference notation", () => {
+  const report = validateSpine(realPacks);
+  assert.deepEqual(report.warnings, []);
+});
+
+test("a gloss with bracketed pinyin or a cross-reference is reported", () => {
+  const packs = corruptedPacks();
+  const target = packs.words.find((word) => word.meanings.length > 0);
+  assert.ok(target);
+  target!.meanings = ["see 恆星系|恒星系[heng2 xing1 xi4]"];
+  const warnings = validateSpine(packs).warnings.join("\n");
+  assert.match(warnings, /dictionary reference notation as a gloss/);
+});

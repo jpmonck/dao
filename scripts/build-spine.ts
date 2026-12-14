@@ -159,7 +159,50 @@ function pad(n: number, width: number): string {
  * 那 in unit 10 needs "that", not a family name.
  */
 const LOW_PRIORITY_SENSE =
-  /^(surname|family name|variant of|old variant of|used in|abbr\. for|see also|also written|literary|archaic|classical|\(literary\)|\(archaic\)|\(classical\))/i;
+  /^(surname|family name|variant of|old variant of|erhua variant of|used in|used for (?=[\u4e00-\u9fff])|see (?=[\u4e00-\u9fff])|abbr\. for|see also|also written|literary|archaic|classical|\(literary\)|\(archaic\)|\(classical\))/i;
+
+/**
+ * CC-CEDICT writes reference notation the card should never print.
+ *
+ * A learner on the vocabulary page or a flashcard needs an English sense, not
+ * classifier codes ("CL:張|张[zhang1],包[bao1]"), pronunciation notes
+ * ("Taiwan pr. [gong4yang4]"), traditional/simplified pairs
+ * ("動車組|动车组") or bracketed numeric pinyin
+ * ("地支[di4 zhi1]"). They are dictionary internals, and one of them — the only
+ * sense of 体检 was "abbr. for 体格检查" — tells a beginner nothing at all.
+ *
+ * The gloss is cleaned before ranking and deduping, so a sense that was only
+ * notation is dropped rather than left as an empty string.
+ */
+const PRON_NOTE =
+  /\b(?:Taiwan|also|commonly|colloquial|Beijing|old|coll\.)\s+pr\.?\s*\[[^\]]*\](?:\s+for\b[^()]*)?/gi;
+
+function cleanMeaning(raw: string): string {
+  let meaning = raw.trim();
+  if (meaning.length === 0) return "";
+  // A classifier line is not a meaning. The app has no classifier field yet.
+  if (/^CL:/i.test(meaning)) return "";
+  // A sense that is only a pronunciation note ("Taiwan pr. [zhāo jí]") is not
+  // a sense. "(coll.) also pr. [rè tēng tēng]" is the same note with a label.
+  if (/^(?:\([^()]*\)\s*)?(?:[A-Za-z.]+\s+)?pr\.?\s*\[[^\]]*\](?:\s+for\b.*)?$/i.test(meaning)) {
+    return "";
+  }
+  // Inline pronunciation notes sit in brackets, with or without a parenthetical
+  // wrapper: "(Taiwan pr. [ya1zhou2])", "(in this sense, commonly pr. [zhèi],
+  // esp. in Beijing)". The parenthetical goes with them.
+  meaning = meaning.replace(/\([^()]*\bpr\.\s*\[[^\]]*\][^()]*\)/gi, "");
+  meaning = meaning.replace(PRON_NOTE, "");
+  // Traditional|simplified pairs keep the simplified form the app teaches.
+  meaning = meaning.replace(/([\u4e00-\u9fff]+)\|([\u4e00-\u9fff]+)/g, "$2");
+  // Bracketed pinyin for Hanzi quoted inside a gloss: 地支[di4 zhi1].
+  meaning = meaning.replace(
+    /\s*\[[a-züāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ0-9]+(?:\s+[a-züāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ0-9]+)*\]/gi,
+    "",
+  );
+  // "(abbr. for X)" is a pointer, not part of the sense, once X is readable.
+  meaning = meaning.replace(/\s*\(abbr\. for [^()]*\)/gi, "");
+  return meaning.replace(/\s{2,}/g, " ").replace(/\s+([,;:!?])/g, "$1").trim();
+}
 
 /**
  * Glosses that are true but not what a learner needs first: place names,
@@ -196,7 +239,7 @@ function rankMeanings(meanings: string[]): string[] {
   // The two gloss sources overlap on a handful of words (瑰宝 lists "gem"
   // twice), and the merge keeps first occurrences; dedupe here so the card
   // never prints the same sense twice.
-  const cleaned = [...new Set(meanings.map((m) => m.trim()).filter(Boolean))];
+  const cleaned = [...new Set(meanings.map(cleanMeaning).filter(Boolean))];
   if (cleaned.length <= 1) return cleaned;
   const good = cleaned.filter(isUsefulMeaning);
   const rest = cleaned.filter((m) => !isUsefulMeaning(m));
