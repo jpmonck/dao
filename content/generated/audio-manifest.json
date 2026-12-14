@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T06:34:46.152Z",
+  "generatedAt": "2026-12-14T07:11:18.173Z",
   "provider": "azure",
   "entries": {
     "w00004": {
@@ -139592,6 +139592,246 @@
       "file": "/audio/zh/bdb3505863588e39b688555878730d1e14531182.mp3",
       "bytes": 24624,
       "durationMs": 4104,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:当听到放假的消息时，同学们都非常高兴。": {
+      "lang": "zh",
+      "text": "当听到放假的消息时，同学们都非常高兴。",
+      "file": "/audio/zh/3f1c323bc93ec0f91741623dca056fc6e4935bdb.mp3",
+      "bytes": 28800,
+      "durationMs": 4800,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我从没有听说过这个消息。": {
+      "lang": "zh",
+      "text": "我从没有听说过这个消息。",
+      "file": "/audio/zh/7ddd3034487a0318a7c27b72cf07e7fd012769f1.mp3",
+      "bytes": 16848,
+      "durationMs": 2808,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:这两个词意思差不多，如果不知道它们的区别，往往容易用错。": {
+      "lang": "zh",
+      "text": "这两个词意思差不多，如果不知道它们的区别，往往容易用错。",
+      "file": "/audio/zh/8f631fb682364abe0f6b822e7d33355cdc3c812b.mp3",
+      "bytes": 36720,
+      "durationMs": 6120,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:她以为能轻松通过考试，然而成绩却不太好。": {
+      "lang": "zh",
+      "text": "她以为能轻松通过考试，然而成绩却不太好。",
+      "file": "/audio/zh/e0a41255a8ec6de0536f7973b7f7af32a518f1f0.mp3",
+      "bytes": 29376,
+      "durationMs": 4896,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:他同意我不同意。": {
+      "lang": "zh",
+      "text": "他同意我不同意。",
+      "file": "/audio/zh/3270951c12f62a5b6bf04f187f05f714cdc38822.mp3",
+      "bytes": 12960,
+      "durationMs": 2160,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:如果您有任何问题，请尽快联系我。": {
+      "lang": "zh",
+      "text": "如果您有任何问题，请尽快联系我。",
+      "file": "/audio/zh/ff9ea159da3ecdd1cbef1de2b5b5641b98ba3922.mp3",
+      "bytes": 23184,
+      "durationMs": 3864,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:一个人在国外生活，要自己照顾自己，还要学习当地的语言和文化，总之，挺不容易的。": {
+      "lang": "zh",
+      "text": "一个人在国外生活，要自己照顾自己，还要学习当地的语言和文化，总之，挺不容易的。",
+      "file": "/audio/zh/da19f9693beaa9feb20449be52d4d4ec004109ea.mp3",
+      "bytes": 53712,
+      "durationMs": 8952,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:既然来了，就进屋喝杯茶吧。": {
+      "lang": "zh",
+      "text": "既然来了，就进屋喝杯茶吧。",
+      "file": "/audio/zh/55bf5c77acc3055d8102f8e95490f11b88f6b30f.mp3",
+      "bytes": 20592,
+      "durationMs": 3432,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:他每天都工作到很晚，可见他十分热爱这份工作。": {
+      "lang": "zh",
+      "text": "他每天都工作到很晚，可见他十分热爱这份工作。",
+      "file": "/audio/zh/dba17d75ed19084f4bb34740aa47476396d2f861.mp3",
+      "bytes": 31248,
+      "durationMs": 5208,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:从这次的考试成绩来看，大家都付出了很多努力。": {
+      "lang": "zh",
+      "text": "从这次的考试成绩来看，大家都付出了很多努力。",
+      "file": "/audio/zh/99a3907fe1c93f03f2622af4560cdad6af1071db.mp3",
+      "bytes": 31248,
+      "durationMs": 5208,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:真有他的，一个人爬上了这么高的山！": {
+      "lang": "zh",
+      "text": "真有他的，一个人爬上了这么高的山！",
+      "file": "/audio/zh/573bf1a50a1f236f05cdd01bacb7eb52a0c12776.mp3",
+      "bytes": 24048,
+      "durationMs": 4008,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:困难再大也要坚持下去。": {
+      "lang": "zh",
+      "text": "困难再大也要坚持下去。",
+      "file": "/audio/zh/e3066408f4380dc64ce125740e30b5f452338238.mp3",
+      "bytes": 18576,
+      "durationMs": 3096,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:他一向喜欢跟朋友开玩笑。": {
+      "lang": "zh",
+      "text": "他一向喜欢跟朋友开玩笑。",
+      "file": "/audio/zh/6ba744d71be1cd9c799944d31f885e897f134888.mp3",
+      "bytes": 17424,
+      "durationMs": 2904,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:连着下了一周小雨，今天总算迎来了一个晴天。": {
+      "lang": "zh",
+      "text": "连着下了一周小雨，今天总算迎来了一个晴天。",
+      "file": "/audio/zh/cdd1fe8d9b086e841b775e4d4345bfc6378d85e5.mp3",
+      "bytes": 29664,
+      "durationMs": 4944,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:明明是他做错了事，凭什么让我向他道歉？": {
+      "lang": "zh",
+      "text": "明明是他做错了事，凭什么让我向他道歉？",
+      "file": "/audio/zh/c93f5fe3eb4a39475fba50377a6fb251de018b9d.mp3",
+      "bytes": 29376,
+      "durationMs": 4896,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:除非你说清楚是什么事情，不然我不可能同意帮忙。": {
+      "lang": "zh",
+      "text": "除非你说清楚是什么事情，不然我不可能同意帮忙。",
+      "file": "/audio/zh/3697a619c8c26b3ad46bcd9fadffa101d5e01467.mp3",
+      "bytes": 31680,
+      "durationMs": 5280,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:人家好心好意给你提些意见，你这么激动，犯得着吗？": {
+      "lang": "zh",
+      "text": "人家好心好意给你提些意见，你这么激动，犯得着吗？",
+      "file": "/audio/zh/3e922a63508fb1733e06d8d7a53b1cbb1cd71de6.mp3",
+      "bytes": 32400,
+      "durationMs": 5400,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:一夜狂风暴雨过后，气温骤然下降了十几度。": {
+      "lang": "zh",
+      "text": "一夜狂风暴雨过后，气温骤然下降了十几度。",
+      "file": "/audio/zh/4bbd0aa226d660be018aaf06642d853a42dbf853.mp3",
+      "bytes": 29808,
+      "durationMs": 4968,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:在地形条件复杂的地区修筑一条长距离的铁路，不仅需攻克技术难题，而且投资巨大、耗时耗力，是何等地不容易啊！": {
+      "lang": "zh",
+      "text": "在地形条件复杂的地区修筑一条长距离的铁路，不仅需攻克技术难题，而且投资巨大、耗时耗力，是何等地不容易啊！",
+      "file": "/audio/zh/3f8fae9730f6f1769f840e0a160f6cede062d135.mp3",
+      "bytes": 64368,
+      "durationMs": 10728,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:切莫轻易向陌生人转账汇款，以防上当受骗。": {
+      "lang": "zh",
+      "text": "切莫轻易向陌生人转账汇款，以防上当受骗。",
+      "file": "/audio/zh/ff0372ff4a04e1c1fc45964fca7b90eb6d5febf4.mp3",
+      "bytes": 32544,
+      "durationMs": 5424,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:如果一个人的事业能够被社会所认可，那么这种感受是超越物质的。话是这么说，但谁不想拥有好的物质条件呢？": {
+      "lang": "zh",
+      "text": "如果一个人的事业能够被社会所认可，那么这种感受是超越物质的。话是这么说，但谁不想拥有好的物质条件呢？",
+      "file": "/audio/zh/0d190c6828bf82565f46a09769819ff55e2beb4e.mp3",
+      "bytes": 72000,
+      "durationMs": 12000,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我敢断定，你托他办的这件事，他在老板面前提都没提过。": {
+      "lang": "zh",
+      "text": "我敢断定，你托他办的这件事，他在老板面前提都没提过。",
+      "file": "/audio/zh/98f445740fa7272eea1d475f9c853c93111e1700.mp3",
+      "bytes": 36576,
+      "durationMs": 6096,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:昨天晚上我睡了醒，醒了睡，心里十分烦躁，总觉得我们的秘密被泄露了。": {
+      "lang": "zh",
+      "text": "昨天晚上我睡了醒，醒了睡，心里十分烦躁，总觉得我们的秘密被泄露了。",
+      "file": "/audio/zh/73bba6c2ac05d6f6470534459bb5d1c3e6269b3c.mp3",
+      "bytes": 45072,
+      "durationMs": 7512,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:——什么真的假的？！他俩结婚的日子早就定了，请帖也都发出去了。": {
+      "lang": "zh",
+      "text": "——什么真的假的？！他俩结婚的日子早就定了，请帖也都发出去了。",
+      "file": "/audio/zh/598e2821d961b32d0a6f5d8ff68a852fb0543682.mp3",
+      "bytes": 39888,
+      "durationMs": 6648,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我是真不明白，你这样只知道拼命赚钱，生活究竟有何乐趣？": {
+      "lang": "zh",
+      "text": "我是真不明白，你这样只知道拼命赚钱，生活究竟有何乐趣？",
+      "file": "/audio/zh/e116056306e235c853b8a81ff40d691b4782637b.mp3",
+      "bytes": 38016,
+      "durationMs": 6336,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我可不相信这世界上还有厨艺高过您的人。": {
+      "lang": "zh",
+      "text": "我可不相信这世界上还有厨艺高过您的人。",
+      "file": "/audio/zh/b86620b9687da4a6ad1574175cd4a6efb8a0f730.mp3",
+      "bytes": 26352,
+      "durationMs": 4392,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:你争气点，强过你的两个哥哥，不要让那些没安好心的人笑话了。": {
+      "lang": "zh",
+      "text": "你争气点，强过你的两个哥哥，不要让那些没安好心的人笑话了。",
+      "file": "/audio/zh/82d48f983e22c39b0534e79a1b3eb27373674f1e.mp3",
+      "bytes": 37584,
+      "durationMs": 6264,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:别看小王一天到晚看上去什么都不在乎的样子，其实他是个特别在意别人看法的人。": {
+      "lang": "zh",
+      "text": "别看小王一天到晚看上去什么都不在乎的样子，其实他是个特别在意别人看法的人。",
+      "file": "/audio/zh/b9f786d260c25c7f1f90a8c56bdc94b04239008e.mp3",
+      "bytes": 47232,
+      "durationMs": 7872,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:人工智能是新一轮科技革命和产业变革的重要驱动力量，是研究、开发用于模拟、延伸和扩展人的智能的理论、方法、技术及应用系统的一门新的技术科学。": {
+      "lang": "zh",
+      "text": "人工智能是新一轮科技革命和产业变革的重要驱动力量，是研究、开发用于模拟、延伸和扩展人的智能的理论、方法、技术及应用系统的一门新的技术科学。",
+      "file": "/audio/zh/46f3cb0f29ae4a209e509795d062ac82e65b02fc.mp3",
+      "bytes": 88272,
+      "durationMs": 14712,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我刻录光盘的速度都是软件默认的，如果自己去调高速度的话光盘容易报废。价钱嘛，买的比较多的话就一元一张盘。": {
+      "lang": "zh",
+      "text": "我刻录光盘的速度都是软件默认的，如果自己去调高速度的话光盘容易报废。价钱嘛，买的比较多的话就一元一张盘。",
+      "file": "/audio/zh/35cf19a2960b4b25bef2a68a2de4889daf51ca7c.mp3",
+      "bytes": 65808,
+      "durationMs": 10968,
       "voice": "zh-CN-XiaoxiaoNeural"
     }
   }

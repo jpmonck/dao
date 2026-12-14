@@ -4,7 +4,7 @@ import { describe, it } from "node:test";
 import { getGrammarPoints } from "./load";
 
 /**
- * Every grammar example says what it means.
+ * Every grammar example says what it means, and every example is a sentence.
  *
  * The official sources translate exactly one example per point — the first —
  * and often not even that: 633 of 2,410 examples shipped with no English. For
@@ -13,17 +13,15 @@ import { getGrammarPoints } from "./load";
  * `content/vendor/grammar-example-translations.json`, keyed by the Chinese
  * sentence so that re-ordering a point's examples cannot mis-pair one.
  *
- * Coverage is a ratchet: bands 1 to 3 are complete and must stay complete.
- * The later bands may not lose what they have.
+ * Both properties are ratchets. Coverage is complete and must stay complete;
+ * and no example may be the tail end of the sentence before it, which is what
+ * the spreadsheet wraps used to produce.
  */
 
-const TRANSLATED_BANDS = new Set([1, 2, 3]);
-
 describe("grammar examples", () => {
-  it("are all translated in bands 1 to 3", () => {
+  it("are all translated, in every band", () => {
     const missing: string[] = [];
     for (const point of getGrammarPoints()) {
-      if (!TRANSLATED_BANDS.has(point.band)) continue;
       for (const example of point.examples) {
         if (!example.en?.trim()) missing.push(`${point.id} ${point.band} :: ${example.zh}`);
       }
@@ -54,12 +52,44 @@ describe("grammar examples", () => {
     // catches the failure the build can otherwise produce: a drafted English
     // line pasted onto the wrong sentence.
     for (const point of getGrammarPoints()) {
-      if (!TRANSLATED_BANDS.has(point.band)) continue;
       for (const example of point.examples) {
         const en = (example.en ?? "").trim();
         assert.ok(!/\p{Script=Han}/u.test(en), `${point.id}: English contains Hanzi: ${en}`);
         assert.ok(en.length >= 3, `${point.id}: too short to be a translation: "${en}"`);
       }
     }
+  });
+
+  it("keeps every example a whole sentence, not the tail of the one before it", () => {
+    // The syllabus's Examples cell is hard-wrapped to fit a spreadsheet column:
+    // 按说，以方平的能力…毅然选 / 择回乡工作。 Read line by line, the second half
+    // became its own "example" and the audio read it aloud that way. The
+    // longest bare enumeration in the source (一个、两百、五十八 …) is 31
+    // characters, and every wrapped fragment is 35 or more, so a long example
+    // that stops without terminal punctuation is a wrap that got away.
+    const truncated: string[] = [];
+    for (const point of getGrammarPoints()) {
+      for (const example of point.examples) {
+        const zh = example.zh.trim();
+        if (zh.length < 32) continue;
+        if (/[。？！…]$|[）”』」]$/.test(zh)) continue;
+        truncated.push(`${point.id} :: ${zh}`);
+      }
+    }
+    assert.deepEqual(truncated, [], `example stops mid-sentence: ${truncated.slice(0, 3).join(" | ")}`);
+  });
+
+  it("carries no corpus markup in text a learner has to read", () => {
+    // 甘草i于亚欧大陆…甘草i具有 was a dictionary entry's instance markers, and
+    // Øi marked a null slot. Neither is Chinese; both were read aloud.
+    const marked: string[] = [];
+    for (const point of getGrammarPoints()) {
+      for (const example of point.examples) {
+        if (/[Øø]|[\u4e00-\u9fff][a-z]\p{Script=Han}/u.test(example.zh)) {
+          marked.push(`${point.id} :: ${example.zh}`);
+        }
+      }
+    }
+    assert.deepEqual(marked, []);
   });
 });

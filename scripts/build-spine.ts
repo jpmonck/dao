@@ -730,6 +730,36 @@ const GRAMMAR_CATEGORY_EN: Record<string, string> = {
   固定格式: "Fixed expressions",
 };
 
+/**
+ * The syllabus's Examples cell is hard-wrapped to fit a spreadsheet column, and
+ * the wraps fall mid-sentence: 按说，以方平的能力…毅然选 / 择回乡工作。 Read line
+ * by line, those wraps became examples that stop in the middle of a word, and
+ * the audio then read them aloud that way.
+ *
+ * A wrap is a line with no sentence-final punctuation that is long enough not
+ * to be a bare enumeration. Measured across the syllabus: every bare list
+ * (一个、两百、五十八 …) is under 32 characters, and every wrapped fragment is
+ * at least 35. `lib/content/grammar-examples.test.ts` holds that invariant.
+ */
+const BARE_ENUMERATION_MAX = 32;
+
+function joinWrappedExamples(lines: string[]): string[] {
+  const out: string[] = [];
+  for (const line of lines) {
+    const previous = out.length > 0 ? out[out.length - 1]! : null;
+    const continuesPrevious =
+      previous !== null && previous.length >= BARE_ENUMERATION_MAX && !endsSentence(previous);
+    if (continuesPrevious) out[out.length - 1] = previous + line;
+    else out.push(line);
+  }
+  return out;
+}
+
+/** Does this line close a sentence, so a following line must be a new example? */
+function endsSentence(line: string): boolean {
+  return /[。？！…]$|[）”』」]$/.test(line.trim());
+}
+
 const grammar: GrammarPoint[] = grammarRows.map((row, index) => {
   const levels = parseLevels(row.Level);
   const band = toBand(levels[0] ?? 1);
@@ -737,11 +767,17 @@ const grammar: GrammarPoint[] = grammarRows.map((row, index) => {
   const en = findGrammarEn(band, row.Content || "", row.Subcategory || "");
   const drafted = grammarEnrichment[id] ?? null;
 
-  const rawExamples = (row.Examples || "")
-    .split("\n")
-    .map((line) => line.trim())
-    .filter(Boolean)
-    .map((line) => exampleCorrections[line]?.zh ?? line);
+  const rawExamples = joinWrappedExamples(
+    (row.Examples || "")
+      .split("\n")
+      .map((line) => line.trim())
+      .filter(Boolean),
+  ).flatMap((line) => {
+    // A correction may split one cell line into several examples, when the
+    // syllabus ran two sentences together on one line.
+    const fixed = exampleCorrections[line]?.zh ?? line;
+    return fixed.split("\n");
+  });
 
   const sameSentence = (a: string, b: string) =>
     normalizeForMatch(a) === normalizeForMatch(b);
