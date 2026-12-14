@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T09:01:20.891Z",
+  "generatedAt": "2026-12-14T09:20:27.602Z",
   "provider": "azure",
   "entries": {
     "w00004": {
@@ -139832,6 +139832,14 @@
       "file": "/audio/zh/35cf19a2960b4b25bef2a68a2de4889daf51ca7c.mp3",
       "bytes": 65808,
       "durationMs": 10968,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我奶奶虽然没有文化，做事却十分干脆，听了这话便找出存折，抱着我便径直走出家门去银行取钱。": {
+      "lang": "zh",
+      "text": "我奶奶虽然没有文化，做事却十分干脆，听了这话便找出存折，抱着我便径直走出家门去银行取钱。",
+      "file": "/audio/zh/045816e968e2fdf9c9879b319d5d74a9e63a9d23.mp3",
+      "bytes": 57456,
+      "durationMs": 9576,
       "voice": "zh-CN-XiaoxiaoNeural"
     }
   }

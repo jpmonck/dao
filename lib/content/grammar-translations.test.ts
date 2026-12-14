@@ -85,7 +85,13 @@ describe("grammar examples", () => {
     const marked: string[] = [];
     for (const point of getGrammarPoints()) {
       for (const example of point.examples) {
-        if (/[Øø]|[\u4e00-\u9fff][a-z]\p{Script=Han}/u.test(example.zh)) {
+        // 【】 marks an omitted subject in the syllabus's corpus notes and runs of
+        // ___ are fill-in-the-blank placeholders. A learner should read a
+        // sentence, not a worksheet with the answer missing.
+        if (
+          /[Øø]|[\u4e00-\u9fff][a-z]\p{Script=Han}|【|】|_{2,}/u.test(example.zh) ||
+          /【|】|_{2,}/.test(example.en ?? "")
+        ) {
           marked.push(`${point.id} :: ${example.zh}`);
         }
       }

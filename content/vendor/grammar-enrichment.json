@@ -1573,7 +1573,7 @@
   },
   "g593": {
     "title_en": "Subject omission (cataphoric)",
-    "pattern": "【】+ Verb ... Subject",
+    "pattern": "(omitted subject)+ Verb ... Subject",
     "explanation": "The subject is omitted at first and supplied later in the sentence or paragraph.",
     "example_en": "Although Wang Changxu had not been given the chance to sacrifice himself for the country, he had always been ready; if that day came, he would not hesitate in the slightest."
   },

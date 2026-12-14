@@ -1753,8 +1753,8 @@
     "在广泛调研的基础上，有关部门合并了一些高度类似的企业，停办一些消耗高、污染重、利润低的企业。经过调整以后，不少厂很快扭亏为盈。": "On the basis of wide-ranging research the departments concerned merged some near-identical enterprises and shut down others that were high-consuming, heavily polluting or barely profitable. After the restructuring many plants quickly turned losses into profits.",
     "站在广场的中心位置，向东望去，1号展馆坐落于馆区主轴线上。其南北分别为2、3号展馆。三个展馆从远处看排成一条线，十分整齐。绕过三馆，背后是4、5号展馆，分别位于2、3号馆的东侧，两馆皆为东西走向，共同构成环湖之势。": "Standing at the centre of the square and looking east, Hall 1 sits on the main axis of the complex, with Halls 2 and 3 to its north and south. From a distance the three line up neatly. Rounding the three, Halls 4 and 5 lie behind, east of Halls 2 and 3 respectively; both run east-west and together ring the lake.",
     "该体制的优点是灾害响应速度快，处理突发情况效率高；缺点是不利于整合地方力量，也不利于平日村民自救意识的提高。": "The advantage of this system is that it responds quickly to disasters and handles emergencies efficiently; the drawback is that it hampers the coordination of local forces and does little to build villagers' own awareness of self-help in normal times.",
-    "中国政府秉承“以人为本”的精神，【】根据被援助国要求和国际社会的呼吁，【】及时提供了救灾物资、救援队和医疗队，【】尽力提供现汇资金援助，【】积极参与了国际合作的重大紧急救援任务。": "In a spirit of people first, the Chinese government ___, at the request of recipient countries and the appeal of the international community, ___ promptly provided relief supplies, rescue teams and medical teams, ___ did its utmost to provide cash assistance, and ___ took an active part in major international emergency relief operations.",
-    "无论【】平时工作多忙，【】回家多晚，王和平都会非常认真地检查孩子的作业。": "No matter ___ busy he is at work or ___ late he gets home, Wang Heping always checks his child's homework carefully."
+    "中国政府秉承“以人为本”的精神，【】根据被援助国要求和国际社会的呼吁，【】及时提供了救灾物资、救援队和医疗队，【】尽力提供现汇资金援助，【】积极参与了国际合作的重大紧急救援任务。": "In a spirit of putting people first, the Chinese government, at the request of recipient countries and the appeal of the international community, promptly provided relief supplies, rescue teams and medical teams, did its utmost to provide cash assistance, and took an active part in major international emergency relief operations.",
+    "无论【】平时工作多忙，【】回家多晚，王和平都会非常认真地检查孩子的作业。": "No matter how busy he is at work or how late he gets home, Wang Heping always checks his child's homework carefully."
   },
   "corrections": {
     "这就是儿子我学习汉语的学校。": {
@@ -1816,6 +1816,26 @@
     "我刻录光盘的速度都是软件默认的，如果自己去调高速度的话光盘容易报废。（至于）价钱嘛，买的比较多的话就一元一张盘。": {
       "zh": "我刻录光盘的速度都是软件默认的，如果自己去调高速度的话光盘容易报废。价钱嘛，买的比较多的话就一元一张盘。",
       "en": "I burn discs at the software's default speed; raise it yourself and the disc is liable to be ruined. As for the price, if you buy in bulk it's a yuan a disc."
+    },
+    "她丈夫生病住院了。（因果）": {
+      "zh": "她丈夫生病住院了。",
+      "en": "Her husband fell ill and was hospitalized."
+    },
+    "我奶奶虽然没有文化，【】做事却十分干脆，【】听了这话便找出存折，【】抱着我便径直走出家门去银行取钱。": {
+      "zh": "我奶奶虽然没有文化，做事却十分干脆，听了这话便找出存折，抱着我便径直走出家门去银行取钱。",
+      "en": "Although my grandmother had no schooling, she acted very decisively; hearing this, she found her bankbook, picked me up, and went straight out to the bank to withdraw money."
+    },
+    "中国政府秉承“以人为本”的精神，【】根据被援助国要求和国际社会的呼吁，【】及时提供了救灾物资、救援队和医疗队，【】尽力提供现汇资金援助，【】积极参与了国际合作的重大紧急救援任务。": {
+      "zh": "中国政府秉承“以人为本”的精神，根据被援助国要求和国际社会的呼吁，及时提供了救灾物资、救援队和医疗队，尽力提供现汇资金援助，积极参与了国际合作的重大紧急救援任务。",
+      "en": "In a spirit of putting people first, the Chinese government, at the request of recipient countries and the appeal of the international community, promptly provided relief supplies, rescue teams and medical teams, did its utmost to provide cash assistance, and took an active part in major international emergency relief operations."
+    },
+    "虽然【】没有得到为国家献身的机会，但也一直做好了准备；如果到了那一天，汪昌绪绝对丝毫不会犹豫。": {
+      "zh": "虽然没有得到为国家献身的机会，但也一直做好了准备；如果到了那一天，汪昌绪绝对丝毫不会犹豫。",
+      "en": "Although Wang Changxu had not been given the chance to sacrifice himself for the country, he had always been ready; if that day came, he would not hesitate in the slightest."
+    },
+    "无论【】平时工作多忙，【】回家多晚，王和平都会非常认真地检查孩子的作业。": {
+      "zh": "无论平时工作多忙，回家多晚，王和平都会非常认真地检查孩子的作业。",
+      "en": "No matter how busy he is at work or how late he gets home, Wang Heping always checks his child's homework carefully."
     }
   }
 }
