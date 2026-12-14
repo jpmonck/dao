@@ -191,6 +191,59 @@ describe("graded reading library", () => {
     }
   });
 
+  it("reads as a single telling: no sentence or clause block appears twice", () => {
+    // Several readings were edited by appending a revised closing paragraph
+    // without removing the one it replaced, and the duplicate was spoken
+    // aloud. A reader meeting the same sentence twice in a short piece hears
+    // a stutter, not emphasis.
+    const repeated: string[] = [];
+    for (const item of libraryItems()) {
+      const zh = item.paragraphs
+        .join("")
+        .split(/(?<=[。！？”])/)
+        .map((sentence) => sentence.trim())
+        .filter((sentence) => sentence.length > 10);
+      const seenZh = new Set<string>();
+      for (const sentence of zh) {
+        if (seenZh.has(sentence)) repeated.push(`${item.id} zh :: ${sentence}`);
+        seenZh.add(sentence);
+      }
+      const seenEn = new Set<string>();
+      for (const sentence of item.en.split(/(?<=[.!?])\s+/)) {
+        if (sentence.length > 20 && seenEn.has(sentence)) repeated.push(`${item.id} en :: ${sentence}`);
+        seenEn.add(sentence);
+      }
+    }
+    assert.deepEqual(repeated, [], `sentence repeated in one reading: ${repeated.slice(0, 3).join(" | ")}`);
+  });
+
+  it("never runs two English sentences together without a full stop", () => {
+    // A missing period is invisible in the Chinese and very visible to a
+    // learner reading the English gloss: "...quiet rooms Last week I booked".
+    const starters =
+      "The|We|She|He|It|This|That|They|There|A|An|In|On|At|After|Before|When|If|But|So|Then|Last|Every";
+    const runOn = new RegExp(`[a-z]{2,} (${starters})\\b`);
+    const jammed: string[] = [];
+    for (const item of libraryItems()) {
+      for (const sentence of item.en.split(/(?<=[.!?])\s+/)) {
+        const match = runOn.exec(sentence);
+        // "called My Memories of Old Beijing" is a title, not a sentence.
+        if (match && !/Old Beijing/.test(sentence.slice(Math.max(0, match.index), match.index + 40))) {
+          jammed.push(`${item.id} :: ${sentence.slice(0, 90)}`);
+        }
+      }
+      // A letter may close with a sign-off ("! ... Student Xiaoming") that
+      // takes no full stop; anything longer must be punctuated.
+      const trimmed = item.en.trim();
+      const signOff = trimmed.split(/(?<=[.!?])\s+/).pop() ?? "";
+      assert.ok(
+        /[.!?)\u201d"]$/.test(trimmed) || signOff.split(/\s+/).length <= 3,
+        `${item.id} does not end in a full stop`,
+      );
+    }
+    assert.deepEqual(jammed, [], `run-on in English gloss: ${jammed.slice(0, 3).join(" | ")}`);
+  });
+
   it("never queues an item below the threshold, at any band", () => {
     for (const band of READING_BANDS) {
       const { queue, study } = rankReading(band);
