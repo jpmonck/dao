@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T22:28:59.347Z",
+  "generatedAt": "2026-12-14T06:34:46.152Z",
   "provider": "azure",
   "entries": {
     "w00004": {
@@ -139512,6 +139512,86 @@
       "file": "/audio/zh/71835ba4df1a86adc19ff4ce287b2394c9a2cbfb.mp3",
       "bytes": 19584,
       "durationMs": 3264,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:那个手机五千多块钱。": {
+      "lang": "zh",
+      "text": "那个手机五千多块钱。",
+      "file": "/audio/zh/ce5bd4d182768dcb08d7f9f68a9e2a7565c239e5.mp3",
+      "bytes": 16560,
+      "durationMs": 2760,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:她只是笑了笑，一句话也没说。": {
+      "lang": "zh",
+      "text": "她只是笑了笑，一句话也没说。",
+      "file": "/audio/zh/29608d7e9bb8c10e21491b2513b33b67f3ddf724.mp3",
+      "bytes": 21168,
+      "durationMs": 3528,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:别出去了，外面一直在下雨。": {
+      "lang": "zh",
+      "text": "别出去了，外面一直在下雨。",
+      "file": "/audio/zh/1b997e7b3c95330d01ebc0a040d2806140d2ac90.mp3",
+      "bytes": 20736,
+      "durationMs": 3456,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我明天不一定有时间。": {
+      "lang": "zh",
+      "text": "我明天不一定有时间。",
+      "file": "/audio/zh/7b00e5feca3a73b8714a3190a3ea3ae572322af2.mp3",
+      "bytes": 15264,
+      "durationMs": 2544,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:你说的这些地方我一个都没去过。": {
+      "lang": "zh",
+      "text": "你说的这些地方我一个都没去过。",
+      "file": "/audio/zh/22de3e883e1882963b0e32705d36d0249ad07d68.mp3",
+      "bytes": 22176,
+      "durationMs": 3696,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:我的自行车让朋友骑走了。": {
+      "lang": "zh",
+      "text": "我的自行车让朋友骑走了。",
+      "file": "/audio/zh/c83f8671ddb700a476dd9e4c046798df3ae86be4.mp3",
+      "bytes": 19296,
+      "durationMs": 3216,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:虽然学习汉语不容易，但是我一定会坚持下去。": {
+      "lang": "zh",
+      "text": "虽然学习汉语不容易，但是我一定会坚持下去。",
+      "file": "/audio/zh/dfbfe7db4ecefd2717b5a57ac00685a2f7788045.mp3",
+      "bytes": 28800,
+      "durationMs": 4800,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:多写多练对学习汉字是很有帮助的。": {
+      "lang": "zh",
+      "text": "多写多练对学习汉字是很有帮助的。",
+      "file": "/audio/zh/f7ba214f69df5c641377eb32fec5dcafaa9d3206.mp3",
+      "bytes": 25056,
+      "durationMs": 4176,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:他吃了药就好多了。": {
+      "lang": "zh",
+      "text": "他吃了药就好多了。",
+      "file": "/audio/zh/59026422e3a3884364a1e095551f8b0ad6508bb4.mp3",
+      "bytes": 13968,
+      "durationMs": 2328,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:从我家到学校，走路需要十五六分钟。": {
+      "lang": "zh",
+      "text": "从我家到学校，走路需要十五六分钟。",
+      "file": "/audio/zh/bdb3505863588e39b688555878730d1e14531182.mp3",
+      "bytes": 24624,
+      "durationMs": 4104,
       "voice": "zh-CN-XiaoxiaoNeural"
     }
   }

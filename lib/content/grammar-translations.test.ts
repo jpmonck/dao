@@ -13,14 +13,14 @@ import { getGrammarPoints } from "./load";
  * `content/vendor/grammar-example-translations.json`, keyed by the Chinese
  * sentence so that re-ordering a point's examples cannot mis-pair one.
  *
- * Coverage is a ratchet: bands 1 and 2 are complete and must stay complete.
+ * Coverage is a ratchet: bands 1 to 3 are complete and must stay complete.
  * The later bands may not lose what they have.
  */
 
-const TRANSLATED_BANDS = new Set([1, 2]);
+const TRANSLATED_BANDS = new Set([1, 2, 3]);
 
 describe("grammar examples", () => {
-  it("are all translated in bands 1 and 2", () => {
+  it("are all translated in bands 1 to 3", () => {
     const missing: string[] = [];
     for (const point of getGrammarPoints()) {
       if (!TRANSLATED_BANDS.has(point.band)) continue;

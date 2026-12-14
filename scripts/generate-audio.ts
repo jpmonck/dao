@@ -73,6 +73,8 @@ interface ManifestEntry {
   text: string;
   file: string;
   bytes: number;
+  /** Written when ffprobe could read it; absent when it could not. */
+  durationMs?: number;
   voice: string;
 }
 
@@ -355,12 +357,55 @@ function errorMessage(error: unknown): string {
  * manifest simply has no duration for those clips until `pnpm audio:durations`
  * fills them in. A missing duration is the old behaviour, not a failure.
  */
+/**
+ * Read a clip's duration, or give up.
+ *
+ * `execFileSync` blocks the whole process, so an ffprobe that hangs — on a
+ * half-written file, or a filesystem that stops answering — never returns and
+ * `runPool` never finishes. That is not hypothetical: forty-eight renders sat
+ * at 0% CPU for eight hours this way, each one holding the manifest. A missing
+ * duration is already handled (the entry keeps its bytes and drops the field),
+ * so a timeout is strictly better than waiting forever.
+ */
+/**
+ * Is this clip already described by the manifest, for every key it serves?
+ *
+ * A clip with no recorded duration is not "recorded" — the field is optional,
+ * so a previous run that could not probe it left it out, and the next run
+ * should try again rather than accepting a register with a gap in it.
+ */
+function isAlreadyRecorded(
+  item: PlanItem,
+  file: string,
+  entries: Record<string, ManifestEntry>,
+): boolean {
+  let size: number;
+  try {
+    size = fs.statSync(file).size;
+  } catch {
+    return false;
+  }
+  if (size === 0) return false;
+  const expectedFile = urlPathFor(item.slug);
+  return [...item.audioKeys].every((audioKey) => {
+    const entry = entries[audioKey];
+    return (
+      entry !== undefined &&
+      entry.file === expectedFile &&
+      entry.bytes === size &&
+      typeof entry.durationMs === "number" &&
+      entry.durationMs > 0 &&
+      entry.text === item.text
+    );
+  });
+}
+
 function probeDurationMs(file: string): number | null {
   try {
     const out = execFileSync(
       "ffprobe",
       ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", file],
-      { encoding: "utf8" },
+      { encoding: "utf8", timeout: 10_000, killSignal: "SIGKILL" },
     );
     const seconds = Number(out.trim());
     if (!Number.isFinite(seconds) || seconds <= 0) return null;
@@ -575,6 +620,15 @@ async function main(): Promise<void> {
     const exists = fs.existsSync(file);
 
     try {
+      if (exists && !options.force && isAlreadyRecorded(item, file, manifest.entries)) {
+        // Nothing to do and nothing to learn: the clip is on disk and the
+        // manifest already describes it. Probing anyway is what made a no-op
+        // run take hours — one ffprobe subprocess per clip, ~1.6s each across
+        // 14,000 clips, for information the manifest already had.
+        skipped += 1;
+        return;
+      }
+
       if (exists && !options.force) {
         skipped += 1;
       } else {
