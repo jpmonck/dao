@@ -193,7 +193,10 @@ function isUsefulMeaning(meaning: string): boolean {
 }
 
 function rankMeanings(meanings: string[]): string[] {
-  const cleaned = meanings.map((m) => m.trim()).filter(Boolean);
+  // The two gloss sources overlap on a handful of words (瑰宝 lists "gem"
+  // twice), and the merge keeps first occurrences; dedupe here so the card
+  // never prints the same sense twice.
+  const cleaned = [...new Set(meanings.map((m) => m.trim()).filter(Boolean))];
   if (cleaned.length <= 1) return cleaned;
   const good = cleaned.filter(isUsefulMeaning);
   const rest = cleaned.filter((m) => !isUsefulMeaning(m));
