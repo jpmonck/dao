@@ -34,7 +34,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
 
       # One command, the same one `.githooks/pre-push` runs: typecheck, rebuild
-      # the spine from vendored sources, fail on spine drift, validate content,
+      # the spine and practice units from vendored sources, fail on drift, validate content,
       # verify dialogues, verify lesson-audio coverage, ratchet the tone score,
       # run the unit tests, and build. CI and local cannot drift because there
       # is only one list.
