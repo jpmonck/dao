@@ -265,13 +265,10 @@ export function FirstTones({ words, syllable, clipCount }: Props) {
  <div role="status" className="rounded-chip border border-border bg-card p-5">
  <p className="text-sm font-medium">The recorded tone clips are not in this build.</p>
  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
- This lesson needs the same syllable in all four tones, recorded by several
- talkers. Run{" "}
- <code className="rounded-chip bg-secondary px-1 py-0.5 text-xs">
- npx tsx scripts/generate-tone-voices.ts
- </code>{" "}
- and reload. A synthesized substitute is deliberately not used here: it would
- teach one machine voice and then grade every real one as wrong.
+            This lesson needs the same syllable in all four tones, recorded by several
+            talkers. Those recordings are not in this build yet. A synthesized substitute is
+            deliberately not used here: it would teach one machine voice and then grade every real
+            one as wrong.
  </p>
  <Link href="/drills/tone?band=1" className={cn(prim, "mt-4")}>
  Try the tone drill instead

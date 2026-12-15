@@ -29,7 +29,7 @@ export function EssayDrill({ item }: EssayDrillProps) {
         answers: "The essay and the answers",
         translation: "Translation",
         hint: "Read it as often as you like; once you start, the essay comes off the screen. Each question quotes a phrase from it.",
-        pass: "grammar.formal asks you to annotate ten classical constructions in a modern essay and paraphrase each. Nine of ten, with the paraphrase chosen from four, is that — and each wrong option was the modern reading of the character, which is the misreading this milestone is about. Writing classical prose yourself was not tested.",
+        pass: "The milestone asks you to annotate ten classical constructions in a modern essay and paraphrase each. Nine of ten, with the paraphrase chosen from four, is that — and each wrong option was the modern reading of the character, which is the misreading this milestone is about. Writing classical prose yourself was not tested.",
         fail: "Six or fewer of ten means the classical patterns were read as their modern homographs: 未尝 as 'never', 但 as 'but', 至于 as 'up to'. That is a real falsification of the milestone's claim, whatever the vocabulary. The essay and the answers are below, so it is now study material.",
         between:
           "Seven or eight is above the fail floor and below the bar, so nothing is recorded. Register is a slow thing and a near miss is not evidence of absence.",

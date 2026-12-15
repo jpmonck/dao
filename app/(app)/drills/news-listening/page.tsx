@@ -3,13 +3,13 @@ import Link from "next/link";
 
 import { NewsListeningDrill } from "@/components/drills/NewsListeningDrill";
 import { broadcastItems, broadcastMissing, broadcastItem } from "@/lib/listening/news";
-import { NEWS_LISTEN_POINT, NEWS_LISTEN_QUESTIONS } from "@/lib/listening/news-shared";
+import { NEWS_LISTEN_QUESTIONS } from "@/lib/listening/news-shared";
 import { displaySerif } from "@/lib/fonts/display";
 
 export const metadata: Metadata = {
   title: "News bulletin",
   description:
-    "Two-minute news bulletins at natural speed with no transcript, and six questions on each. Milestone listening.news.",
+    "Two-minute news bulletins at natural speed with no transcript, and six questions on each.",
 };
 
 export default async function NewsListeningPage({
@@ -44,7 +44,7 @@ export default async function NewsListeningPage({
 
         <header className="mt-6 max-w-2xl space-y-3">
           <p className="text-xs font-semibold uppercase tracking-wide text-primary">
-            Milestone listening.news · point {NEWS_LISTEN_POINT}
+            Listening · news bulletin
           </p>
           <h1 className="font-display text-display">News bulletin</h1>
           <p className="text-base leading-relaxed text-muted-foreground">
@@ -62,7 +62,7 @@ export default async function NewsListeningPage({
             The bar, and what this is not
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            <span className="font-medium text-foreground">listening.news</span> asks for six
+            <span className="font-medium text-foreground">The milestone</span> asks for six
             questions on an unseen two-minute broadcast, no transcript. Five of six is recorded as
             met; two or fewer is recorded as failed; three or four is unjudged.
           </p>
@@ -102,8 +102,9 @@ export default async function NewsListeningPage({
           </nav>
           {missing.length > 0 ? (
             <p className="mt-2 rounded-chip border border-destructive/40 bg-destructive/5 p-3 text-xs">
-              Dropped for missing audio or an incomplete question set: {missing.join(", ")}. Run{" "}
-              <code>pnpm audio:news</code>.
+              {missing.length === 1 ? "One bulletin is" : `${missing.length} bulletins are`} not in
+              this build yet, so {missing.length === 1 ? "it is" : "they are"} left out. A missing
+              recording is never replaced by a browser voice.
             </p>
           ) : null}
         </section>
@@ -126,13 +127,8 @@ export default async function NewsListeningPage({
             What gets recorded
           </h2>
           <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-            One row per question with{" "}
-            <code className="break-words">
-              kind: &quot;listening&quot;, point: &quot;{NEWS_LISTEN_POINT}&quot;, exerciseId:
-              &quot;bc-01.q.3&quot;
-            </code>
-            . Playback time is never recorded: the atlas treats answers as evidence and listening
-            time as nothing. Nothing is sent to a server.
+            Answers are scored in this browser and nowhere else. Playback time is never recorded:
+            answers are evidence, and listening time is not. Nothing is sent to a server.
           </p>
           <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
             Like every drill here this is self-administered: the page arrives with the script and the

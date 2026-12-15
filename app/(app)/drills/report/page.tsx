@@ -3,13 +3,13 @@ import Link from "next/link";
 
 import { ReportDrill } from "@/components/drills/ReportDrill";
 import { reportItems, reportItem, reportsMissing } from "@/lib/reading/reports";
-import { REPORT_POINT, REPORT_QUESTIONS, REPORT_PASS } from "@/lib/reading/reports-shared";
+import { REPORT_QUESTIONS, REPORT_PASS } from "@/lib/reading/reports-shared";
 import { displaySerif } from "@/lib/fonts/display";
 
 export const metadata: Metadata = {
   title: "News report",
   description:
-    "A 400-character news report read once, then ten questions with the text off the screen. Milestone reading.news.",
+    "A 400-character news report read once, then ten questions with the text off the screen.",
 };
 
 export default async function ReportPage({
@@ -44,7 +44,7 @@ export default async function ReportPage({
 
         <header className="mt-6 max-w-2xl space-y-3">
           <p className="text-xs font-semibold uppercase tracking-wide text-primary">
-            Milestone reading.news · point {REPORT_POINT}
+            Reading · news report
           </p>
           <h1 className="font-display text-display">A news report</h1>
           <p className="text-base leading-relaxed text-muted-foreground">
@@ -58,7 +58,7 @@ export default async function ReportPage({
             The bar, and what is missing from it
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            <span className="font-medium text-foreground">reading.news</span> asks for a 400-character
+            <span className="font-medium text-foreground">The milestone</span> asks for a 400-character
             report summarised with 85% of its key facts. A summary cannot be graded in a browser, so
             this drill asks the facts directly: {REPORT_PASS} of {REPORT_QUESTIONS} is recorded as met,
             six or fewer as failed, seven or eight is unjudged.
@@ -73,8 +73,9 @@ export default async function ReportPage({
 
         {missing.length > 0 ? (
           <p className="mt-4 rounded-chip border border-destructive/40 bg-destructive/5 p-3 text-xs">
-            Dropped for being too short or short of {REPORT_QUESTIONS} four-option questions:{" "}
-            {missing.join(", ")}.
+            {missing.length === 1 ? "One report is" : `${missing.length} reports are`} not ready
+            yet, so {missing.length === 1 ? "it is" : "they are"} left out. Nothing incomplete is
+            shown as a finished report.
           </p>
         ) : null}
 
@@ -96,13 +97,8 @@ export default async function ReportPage({
             What gets recorded
           </h2>
           <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-            One row per question with{" "}
-            <code className="break-words">
-              kind: &quot;reading&quot;, point: &quot;{REPORT_POINT}&quot;, exerciseId:
-              &quot;nr-01.q.4&quot;
-            </code>
-            . Nothing is sent to a server, and no reading time is recorded: the answers are the
-            evidence.
+            Your answers are scored in this browser and nowhere else. Nothing is sent to a server,
+            and no reading time is recorded: the answers are the evidence.
           </p>
         </section>
       </div>

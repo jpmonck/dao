@@ -3,13 +3,12 @@ import Link from "next/link";
 
 import { NewsDrill } from "@/components/drills/NewsDrill";
 import { newsItems, askableNewsItems, newsItem } from "@/lib/reading/news";
-import { NEWS_POINT } from "@/lib/reading/news-shared";
 import { displaySerif } from "@/lib/fonts/display";
 
 export const metadata: Metadata = {
   title: "Unseen news",
   description:
-    "Read an unseen 150-character news item, then answer twenty character and ten compound questions drawn from it. Milestone script.char-1800.",
+    "Read an unseen 150-character news item, then answer twenty character and ten compound questions drawn from it.",
 };
 
 export default async function NewsPage({
@@ -44,7 +43,7 @@ export default async function NewsPage({
 
         <header className="mt-6 max-w-2xl space-y-3">
           <p className="text-xs font-semibold uppercase tracking-wide text-primary">
-            Milestone script.char-1800 · point {NEWS_POINT}
+            Reading · unseen news
           </p>
           <h1 className="font-display text-display">Unseen news</h1>
           <p className="text-base leading-relaxed text-muted-foreground">
@@ -62,7 +61,7 @@ export default async function NewsPage({
             The bar, and what is sampled
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            <span className="font-medium text-foreground">script.char-1800</span> asks for 95% of the
+            <span className="font-medium text-foreground">The milestone</span> asks for 95% of the
             characters in an unseen 150-character news item recognised and 80% of its compounds
             glossed. Twenty characters is enough to express 95% — nineteen of twenty — and ten
             compounds enough to express 80% — eight of ten. Characters are sampled evenly through the
@@ -156,7 +155,7 @@ export default async function NewsPage({
             <tbody>
               {all.map((item) => (
                 <tr key={item.id} className="border-t border-border">
-                  <td className="py-1 pr-2">{item.id}</td>
+                  <td className="py-1 pr-2">{item.title}</td>
                   <td className="py-1 pr-2 tabular-nums">{item.characters}</td>
                   <td className="py-1 pr-2 tabular-nums">{item.distinct}</td>
                   <td className="py-1 pr-2 tabular-nums">{item.askable}</td>
@@ -174,13 +173,9 @@ export default async function NewsPage({
             What gets recorded
           </h2>
           <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-            Each answer appends one row with{" "}
-            <code className="break-words">
-              kind: &quot;reading&quot;, point: &quot;{NEWS_POINT}&quot;, exerciseId:
-              &quot;{"{item}.c.{n}"}&quot; or &quot;{"{item}.w.{n}"}&quot;
-            </code>
-            . The evidence rule takes the first answer to each question, so a second sitting cannot
-            improve the record. Nothing is sent to a server.
+            Answers are scored in this browser and nowhere else. Only the first answer to each
+            question counts, so a second sitting cannot improve the record. Nothing is sent to a
+            server.
           </p>
         </section>
       </div>

@@ -3,7 +3,7 @@ import Link from "next/link";
 
 import { ComplementDrill } from "@/components/drills/ComplementDrill";
 import { generateComplementItems, complementFailureCounts, complementKindCounts } from "@/lib/drills/complements";
-import { COMPLEMENT_FAILURE_LABELS, COMPLEMENTS_POINT } from "@/lib/drills/complements-grade";
+import { COMPLEMENT_FAILURE_LABELS } from "@/lib/drills/complements-grade";
 import { displaySerif } from "@/lib/fonts/display";
 
 export const metadata: Metadata = {
@@ -62,7 +62,7 @@ export default async function ComplementDrillPage({
 
         <header className="mt-6 max-w-2xl space-y-3">
           <p className="text-xs font-semibold uppercase tracking-wide text-primary">
-            Milestone grammar.complements · point {COMPLEMENTS_POINT}
+            Grammar · complements
           </p>
           <h1 className="font-display text-display">
             Complements of result, direction and possibility
@@ -105,17 +105,17 @@ export default async function ComplementDrillPage({
             </p>
           </div>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            Every item is authored for this drill and labelled as authored after you answer. The
-            syllabus ships no complement transformation set, so there is no corpus provenance to
-            claim. Each distractor carries exactly one failure mode:{" "}
+            Every item was written for this drill, and each is labelled as written-for-practice
+            after you answer. The syllabus ships no complement transformation set, so none claims an
+            official source. Each wrong option carries exactly one failure mode:{" "}
             {Object.entries(failures)
               .map(([mode, count]) => `${COMPLEMENT_FAILURE_LABELS[mode as keyof typeof COMPLEMENT_FAILURE_LABELS]} (${count})`)
               .join(", ")}
             .
           </p>
 
-          <nav aria-label="Choose a seeded order" className="mt-3 flex flex-wrap items-center gap-2">
-            <span className="text-xs text-muted-foreground">Seeded order</span>
+          <nav aria-label="Choose a practice order" className="mt-3 flex flex-wrap items-center gap-2">
+            <span className="text-xs text-muted-foreground">Order</span>
             {SEEDS.map((entry) => {
               const active = entry === seed;
               return (
@@ -142,7 +142,7 @@ export default async function ComplementDrillPage({
               Practise
             </h2>
             <p className="text-sm text-muted-foreground">
-              {items.length} items · seed {seed}
+              {items.length} items
             </p>
           </div>
 
@@ -156,15 +156,11 @@ export default async function ComplementDrillPage({
             What gets recorded
           </h2>
           <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-            Each answer appends one row to this browser&apos;s practice log:{" "}
-            <code className="break-words">
-              at, kind: &quot;grammar&quot;, band, correct, point: &quot;{COMPLEMENTS_POINT}&quot;,
-              exerciseId
-            </code>
-            . The progress line counts distinct exercise ids under that point. Nothing is sent to a
-            server; clearing this site&apos;s data clears the evidence with it. The atlas can only{" "}
-            <em>rule the milestone out</em> from this drill — near-chance choices across fifteen items
-            are a real falsification, but picking the right rewrite is not the same as rewriting.
+            Every answer is scored in this browser, and progress counts distinct items answered.
+            Nothing is sent to a server; clearing this site&apos;s data clears the evidence with it.
+            The atlas can only <em>rule the milestone out</em> from this drill — near-chance choices
+            across fifteen items are a real falsification, but picking the right rewrite is not the
+            same as rewriting.
           </p>
         </section>
       </div>

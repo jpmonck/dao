@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 
 import { FeedbackFlag } from "@/components/feedback/FeedbackFlag";
@@ -139,6 +139,7 @@ export function SpeakingLoop({
   const [draft, setDraft] = useState("");
   const [interim, setInterim] = useState("");
   const [check, setCheck] = useState<LoopCheck | null>(null);
+  const [typedCheck, setTypedCheck] = useState(false);
   const [turn, setTurn] = useState<AppTurn | null>(null);
   const [model, setModel] = useState<TurnPayload["model"] | null>(null);
   const [attempts, setAttempts] = useState<Record<string, number>>({});
@@ -227,6 +228,7 @@ export function SpeakingLoop({
     setIndex(next);
     setPhase("ask");
     setCheck(null);
+    setTypedCheck(false);
     setTurn(null);
     setModel(null);
     setError(null);
@@ -270,6 +272,7 @@ export function SpeakingLoop({
         settled = true;
         setAttempts((previous) => ({ ...previous, [exchange.id]: nextAttempt }));
         setCheck(evaluation);
+        setTypedCheck(typed);
         setPhase("responded");
         setDraft("");
 
@@ -736,18 +739,28 @@ export function SpeakingLoop({
                   <p className="text-sm font-semibold">{verdictLabel(check.verdict)}</p>
                   <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
                     {check.verdict === "understood"
-                      ? "The recogniser resolved your answer into words the scene accepts. A listener probably would too."
+                      ? typedCheck
+                        ? "Your answer matches what the scene accepts. Typed answers are checked for words, not sound."
+                        : "The recogniser resolved your answer into words the scene accepts. A listener probably would too."
                       : check.verdict === "partial"
-                        ? "Part of the answer landed. The marked characters are where it broke down."
+                        ? typedCheck
+                          ? "Part of the answer matched. The marked characters are where it differed."
+                          : "Part of the answer landed. The marked characters are where it broke down."
                         : check.verdict === "unclear"
-                          ? "The recogniser heard a different answer. Try the same line once more, slower, or type it to check the words."
+                          ? typedCheck
+                            ? "That answer does not match what the scene accepts. Check the words and try once more."
+                            : "The recogniser heard a different answer. Try the same line once more, slower, or type it to check the words."
                           : "Nothing reached the recogniser. That is a microphone result, not a language result, and it is not recorded as a wrong answer."}
                   </p>
                 </div>
 
                 <div>
                   <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-                    {check.transcript ? "The recogniser heard" : "The recogniser heard nothing"}
+                    {check.transcript
+                      ? typedCheck
+                        ? "You typed"
+                        : "The recogniser heard"
+                      : "The recogniser heard nothing"}
                   </p>
                   {check.transcript && (
                     <p lang="zh-CN" className="mt-1 text-lg leading-relaxed">
@@ -758,7 +771,27 @@ export function SpeakingLoop({
 
                 <Corrections check={check} />
 
-                {check.transcript && <Alignment cells={check.alignment.cells} />}
+                {check.transcript && check.matchedBy === "accept" && (
+                  <Alignment cells={check.alignment.cells} />
+                )}
+                {check.transcript && check.matchedBy === "yes-no" && (
+                  <AcceptedAnswer>
+                    A bare yes or no is a complete answer here — 「{check.transcript}」 counts
+                    without the whole line, so no character grid is needed.
+                  </AcceptedAnswer>
+                )}
+                {check.transcript && check.matchedBy === "name" && (
+                  <AcceptedAnswer>
+                    Any name works after {exchange.acceptPrefix ?? "我叫"}; the opening matched, so
+                    「{check.transcript}」 is accepted as it stands.
+                  </AcceptedAnswer>
+                )}
+                {check.transcript && check.matchedBy === "pinyin" && (
+                  <AcceptedAnswer>
+                    Checked as pinyin against the authored line. The character grid is only shown
+                    for answers heard or typed in Chinese characters.
+                  </AcceptedAnswer>
+                )}
 
                 {turn.hanzi && (
                   <div className="rounded-chip border border-border bg-background p-3">
@@ -924,9 +957,8 @@ export function SpeakingLoop({
                       )}
                     </div>
                     <p className="text-[11px] leading-relaxed text-muted-foreground">
-                      Typed answers are rehearsal: the words are checked, but the run is not written
-                      to the practice log and cannot count toward{" "}
-                      <span className="font-medium text-foreground">speaking.survival</span>.
+                      Typed answers are rehearsal: the words are checked, but the run is not saved
+                      as speaking evidence and cannot count toward the speaking milestone.
                     </p>
                   </form>
                 )}
@@ -953,7 +985,7 @@ export function SpeakingLoop({
           {progress.understood} of {progress.required} distinct prompts understood on the first
           attempt.{" "}
           {progress.passed
-            ? "The conversation path of speaking.survival is satisfied."
+            ? "The conversation path of the speaking milestone is satisfied."
             : progress.missing > 0
               ? `${progress.missing} more distinct ${progress.missing === 1 ? "prompt" : "prompts"} before the milestone can be judged. Only spoken first answers count.`
               : "The twelve prompts are in the log, but the rate is below the pass bar. Re-trying does not raise it; a later spoken loop replaces the answer."}
@@ -1005,6 +1037,17 @@ function Corrections({ check }: { check: LoopCheck }) {
         A recogniser hears words, not pitch: the tone is where to listen next, not proof the tone was
         wrong.
       </p>
+    </div>
+  );
+}
+
+function AcceptedAnswer({ children }: { children: ReactNode }) {
+  return (
+    <div>
+      <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+        Why no character grid
+      </p>
+      <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{children}</p>
     </div>
   );
 }
@@ -1159,7 +1202,7 @@ function Scorecard({
       {progress && (
         <div className="rounded-chip border border-border bg-background p-3">
           <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-            Progress toward speaking.survival
+            Progress toward the speaking milestone
           </p>
           <p className="mt-1 text-sm leading-relaxed">
             {progress.understood} of {progress.required} distinct prompts understood on the first
@@ -1239,8 +1282,8 @@ function RecurringNote({ recurring }: { recurring: RecurringCharacter[] }) {
         Each character opens its own page. Counted from the loops completed in this browser, and
         only on lines you spoke: the recogniser did not transcribe these characters. It hears
         words, not pitch, so the tones are where to listen next rather than a verdict. This is a
-        plan for the next loop, not speaking evidence — the milestone reads the practice log, not
-        this list.
+        plan for the next loop, not speaking evidence — the milestone reads your spoken answers,
+        not this list.
       </p>
     </div>
   );

@@ -6,7 +6,6 @@ import { askableProseItems, proseItem, proseItems } from "@/lib/reading/prose";
 import {
   PROSE_CHAR_PASS,
   PROSE_CHAR_QUESTIONS,
-  PROSE_POINT,
   PROSE_WORD_QUESTIONS,
 } from "@/lib/reading/prose-shared";
 import { displaySerif } from "@/lib/fonts/display";
@@ -14,7 +13,7 @@ import { displaySerif } from "@/lib/fonts/display";
 export const metadata: Metadata = {
   title: "Literary page",
   description:
-    "A page of modern prose, asked about character by character and word by word. Milestone script.char-3500.",
+    "A page of modern prose, asked about character by character and word by word.",
 };
 
 export default async function ProsePage({
@@ -50,7 +49,7 @@ export default async function ProsePage({
 
         <header className="mt-6 max-w-2xl space-y-3">
           <p className="text-xs font-semibold uppercase tracking-wide text-primary">
-            Milestone script.char-3500 · point {PROSE_POINT}
+            Reading · literary page
           </p>
           <h1 className="font-display text-display">A page of prose</h1>
           <p className="text-base leading-relaxed text-muted-foreground">
@@ -82,7 +81,9 @@ export default async function ProsePage({
 
         {dropped.length > 0 ? (
           <p className="mt-4 rounded-chip border border-destructive/40 bg-destructive/5 p-3 text-xs">
-            Dropped for a short sample: {dropped.map((item) => item.id).join(", ")}. A page needs{" "}
+            {dropped.length === 1 ? "One page does" : `${dropped.length} pages do`} not have enough
+            rare characters and words to sample, so{" "}
+            {dropped.length === 1 ? "it is" : "they are"} left out. A page needs{" "}
             {PROSE_CHAR_QUESTIONS} askable tail characters and {PROSE_WORD_QUESTIONS} glossable words.
           </p>
         ) : null}
@@ -105,13 +106,9 @@ export default async function ProsePage({
             What gets recorded
           </h2>
           <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-            One row per question with{" "}
-            <code className="break-words">
-              kind: &quot;reading&quot;, point: &quot;{PROSE_POINT}&quot;, exerciseId:
-              &quot;pr-01.c.7&quot;
-            </code>
-            . Characters and words are judged together, because one without the other can pass a text
-            nobody read. Nothing is sent to a server.
+            Your answers are scored in this browser and nowhere else. Characters and words are
+            judged together, because one without the other can pass a text nobody read. Nothing is
+            sent to a server.
           </p>
         </section>
       </div>

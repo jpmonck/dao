@@ -26,7 +26,7 @@ export function WeaknessSummary() {
       <section className="mt-8 rounded-panel border p-5">
         <h2 className="text-base font-semibold">Your tone evidence</h2>
         <p className="mt-1 text-sm text-text-muted">
-          Reading this browser&apos;s practice log…
+          Reading your saved answers…
         </p>
       </section>
     );

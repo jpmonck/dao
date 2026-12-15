@@ -3,13 +3,13 @@ import Link from "next/link";
 
 import { EssayDrill } from "@/components/drills/EssayDrill";
 import { essayItem, essayItems, essaysMissing } from "@/lib/reading/essays";
-import { ESSAY_POINT, ESSAY_QUESTIONS } from "@/lib/reading/essays-shared";
+import { ESSAY_QUESTIONS } from "@/lib/reading/essays-shared";
 import { displaySerif } from "@/lib/fonts/display";
 
 export const metadata: Metadata = {
   title: "Classical register",
   description:
-    "A modern essay quoting classical constructions, and ten questions on what each one does. Milestone grammar.formal.",
+    "A modern essay quoting classical constructions, and ten questions on what each one does.",
 };
 
 export default async function EssayPage({
@@ -44,7 +44,7 @@ export default async function EssayPage({
 
         <header className="mt-6 max-w-2xl space-y-3">
           <p className="text-xs font-semibold uppercase tracking-wide text-primary">
-            Milestone grammar.formal · point {ESSAY_POINT}
+            Reading · classical register
           </p>
           <h1 className="font-display text-display">
             文言 inside a modern essay
@@ -60,7 +60,7 @@ export default async function EssayPage({
             The bar, and why the wrong answers are plausible
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            <span className="font-medium text-foreground">grammar.formal</span> asks you to annotate ten
+            <span className="font-medium text-foreground">The milestone</span> asks you to annotate ten
             classical constructions in a modern essay and paraphrase each. Nine of ten is recorded as
             met, six or fewer as failed, seven or eight is unjudged.
           </p>
@@ -75,8 +75,9 @@ export default async function EssayPage({
 
         {missing.length > 0 ? (
           <p className="mt-4 rounded-chip border border-destructive/40 bg-destructive/5 p-3 text-xs">
-            Dropped for being short or for quoting a phrase the essay does not contain:{" "}
-            {missing.join(", ")}.
+            {missing.length === 1 ? "One essay is" : `${missing.length} essays are`} not ready yet,
+            so {missing.length === 1 ? "it is" : "they are"} left out. Nothing incomplete is shown
+            as a finished essay.
           </p>
         ) : null}
 
@@ -98,12 +99,7 @@ export default async function EssayPage({
             What gets recorded
           </h2>
           <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-            One row per question with{" "}
-            <code className="break-words">
-              kind: &quot;reading&quot;, point: &quot;{ESSAY_POINT}&quot;, exerciseId:
-              &quot;gf-01.q.4&quot;
-            </code>
-            . Nothing is sent to a server.
+            Your answers are scored in this browser and nowhere else. Nothing is sent to a server.
           </p>
         </section>
       </div>

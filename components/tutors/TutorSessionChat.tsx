@@ -200,7 +200,7 @@ export function TutorSessionChat({
  </p>
  </header>
  <p role="status" className="mt-6 text-sm text-muted-foreground">
- Reading your practice log to plan this session…
+              Reading your saved answers to plan this session…
  </p>
  </div>
  );

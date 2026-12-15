@@ -3,13 +3,13 @@ import Link from "next/link";
 
 import { SyllableCountDrill } from "@/components/drills/SyllableCountDrill";
 import { fastItems, fastItem, fastMissing } from "@/lib/listening/fast";
-import { FAST_POINT, FAST_SEGMENTS } from "@/lib/listening/fast-shared";
+import { FAST_SEGMENTS } from "@/lib/listening/fast-shared";
 import { displaySerif } from "@/lib/fonts/display";
 
 export const metadata: Metadata = {
   title: "Fast speech",
   description:
-    "Half a minute of natural-speed speech in six segments, and a syllable count for each. Milestone sound.fast-speech.",
+    "Half a minute of natural-speed speech in six segments, and a syllable count for each.",
 };
 
 export default async function FastSpeechPage({
@@ -44,7 +44,7 @@ export default async function FastSpeechPage({
 
         <header className="mt-6 max-w-2xl space-y-3">
           <p className="text-xs font-semibold uppercase tracking-wide text-primary">
-            Milestone sound.fast-speech · point {FAST_POINT}
+            Listening · fast speech
           </p>
           <h1 className="font-display text-display">Count the syllables</h1>
           <p className="text-base leading-relaxed text-muted-foreground">
@@ -59,7 +59,7 @@ export default async function FastSpeechPage({
             Why counting syllables, and what it leaves out
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            <span className="font-medium text-foreground">sound.fast-speech</span> asks you to shadow-panel a
+            <span className="font-medium text-foreground">The milestone</span> asks you to shadow a
             thirty-second clip and match its syllable count within 10%. Nothing records your voice, so
             the shadowing half cannot be checked — the counting half can, and it is the half that
             fails first. If you cannot hear where the syllables are, shadowing is repetition of noise.
@@ -74,8 +74,9 @@ export default async function FastSpeechPage({
 
         {missing.length > 0 ? (
           <p className="mt-4 rounded-chip border border-destructive/40 bg-destructive/5 p-3 text-xs">
-            Dropped for missing segments or a short clip: {missing.join(", ")}. Run{" "}
-            <code>pnpm audio:fast</code>.
+            {missing.length === 1 ? "One clip is" : `${missing.length} clips are`} not in this build
+            yet, so {missing.length === 1 ? "it is" : "they are"} left out. A missing recording is
+            never replaced by a browser voice.
           </p>
         ) : null}
 
@@ -97,12 +98,9 @@ export default async function FastSpeechPage({
             What gets recorded
           </h2>
           <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-            One row per segment with{" "}
-            <code className="break-words">
-              kind: &quot;listening&quot;, point: &quot;{FAST_POINT}&quot;, exerciseId: &quot;fs-01-3&quot;
-            </code>
-            , marked right when that segment was within 10%. The item passes only when the summed
-            error over all six is within 10%. Nothing is sent to a server.
+            Each segment is scored in this browser and marked right when its count was within 10%.
+            The clip passes only when the summed error over all six is within 10%. Nothing is sent
+            to a server.
           </p>
         </section>
       </div>

@@ -3,7 +3,7 @@ import Link from "next/link";
 
 import { SandhiDrill } from "@/components/drills/SandhiDrill";
 import { sandhiItems, sandhiMissing, sandhiComplete } from "@/lib/drills/sandhi";
-import { SANDHI_ITEMS, SANDHI_POINT } from "@/lib/drills/sandhi-grade";
+import { SANDHI_ITEMS } from "@/lib/drills/sandhi-grade";
 import { displaySerif } from "@/lib/fonts/display";
 
 export const metadata: Metadata = {
@@ -39,7 +39,7 @@ export default async function SandhiPage() {
 
         <header className="mt-6 max-w-2xl space-y-3">
           <p className="text-xs font-semibold uppercase tracking-wide text-primary">
-            Milestone sound.connected-speech · point {SANDHI_POINT}
+            Listening · connected-speech tones
           </p>
           <h1 className="font-display text-display">Connected-speech tones</h1>
           <p className="text-base leading-relaxed text-muted-foreground">
@@ -93,8 +93,9 @@ export default async function SandhiPage() {
           </p>
           {missing.length > 0 ? (
             <p className="mt-2 rounded-chip border border-destructive/40 bg-destructive/5 p-3 text-xs">
-              Dropped for missing audio or the wrong syllable count: {missing.join(", ")}. Run{" "}
-              <code>pnpm audio:sandhi</code>.
+              {missing.length === 1 ? "One phrase is" : `${missing.length} phrases are`} not in this
+              build yet, so {missing.length === 1 ? "it is" : "they are"} left out. A missing
+              recording is never replaced by a browser voice.
             </p>
           ) : null}
         </section>
@@ -111,13 +112,10 @@ export default async function SandhiPage() {
             What gets recorded
           </h2>
           <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-            One row per phrase with{" "}
-            <code className="break-words">
-              kind: &quot;listening&quot;, point: &quot;{SANDHI_POINT}&quot;, exerciseId: &quot;cs-01&quot;
-            </code>{" "}
-            and whether the sequence was exact. The evidence rule counts distinct phrases and records
-            a failure below 50%; it never records a pass. Nothing is sent to a server.
-            {complete ? "" : " The set is incomplete, so the rule will not judge at all."}
+            Each phrase is recorded with whether its tone sequence was exact. Progress counts
+            distinct phrases answered, and a run below 50% is recorded as a failure; a pass is never
+            recorded from this drill. Nothing is sent to a server.
+            {complete ? "" : " The set is incomplete, so nothing is judged at all yet."}
           </p>
         </section>
       </div>

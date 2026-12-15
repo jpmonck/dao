@@ -35,7 +35,7 @@ export function ScriptStanding({
   if (!progress) {
     return (
       <p className="rounded-chip border border-border bg-card p-3 text-xs text-muted-foreground">
-        Reading your local practice log…
+        Reading your saved answers…
       </p>
     );
   }

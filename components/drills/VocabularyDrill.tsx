@@ -36,7 +36,7 @@ function VocabStanding({ estimate, level }: { estimate: VocabEstimate | null; le
   if (!estimate) {
     return (
       <p className="rounded-chip border border-border bg-card p-3 text-xs text-muted-foreground">
-        Reading your local practice log…
+        Reading your saved answers…
       </p>
     );
   }
@@ -75,8 +75,8 @@ function VocabStanding({ estimate, level }: { estimate: VocabEstimate | null; le
           <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
             {level === 500 ? (
               <>
-                <span className="font-medium text-foreground">lexicon.500</span> asks you to{" "}
-                {LEVEL_BAR[500]}. That is what this measures, so it can be recorded:{" "}
+                <span className="font-medium text-foreground">The 500-word milestone</span> asks
+                you to {LEVEL_BAR[500]}. That is what this measures, so it can be recorded:{" "}
                 {estimate.rate >= VOCAB_PASS
                   ? `the 90% bar is met at ${rate}.`
                   : `the rate is ${rate}, under the 90% bar.`}{" "}
@@ -86,7 +86,7 @@ function VocabStanding({ estimate, level }: { estimate: VocabEstimate | null; le
             ) : (
               <>
                 <span className="font-medium text-foreground">
-                  lexicon.{level.toLocaleString("en")}
+                  The {level.toLocaleString("en")}-word milestone
                 </span>{" "}
                 asks you to {LEVEL_BAR[level]}, not to recognise a list. A recognition test cannot
                 pass that, so nothing is recorded above the bar — but if the estimate cannot reach{" "}

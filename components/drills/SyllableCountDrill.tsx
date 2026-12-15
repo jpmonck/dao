@@ -193,7 +193,7 @@ export function SyllableCountDrill({ item }: SyllableCountDrillProps) {
  </p>
  <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
  {verdict === "pass"
- ? `sound.fast-speech asks for a thirty-second clip shadowed with the syllable count matched within 10%, and ${Math.round(ratio * 100)}% is that. Shadowing itself was not checked — nothing was recorded of your voice — so this is the counting half: you heard where the boundaries were.`
+ ? `The milestone asks for a thirty-second clip shadowed with the syllable count matched within 10%, and ${Math.round(ratio * 100)}% is that. Shadowing itself was not checked — nothing was recorded of your voice — so this is the counting half: you heard where the boundaries were.`
  : verdict === "fail"
  ? "Thirty per cent out is not a slow reader's error, it is a listener counting words or estimating from the length of the clip. That is a real falsification of segmenting fast speech, whatever the vocabulary."
                 : "Ten per cent is the bar and thirty is the floor; between them nothing is recorded. Being twenty syllables out of a hundred and twenty is a near miss, not an absence."}

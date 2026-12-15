@@ -264,7 +264,7 @@ export function ProseReadingDrill({ item }: ProseReadingDrillProps) {
           </p>
           <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
             {verdict === "pass"
-              ? `script.char-3500 asks for a page of modern prose with under 3% unknown characters. ${PROSE_CHAR_PASS} of ${item.chars.length} tail characters is about 2.3% unknown across this page, and ${PROSE_WORD_PASS} of ${item.words.length} compounds means the page was understood, not just decoded. One page is one observation, not a habit.`
+              ? `The milestone asks for a page of modern prose with under 3% unknown characters. ${PROSE_CHAR_PASS} of ${item.chars.length} tail characters is about 2.3% unknown across this page, and ${PROSE_WORD_PASS} of ${item.words.length} compounds means the page was understood, not just decoded. One page is one observation, not a habit.`
               : verdict === "fail"
                 ? "This is below the milestone's 3% unknown. That is a real falsification of reading at this level: the page was not read, whatever the reason. The answers are now on screen, so this passage is for study; the next sitting on it is not evidence."
                 : "Neither bar was reached, so nothing is recorded. Close is not absent."}

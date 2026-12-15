@@ -271,8 +271,8 @@ export function TransformationDrill({
  />
  </div>
  <p className="mt-1 text-xs text-muted-foreground">
- Saved progress counts distinct items in this browser&apos;s practice log (kind grammar,
- point {point}); retrying an item does not raise it.
+            Saved progress counts distinct items answered in this browser; retrying an item does
+            not raise it.
  </p>
  {finished ? (
  <section
@@ -300,9 +300,9 @@ export function TransformationDrill({
  key={`${entry.id}-${position}`}
  className="flex items-center justify-between gap-3 py-2"
  >
- <div className="min-w-0">
- <p className="text-sm font-medium">{entry.id}</p>
- <p className="text-xs text-muted-foreground">
+                <div className="min-w-0">
+                  <p className="text-sm font-medium">Question {position + 1}</p>
+                  <p className="text-xs text-muted-foreground">
  {entry.tag}
  {entry.failure ? ` · ${labels[entry.failure] ?? entry.failure}` : null}
  </p>
@@ -329,9 +329,9 @@ export function TransformationDrill({
  <span className="text-xs font-semibold uppercase tracking-wide text-primary">
  {item.eyebrow}
  </span>
- <span className="min-w-0 break-words text-xs text-muted-foreground">
- {item.id} · HSK {item.band}
- </span>
+          <span className="min-w-0 break-words text-xs text-muted-foreground">
+            HSK {item.band}
+          </span>
  </div>
  <p
  id={`${item.id}-instruction`}

@@ -138,10 +138,10 @@ export default async function VocabularyPage({
           <h2 className="text-sm font-semibold">What this does not test</h2>
           <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted-foreground">
             Recognising a sense is not using a word. You can match 尽管 to &ldquo;although&rdquo; and
-            still not put it in a sentence, and no multiple-choice test can see that difference. Only{" "}
-            <span className="font-medium text-foreground">lexicon.500</span> is stated as a
-            recognition percentage, so it is the only one this can record; the rest it can only rule
-            out.
+            still not put it in a sentence, and no multiple-choice test can see that difference. Only
+            the <span className="font-medium text-foreground">500-word milestone</span> is stated as
+            a recognition percentage, so it is the only one this can record; the rest it can only
+            rule out.
           </p>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
             The order itself comes from a 50,000-entry subtitle corpus, not from the syllabus:{" "}

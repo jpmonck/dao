@@ -89,7 +89,7 @@ export function LocalProgress({ unitsTotal }: { unitsTotal: number }) {
           <header className="max-w-2xl space-y-2">
             <h1 className="font-display text-display">Your progress</h1>
             <p className="text-base leading-relaxed text-muted-foreground">
-              Reading this browser&apos;s practice log…
+              Reading your saved answers…
             </p>
           </header>
         </div>

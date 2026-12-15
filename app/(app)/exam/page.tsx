@@ -48,10 +48,9 @@ export default function ExamPage() {
           </p>
           <h1 className="font-display text-display">Mock papers</h1>
           <p className="text-base leading-relaxed text-muted-foreground">
-            Eighteen papers: three at each band from HSK 1 to HSK 6. Every paper is fixed, so
-            <code className="mx-1 font-mono text-sm">hsk4-mock-b</code>
-            is the same set of items on every request, on every device, and after every deploy.
-            The three papers at a band are different items, not three labels on one paper.
+            Eighteen papers: three at each band from HSK 1 to HSK 6. Every paper is fixed, so the
+            same paper is the same set of items on every request, on every device, and after every
+            deploy. The three papers at a band are different items, not three labels on one paper.
           </p>
           <p className="text-sm leading-relaxed text-muted-foreground">
             The shape and proportions are the exam&apos;s. The length is scaled down to fit one

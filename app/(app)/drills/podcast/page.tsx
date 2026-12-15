@@ -3,13 +3,13 @@ import Link from "next/link";
 
 import { PodcastDrill } from "@/components/drills/PodcastDrill";
 import { podcastItems, podcastItem, podcastMissing } from "@/lib/listening/podcast";
-import { PODCAST_POINT, PODCAST_QUESTIONS } from "@/lib/listening/podcast-shared";
+import { PODCAST_QUESTIONS } from "@/lib/listening/podcast-shared";
 import { displaySerif } from "@/lib/fonts/display";
 
 export const metadata: Metadata = {
   title: "Conversation",
   description:
-    "A three-minute two-person conversation at natural speed, then ten questions. Milestone listening.dialogue.",
+    "A three-minute two-person conversation at natural speed, then ten questions.",
 };
 
 export default async function PodcastPage({
@@ -44,7 +44,7 @@ export default async function PodcastPage({
 
         <header className="mt-6 max-w-2xl space-y-3">
           <p className="text-xs font-semibold uppercase tracking-wide text-primary">
-            Milestone listening.dialogue · point {PODCAST_POINT}
+            Listening · two people talking
           </p>
           <h1 className="font-display text-display">Two people talking</h1>
           <p className="text-base leading-relaxed text-muted-foreground">
@@ -61,7 +61,7 @@ export default async function PodcastPage({
             The bar, and what this is not
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            <span className="font-medium text-foreground">listening.dialogue</span> asks for a
+            <span className="font-medium text-foreground">The milestone</span> asks for a
             three-minute conversation followed at 80% of its points. Eight of ten is recorded as met;
             five or fewer as failed; six or seven is unjudged.
           </p>
@@ -75,8 +75,9 @@ export default async function PodcastPage({
 
         {missing.length > 0 ? (
           <p className="mt-4 rounded-chip border border-destructive/40 bg-destructive/5 p-3 text-xs">
-            Dropped for missing audio, wrong length or an incomplete question set:{" "}
-            {missing.join(", ")}. Run <code>pnpm audio:podcast</code>.
+            {missing.length === 1 ? "One conversation is" : `${missing.length} conversations are`}{" "}
+            not in this build yet, so {missing.length === 1 ? "it is" : "they are"} left out. A
+            missing recording is never replaced by a browser voice.
           </p>
         ) : null}
 
@@ -98,12 +99,8 @@ export default async function PodcastPage({
             What gets recorded
           </h2>
           <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-            One row per question with{" "}
-            <code className="break-words">
-              kind: &quot;listening&quot;, point: &quot;{PODCAST_POINT}&quot;, exerciseId:
-              &quot;pc-01.q.4&quot;
-            </code>
-            . Playback time is never recorded. Nothing is sent to a server.
+            Answers are scored in this browser and nowhere else. Playback time is never recorded,
+            and nothing is sent to a server.
           </p>
           <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
             Like every drill here this is self-administered: the page arrives with the script and the

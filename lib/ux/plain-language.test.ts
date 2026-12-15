@@ -87,6 +87,17 @@ const FORBIDDEN: ReadonlyArray<{ label: string; pattern: RegExp; why: string }> 
       /\bdid not fit\b|\bminutes wanted\b|\bof \d+ minutes are already scheduled\b|\breal slack\b/i,
     why: "the planner's own subtraction. Say what a short day means for the learner, not the remainder.",
   },
+  {
+    label: "milestone identifiers",
+    pattern:
+      /\bMilestone\s+[a-z]+\.[a-z0-9-]+|>\s*(?:grammar|listening|reading|culture|sound|script|speaking|lexicon|writing)\.[a-z][a-z0-9-]+\b|\b(?:grammar|listening|reading|culture|sound|script|speaking|lexicon|writing)\.[a-z][a-z0-9-]+\s+(?:asks?|is|are|has|have|can|cannot|will|would|does|do|records?|counts?|says?|means?)\b/i,
+    why: 'ids like "grammar.bei" and "lexicon.500" are keys in the capability graph, not names a learner has met. Use the milestone title or say what the drill measures.',
+  },
+  {
+    label: "developer commands and storage keys",
+    pattern: /\b(?:pnpm|npx)\s+[a-z:-]+|\bdao\.[a-z]+(?:\.[a-z0-9]+)+\b/i,
+    why: "how to record a clip or name a localStorage key is for the person running the build, not for a learner looking at a missing-audio notice or an exam result.",
+  },
 ];
 
 describe("learner-facing copy never names the implementation", () => {

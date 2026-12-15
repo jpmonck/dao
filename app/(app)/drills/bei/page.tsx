@@ -52,7 +52,7 @@ export default async function BeiDrillPage({
 
         <header className="mt-6 max-w-2xl space-y-3">
           <p className="text-xs font-semibold uppercase tracking-wide text-primary">
-            Milestone grammar.bei · point bei.transform
+            Grammar · 把 and 被
           </p>
           <h1 className="font-display text-display">
             把 and 被 transformations
@@ -90,18 +90,20 @@ export default async function BeiDrillPage({
               The bank
             </h2>
             <p className="text-sm text-muted-foreground">
-              {items.length} items · {corpusItems} corpus · {authoredItems} authored
+              {items.length} sentences · {corpusItems} from past papers · {authoredItems} written for
+              this drill
             </p>
           </div>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            The corpus prompts are official HSK 3–6 examples with the construction unwound back into an
-            ordinary sentence; their grammatical option is the official sentence itself (the one
-            exception uses 将 in the source, the formal twin of 把). The authored prompts are marked
-            as authored after you answer. Every item&apos;s id, band and source are visible in the drill.
+            The past-paper prompts are official HSK 3–6 examples with the construction unwound back
+            into an ordinary sentence; their grammatical option is the official sentence itself (the
+            one exception uses 将 in the source, the formal twin of 把). The other prompts were
+            written for this drill, and each says so after you answer. Every sentence shows its HSK
+            band and where it came from.
           </p>
 
-          <nav aria-label="Choose a seeded order" className="mt-3 flex flex-wrap items-center gap-2">
-            <span className="text-xs text-muted-foreground">Seeded order</span>
+          <nav aria-label="Choose a practice order" className="mt-3 flex flex-wrap items-center gap-2">
+            <span className="text-xs text-muted-foreground">Order</span>
             {SEEDS.map((entry) => {
               const active = entry === seed;
               return (
@@ -128,7 +130,7 @@ export default async function BeiDrillPage({
               Practise
             </h2>
             <p className="text-sm text-muted-foreground">
-              {items.length} items · seed {seed}
+              {items.length} items
             </p>
           </div>
 
@@ -142,14 +144,9 @@ export default async function BeiDrillPage({
             What gets recorded
           </h2>
           <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-            Each answer appends one row to this browser&apos;s practice log:{" "}
-            <code className="break-words">
-              at, kind: &quot;grammar&quot;, band, correct, point: &quot;bei.transform&quot;, exerciseId
-            </code>
-            . The progress line is read back from that log by filtering{" "}
-            <code>kind === &quot;grammar&quot;</code> and{" "}
-            <code>point === &quot;bei.transform&quot;</code>, and counts distinct exercise ids. Nothing is
-            sent to a server; clearing this site&apos;s data clears the evidence with it.
+            Every answer is scored in this browser, and progress counts distinct sentences
+            answered. Nothing is sent to a server; clearing this site&apos;s data clears the
+            evidence with it.
           </p>
         </section>
       </div>

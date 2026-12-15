@@ -331,8 +331,8 @@ export function HistoryPanel({ band }: { band: number }) {
       )}
 
       <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-        Stored in this browser at <code className="font-mono text-[11px]">dao.exam.attempts.v1</code>.
-        Signing in is only for carrying this between devices, never for unlocking a paper.
+        Saved in this browser only. Signing in is for carrying your attempts between devices, never
+        for unlocking a paper.
       </p>
       <p className="mt-1 text-xs text-muted-foreground">
         <Link href="/exam" className="underline underline-offset-4 hover:text-foreground">

@@ -215,8 +215,8 @@ export default function DrillsPage() {
  character.
  </p>
  <p className="mt-3 text-xs text-text-muted">
- Milestone grammar.formal: nine of ten is recorded as met. Writing classical prose is not
- tested; reading it inside modern writing is.
+            Nine of ten is recorded as met. Writing classical prose is not tested; reading it inside
+            modern writing is.
  </p>
  <Link
  href="/drills/essay"
@@ -233,8 +233,8 @@ export default function DrillsPage() {
  the syllable count for each; the bar is the summed error over the whole clip.
  </p>
  <p className="mt-3 text-xs text-text-muted">
- Milestone sound.fast-speech: a thirty-second clip matched within 10%. Shadowing cannot be
- recorded, so this tests the counting half — where segmentation fails first.
+            A thirty-second clip matched within 10% is recorded as met. Shadowing cannot be
+            recorded, so this tests the counting half — where segmentation fails first.
  </p>
  <Link
  href="/drills/fast-speech"
@@ -252,8 +252,8 @@ export default function DrillsPage() {
  browser.
  </p>
  <p className="mt-3 text-xs text-text-muted">
- Milestone reading.news: nine of ten is recorded as met, six or fewer as failed. A pass is
- proof the report was understood, not that a summary would be well made.
+            Nine of ten is recorded as met, six or fewer as failed. A pass is proof the report was
+            understood, not that a summary would be well made.
  </p>
  <Link
  href="/drills/report"
@@ -270,8 +270,8 @@ export default function DrillsPage() {
  repeated, no transcript, then ten questions on what was said.
  </p>
  <p className="mt-3 text-xs text-text-muted">
- Milestone listening.dialogue: 80% of the points captured, so eight of ten. Six or seven is
- not judged; five or fewer is recorded as failed.
+            80% of the points captured — eight of ten — is recorded as met. Six or seven is not
+            judged; five or fewer is recorded as failed.
  </p>
  <Link
  href="/drills/podcast"
@@ -289,9 +289,9 @@ export default function DrillsPage() {
  and the whole sentence.
  </p>
  <p className="mt-3 text-xs text-text-muted">
- Milestone culture.chengyu-50: fail-only. Twenty or fewer of fifty is at chance and is
- recorded as a failure; anything better writes nothing, because recognising an idiom is not
- using it and the milestone is about use.
+            Fail-only: twenty or fewer of fifty is at chance and is recorded as a failure; anything
+            better writes nothing, because recognising an idiom is not using it and the milestone is
+            about use.
  </p>
  <Link
  href="/drills/idioms"
@@ -309,8 +309,8 @@ export default function DrillsPage() {
  runs out on.
  </p>
  <p className="mt-3 text-xs text-text-muted">
- Milestone script.char-3500: a page read with under 3% unknown characters. The sample is
- all band 6-7 characters, and 30 of 34 converts back to about 2.3% of the page.
+            A page read with under 3% unknown characters is recorded as met. The sample is all band
+            6–7 characters, and 30 of 34 converts back to about 2.3% of the page.
  </p>
  <Link
  href="/drills/prose"
@@ -328,8 +328,8 @@ export default function DrillsPage() {
  test rather than a reading one.
  </p>
  <p className="mt-3 text-xs text-text-muted">
- Milestone listening.news: five of six is recorded as met, two or fewer as failed. The
- voice is synthesised, so a pass is about following fast news content, not live radio.
+            Five of six is recorded as met, two or fewer as failed. The voice is synthesised, so a
+            pass is about following fast news content, not live radio.
  </p>
  <Link
  href="/drills/news-listening"
@@ -347,8 +347,8 @@ export default function DrillsPage() {
  is to hear all eight.
  </p>
  <p className="mt-3 text-xs text-text-muted">
- Milestone sound.connected-speech. Third-tone sandhi and the 一/不 shifts are deliberately
- absent, so this can rule the milestone out and never clear it.
+            Third-tone sandhi and the 一/不 shifts are deliberately absent, so this can rule the
+            milestone out and never clear it.
  </p>
  <Link
  href="/drills/tones-connected"
@@ -366,8 +366,8 @@ export default function DrillsPage() {
  mean. Both are four-way, so the bar cannot be reached by guessing.
  </p>
  <p className="mt-3 text-xs text-text-muted">
- Milestone script.char-1800: 95% of characters recognised, 80% of compounds glossed. This
- is the one script measurement that can pass as well as fail.
+            95% of characters recognised and 80% of compounds glossed is recorded as met. This is
+            the one script measurement that can pass as well as fail.
  </p>
  <Link
  href="/drills/news"

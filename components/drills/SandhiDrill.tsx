@@ -108,7 +108,8 @@ export function SandhiDrill({ items }: SandhiDrillProps) {
   if (total === 0) {
     return (
       <p className="rounded-panel border border-dashed border-border p-6 text-sm text-muted-foreground">
-        No phrase has audio yet. Run <code>pnpm audio:sandhi</code> to record the set.
+        No phrase in this set has audio yet, so there is nothing to listen to here. The drill
+        opens once the recordings are in.
       </p>
     );
   }

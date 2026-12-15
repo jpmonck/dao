@@ -364,8 +364,8 @@ export function SpeakingDrill({
                 ))}
               </div>
               <p className="mt-2 text-[11px] leading-relaxed text-muted-foreground">
-                Your own answer, not a score. It goes in your practice log next to the
-                recogniser&apos;s verdict so the two can be compared later.
+                Your own answer, not a score. It is saved next to the recogniser&apos;s verdict so
+                the two can be compared later.
               </p>
             </div>
 
