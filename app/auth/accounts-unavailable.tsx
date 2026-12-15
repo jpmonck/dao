@@ -46,7 +46,7 @@ export function AccountsUnavailable({
             <CardDescription>
               {unreachable
                 ? "Accounts are temporarily unavailable"
-                : "Accounts aren't set up in this deployment"}
+                : "Sign-in isn't available right now"}
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4 text-sm leading-relaxed text-text-muted">

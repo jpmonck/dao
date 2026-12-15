@@ -244,7 +244,7 @@ export const TRAILS: Trail[] = [
     id: "classics",
     name: "Read the classics",
     goal: "Read 红楼梦 and the Tang poets with commentary, and get the jokes.",
-    forWhom: "The destination the user described: native-level access to the whole tradition.",
+    forWhom: "The destination: native-level access to the whole tradition.",
     goals: ["reading.classical", "culture.novels", "culture.poetry", "lexicon.20000"],
     loops: [
       {

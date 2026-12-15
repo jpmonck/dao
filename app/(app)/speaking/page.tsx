@@ -205,7 +205,7 @@ export default async function SpeakingLoopPage({
               href="/tutors"
               className="rounded-chip border border-border px-3 py-1.5 text-sm hover:bg-muted"
             >
-              Scripted tutors
+              Guided tutors
             </Link>
             <Link
               href="/progress"

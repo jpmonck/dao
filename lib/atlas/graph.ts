@@ -51,8 +51,8 @@ export const DOMAINS: Domain[] = [
 
 export const DOMAIN_LABEL: Record<Domain, string> = {
   sound: "Sound",
-  script: "Script",
-  lexicon: "Lexicon",
+  script: "Characters",
+  lexicon: "Vocabulary",
   grammar: "Grammar",
   reading: "Reading",
   listening: "Listening",
@@ -72,7 +72,7 @@ export const DOMAIN_BLURB: Record<Domain, string> = {
   speaking: "Production with correction. It does not repair listening, so it is scheduled beside it.",
   writing: "Typing first for most goals. Handwriting is a separate, slower track.",
   culture: "Allusion, idiom and canon. This is where 'fluent' and 'educated' stop being the same word.",
-  exam: "Measurement, not a skill. A timed paper shows where the other domains actually stand — and its error bar is part of the answer.",
+  exam: "Not a skill but a check. A timed paper shows where the other skills actually stand — and how much one sitting can tell you is part of the answer.",
 };
 
 /**

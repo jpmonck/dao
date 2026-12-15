@@ -26,7 +26,7 @@ import { displaySerif } from "@/lib/fonts/display";
 export const metadata: Metadata = {
   title: "The atlas",
   description:
-    "Chinese as a graph of capabilities, not a straight line: nine domains, five tiers, seven trails, and the failure edges that send you somewhere useful.",
+    "The whole map of Mandarin: nine skills and the exam that checks them, five stages from first contact to unadapted reading, and seven routes to a goal.",
 };
 
 const numberFormat = new Intl.NumberFormat("en-US");
@@ -101,88 +101,84 @@ export default function AtlasPage() {
         <header className="mt-6 max-w-3xl space-y-3">
           <h1 className="font-display text-display">The atlas</h1>
           <p className="text-base leading-relaxed text-muted-foreground">
-            The lesson list is a straight line because a syllabus has to be, not
-            because anyone learns that way. This is the real shape: nine domains
-            that advance at different rates, capabilities that enable each other,
-            and failures that are caused by a different node than the one that
-            failed.
+            The lesson list is a straight line because a syllabus has to be, not because
+            anyone learns that way. This is the real shape: nine skills that move at
+            different speeds, plus the exam that checks them. Some skills unlock others, and
+            when a goal does not stick the fix is often somewhere else entirely.
           </p>
           <p className="text-sm leading-relaxed text-muted-foreground">
-            Nothing here is a lesson. Each milestone is a capability a stranger
-            could test, and each one carries the failure edge that tells you where
-            to go when it does not work.
+            Nothing here is a lesson. Each goal below is something a stranger could test, and
+            each one names where to go if it is not working yet.
           </p>
         </header>
 
         <section aria-labelledby="scale-heading" className="mt-10">
           <h2 id="scale-heading" className="text-lg font-semibold">
-            Two scales, not one
+            What you spend, and what has to exist
           </h2>
           <div className="mt-3 grid gap-3 sm:grid-cols-3">
             <div className="rounded-chip border border-border bg-card p-4">
               <p className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
-                Guided path
+                Your study time
               </p>
               <p className="mt-1 text-3xl font-semibold tabular-nums">
                 {numberFormat.format(full.totalHours)} h
               </p>
               <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                Focused study plus the input each milestone consumes, from the
-                first tone to reading the classics. This is what the learner
-                spends.
+                Focused study plus all the listening and reading along the way, from the first
+                tone to reading the classics. This is what you spend.
               </p>
             </div>
             <div className="rounded-chip border border-border bg-card p-4">
               <p className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
-                Library needed
+                Material needed
               </p>
               <p className="mt-1 text-3xl font-semibold tabular-nums">
                 {numberFormat.format(Math.round(plan.totalHours))} h
               </p>
               <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                Material that has to exist so that every level has enough at 95%+
-                coverage. This is what the platform has to have.
+                Material that has to exist so every level has something to read or hear with at
+                least 95% of the words already known.
               </p>
             </div>
             <div className="rounded-chip border border-border bg-card p-4">
               <p className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
-                Native media per year
+                Made in China each year
               </p>
               <p className="mt-1 text-3xl font-semibold tabular-nums">
                 {numberFormat.format(Math.round(annualNativeSupply()))} h
               </p>
               <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                Produced in China every year. The library is a levelling problem,
-                not a production problem.
+                You do not have to run out of things to watch or read. The hard part is sorting it
+                by difficulty, not making more of it.
               </p>
             </div>
           </div>
           <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground">
-            The gap between the first two is the whole build plan. Of{" "}
-            {numberFormat.format(Math.round(plan.totalHours))} library hours, only{" "}
+            The gap between the first two numbers is the whole task. Of{" "}
+            {numberFormat.format(Math.round(plan.totalHours))} hours of material, only{" "}
             <strong className="font-semibold text-foreground">
               {numberFormat.format(Math.round(plan.authoredHours))}
             </strong>{" "}
-            have to be written, because below 3,000 words native material is
-            unusable and graded content has to be made. The other{" "}
+            have to be written from scratch, because below 3,000 words unadapted material is out
+            of reach and graded content has to be made. The other{" "}
             <strong className="font-semibold text-foreground">
               {numberFormat.format(Math.round(plan.indexedHours))}
             </strong>{" "}
-            already exist and need levelling, transcription and vocabulary
-            annotation. Annual Chinese production alone is{" "}
-            {plan.supplyRatio.toFixed(1)}× the indexed requirement.
+            already exist and need levelling, transcription and vocabulary notes. China makes{" "}
+            {plan.supplyRatio.toFixed(1)}× the indexed requirement every year.
           </p>
         </section>
 
         <section aria-labelledby="domains-heading" className="mt-10">
           <h2 id="domains-heading" className="text-lg font-semibold">
-            Nine domains
+            Nine skills, and the exam
           </h2>
           <p className="mt-1 max-w-3xl text-sm leading-relaxed text-muted-foreground">
-            They do not move together. Reading usually runs years ahead of
-            speaking, listening plateaus first and longest, and writing lags
-            everything. A plan that advances all nine in lockstep is why people
-            finish a course unable to read a menu.
+            They do not move together. Reading usually runs years ahead of speaking, listening
+            levels off first and stays there longest, and writing lags everything. A plan that
+            pushes all nine at the same pace is how someone finishes a course unable to read a
+            menu.
           </p>
           <dl className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {DOMAINS.map((domain) => {
@@ -203,7 +199,7 @@ export default function AtlasPage() {
                     {DOMAIN_BLURB[domain]}
                   </dd>
                   <dd className="mt-2 text-xs text-muted-foreground">
-                    {items.length} milestones · tier {Math.min(...items.map((m) => m.tier))}–
+                    {items.length} goals · stage {Math.min(...items.map((m) => m.tier))}–
                     {Math.max(...items.map((m) => m.tier))}
                   </dd>
                 </div>
@@ -214,12 +210,12 @@ export default function AtlasPage() {
 
         <section aria-labelledby="graph-heading" className="mt-10">
           <h2 id="graph-heading" className="text-lg font-semibold">
-            The graph
+            The whole map
           </h2>
           <p className="mt-1 max-w-3xl text-sm leading-relaxed text-muted-foreground">
-            Tiers run top to bottom. Within a tier, milestones are grouped by
-            domain. Arrows are prerequisites; the dashed ones are failure edges,
-            which point backwards on purpose — that is where the twists live.
+            Stages run from first contact at the top to classical reading at the bottom. Within a
+            stage, goals are grouped by skill. Each goal names what comes before it, and where to
+            go instead if it does not stick yet.
           </p>
 
           <ol className="mt-4 space-y-4">
@@ -228,12 +224,12 @@ export default function AtlasPage() {
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <h3 className="font-semibold">
                     <span className="mr-2 rounded-chip border border-border bg-background px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-muted-foreground">
-                      Tier {tier}
+                      Stage {tier}
                     </span>
                     {definition.name}
                   </h3>
                   <span className="text-xs tabular-nums text-muted-foreground">
-                    ~{numberFormat.format(definition.cumulativeHours)} h cumulative
+                    ~{numberFormat.format(definition.cumulativeHours)} h in total
                     {definition.hsk ? ` · HSK ${definition.hsk === 7 ? "7-9" : definition.hsk}` : ""}
                   </span>
                 </div>
@@ -268,12 +264,12 @@ export default function AtlasPage() {
                         </p>
                       ) : (
                         <p className="mt-2 text-[11px] font-semibold text-success">
-                          entry point
+                          start here
                         </p>
                       )}
                       {milestone.remediate.length > 0 ? (
                         <p className="mt-1 text-[11px] leading-snug text-warning">
-                          <span className="font-semibold">if it fails →</span>{" "}
+                          <span className="font-semibold">if this stalls →</span>{" "}
                           {milestone.remediate
                             .map((entry) => MILESTONES.find((m) => m.id === entry.id)?.title ?? entry.id)
                             .join(", ")}
@@ -289,12 +285,12 @@ export default function AtlasPage() {
 
         <section aria-labelledby="failure-heading" className="mt-10 rounded-chip border border-border bg-card p-5">
           <h2 id="failure-heading" className="text-lg font-semibold">
-            What a failure edge actually says
+            What to do when a goal is not met
           </h2>
           <p className="mt-1 max-w-3xl text-sm leading-relaxed text-muted-foreground">
-            This is the part a syllabus never tells you, and the part a good
-            teacher says in one sentence. Example: you fail at following the news.
-            More news is the worst possible response.
+            This is the part a syllabus never tells you, and the part a good teacher says in one
+            sentence. Say you cannot follow the news yet. Listening to more news is the worst
+            thing to try.
           </p>
           <div className="mt-3 space-y-2">
             {listenFailure.repairs.map((repair) => (
@@ -313,13 +309,13 @@ export default function AtlasPage() {
 
         <section aria-labelledby="trails-heading" className="mt-10">
           <h2 id="trails-heading" className="text-lg font-semibold">
-            Seven trails
+            Seven routes to a goal
           </h2>
           <p className="mt-1 max-w-3xl text-sm leading-relaxed text-muted-foreground">
-            A trail is a goal plus the loops and branches a real learner travels.
-            Hours are derived from the graph, never typed in. Every trail states
-            what its shortcut costs, because hiding that turns a map into a sales
-            pitch.
+            A route starts from a real reason to learn and adds the detours and loops a real
+            learner hits along the way. The hours are worked out from the goals, never typed in
+            by hand. Every route says what its shortcut costs, because hiding that turns a map
+            into a sales pitch.
           </p>
 
           <ul className="mt-4 grid gap-4 lg:grid-cols-2">
@@ -340,13 +336,13 @@ export default function AtlasPage() {
                   <dl className="mt-3 grid grid-cols-2 gap-2 text-xs">
                     <div className="rounded-chip border border-border/70 bg-background/40 px-2.5 py-2">
                       <dt className="text-[10px] uppercase tracking-wide text-muted-foreground">
-                        Milestones
+                        Goals
                       </dt>
                       <dd className="mt-0.5 font-semibold tabular-nums">{route.steps.length}</dd>
                     </div>
                     <div className="rounded-chip border border-border/70 bg-background/40 px-2.5 py-2">
                       <dt className="text-[10px] uppercase tracking-wide text-muted-foreground">
-                        With all detours
+                        With every branch
                       </dt>
                       <dd className="mt-0.5 font-semibold tabular-nums">
                         {numberFormat.format(Math.round(withDetours.totalHours))} h
@@ -410,10 +406,10 @@ export default function AtlasPage() {
             Why the library has to be tens of thousands of hours
           </h2>
           <p className="mt-1 max-w-3xl text-sm leading-relaxed text-muted-foreground">
-            Comprehension does not scale with how much material exists; it scales with
-            coverage. A 100,000-hour library is not 100,000 usable hours for a beginner — it
-            is almost none. These are estimates from research on coverage, not measurements of
-            a labelled collection of native text.
+            How much you understand depends on how many of the words you already know, not on
+            how much material exists. A 100,000-hour library is not 100,000 usable hours for a
+            beginner — it is almost none. These numbers are estimates from research on how much
+            known vocabulary it takes to understand real text.
           </p>
 
           <div
@@ -427,17 +423,17 @@ export default function AtlasPage() {
           >
             <table className="w-full min-w-[42rem] border-collapse text-sm">
               <caption className="sr-only">
-                Usable share of native material and library hours required, by tier
+                Usable share of native material and hours of material needed, by stage
               </caption>
               <thead>
                 <tr className="border-b border-border bg-muted/60 text-left">
-                  <th scope="col" className="px-3 py-2 font-semibold">Tier</th>
+                  <th scope="col" className="px-3 py-2 font-semibold">Stage</th>
                   <th scope="col" className="px-3 py-2 font-semibold">Words</th>
                   <th scope="col" className="px-3 py-2 font-semibold">Coverage</th>
                   <th scope="col" className="px-3 py-2 font-semibold">Usable share of native</th>
-                  <th scope="col" className="px-3 py-2 font-semibold">Guided input</th>
-                  <th scope="col" className="px-3 py-2 font-semibold">Library hours</th>
-                  <th scope="col" className="px-3 py-2 font-semibold">Source</th>
+                  <th scope="col" className="px-3 py-2 font-semibold">Study hours</th>
+                  <th scope="col" className="px-3 py-2 font-semibold">Material hours</th>
+                  <th scope="col" className="px-3 py-2 font-semibold">Where it comes from</th>
                 </tr>
               </thead>
               <tbody>
@@ -465,7 +461,7 @@ export default function AtlasPage() {
                             : "rounded-chip border border-brand/40 bg-brand/10 px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wide text-brand"
                         }
                       >
-                        {requirement.source}
+                        {requirement.source === "authored" ? "made for you" : "already exists"}
                       </span>
                     </td>
                   </tr>
@@ -481,29 +477,26 @@ export default function AtlasPage() {
                 {numberFormat.format(Math.round(plan.authoredHours))} h
               </p>
               <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                Graded audio and text below 3,000 words, where native material is
-                unusable. At roughly six hours of production per finished hour,
-                that is{" "}
+                Graded audio and text for the early stages, where unadapted material is out of
+                reach below 3,000 words. At roughly six hours of work per finished hour, that is{" "}
                 <span className="font-semibold tabular-nums text-foreground">
                   {numberFormat.format(Math.round(plan.productionEffortHours))}
                 </span>{" "}
-                hours of work. Large, finite, and the only part that is genuinely
-                ours to create.
+                hours. Large, but finite, and the only part that has to be created from scratch.
               </p>
             </div>
             <div className="rounded-chip border border-border bg-card p-4">
-              <p className="text-sm font-semibold">What has to be levelled</p>
+              <p className="text-sm font-semibold">What has to be sorted</p>
               <p className="mt-1 text-2xl font-semibold tabular-nums">
                 {numberFormat.format(Math.round(plan.indexedHours))} h
               </p>
               <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                Existing broadcast, podcast and drama, annotated against the
-                known-word list. At ~0.15 hours of human review per media hour
-                that is{" "}
+                Broadcast, podcast and drama that already exists, marked up against the words a
+                learner knows. At about nine minutes of review per hour of media, that is{" "}
                 <span className="font-semibold tabular-nums text-foreground">
                   {numberFormat.format(Math.round(indexingEffortHours(plan.indexedHours)))}
                 </span>{" "}
-                hours, most of it automatable. CCTV alone emits{" "}
+                hours, most of which can be done by machine. Chinese television alone makes{" "}
                 {numberFormat.format(EXISTING_SUPPLY.tvHoursPerYear)} hours a year.
               </p>
             </div>
@@ -512,27 +505,28 @@ export default function AtlasPage() {
 
         <section aria-labelledby="next-heading" className="mt-10 rounded-chip border border-border bg-card p-5">
           <h2 id="next-heading" className="text-lg font-semibold">
-            Where this goes next
+            How this is used
           </h2>
           <ul className="mt-2 space-y-2 text-sm leading-relaxed text-muted-foreground">
             <li>
-              <strong className="font-medium text-foreground">Evidence replaces self-report.</strong>{" "}
-              A milestone is cleared by a test, not by ticking a box. The graph
-              then produces a different plan for two learners at the same band,
-              because their evidence differs.
+              <strong className="font-medium text-foreground">
+                A goal clears when there is proof.
+              </strong>{" "}
+              Where the app can measure a skill it does, instead of asking you to tick a box. Two
+              learners at the same HSK level get different plans when their evidence differs.
             </li>
             <li>
-              <strong className="font-medium text-foreground">The planner reads the graph.</strong>{" "}
-              Today&apos;s plan currently walks the linear spine. The next step is
-              for it to walk the trail instead: pick the next outstanding
-              milestone, choose the activity that produces evidence for it, and
-              surface the remediation edge when the evidence says otherwise.
+              <strong className="font-medium text-foreground">Today&apos;s plan follows the map.</strong>{" "}
+              Your plan on Today picks the next goal you have not cleared yet, chooses the
+              activity that proves it, and sends you to the right place when a goal is not
+              sticking.
             </li>
             <li>
-              <strong className="font-medium text-foreground">Coverage drives content selection.</strong>{" "}
-              Every media item gets a coverage score against the learner&apos;s
-              known words. The immersion catalogue becomes a queue rather than a
-              list of links.
+              <strong className="font-medium text-foreground">
+                Your known words decide what you see.
+              </strong>{" "}
+              Every video and article is checked against the words you know, so the immersion
+              list becomes a sensible queue rather than a pile of links.
             </li>
           </ul>
           <p className="mt-4 flex flex-wrap gap-2 text-sm">

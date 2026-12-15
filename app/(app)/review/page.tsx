@@ -133,7 +133,7 @@ function BrowserReview({ configured }: { configured: boolean }) {
                 .
               </>
             ) : (
-              "Account sync is not configured in this deployment, so browser review is the only queue."
+              "Sign-in isn't available right now, so browser review is the only queue."
             )}
           </p>
         </CardContent>

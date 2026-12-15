@@ -10,12 +10,31 @@ import {
   standingOf,
   readEvidence,
   type EvidenceRecord,
+  type EvidenceSource,
 } from "@/lib/atlas/evidence";
 import { readPracticeLog } from "@/lib/drills/local-log";
 import { readWritingProgress } from "@/lib/writing/curriculum";
 import { DOMAIN_LABEL, TIER_DEFINITIONS, type Tier } from "@/lib/atlas/graph";
 import { MILESTONES } from "@/lib/atlas/milestones";
 import { frontierOf } from "@/lib/planner/atlas-plan";
+
+const SOURCE_TEXT: Record<EvidenceSource, string> = {
+  "tone-drill": "from a tone drill",
+  "tone-voices-drill": "from a recorded-voice tone drill",
+  "listening-drill": "from listening practice",
+  "grammar-drill": "from grammar drills",
+  "dictation-drill": "from dictation",
+  handwriting: "from handwriting practice",
+  "character-drill": "from character drills",
+  "vocabulary-drill": "from vocabulary practice",
+  "speaking-drill": "from speaking practice",
+  "reading-drill": "from reading practice",
+  review: "from review",
+  lesson: "from a lesson",
+  tutor: "from a tutor session",
+  "mock-exam": "from a mock paper",
+  self: "your own report",
+};
 
 /**
  * Where the learner actually is on the graph.
@@ -87,17 +106,17 @@ export function AtlasStanding() {
     <section aria-labelledby="atlas-heading" className="mt-6 rounded-panel border border-border p-5">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 id="atlas-heading" className="text-base font-semibold">
-          Curriculum position
+          Where you are on the map
         </h2>
         <Link href="/atlas" className="text-sm font-medium text-primary underline underline-offset-4">
-          Open the graph
+          See the whole map
         </Link>
       </div>
 
       <p className="mt-1 text-sm text-muted-foreground">
-        {standing.cleared} of {standing.total} capabilities cleared in this browser.
+        {standing.cleared} of {standing.total} skills cleared in this browser.
         {standing.failed.length > 0
-          ? ` ${standing.failed.length} open failure${standing.failed.length === 1 ? "" : "s"} — tomorrow's plan goes to their cause.`
+          ? ` ${standing.failed.length} need${standing.failed.length === 1 ? "s" : ""} another try — tomorrow's plan goes to the cause.`
           : " Nothing is marked failed."}
       </p>
 
@@ -105,12 +124,12 @@ export function AtlasStanding() {
         {tiers.map((tier) => (
           <div key={tier.tier} className="flex items-center gap-3">
             <span className="w-28 shrink-0 text-xs font-medium">
-              T{tier.tier} · {tier.name}
+              Stage {tier.tier} · {tier.name}
             </span>
             <div
               className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-secondary"
               role="img"
-              aria-label={`${tier.cleared} of ${tier.total} tier ${tier.tier} capabilities`}
+              aria-label={`${tier.cleared} of ${tier.total} stage ${tier.tier} skills`}
             >
               <div
                 className="h-full rounded-full bg-primary"
@@ -136,7 +155,7 @@ export function AtlasStanding() {
               <li key={milestone.id} className="text-sm">
                 <span className="font-medium">{milestone.title}</span>{" "}
                 <span className="text-xs text-muted-foreground">
-                  {DOMAIN_LABEL[milestone.domain]} · tier {milestone.tier as Tier}
+                  {DOMAIN_LABEL[milestone.domain]} · stage {milestone.tier as Tier}
                 </span>
               </li>
             ))}
@@ -164,7 +183,9 @@ export function AtlasStanding() {
                     {record.status === "passed" ? "cleared" : "failed"}
                   </span>
                   <span className="text-xs text-muted-foreground">
-                    {record.source === "self" ? "your own report" : `measured · ${record.source}`}
+                    {record.source === "self"
+                      ? "your own report"
+                      : `measured ${SOURCE_TEXT[record.source]}`}
                   </span>
                 </p>
                 <p className="text-xs leading-relaxed text-muted-foreground">{record.measurement}</p>
@@ -175,10 +196,10 @@ export function AtlasStanding() {
       ) : null}
 
       <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-        A capability clears when the evidence for it exists — a measured drill result
-        where the app can measure one, otherwise your own report from a session. The
-        plan on <Link href="/plan" className="underline underline-offset-4">Today</Link> reads
-        this, so clearing something changes tomorrow.
+        A skill clears when there is evidence for it — a measured drill result where the app
+        can measure one, otherwise your own report from a session. The plan on{" "}
+        <Link href="/plan" className="underline underline-offset-4">Today</Link> reads this,
+        so clearing something changes tomorrow.
       </p>
     </section>
   );

@@ -134,7 +134,7 @@ export async function POST(req: NextRequest) {
       return json(
         {
           error:
-            'Pronunciation scoring is not set up on this deployment. Your take still gets the on-device tone reading.',
+            "Pronunciation scoring isn't available right now. Your take still gets the on-device tone reading.",
           configured: false,
         },
         503,

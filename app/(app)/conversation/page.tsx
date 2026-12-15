@@ -21,12 +21,12 @@ function SignedOut() {
         <h1 className="text-2xl font-semibold">Conversation practice</h1>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
           Saved conversations need an account, so this page asks you to sign in.
-          The scripted tutors below work right now, with no account and no API
-          key — they keep their memory in this browser.
+          The guided tutors below work right now, with no account and no key —
+          they keep their memory in this browser.
         </p>
         <div className="mt-5 flex flex-wrap gap-2 text-sm">
           <Link href="/tutors" className="rounded-chip bg-primary px-3 py-1.5 font-medium text-primary-foreground">
-            Open scripted tutors
+            Open guided tutors
           </Link>
           <Link href="/speaking" className="rounded-chip border border-border px-3 py-1.5 font-medium">
             Speaking loop · answer unseen lines

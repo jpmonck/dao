@@ -140,7 +140,7 @@ export default async function SpeakingPage({
             Reading aloud connects the written form, the sound, and the muscle memory of saying it.
             It is not conversation — nobody has to understand you in a new way — but it is the
             bridge between recognising a sentence and owning it. When the recogniser starts
-            accepting whole lines first time, move to the scripted tutors, where the reply is not
+            accepting whole lines first time, move to the guided tutors, where the reply is not
             printed for you.
           </p>
           <nav aria-label="Related" className="mt-3 flex flex-wrap gap-2">
@@ -148,7 +148,7 @@ export default async function SpeakingPage({
               href="/tutors"
               className="rounded-chip border border-border px-3 py-1.5 text-sm hover:bg-muted"
             >
-              Scripted tutors
+              Guided tutors
             </Link>
             <Link
               href={`/drills/dictation?band=${band}`}

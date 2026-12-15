@@ -315,7 +315,7 @@ export function ConversationInterface({
       const { createOptionalClient } = await import("@/lib/supabase/client");
       const supabase = createOptionalClient();
       if (!supabase) {
-        setStatus("Accounts are not set up on this deployment, so this transcript stays in the browser.");
+        setStatus("Sign-in isn't available right now, so this transcript stays in your browser.");
         return;
       }
 
@@ -370,16 +370,16 @@ export function ConversationInterface({
           </CardHeader>
           <CardContent className="space-y-3 text-sm leading-relaxed text-text-muted">
             <p>
-              This deployment has no model key, so a free-form tutor cannot answer. The
-              scripted tutors run entirely in this browser — no account, no key, no server —
-              and the speaking loop checks new lines against the material the course teaches.
+              Free-form spoken tutoring is not switched on yet. The guided tutors work entirely in
+              this browser — no account, no key, no server — and the speaking loop checks new lines
+              against the material the course teaches.
             </p>
             <div className="flex flex-wrap gap-2">
               <Link
                 href="/tutors"
                 className="rounded-chip bg-primary px-3 py-1.5 font-medium text-primary-foreground"
               >
-                Open scripted tutors
+                Open guided tutors
               </Link>
               <Link
                 href="/speaking"

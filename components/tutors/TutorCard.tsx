@@ -145,7 +145,7 @@ export function TutorCard({
           <span aria-hidden="true">→</span>
         </Link>
         <p id={noteId} className="text-[11px] leading-snug text-muted-foreground">
-          Scripted from your current unit. No booking, no payment.
+          Built around your current unit. No booking, no payment.
         </p>
       </div>
     </article>

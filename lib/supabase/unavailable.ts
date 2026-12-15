@@ -19,7 +19,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 export const ACCOUNTS_UNAVAILABLE_MESSAGE =
-  "Accounts aren't set up in this deployment. Your progress is still saved on this device.";
+  "Sign-in isn't available right now. Your progress is still saved on this device.";
 
 export type UnavailableSupabaseClient = SupabaseClient & {
   readonly accountsConfigured: false;

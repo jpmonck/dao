@@ -68,7 +68,7 @@ export const MILESTONES: Milestone[] = [
     domain: "sound",
     tier: 4,
     title: "Parse fast, unrehearsed speech",
-    can: "Segment continuous speech into words at native speed without a transcript.",
+    can: "Pick out individual words from continuous speech at native speed, without a transcript.",
     evidence: "Shadow a 30-second unscripted clip and match syllable count within 10%.",
     hours: 40,
     inputHours: 120,

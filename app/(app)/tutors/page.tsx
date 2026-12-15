@@ -69,7 +69,7 @@ export default function TutorsPage() {
             Practise speaking today
           </h2>
           <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-            The tutors below run scripted sessions. The speaking loop is the other
+            The tutors below run guided sessions. The speaking loop is the other
             half: four questions you answer without the line printed, and the
             app&apos;s next line depends on whether you were understood.
           </p>
