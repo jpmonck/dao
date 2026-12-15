@@ -381,7 +381,7 @@ export function PlacementTest({ test, band, count = test.maxItems }: PlacementTe
             disabled={loading}
             className="inline-flex rounded-chip bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
-            {loading ? "Loading a new test..." : "Take it again with new items"}
+            {loading ? "Loading a new test..." : "Take it again with new questions"}
           </button>
           <Link
             href={`/hsk/${result.estimatedBand === 7 ? "7-9" : result.estimatedBand}`}
@@ -522,7 +522,7 @@ export function PlacementTest({ test, band, count = test.maxItems }: PlacementTe
           disabled={!selectedId}
           className="inline-flex rounded-chip bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
-          {itemIndex >= total - 1 ? "Finish and see estimate" : "Next item"}
+          {itemIndex >= total - 1 ? "Finish and see estimate" : "Next question"}
         </button>
         <button
           type="button"

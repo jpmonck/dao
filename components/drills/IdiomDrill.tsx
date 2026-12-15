@@ -83,7 +83,7 @@ export function IdiomDrill({ questions }: IdiomDrillProps) {
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="text-lg font-semibold">Fifty idioms, fifty sentences</h2>
           <span className="text-xs text-muted-foreground">
-            {questions.length} items · {saved} answered before
+            {questions.length} questions · {saved} answered before
           </span>
         </div>
         <p className="mt-2 text-sm text-muted-foreground">

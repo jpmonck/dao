@@ -18,7 +18,17 @@ function minutes(seconds: number): string {
 
 function sectionsLine(summary: ReturnType<typeof paperSummaries>[number]): string {
   return summary.sections
-    .map((section) => `${section.kind} ${section.items}`)
+    .map((section) => {
+      const unit =
+        section.kind === 'writing'
+          ? section.items === 1
+            ? 'task'
+            : 'tasks'
+          : section.items === 1
+            ? 'question'
+            : 'questions';
+      return `${section.kind} ${section.items} ${unit}`;
+    })
     .join(' · ');
 }
 
@@ -96,7 +106,7 @@ export default function ExamPage() {
                           <article className="flex h-full flex-col rounded-panel border border-border bg-card p-4">
                             <h4 className="text-sm font-semibold">Mock {variant.toUpperCase()}</h4>
                             <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                              {paper.items} items · {minutes(paper.seconds)}
+                              {paper.items} questions · {minutes(paper.seconds)}
                             </p>
                             <p className="mt-1 text-xs capitalize leading-relaxed text-muted-foreground">
                               {sectionsLine(paper)}

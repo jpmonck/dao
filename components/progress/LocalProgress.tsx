@@ -119,7 +119,7 @@ export function LocalProgress({ unitsTotal }: { unitsTotal: number }) {
           <p className="text-base leading-relaxed text-muted-foreground">
             {log.length === 0
               ? "No drills answered in this browser yet. Drills write here as you answer, with no account."
-              : `Evidence from this browser: ${log.length} answered ${log.length === 1 ? "item" : "items"} across ${activeDays} ${activeDays === 1 ? "day" : "days"}.`}
+              : `Answered in this browser: ${log.length} ${log.length === 1 ? "question" : "questions"} across ${activeDays} ${activeDays === 1 ? "day" : "days"}.`}
           </p>
         </header>
 

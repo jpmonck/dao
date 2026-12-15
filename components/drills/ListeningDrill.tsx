@@ -372,9 +372,9 @@ export function ListeningDrill({
   if (currentItems.length === 0) {
     return (
       <div className="rounded-chip border border-border bg-card p-5">
-        <p className="text-sm">No listening items are available for this band yet.</p>
+        <p className="text-sm">No listening lines are available for this band yet.</p>
         <p className="mt-1 text-sm text-muted-foreground">
-          A listening set needs at least three authored dialogue lines in the band.
+          A listening set needs at least three dialogue lines in the band.
         </p>
       </div>
     );
@@ -534,7 +534,7 @@ export function ListeningDrill({
         }
         answer={chosenIndex === null ? "" : (current.options[chosenIndex] ?? "")}
         expected={current.options[current.answerIndex] ?? ""}
-        label="Flag this item"
+        label="Flag this line"
       />
 
       <div role="group" aria-label="Choose an answer" className="grid gap-2">
@@ -605,7 +605,7 @@ export function ListeningDrill({
               Hear it
             </button>
             <button type="button" ref={nextRef} onClick={advance} className={PRIMARY}>
-              {itemIndex >= total - 1 ? "See summary" : "Next item"}
+              {itemIndex >= total - 1 ? "See summary" : "Next line"}
             </button>
           </div>
           <p className="mt-2 text-xs text-muted-foreground">Press Enter to continue.</p>
