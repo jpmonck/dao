@@ -27,8 +27,8 @@ import type { VocabPrompt } from "@/lib/drills/vocab";
 const LEVEL_BAR: Record<VocabLevel, string> = {
   500: "recognise 90% of them in reading",
   1500: "sustain a three-minute conversation",
-  4000: "95% coverage of a graded news article",
-  9000: "98% coverage of a long-form essay",
+  4000: "read 95% of the words in a graded news article",
+  9000: "read 98% of the words in a long-form essay",
   20000: "identify each allusion's source text in a classical essay",
 };
 

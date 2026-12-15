@@ -394,11 +394,9 @@ export function DialogueReader({ dialogue }: { dialogue: DialogueData }) {
       </div>
 
       <p className="text-sm text-muted-foreground">
-        {dialogue.title} · {dialogue.turns.length} turns ·{" "}
-        <span className="tabular-nums">
-          {playable} of {dialogue.turns.length}
-        </span>{" "}
-        lines recorded. Every line uses vocabulary from this unit or earlier.
+        {dialogue.title} · {dialogue.turns.length} lines,{" "}
+        <span className="tabular-nums">{playable}</span> recorded. Every line uses
+        words from this unit or earlier.
       </p>
 
       <div className="flex flex-wrap items-center gap-2">
@@ -558,14 +556,14 @@ export function DialogueReader({ dialogue }: { dialogue: DialogueData }) {
 
       {playable === 0 ? (
         <p className="rounded-chip border border-border bg-muted/40 px-3 py-2 text-sm text-muted-foreground">
-          No recorded audio exists for this dialogue yet, so the scene cannot play. Every line stays
-          readable, and nothing is voiced by the browser.
+          The recorded audio for this dialogue isn&apos;t ready yet, so the scene cannot play. Every
+          line is still readable.
         </p>
       ) : missing.length > 0 ? (
         <p className="rounded-chip border border-border bg-muted/40 px-3 py-2 text-sm text-muted-foreground">
           {missing.length === 1 ? "One line has" : `${missing.length} lines have`} no recording
           yet. {missing.length === 1 ? "It is" : "They are"} marked below and left silent — the
-          text is the lesson, and no browser voice stands in for a clip.
+          text is the lesson.
         </p>
       ) : null}
 

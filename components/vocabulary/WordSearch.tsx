@@ -74,7 +74,7 @@ export function WordSearch() {
         {busy
           ? "Searching…"
           : hits === null
-            ? "Search ignores the band tabs and looks through the whole spine."
+            ? "Search looks through every level, not just the selected tab."
             : hits.length === 0
               ? "No matches. Try the hanzi, the pinyin without tone marks, or an English word."
               : `${hits.length} ${hits.length === 1 ? "match" : "matches"}.`}

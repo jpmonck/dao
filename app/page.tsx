@@ -19,7 +19,7 @@ const STATS = [
   { value: "175", label: "units, HSK 1 through 7–9" },
   { value: "10,940", label: "words with pinyin, tone and gloss" },
   { value: "593", label: "official grammar points, drilled from real examples" },
-  { value: "1,151", label: "authored dialogue turns, all vocabulary-constrained" },
+  { value: "1,151", label: "recorded dialogue lines, built from words you have learned" },
 ];
 
 const STEPS = [
@@ -39,7 +39,7 @@ const STEPS = [
     href: "/drills",
     icon: ListChecks,
     title: "3. Drill",
-    body: "Tone minimal pairs, grammar from the official examples, and listening comprehension. Evidence feeds your next plan.",
+    body: "Tone pairs, grammar from the official examples, and listening comprehension. Your results shape the next plan.",
   },
   {
     href: "/tutors",
@@ -164,9 +164,9 @@ export default function LandingPage() {
         </dl>
         <p className="mx-auto mt-6 max-w-2xl text-center text-sm text-text-muted">
           Words, characters and grammar come from the official HSK lists and an
-          open dictionary. Nothing in a lesson is a generated sentence: the
-          dialogue is authored under each unit&apos;s vocabulary, and the
-          grammar drills quote the official examples verbatim.
+          open dictionary. Every dialogue is written for its unit using words
+          already taught, and the grammar drills quote the official examples
+          exactly.
         </p>
       </section>
 
@@ -220,11 +220,11 @@ export default function LandingPage() {
             <div>
               <h2 className="text-h3 text-text">What we will not claim</h2>
               <p className="mt-1 text-sm text-text-muted">
-                Automatic pitch scoring is a screening signal, not a verdict: it
-                compares your contour with a template and explains the geometry,
-                but it is not a human rating of your accent. Placement is
-                evidence from a short test, not a certificate. The HSK band names
-                describe the vocabulary and grammar a unit uses; they are not an
+                Automatic tone scoring compares your pitch shape with a
+                reference and shows you where they differ. It is a practice
+                aid, not a human rating of your accent. The placement test
+                gives you a starting point, not a certificate. HSK band names
+                tell you which words and grammar a unit uses; they are not an
                 official score.
               </p>
             </div>
