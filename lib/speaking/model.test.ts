@@ -136,8 +136,8 @@ describe("model fallback", () => {
     assert.equal(calls, 0);
     assert.equal(result.configured, false);
     assert.equal(result.reply, null);
-    assert.match(result.note!, /No model is connected/);
-    assert.match(result.note!, /authored script/);
+    assert.match(result.note!, /No AI tutor is connected/);
+    assert.match(result.note!, /written scenes/);
   });
 
   it("returns a checked model line", async () => {

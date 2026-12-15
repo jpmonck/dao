@@ -121,7 +121,7 @@ function repairFor(
   if (outcome.verdict === "empty") {
     why = `Nothing was recognised on 「${outcome.expectedHanzi}」. That is a microphone result before it is a language result: try the same line once in a quiet room.`;
   } else if (outcome.transcript) {
-    why = `The recogniser heard 「${outcome.transcript}」 instead of 「${outcome.expectedHanzi}」${
+    why = `Speech recognition heard 「${outcome.transcript}」 instead of 「${outcome.expectedHanzi}」${
       missed ? `, so ${missed} did not land` : ""
     }.${toneNote}`;
   } else {
@@ -215,13 +215,13 @@ export function scoreLoop(input: {
           typedCount === exchanges ? "none of this run" : "that part of this run"
         } is rehearsal rather than speaking evidence.`
       : "";
-  const detail = `Graded: whether the recogniser transcribed your first answer to each line into something the scene accepts. Not graded: tone accuracy, grammar, fluency, or whether a person would understand a different but valid answer.${typedNote}`;
+  const detail = `Graded: whether speech recognition turned your first answer to each line into something the scene accepts. Not graded: tone accuracy, grammar, fluency, or whether a person would understand a different but valid answer.${typedNote}`;
 
   const toneNote =
     failedTones.length > 0
       ? `The characters that did not land carry ${toneList(
           failedTones,
-        )}. A recogniser hears words, not pitch, so this is where to listen next — not proof that the tone itself was wrong.`
+        )}. Speech recognition hears words, not pitch, so this is where to listen next — not proof that the tone itself was wrong.`
       : null;
 
   return {

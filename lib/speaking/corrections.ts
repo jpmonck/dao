@@ -89,8 +89,8 @@ export function correctionsFor(
       tone: failed?.tone ?? null,
       heard,
       note: heard
-        ? `The recogniser heard 「${heard}」 where ${hanzi} belongs.`
-        : `The recogniser did not produce ${hanzi} at all.`,
+        ? `Speech recognition heard 「${heard}」 where ${hanzi} belongs.`
+        : `Speech recognition did not produce ${hanzi} at all.`,
     });
   }
 

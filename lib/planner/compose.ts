@@ -263,10 +263,10 @@ export function composePlan(input: PlanInput): SessionPlan {
       kind: "tutor",
       title: flaw ? `Speak back: repair ${flaw.hanzi}` : "Speak back: the conversation loop",
       reason: flaw
-        ? `The recogniser has missed ${flaw.hanzi} in ${flaw.sessions} separate loops, so this opens on the scene that produced it. That is a production repair, not a vocabulary mistake — say the lines again and the replay will show whether it moved.`
+        ? `Speech recognition has missed ${flaw.hanzi} in ${flaw.sessions} separate loops, so this opens on the scene that produced it. That is a speaking fix, not a vocabulary mistake — say the lines again and the replay will show whether it moved.`
         : input.sessionsToday && input.sessionsToday > 0
-          ? "You already studied today, so this is consolidation: say the lines again rather than meet new ones. Every first answer is recorded, and that record — not a page visit — is what moves the speaking milestone."
-          : "Production is the step most learners skip. The loop says a line, you answer it without the text, and every first answer is recorded; that record, not a page visit, is what moves the speaking milestone.",
+          ? "You already studied today, so this is consolidation: say the lines again rather than meet new ones. Every first answer is recorded, and that record — not a page visit — is what moves the speaking goal."
+          : "Speaking is the step most learners skip. The loop says a line, you answer it without the text, and every first answer is recorded; that record, not a page visit, is what moves the speaking goal.",
       minutes,
       // `unit` is where the learner actually is, and the loop uses it to order
       // this band's scenes by nearness instead of handing a first-week learner a

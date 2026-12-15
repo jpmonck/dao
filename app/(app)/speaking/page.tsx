@@ -103,12 +103,12 @@ export default async function SpeakingLoopPage({
 
         {!modelConfigured && (
           <div className="mt-5 rounded-chip border border-warning/40 bg-warning/10 p-4">
-            <p className="text-sm font-semibold text-warning">Running without a model</p>
+            <p className="text-sm font-semibold text-warning">Running on the built-in script</p>
             <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-              No model is connected. The loop still runs, but it is the authored script: it branches
-              on what you actually said — continue, repeat, or move on — rather than holding open
-              conversation. Every Mandarin line is one the course already taught, so the vocabulary
-              constraint holds by construction.
+              No AI tutor is connected. The loop still runs on the course&apos;s own written scenes:
+              it responds to what you actually said — continue, repeat, or move on — rather than
+              holding open conversation. Every Mandarin line is one the course already taught, so it
+              stays within words you have met.
             </p>
           </div>
         )}
@@ -117,9 +117,9 @@ export default async function SpeakingLoopPage({
           <p className="text-sm font-medium">What is and is not being graded</p>
           <ul className="mt-2 space-y-1 text-sm leading-relaxed text-muted-foreground">
             <li>
-              <span className="font-medium text-foreground">Graded:</span> whether the browser
-              recogniser resolves your first answer into something the scene accepts. A recogniser
-              is doing what a listener does, minus the patience.
+              <span className="font-medium text-foreground">Graded:</span> whether speech
+              recognition turns your first answer into something the scene accepts. It is doing
+              what a listener does, minus the patience.
             </li>
             <li>
               <span className="font-medium text-foreground">Not graded:</span> tone accuracy,
@@ -132,10 +132,10 @@ export default async function SpeakingLoopPage({
               toward the speaking goal.
             </li>
             <li>
-              <span className="font-medium text-foreground">The recogniser is not everywhere.</span>{" "}
-              It exists in Chromium browsers and sends your audio to the browser vendor. No audio is
-              sent to us or stored anywhere; only the text you typed or the transcript the
-              recogniser returned joins your own record. Safari and Firefox fall back to typing.
+              <span className="font-medium text-foreground">Speech recognition is not everywhere.</span>{" "}
+              It works in Chrome and Edge and sends your audio to the browser vendor. No audio is
+              sent to us or stored anywhere; only the text you typed or what was heard joins your
+              own record. Safari and Firefox fall back to typing.
             </li>
           </ul>
         </div>
@@ -180,7 +180,6 @@ export default async function SpeakingLoopPage({
             band={band}
             seed={seed}
             bandLabel={BAND_LABELS[band] ?? "HSK 1"}
-            modelConfigured={modelConfigured}
           />
         </section>
 
@@ -191,8 +190,8 @@ export default async function SpeakingLoopPage({
             cannot stage that. What this loop does measure is the first half: twelve distinct
             prompts, unseen, answered on the first try without repetition. Three loops at{" "}
             <span className="font-medium text-foreground">eleven of twelve understood</span> is the
-            pass threshold, and the evidence record says it is a proxy. A missed prompt is kept as a
-            repair for the next visit.
+            pass mark, and the record treats that as a close stand-in, not the real thing. A missed
+            prompt is kept as a repair for the next visit.
           </p>
           <nav aria-label="Related" className="mt-3 flex flex-wrap gap-2">
             <Link

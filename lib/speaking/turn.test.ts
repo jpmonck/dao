@@ -33,7 +33,7 @@ describe("one turn", () => {
     assert.equal(result.turn.branch, "advance");
     assert.equal(result.turn.next, 1);
     assert.equal(result.model.configured, false);
-    assert.match(result.model.note!, /No model is connected/);
+    assert.match(result.model.note!, /No AI tutor is connected/);
   });
 
   it("repeats the line once, then moves on", async () => {
@@ -206,7 +206,7 @@ describe("one streamed turn", () => {
     assert.deepEqual(seen, []);
     assert.equal(result.firstTokenAt, null);
     assert.equal(result.turn.model.configured, false);
-    assert.match(result.turn.model.note!, /No model is connected/);
+    assert.match(result.turn.model.note!, /No AI tutor is connected/);
   });
 
   it("falls back to the authored line when the stream dies mid-sentence", async () => {

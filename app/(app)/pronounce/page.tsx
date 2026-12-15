@@ -50,10 +50,10 @@ export default async function PronouncePage({
           <p className="text-xs font-semibold uppercase tracking-wide text-primary">Voice coach</p>
           <h1 className="font-display text-display">Pronunciation studio</h1>
           <p className="max-w-2xl text-base leading-relaxed text-muted-foreground">
-            Listen to a word, say it, and see your own pitch contour against the tone it should have. Calibrate
-            your voice once and single syllables are scored against your own pitch range; whole words are shown
-            as shapes only, because connected speech is not yet scored accurately enough to grade. Everything
-            is measured in this browser — no audio is uploaded and no score is invented.
+            Listen to a word, say it, and see the shape of your voice against the tone it should have. Set
+            your voice range once and single syllables are scored against it; whole words are shown as shapes
+            only, because connected speech is not yet scored accurately enough to grade. Everything is
+            measured in this browser — no audio is uploaded and no score is invented.
           </p>
         </header>
 
@@ -76,8 +76,8 @@ export default async function PronouncePage({
 
         <p className="mt-2 text-xs text-muted-foreground">
           {words.length} practice words drawn from {unitCount} HSK{" "}
-          {band === 7 ? "7-9" : band} units. One- and two-syllable words only, so the contour can be split
-          per syllable honestly.
+          {band === 7 ? "7-9" : band} units. One- and two-syllable words only, so each syllable&apos;s shape
+          can be shown honestly.
         </p>
 
         <div className="mt-6">
@@ -91,22 +91,21 @@ export default async function PronouncePage({
           <ul className="mt-2 space-y-1 text-sm text-muted-foreground">
             <li>It measures tone shape: level, rising, dipping, falling.</li>
             <li>
-              It does not measure consonants, vowels or fluency. Those need a speech recogniser, so
-              this page only scores the tone shape.
+              It does not measure consonants, vowels or fluency, so this page only scores the tone
+              shape.
             </li>
             <li>
-              Syllable boundaries are split evenly across your recording rather than force-aligned, so a
-              long pause between syllables can shift the slices.
+              Syllables are split evenly across your recording, so a long pause between them can shift
+              where one ends and the next begins.
             </li>
             <li>
-              A single syllable is scored in your own calibrated range, where the model names the tone 86.7%
-              of the time on 60 recorded tones — above the 85% target, so it is graded. Whole words are shown
-              as shapes only: the same model reaches 40.4% on 47 canonical words, because the last syllable is
-              reduced in connected speech. A number there would be wrong three times in five.
+              A single syllable is scored against your own voice range, and that is the one case where
+              a grade is shown. Whole words are shown as shapes only: the last syllable softens in
+              connected speech, so a number there would be wrong more often than right.
             </li>
             <li>
-              Thresholds still have not been checked against human raters, so treat a grade as a screening
-              signal rather than a verdict.
+              The grades have not yet been checked against human teachers, so treat one as a guide,
+              not a verdict.
             </li>
           </ul>
         </section>

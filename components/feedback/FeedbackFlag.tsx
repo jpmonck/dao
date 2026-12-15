@@ -160,14 +160,14 @@ export function FeedbackFlag({
       return;
     }
     const copied = await copyText(link);
-    setMessage(copied ? "Link copied. It opens on this route with no backend." : "Copy failed — use the text.");
+    setMessage(copied ? "Link copied. It opens this page as it is." : "Copy failed — use the text.");
   }
 
   async function onJson() {
     const captured = persist();
     setReport(captured);
     const copied = await copyText(feedbackReportJson(captured));
-    setMessage(copied ? "JSON copied for a future importer." : "Copy failed.");
+    setMessage(copied ? "Copied as JSON." : "Copy failed.");
   }
 
   function onSave() {

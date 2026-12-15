@@ -111,7 +111,6 @@ export function SpeakingLoop({
   position,
   unitId,
   bandLabel,
-  modelConfigured,
 }: {
   plan: SpeakingPlan;
   band: number;
@@ -129,7 +128,6 @@ export function SpeakingLoop({
    */
   unitId: string | null;
   bandLabel: string;
-  modelConfigured: boolean;
 }) {
   const [index, setIndex] = useState(0);
   const [phase, setPhase] = useState<Phase>("ask");
@@ -509,7 +507,7 @@ export function SpeakingLoop({
     if (!Constructor) {
       setSupport("missing");
       setMode("type");
-      setError("This browser has no speech recogniser. Type the answer instead.");
+      setError("This browser doesn't support speech recognition. Type the answer instead.");
       return;
     }
 
@@ -545,11 +543,11 @@ export function SpeakingLoop({
       } else if (code === "not-allowed" || code === "service-not-allowed") {
         setError("Microphone permission was refused. Allow it for this site, or type the answer.");
       } else if (code === "network") {
-        setError("The recogniser needs a network connection. Try again, or type the answer.");
+        setError("Speech recognition needs a network connection. Try again, or type the answer.");
       } else if (code === "aborted") {
         // The user stopped it; no message.
       } else {
-        setError(`The recogniser stopped: ${code}. Typing the answer still works.`);
+        setError(`Speech recognition stopped: ${code}. Typing the answer still works.`);
       }
     };
 
@@ -558,7 +556,7 @@ export function SpeakingLoop({
       const transcript = transcriptRef.current.trim();
       if (transcript) void submit(transcript, false);
       else if (!failed) {
-        setError("Nothing reached the recogniser. Try again, or type the answer.");
+        setError("Nothing was heard. Check the microphone, or type the answer.");
       }
     };
 
@@ -568,7 +566,7 @@ export function SpeakingLoop({
       recognition.start();
     } catch {
       setListening(false);
-      setError("The recogniser could not start. Type the answer instead.");
+      setError("Speech recognition couldn't start. Type the answer instead.");
     }
   }, [exchange, submit]);
 
@@ -741,7 +739,7 @@ export function SpeakingLoop({
                     {check.verdict === "understood"
                       ? typedCheck
                         ? "Your answer matches what the scene accepts. Typed answers are checked for words, not sound."
-                        : "The recogniser resolved your answer into words the scene accepts. A listener probably would too."
+                        : "Speech recognition heard words the scene accepts. A listener probably would too."
                       : check.verdict === "partial"
                         ? typedCheck
                           ? "Part of the answer matched. The marked characters are where it differed."
@@ -749,8 +747,8 @@ export function SpeakingLoop({
                         : check.verdict === "unclear"
                           ? typedCheck
                             ? "That answer does not match what the scene accepts. Check the words and try once more."
-                            : "The recogniser heard a different answer. Try the same line once more, slower, or type it to check the words."
-                          : "Nothing reached the recogniser. That is a microphone result, not a language result, and it is not recorded as a wrong answer."}
+                            : "Speech recognition heard a different answer. Try the same line once more, slower, or type it to check the words."
+                          : "Nothing was heard. That is a microphone result, not a language result, and it is not recorded as a wrong answer."}
                   </p>
                 </div>
 
@@ -759,8 +757,8 @@ export function SpeakingLoop({
                     {check.transcript
                       ? typedCheck
                         ? "You typed"
-                        : "The recogniser heard"
-                      : "The recogniser heard nothing"}
+                        : "Speech recognition heard"
+                      : "Speech recognition heard nothing"}
                   </p>
                   {check.transcript && (
                     <p lang="zh-CN" className="mt-1 text-lg leading-relaxed">
@@ -788,7 +786,7 @@ export function SpeakingLoop({
                 )}
                 {check.transcript && check.matchedBy === "pinyin" && (
                   <AcceptedAnswer>
-                    Checked as pinyin against the authored line. The character grid is only shown
+                    Checked as pinyin against the dialogue line. The character grid is only shown
                     for answers heard or typed in Chinese characters.
                   </AcceptedAnswer>
                 )}
@@ -797,16 +795,12 @@ export function SpeakingLoop({
                   <div className="rounded-chip border border-border bg-background p-3">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-                        {model?.used
-                          ? "The model replies"
-                          : modelConfigured
-                            ? "The app replies · authored branch"
-                            : "The app replies · no model, authored branch"}
+                        {model?.used ? "The AI tutor replies" : "The app replies"}
                       </p>
                       <div className="flex items-center gap-2">
                         {model?.used && (
                           <span className="rounded-chip border border-success/40 bg-success/10 px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wide text-success">
-                            model · vocabulary-checked
+                            uses words you have met
                           </span>
                         )}
                         <button
@@ -875,11 +869,12 @@ export function SpeakingLoop({
               <div className="space-y-3">
                 {support === "missing" && (
                   <div className="rounded-chip border border-border bg-warning/10 px-3 py-2 text-xs leading-relaxed text-warning">
-                    <p className="font-medium">This browser has no speech recogniser.</p>
+                    <p className="font-medium">This browser doesn&apos;t support speech recognition.</p>
                     <p className="mt-1">
                       The loop works by typing instead: the reply is checked for its words, not its
-                      sound. Typed exchanges are rehearsed and are not recorded as speaking
-                      evidence. Chrome and Edge have the recogniser; Safari and Firefox do not.
+                      sound. Typed exchanges are rehearsal and are not recorded as speaking
+                      evidence. Chromium browsers support speech recognition; Safari and Firefox do
+                      not.
                     </p>
                   </div>
                 )}
@@ -1034,8 +1029,8 @@ function Corrections({ check }: { check: LoopCheck }) {
         </p>
       )}
       <p className="mt-1.5 text-[11px] leading-relaxed text-muted-foreground">
-        A recogniser hears words, not pitch: the tone is where to listen next, not proof the tone was
-        wrong.
+        Speech recognition hears words, not pitch: the tone is where to listen next, not proof the
+        tone was wrong.
       </p>
     </div>
   );
@@ -1195,7 +1190,7 @@ function Scorecard({
       ) : (
         <p className="text-xs leading-relaxed text-muted-foreground">
           No language repair was left: every line you answered was either understood, or nothing
-          reached the recogniser (a microphone result, not a language one).
+          was heard (a microphone result, not a language one).
         </p>
       )}
 
@@ -1280,7 +1275,7 @@ function RecurringNote({ recurring }: { recurring: RecurringCharacter[] }) {
       </ul>
       <p className="mt-2 text-[11px] leading-relaxed text-muted-foreground">
         Each character opens its own page. Counted from the loops completed in this browser, and
-        only on lines you spoke: the recogniser did not transcribe these characters. It hears
+        only on lines you spoke: speech recognition did not hear these characters. It hears
         words, not pitch, so the tones are where to listen next rather than a verdict. This is a
         plan for the next loop, not speaking evidence — your speaking progress comes from your
         spoken answers, not this list.

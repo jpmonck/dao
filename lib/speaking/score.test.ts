@@ -139,7 +139,7 @@ describe("loop scorecard", () => {
     });
     assert.deepEqual(card.failedTones, [2, 3, 4]);
     assert.match(card.toneNote!, /tone/);
-    assert.match(card.toneNote!, /recogniser hears words, not pitch/);
+    assert.match(card.toneNote!, /Speech recognition hears words, not pitch/);
   });
 
   it("labels every verdict without pretending one is a score", () => {

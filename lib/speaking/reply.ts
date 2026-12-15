@@ -71,7 +71,7 @@ export function scriptedTurn({
       pinyin: exchange.promptPinyin,
       en:
         check.verdict === "empty"
-          ? "Nothing reached the recogniser. Check the microphone, or type the answer. The line is repeated below."
+          ? "Nothing was heard. Check the microphone, or type the answer. The line is repeated below."
           : "Not quite understood. The app says the same line again; the answer you were aiming for is below.",
       audio: exchange.promptAudio,
       showModel: true,

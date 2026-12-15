@@ -141,7 +141,7 @@ export function PronunciationStudio({ words }: { words: PracticeWord[] }) {
  .AudioContext ??
  (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
  if (!AudioCtor) {
- setError("This browser cannot decode audio for scoring.");
+ setError("This browser can't read recordings for scoring.");
  return;
  }
  if (!contextRef.current) contextRef.current = new AudioCtor();
@@ -196,12 +196,11 @@ export function PronunciationStudio({ words }: { words: PracticeWord[] }) {
  ? "Compare the two shapes below. Calibrate your voice to turn this into a score."
  : "Compare the shapes below, syllable by syllable. Words are not graded yet.",
  note: graded
- ? "Scored against your own calibrated pitch range. This measures tone shape, not articulation."
+ ? "Scored against your own voice range. This measures tone shape, not articulation."
  : single
- ? "No voice calibration yet, so the level of your voice is unknown and only the shape is "
- + "shown. Calibrating takes one recording of 妈麻马骂."
- : "Word-level tone scoring is not validated: on 47 canonical words the best model reaches "
- + "40.4% against an 85% target, because the last syllable is reduced in connected speech. "
+ ? "No voice range set yet, so only the shape is shown. Setting it takes one recording "
+ + "of 妈麻马骂."
+ : "Word-level tone scoring isn't ready yet: the last syllable softens in connected speech. "
  + "Read this as a prompt to listen again, not a grade.",
  });
  setAttempts((current) => {
@@ -216,7 +215,7 @@ export function PronunciationStudio({ words }: { words: PracticeWord[] }) {
  };
  });
  } catch {
- setError("The recording could not be decoded. Try again; if it keeps failing, use Chrome or Safari.");
+ setError("That recording couldn't be read. Try again; if it keeps failing, try Chrome or Safari.");
  } finally {
  if (mountedRef.current) setAnalysing(false);
  }
@@ -277,7 +276,7 @@ export function PronunciationStudio({ words }: { words: PracticeWord[] }) {
  .AudioContext ??
  (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
  if (!AudioCtor) {
- setCalibrationError("This browser cannot decode audio for calibration.");
+ setCalibrationError("This browser can't read recordings for the voice range.");
  return;
  }
  if (!contextRef.current) contextRef.current = new AudioCtor();
@@ -302,7 +301,7 @@ export function PronunciationStudio({ words }: { words: PracticeWord[] }) {
  setCalibration(built);
  setCalibrationSaved(writeVoiceCalibration(window.localStorage, built).saved);
  } catch {
- setCalibrationError("The calibration recording could not be decoded. Try again.");
+ setCalibrationError("That recording couldn't be read. Try again.");
  } finally {
  if (mountedRef.current) setCalibrating(false);
  }
@@ -332,7 +331,7 @@ export function PronunciationStudio({ words }: { words: PracticeWord[] }) {
  recorder.start();
  setCalibrating(true);
  } catch {
- setCalibrationError("Microphone access was refused, so the voice cannot be calibrated.");
+ setCalibrationError("Microphone access was blocked, so the voice range can't be measured.");
  }
  }, [calibrating, finishCalibration]);
  const stopCalibration = useCallback(() => {

@@ -132,19 +132,19 @@ export interface ModelResult {
 }
 
 export const NO_MODEL_NOTE =
-  "No model is connected. The loop is running the authored script: the app branches on whether you were understood, but it is not an open conversation.";
+  "No AI tutor is connected. The loop runs on the course's own written scenes: it responds to whether you were understood, but it is not an open conversation.";
 
 function noteForValidation(reason: Exclude<Validation, { ok: true }>["reason"]): string {
   switch (reason) {
     case "latin":
-      return "The model answered in English, so the authored Mandarin line was used instead.";
+      return "The AI tutor answered in English, so the written line from the lesson was used instead.";
     case "too-long":
-      return "The model's answer was too long for one exchange, so the authored line was used instead.";
+      return "The AI tutor's answer was too long for one exchange, so the written line was used instead.";
     case "unmet-vocabulary":
-      return "The model used a character you have not met, so the authored line was used instead.";
+      return "The AI tutor used a character you have not met, so the written line was used instead.";
     case "empty":
     default:
-      return "The model returned nothing usable, so the authored line was used instead.";
+      return "The AI tutor returned nothing usable, so the written line was used instead.";
   }
 }
 
@@ -194,7 +194,7 @@ export async function generateModelReply(
         configured: true,
         reply: null,
         pinyin: null,
-        note: `The model service answered ${response.status}, so the authored line was used instead.`,
+        note: `The AI tutor service answered ${response.status}, so the written line was used instead.`,
         reason: "request-failed",
       };
     }
@@ -209,7 +209,7 @@ export async function generateModelReply(
       configured: true,
       reply: null,
       pinyin: null,
-      note: "The model did not answer in time, so the authored line was used instead.",
+      note: "The AI tutor did not answer in time, so the written line was used instead.",
       reason: "request-failed",
     };
   }
@@ -240,7 +240,7 @@ export async function generateModelReply(
     configured: true,
     reply: validation.reply,
     pinyin: pinyin(validation.reply, { toneType: "symbol", type: "string" }),
-    note: "A model wrote this line. It was checked against the characters you have met.",
+    note: "The AI tutor wrote this line. It was checked against the characters you have met.",
     reason: "ok",
   };
 }
@@ -356,7 +356,7 @@ export async function streamModelReply(
           configured: true,
           reply: null,
           pinyin: null,
-          note: `The model service answered ${response.status}, so the authored line was used instead.`,
+          note: `The AI tutor service answered ${response.status}, so the written line was used instead.`,
           reason: "request-failed",
         },
         firstTokenAt: null,
@@ -450,7 +450,7 @@ export async function streamModelReply(
         configured: true,
         reply: validation.reply,
         pinyin: pinyin(validation.reply, { toneType: "symbol", type: "string" }),
-        note: "A model wrote this line. It was checked against the characters you have met.",
+        note: "The AI tutor wrote this line. It was checked against the characters you have met.",
         reason: "ok",
       },
       firstTokenAt,
@@ -463,7 +463,7 @@ export async function streamModelReply(
         configured: true,
         reply: null,
         pinyin: null,
-        note: "The model did not answer in time, so the authored line was used instead.",
+        note: "The AI tutor did not answer in time, so the written line was used instead.",
         reason: "request-failed",
       },
       firstTokenAt,

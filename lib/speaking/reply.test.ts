@@ -113,7 +113,7 @@ describe("scripted branches", () => {
       total: 4,
     });
     assert.equal(turn.branch, "repair");
-    assert.match(turn.en, /Nothing reached the recogniser/);
+    assert.match(turn.en, /Nothing was heard/);
     assert.match(turn.en, /microphone|type the answer/i);
   });
 
