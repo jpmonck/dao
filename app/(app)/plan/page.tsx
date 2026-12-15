@@ -98,6 +98,7 @@ export default function PlanPage() {
                   ? { id: nextUnitByBand[1]!.id, title: nextUnitByBand[1]!.title }
                   : null
               }
+              unitsByBand={unitsByBand}
             />
           </div>
         </section>

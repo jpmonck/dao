@@ -32,6 +32,7 @@ import { readCompletedUnits } from "@/lib/hsk/local-progress";
 import { readLocalReviewCards } from "@/lib/review/local";
 import type { SessionStage } from "@/lib/session/model";
 import { readUnitCompletionTimes } from "@/lib/session/unit-clock";
+import { readWritingProgress } from "@/lib/writing/curriculum";
 
 /** A drill needs this many answered items before it counts as done. */
 export const MIN_DRILL_ATTEMPTS = 3;
@@ -143,6 +144,22 @@ export function inferStage(stage: SessionStage, options: InferOptions): Inferenc
     return { done: true, why: `${unitId} was finished in this session.`, observable: true };
   }
 
+  // The handwriting canvas keeps its own store (`dao.writing.v1`), one record
+  // per character with the last attempt's clock. A stage pointing at /write is
+  // done when enough characters were attempted after it became current — the
+  // same evidence rule as a drill, read from the store that actually holds it.
+  if (stage.href.startsWith("/write")) {
+    const writing = Object.values(readWritingProgress(storage)).filter(
+      (record) => record.attempts > 0 && record.lastAt > since,
+    );
+    if (writing.length < MIN_DRILL_ATTEMPTS) return { done: false, why: null, observable: true };
+    return {
+      done: true,
+      why: `${writing.length} characters attempted on the handwriting canvas.`,
+      observable: true,
+    };
+  }
+
   const kinds = practiceKinds(stage);
   if (kinds.length > 0) {
     const attempts = readPracticeLog(storage).filter((entry) => {
@@ -201,7 +218,9 @@ export function watchRule(stage: SessionStage): string {
     case "lesson":
       return "Completes itself when this unit is finished during this session.";
     case "drill":
-      return `Completes itself after ${MIN_DRILL_ATTEMPTS} answered items.`;
+      return stage.href.startsWith("/write")
+        ? `Completes itself after ${MIN_DRILL_ATTEMPTS} characters written.`
+        : `Completes itself after ${MIN_DRILL_ATTEMPTS} answered items.`;
     case "tutor":
       return stage.href.startsWith("/speaking")
         ? `Completes itself after ${MIN_TUTOR_ATTEMPTS} spoken lines.`

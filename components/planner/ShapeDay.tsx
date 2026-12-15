@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 
+import { readCompletedUnits } from "@/lib/hsk/local-progress";
+import { readStoredPlacement } from "@/lib/placement/local";
 import {
   STUDY_SHAPES,
   type ShapeId,
@@ -39,16 +41,41 @@ const KIND_LABEL: Record<string, string> = {
  * makes a better decision than one who sees "eight hours".
  */
 export function ShapeDay({
-  nextUnit,
+  nextUnit: serverNextUnit,
+  unitsByBand,
+  defaultBand = 1,
 }: {
   nextUnit: { id: string; title: string } | null;
+  /** Full unit order per band, so completed units can be skipped like TodayPlan does. */
+  unitsByBand?: Record<number, Array<{ id: string; title: string }>>;
+  /** Band the plan uses when there is no placement result. */
+  defaultBand?: number;
 }) {
   const [shapeId, setShapeId] = useState<ShapeId>("steady");
   const [dueCount, setDueCount] = useState(0);
+  const [nextUnit, setNextUnit] = useState<{ id: string; title: string } | null>(serverNextUnit);
 
   useEffect(() => {
     setDueCount(dueLocalReviewCards(readLocalReviewCards()).length);
-  }, []);
+    if (!unitsByBand) return;
+    const band = readStoredPlacement()?.band ?? defaultBand;
+    const completed = new Set(readCompletedUnits());
+    const bands = Object.keys(unitsByBand)
+      .map(Number)
+      .sort((left, right) => left - right);
+    // The learner's own band first, then onward: a finished band moves to the
+    // next one instead of sending them back to unit 1.
+    const order = [band, ...bands.filter((entry) => entry !== band)];
+    let next: { id: string; title: string } | null = null;
+    for (const entry of order) {
+      const unit = (unitsByBand[entry] ?? []).find((candidate) => !completed.has(candidate.id));
+      if (unit) {
+        next = { id: unit.id, title: unit.title };
+        break;
+      }
+    }
+    setNextUnit(next);
+  }, [defaultBand, unitsByBand]);
 
   const shape = STUDY_SHAPES.find((entry) => entry.id === shapeId) ?? STUDY_SHAPES[1];
 

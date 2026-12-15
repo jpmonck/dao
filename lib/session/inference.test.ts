@@ -229,6 +229,59 @@ describe("the tutor stage watches graded responses", () => {
   });
 });
 
+describe("the handwriting stage watches the writing canvas", () => {
+  function writingRecord(at: string, passes = 1) {
+    return { passes, attempts: passes, lastAt: Date.parse(at) };
+  }
+
+  it("completes after three characters are attempted in the window", () => {
+    const storage = memoryStorage({
+      "dao.writing.v1": {
+        一: writingRecord(AFTER),
+        二: writingRecord(AFTER),
+        三: writingRecord(AFTER),
+      },
+    });
+    const result = inferStage(stage({ kind: "drill", href: "/write" }), {
+      since: SINCE,
+      now: NOW,
+      storage,
+    });
+    assert.equal(result.done, true);
+    assert.match(result.why ?? "", /3 characters/);
+    assert.match(watchRule(stage({ kind: "drill", href: "/write" })), /characters written/);
+  });
+
+  it("does not count characters written before the stage began", () => {
+    const storage = memoryStorage({
+      "dao.writing.v1": {
+        一: writingRecord(BEFORE),
+        二: writingRecord(BEFORE),
+        三: writingRecord(BEFORE),
+      },
+    });
+    const result = inferStage(stage({ kind: "drill", href: "/write" }), {
+      since: SINCE,
+      now: NOW,
+      storage,
+    });
+    assert.equal(result.done, false);
+    assert.equal(result.observable, true);
+  });
+
+  it("does not treat opening the canvas as work — only attempts count", () => {
+    const storage = memoryStorage({
+      "dao.writing.v1": { 一: { passes: 0, attempts: 0, lastAt: Date.parse(AFTER) } },
+    });
+    const result = inferStage(stage({ kind: "drill", href: "/write" }), {
+      since: SINCE,
+      now: NOW,
+      storage,
+    });
+    assert.equal(result.done, false);
+  });
+});
+
 describe("stages the runner cannot see", () => {
   it("does not claim to watch immersion", () => {
     const storage = memoryStorage();
