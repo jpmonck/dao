@@ -94,16 +94,16 @@ export const SECTION_REMEDY: Record<SectionKind, { drill: string; label: string;
   listening: {
     drill: "/drills/listening",
     label: "Listening drill",
-    why: "Most 'I could not understand the question' results are decoding failures, not vocabulary gaps.",
+    why: "Not catching a spoken line is usually about turning sound into words, not about a missing word.",
   },
   reading: {
     drill: "/read",
     label: "Graded reader",
-    why: "Reading below 95% known words turns comprehension into translation. Read easier text for volume.",
+    why: "When more than one word in twenty is new, reading turns into translation. Easier texts, read often, build speed.",
   },
   writing: {
     drill: "/drills/dictation",
     label: "Dictation",
-    why: "Characters you cannot produce from sound are characters you only recognise, not know.",
+    why: "A character you cannot write from hearing is one you only recognise, not one you know.",
   },
 };

@@ -207,26 +207,26 @@ export function estimateReadiness(
   const calibration = calibrate(predictions, rows.length);
   const calibrationLabel =
     rows.length >= CALIBRATION_TARGET
-      ? `calibrated: ${rows.length} completed mocks (target ${CALIBRATION_TARGET})`
-      : `uncalibrated: ${rows.length} of ${CALIBRATION_TARGET} completed mocks`;
+      ? `calibrated · ${rows.length} mocks`
+      : `not yet calibrated · ${rows.length} of ${CALIBRATION_TARGET} mocks`;
 
   const headline =
     rows.length === 0
-      ? `No completed HSK ${band} mock yet. ${percent(probability)} is the prior, not a measurement.`
+      ? `No completed HSK ${band} mock yet. ${percent(probability)} is a starting guess, not a measurement.`
       : `The next HSK ${band} mock is estimated at ${percent(
           probability,
-        )} to reach the 60% pass mark, from ${rows.length} completed mock${rows.length === 1 ? "" : "s"}. This is a posterior, not a promise.`;
+        )} to reach the 60% pass mark, from ${rows.length} completed mock${rows.length === 1 ? "" : "s"}. This is an estimate, not a promise.`;
 
   const errorSentence =
     rows.length === 0
-      ? "No error can be stated yet, because no mock has been sat at this band. The prior is 0.50 by construction."
+      ? "How accurate this number is cannot be said yet, because no mock has been sat at this band. The starting guess is 50%."
       : calibration.available && calibration.meanAbsoluteError !== null && calibration.brier !== null
         ? `Across ${rows.length} attempts, the probability shown before each attempt was off by ${calibration.meanAbsoluteError.toFixed(
             2,
           )} on average. Brier score ${calibration.brier.toFixed(
             3,
           )} (0 is perfect; always saying 50% scores 0.25).`
-        : `The error is not measurable yet: ${rows.length} of ${CALIBRATION_TARGET} completed mocks. Fewer than ${MIN_CALIBRATION_ATTEMPTS} cannot produce a Brier score that means anything, so treat this as the prior updated by ${rows.length} outcome${
+        : `How accurate this number is cannot be measured yet: ${rows.length} of ${CALIBRATION_TARGET} completed mocks. Fewer than ${MIN_CALIBRATION_ATTEMPTS} is too few to judge, so treat this as the 50% starting guess adjusted by ${rows.length} result${
             rows.length === 1 ? "" : "s"
           }.`;
 

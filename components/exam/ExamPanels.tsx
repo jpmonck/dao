@@ -30,6 +30,19 @@ function minutes(seconds: number): string {
   return `${Math.round(seconds / 60)} min`;
 }
 
+const SECTION_NAME: Record<ExamAttempt["items"][number]["section"], string> = {
+  listening: "Listening",
+  reading: "Reading",
+  writing: "Writing",
+};
+
+/** Turn a stored item id such as "hsk1-mock-a.l.03" into "Listening · question 3". */
+function itemLabel(item: ExamAttempt["items"][number]): string {
+  const number = Number(item.id.split(".").pop());
+  const position = Number.isFinite(number) && number > 0 ? String(number) : "";
+  return `${SECTION_NAME[item.section]} · question ${position}`.trim();
+}
+
 function useAttempts(): ExamAttempt[] | null {
   const [attempts, setAttempts] = useState<ExamAttempt[] | null>(null);
 
@@ -127,13 +140,13 @@ export function ReadinessPanel({ band }: { band: number }) {
             </span>
           </p>
           <p>
-            Mean absolute error{' '}
+            Typical miss{' '}
             <span className="font-medium tabular-nums text-foreground">
               {estimate.calibration.meanAbsoluteError.toFixed(3)}
             </span>
           </p>
           <p>
-            Attempts considered{' '}
+            Mocks counted{' '}
             <span className="font-medium tabular-nums text-foreground">
               {estimate.calibration.considered}
             </span>
@@ -159,25 +172,24 @@ export function ReadinessPanel({ band }: { band: number }) {
         </summary>
         <div className="mt-2 space-y-2">
           <p>
-            A Beta-Binomial model. Every attempt at this band is a pass or a fail. The prior is
-            Beta(3, 3) — six pseudo-attempts of half pass, half fail — and the posterior mean is
-            (3 + passes) / (6 + attempts). That is the probability shown.
+            Each completed paper at this level is one pass or one fail. The estimate starts at a
+            neutral 50% — the same weight as three imagined passes and three imagined fails — and
+            moves with each real result: (3 + passes) / (6 + papers). That is the percentage shown.
           </p>
           <p>
-            Only attempts from this band are used. HSK {band} readiness is not inferred from a
-            paper at another band; the papers teach different words, so mixing them would smuggle
-            in a claim the data does not make.
+            Only papers at this level count. A pass at another level is left out on purpose: the
+            papers test different words, so mixing them would overstate what the results show.
           </p>
           <p>
-            Calibration is leave-future-out: the first prediction gets only the prior, and each
-            later attempt is predicted from the attempts before it. That is the same order a learner
-            experiences, and it prevents the past from being scored with hindsight.
+            Predictions are checked in the order you sat the papers. The first paper is judged
+            against the 50% starting point alone, and each later paper only against the papers
+            before it. Nothing is scored with hindsight.
           </p>
           <p>
-            Brier score is the mean squared error of the probability, from 0 (perfect) to 1. Lower
-            is better. A Brier score of 0.25 is what always saying &ldquo;50%&rdquo; scores on a
-            balanced set. The reliability table buckets attempts by the probability the model gave
-            them and compares the average prediction to the pass rate that actually happened.
+            The Brier score measures how wrong those percentages were, squared, from 0 (perfect) to
+            1 (as wrong as possible): always guessing 50% scores 0.25. The typical miss is the plain
+            gap between the percentage shown and what happened. The table groups past predictions
+            and compares the average prediction with the share that actually passed.
           </p>
         </div>
       </details>
@@ -218,7 +230,7 @@ function AttemptRow({ attempt }: { attempt: ExamAttempt }) {
           </span>
         </span>
         <span className="text-xs text-muted-foreground">
-          {when} · {attempt.paperId} · {minutes(seconds)}
+          {when} · {attempt.label} · {minutes(seconds)}
         </span>
         <span className="text-xs text-muted-foreground">
           {open ? 'Hide mistakes' : `${mistakes.length} to review`}
@@ -232,9 +244,7 @@ function AttemptRow({ attempt }: { attempt: ExamAttempt }) {
             <ul className="space-y-2">
               {mistakes.map((item) => (
                 <li key={item.id} className="rounded-chip border border-border bg-background px-3 py-2">
-                  <p className="text-xs text-muted-foreground">
-                    {item.section} · {item.id}
-                  </p>
+                  <p className="text-xs text-muted-foreground">{itemLabel(item)}</p>
                   {item.sourceText && (
                     <p lang="zh-CN" className="text-base leading-relaxed">
                       {item.sourceText}

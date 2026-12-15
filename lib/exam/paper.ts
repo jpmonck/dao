@@ -284,16 +284,20 @@ function poolFor(band: MockBand): BandPool {
 function notesFor(band: MockBand): string[] {
   const ours = SIZES[band];
   const real = REAL_SIZES[band];
+  const count = (sizes: { listening: number; reading: number; writing: number }) =>
+    sizes.writing > 0
+      ? `${sizes.listening} listening, ${sizes.reading} reading and ${sizes.writing} writing questions`
+      : `${sizes.listening} listening and ${sizes.reading} reading questions`;
   const notes = [
-    "This is a practice paper built from this course's own material, not an official HSK paper. The section shape and the 60% pass mark follow the real exam; the item counts are scaled down, and there are no picture tasks.",
-    `This paper has ${ours.listening} listening, ${ours.reading} reading and ${ours.writing} writing items. The real ${BAND_LABEL[band]} paper has ${real.listening} listening, ${real.reading} reading and ${real.writing} writing items. The proportions are the exam's; the length is not.`,
+    "This is a practice paper built from this course's own material, not an official HSK paper. The section shape and the 60% pass mark follow the real exam; the number of questions is scaled down, and there are no picture tasks.",
+    `This paper has ${count(ours)}. The real ${BAND_LABEL[band]} paper has ${count(real)}. The proportions are the exam's; the length is not.`,
     "Listening audio is the course's recorded dialogue, played once. Replaying is not part of the exam.",
     "The clock runs per section and does not pause; closing the tab does not stop it. Running out of time locks the section and moves on.",
     "Your answers are marked on the server when you submit, so this page does not contain the answer key.",
   ];
   if (band <= 2) {
     notes.push(
-      "HSK 1 and 2 have no writing section in the real exam, so this paper has none either. Dictation practice lives at /drills/dictation.",
+      "HSK 1 and 2 have no writing section in the real exam, so this paper has none either. You can practise dictation in the Dictation drill under Drills.",
     );
   } else {
     notes.push(

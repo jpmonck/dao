@@ -74,16 +74,16 @@ export default async function PaperPage({
 
         <header className="mt-6 max-w-2xl space-y-3">
           <p className="text-xs font-semibold uppercase tracking-wide text-primary">
-            Fixed paper · {items} items · {minutes(seconds)}
+            Fixed paper · {items} questions · {minutes(seconds)}
           </p>
           <h1 className="font-display text-display">{paper.label}</h1>
           <p className="text-base leading-relaxed text-muted-foreground">
-            The same items on every request and every deploy. Scaled from the real paper&apos;s
+            The same questions on every request and every deploy. Scaled from the real paper&apos;s
             proportions: listening {paper.scaling.listening.ours} of{' '}
-            {paper.scaling.listening.real}, reading {paper.scaling.reading.ours} of{' '}
-            {paper.scaling.reading.real}
+            {paper.scaling.listening.real} questions, reading {paper.scaling.reading.ours} of{' '}
+            {paper.scaling.reading.real} questions
             {paper.scaling.writing.real > 0
-              ? `, writing ${paper.scaling.writing.ours} of ${paper.scaling.writing.real}`
+              ? `, writing ${paper.scaling.writing.ours} of ${paper.scaling.writing.real} tasks`
               : ', with no writing section at this band'}
             . The length is scaled; the 60% pass mark is not.
           </p>

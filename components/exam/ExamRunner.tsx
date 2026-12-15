@@ -53,6 +53,18 @@ function chosenOption(given: string, options: string[]): string {
   return Number.isInteger(index) && options[index] !== undefined ? options[index]! : given;
 }
 
+const SECTION_NAME: Record<ExamAttempt["items"][number]["section"], string> = {
+  listening: "Listening",
+  reading: "Reading",
+  writing: "Writing",
+};
+
+function itemLabel(item: ExamAttempt["items"][number]): string {
+  const number = Number(item.id.split(".").pop());
+  const position = Number.isFinite(number) && number > 0 ? String(number) : "";
+  return `${SECTION_NAME[item.section]} · question ${position}`.trim();
+}
+
 function currentItemOf(paper: ClientPaper, session: ExamSession): ClientPaperItem | null {
   const index = Math.min(session.sectionIndex, paper.sections.length - 1);
   const section = paper.sections[index];
@@ -240,10 +252,12 @@ export function ExamRunner({ paper }: { paper: ClientPaper }) {
   }, []);
 
   const answer = (id: string, value: string) => {
+    setConfirmingFinish(false);
     setSession((previous) => (previous ? answerItem(previous, id, value) : previous));
   };
 
   const moveItem = (delta: number) => {
+    setConfirmingFinish(false);
     setSession((previous) => {
       if (!previous) return previous;
       return withItemIndex(previous, previous.itemIndex + delta);
@@ -260,7 +274,7 @@ export function ExamRunner({ paper }: { paper: ClientPaper }) {
   if (view === 'loading') {
     return (
       <div className="rounded-panel border border-border bg-card p-5">
-        <p className="text-sm text-muted-foreground">Reading this browser&apos;s sitting…</p>
+        <p className="text-sm text-muted-foreground">Checking for a paper in progress…</p>
       </div>
     );
   }
@@ -274,7 +288,7 @@ export function ExamRunner({ paper }: { paper: ClientPaper }) {
           {paper.label}
         </p>
         <h2 className="mt-1 text-lg font-semibold">
-          {total} items · {formatClock(seconds)} · pass at {percent(paper.passShare)}
+          {total} questions · {formatClock(seconds)} · pass at {percent(paper.passShare)}
         </h2>
 
         <dl className="mt-4 grid gap-2 sm:grid-cols-3">
@@ -282,7 +296,7 @@ export function ExamRunner({ paper }: { paper: ClientPaper }) {
             <div key={section.kind} className="rounded-chip border border-border px-3 py-2">
               <dt className="text-sm font-medium">{section.label}</dt>
               <dd className="text-xs text-muted-foreground">
-                {section.items.length} items · {formatClock(section.seconds)}
+                {section.items.length} questions · {formatClock(section.seconds)}
               </dd>
             </div>
           ))}
@@ -334,7 +348,7 @@ export function ExamRunner({ paper }: { paper: ClientPaper }) {
               >
                 Try marking again
               </button>
-              <Link href={`/exam?band=${paper.band}`} className={SECONDARY}>
+              <Link href={`/exam#band-${paper.band}`} className={SECONDARY}>
                 Another paper
               </Link>
             </div>
@@ -357,6 +371,7 @@ export function ExamRunner({ paper }: { paper: ClientPaper }) {
     const section = currentSection;
     const item = currentItem;
     const itemNumber = Math.min(session.itemIndex, section.items.length - 1) + 1;
+    const lastSection = sectionIndex >= paper.sections.length - 1;
     const left = session.remaining[sectionIndex] ?? 0;
     const totalLeft = remainingTotal(session);
     const given = session.answers[item.id] ?? '';
@@ -367,7 +382,8 @@ export function ExamRunner({ paper }: { paper: ClientPaper }) {
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-4 py-3">
             <div>
               <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-                {paper.label} · {section.label} · item {itemNumber} of {section.items.length}
+                {paper.label} · {section.label} · question {itemNumber} of{' '}
+                {section.items.length}
               </p>
               <p className="mt-0.5 text-xs text-muted-foreground">
                 {formatClock(totalLeft)} left in the paper · no pause
@@ -417,7 +433,7 @@ export function ExamRunner({ paper }: { paper: ClientPaper }) {
                   <div className="rounded-chip border border-border bg-background p-3">
                     <p className="text-sm font-medium">Recording</p>
                     <p className="mt-1 text-xs text-muted-foreground">
-                      Plays once when the item opens.
+                      Plays once when the question opens.
                     </p>
                     {audioBlocked && (
                       <button
@@ -510,7 +526,7 @@ export function ExamRunner({ paper }: { paper: ClientPaper }) {
                   : given
               }
               expected={null}
-              label="Flag this item"
+              label="Flag this question"
             />
 
             <div className="flex flex-wrap items-center gap-2">
@@ -520,30 +536,42 @@ export function ExamRunner({ paper }: { paper: ClientPaper }) {
                 disabled={itemNumber <= 1}
                 className={SECONDARY}
               >
-                Previous item
+                Previous question
               </button>
               <button
                 type="button"
                 onClick={() => {
-                  if (itemNumber >= section.items.length) endSection();
-                  else moveItem(1);
+                  if (itemNumber >= section.items.length) {
+                    if (confirmingFinish) endSection();
+                    else setConfirmingFinish(true);
+                  } else {
+                    moveItem(1);
+                  }
                 }}
                 className={PRIMARY}
               >
-                {itemNumber >= section.items.length ? 'Next section' : 'Next item'}
+                {itemNumber >= section.items.length
+                  ? confirmingFinish
+                    ? 'End section now — leftover time is lost'
+                    : lastSection
+                      ? 'Finish paper'
+                      : 'Finish section & continue'
+                  : 'Next question'}
               </button>
-              <button
-                type="button"
-                onClick={() => {
-                  if (confirmingFinish) endSection();
-                  else setConfirmingFinish(true);
-                }}
-                className={SECONDARY}
-              >
-                {confirmingFinish
-                  ? 'End section now — leftover time is lost'
-                  : 'Finish this section'}
-              </button>
+              {itemNumber < section.items.length && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (confirmingFinish) endSection();
+                    else setConfirmingFinish(true);
+                  }}
+                  className={SECONDARY}
+                >
+                  {confirmingFinish
+                    ? 'End section now — leftover time is lost'
+                    : 'Finish this section early'}
+                </button>
+              )}
             </div>
           </div>
         </div>
@@ -630,7 +658,7 @@ function ResultView({
         </ul>
       </div>
 
-      {weakest && (
+      {weakest && weakest.share < 1 && (
         <div className="rounded-panel border border-border bg-card p-5">
           <h3 className="text-sm font-semibold">What to work on</h3>
           <p className="mt-1 text-sm">
@@ -646,8 +674,20 @@ function ResultView({
         </div>
       )}
 
+      {weakest && weakest.share >= 1 && (
+        <div className="rounded-panel border border-border bg-card p-5">
+          <h3 className="text-sm font-semibold">What to work on</h3>
+          <p className="mt-1 text-sm">
+            Nothing to single out: every section was fully correct on this paper.{' '}
+            {paper.band < 6
+              ? 'Try a paper at the next band when you want a harder sample.'
+              : 'This is the top band of the mock papers.'}
+          </p>
+        </div>
+      )}
+
       <div className="rounded-panel border border-border bg-card p-5">
-        <h3 className="text-sm font-semibold">Item review</h3>
+        <h3 className="text-sm font-semibold">Question review</h3>
         <ul className="mt-2 divide-y divide-border">
           {attempt.items.map((item) => {
             const source = byId.get(item.id);
@@ -659,7 +699,7 @@ function ResultView({
               <li key={item.id} className="py-3 text-sm">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <p className="text-xs uppercase tracking-wide text-muted-foreground">
-                    {item.section} · {item.id}
+                    {itemLabel(item)}
                   </p>
                   <span
                     className={`text-xs font-medium ${
@@ -702,7 +742,7 @@ function ResultView({
                   prompt={`${prompt}${item.sourceText ? `\n${item.sourceText}` : ''}`}
                   answer={item.given ?? ''}
                   expected={item.expected ?? null}
-                  label="Flag this item"
+                  label="Flag this question"
                 />
               </li>
             );
@@ -714,7 +754,7 @@ function ResultView({
         <button type="button" onClick={onRetake} className={PRIMARY}>
           Retake this paper
         </button>
-        <Link href={`/exam?band=${paper.band}`} className={SECONDARY}>
+        <Link href={`/exam#band-${paper.band}`} className={SECONDARY}>
           Another paper at HSK {paper.band}
         </Link>
         <Link href="/exam" className={SECONDARY}>

@@ -49,8 +49,9 @@ export default function ExamPage() {
           <h1 className="font-display text-display">Mock papers</h1>
           <p className="text-base leading-relaxed text-muted-foreground">
             Eighteen papers: three at each band from HSK 1 to HSK 6. Every paper is fixed, so the
-            same paper is the same set of items on every request, on every device, and after every
-            deploy. The three papers at a band are different items, not three labels on one paper.
+            same paper is the same set of questions on every request, on every device, and after
+            every deploy. The three papers at a band are different questions, not three labels on
+            one paper.
           </p>
           <p className="text-sm leading-relaxed text-muted-foreground">
             The shape and proportions are the exam&apos;s. The length is scaled down to fit one
@@ -77,10 +78,10 @@ export default function ExamPage() {
                     </h3>
                     <p className="text-xs text-muted-foreground">
                       Scaled from the real paper: listening {first.scaling.listening.ours} of{' '}
-                      {first.scaling.listening.real}, reading {first.scaling.reading.ours} of{' '}
-                      {first.scaling.reading.real}
+                      {first.scaling.listening.real} questions, reading{' '}
+                      {first.scaling.reading.ours} of {first.scaling.reading.real} questions
                       {first.scaling.writing.real > 0
-                        ? `, writing ${first.scaling.writing.ours} of ${first.scaling.writing.real}`
+                        ? `, writing ${first.scaling.writing.ours} of ${first.scaling.writing.real} tasks`
                         : ', no writing section at this band'}
                       .
                     </p>
@@ -97,10 +98,10 @@ export default function ExamPage() {
                             <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
                               {paper.items} items · {minutes(paper.seconds)}
                             </p>
-                            <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                            <p className="mt-1 text-xs capitalize leading-relaxed text-muted-foreground">
                               {sectionsLine(paper)}
                             </p>
-                            <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+                            <p className="mt-2 text-xs capitalize leading-relaxed text-muted-foreground">
                               {paper.sections
                                 .map((section) => `${section.kind} ${minutes(section.seconds)}`)
                                 .join(' · ')}
@@ -109,7 +110,7 @@ export default function ExamPage() {
                               href={`/exam/${paper.id}`}
                               className="mt-3 inline-flex items-center justify-center rounded-chip bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground hover:opacity-90"
                             >
-                              Open {paper.id}
+                              Open Mock {variant.toUpperCase()}
                             </Link>
                           </article>
                         </li>
@@ -147,7 +148,7 @@ export default function ExamPage() {
 
           <h2 className="mt-6 text-sm font-semibold">How the score works</h2>
           <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-            Every item is worth one point and the paper passes at 60%. The 200-point exams pass at
+            Every question is worth one point and the paper passes at 60%. The 200-point exams pass at
             120 and the 300-point exams pass at 180, and both are 60%. Dictation is marked at 80%
             of characters, because a written line with one character wrong is usually still the
             right line.

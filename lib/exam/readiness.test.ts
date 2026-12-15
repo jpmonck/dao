@@ -77,9 +77,9 @@ describe('readiness model', () => {
     assert.equal(estimate.basis, 'prior');
     assert.equal(estimate.attempts, 0);
     assert.equal(estimate.calibration.available, false);
-    assert.equal(estimate.calibrationLabel, `uncalibrated: 0 of ${CALIBRATION_TARGET} completed mocks`);
-    assert.match(estimate.headline, /prior/i);
-    assert.match(estimate.errorSentence, /No error can be stated yet/);
+    assert.equal(estimate.calibrationLabel, `not yet calibrated · 0 of ${CALIBRATION_TARGET} mocks`);
+    assert.match(estimate.headline, /starting guess, not a measurement/);
+    assert.match(estimate.errorSentence, /cannot be said yet/);
   });
 
   it('updates honestly after one pass and after one fail', () => {
@@ -87,8 +87,8 @@ describe('readiness model', () => {
     assert.equal(pass.probability, (PRIOR_ALPHA + 1) / (PRIOR_ALPHA + PRIOR_BETA + 1));
     assert.equal(pass.basis, 'attempts');
     assert.equal(pass.calibration.available, false);
-    assert.equal(pass.calibrationLabel, `uncalibrated: 1 of ${CALIBRATION_TARGET} completed mocks`);
-    assert.match(pass.errorSentence, /not measurable yet: 1 of 100/);
+    assert.equal(pass.calibrationLabel, `not yet calibrated · 1 of ${CALIBRATION_TARGET} mocks`);
+    assert.match(pass.errorSentence, /cannot be measured yet: 1 of 100/);
 
     const fail = estimateReadiness([attempt('f', 3, false, 1)], 3);
     assert.equal(fail.probability, PRIOR_ALPHA / (PRIOR_ALPHA + PRIOR_BETA + 1));
@@ -155,7 +155,7 @@ describe('readiness model', () => {
     );
     const estimate = estimateReadiness(many, 4);
     assert.equal(estimate.attempts, CALIBRATION_TARGET);
-    assert.equal(estimate.calibrationLabel, `calibrated: ${CALIBRATION_TARGET} completed mocks (target ${CALIBRATION_TARGET})`);
+    assert.equal(estimate.calibrationLabel, `calibrated · ${CALIBRATION_TARGET} mocks`);
     assert.equal(estimate.calibration.available, true);
     assert.ok(estimate.errorSentence.includes('off by'));
     assert.ok(estimate.errorSentence.includes('Brier score'));
@@ -167,7 +167,7 @@ describe('readiness model', () => {
         attempt(`a-${n}-${index}`, 6, index % 3 === 0, 1 + (index % 27)),
       );
       const estimate = estimateReadiness(rows, 6);
-      assert.equal(estimate.calibrationLabel, `uncalibrated: ${n} of ${CALIBRATION_TARGET} completed mocks`);
+      assert.equal(estimate.calibrationLabel, `not yet calibrated · ${n} of ${CALIBRATION_TARGET} mocks`);
     }
   });
 });

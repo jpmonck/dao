@@ -71,18 +71,14 @@ export function CalibrationExport() {
   }, []);
 
   return (
-    <section
-      aria-labelledby="calibration-export-heading"
-      className="mt-10 border-t border-border pt-6"
-    >
-      <h2 id="calibration-export-heading" className="text-sm font-semibold">
-        Help calibrate the readiness estimate
-      </h2>
+    <details className="mt-10 border-t border-border pt-6">
+      <summary className="cursor-pointer select-none py-1 text-sm font-semibold">
+        For researchers: help calibrate these estimates
+      </summary>
       <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-        The estimate is honest about its sample size because it has not been calibrated on enough
-        real sittings yet. One browser cannot supply them: reaching the target alone means about
-        thirty hours of exam practice. So the record can be downloaded and pooled by whoever is
-        running that calibration.
+        The estimate is honest about its sample size because it has not been checked against enough
+        real sittings yet. Reaching the target in one browser alone would take about thirty hours
+        of exam practice, so the record can be downloaded and sent to the team if you want to help.
       </p>
       <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
         The file holds, for each finished mock: the band, the date, the probability the panel had
@@ -110,6 +106,6 @@ export function CalibrationExport() {
           </p>
         )}
       </div>
-    </section>
+    </details>
   );
 }
