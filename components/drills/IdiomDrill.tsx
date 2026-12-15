@@ -186,18 +186,18 @@ export function IdiomDrill({ questions }: IdiomDrillProps) {
       {submitted ? (
         <article aria-labelledby="idiom-result" className="mt-4 rounded-panel border border-border bg-card p-4 sm:p-6">
           <h2 id="idiom-result" ref={resultRef} tabIndex={-1} className="text-lg font-semibold outline-none">
-            {verdict === "fail" ? "Below chance — the idioms are not there yet" : "Not judged"}
+            {verdict === "fail" ? "Below chance — the idioms are not there yet" : "Nothing recorded"}
           </h2>
           <p className="mt-1 text-sm">
             {correct} of {questions.length} idioms placed correctly.
           </p>
           <p className="mt-2 text-xs text-muted-foreground">
             {verdict === "fail"
-              ? `At or below ${IDIOM_FAIL} of ${IDIOM_ITEMS} on a four-way choice, guessing would have done as well. This is recorded as evidence that the idioms are not recognised, not as a setback on the way to a pass.`
-              : `Above the ${IDIOM_FAIL}-of-${IDIOM_ITEMS} floor, so this sitting is not evidence either way. Recognition is not use: the milestone stays open until the idioms turn up in speech or writing, and this drill has no way to check that.`}
+              ? `At or below ${IDIOM_FAIL} of ${IDIOM_ITEMS} on a four-way choice, guessing would have done as well. This tells you the idioms aren't recognised yet — it is information, not a step backwards.`
+              : `Above the ${IDIOM_FAIL}-of-${IDIOM_ITEMS} bottom mark, so this doesn't settle either way. Recognising an idiom is not the same as using it: the goal stays open until the idioms turn up in your own speech or writing, which this drill cannot check.`}
           </p>
           <button type="button" className={cn(PRIMARY, "mt-3")} onClick={restart}>
-            Sit it again
+            Try again
           </button>
         </article>
       ) : null}

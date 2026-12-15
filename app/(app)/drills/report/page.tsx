@@ -58,10 +58,10 @@ export default async function ReportPage({
             The bar, and what is missing from it
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            <span className="font-medium text-foreground">The milestone</span> asks for a 400-character
+            <span className="font-medium text-foreground">The goal</span> asks for a 400-character
             report summarised with 85% of its key facts. A summary cannot be graded in a browser, so
-            this drill asks the facts directly: {REPORT_PASS} of {REPORT_QUESTIONS} is recorded as met,
-            six or fewer as failed, seven or eight is unjudged.
+            this drill asks the facts directly: {REPORT_PASS} of {REPORT_QUESTIONS} counts as met, six
+            or fewer as missed, and seven or eight counts for neither.
           </p>
           <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
             That substitution is not free. Answering ten questions is easier than writing a

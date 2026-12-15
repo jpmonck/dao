@@ -62,9 +62,9 @@ export default async function NewsListeningPage({
             The bar, and what this is not
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            <span className="font-medium text-foreground">The milestone</span> asks for six
-            questions on an unseen two-minute broadcast, no transcript. Five of six is recorded as
-            met; two or fewer is recorded as failed; three or four is unjudged.
+            <span className="font-medium text-foreground">The goal</span> asks for six questions on
+            an unseen two-minute broadcast, no transcript. Five of six counts as met; two or fewer as
+            missed; three or four counts for neither.
           </p>
           <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
             It is not a real broadcast: the bulletin is written for this drill and read by a

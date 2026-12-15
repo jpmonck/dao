@@ -186,17 +186,17 @@ export function SyllableCountDrill({ item }: SyllableCountDrillProps) {
  ? "Within 10% — bar met"
  : verdict === "fail"
  ? "Far out — well past 30%"
- : "Between the bars — not judged"}
+ : "In between — nothing recorded"}
  </h2>
  <p className="mt-2 text-sm">
  {item.syllables} syllables in all; your total was {error} out, {Math.round(ratio * 100)}%.
  </p>
  <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
  {verdict === "pass"
- ? `The milestone asks for a thirty-second clip shadowed with the syllable count matched within 10%, and ${Math.round(ratio * 100)}% is that. Shadowing itself was not checked — nothing was recorded of your voice — so this is the counting half: you heard where the boundaries were.`
- : verdict === "fail"
- ? "Thirty per cent out is not a slow reader's error, it is a listener counting words or estimating from the length of the clip. That is a real falsification of segmenting fast speech, whatever the vocabulary."
-                : "Ten per cent is the bar and thirty is the floor; between them nothing is recorded. Being twenty syllables out of a hundred and twenty is a near miss, not an absence."}
+              ? `The goal is a thirty-second clip shadowed with the syllable count matched within 10%, and ${Math.round(ratio * 100)}% does that. Shadowing itself was not checked — nothing was recorded of your voice — so this is the counting half: you heard where the boundaries were.`
+              : verdict === "fail"
+                ? "Thirty per cent out is not a slip by a slow listener; it usually means counting words or guessing from the length of the clip. That means the fast-speech boundaries weren't caught this time, whatever the vocabulary."
+                : "Ten per cent is the pass mark and thirty is the bottom mark; between them nothing is recorded. Twenty syllables out of a hundred and twenty is a near miss, not a failure."}
           </p>
           <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
             What this cannot measure: syllable counting is where segmentation fails first, but it is

@@ -27,10 +27,10 @@ export function NewsListeningDrill({ item }: NewsListeningDrillProps) {
       copy={{
         noun: "about two minutes",
         hint: "One unbroken bulletin read at natural speed. Pause and replay as much as you like; the transcript appears only after the sixth question.",
-        pass: "The milestone asks for six questions on an unseen two-minute broadcast with no transcript, and five of six is that. This is one bulletin; a single bulletin is one observation, not a habit.",
-        fail: "Two or fewer of six is a real falsification: the broadcast was not followed, whatever the reason. The transcript below is for study, not another attempt — the answers to this bulletin are now on the page.",
+        pass: "Five of six is the pass mark for six questions on an unseen two-minute broadcast. This bulletin counts as a good sign, not a habit yet.",
+        fail: "Two or fewer of six means the broadcast wasn't followed this time, whatever the reason. The transcript below is for study, not another try — the answers are now on the page.",
         between:
-          "Neither the pass bar (five of six) nor the fail floor (two or fewer) was reached, so nothing is recorded. A near miss is not a claim that the capability is absent.",
+          "You landed between the pass mark (five of six) and the bottom (two or fewer), so nothing is recorded either way. A near miss is not proof you can't do this.",
         transcriptLabel: "Transcript and answers",
       }}
     />

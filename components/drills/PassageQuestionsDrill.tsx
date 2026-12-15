@@ -257,7 +257,7 @@ export function PassageQuestionsDrill({
             ? "Bar met"
             : verdict === "fail"
               ? "Well below the bar"
-              : "Between the bars — not judged"}
+              : "In between — nothing recorded"}
         </h2>
         <p className="mt-2 text-sm">
           {correct} of {item.questions.length} questions right.

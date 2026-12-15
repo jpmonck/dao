@@ -60,16 +60,16 @@ export default async function EssayPage({
             The bar, and why the wrong answers are plausible
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            <span className="font-medium text-foreground">The milestone</span> asks you to annotate ten
-            classical constructions in a modern essay and paraphrase each. Nine of ten is recorded as
-            met, six or fewer as failed, seven or eight is unjudged.
+            <span className="font-medium text-foreground">The goal</span> asks you to annotate ten
+            classical constructions in a modern essay and paraphrase each. Nine of ten counts as met,
+            six or fewer as missed, and seven or eight counts for neither.
           </p>
           <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-            Every distractor is the modern reading of the character in question — 未尝 taken as a plain
+            Every wrong option is the modern reading of the character in question — 未尝 taken as a plain
             negative, 但 taken as &quot;but&quot;, 至于 taken as &quot;up to&quot;. These are the
-            misreadings that make formal prose feel harder than it is, so a wrong answer is the
-            milestone failing rather than a trick. Writing classical prose yourself is not tested, and
-            the record says so.
+            misreadings that make formal prose feel harder than it is, so a wrong answer shows the
+            classical meaning slipping past rather than a trick question. Writing classical prose
+            yourself is not tested.
           </p>
         </section>
 

@@ -94,6 +94,18 @@ const FORBIDDEN: ReadonlyArray<{ label: string; pattern: RegExp; why: string }> 
     why: 'ids like "grammar.bei" and "lexicon.500" are keys in the capability graph, not names a learner has met. Use the milestone title or say what the drill measures.',
   },
   {
+    label: "research-verdict wording",
+    pattern:
+      /\bfalsification\b|\bnot judged\b|\bbetween the bars\b|\bcapability is absent\b/i,
+    why: 'a learner who misses a pass mark needs "not this time", not a reviewer\'s vocabulary for rejecting a hypothesis. A score in the middle writes nothing; say that in plain words.',
+  },
+  {
+    label: "research-verdict wording",
+    pattern:
+      /\bfalsification\b|\bnot judged\b|\bbetween the bars\b|\bcapability is absent\b/i,
+    why: 'a learner who misses a pass mark needs "not this time", not a reviewer\'s vocabulary for rejecting a hypothesis. A score in the middle writes nothing; say that in plain words.',
+  },
+  {
     label: "developer commands and storage keys",
     pattern:
       /\b(?:pnpm|npx)\s+[a-z:-]+|\bdao\.[a-z]+(?:\.[a-z0-9]+)+\b|\bin this checkout\b|\bnew seed\b|\b(?:HSK|course|dictionary|published|native|labelled|current)\s+corpus\b|\bcorpus\s+(?:size|coverage)\b/i,

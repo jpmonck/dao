@@ -158,9 +158,9 @@ export default async function ComplementDrillPage({
           <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
             Every answer is scored in this browser, and progress counts distinct items answered.
             Nothing is sent to a server; clearing this site&apos;s data clears the evidence with it.
-            The atlas can only <em>rule the milestone out</em> from this drill — near-chance choices
-            across fifteen items are a real falsification, but picking the right rewrite is not the
-            same as rewriting.
+            The atlas can only <em>rule the goal out</em> from this drill — near-chance choices
+            across fifteen items show it is not there yet, but picking the right rewrite is not the
+            same as producing one yourself.
           </p>
         </section>
       </div>

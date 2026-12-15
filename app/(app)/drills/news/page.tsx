@@ -61,7 +61,7 @@ export default async function NewsPage({
             The bar, and what is sampled
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            <span className="font-medium text-foreground">The milestone</span> asks for 95% of the
+            <span className="font-medium text-foreground">The goal</span> asks for 95% of the
             characters in an unseen 150-character news item recognised and 80% of its compounds
             glossed. Twenty characters is enough to express 95% — nineteen of twenty — and ten
             compounds enough to express 80% — eight of ten. Characters are sampled evenly through the
@@ -69,9 +69,9 @@ export default async function NewsPage({
             reading are excluded, because the pinyin table gives one reading each.
           </p>
           <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-            Below 70% of characters or 50% of compounds the item is recorded as failed — that is a
-            real falsification. Between the two the item is unjudged: a near miss is not a claim that
-            the capability is absent, and this page will not manufacture one.
+            Below 70% of characters or 50% of compounds counts as missed for this item. Between the
+            two, nothing is recorded either way: a near miss does not mean you cannot do this, and
+            this page will not pretend otherwise.
           </p>
         </section>
 

@@ -61,9 +61,9 @@ export default async function PodcastPage({
             The bar, and what this is not
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            <span className="font-medium text-foreground">The milestone</span> asks for a
-            three-minute conversation followed at 80% of its points. Eight of ten is recorded as met;
-            five or fewer as failed; six or seven is unjudged.
+            <span className="font-medium text-foreground">The goal</span> asks for a three-minute
+            conversation followed at 80% of its points. Eight of ten counts as met; five or fewer as
+            missed; six or seven counts for neither.
           </p>
           <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
             It is a scripted conversation read by two synthesised voices, not a podcast. There is no

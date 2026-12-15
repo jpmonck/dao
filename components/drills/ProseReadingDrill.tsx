@@ -256,7 +256,7 @@ export function ProseReadingDrill({ item }: ProseReadingDrillProps) {
               ? "Page read — bar met"
               : verdict === "fail"
                 ? "Below the bar"
-                : "Between the bars — not judged"}
+                : "In between — nothing recorded"}
           </h2>
           <p className="mt-2 text-sm">
             {charsCorrect} of {item.chars.length} characters ({Math.round((charsCorrect / item.chars.length) * 100)}%
@@ -264,10 +264,10 @@ export function ProseReadingDrill({ item }: ProseReadingDrillProps) {
           </p>
           <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
             {verdict === "pass"
-              ? `The milestone asks for a page of modern prose with under 3% unknown characters. ${PROSE_CHAR_PASS} of ${item.chars.length} tail characters is about 2.3% unknown across this page, and ${PROSE_WORD_PASS} of ${item.words.length} compounds means the page was understood, not just decoded. One page is one observation, not a habit.`
+              ? `The goal is a page of modern prose with fewer than 3% unknown characters. ${PROSE_CHAR_PASS} of ${item.chars.length} characters from the end is about 2.3% unknown across this page, and ${PROSE_WORD_PASS} of ${item.words.length} words means the page was understood, not just sounded out. One page is a good sign, not a habit yet.`
               : verdict === "fail"
-                ? "This is below the milestone's 3% unknown. That is a real falsification of reading at this level: the page was not read, whatever the reason. The answers are now on screen, so this passage is for study; the next sitting on it is not evidence."
-                : "Neither bar was reached, so nothing is recorded. Close is not absent."}
+                ? "This is below the 3% unknown mark. The page wasn't read this time, whatever the reason. The answers are now on screen, so this passage is for study; a second try on the same page won't count."
+                : "Neither mark was reached, so nothing is recorded either way. Close is not the same as not being able to."}
           </p>
 
           <details className="mt-4">

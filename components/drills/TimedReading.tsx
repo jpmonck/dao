@@ -206,7 +206,7 @@ export function TimedReading({ passage, point = READING_SENTENCES_POINT }: Timed
           <ul className="mt-3 space-y-1 text-sm text-muted-foreground">
             <li>
               {passage.characters} characters, {Math.round(allowanceMs / 1000)} seconds — the
-              milestone&rsquo;s 300 characters in four minutes, scaled to this passage.
+              target is 300 characters in four minutes, scaled to this passage.
             </li>
             <li>
               {passage.questions.length} comprehension questions afterwards. The passage stays on
@@ -362,9 +362,9 @@ export function TimedReading({ passage, point = READING_SENTENCES_POINT }: Timed
                   floorMs / 1000,
                 )}s it takes anyone to read this much — around 300 characters a minute is already past native speed. Since the passage stays on screen, a clock this short says the text was read during the questions. Read it first next time and it counts; the score is kept either way.`
               : passed
-              ? `That clears the milestone's own bar for this passage: ${Math.round(
+              ? `That meets the goal for this passage: ${Math.round(
                   READING_PASS * 100,
-                )}% comprehension inside ${Math.round(allowanceMs / 1000)} seconds. One passage is a sitting, not proof of the level, so keep reading.`
+                )}% comprehension inside ${Math.round(allowanceMs / 1000)} seconds. One passage is one reading, not proof of the level, so keep reading.`
               : correctCount / passage.questions.length < READING_PASS
                 ? `Under the ${Math.round(READING_PASS * 100)}% bar. The sentences each answer was checked against are under the questions, so re-read before trying another passage.`
                 : `Above the ${Math.round(READING_PASS * 100)}% bar, but ${formatClock(

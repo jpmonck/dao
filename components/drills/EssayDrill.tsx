@@ -29,10 +29,10 @@ export function EssayDrill({ item }: EssayDrillProps) {
         answers: "The essay and the answers",
         translation: "Translation",
         hint: "Read it as often as you like; once you start, the essay comes off the screen. Each question quotes a phrase from it.",
-        pass: "The milestone asks you to annotate ten classical constructions in a modern essay and paraphrase each. Nine of ten, with the paraphrase chosen from four, is that — and each wrong option was the modern reading of the character, which is the misreading this milestone is about. Writing classical prose yourself was not tested.",
-        fail: "Six or fewer of ten means the classical patterns were read as their modern homographs: 未尝 as 'never', 但 as 'but', 至于 as 'up to'. That is a real falsification of the milestone's claim, whatever the vocabulary. The essay and the answers are below, so it is now study material.",
+        pass: "Nine of ten is the pass mark for spotting ten classical patterns in a modern essay and saying what each one means here. Each wrong option was the modern reading of the character — the exact misreading this exercise targets. Writing classical prose yourself was not tested.",
+        fail: "Six or fewer of ten means the classical patterns were read as their modern lookalikes: 未尝 as 'never', 但 as 'but', 至于 as 'up to'. That means the classical layer wasn't caught this time, whatever the vocabulary. The essay and the answers are below, so it is now study material.",
         between:
-          "Seven or eight is above the fail floor and below the bar, so nothing is recorded. Register is a slow thing and a near miss is not evidence of absence.",
+          "Seven or eight is above the bottom mark and below the pass mark, so nothing is recorded either way. This kind of reading comes slowly, and close is not the same as not being able to.",
       }}
     />
   );

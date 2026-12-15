@@ -59,7 +59,7 @@ export default async function FastSpeechPage({
             Why counting syllables, and what it leaves out
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            <span className="font-medium text-foreground">The milestone</span> asks you to shadow a
+            <span className="font-medium text-foreground">The goal</span> asks you to shadow a
             thirty-second clip and match its syllable count within 10%. Nothing records your voice, so
             the shadowing half cannot be checked — the counting half can, and it is the half that
             fails first. If you cannot hear where the syllables are, shadowing is repetition of noise.
@@ -67,7 +67,7 @@ export default async function FastSpeechPage({
           <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
             The count is summed across the six segments: twelve syllables out of about a hundred and
             twenty is 10% and counts as met, thirty-six is 30% and counts as failed, and everything
-            between is left unjudged. Counting is not comprehension — a listener can count correctly
+            between counts for neither. Counting is not comprehension — a listener can count correctly
             and understand nothing — so the record says what it measured.
           </p>
         </section>

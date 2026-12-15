@@ -193,7 +193,7 @@ export function NewsDrill({ item }: NewsDrillProps) {
               ? "Both bars met"
               : verdict === "fail"
                 ? "Well below the bars"
-                : "Between the bars — not judged"}
+                : "In between — nothing recorded"}
           </h2>
           <p className="mt-2 text-sm">
             Characters{" "}
@@ -208,10 +208,10 @@ export function NewsDrill({ item }: NewsDrillProps) {
           </p>
           <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
             {verdict === "pass"
-              ? "This is the milestone's own bar: 95% of characters in an unseen 150-character news item read, and 80% of its compounds glossed. It is an estimate from twenty characters and ten words, not a count of every character in the text."
+              ? "That meets the bar: 95% of characters in an unseen 150-character news item read, and 80% of its compounds glossed. It is an estimate from twenty characters and ten words, not a count of every character in the text."
               : verdict === "fail"
-                ? "This is a real falsification: characters below 70% or compounds below 50% means the text was not read, whatever else is true elsewhere. Nothing above the bar was met either."
-                : `Meeting this needs ${Math.ceil(NEWS_CHAR_PASS * item.chars.length)} of ${item.chars.length} characters and ${Math.ceil(NEWS_WORD_PASS * item.words.length)} of ${item.words.length} compounds. Neither bar was reached, and neither failure threshold was crossed, so nothing is recorded — a near miss is not a claim that the capability is absent.`}
+                ? "This is below the mark: fewer than 70% of characters or 50% of compounds means the text wasn't read this time, whatever else may be true. The pass mark wasn't reached either."
+                : `Meeting this needs ${Math.ceil(NEWS_CHAR_PASS * item.chars.length)} of ${item.chars.length} characters and ${Math.ceil(NEWS_WORD_PASS * item.words.length)} of ${item.words.length} compounds. Neither the pass mark nor the bottom mark was reached, so nothing is recorded — close is not the same as not being able to.`}
           </p>
 
           <ul className="mt-4 grid gap-1 text-xs text-muted-foreground">
