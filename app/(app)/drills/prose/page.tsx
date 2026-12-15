@@ -70,12 +70,12 @@ export default async function ProsePage({
             stalls on every rare one.
           </p>
           <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-            The bar converts back to the milestone&apos;s own number. On this page a fifth of the
+            The bar converts back to the goal&apos;s own number. On this page a fifth of the
             characters are tail characters, so {PROSE_CHAR_PASS} of{" "}
             {PROSE_CHAR_QUESTIONS} of them is about 2.3% unknown across the page, inside the 3% the
-            milestone asks for. Missing {PROSE_CHAR_QUESTIONS - PROSE_CHAR_PASS + 2} is about 3.5%
-            and is recorded as failed. One page is one observation: a pass says this page was read,
-            not that novels are now easy.
+            goal asks for. Missing {PROSE_CHAR_QUESTIONS - PROSE_CHAR_PASS + 2} is about 3.5% and
+            counts as not met. One page is one reading: a pass says this page was read, not that
+            novels are now easy.
           </p>
         </section>
 

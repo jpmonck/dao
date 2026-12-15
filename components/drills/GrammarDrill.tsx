@@ -247,7 +247,6 @@ export function GrammarDrill({ exercises }: GrammarDrillProps) {
               <li key={point.grammarId} className="flex items-center justify-between gap-3 py-2">
                 <div className="min-w-0">
                   <p className="break-words text-sm font-medium">{point.grammarTitle}</p>
-                  <p className="text-xs text-muted-foreground">{point.grammarId}</p>
                 </div>
                 <div className="flex shrink-0 items-center gap-2">
                   <span className="text-sm tabular-nums">
@@ -280,7 +279,7 @@ export function GrammarDrill({ exercises }: GrammarDrillProps) {
               {KIND_LABEL[exercise.kind]}
             </span>
             <span className="min-w-0 break-words text-xs text-muted-foreground">
-              {exercise.grammarId} · {exercise.grammarTitle}
+              {exercise.grammarTitle}
             </span>
           </div>
 
@@ -380,19 +379,11 @@ export function GrammarDrill({ exercises }: GrammarDrillProps) {
                     {exercise.exampleZh}
                   </span>
                 </p>
-                <p className="mt-2 text-sm">
-                  <span className="font-medium">{exercise.grammarTitle}</span>{" "}
-                  <span className="text-muted-foreground">({exercise.grammarId})</span>
-                </p>
+                <p className="mt-2 text-sm font-medium">{exercise.grammarTitle}</p>
                 <p className="mt-1 text-sm text-muted-foreground">
                   {exercise.explanation
                     ? `"${exercise.explanation}"`
-                    : "No explanation is recorded for this point yet."}
-                  {exercise.explanationSource === "auto-drafted" ? (
-                    <span className="ml-1 font-medium text-warning">
-                      Auto-drafted explanation, needs review.
-                    </span>
-                  ) : null}
+                    : "No explanation is written for this point yet."}
                 </p>
                 {exercise.trap ? (
                   <p className="mt-2 rounded-chip border border-warning/40 bg-warning/5 p-2 text-sm leading-relaxed">

@@ -30,8 +30,8 @@ const SLOT_STYLES: Record<string, string> = {
 const SLOT_LABEL: Record<string, string> = {
   review: "Retrieval",
   repair: "Repair",
-  primary: "Today's milestone",
-  breadth: "Second domain",
+  primary: "Today's goal",
+  breadth: "Another skill",
 };
 
 const BUDGETS = [10, 25, 45, 60, 90, 120] as const;
@@ -101,14 +101,14 @@ export function AtlasDay() {
   function checkDrills() {
     const proposals = measureMilestones(readPracticeLog(), new Date(), readWritingProgress());
     if (proposals.length === 0) {
-      setNote("No drill has reached a decisive threshold yet. Keep going; this is not a verdict.");
+      setNote("No drill has a clear result yet. Keep going — this isn't a verdict on you.");
       return;
     }
 
     const latest = resolveEvidence(records);
     const changed = proposals.filter((entry) => latest.get(entry.milestoneId)?.status !== entry.status);
     if (changed.length === 0) {
-      setNote("Drill evidence already matches what the plan knows. Nothing new.");
+      setNote("Your drills already match what the plan knows. Nothing new.");
       return;
     }
 
@@ -231,7 +231,7 @@ export function AtlasDay() {
 
             {block.evidence ? (
               <p className="mt-1.5 border-t border-current/10 pt-1.5 text-xs leading-relaxed opacity-80">
-                <span className="font-semibold uppercase tracking-wide">Clears it: </span>
+                <span className="font-semibold uppercase tracking-wide">What proves it: </span>
                 {block.evidence}
               </p>
             ) : null}
@@ -252,7 +252,7 @@ export function AtlasDay() {
                 >
                   Not yet
                 </button>
-                <span className="text-muted-foreground">self-reported</span>
+                <span className="text-muted-foreground">your own report</span>
               </div>
             ) : null}
           </li>
@@ -272,21 +272,21 @@ export function AtlasDay() {
           onClick={checkDrills}
           className="rounded-chip border border-border px-3 py-1.5 text-sm font-medium hover:bg-secondary"
         >
-          Check drills for measured evidence
+          Check my drills
         </button>
         <span className="text-xs leading-relaxed text-muted-foreground">
-          Reads tone, listening and grammar results from this browser. Only
-          decisive results count; a near miss is not a failure.
+          Looks at your tone, listening and grammar results from this browser. Only clear
+          results count; a near miss is not a failure.
         </span>
       </div>
 
       <details className="mt-4 rounded-chip border border-border bg-card p-3">
         <summary className="cursor-pointer py-1 text-sm font-medium">
-          Blocked on something that failed elsewhere
+          Something else isn&apos;t working yet
         </summary>
         <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-          A failure is evidence, and the planner answers it with the cause rather
-          than with more of the same. Pick what went wrong.
+          When a goal doesn&apos;t stick, the fix is often a different skill. Pick what went
+          wrong.
         </p>
         <div className="mt-2 flex flex-wrap gap-1.5">
           {MILESTONES.filter((milestone) => milestone.remediate.length > 0)

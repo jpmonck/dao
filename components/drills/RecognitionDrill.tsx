@@ -132,7 +132,7 @@ export function RecognitionDrill({
         what="characters read"
         note={`Every bar met: ${CHAR_READ_ITEMS} distinct characters at ${Math.round(
           CHAR_READ_PASS * 100,
-        )}%+ with the right reading and sense. The milestone is recorded in the atlas.`}
+        )}%+ with the right reading and sense. It's recorded in the atlas.`}
       />
 
       <div className="rounded-panel border border-border bg-card">

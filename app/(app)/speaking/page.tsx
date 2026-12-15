@@ -129,7 +129,7 @@ export default async function SpeakingLoopPage({
               <span className="font-medium text-foreground">Typed answers are rehearsal.</span> They
               are checked for content, kept in your own record so a teacher can see them, and
               labelled as typed — but they are never counted as speaking evidence and cannot count
-              toward the milestone.
+              toward the speaking goal.
             </li>
             <li>
               <span className="font-medium text-foreground">The recogniser is not everywhere.</span>{" "}
@@ -187,7 +187,7 @@ export default async function SpeakingLoopPage({
         <section className="mt-8 border-t border-border pt-6">
           <h2 className="text-sm font-semibold">Why this is not the eight-minute roleplay</h2>
           <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-            The milestone asks a stranger to understand you for eight unscripted minutes. A browser
+            The goal asks a stranger to understand you for eight unscripted minutes. A browser
             cannot stage that. What this loop does measure is the first half: twelve distinct
             prompts, unseen, answered on the first try without repetition. Three loops at{" "}
             <span className="font-medium text-foreground">eleven of twelve understood</span> is the

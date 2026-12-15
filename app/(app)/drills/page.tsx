@@ -90,7 +90,7 @@ export default function DrillsPage() {
  <h2 className="text-base font-semibold">Tones across voices</h2>
  <p className="mt-1 text-sm text-text-muted">
  One syllable, four tones on offer, six recorded voices you have not met.
- The milestone asks for 80% on exactly this; the tone-pair drill cannot
+ The goal asks for 80% on exactly this; the tone-pair drill cannot
  stand in for it, because two options leave a coin toss looking like skill.
  </p>
  <p className="mt-3 text-xs text-text-muted">
@@ -290,7 +290,7 @@ export default function DrillsPage() {
  </p>
  <p className="mt-3 text-xs text-text-muted">
             Fail-only: twenty or fewer of fifty is at chance and is recorded as a failure; anything
-            better writes nothing, because recognising an idiom is not using it and the milestone is
+            better writes nothing, because recognising an idiom is not using it and the goal is
             about use.
  </p>
  <Link
@@ -348,7 +348,7 @@ export default function DrillsPage() {
  </p>
  <p className="mt-3 text-xs text-text-muted">
             Third-tone sandhi and the 一/不 shifts are deliberately absent, so this can rule the
-            milestone out and never clear it.
+            goal out and never clear it.
  </p>
  <Link
  href="/drills/tones-connected"
@@ -386,7 +386,7 @@ export default function DrillsPage() {
  </p>
  <p className="mt-3 text-xs text-text-muted">
  {complements.result} result · {complements.direction} direction · {complements.potential}{" "}
- potential. Choosing a rewrite can rule the milestone out; it cannot clear it.
+ potential. Choosing a rewrite can rule the goal out; it cannot clear it.
  </p>
  <Link
  href="/drills/complements"

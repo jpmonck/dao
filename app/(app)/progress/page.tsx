@@ -67,7 +67,7 @@ export default async function ProgressPage() {
  Progress & Achievements
  </h1>
  <p className="text-text-muted">
- Track your learning journey and celebrate your milestones
+            Track your learning journey and celebrate your wins
  </p>
  </div>
  {/* Stats Overview */}

@@ -75,7 +75,7 @@ export default async function BeiDrillPage({
           <p className="mt-1 text-sm leading-relaxed">
             Choosing among four renderings is recognition, not production. A right answer shows that
             you can spot a well-formed 把/被 sentence; it does not show that you can write one on
-            demand. The milestone's evidence also asks you to explain when 把, 被, or neither is
+            demand. The goal also asks you to explain when 把, 被, or neither is
             preferred, and that half is only sampled by the one-line reason shown after each answer —
             it is never elicited from you. Say the preference out loud before you move on.
           </p>

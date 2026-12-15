@@ -58,7 +58,7 @@ export default async function SandhiPage() {
             What this does not measure, and why it can only rule out
           </h2>
           <p className="mt-1 text-sm leading-relaxed">
-            The milestone names three things: third-tone sandhi, the 一 and 不 shifts, and
+            The goal names three things: third-tone sandhi, the 一 and 不 shifts, and
             neutral-tone reduction. This set contains the third — several phrases carry 的, 了, 们,
             呢 or a neutral second syllable — and none of the first two. Every phrase avoids 一, 不
             and third-tone + third-tone adjacency on purpose: the phrases are synthesised, and there
@@ -66,8 +66,8 @@ export default async function SandhiPage() {
             whose right answer nobody has checked is worse than no question.
           </p>
           <p className="mt-2 text-sm leading-relaxed">
-            So a high score here is real evidence of tone tracking at speed, but it is not the whole
-            milestone, and nothing above the bar is recorded. Below half, transcribing an
+            So a high score here shows real tone tracking at speed, but it is not the whole
+            goal, and nothing above the bar is recorded. Below half, transcribing an
             eight-syllable phrase is not happening, and that failure stands whatever the sandhi
             detail is.
           </p>

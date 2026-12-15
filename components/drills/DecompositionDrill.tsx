@@ -157,7 +157,7 @@ export function DecompositionDrill({
         what="characters taken apart"
         note={`Every bar met: ${CHAR_DECOMPOSE_ITEMS} distinct characters at ${Math.round(
           CHAR_DECOMPOSE_PASS * 100,
-        )}%+ with the meaning-bearing part named. The milestone is recorded in the atlas.`}
+        )}%+ with the meaning-bearing part named. It's recorded in the atlas.`}
       />
       {soundProgress && soundProgress.characters >= CHAR_DECOMPOSE_ITEMS && (
         <p className="px-1 text-xs text-muted-foreground">

@@ -75,22 +75,21 @@ function VocabStanding({ estimate, level }: { estimate: VocabEstimate | null; le
           <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
             {level === 500 ? (
               <>
-                <span className="font-medium text-foreground">The 500-word milestone</span> asks
-                you to {LEVEL_BAR[500]}. That is what this measures, so it can be recorded:{" "}
+                <span className="font-medium text-foreground">The 500-word goal</span> asks you to{" "}
+                {LEVEL_BAR[500]}. That is what this measures, so it can be recorded:{" "}
                 {estimate.rate >= VOCAB_PASS
                   ? `the 90% bar is met at ${rate}.`
                   : `the rate is ${rate}, under the 90% bar.`}{" "}
-                The other half of the milestone — producing forty of them unprompted — was not
-                tested.
+                The other half of the goal — producing forty of them unprompted — was not tested.
               </>
             ) : (
               <>
                 <span className="font-medium text-foreground">
-                  The {level.toLocaleString("en")}-word milestone
+                  The {level.toLocaleString("en")}-word goal
                 </span>{" "}
                 asks you to {LEVEL_BAR[level]}, not to recognise a list. A recognition test cannot
                 pass that, so nothing is recorded above the bar — but if the estimate cannot reach{" "}
-                {level.toLocaleString("en")} words, it rules the milestone out, and the atlas says so.
+                {level.toLocaleString("en")} words, it rules the goal out, and the atlas says so.
               </>
             )}
           </p>

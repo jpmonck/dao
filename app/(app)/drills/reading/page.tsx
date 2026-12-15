@@ -139,7 +139,7 @@ export default async function ReadingPage({
             can follow a passage and still miss the one detail a question turns on, and
             the reverse. The passage stays on screen while you answer, so this is
             comprehension of what you read rather than memory of it. And one passage is a
-            sitting — the milestone&rsquo;s bar is met by this passage, not certified for
+            sitting — the pass mark is met by this passage, not certified for
             the level. Only the first sitting on a passage counts as evidence, because
             after the answers are shown a second run measures this page.
           </p>

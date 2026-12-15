@@ -195,7 +195,7 @@ export default async function CharactersDrillPage({
           <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted-foreground">
             Neither test asks you to say anything out loud, so neither can tell you whether your
             pronunciation is right. Recognition and production come apart: you can read 2,000
-            characters and be unable to write fifty. The atlas keeps those as separate milestones
+            characters and be unable to write fifty. The atlas keeps those as separate goals
             for exactly that reason, and the writing ones are measured by dictation instead.
           </p>
           <nav aria-label="Related" className="mt-3 flex flex-wrap gap-2">

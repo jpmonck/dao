@@ -85,7 +85,7 @@ export default async function ComplementDrillPage({
           </h2>
           <p className="mt-1 text-sm leading-relaxed">
             Choosing among four rewrites is recognition, not production — it cannot show that you can
-            write 想不出来 when the moment comes. The milestone&rsquo;s second half, narrating a
+            write 想不出来 when the moment comes. The goal&rsquo;s second half, narrating a
             sequence with directionals, is not tested here at all: no page does it yet, and this one
             will not pretend otherwise.
           </p>

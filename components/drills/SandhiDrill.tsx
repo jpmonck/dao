@@ -126,8 +126,8 @@ export function SandhiDrill({ items }: SandhiDrillProps) {
             {correctCount} of {answered} phrases transcribed exactly ({Math.round(rate * 100)}%).
           </p>
           <p className="mt-1 text-xs text-muted-foreground">
-            The milestone&apos;s bar is 75% of twelve. This drill deliberately leaves out third-tone
-            sandhi and the 一/不 shifts, so even a perfect score here cannot clear it — only rule it
+            The pass mark is 75% of twelve. This drill deliberately leaves out third-tone sandhi
+            and the 一/不 shifts, so even a perfect score here cannot clear the goal — only rule it
             out. See the note above the set.
           </p>
           <ul className="mt-4 divide-y divide-border text-sm">

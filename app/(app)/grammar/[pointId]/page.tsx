@@ -112,7 +112,7 @@ export default async function GrammarPointPage({ params }: PageProps) {
                   ? "Official English"
                   : point.explanationSource === "authored"
                     ? "Written for this course"
-                    : "Draft explanation; pattern and examples are official"}
+                    : "Course note; the pattern and examples are official"}
               </span>
             </div>
             <p className="mt-2 text-base leading-relaxed text-foreground/85">

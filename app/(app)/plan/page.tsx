@@ -67,12 +67,12 @@ export default function PlanPage() {
 
         <section aria-labelledby="atlas-day-heading" className="mt-12">
           <h2 id="atlas-day-heading" className="text-lg font-semibold">
-            Or let the graph decide
+            Or let the map decide
           </h2>
           <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-            The plan above walks the course. This one walks the atlas: pick a
-            trail, and it schedules the milestone that unblocks the most, in the
-            domain that is furthest behind. Tell it something failed and it
+            The plan above follows the course. This one follows the atlas: pick a
+            route, and it schedules the goal that unlocks the most, in the skill
+            that is furthest behind. Tell it something isn&apos;t working and it
             answers with the cause instead of more of the same.
           </p>
           <div className="mt-4 rounded-panel border border-border bg-card p-4">
@@ -87,8 +87,8 @@ export default function PlanPage() {
           <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted-foreground">
             Minutes today is a mood. A shape is a decision: how much you will do
             every week, for how long, and what that implies for the calendar. It
-            is the same evidence, scheduled at a different volume. Eight hours a
-            day is available here — it composes four sittings with real breaks,
+            is the same work, scheduled at a different volume. Eight hours a
+            day is available here — it splits into four sittings with real breaks,
             because one eight-hour block does not work.
           </p>
           <div className="mt-4 rounded-panel border border-border bg-card p-4">
@@ -110,7 +110,7 @@ export default function PlanPage() {
               Open review
             </Link>
             . Everything — review, the next lesson, tone repair and speaking —
-            works from local evidence.{" "}
+            works from what you do in this browser.{" "}
             <Link href="/placement" className="font-medium text-primary underline underline-offset-4">
               Take the placement ladder
             </Link>{" "}
@@ -129,7 +129,7 @@ export default function PlanPage() {
             Sit a practice paper
           </Link>
           <Link href="/progress" className="rounded-chip border border-border px-3 py-1.5 font-medium hover:bg-secondary">
-            Your evidence
+            Your progress
           </Link>
           <Link href="/roadmap" className="rounded-chip border border-border px-3 py-1.5 font-medium hover:bg-secondary">
             The ninety-day arc

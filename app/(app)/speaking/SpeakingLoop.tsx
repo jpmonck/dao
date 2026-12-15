@@ -958,7 +958,7 @@ export function SpeakingLoop({
                     </div>
                     <p className="text-[11px] leading-relaxed text-muted-foreground">
                       Typed answers are rehearsal: the words are checked, but the run is not saved
-                      as speaking evidence and cannot count toward the speaking milestone.
+                      as speaking evidence and cannot count toward the speaking goal.
                     </p>
                   </form>
                 )}
@@ -985,9 +985,9 @@ export function SpeakingLoop({
           {progress.understood} of {progress.required} distinct prompts understood on the first
           attempt.{" "}
           {progress.passed
-            ? "The conversation path of the speaking milestone is satisfied."
+            ? "The speaking goal is met for this part."
             : progress.missing > 0
-              ? `${progress.missing} more distinct ${progress.missing === 1 ? "prompt" : "prompts"} before the milestone can be judged. Only spoken first answers count.`
+              ? `${progress.missing} more distinct ${progress.missing === 1 ? "prompt" : "prompts"} before this can be judged. Only spoken first answers count.`
               : "The twelve prompts are in the log, but the rate is below the pass bar. Re-trying does not raise it; a later spoken loop replaces the answer."}
         </p>
       )}
@@ -1114,7 +1114,7 @@ function Scorecard({
       {typedOnly && (
         <div className="rounded-chip border border-warning/40 bg-warning/10 px-3 py-2 text-xs leading-relaxed text-warning">
           Nothing was spoken in this run. It is a rehearsal: no speaking evidence was recorded, and
-          the milestone did not move.
+          your progress did not move.
         </div>
       )}
 
@@ -1202,21 +1202,21 @@ function Scorecard({
       {progress && (
         <div className="rounded-chip border border-border bg-background p-3">
           <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-            Progress toward the speaking milestone
+            Progress toward the speaking goal
           </p>
           <p className="mt-1 text-sm leading-relaxed">
             {progress.understood} of {progress.required} distinct prompts understood on the first
             attempt.{" "}
             {progress.passed
-              ? "The conversation path of the milestone is satisfied."
+              ? "This part of the speaking goal is met."
               : progress.missing > 0
                 ? `${progress.missing} more distinct ${progress.missing === 1 ? "prompt" : "prompts"} before it can be judged. Three loops of four prompts, unseen, is the sample.`
                 : "The twelve prompts are recorded, but the rate is below the pass bar."}
           </p>
           <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground">
-            Latest answer per prompt wins; only the first spoken answer in a loop is written. This is
-            a proxy for the milestone&apos;s eight-minute unscripted roleplay, and the evidence record
-            says so.
+            Latest answer per prompt wins; only the first spoken answer in a loop is written. This
+            is a stand-in for the eight-minute unscripted conversation the goal asks for, and your
+            record notes that.
           </p>
         </div>
       )}
@@ -1282,8 +1282,8 @@ function RecurringNote({ recurring }: { recurring: RecurringCharacter[] }) {
         Each character opens its own page. Counted from the loops completed in this browser, and
         only on lines you spoke: the recogniser did not transcribe these characters. It hears
         words, not pitch, so the tones are where to listen next rather than a verdict. This is a
-        plan for the next loop, not speaking evidence — the milestone reads your spoken answers,
-        not this list.
+        plan for the next loop, not speaking evidence — your speaking progress comes from your
+        spoken answers, not this list.
       </p>
     </div>
   );

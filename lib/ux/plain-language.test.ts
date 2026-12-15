@@ -26,7 +26,7 @@ import { describe, it } from "node:test";
  *
  * Deliberately NOT banned, though they look similar:
  *   - "HSK band" and band numbers, which are the official syllabus's own words;
- *   - "milestone", "capability" and "node" on /atlas, where the model *is* the
+ *   - "goal", "stage" and "skill" on /atlas, where the map itself is the
  *     subject and each term is defined in the sentence next to it;
  *   - "CC-CEDICT" and "Unihan", which are citations of where the data came
  *     from — a claim about provenance, not a leak of our internals.
@@ -94,10 +94,9 @@ const FORBIDDEN: ReadonlyArray<{ label: string; pattern: RegExp; why: string }> 
     why: 'ids like "grammar.bei" and "lexicon.500" are keys in the capability graph, not names a learner has met. Use the milestone title or say what the drill measures.',
   },
   {
-    label: "research-verdict wording",
-    pattern:
-      /\bfalsification\b|\bnot judged\b|\bbetween the bars\b|\bcapability is absent\b/i,
-    why: 'a learner who misses a pass mark needs "not this time", not a reviewer\'s vocabulary for rejecting a hypothesis. A score in the middle writes nothing; say that in plain words.',
+    label: "editorial pipeline wording",
+    pattern: /\bauto-drafted\b/i,
+    why: '"auto-drafted, needs review" is a note for the person maintaining the course, not for a learner reading why a sentence is built that way.',
   },
   {
     label: "research-verdict wording",

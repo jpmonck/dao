@@ -45,7 +45,7 @@ export default function IdiomsPage() {
             {bank.length} idioms, each in a sentence
           </h1>
           <p className="text-base leading-relaxed text-muted-foreground">
-            The milestone asks for fifty idioms used correctly with the story behind each one. This
+            The goal asks for fifty idioms used correctly with the story behind each one. This
             page tests recognition — which idiom belongs in a sentence — and after each answer shows
             the story behind the image. It still cannot see you reach for one in speech.
           </p>
@@ -53,16 +53,16 @@ export default function IdiomsPage() {
 
         <section aria-labelledby="bar-heading" className="mt-6 rounded-panel border border-border bg-card p-4">
           <h2 id="bar-heading" className="text-base font-semibold">
-            Why this evidence can only be a failure
+            Why this can only rule a goal out
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            <span className="font-medium text-foreground">The milestone</span> is about production
-            — reaching for 未雨绸缪 at the moment it applies, and being able to tell where it came
-            from. A gap-fill cannot see either. So the rule is fail-only: at or below {IDIOM_FAIL} of{" "}
-            {IDIOM_ITEMS} on a four-way choice, guessing would have produced the same score, and that
-            is recorded as evidence the idioms are not recognised. Anything above the floor writes
-            nothing, because recognising fifty idioms is not the milestone and must not be banked as
-            if it were.
+            <span className="font-medium text-foreground">The goal</span> is about production —
+            reaching for 未雨绸缪 at the moment it applies, and being able to tell where it came
+            from. A gap-fill cannot see either. So only a very low score counts: at or below{" "}
+            {IDIOM_FAIL} of {IDIOM_ITEMS} on a four-way choice, guessing would have produced the
+            same score, and that is recorded to show the idioms are not recognised yet. Anything
+            above that writes nothing, because recognising fifty idioms is not the same as being
+            able to use them.
           </p>
           <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
             The distractors are curated, not random: three idioms from the same meaning
