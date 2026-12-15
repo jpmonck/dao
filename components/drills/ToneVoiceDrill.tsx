@@ -227,17 +227,17 @@ export function ToneVoiceDrill({
  {announcement}
  </div>
  <div role="status" className="rounded-chip border border-border bg-card p-5">
- <p className="text-sm font-medium">The recorded tone clips are not in this build.</p>
+ <p className="text-sm font-medium">The recorded tone clips are not here yet.</p>
  <p className="mt-1 text-sm text-muted-foreground">
  {coverage.ready
  ? `The clips exist (${coverage.clips} across ${coverage.talkers} talkers), but a 24-trial set could not be drawn from them.`
- : `This checkout has ${coverage.syllables} usable ${
+ : `There are ${coverage.clips} available ${
+ coverage.clips === 1 ? "clip" : "clips"
+ } (${coverage.syllables} ${
  coverage.syllables === 1 ? "syllable" : "syllables"
  } across ${coverage.talkers} ${
  coverage.talkers === 1 ? "talker" : "talkers"
- } (${coverage.clips} four-tone ${
- coverage.clips === 1 ? "clip" : "clips"
- }), so the drill has nothing to play.`}
+ }), which is not enough for a set, so the drill has nothing to play.`}
  </p>
  <p className="mt-2 text-sm text-muted-foreground">
  The exercise has to be a fixed recording of a real talker. Browser speech
@@ -275,7 +275,7 @@ export function ToneVoiceDrill({
  <p className="mt-2 text-sm text-muted-foreground">
  {overall >= 80
  ? "At or above the 80% screening bar for this set."
- : "Below the 80% screening bar for this set. Replay it before moving on."}
+ : "Below the 80% screening bar for this set. Run the set again before moving on."}
  </p>
  <p className="mt-2 text-sm text-muted-foreground">
  {results.length} trials over {talkersHeard}{" "}
@@ -321,7 +321,7 @@ export function ToneVoiceDrill({
  </button>
  </div>
  <p className="mt-2 text-xs text-muted-foreground">
- A new seed draws a fresh set of trials from the same recorded voices.
+ Drill again draws a fresh set of trials from the same recorded voices.
  </p>
  </section>
  </div>
@@ -369,8 +369,7 @@ export function ToneVoiceDrill({
  </button>
  </div>
         <p className="mt-2 text-xs text-muted-foreground">
-          There is no speed control: the clips play at natural speed. Space replays.
-          Keys 1 to 4 choose. Enter continues.
+          The clips play at natural speed. Space replays. Keys 1 to 4 choose. Enter continues.
         </p>
       </section>
       <FeedbackFlag

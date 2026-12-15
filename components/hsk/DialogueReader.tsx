@@ -563,9 +563,9 @@ export function DialogueReader({ dialogue }: { dialogue: DialogueData }) {
         </p>
       ) : missing.length > 0 ? (
         <p className="rounded-chip border border-border bg-muted/40 px-3 py-2 text-sm text-muted-foreground">
-          {missing.length === 1 ? "One line has" : `${missing.length} lines have`} no recording in
-          the published corpus. {missing.length === 1 ? "It is" : "They are"} marked below and left
-          silent — the text is the lesson, and no browser voice stands in for a clip.
+          {missing.length === 1 ? "One line has" : `${missing.length} lines have`} no recording
+          yet. {missing.length === 1 ? "It is" : "They are"} marked below and left silent — the
+          text is the lesson, and no browser voice stands in for a clip.
         </p>
       ) : null}
 

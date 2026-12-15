@@ -144,12 +144,13 @@ export default async function VocabularyPage({
             rule out.
           </p>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-            The order itself comes from a 50,000-entry subtitle corpus, not from the syllabus:{" "}
-            {source ? source.source : "the frequency feed has not been built in this checkout"}
-            {source ? `, ${source.licence}` : ""}. {corpus.toLocaleString("en")} words survive that
-            feed, which is why 20,000 can be measured at all — the syllabus list stopped at just over
-            ten thousand. Two honest consequences: subtitles are dialogue, so spoken vocabulary is
-            over-weighted against written; and{" "}
+            The order itself comes from a 50,000-line list of film and TV subtitles, not from the
+            syllabus:{" "}
+            {source ? source.source : "the frequency list is not available yet"}
+            {source ? `, ${source.licence}` : ""}. {corpus.toLocaleString("en")} words remain after
+            that list is cleaned, which is why 20,000 can be measured at all — the syllabus list
+            stopped at just over ten thousand. Two honest consequences: subtitles are dialogue, so
+            spoken vocabulary is over-weighted against written; and{" "}
             {source ? source.stats.droppedWithoutGloss.toLocaleString("en") : "several thousand"}{" "}
             Chinese tokens in the source are phrases no dictionary glosses (这是, 我要), so they are
             dropped before ranking rather than asked with invented meanings. Answers recorded before

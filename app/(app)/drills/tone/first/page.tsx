@@ -100,7 +100,7 @@ export default function FirstTonesPage() {
             No account, no microphone. The clips are recorded human voices —{" "}
             {talkers.length} of them — because a tone you can only hear in one voice is
             one you will lose the first time someone else speaks.{" "}
-            {clipCount > 0 ? `${clipCount} clips are loaded for this lesson.` : null}
+            {clipCount > 0 ? `This lesson uses ${clipCount} recorded clips.` : null}
           </p>
           <FeedbackFlag
             surface="drill"

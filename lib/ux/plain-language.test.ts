@@ -95,8 +95,9 @@ const FORBIDDEN: ReadonlyArray<{ label: string; pattern: RegExp; why: string }> 
   },
   {
     label: "developer commands and storage keys",
-    pattern: /\b(?:pnpm|npx)\s+[a-z:-]+|\bdao\.[a-z]+(?:\.[a-z0-9]+)+\b/i,
-    why: "how to record a clip or name a localStorage key is for the person running the build, not for a learner looking at a missing-audio notice or an exam result.",
+    pattern:
+      /\b(?:pnpm|npx)\s+[a-z:-]+|\bdao\.[a-z]+(?:\.[a-z0-9]+)+\b|\bin this checkout\b|\bnew seed\b|\b(?:HSK|course|dictionary|published|native|labelled|current)\s+corpus\b|\bcorpus\s+(?:size|coverage)\b/i,
+    why: "how to record a clip, name a localStorage key, reshuffle with a seed or call the material a corpus is for the person running the build, not for a learner looking at a missing-audio notice or an exam result.",
   },
 ];
 

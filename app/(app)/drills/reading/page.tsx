@@ -68,7 +68,7 @@ export default async function ReadingPage({
             Reading speed and comprehension are usually checked separately, which lets a
             slow, accurate reader and a fast, lost one both claim the same level. This
             does both at once: a passage of at least 300 characters, a clock you stop
-            yourself, then ten questions. The milestone&rsquo;s bar is{" "}
+            yourself, then ten questions. The bar is{" "}
             {Math.round(READING_PASSAGE_SECONDS / 60)} minutes for 300 characters at 90%
             comprehension, so the questions are the part that cannot be talked past.
           </p>
@@ -76,9 +76,9 @@ export default async function ReadingPage({
 
         {readiness.usable.length === 0 ? (
           <p className="mt-6 rounded-chip border border-border bg-card p-4 text-sm text-muted-foreground">
-            No passage in this checkout clears the 300-character bar. The corpus&rsquo;s
-            longest is {readiness.longest} characters, so the drill would be a shorter,
-            easier test wearing the milestone&rsquo;s name, and it is not offered.
+            No passage reaches 300 characters yet. The longest is {readiness.longest}{" "}
+            characters, so the drill would be a shorter, easier test under the same name; it is not
+            offered until a long enough passage exists.
           </p>
         ) : (
           <>

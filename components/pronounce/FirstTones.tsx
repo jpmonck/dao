@@ -263,13 +263,12 @@ export function FirstTones({ words, syllable, clipCount }: Props) {
  if (ordered.length < 4 || clipCount < 8) {
  return (
  <div role="status" className="rounded-chip border border-border bg-card p-5">
- <p className="text-sm font-medium">The recorded tone clips are not in this build.</p>
- <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-            This lesson needs the same syllable in all four tones, recorded by several
-            talkers. Those recordings are not in this build yet. A synthesized substitute is
-            deliberately not used here: it would teach one machine voice and then grade every real
-            one as wrong.
- </p>
+      <p className="text-sm font-medium">The recorded tone clips are not here yet.</p>
+      <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+            This lesson needs the same syllable in all four tones, recorded by several talkers. A
+            synthesized substitute is deliberately not used here: it would teach one machine voice
+            and then grade every real one as wrong.
+      </p>
  <Link href="/drills/tone?band=1" className={cn(prim, "mt-4")}>
  Try the tone drill instead
  </Link>
@@ -290,7 +289,7 @@ export function FirstTones({ words, syllable, clipCount }: Props) {
  tabIndex={-1}
  className="text-xl font-semibold outline-none"
  >
- You can hear the difference
+ {overall >= 75 ? "You can hear the difference" : "Not yet — keep listening"}
  </h2>
  <p className="mt-1 text-sm text-muted-foreground">
  {correctCount} of {results.length} correct ({overall}%) across {talkersHeard}{" "}

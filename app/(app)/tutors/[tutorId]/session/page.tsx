@@ -64,7 +64,7 @@ export default async function TutorSessionPage({
       <div className="mx-auto w-full max-w-3xl px-4 pb-10 sm:px-6">
         <p className="text-xs leading-relaxed text-muted-foreground">
           {tutor.displayName} is a simulated persona, not a real teacher, and this session is scripted
-          from the HSK corpus rather than generated.{" "}
+          from the course material rather than generated.{" "}
           <Link href={`/hsk/${unit.band === 7 ? "7-9" : unit.band}`} className="underline underline-offset-4">
             Change band
           </Link>

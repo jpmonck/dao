@@ -16,6 +16,7 @@ import { plainPinyin, splitSyllables, toneSequence } from "../content/pinyin";
 import {
   buildMinimalPairIndex,
   describeConfusion,
+  describeSequenceMiss,
   getMinimalPairStats,
   mulberry32,
   pickContrastPairs,
@@ -307,6 +308,16 @@ test("describeConfusion names the common 2-3, 3-4 and 1-4 swaps", () => {
   assert.match(describeConfusion([4, 1]), /first and fourth/i);
   assert.ok(describeConfusion([1, 2]).length > 20);
   assert.ok(describeConfusion([]).length > 20);
+});
+
+test("describeSequenceMiss only claims the rest matched when it did", () => {
+  const oneSwap = describeSequenceMiss([3, 2], [4, 2]);
+  assert.match(oneSwap, /first syllable was third tone, not fourth tone/);
+  assert.match(oneSwap, /rest of the pattern matched/);
+
+  const twoSwaps = describeSequenceMiss([3, 2], [4, 1]);
+  assert.match(twoSwaps, /first syllable was third tone, not fourth tone/);
+  assert.doesNotMatch(twoSwaps, /rest of the pattern matched/);
 });
 
 test("mulberry32 is repeatable and stays in [0, 1)", () => {

@@ -331,7 +331,7 @@ export default async function GrammarDrillPage({
               <GrammarDrill exercises={exercises} />
             ) : (
               <p className="rounded-panel border border-dashed border-border p-6 text-sm text-muted-foreground">
-                No drill can be built for {label} with the current corpus. Try another band.
+                No drill can be built for {label} with the material available. Try another band.
               </p>
             )}
           </div>

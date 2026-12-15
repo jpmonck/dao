@@ -372,7 +372,7 @@ export function ConversationInterface({
             <p>
               This deployment has no model key, so a free-form tutor cannot answer. The
               scripted tutors run entirely in this browser — no account, no key, no server —
-              and the speaking loop grades unseen lines against the course corpus.
+              and the speaking loop checks new lines against the material the course teaches.
             </p>
             <div className="flex flex-wrap gap-2">
               <Link

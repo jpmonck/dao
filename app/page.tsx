@@ -17,7 +17,7 @@ import { displaySerif } from "@/lib/fonts/display";
 
 const STATS = [
   { value: "175", label: "units, HSK 1 through 7–9" },
-  { value: "10,940", label: "corpus words with pinyin, tone and gloss" },
+  { value: "10,940", label: "words with pinyin, tone and gloss" },
   { value: "593", label: "official grammar points, drilled from real examples" },
   { value: "1,151", label: "authored dialogue turns, all vocabulary-constrained" },
 ];
@@ -163,8 +163,8 @@ export default function LandingPage() {
           ))}
         </dl>
         <p className="mx-auto mt-6 max-w-2xl text-center text-sm text-text-muted">
-          Words, characters and grammar come from the official HSK lists and a
-          dictionary corpus. Nothing in a lesson is a generated sentence: the
+          Words, characters and grammar come from the official HSK lists and an
+          open dictionary. Nothing in a lesson is a generated sentence: the
           dialogue is authored under each unit&apos;s vocabulary, and the
           grammar drills quote the official examples verbatim.
         </p>

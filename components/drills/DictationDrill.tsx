@@ -154,8 +154,8 @@ export function DictationDrill({
 
       {current && !current.audio && (
         <p className="border-b border-border bg-warning/10 px-4 py-2 text-xs leading-relaxed text-warning">
-          This line has no recording in this checkout, so there is nothing to hear. Dictation needs
-          the recorded clip and does not substitute a synthesized voice.
+          This line has no recording yet, so there is nothing to hear. Dictation needs the recorded
+          clip and does not substitute a synthesized voice.
         </p>
       )}
 
@@ -340,9 +340,11 @@ function Alignment({ cells }: { cells: DictationCell[] }) {
                   ? '✓'
                   : cell.status === 'missing'
                     ? 'missing'
-                    : cell.homophone
-                      ? 'sound ✓'
-                      : `→ ${cell.target ?? ''}`}
+                    : cell.status === 'extra'
+                      ? 'extra'
+                      : cell.homophone
+                        ? 'sound ✓'
+                        : `→ ${cell.target ?? ''}`}
               </div>
             </div>
           );

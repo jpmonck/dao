@@ -194,7 +194,7 @@ export function PlacementTest({ test, band, count = test.maxItems }: PlacementTe
   if (total === 0) {
     return (
       <p role="alert" className="text-sm text-destructive">
-        The placement test could not be built from the corpus. Try again later.
+        The placement test could not be built from the course material. Try again later.
       </p>
     );
   }
@@ -391,7 +391,7 @@ export function PlacementTest({ test, band, count = test.maxItems }: PlacementTe
           </Link>
         </div>
         <p className="text-xs text-muted-foreground">
-          A new seed draws a different set of words from the same bands.
+          A retake draws a different set of words from the same bands.
         </p>
 
         {error ? (

@@ -507,8 +507,8 @@ export function TonePairDrill({
           </p>
           <p className="mt-1 text-sm text-muted-foreground">
             {mode === 1
-              ? "The corpus has fewer than two tones for every syllable in the selected band."
-              : "The corpus has fewer than two tone patterns for the two-syllable words in the selected band."}{" "}
+              ? "This band has no syllable taught in two or more tones yet."
+              : "This band has no pair of two-syllable words that differ only in tone yet."}{" "}
             Try another band or another contrast size.
           </p>
           <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -590,7 +590,8 @@ export function TonePairDrill({
             {modeToggle}
           </div>
           <p className="mt-2 text-xs text-muted-foreground">
-            A new seed reshuffles the trials; switching contrast size also draws a new set.
+            Drill again draws a fresh set of trials; switching contrast size also draws a new
+            set.
           </p>
         </section>
 

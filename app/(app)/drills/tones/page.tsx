@@ -71,7 +71,7 @@ export default async function ToneVoicesPage({
         <p className="mt-3 text-xs text-muted-foreground">
           {coverage.ready
             ? `${coverage.clips} clips from ${coverage.talkers} talkers are available; a set draws ${TRIAL_COUNT} trials, four per voice.`
-            : `The recorded clips are not in this checkout (${coverage.syllables} syllables, ${coverage.talkers} talkers, ${coverage.clips} clips). The drill stays closed rather than substituting browser speech.`}
+            : "The recorded clips are not here yet. The drill stays closed rather than substituting a browser voice."}
         </p>
 
         <section aria-labelledby="tone-voice-drill-heading" className="mt-8">

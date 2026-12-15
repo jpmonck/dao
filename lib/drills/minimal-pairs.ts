@@ -619,9 +619,12 @@ export function describeSequenceMiss(
   for (let i = 0; i < expected.length; i += 1) {
     if (expected[i] === chosen[i]) continue;
     const position = i === 0 ? "first" : i === 1 ? "second" : `syllable ${i + 1}`;
+    const restMatches = expected
+      .slice(i + 1)
+      .every((tone, offset) => tone === chosen[i + 1 + offset]);
     return `The ${position} syllable was ${toneName(expected[i])}, not ${toneName(
       chosen[i],
-    )}; the rest of the pattern matched.`;
+    )}${restMatches ? "; the rest of the pattern matched." : "."}`;
   }
   return "The tones matched; the characters differ.";
 }

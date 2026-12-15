@@ -410,10 +410,10 @@ export default function AtlasPage() {
             Why the library has to be tens of thousands of hours
           </h2>
           <p className="mt-1 max-w-3xl text-sm leading-relaxed text-muted-foreground">
-            Comprehension does not scale with corpus size, it scales with
-            coverage. A 100,000-hour library is not 100,000 usable hours for a
-            beginner — it is almost none. These are modelling estimates from the
-            coverage literature, not measurements of a labelled corpus.
+            Comprehension does not scale with how much material exists; it scales with
+            coverage. A 100,000-hour library is not 100,000 usable hours for a beginner — it
+            is almost none. These are estimates from research on coverage, not measurements of
+            a labelled collection of native text.
           </p>
 
           <div
@@ -422,12 +422,12 @@ export default function AtlasPage() {
             // take focus is unreachable for a keyboard user: they can see the
             // first two columns and no way to pan to the rest.
             role="region"
-            aria-label="Corpus coverage by tier"
+            aria-label="Coverage by vocabulary size"
             tabIndex={0}
           >
             <table className="w-full min-w-[42rem] border-collapse text-sm">
               <caption className="sr-only">
-                Usable fraction of the native corpus and library hours required, by tier
+                Usable share of native material and library hours required, by tier
               </caption>
               <thead>
                 <tr className="border-b border-border bg-muted/60 text-left">

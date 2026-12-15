@@ -131,7 +131,7 @@ export default async function ToneDrillPage({
           <p className="text-base leading-relaxed text-muted-foreground">
             {syllables === 1
               ? "Hear one syllable, then choose the character you heard. Every option uses the same sounds and differs only in tone, so the answer is in the pitch contour, not the spelling."
-              : "Hear a two-syllable word, then choose the word whose tone pattern you heard. Sandhi is applied: 3–3 is spoken and labelled 2–3, so the label matches the audio."}
+              : "Hear a two-syllable word, then choose the word whose tone pattern you heard. When two third tones meet, the first is spoken as second tone: 3–3 is heard and labelled 2–3, so the label matches the audio."}
           </p>
           <p className="text-sm leading-relaxed text-muted-foreground">
             This is a check, not a lesson: if you have never heard the four tones,
@@ -196,18 +196,17 @@ export default async function ToneDrillPage({
 
         {focus.length > 0 ? (
           <p className="mt-3 rounded-chip border border-warning/40 bg-warning/10 px-3 py-2 text-sm text-warning">
-            Focus set by your plan: {focus.map((tone) => toneName(tone)).join(" and ")}.
-            New sets will bias toward those tones.
+            Your plan is focusing on {focus.map((tone) => toneName(tone)).join(" and ")}.
+            New sets will lean toward those tones.
           </p>
         ) : null}
 
         <p className="mt-3 text-xs text-muted-foreground">
-          {sizeStats?.buckets ?? 0} playable{" "}
-          {syllables === 1 ? "single-tone" : "two-syllable"} buckets in the whole
-          corpus, {bandStats?.buckets ?? 0} playable in {BAND_LABELS[band]}, and{" "}
-          {bandStats?.items ?? 0} source items in this band.
+          There are {bandStats?.buckets ?? 0} tone contrasts at {BAND_LABELS[band]} — words that
+          share every sound and differ only in tone ({sizeStats?.buckets ?? 0} across the whole
+          course).
           {bandStats && bandStats.buckets < 10
-            ? " This band is thin; fewer than ten contrasts can be drawn from it."
+            ? " Fewer than ten here means the drill has a small pool to draw from."
             : null}
         </p>
         <p className="mt-1 text-xs text-muted-foreground">
