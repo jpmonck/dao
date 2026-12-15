@@ -3,6 +3,7 @@ import { describe, it } from "node:test";
 
 import { vocabPoint, type PracticeAttempt } from "@/lib/drills/local-log";
 import { SPEAKING_CONVERSATION_POINT } from "@/lib/speaking/constants";
+import type { WritingProgress } from "@/lib/writing/curriculum";
 import { MILESTONES } from "./milestones";
 import { composeAtlasPlan } from "@/lib/planner/atlas-plan";
 import {
@@ -74,6 +75,7 @@ const MEASURABLE = [
   "writing.type",
   "script.char-100",
   "script.char-600",
+  "script.write-300",
 ] as const;
 
 const T0 = "2026-11-28T09:00:00.000Z";
@@ -376,6 +378,49 @@ describe("measured signals", () => {
       ...Array.from({ length: 40 }, () => attempt("dictation", true)),
     ]);
     assert.equal(records.find((entry) => entry.milestoneId === "writing.type"), undefined);
+  });
+
+  function writingRun(learned: number, passes = 2): WritingProgress {
+    const progress: WritingProgress = {};
+    for (let index = 0; index < learned; index += 1) {
+      progress[String.fromCharCode(0x4e00 + index)] = {
+        passes,
+        attempts: passes,
+        lastAt: Date.parse(T0),
+      };
+    }
+    return progress;
+  }
+
+  it("measures 300 handwriting characters learned on two passes", () => {
+    const records = measureMilestones([], new Date(T1), writingRun(300));
+    const writing = records.find((entry) => entry.milestoneId === "script.write-300");
+    assert.ok(writing, "expected script.write-300 evidence");
+    assert.equal(writing!.status, "passed");
+    assert.equal(writing!.source, "handwriting");
+    assert.match(writing!.measurement, /300 characters/);
+    // The canvas grades shape only; the record must not imply stroke order or
+    // dictation were checked.
+    assert.match(writing!.measurement, /stroke order/i);
+    assert.match(writing!.measurement, /dictation/i);
+  });
+
+  it("needs 300 characters and two passes each before write-300 clears", () => {
+    const short = measureMilestones([], new Date(T1), writingRun(299));
+    assert.equal(short.find((entry) => entry.milestoneId === "script.write-300"), undefined);
+
+    // One pass is a lucky hand, not memory: 300 single-pass characters do not count.
+    const onePass = measureMilestones([], new Date(T1), writingRun(300, 1));
+    assert.equal(onePass.find((entry) => entry.milestoneId === "script.write-300"), undefined);
+
+    // Attempts that never passed do not count either.
+    const failed = measureMilestones([], new Date(T1), writingRun(300, 0));
+    assert.equal(failed.find((entry) => entry.milestoneId === "script.write-300"), undefined);
+  });
+
+  it("says nothing about handwriting when the canvas has no history", () => {
+    const records = measureMilestones([]);
+    assert.equal(records.find((entry) => entry.milestoneId === "script.write-300"), undefined);
   });
 
   it("is deterministic for a given log", () => {

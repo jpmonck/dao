@@ -288,7 +288,11 @@ function block(
     milestone?: Milestone;
   },
 ): AtlasBlock {
-  const activity = partial.domain ? ACTIVITIES[partial.domain] : null;
+  const activity = partial.milestone
+    ? activityFor(partial.milestone)
+    : partial.domain
+      ? ACTIVITIES[partial.domain]
+      : null;
   return {
     id: partial.id,
     kind: partial.kind,
@@ -302,6 +306,29 @@ function block(
     approximate: activity ? activity.approximate : false,
     slot: partial.slot,
   };
+}
+
+/**
+ * Milestones whose real screen is not the domain default.
+ *
+ * The script domain defaults to character recognition, but the handwriting
+ * milestone is practised — and measured — on the writing canvas, which is a
+ * purpose-built screen. Sending a learner who just cleared character
+ * recognition to the same drill again to "handwrite 300 characters" was the
+ * closest available screen, not the right one.
+ */
+const MILESTONE_ACTIVITIES: Record<string, Activity> = {
+  "script.write-300": {
+    title: "Handwriting",
+    href: "/write",
+    doing:
+      "Write the syllabus's characters from memory and check the shape against the character. Two passes on separate attempts count a character as learned; stroke order is not graded.",
+    approximate: false,
+  },
+};
+
+export function activityFor(milestone: Milestone): Activity {
+  return MILESTONE_ACTIVITIES[milestone.id] ?? ACTIVITIES[milestone.domain];
 }
 
 /**
@@ -398,7 +425,7 @@ export function composeAtlasPlan(input: AtlasPlanInput): AtlasPlan {
 
       if (candidate && reachable && why) {
         const minutes = roundMinutes(Math.min(Math.max(budget * 0.25, 8), remaining));
-        const activity = ACTIVITIES[reachable.domain];
+        const activity = activityFor(reachable);
         const chain = pathBetween(milestones, reachable.id, candidate.id);
 
         blocks.push(
@@ -457,7 +484,7 @@ export function composeAtlasPlan(input: AtlasPlanInput): AtlasPlan {
     // when the remainder would be too small to be useful.
     const leftover = remaining - MAX_MILESTONE_MINUTES;
     const minutes = roundMinutes(leftover >= MIN_BLOCK ? MAX_MILESTONE_MINUTES : remaining);
-    const activity = ACTIVITIES[chosen.domain];
+    const activity = activityFor(chosen);
     const unlocks = unlockCount(milestones, chosen.id, outstanding);
     const isPrimary = scheduledMilestones.length === 0;
 

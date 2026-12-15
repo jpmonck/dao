@@ -29,6 +29,7 @@ export const SYNC_EVIDENCE_SOURCES: ReadonlySet<EvidenceRecord["source"]> = new 
   "listening-drill",
   "grammar-drill",
   "dictation-drill",
+  "handwriting",
   "character-drill",
   "vocabulary-drill",
   "speaking-drill",

@@ -5,6 +5,7 @@ import { MILESTONES } from "@/lib/atlas/milestones";
 import { prerequisitesOf } from "@/lib/atlas/graph";
 import {
   ACTIVITIES,
+  activityFor,
   composeAtlasPlan,
   frontierOf,
   nextMilestone,
@@ -327,6 +328,20 @@ describe("activities", () => {
       assert.ok(ACTIVITIES[domain].href.startsWith("/"));
       assert.ok(ACTIVITIES[domain].doing.length > 20);
     }
+  });
+
+  it("sends the handwriting milestone to the writing canvas", () => {
+    const write = MILESTONES.find((entry) => entry.id === "script.write-300");
+    assert.ok(write);
+    const activity = activityFor(write!);
+    assert.equal(activity.href, "/write");
+    assert.equal(activity.approximate, false);
+    assert.match(activity.doing, /shape/i);
+
+    // The rest of the script domain still goes to character recognition.
+    const read = MILESTONES.find((entry) => entry.id === "script.char-600");
+    assert.ok(read);
+    assert.equal(activityFor(read!).href, "/drills/characters");
   });
 
   it("admits which domains have no purpose-built screen", () => {

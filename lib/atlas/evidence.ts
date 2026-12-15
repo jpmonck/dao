@@ -78,6 +78,7 @@ import {
   SPEAKING_CONVERSATION_PASS,
   SPEAKING_CONVERSATION_POINT,
 } from "@/lib/speaking/constants";
+import { isLearned, PASSES_TO_LEARN, type WritingProgress } from "@/lib/writing/curriculum";
 import type { Milestone } from "./graph";
 import { MILESTONES } from "./milestones";
 import {
@@ -107,6 +108,7 @@ export type EvidenceSource =
   | "listening-drill"
   | "grammar-drill"
   | "dictation-drill"
+  | "handwriting"
   | "character-drill"
   | "vocabulary-drill"
   | "speaking-drill"
@@ -135,6 +137,7 @@ const SOURCES: readonly EvidenceSource[] = [
   "listening-drill",
   "grammar-drill",
   "dictation-drill",
+  "handwriting",
   "character-drill",
   "vocabulary-drill",
   "speaking-drill",
@@ -715,9 +718,14 @@ export const ASPECT_POINT_IDS = new Set([
  * "can read a novel" would make the graph look alive while teaching the learner
  * that its verdicts mean nothing.
  */
+/** The milestone's own number: 300 characters written from memory. */
+const HANDWRITING_CHARACTERS = 300;
+
 export function measureMilestones(
   attempts: ReadonlyArray<PracticeAttempt>,
   now: Date = new Date(),
+  /** The browser's handwriting canvas log (`dao.writing.v1`). */
+  writing: WritingProgress = {},
 ): EvidenceRecord[] {
   const records: EvidenceRecord[] = [];
   const at = now.toISOString();
@@ -977,6 +985,24 @@ export function measureMilestones(
         measurement: `${base} The parts are being read as a picture, not as parts, so more characters will not help yet.${caveat}`,
       });
     }
+  }
+
+  // --- script.write-300: 300 characters recalled by hand --------------------
+  //
+  // The writing canvas grades shape, not stroke order, and the character is on
+  // screen as the prompt while it is drawn. A character counts as learned once
+  // it has passed twice on separate attempts, which is the curriculum's own
+  // rule. So this is the recall half of the milestone and the record says so:
+  // dictation and correct stroke order are not measured anywhere in the app.
+  const learnedWriting = Object.values(writing).filter(isLearned).length;
+  if (learnedWriting >= HANDWRITING_CHARACTERS) {
+    records.push({
+      milestoneId: "script.write-300",
+      status: "passed",
+      at,
+      source: "handwriting",
+      measurement: `${learnedWriting} characters passed the handwriting canvas on ${PASSES_TO_LEARN} separate passes each. Shape match against the prompt character — writing from dictation and correct stroke order are not measured by this app.`,
+    });
   }
 
   // --- lexicon.500: 90% of the first 500 words recognised in reading --------

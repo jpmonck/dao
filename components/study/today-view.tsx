@@ -15,6 +15,7 @@ import {
 import { MILESTONES } from "@/lib/atlas/milestones";
 import { TRAILS } from "@/lib/atlas/trails";
 import { readPracticeLog, weakTones } from "@/lib/drills/local-log";
+import { readWritingProgress } from "@/lib/writing/curriculum";
 import { recurringCharacters, readSpeakingSessions } from "@/lib/speaking/session-log";
 import { readCompletedUnits } from "@/lib/hsk/local-progress";
 import { readStoredPlacement } from "@/lib/placement/local";
@@ -216,7 +217,7 @@ export function TodayView({ unitsByBand, defaultBand }: TodayViewProps) {
     // session and a plan never disagree about what is already cleared. Only
     // changes are written, so opening the page cannot flood the log.
     let records: EvidenceRecord[] = readEvidence();
-    const proposals = measureMilestones(readPracticeLog());
+    const proposals = measureMilestones(readPracticeLog(), new Date(), readWritingProgress());
     const latest = resolveEvidence(records);
     const changed = proposals.filter((entry) => latest.get(entry.milestoneId)?.status !== entry.status);
     for (const entry of changed) records = recordEvidence(entry);

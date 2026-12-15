@@ -12,6 +12,7 @@ import {
   type EvidenceRecord,
 } from "@/lib/atlas/evidence";
 import { readPracticeLog } from "@/lib/drills/local-log";
+import { readWritingProgress } from "@/lib/writing/curriculum";
 import { DOMAIN_LABEL, TIER_DEFINITIONS, type Tier } from "@/lib/atlas/graph";
 import { MILESTONES } from "@/lib/atlas/milestones";
 import { frontierOf } from "@/lib/planner/atlas-plan";
@@ -33,7 +34,7 @@ export function AtlasStanding() {
     // happened to write first. Only changes are appended, as everywhere else.
     let stored = readEvidence();
     const latestStatus = resolveEvidence(stored);
-    for (const proposal of measureMilestones(readPracticeLog())) {
+    for (const proposal of measureMilestones(readPracticeLog(), new Date(), readWritingProgress())) {
       if (latestStatus.get(proposal.milestoneId)?.status === proposal.status) continue;
       stored = recordEvidence(proposal);
     }

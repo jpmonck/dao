@@ -16,6 +16,7 @@ import { DOMAIN_LABEL } from "@/lib/atlas/graph";
 import { MILESTONES } from "@/lib/atlas/milestones";
 import { TRAILS } from "@/lib/atlas/trails";
 import { readPracticeLog } from "@/lib/drills/local-log";
+import { readWritingProgress } from "@/lib/writing/curriculum";
 import { composeAtlasPlan } from "@/lib/planner/atlas-plan";
 import { dueLocalReviewCards, readLocalReviewCards } from "@/lib/review/local";
 
@@ -98,7 +99,7 @@ export function AtlasDay() {
    * opening the page repeatedly does not fill the log with duplicates.
    */
   function checkDrills() {
-    const proposals = measureMilestones(readPracticeLog());
+    const proposals = measureMilestones(readPracticeLog(), new Date(), readWritingProgress());
     if (proposals.length === 0) {
       setNote("No drill has reached a decisive threshold yet. Keep going; this is not a verdict.");
       return;

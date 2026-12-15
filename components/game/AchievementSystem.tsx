@@ -24,6 +24,7 @@ import {
 
 import { measureMilestones, readEvidence, standingOf } from '@/lib/atlas/evidence';
 import { readPracticeLog } from '@/lib/drills/local-log';
+import { readWritingProgress } from '@/lib/writing/curriculum';
 import { readCompletedUnits } from '@/lib/hsk/local-progress';
 import { useLanguage } from '@/lib/i18n/language-context';
 import { isMastered, levelForXp, readLocalRadicals } from '@/lib/practice/local-progress';
@@ -414,7 +415,10 @@ export function readLocalAchievementSnapshot(storage?: Storage): AchievementSnap
 
   // Measure the drill log here as well as on /progress, so a capability the
   // evidence already supports does not wait for another page to be visited.
-  const standing = standingOf([...readEvidence(storage), ...measureMilestones(log)]);
+  const standing = standingOf([
+    ...readEvidence(storage),
+    ...measureMilestones(log, new Date(), readWritingProgress(storage)),
+  ]);
 
   return {
     units,
