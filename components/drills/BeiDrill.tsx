@@ -15,10 +15,10 @@ function constructionLabel(construction: "ba" | "bei"): string {
 
 function provenanceOf(item: BeiItem): string {
   return item.source === "corpus" && item.sourcePointId
-    ? `Official HSK example (${item.sourcePointId}${
+    ? `Official HSK example${
         item.sourceExampleIndex === null ? "" : `, sentence ${item.sourceExampleIndex + 1}`
-      }).`
-    : "Authored item for this drill, not an official sentence.";
+      }.`
+    : "Written for this drill; not an official sentence.";
 }
 
 /**

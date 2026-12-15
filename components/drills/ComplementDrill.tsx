@@ -32,7 +32,7 @@ export function ComplementDrill({ items }: ComplementDrillProps) {
     options: item.options,
     tag: COMPLEMENT_KIND_LABELS[item.kind],
     eyebrow: COMPLEMENT_KIND_LABELS[item.kind],
-    provenance: `Authored item for this drill, testing ${item.complement}. Not an official HSK sentence.`,
+    provenance: `Written for this drill to practise ${item.complement}. Not an official HSK sentence.`,
   }));
 
   return (

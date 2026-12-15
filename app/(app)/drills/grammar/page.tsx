@@ -127,7 +127,7 @@ export default async function GrammarDrillPage({
                 Practise Unit {requestedUnit.index}
               </h2>
               <p className="text-sm text-muted-foreground">
-                {unitPractice.exercises.length} item
+                {unitPractice.exercises.length} question
                 {unitPractice.exercises.length === 1 ? "" : "s"}
               </p>
             </div>
@@ -164,16 +164,18 @@ export default async function GrammarDrillPage({
   const unavailable: string[] = [];
   if (coverage.capable.cloze === 0) {
     unavailable.push(
-      "Cloze is unavailable: no usable example has a locatable span plus three same-length distractor spans from other examples at this band.",
+      "Fill-in-the-blanks isn't available at this band yet: no example sentence here has enough matching phrases to build choices from.",
     );
   }
   if (coverage.capable.order === 0) {
     unavailable.push(
-      "Word order is unavailable: an ordering item needs a short example that splits into 3 to 12 clause fragments, and none of the usable examples here does.",
+      "Word order isn't available at this band yet: it needs a short example sentence that splits into a few chunks, and none here does.",
     );
   }
   if (coverage.capable.translate === 0) {
-    unavailable.push("Translation is unavailable: no example in this band has an English gloss.");
+    unavailable.push(
+      "Translation isn't available at this band yet: no example sentence here has an English version.",
+    );
   }
 
   return (
@@ -255,7 +257,9 @@ export default async function GrammarDrillPage({
                       <span className="ml-2 text-muted-foreground">{unit.subtitle}</span>
                     </span>
                     <span className="shrink-0 text-xs tabular-nums text-muted-foreground">
-                      {practice ? `${practice.exercises.length} item${practice.exercises.length === 1 ? "" : "s"}` : "none"}
+                      {practice
+                        ? `${practice.exercises.length} question${practice.exercises.length === 1 ? "" : "s"}`
+                        : "none"}
                     </span>
                   </Link>
                 </li>
@@ -270,10 +274,11 @@ export default async function GrammarDrillPage({
         >
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h2 id="coverage-heading" className="text-base font-semibold">
-              {label} coverage
+              What {label} can practise
             </h2>
             <p className="text-sm text-muted-foreground">
-              {coverage.usableExamples} usable of {coverage.examples} official examples
+              {coverage.usableExamples} of {coverage.examples} official example sentences work in a
+              drill
             </p>
           </div>
 
@@ -283,19 +288,19 @@ export default async function GrammarDrillPage({
               <dd className="mt-0.5 text-lg font-semibold tabular-nums">{coverage.grammarPoints}</dd>
             </div>
             <div>
-              <dt className="text-xs text-muted-foreground">With usable examples</dt>
+              <dt className="text-xs text-muted-foreground">Points with examples</dt>
               <dd className="mt-0.5 text-lg font-semibold tabular-nums">
                 {coverage.pointsWithUsableExamples}
               </dd>
             </div>
             <div>
-              <dt className="text-xs text-muted-foreground">Usable examples</dt>
+              <dt className="text-xs text-muted-foreground">Example sentences</dt>
               <dd className="mt-0.5 text-lg font-semibold tabular-nums">
                 {coverage.usableExamples}
               </dd>
             </div>
             <div>
-              <dt className="text-xs text-muted-foreground">Maximum items</dt>
+              <dt className="text-xs text-muted-foreground">Longest set</dt>
               <dd className="mt-0.5 text-lg font-semibold tabular-nums">
                 {coverage.maxExercises}
               </dd>
@@ -304,8 +309,8 @@ export default async function GrammarDrillPage({
 
           <p className="mt-3 text-sm text-muted-foreground">
             {available.length > 0
-              ? `This band can build: ${available.join(", ")}.`
-              : "This band cannot build any exercise kind yet."}
+              ? `Available at this band: ${available.join(", ")}.`
+              : "No drill type is available at this band yet."}
           </p>
           {unavailable.length > 0 ? (
             <ul className="mt-2 space-y-1 text-sm text-muted-foreground">
@@ -322,7 +327,7 @@ export default async function GrammarDrillPage({
               Practise
             </h2>
             <p className="text-sm text-muted-foreground">
-              {exercises.length} item{exercises.length === 1 ? "" : "s"} · seed {seed}
+              {exercises.length} question{exercises.length === 1 ? "" : "s"}
             </p>
           </div>
 
@@ -331,23 +336,11 @@ export default async function GrammarDrillPage({
               <GrammarDrill exercises={exercises} />
             ) : (
               <p className="rounded-panel border border-dashed border-border p-6 text-sm text-muted-foreground">
-                No drill can be built for {label} with the material available. Try another band.
+                No drill is available for {label} yet. Try another band.
               </p>
             )}
           </div>
         </section>
-
-        <p className="mt-8 border-t border-border pt-4 text-xs text-muted-foreground">
-          Machine-readable:{" "}
-          <Link
-            href={`/api/drills/grammar?band=${band}&count=${count}&seed=${seed}`}
-            className="underline underline-offset-4 hover:text-foreground"
-          >
-            /api/drills/grammar?band={band}&amp;count={count}&amp;seed={seed}
-          </Link>
-          . Asking for more items than the band supports returns a shorter set, never padded
-          content.
-        </p>
       </div>
     </div>
   );

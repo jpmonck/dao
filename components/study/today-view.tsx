@@ -978,7 +978,7 @@ function EndCard({
           ? `${provenance.verified} stage${provenance.verified === 1 ? "" : "s"} confirmed by their own record`
           : "No stage left its own record today"}
         {provenance.self > 0
-          ? `, ${provenance.self} marked by you. A self-reported stage is not evidence, and this is where that shows.`
+          ? `, ${provenance.self} marked by you. A stage you mark yourself is your own report, not a measured result.`
           : "."}
       </p>
       <div className="mt-6 flex flex-wrap gap-3">

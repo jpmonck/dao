@@ -444,20 +444,19 @@ export function ListeningDrill({
       ) : recordedCount > 0 ? (
         <p className="text-xs text-muted-foreground">
           {recordedCount} of {total} lines in this set are the course&apos;s own
-          recordings. The rest have no clip in this build and are read by your
+          recordings. The rest are not recorded yet, so they are read by your
           browser&apos;s Mandarin voice.
         </p>
       ) : (
         <p role="status" className="text-xs text-warning">
-          The recorded dialogue audio is not present in this build, so lines are read
-          by browser speech synthesis instead. That is a fallback, and it is logged
-          as one.
+          The recorded dialogue audio isn&apos;t available yet, so these lines are read
+          by your browser&apos;s voice instead. It is a fallback, not a recording.
         </p>
       )}
 
       <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
         <span className="font-medium tabular-nums">
-          Item {itemIndex + 1} of {total}
+          Question {itemIndex + 1} of {total}
         </span>
         <span className="flex flex-wrap items-center gap-2">
           {modeToggle}

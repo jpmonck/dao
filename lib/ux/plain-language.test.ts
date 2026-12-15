@@ -101,13 +101,13 @@ const FORBIDDEN: ReadonlyArray<{ label: string; pattern: RegExp; why: string }> 
   {
     label: "research-verdict wording",
     pattern:
-      /\bfalsification\b|\bnot judged\b|\bbetween the bars\b|\bcapability is absent\b/i,
+      /\bfalsification\b|\bnot judged\b|\bbetween the bars\b|\bcapability is absent\b|\bBrier score\b/i,
     why: 'a learner who misses a pass mark needs "not this time", not a reviewer\'s vocabulary for rejecting a hypothesis. A score in the middle writes nothing; say that in plain words.',
   },
   {
     label: "developer commands and storage keys",
     pattern:
-      /\b(?:pnpm|npx)\s+[a-z:-]+|\bdao\.[a-z]+(?:\.[a-z0-9]+)+\b|\bin this checkout\b|\bnew seed\b|\b(?:HSK|course|dictionary|published|native|labelled|current)\s+corpus\b|\bcorpus\s+(?:size|coverage)\b/i,
+      /\b(?:pnpm|npx)\s+[a-z:-]+|\bdao\.[a-z]+(?:\.[a-z0-9]+)+\b|\bin this checkout\b|\bnew seed\b|\bin this build\b|\b(?:HSK|course|dictionary|published|native|labelled|current)\s+corpus\b|\bcorpus\s+(?:size|coverage)\b/i,
     why: "how to record a clip, name a localStorage key, reshuffle with a seed or call the material a corpus is for the person running the build, not for a learner looking at a missing-audio notice or an exam result.",
   },
 ];

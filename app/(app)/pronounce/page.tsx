@@ -91,8 +91,8 @@ export default async function PronouncePage({
           <ul className="mt-2 space-y-1 text-sm text-muted-foreground">
             <li>It measures tone shape: level, rising, dipping, falling.</li>
             <li>
-              It does not measure consonants, vowels, or fluency. Those need a speech recogniser; the
-              segmental scorer is available to signed-in learners via the pronunciation API.
+              It does not measure consonants, vowels or fluency. Those need a speech recogniser, so
+              this page only scores the tone shape.
             </li>
             <li>
               Syllable boundaries are split evenly across your recording rather than force-aligned, so a

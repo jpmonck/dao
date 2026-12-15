@@ -177,7 +177,7 @@ export function calibrate(
     considered === 0
       ? "No completed mocks at this band yet, so there is nothing to calibrate."
       : considered < MIN_CALIBRATION_ATTEMPTS
-        ? `Only ${considered} completed mock${considered === 1 ? "" : "s"} at this band; a Brier score needs ${MIN_CALIBRATION_ATTEMPTS}. The prior is still doing most of the work.`
+        ? `Only ${considered} completed mock${considered === 1 ? "" : "s"} at this band; a useful track record needs ${MIN_CALIBRATION_ATTEMPTS}. The starting guess is still doing most of the work.`
         : `Computed from ${considered} completed mocks at this band. The plan's exit gate is ${CALIBRATION_TARGET}.`;
   return {
     available,
@@ -207,8 +207,8 @@ export function estimateReadiness(
   const calibration = calibrate(predictions, rows.length);
   const calibrationLabel =
     rows.length >= CALIBRATION_TARGET
-      ? `calibrated · ${rows.length} mocks`
-      : `not yet calibrated · ${rows.length} of ${CALIBRATION_TARGET} mocks`;
+      ? `well tested · ${rows.length} mocks`
+      : `still early · ${rows.length} of ${CALIBRATION_TARGET} mocks`;
 
   const headline =
     rows.length === 0
@@ -223,7 +223,7 @@ export function estimateReadiness(
       : calibration.available && calibration.meanAbsoluteError !== null && calibration.brier !== null
         ? `Across ${rows.length} attempts, the probability shown before each attempt was off by ${calibration.meanAbsoluteError.toFixed(
             2,
-          )} on average. Brier score ${calibration.brier.toFixed(
+          )} on average. Prediction error ${calibration.brier.toFixed(
             3,
           )} (0 is perfect; always saying 50% scores 0.25).`
         : `How accurate this number is cannot be measured yet: ${rows.length} of ${CALIBRATION_TARGET} completed mocks. Fewer than ${MIN_CALIBRATION_ATTEMPTS} is too few to judge, so treat this as the 50% starting guess adjusted by ${rows.length} result${

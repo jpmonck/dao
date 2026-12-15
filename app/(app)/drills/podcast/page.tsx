@@ -76,8 +76,8 @@ export default async function PodcastPage({
         {missing.length > 0 ? (
           <p className="mt-4 rounded-chip border border-destructive/40 bg-destructive/5 p-3 text-xs">
             {missing.length === 1 ? "One conversation is" : `${missing.length} conversations are`}{" "}
-            not in this build yet, so {missing.length === 1 ? "it is" : "they are"} left out. A
-            missing recording is never replaced by a browser voice.
+            not recorded yet, so {missing.length === 1 ? "it is" : "they are"} left out. A missing
+            recording is never replaced by a browser voice.
           </p>
         ) : null}
 

@@ -96,7 +96,7 @@ export default function DrillsPage() {
  <p className="mt-3 text-xs text-text-muted">
  {toneVoices.ready
  ? `${toneVoices.syllables} syllables x 4 tones across ${toneVoices.talkers} recorded voices.`
- : "The recorded tone clips are not in this build."}
+ : "The recorded tone clips aren't available here yet."}
  </p>
  <Link
  href="/drills/tones"

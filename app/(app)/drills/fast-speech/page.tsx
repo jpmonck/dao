@@ -74,9 +74,9 @@ export default async function FastSpeechPage({
 
         {missing.length > 0 ? (
           <p className="mt-4 rounded-chip border border-destructive/40 bg-destructive/5 p-3 text-xs">
-            {missing.length === 1 ? "One clip is" : `${missing.length} clips are`} not in this build
-            yet, so {missing.length === 1 ? "it is" : "they are"} left out. A missing recording is
-            never replaced by a browser voice.
+            {missing.length === 1 ? "One clip is" : `${missing.length} clips are`} not recorded yet,
+            so {missing.length === 1 ? "it is" : "they are"} left out. A missing recording is never
+            replaced by a browser voice.
           </p>
         ) : null}
 

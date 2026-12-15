@@ -142,7 +142,7 @@ export default function ExamPage() {
             <li>
               A result is one sample, not a verdict. The readiness panel states its sample size and
               how far its estimate has been off, and says plainly when there is not enough history
-              to calibrate it.
+              to judge it.
             </li>
           </ul>
 

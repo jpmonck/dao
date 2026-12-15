@@ -134,7 +134,7 @@ export function ReadinessPanel({ band }: { band: number }) {
       estimate.calibration.meanAbsoluteError !== null ? (
         <div className="mt-3 grid gap-2 text-xs text-muted-foreground sm:grid-cols-3">
           <p>
-            Brier score{' '}
+            Prediction error{' '}
             <span className="font-medium tabular-nums text-foreground">
               {estimate.calibration.brier.toFixed(3)}
             </span>
@@ -154,13 +154,13 @@ export function ReadinessPanel({ band }: { band: number }) {
         </div>
       ) : (
         <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-          There is no honest calibration number yet: {estimate.attempts} of{' '}
+          There is no track record yet: {estimate.attempts} of{' '}
           {estimate.calibration.target} attempts.{' '}
           {estimate.attempts === 0
-            ? 'The estimate above is the model’s prior, not a measurement.'
-            : `The estimate above is that prior updated by ${estimate.attempts} outcome${
+            ? 'The estimate above is a starting guess, not a measurement.'
+            : `The estimate above is that starting guess adjusted by ${estimate.attempts} result${
                 estimate.attempts === 1 ? '' : 's'
-              }, not a calibrated measurement.`}
+              }, not a measured track record.`}
         </p>
       )}
 
@@ -186,8 +186,8 @@ export function ReadinessPanel({ band }: { band: number }) {
             before it. Nothing is scored with hindsight.
           </p>
           <p>
-            The Brier score measures how wrong those percentages were, squared, from 0 (perfect) to
-            1 (as wrong as possible): always guessing 50% scores 0.25. The typical miss is the plain
+            The prediction error measures how wrong those percentages were, squared, from 0 (perfect)
+            to 1 (as wrong as possible): always guessing 50% scores 0.25. The typical miss is the plain
             gap between the percentage shown and what happened. The table groups past predictions
             and compares the average prediction with the share that actually passed.
           </p>
