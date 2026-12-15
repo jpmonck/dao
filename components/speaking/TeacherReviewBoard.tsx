@@ -263,7 +263,7 @@ export function TeacherReviewBoard() {
           <section className="min-w-0 space-y-4 rounded-panel border border-border bg-card p-4">
             <div>
               <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-                Target · HSK {selected.band} · {selected.unitId}
+                Target · HSK {selected.band}
               </p>
               <p lang="zh-CN" className="mt-1 text-2xl leading-loose">
                 {selected.targetHanzi}
@@ -274,7 +274,7 @@ export function TeacherReviewBoard() {
                 <p className="mt-1 text-xs text-muted-foreground">Scene: {selected.sceneTitle}</p>
               )}
               <p className="mt-1 text-[11px] text-muted-foreground">
-                Attempt {selected.id} · {when(selected.at)} ·{" "}
+                {when(selected.at)} ·{" "}
                 {selected.source === "loop" ? "speaking conversation" : "speaking drill"}
                 {selected.typed ? " · typed rehearsal" : ""}
               </p>
@@ -434,9 +434,8 @@ export function TeacherReviewBoard() {
             </div>
 
             <p className="text-[11px] leading-relaxed text-muted-foreground">
-              One review is kept per attempt. A different exchange has a different attempt id, so a
-              note cannot drift onto the wrong line. The record is stored under{" "}
-              <code className="rounded bg-muted px-1">dao.speaking.reviews.v1</code>.
+              One review is kept per attempt, so a note cannot drift onto the wrong line. It stays
+              in this browser.
             </p>
           </section>
         ) : null}

@@ -822,7 +822,7 @@ export function TodayView({ unitsByBand, defaultBand }: TodayViewProps) {
                               </p>
                               {entry.kind === "tutor" && entry.href.startsWith("/speaking") ? (
                                 <p className="mt-1 max-w-[64ch] text-small text-text-muted">
-                                  Prefer a person-shaped practice?{" "}
+                                  Prefer a person to listen?{" "}
                                   <Link
                                     href="/tutors"
                                     className="text-text underline underline-offset-4 transition-colors duration-[160ms] hover:text-brand"
