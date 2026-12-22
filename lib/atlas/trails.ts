@@ -99,7 +99,7 @@ export const TRAILS: Trail[] = [
       {
         at: "listening.news",
         backTo: "sound.connected-speech",
-        why: "Almost everyone who fails HSK 6 listening can read the transcript. The exam is testing segmentation speed, not vocabulary.",
+        why: "Almost everyone who fails HSK 6 listening can read the transcript. The exam is testing how fast you can pick out words in running speech, not vocabulary.",
       },
       {
         at: "writing.message",
@@ -250,7 +250,7 @@ export const TRAILS: Trail[] = [
       {
         at: "reading.classical",
         backTo: "grammar.formal",
-        why: "Classical Chinese is a different grammar. Reading it with modern intuitions produces confident, wrong translations. Go back to the formal register and the bound morphemes.",
+        why: "Classical Chinese is a different grammar. Reading it with modern intuitions produces confident, wrong translations. Go back to the formal register and its small linking words.",
       },
       {
         at: "culture.novels",

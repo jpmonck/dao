@@ -141,7 +141,7 @@ export function inferStage(stage: SessionStage, options: InferOptions): Inferenc
     if (at === undefined || at <= since) {
       return { done: false, why: null, observable: true };
     }
-    return { done: true, why: `${unitId} was finished in this session.`, observable: true };
+    return { done: true, why: "This unit was finished during this session.", observable: true };
   }
 
   // The handwriting canvas keeps its own store (`dao.writing.v1`), one record
@@ -172,7 +172,7 @@ export function inferStage(stage: SessionStage, options: InferOptions): Inferenc
     const correct = attempts.filter((entry) => entry.correct).length;
     return {
       done: true,
-      why: `${attempts.length} drill items answered, ${correct} correct.`,
+      why: `${attempts.length} ${attempts.length === 1 ? "question" : "questions"} answered, ${correct} correct.`,
       observable: true,
     };
   }
@@ -220,7 +220,7 @@ export function watchRule(stage: SessionStage): string {
     case "drill":
       return stage.href.startsWith("/write")
         ? `Completes itself after ${MIN_DRILL_ATTEMPTS} characters written.`
-        : `Completes itself after ${MIN_DRILL_ATTEMPTS} answered items.`;
+        : `Completes itself after ${MIN_DRILL_ATTEMPTS} answered questions.`;
     case "tutor":
       return stage.href.startsWith("/speaking")
         ? `Completes itself after ${MIN_TUTOR_ATTEMPTS} spoken lines.`

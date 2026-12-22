@@ -1112,7 +1112,7 @@ describe("the lesson window", () => {
     assert.ok(stage);
     const result = inferStage(stage, { since: sinceOf(session), now: later, storage });
     assert.equal(result.done, true);
-    assert.match(result.why ?? "", /finished in this session/);
+    assert.match(result.why ?? "", /finished during this session/);
   });
 });
 

@@ -54,7 +54,7 @@ test("review time is capped so a backlog cannot eat the whole session", () => {
 test("a large backlog produces an explicit warning rather than silent truncation", () => {
   const plan = composePlan(base({ dueCount: 400, minutesAvailable: 10 }));
   const review = plan.blocks.find((b) => b.kind === "review");
-  assert.match(review?.reason ?? "", /stay queued/);
+  assert.match(review?.reason ?? "", /wait their turn/);
   assert.ok(plan.warning === null || typeof plan.warning === "string");
 });
 

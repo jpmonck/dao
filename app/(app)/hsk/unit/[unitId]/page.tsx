@@ -377,7 +377,7 @@ export default async function HskUnitPage({
                   Read
                 </h2>
                 <p className="text-micro uppercase text-text-muted">
-                  {dialogueWithAudio.turns.length} turns
+                  {dialogueWithAudio.turns.length} lines
                 </p>
               </div>
               <p className="mt-2 max-w-[64ch] text-body leading-[1.625] text-text-muted">

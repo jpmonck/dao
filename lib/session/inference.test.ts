@@ -102,7 +102,8 @@ describe("the lesson stage watches the unit record", () => {
       storage,
     });
     assert.equal(result.done, true);
-    assert.match(result.why ?? "", /hsk1-u004/);
+    assert.match(result.why ?? "", /unit was finished/i);
+    assert.doesNotMatch(result.why ?? "", /hsk1-u004/);
   });
 
   it("does not complete from a unit finished before the stage became current", () => {
@@ -157,7 +158,7 @@ describe("the drill stage counts answered items", () => {
     });
     const result = inferStage(drill, { since: SINCE, now: NOW, storage });
     assert.equal(result.done, true);
-    assert.match(result.why ?? "", new RegExp(`${MIN_DRILL_ATTEMPTS} drill items`));
+    assert.match(result.why ?? "", new RegExp(`${MIN_DRILL_ATTEMPTS} questions`));
   });
 
   it("ignores a different drill's evidence", () => {

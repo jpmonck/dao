@@ -208,8 +208,8 @@ export function composePlan(input: PlanInput): SessionPlan {
       title: `Review ${covered} card${covered === 1 ? "" : "s"}`,
       reason:
         covered < input.dueCount
-          ? `You have ${input.dueCount} cards due. This clears ${covered}; the rest stay queued.`
-          : `All ${input.dueCount} due cards. These are the only items you can actually lose today.`,
+          ? `You have ${input.dueCount} cards due. This clears ${covered}; the rest wait their turn.`
+          : `All ${input.dueCount} due cards. These are the only cards that fade if you skip today.`,
       minutes,
       href: "/review",
       required: true,

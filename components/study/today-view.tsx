@@ -559,7 +559,7 @@ export function TodayView({ unitsByBand, defaultBand }: TodayViewProps) {
         <dl className="mt-8 grid grid-cols-3 border-y border-border">
           <div className="py-4 pr-3 sm:pr-6">
             <dt className="text-micro uppercase text-text-muted">
-              {showItems ? "Items today" : "Minutes today"}
+              {showItems ? "Practice today" : "Minutes today"}
             </dt>
             <dd className="mt-1 text-h2 tabular-nums text-text">
               {showItems ? untimedToday : minutesToday}
@@ -631,7 +631,7 @@ export function TodayView({ unitsByBand, defaultBand }: TodayViewProps) {
               </div>
             </div>
             <p className="mt-2 max-w-[64ch] text-body leading-[1.625] text-text-muted">
-              {preview.stages.length} blocks, composed from what this browser
+              {preview.stages.length} steps, composed from what this browser
               already knows: placement, completed units, due cards and drill
               evidence.
             </p>

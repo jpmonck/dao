@@ -687,7 +687,7 @@ function warningFor(context: {
 }): string | null {
   if (context.outstandingSize === 0) return null;
   if (context.totalMinutes === 0) {
-    return "Nothing could be scheduled. Either the next goal needs a step before it, or today's minutes are too short for a useful block.";
+    return "Nothing could be scheduled. Either the next goal needs a step before it, or today's minutes are too short for a useful session.";
   }
   if (context.repaired) {
     return "A repair day: what did not land is not repeated. The plan goes back to the skill underneath it, after anything that skill depends on.";
@@ -699,7 +699,7 @@ function warningFor(context: {
     return "A short day: one goal and no second skill. The other skill will lag until you can give it more time.";
   }
   if (context.totalMinutes > context.budget) {
-    return "This plan runs over the budget. Drop the second-skill block first.";
+    return "This plan runs over the budget. Drop the second-skill step first.";
   }
   return null;
 }

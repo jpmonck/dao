@@ -13,7 +13,7 @@ import { displaySerif } from "@/lib/fonts/display";
 export const metadata: Metadata = {
   title: "The four tones",
   description:
-    "Your first six minutes of Mandarin: one syllable, four meanings, four pitched contours, recorded in six human voices. Hear them, say them, then tell two apart and four apart.",
+    "Your first six minutes of Mandarin: one syllable, four meanings, four pitch shapes, recorded in six human voices. Hear them, say them, then tell two apart and four apart.",
 };
 
 /** The lesson is built on one syllable that has all four tones as real words. */
@@ -132,7 +132,7 @@ export default function FirstTonesPage() {
             Unit 1 uses five words that are almost nothing but tone:{" "}
             <span lang="zh-CN">我</span>, <span lang="zh-CN">你</span>,{" "}
             <span lang="zh-CN">是</span>, <span lang="zh-CN">好</span>,{" "}
-            <span lang="zh-CN">吗</span>. If the four contours are still blurring
+            <span lang="zh-CN">吗</span>. If the four tones are still blurring
             together, repeat the ear stage now — it is cheaper than relearning every
             word later. If they are clear, start the unit.
           </p>
