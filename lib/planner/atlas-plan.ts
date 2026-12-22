@@ -668,7 +668,7 @@ function summarise(
   let breadthCount = 0;
   for (const block of blocks) {
     if (block.slot === "review") parts.push("clear reviews");
-    else if (block.slot === "repair") parts.push("repair a failure");
+    else if (block.slot === "repair") parts.push("rebuild the step underneath");
     else if (block.slot === "primary") parts.push(focus ?? "move a goal forward");
     else if (block.slot === "breadth") breadthCount += 1;
   }

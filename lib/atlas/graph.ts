@@ -68,7 +68,7 @@ export const DOMAIN_BLURB: Record<Domain, string> = {
   lexicon: "Words, counted by what they unlock rather than by what a syllabus lists.",
   grammar: "Structures that carry meaning the words alone do not.",
   reading: "The skill that most often runs ahead. Coverage decides whether a text teaches or defeats.",
-  listening: "The skill most people plateau on, because practice means *easier* audio, not more of it.",
+  listening: "The skill most people plateau on, because practice means easier audio, not more of it.",
   speaking: "Production with correction. It does not repair listening, so it is scheduled beside it.",
   writing: "Typing first for most goals. Handwriting is a separate, slower track.",
   culture: "Allusion, idiom and canon. This is where 'fluent' and 'educated' stop being the same word.",

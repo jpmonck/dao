@@ -39,7 +39,7 @@ export const MILESTONES: Milestone[] = [
       {
         id: "sound.tones-isolated",
         because:
-          "If a new voice collapses your accuracy, the problem is a stored prototype of one talker's pitch range, not a lack of practice.",
+          "If a new voice makes your accuracy drop, the problem is that your ear is tuned to one speaker's voice, not a lack of practice.",
       },
     ],
     hooks: ["High-variability training: the effect size here is one of the largest in the literature."],
@@ -58,7 +58,7 @@ export const MILESTONES: Milestone[] = [
       {
         id: "sound.tones-talkers",
         because:
-          "Sandhi errors are usually a talker-variability problem surfacing late. Isolated syllables are easier than the same syllables in a phrase.",
+          "Tone-change mistakes in phrases usually mean you have only heard one speaker so far. A single syllable is easier to hear than the same syllable inside a sentence.",
       },
     ],
     hooks: ["This is the milestone that makes television start to sound like words."],
@@ -77,7 +77,7 @@ export const MILESTONES: Milestone[] = [
       {
         id: "sound.connected-speech",
         because:
-          "Word-segmentation failure at speed is almost always reduced syllables and elision, not a small vocabulary.",
+          "Losing word boundaries at speed is almost always about swallowed and shortened syllables, not a small vocabulary.",
       },
     ],
     hooks: ["Podcasts become usable here, which is where the hours start to come for free."],
@@ -130,7 +130,7 @@ export const MILESTONES: Milestone[] = [
       {
         id: "script.char-600",
         because:
-          "A plateau at 600 is usually phonetic-series blindness: you are learning characters one at a time instead of by sound family.",
+          "Stalling at 600 is usually because characters are learned one at a time instead of by their sound families.",
       },
     ],
     hooks: ["Enough to read the headlines on any Chinese news site."],
@@ -168,7 +168,7 @@ export const MILESTONES: Milestone[] = [
       {
         id: "script.char-600",
         because:
-          "Handwriting failure is usually recognition that never became production. Recognise more first; write fewer, better.",
+          "Not being able to write usually means you can recognise a character but have not yet produced it from memory. Recognise more first; write fewer, better.",
       },
     ],
     hooks: ["Exams, forms, and the pleasure of a pen that behaves."],
@@ -187,7 +187,7 @@ export const MILESTONES: Milestone[] = [
       {
         id: "script.write-300",
         because:
-          "You cannot decode a shortcut you have never produced. The stroke reductions look arbitrary until your hand knows the full form.",
+          "You cannot read a shortcut you have never written. Shortened strokes look random until your hand knows the full form.",
       },
     ],
     hooks: ["Real notes, real whiteboards, real menus written by hand."],
@@ -259,7 +259,7 @@ export const MILESTONES: Milestone[] = [
       {
         id: "script.char-3500",
         because:
-          "At this level new words are mostly new *characters* in old combinations. Character coverage before word count.",
+          "At this level new words are mostly new characters in old combinations. Character coverage before word count.",
       },
     ],
     hooks: ["The vocabulary of an educated adult, minus the literary tail."],
@@ -331,7 +331,7 @@ export const MILESTONES: Milestone[] = [
       {
         id: "grammar.aspect",
         because:
-          "Complements encode outcome, aspect encodes viewpoint. Without the aspect distinction, complements look like arbitrary suffixes.",
+          "Complements say how something turned out; aspect says how the speaker views it. Without that difference, complements look like random endings.",
       },
     ],
     hooks: ["The grammar that makes you sound like a person rather than a phrasebook."],
@@ -350,7 +350,7 @@ export const MILESTONES: Milestone[] = [
       {
         id: "grammar.complements",
         because:
-          "把 sentences fail when the verb lacks a result or endpoint. The complement is doing the work, not the 把.",
+          "把 sentences fail when the verb has no result or endpoint. The ending is doing the work, not the 把.",
       },
     ],
     hooks: ["The construction that separates 'textbook Chinese' from real speech."],
@@ -369,7 +369,7 @@ export const MILESTONES: Milestone[] = [
       {
         id: "lexicon.4000",
         because:
-          "Classical grammar is mostly recognisable once the bound morphemes are known. The bottleneck is vocabulary, not syntax.",
+          "Classical grammar is mostly recognisable once the small linking words are known. The bottleneck is vocabulary, not sentence structure.",
       },
     ],
     hooks: ["Newspaper editorials and anything written before 1920."],
@@ -530,7 +530,7 @@ export const MILESTONES: Milestone[] = [
       {
         id: "lexicon.1500",
         because:
-          "Half of 'I could not hear it' is 'I did not know the word'. Transcript-check before assuming a hearing problem.",
+          "Half of 'I could not hear it' is 'I did not know the word'. Check the transcript before assuming a hearing problem.",
       },
     ],
     hooks: ["Podcasts between two people, which is most of the internet."],
@@ -549,7 +549,7 @@ export const MILESTONES: Milestone[] = [
       {
         id: "sound.connected-speech",
         because:
-          "Broadcast Chinese is fast but clean. Failure here is prosody and sandhi, not background noise.",
+          "Broadcast Chinese is fast but clean. Trouble here is rhythm and tone changes, not background noise.",
       },
       {
         id: "lexicon.1500",
@@ -573,7 +573,7 @@ export const MILESTONES: Milestone[] = [
       {
         id: "sound.fast-speech",
         because:
-          "Scripted speech is pre-segmented for you. Unscripted speech requires segmenting in real time, which is a separate skill.",
+          "Scripted speech comes with clear word boundaries. Unscripted speech asks you to find them in real time, which is a separate skill.",
       },
     ],
     hooks: ["Talk shows, interviews, and the way people actually argue."],
@@ -592,7 +592,7 @@ export const MILESTONES: Milestone[] = [
       {
         id: "sound.fast-speech",
         because:
-          "Accent difficulty is a prototype problem: your ear is tuned to one region. Broadening the talker pool fixes it faster than studying.",
+          "Accent trouble usually means your ear is tuned to one region. Hearing more voices fixes it faster than studying.",
       },
     ],
     hooks: ["The whole country, not just the capital."],
@@ -691,7 +691,7 @@ export const MILESTONES: Milestone[] = [
       {
         id: "lexicon.500",
         because:
-          "Input-method errors are recognition errors. If you cannot distinguish the candidates, no keyboard layout helps.",
+          "Picking the wrong character from the pinyin list is a recognition gap. If you cannot tell the candidates apart, no keyboard layout helps.",
       },
     ],
     hooks: ["Texting, which is most writing most people do."],
@@ -769,7 +769,7 @@ export const MILESTONES: Milestone[] = [
       {
         id: "lexicon.1500",
         because:
-          "A chengyu is four characters of bound classical morphemes. Without the base vocabulary they are arbitrary strings.",
+          "A chengyu is four characters of old written Chinese. Without the base vocabulary they are arbitrary strings.",
       },
     ],
     hooks: ["The phrases everyone quotes and nobody explains."],
