@@ -204,7 +204,7 @@ export default async function GrammarPointPage({ params }: PageProps) {
             Practice this pattern
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            The grammar drill builds word-order, cloze and translation exercises from the
+            The grammar drill builds word-order, fill-in-the-blank and translation questions from the
             official examples, inside HSK {band} vocabulary.
           </p>
           <div className="mt-3 flex flex-wrap gap-2">

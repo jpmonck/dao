@@ -31,7 +31,7 @@ interface SummaryRow {
 }
 
 const KIND_LABEL: Record<Exercise["kind"], string> = {
-  cloze: "Cloze",
+  cloze: "Fill in the blank",
   order: "Word order",
   translate: "Translate",
 };

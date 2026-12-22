@@ -156,7 +156,7 @@ export default async function GrammarDrillPage({
   }
 
   const available = [
-    coverage.capable.cloze > 0 ? "cloze" : null,
+    coverage.capable.cloze > 0 ? "fill-in-the-blank" : null,
     coverage.capable.order > 0 ? "word order" : null,
     coverage.capable.translate > 0 ? "translation" : null,
   ].filter((kind): kind is string => kind !== null);

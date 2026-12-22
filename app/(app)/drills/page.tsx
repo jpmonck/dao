@@ -469,10 +469,10 @@ export default function DrillsPage() {
  Usable examples
  </th>
  <th scope="col" className="py-2 pr-4 font-medium">
- Cloze
+ Fill-in
  </th>
  <th scope="col" className="py-2 pr-4 font-medium">
- Order
+ Word order
  </th>
  <th scope="col" className="py-2 font-medium">
  Translate
