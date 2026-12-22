@@ -3124,5 +3124,58 @@
       "embryonic period (contrasted with 后天)"
     ],
     "note": "The dictionary listed the medical/philosophical 'embryonic period' first; a learner needs 'inborn'."
+  },
+  "不客气": {
+    "meanings": [
+      "you're welcome",
+      "don't mention it"
+    ],
+    "note": "HSK 1 不客气 is the polite reply to thank you. The dictionary also lists 'impolite, rude' for the unrelated 不客气 bù kèqi 'not polite' reading."
+  },
+  "大家": {
+    "meanings": [
+      "everyone",
+      "everybody"
+    ],
+    "note": "HSK 1 大家 is 'everyone'. 'Influential family' and 'great expert' are classical uses that follow in the dictionary."
+  },
+  "卖": {
+    "meanings": [
+      "to sell"
+    ],
+    "note": "HSK 1 卖 is 'to sell' (买 and 卖 are a pair). Drop the figurative senses."
+  },
+  "家人": {
+    "meanings": [
+      "family member",
+      "family"
+    ],
+    "note": "HSK 1 家人 is the people in a family. Drop the archaic '(old) servant' sense."
+  },
+  "妹妹": {
+    "meanings": [
+      "younger sister"
+    ],
+    "note": "HSK 1 妹妹 is the family word. Drop the colloquial 'young woman' sense."
+  },
+  "男": {
+    "meanings": [
+      "male",
+      "man"
+    ],
+    "note": "HSK 1 男 is 'male' (男 and 女 are a pair). Drop the historical nobility title."
+  },
+  "口": {
+    "meanings": [
+      "mouth",
+      "measure word for people in a household (几口人)"
+    ],
+    "note": "Unit 5 counts people with 几口人. Keep the literal 'mouth' first and name the counting use a beginner meets here."
+  },
+  "汉字": {
+    "meanings": [
+      "Chinese character"
+    ],
+    "note": "HSK 1 汉字 is the Chinese writing system's characters. Drop the Japanese/Korean/Vietnamese readings."
   }
 }
