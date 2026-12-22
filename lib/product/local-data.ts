@@ -179,11 +179,11 @@ export function clearLocalData(storage?: Storage): ClearResult {
   return { removed, kept, failed };
 }
 
-/** "12 keys · 48 kB" — an honest, readable size for the settings page. */
+/** "12 saved entries · 48 kB" — an honest, readable size for the settings page. */
 export function describeLocalData(summary: LocalSummary): string {
   if (summary.entries.length === 0) return "Nothing saved on this device yet";
   const count = summary.entries.length;
-  const keys = `${count} ${count === 1 ? "key" : "keys"}`;
+  const keys = `${count} ${count === 1 ? "saved entry" : "saved entries"}`;
   if (summary.bytes < 1024) return `${keys} · ${summary.bytes} characters`;
   return `${keys} · ${Math.round(summary.bytes / 1024)} kB`;
 }

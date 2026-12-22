@@ -87,7 +87,7 @@ describe("the summary is honest", () => {
   it("counts keys and scales to kilobytes", () => {
     assert.equal(
       describeLocalData({ entries: [{ key: "dao.units.v1", bytes: 20 }], bytes: 20 }),
-      "1 key · 20 characters",
+      "1 saved entry · 20 characters",
     );
     assert.equal(
       describeLocalData({
@@ -97,7 +97,7 @@ describe("the summary is honest", () => {
         ],
         bytes: 4096,
       }),
-      "2 keys · 4 kB",
+      "2 saved entries · 4 kB",
     );
   });
 });

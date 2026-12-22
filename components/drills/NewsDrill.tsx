@@ -53,7 +53,7 @@ export function NewsDrill({ item }: NewsDrillProps) {
   const [choice, setChoice] = useState<number | null>(null);
   const [charRight, setCharRight] = useState(0);
   const [wordRight, setWordRight] = useState(0);
-  const [shown, setShown] = useState<Array<{ id: string; correct: boolean }>>([]);
+  const [shown, setShown] = useState<Array<{ id: string; label: string; correct: boolean }>>([]);
 
   const headingRef = useRef<HTMLHeadingElement>(null);
   const feedbackRef = useRef<HTMLDivElement>(null);
@@ -91,7 +91,10 @@ export function NewsDrill({ item }: NewsDrillProps) {
       setChoice(optionIndex);
       if (char) setCharRight((value) => value + (correct ? 1 : 0));
       if (word) setWordRight((value) => value + (correct ? 1 : 0));
-      setShown((value) => [...value, { id, correct }]);
+      setShown((value) => [
+        ...value,
+        { id, label: char ? char.char : word ? word.word : "", correct },
+      ]);
 
       recordPracticeAttempt({
         at: new Date().toISOString(),
@@ -217,7 +220,7 @@ export function NewsDrill({ item }: NewsDrillProps) {
           <ul className="mt-4 grid gap-1 text-xs text-muted-foreground">
             {shown.map((entry) => (
               <li key={entry.id} className="flex justify-between gap-2">
-                <span>{entry.id}</span>
+                <span lang="zh-Hans">{entry.label}</span>
                 <span>{entry.correct ? "right" : "miss"}</span>
               </li>
             ))}

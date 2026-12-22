@@ -63,8 +63,8 @@ export function DataControls() {
       const count = Object.keys(dump.data).length;
       setMessage(
         count === 1
-          ? "Downloaded 1 saved store."
-          : `Downloaded ${count} saved stores.`,
+          ? "Downloaded a copy of 1 saved entry."
+          : `Downloaded a copy of ${count} saved entries.`,
       );
     } catch {
       setProblem("The browser blocked the download. Try again from a normal window.");
@@ -79,7 +79,7 @@ export function DataControls() {
     if (result.failed.length > 0) {
       setMessage(null);
       setProblem(
-        `${result.failed.length} of ${result.failed.length + result.removed} stores could not be deleted by the browser. Nothing was hidden: they are still listed above.`,
+        `${result.failed.length} of ${result.failed.length + result.removed} saved entries could not be deleted by the browser. Nothing was hidden: they are still listed above.`,
       );
       return;
     }
@@ -88,7 +88,7 @@ export function DataControls() {
     setMessage(
       result.removed === 0
         ? "There was nothing saved to clear."
-        : `Cleared ${result.removed} ${result.removed === 1 ? "store" : "stores"} from this device.`,
+        : `Cleared ${result.removed} ${result.removed === 1 ? "saved entry" : "saved entries"} from this device.`,
     );
   }
 
@@ -101,8 +101,8 @@ export function DataControls() {
   return (
     <div className="space-y-4">
       <p className="text-sm text-text-muted">
-        Your progress, review cards, notes and practice history are stored in this
-        browser, keyed to this device. An account copies your progress between
+        Your progress, review cards, notes and practice history are saved in this
+        browser, on this device. An account copies your progress between
         devices; it never holds the only copy.
       </p>
 
@@ -142,11 +142,11 @@ export function DataControls() {
       {phase === "confirm" ? (
         <div
           role="alertdialog"
-          aria-label="Confirm clearing local data"
+          aria-label="Confirm clearing saved data"
           className="space-y-3 rounded-panel border border-danger/40 bg-danger/10 px-4 py-4"
         >
           <p className="text-sm text-text">
-            This deletes every saved store on this device: completed units, review
+            This deletes everything saved on this device: completed units, review
             cards, exam attempts, speaking takes and notes. It cannot be undone
             without the copy you downloaded. Your theme choice stays.
           </p>
