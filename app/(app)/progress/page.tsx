@@ -7,6 +7,31 @@ import { getUnits } from "@/lib/content/load";
 import { displaySerif } from "@/lib/fonts/display";
 import { Trophy, TrendingUp, Calendar, Target } from 'lucide-react';
 
+const SESSION_LABELS: Record<string, string> = {
+  radical_recognition: "Character parts",
+  character_building: "Character builder",
+  writing: "Writing practice",
+  vocabulary: "Vocabulary practice",
+  vocabulary_drill: "Vocabulary practice",
+  tone: "Tone practice",
+  tone_drill: "Tone practice",
+  listening: "Listening practice",
+  listening_drill: "Listening practice",
+  reading: "Reading practice",
+  speaking: "Speaking practice",
+  speaking_drill: "Speaking practice",
+  dictation: "Dictation",
+  drill: "Practice",
+};
+
+/** Practice history stores snake_case keys; a learner should never see one. */
+function sessionLabel(type: string): string {
+  const known = SESSION_LABELS[type];
+  if (known) return known;
+  const words = type.replace(/[_-]+/g, " ").trim();
+  return words ? words.charAt(0).toUpperCase() + words.slice(1) : "Practice session";
+}
+
 export const metadata: Metadata = {
   title: "Progress",
 };
@@ -127,7 +152,7 @@ export default async function ProgressPage() {
  className="flex items-center justify-between p-4 bg-background rounded-chip"
  >
  <div>
- <p className="font-medium">{session.session_type}</p>
+                  <p className="font-medium">{sessionLabel(session.session_type)}</p>
  <p className="text-sm text-text-muted">
  {new Date(session.completed_at ?? session.started_at).toLocaleDateString("en-US")}
  </p>

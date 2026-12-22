@@ -171,7 +171,7 @@ export const ACHIEVEMENT_DEFINITIONS: ReadonlyArray<AchievementDefinition> = [
   {
     id: 'first-answer',
     name: 'First Answer',
-    description: 'Answer one drill item.',
+    description: 'Answer one practice question.',
     nameKey: 'achievements.firstAnswer.name',
     descriptionKey: 'achievements.firstAnswer.desc',
     category: 'consistency',
@@ -184,7 +184,7 @@ export const ACHIEVEMENT_DEFINITIONS: ReadonlyArray<AchievementDefinition> = [
   {
     id: 'fifty-answers',
     name: 'Fifty Answers',
-    description: 'Answer fifty drill items.',
+    description: 'Answer fifty practice questions.',
     nameKey: 'achievements.fiftyAnswers.name',
     descriptionKey: 'achievements.fiftyAnswers.desc',
     category: 'consistency',
@@ -197,7 +197,7 @@ export const ACHIEVEMENT_DEFINITIONS: ReadonlyArray<AchievementDefinition> = [
   {
     id: 'five-hundred-answers',
     name: 'Five Hundred Answers',
-    description: 'Answer five hundred drill items.',
+    description: 'Answer five hundred practice questions.',
     nameKey: 'achievements.fiveHundredAnswers.name',
     descriptionKey: 'achievements.fiveHundredAnswers.desc',
     category: 'consistency',

@@ -182,7 +182,7 @@ export function PlacementTest({ test, band, count = test.maxItems }: PlacementTe
       setSelectedId(null);
       setResponses([]);
       setPhase("test");
-      setAnnouncement(`New test loaded. Item 1 of ${payload.items.length}.`);
+      setAnnouncement(`New test loaded. Question 1 of ${payload.items.length}.`);
     } catch (caught) {
       // The test already on screen is untouched by a failed replacement.
       setError(describeFailure("placement-set", caught));
@@ -272,7 +272,7 @@ export function PlacementTest({ test, band, count = test.maxItems }: PlacementTe
               {result.correct} of {result.answered}
             </dd>
             <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-              {total - result.answered} of {total} items skipped.
+              {total - result.answered} of {total} questions skipped.
             </p>
           </div>
         </dl>
@@ -441,7 +441,7 @@ export function PlacementTest({ test, band, count = test.maxItems }: PlacementTe
             onChange={(event) => setShowPinyin(event.target.checked)}
             className="h-4 w-4 accent-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
           />
-          Pinyin aid for HSK 1-2 items
+          Pinyin aid for HSK 1-2 questions
         </label>
       </div>
 
@@ -535,7 +535,7 @@ export function PlacementTest({ test, band, count = test.maxItems }: PlacementTe
 
       <p className="text-xs leading-relaxed text-muted-foreground">
         No feedback is shown during the test. Keys 1-4 choose an option and Enter
-        continues; skipping an item is allowed and is not counted as wrong.
+        continues; skipping a question is allowed and is not counted as wrong.
       </p>
 
       {error ? (

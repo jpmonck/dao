@@ -76,10 +76,10 @@ export default async function LessonPage({
             <span className="rounded-full bg-border px-3 py-1 text-xs font-medium uppercase text-text">
               {lesson.level}
             </span>
-            <span className="rounded-full bg-brand/10 px-3 py-1 text-xs font-medium text-brand">
+            <span className="rounded-full bg-brand/10 px-3 py-1 text-xs font-medium capitalize text-brand">
               {lesson.speaking_style}
             </span>
-            <span className="rounded-full bg-success/10 px-3 py-1 text-xs font-medium text-success">
+            <span className="rounded-full bg-success/10 px-3 py-1 text-xs font-medium capitalize text-success">
               {lesson.lesson_type}
             </span>
             {progress?.completed && (
