@@ -105,7 +105,7 @@ describe("composing a day", () => {
     const review = today.blocks.find((block) => block.kind === "review")!;
     assert.ok(review.minutes <= 30 * 0.4 + 1, `review took ${review.minutes} of 30`);
     // And still says so rather than silently dropping cards.
-    assert.match(review.reason, /stay queued/);
+    assert.match(review.reason, /wait their turn/);
   });
 
   it("teaches perception before anything else", () => {

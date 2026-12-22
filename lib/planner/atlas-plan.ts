@@ -65,7 +65,7 @@ export const ACTIVITIES: Record<Domain, Activity> = {
   sound: {
     title: "Tone perception drill",
     href: "/drills/tone",
-    doing: "Minimal-pair listening across several talkers, not just one.",
+    doing: "Hear the difference between tones in words and short phrases, across several voices.",
     approximate: false,
   },
   script: {
@@ -78,37 +78,38 @@ export const ACTIVITIES: Record<Domain, Activity> = {
   lexicon: {
     title: "Vocabulary retrieval",
     href: "/review",
-    doing: "Spaced retrieval of due cards, production before recognition.",
+    doing: "Review due cards by producing the word, not just recognising it.",
     approximate: false,
   },
   grammar: {
     title: "Grammar drill",
     href: "/drills/grammar",
-    doing: "Cloze, ordering and translation on one structure until it is automatic.",
+    doing: "Fill-in-the-blanks, ordering and translation on one structure until it feels automatic.",
     approximate: false,
   },
   reading: {
-    title: "Reading at coverage",
+    title: "Reading at your level",
     href: "/immerse",
-    doing: "Read material at 95%+ known words, no dictionary unless a word recurs.",
+    doing:
+      "Read material where 95% or more of the words are already known. Skip the dictionary unless a word keeps coming back.",
     approximate: false,
   },
   listening: {
     title: "Listening drill",
     href: "/drills/listening",
-    doing: "Transcribe, then check. Guessing from gist teaches nothing.",
+    doing: "Write down what you hear, then check. Guessing from the gist teaches nothing.",
     approximate: false,
   },
   speaking: {
     title: "Speaking with feedback",
     href: "/tutors",
-    doing: "Produce the target structure aloud and get corrected.",
+    doing: "Say the target structure aloud and get feedback.",
     approximate: false,
   },
   writing: {
     title: "Typing production",
     href: "/vocabulary",
-    doing: "Type from dictation and fix your own homophone errors.",
+    doing: "Type from dictation and fix your own sound-alike mistakes.",
     // No dedicated writing screen yet; vocabulary production is the closest
     // real thing. Filed rather than faked.
     approximate: true,
@@ -380,7 +381,7 @@ export function composeAtlasPlan(input: AtlasPlanInput): AtlasPlan {
         title: `Review ${covered} card${covered === 1 ? "" : "s"}`,
         reason:
           covered < input.dueCount
-            ? `${input.dueCount} cards are due. This clears ${covered}; the rest stay queued rather than pretending they do not exist.`
+            ? `${input.dueCount} cards are due. This clears ${covered}; the rest wait their turn rather than pretending they do not exist.`
             : `All ${input.dueCount} due cards. This is the only work today that can lose ground you already paid for.`,
         minutes,
         href: "/review",
@@ -437,8 +438,8 @@ export function composeAtlasPlan(input: AtlasPlanInput): AtlasPlan {
             title: `${activity.title}: ${reachable.title}`,
             reason:
               reachable.id === candidate.id
-                ? `You failed "${failedMilestone.title}". More of the same will not fix it. ${why}`
-                : `You failed "${failedMilestone.title}". More of the same will not fix it. ${why} The way back runs through ${chain
+                ? `You marked "${failedMilestone.title}" as not yet. More of the same will not fix it. ${why}`
+                : `You marked "${failedMilestone.title}" as not yet. More of the same will not fix it. ${why} The way back runs through ${chain
                     .map((milestone) => `"${milestone.title}"`)
                     .join(", then ")} — start at the bottom.`,
             minutes,
@@ -498,7 +499,7 @@ export function composeAtlasPlan(input: AtlasPlanInput): AtlasPlan {
         reason: isPrimary
           ? `${activity.doing}${
               unlocks > 0
-                ? ` This one unblocks ${unlocks} later milestone${unlocks === 1 ? "" : "s"}.`
+                ? ` This one opens up ${unlocks} later goal${unlocks === 1 ? "" : "s"}.`
                 : ""
             }`
           : `${DOMAIN_LABEL[chosen.domain]} is a separate skill from the block above. ${activity.doing}`,
@@ -658,7 +659,7 @@ function summarise(
   focus: string | null,
 ): string {
   if (blocks.length === 0) {
-    return "Nothing outstanding for these goals. Pick another trail, or you are done.";
+    return "Nothing outstanding for these goals. Pick another route, or stop here for today.";
   }
 
   // Derive the sentence from the blocks in the order they will happen. Building
@@ -668,11 +669,11 @@ function summarise(
   for (const block of blocks) {
     if (block.slot === "review") parts.push("clear reviews");
     else if (block.slot === "repair") parts.push("repair a failure");
-    else if (block.slot === "primary") parts.push(focus ?? "advance a milestone");
+    else if (block.slot === "primary") parts.push(focus ?? "move a goal forward");
     else if (block.slot === "breadth") breadthCount += 1;
   }
-  if (breadthCount === 1) parts.push("touch a second domain");
-  else if (breadthCount > 1) parts.push(`touch ${breadthCount} more domains`);
+  if (breadthCount === 1) parts.push("touch a second skill");
+  else if (breadthCount > 1) parts.push(`touch ${breadthCount} more skills`);
 
   return `${parts.join(", then ")} — ${total} of ${budget} minutes.`;
 }
@@ -686,19 +687,19 @@ function warningFor(context: {
 }): string | null {
   if (context.outstandingSize === 0) return null;
   if (context.totalMinutes === 0) {
-    return "Nothing could be scheduled. Either every remaining milestone is blocked, or the budget is below the minimum useful block.";
+    return "Nothing could be scheduled. Either the next goal needs a step before it, or today's minutes are too short for a useful block.";
   }
   if (context.repaired) {
-    return "A repair day: what you failed is not repeated. The schedule goes to its cause, after anything that cause still depends on.";
+    return "A repair day: what did not land is not repeated. The plan goes back to the skill underneath it, after anything that skill depends on.";
   }
   if (context.failed.length > 0) {
-    return "You reported a failure, but its remediation targets are already cleared. The evidence may be stale — retest before assuming a setback.";
+    return "You marked something as not yet, but the step underneath it is already cleared. That result may be stale — try again before assuming a setback.";
   }
   if (context.budget < 20 && context.outstandingSize > 1) {
-    return "A short day. One milestone and no breadth; expect the second domain to lag until you can give it more time.";
+    return "A short day: one goal and no second skill. The other skill will lag until you can give it more time.";
   }
   if (context.totalMinutes > context.budget) {
-    return "This plan runs over the budget. Cut the breadth block first.";
+    return "This plan runs over the budget. Drop the second-skill block first.";
   }
   return null;
 }
