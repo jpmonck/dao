@@ -28,7 +28,7 @@ const CUE_COPY: Record<
   syllable: {
     label: "Sound matches, tone does not",
     verdict:
-      "The sound part gives you a pronounceable syllable, but the tone is wrong. Learn the syllable from the shape and the tone as a separate fact — this is the most common way the heuristic misleads.",
+      "The sound part gives you a pronounceable syllable, but the tone is wrong. Learn the syllable from the shape and the tone as a separate fact — this is the most common way a sound clue misleads you.",
     tone: "warn",
   },
   initial: {
