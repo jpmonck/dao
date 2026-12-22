@@ -3177,5 +3177,19 @@
       "Chinese character"
     ],
     "note": "HSK 1 汉字 is the Chinese writing system's characters. Drop the Japanese/Korean/Vietnamese readings."
+  },
+  "坐": {
+    "meanings": [
+      "to sit",
+      "to take (a bus, train, plane)"
+    ],
+    "note": "Unit 9 teaches 坐车, 坐火车, 坐飞机: 'to take' a vehicle. The dictionary lists 'to take' third, after 'to sit' and 'to take a seat'."
+  },
+  "开": {
+    "meanings": [
+      "to open",
+      "to drive; to start (a vehicle)"
+    ],
+    "note": "Unit 9 teaches 开车 and 不开车. The dictionary leads with 'to open' and buries the vehicle sense; name it second."
   }
 }
