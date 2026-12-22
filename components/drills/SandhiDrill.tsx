@@ -51,7 +51,7 @@ export function SandhiDrill({ items }: SandhiDrillProps) {
   const [index, setIndex] = useState(0);
   const [choice, setChoice] = useState<number | null>(null);
   const [result, setResult] = useState<SandhiGrade | null>(null);
-  const [session, setSession] = useState<Array<{ id: string; correct: boolean; distance: number | null }>>([]);
+  const [session, setSession] = useState<Array<{ id: string; hanzi: string; correct: boolean; distance: number | null }>>([]);
   const [plays, setPlays] = useState(0);
 
   const ids = useMemo(() => new Set(items.map((item) => item.id)), [items]);
@@ -93,7 +93,7 @@ export function SandhiDrill({ items }: SandhiDrillProps) {
       });
       setSession((previous) => [
         ...previous,
-        { id: item.id, correct: graded.correct, distance: graded.distance },
+        { id: item.id, hanzi: item.hanzi, correct: graded.correct, distance: graded.distance },
       ]);
     },
     [item, result],
@@ -126,14 +126,14 @@ export function SandhiDrill({ items }: SandhiDrillProps) {
             {correctCount} of {answered} phrases transcribed exactly ({Math.round(rate * 100)}%).
           </p>
           <p className="mt-1 text-xs text-muted-foreground">
-            The pass mark is 75% of twelve. This drill deliberately leaves out third-tone sandhi
-            and the 一/不 shifts, so even a perfect score here cannot clear the goal — only rule it
+            The pass mark is 75% of twelve. This drill deliberately leaves out third-tone changes
+            and the 一/不 changes, so even a perfect score here cannot clear the goal — only rule it
             out. See the note above the set.
           </p>
           <ul className="mt-4 divide-y divide-border text-sm">
             {session.map((entry, position) => (
               <li key={`${entry.id}-${position}`} className="flex items-center justify-between gap-3 py-2">
-                <span>{entry.id}</span>
+                <span lang="zh-CN">{entry.hanzi}</span>
                 <span className="text-xs text-muted-foreground">
                   {entry.correct
                     ? "exact"

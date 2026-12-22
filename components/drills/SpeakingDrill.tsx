@@ -183,8 +183,8 @@ export function SpeakingDrill({
       if (code === 'no-speech') setError('Nothing was picked up. Check the microphone and try again.');
       else if (code === 'not-allowed' || code === 'service-not-allowed')
         setError('Microphone permission was refused. Allow it for this site, then try again.');
-      else if (code === 'network') setError('The recogniser needs a network connection to transcribe.');
-      else setError(`The recogniser stopped: ${code}.`);
+      else if (code === 'network') setError('Speech recognition needs a network connection to transcribe.');
+      else setError(`Speech recognition stopped: ${code}.`);
       setPhase('ready');
     };
 
@@ -199,7 +199,7 @@ export function SpeakingDrill({
     try {
       recognition.start();
     } catch {
-      setError('The recogniser could not start. Reload the page and try again.');
+      setError('Speech recognition could not start. Reload the page and try again.');
       setPhase('ready');
     }
   }, [current, finish]);
@@ -245,13 +245,13 @@ export function SpeakingDrill({
         <div className="border-b border-border bg-warning/10 px-4 py-3 text-xs leading-relaxed text-warning">
           <p className="font-medium">This browser cannot transcribe speech.</p>
           <p className="mt-1">
-            The speech recogniser used here exists only in Chromium browsers (Chrome, Edge). Safari
+            Speech recognition used here exists only in Chromium browsers (Chrome, Edge). Safari
             and Firefox do not offer it. It also sends your audio to the browser vendor to
             transcribe — nothing is sent to us, and nothing is stored. Until then, use the{' '}
             <Link href="/pronounce" className="underline underline-offset-4">
               pronunciation studio
             </Link>
-            , which scores your pitch contour entirely in the browser.
+            , which scores the shape of your voice entirely in the browser.
           </p>
         </div>
       )}
@@ -331,7 +331,7 @@ export function SpeakingDrill({
 
             <div>
               <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-                The recogniser heard
+                What speech recognition heard
               </p>
               <p lang="zh-CN" className="mt-1 text-lg leading-relaxed">
                 {check.transcript || '—'}
@@ -342,7 +342,7 @@ export function SpeakingDrill({
 
             <div className="rounded-chip border border-border bg-background p-3">
               <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-                What a recogniser cannot judge — mark it yourself
+                What speech recognition cannot judge — mark it yourself
               </p>
               <div className="mt-2 space-y-1.5">
                 {SELF_CHECK.map((item) => (
@@ -364,7 +364,7 @@ export function SpeakingDrill({
                 ))}
               </div>
               <p className="mt-2 text-[11px] leading-relaxed text-muted-foreground">
-                Your own answer, not a score. It is saved next to the recogniser&apos;s verdict so
+                Your own answer, not a score. It is saved next to the app&apos;s verdict so
                 the two can be compared later.
               </p>
             </div>
@@ -399,7 +399,7 @@ function Tally({ history }: { history: { verdict: SpeakingCheck['verdict'] }[] }
   const understood = history.filter((entry) => entry.verdict === 'understood').length;
   return (
     <p className="text-xs text-muted-foreground">
-      This session: {understood} of {history.length} lines understood by the recogniser.
+      This session: {understood} of {history.length} lines understood by speech recognition.
     </p>
   );
 }

@@ -130,7 +130,7 @@ export default async function ToneDrillPage({
           </h1>
           <p className="text-base leading-relaxed text-muted-foreground">
             {syllables === 1
-              ? "Hear one syllable, then choose the character you heard. Every option uses the same sounds and differs only in tone, so the answer is in the pitch contour, not the spelling."
+              ? "Hear one syllable, then choose the character you heard. Every option uses the same sounds and differs only in tone, so the answer is in the pitch shape, not the spelling."
               : "Hear a two-syllable word, then choose the word whose tone pattern you heard. When two third tones meet, the first is spoken as second tone: 3–3 is heard and labelled 2–3, so the label matches the audio."}
           </p>
           <p className="text-sm leading-relaxed text-muted-foreground">

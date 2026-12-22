@@ -58,17 +58,17 @@ export default async function SandhiPage() {
             What this does not measure, and why it can only rule out
           </h2>
           <p className="mt-1 text-sm leading-relaxed">
-            The goal names three things: third-tone sandhi, the 一 and 不 shifts, and
-            neutral-tone reduction. This set contains the third — several phrases carry 的, 了, 们,
+            The goal covers three things: third-tone changes, the 一 and 不 changes, and
+            neutral tones softening. This set contains the third — several phrases carry 的, 了, 们,
             呢 or a neutral second syllable — and none of the first two. Every phrase avoids 一, 不
-            and third-tone + third-tone adjacency on purpose: the phrases are synthesised, and there
-            is no way from here to verify what the synthesizer does with those rules. A question
-            whose right answer nobody has checked is worse than no question.
+            and two third tones in a row on purpose: the recordings come from a voice generator, and
+            there is no way from here to check what it does with those rules. A question whose
+            right answer nobody has checked is worse than no question.
           </p>
           <p className="mt-2 text-sm leading-relaxed">
             So a high score here shows real tone tracking at speed, but it is not the whole
-            goal, and nothing above the bar is recorded. Below half, transcribing an
-            eight-syllable phrase is not happening, and that failure stands whatever the sandhi
+            goal, and nothing above the bar is recorded. Below half, picking out the tones of an
+            eight-syllable phrase is not happening, and that failure stands whatever the tone-change
             detail is.
           </p>
         </section>
@@ -86,10 +86,9 @@ export default async function SandhiPage() {
             </p>
           </div>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            Recorded with the same Mandarin voice the tone drills use, at rate 1.0 — the synthesizer
-            joins the syllables without gaps, which is the closest this pipeline gets to connected
-            speech. The phrases are unseen: none of them appears in a lesson, a graded passage or a
-            dictation item.
+            Recorded with the same Mandarin voice the tone drills use, at normal speed, with no gaps
+            between syllables — the closest the recordings get to connected speech. The phrases are
+            unseen: none of them appears in a lesson, a graded passage or a dictation exercise.
           </p>
           {missing.length > 0 ? (
             <p className="mt-2 rounded-chip border border-destructive/40 bg-destructive/5 p-3 text-xs">

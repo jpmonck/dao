@@ -10,7 +10,7 @@ import { displaySerif } from "@/lib/fonts/display";
 export const metadata: Metadata = {
   title: "Pronunciation studio",
   description:
-    "Record a syllable and see your own pitch contour against the target tone. Scored in your browser.",
+    "Record a syllable and see the shape of your voice against the target tone. Scored in your browser.",
 };
 
 const BANDS = [1, 2, 3, 4, 5, 6, 7] as const;

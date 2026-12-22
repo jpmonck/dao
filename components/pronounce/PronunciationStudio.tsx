@@ -383,7 +383,7 @@ export function PronunciationStudio({ words }: { words: PracticeWord[] }) {
  </h2>
  <p className="mt-1 text-xs text-muted-foreground">
  {calibration
- ? `Measured from ${calibration.syllables} tones, ${calibrationSpanSt(calibration).toFixed(0)} semitones wide. One-syllable drills are scored in this range.${calibrationSaved === false ? " This browser refused to keep the range, so a reload will forget it." : ""}`
+ ? `Measured from ${calibration.syllables} tones, ${calibrationSpanSt(calibration).toFixed(0)} pitch steps wide. One-syllable drills are scored in this range.${calibrationSaved === false ? " This browser refused to keep the range, so a reload will forget it." : ""}`
  : calibrationSaved === false
   ? "Say 妈麻马骂 once, in one breath. This browser refused to keep the four numbers — storage is full or blocked — so the range applies to this visit only; the recording is not stored."
   : "Say 妈麻马骂 once, in one breath. Four numbers are kept in this browser so a tone score can use your own range; the recording is not stored."}
@@ -628,7 +628,7 @@ function ContourCompare({ expectedTone, observed }: { expectedTone: ToneNumber; 
       <svg
         viewBox={`0 0 ${width} ${height}`}
         role="img"
-        aria-label={`Your pitch contour against the ${toneName(expectedTone)} tone shape`}
+        aria-label={`Your pitch shape against the ${toneName(expectedTone)} tone shape`}
         className="h-16 w-full"
       >
         <path d={path(target)} fill="none" stroke="currentColor" strokeWidth="2" className="text-muted-foreground/40" />
@@ -638,7 +638,7 @@ function ContourCompare({ expectedTone, observed }: { expectedTone: ToneNumber; 
       </svg>
       {observed.length > 0 ? (
         <p className="text-[11px] text-muted-foreground">
-          Your contour moved {shape.range.toFixed(1)} semitones
+          Your pitch moved {shape.range.toFixed(1)} steps
           {shape.hasDip ? ", with a dip" : ""}.
         </p>
       ) : null}

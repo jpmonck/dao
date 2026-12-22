@@ -41,7 +41,7 @@ export default function TeacherReviewPage() {
 
         <p className="mt-8 text-xs leading-relaxed text-muted-foreground">
           The exported sheet is a file on this device until you send it. The app does not record your
-          voice; it stores the browser recogniser&apos;s transcript. Nothing is uploaded or marked
+          voice; it stores what the browser heard as text. Nothing is uploaded or marked
           automatically — the judgement is your teacher&apos;s.
         </p>
       </div>

@@ -187,7 +187,7 @@ export function TeacherReviewBoard() {
         <p className="font-medium">No spoken attempts are saved yet.</p>
         <p className="mt-1 text-muted-foreground">
           Do one exchange in the speaking conversation or one line in the speaking drill. The
-          attempt is saved in this browser as soon as the recogniser returns a transcript.
+          attempt is saved in this browser as soon as speech recognition returns a transcript.
         </p>
         <div className="mt-3 flex flex-wrap gap-2">
           <Link href="/speaking" className={PRIMARY}>
@@ -301,7 +301,7 @@ export function TeacherReviewBoard() {
 
             <div className="rounded-lg border border-border bg-background p-3">
               <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-                What the recogniser heard
+                What speech recognition heard
               </p>
               <p lang="zh-CN" className="mt-1 text-lg leading-relaxed">
                 {selected.transcript || "—"}
@@ -318,7 +318,7 @@ export function TeacherReviewBoard() {
               </p>
               <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground">
                 This sheet stays on this device until you send it. It contains the target line, the
-                committed audio link, the recogniser&apos;s transcript and the notes you type. The
+                committed audio link, the transcript and the notes you type. The
                 app did not record your voice and does not upload anything.
               </p>
               <div className="mt-2 flex flex-wrap gap-1.5">

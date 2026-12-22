@@ -50,7 +50,7 @@
         "您",
         "学生"
       ],
-      "notes": "The unit is called 你叫什么名字, so the dialogue says it. 您 opens the exchange because these two are strangers; once they find out they are both students, A switches to 你 on the third line. That switch is the point, not a mistake.",
+      "notes": "您 opens the exchange because these two are strangers; once they find out they are both students, A switches to 你 on the third line. That switch is the point, not a mistake.",
       "names": [
         {
           "hanzi": "小明",
@@ -111,7 +111,7 @@
         "这个",
         "那个"
       ],
-      "notes": "对不起 is an apology, never a farewell: the old version ended with 对不起，再见, which teaches a beginner to apologise when leaving. 请 here is the teacher letting the class continue, not 'please' as a request."
+      "notes": "对不起 is an apology, never a farewell. 请 here is the teacher letting the class continue, not 'please' as a request."
     },
     {
       "unitId": "hsk1-u003",
@@ -216,7 +216,7 @@
         "分",
         "分钟"
       ],
-      "notes": "The old exchange answered 现在几点 with 我上午有时间, which is a non-sequitur. Time words are taught in the shape they are used: 昨天早上, 今天八点半, 明天上午十点, 十分钟后."
+      "notes": "Time words are taught in the shape they are used: 昨天早上, 今天八点半, 明天上午十点, 十分钟后."
     },
     {
       "unitId": "hsk1-u005",
@@ -315,7 +315,7 @@
         "饺子",
         "面包"
       ],
-      "notes": "吃 takes solid food and 喝 takes liquid: 吃饭、吃菜、吃鸡蛋 against 喝茶、喝水、喝牛奶. Mixing the two verbs is the first collocation error a learner makes, so every line here keeps them apart."
+      "notes": "吃 takes solid food and 喝 takes liquid: 吃饭、吃菜、吃鸡蛋 against 喝茶、喝水、喝牛奶. Mixing the two verbs is the first mix-up beginners make, so every line here keeps them apart."
     },
     {
       "unitId": "hsk1-u007",
@@ -984,7 +984,7 @@
         "学习",
         "学"
       ],
-      "notes": "The first three hundred words in one exchange: nationality, study, and what you do with the language. Age is now a unit-19 review."
+      "notes": "The first three hundred words in one exchange: nationality, study, and what you do with the language. Age comes back for review in unit 19."
     }
   ]
 }

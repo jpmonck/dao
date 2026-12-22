@@ -836,7 +836,7 @@ export function buildLessonScript(sources: LessonSources): LessonScript {
       speaker: "tutor",
       speak: { text: word.hanzi, lang: "zh", rate: 0.8 },
       audioKey: word.audioKey,
-      prompt: "Now say it. Match the pitch curve.",
+      prompt: "Now say it. Match the pitch shape.",
       durationMs: 3000,
     });
   }
@@ -949,8 +949,8 @@ export function buildLessonScript(sources: LessonSources): LessonScript {
       }
       const described = names.length > 0 ? names.join(" then ") : "flat";
       return neutral
-        ? `Copy the contour: ${described}, then a light final syllable.`
-        : `Copy the contour: ${described}.`;
+        ? `Copy the shape: ${described}, then a light final syllable.`
+        : `Copy the shape: ${described}.`;
     })();
     t.add({
       kind: "contrast",
@@ -971,7 +971,7 @@ export function buildLessonScript(sources: LessonSources): LessonScript {
       toneTemplate: TONE_TEMPLATES[primaryTone(word.pinyin)],
       audioKey: word.audioKey,
       prompt: changed
-        ? `Note: written ${tones.join("-")}, spoken ${sandhi.join("-")} because of third-tone sandhi. ${shapeHint}`
+        ? `Note: written ${tones.join("-")}, spoken ${sandhi.join("-")} — a third tone before another becomes second tone. ${shapeHint}`
         : shapeHint,
     });
     t.wait(3200);

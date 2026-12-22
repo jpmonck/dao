@@ -154,7 +154,7 @@ export default function DrillsPage() {
  <h2 className="text-base font-semibold">Say it</h2>
  <p className="mt-1 text-sm text-text-muted">
  Read a line aloud and let the browser transcribe you. It tests intelligibility, not
- tone accuracy, and says so — a recogniser that turns your sentence into the right
+ tone accuracy, and says so — speech recognition that turns your sentence into the right
  characters is roughly what a patient listener does.
  </p>
  <p className="mt-3 text-xs text-text-muted">

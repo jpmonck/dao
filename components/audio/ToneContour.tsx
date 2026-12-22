@@ -87,7 +87,7 @@ export function ToneContour({
  const baselineY = padTop + innerHeight;
  const toneLabel = tone === undefined ? null : TONE_LABELS[tone];
  const accessibleLabel = [
- "Tone contour",
+ "Tone shape",
  toneLabel ? toneLabel : null,
  label ? label : null,
  ]

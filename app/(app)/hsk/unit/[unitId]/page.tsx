@@ -561,7 +561,7 @@ export default async function HskUnitPage({
 
             <div className="mt-6 grid grid-cols-1 sm:grid-cols-3">
               <Link
-                href={`/drills/tone?focus=${toneFocus}`}
+                href={`/drills/tone?band=${unit.band}&focus=${toneFocus}`}
                 className="group border-b border-border py-5 transition-colors duration-[160ms] hover:text-brand sm:border-b-0 sm:border-l sm:border-border sm:pl-5 sm:first:border-l-0 sm:first:pl-0"
               >
                 <span className="block text-body font-medium text-text transition-colors duration-[160ms] group-hover:text-brand">

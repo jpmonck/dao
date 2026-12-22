@@ -9,7 +9,7 @@ import { displaySerif } from "@/lib/fonts/display";
 export const metadata: Metadata = {
   title: 'Say it',
   description:
-    'Read a line aloud and find out whether a speech recogniser heard it. Sentence-level intelligibility practice, with the limits stated plainly.',
+    'Read a line aloud and find out whether speech recognition heard it. Sentence-level intelligibility practice, with the limits stated plainly.',
 };
 
 const BANDS = [1, 2, 3, 4, 5, 6, 7] as const;
@@ -67,7 +67,7 @@ export default async function SpeakingPage({
           <h1 className="font-display text-display">Say it</h1>
           <p className="text-base leading-relaxed text-muted-foreground">
             Read a line from the course aloud. The browser transcribes you, and the transcript is
-            compared with what you were reading. If the recogniser resolves your sentence into the
+            compared with what you were reading. If speech recognition turns your sentence into the
             right characters, a person probably would too.
           </p>
           <div className="rounded-chip border border-border bg-card p-4">
@@ -75,13 +75,13 @@ export default async function SpeakingPage({
             <ul className="mt-2 space-y-1 text-sm leading-relaxed text-muted-foreground">
               <li>
                 <span className="font-medium text-foreground">It measures intelligibility.</span> A
-                recogniser is doing what a listener does: turning sound into words. Failing it is
+                Speech recognition is doing what a listener does: turning sound into words. Failing it is
                 real evidence that something in your delivery was not clear.
               </li>
               <li>
                 <span className="font-medium text-foreground">It does not measure tone accuracy.</span>{' '}
-                A recogniser will happily accept a flat third tone if context carries it. Tones are
-                scored from your own pitch contour in the{' '}
+                Speech recognition will happily accept a flat third tone if context carries it. Tones are
+                scored from the shape of your voice in the{' '}
                 <Link href="/pronounce" className="underline underline-offset-4 hover:text-foreground">
                   pronunciation studio
                 </Link>
@@ -139,7 +139,7 @@ export default async function SpeakingPage({
           <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted-foreground">
             Reading aloud connects the written form, the sound, and the muscle memory of saying it.
             It is not conversation — nobody has to understand you in a new way — but it is the
-            bridge between recognising a sentence and owning it. When the recogniser starts
+            bridge between recognising a sentence and owning it. When speech recognition starts
             accepting whole lines first time, move to the guided tutors, where the reply is not
             printed for you.
           </p>

@@ -173,7 +173,7 @@ export function FeedbackFlag({
   function onSave() {
     const captured = persist();
     setReport(captured);
-    setMessage(`Saved in this browser as ${captured.id}.`);
+    setMessage("Saved in this browser.");
   }
 
   function closeShared() {
