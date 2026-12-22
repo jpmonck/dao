@@ -453,7 +453,7 @@ export default async function HskUnitPage({
                           >
                             {english ?? name}
                           </Link>
-                          {english ? (
+                          {english && !isChinese(english) ? (
                             <span
                               lang="zh-CN"
                               className="ml-2 text-small font-normal text-text-muted"

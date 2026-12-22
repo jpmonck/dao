@@ -13,7 +13,7 @@
     "droppedWithoutGloss": 10003,
     "droppedUnreadable": 432,
     "droppedOutsideRange": 10,
-    "sharedGlosses": 3228
+    "sharedGlosses": 3227
   },
   "entries": [
     {
@@ -1603,7 +1603,7 @@
     {
       "hanzi": "后",
       "pinyin": "Hòu",
-      "gloss": "back",
+      "gloss": "after",
       "count": 41251,
       "rank": 199,
       "band": 1
