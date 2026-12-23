@@ -6874,5 +6874,109 @@
       "common; joint; together"
     ],
     "note": "HSK 4 共同 is 'common or joint'."
+  },
+  "大方": {
+    "meanings": [
+      "generous; open-handed",
+      "natural and poised; not shy",
+      "expert; scholar (rare)"
+    ],
+    "note": "HSK 6 unit 13 dialogue uses 装大方 'put on airs of generosity'. The dictionary leads with 'scholar'."
+  },
+  "地道": {
+    "meanings": [
+      "genuine; authentic; real (dìdao)",
+      "tunnel (dìdào)"
+    ],
+    "note": "HSK 6 地道 is usually the adjective 'genuine, authentic'. The dictionary leads with the tunnel noun."
+  },
+  "钓鱼": {
+    "meanings": [
+      "to fish; to go fishing",
+      "to bait; to lure (online scam)"
+    ],
+    "note": "HSK 6 unit 5: 钓鱼 is 'to fish'. The dictionary only lists the slang 'to dupe'."
+  },
+  "点击": {
+    "meanings": [
+      "to click (a mouse button)",
+      "to click (on a link)"
+    ],
+    "note": "HSK 6 unit 5 internet: 点击 is 'to click'."
+  },
+  "倒车": {
+    "meanings": [
+      "to reverse a vehicle; to back up"
+    ],
+    "note": "HSK 6 unit 4: 倒车 is backing a car. The dictionary gives an unrelated bus-transfer sense."
+  },
+  "盛": {
+    "meanings": [
+      "flourishing; prosperous; grand (shèng)",
+      "to hold; to contain; to fill (chéng)"
+    ],
+    "note": "HSK 6 盛 is a homograph: shèng 'prosperous' and chéng 'to hold'."
+  },
+  "人家": {
+    "meanings": [
+      "other people; somebody else; they (rénjia)",
+      "household; family home (rénjiā)"
+    ],
+    "note": "HSK 6 unit 16 teaches 人家 as 'other people'. Lead with that reading."
+  },
+  "心灵": {
+    "meanings": [
+      "mind; spirit; soul; heart"
+    ],
+    "note": "HSK 6 心灵 is the mind or spirit. The dictionary's leading sense 'bright; smart' is wrong."
+  },
+  "理": {
+    "meanings": [
+      "reason; logic; principle",
+      "to manage; to put in order; to tidy"
+    ],
+    "note": "HSK 6 uses 理 in 理由, 处理 and 理念. Lead with 'reason, logic'."
+  },
+  "烂": {
+    "meanings": [
+      "rotten; spoiled; broken; torn",
+      "soft; overcooked"
+    ],
+    "note": "HSK 6 烂 is 'rotten, broken or soft (overcooked)'."
+  },
+  "款": {
+    "meanings": [
+      "sum of money; funds (维修款)",
+      "style; model; pattern"
+    ],
+    "note": "HSK 6 unit 19 dialogue uses 维修款 'repair funds'. The dictionary leads with 'section, paragraph'."
+  },
+  "好不": {
+    "meanings": [
+      "how very; so (好不热闹 'what a lively scene')",
+      "not at all (in some set phrases)"
+    ],
+    "note": "HSK 6 好不 usually intensifies: 'how very'."
+  },
+  "服": {
+    "meanings": [
+      "to be convinced; to admire (佩服)",
+      "to obey; to take (medicine); clothes"
+    ],
+    "note": "HSK 6 unit 14 dialogue is about 佩服. Lead with 'to admire, be convinced'."
+  },
+  "怀": {
+    "meanings": [
+      "to cherish; to think of; to hold in mind",
+      "bosom; heart; to be pregnant"
+    ],
+    "note": "HSK 6 uses 怀 in 怀疑, 怀念 and 怀. Lead with the verb 'to hold in mind'."
+  },
+  "属": {
+    "meanings": [
+      "to belong to; to be part of (属于)",
+      "category; kind; genus"
+    ],
+    "note": "HSK 6 属 is mostly 'to belong to'."
   }
 }

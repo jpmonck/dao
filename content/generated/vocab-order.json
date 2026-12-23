@@ -13,7 +13,7 @@
     "droppedWithoutGloss": 9996,
     "droppedUnreadable": 415,
     "droppedOutsideRange": 10,
-    "sharedGlosses": 3241
+    "sharedGlosses": 3243
   },
   "entries": [
     {
@@ -6435,7 +6435,7 @@
     {
       "hanzi": "人家",
       "pinyin": "rén jiā",
-      "gloss": "household",
+      "gloss": "other people",
       "count": 7413,
       "rank": 803,
       "band": 6
@@ -17163,7 +17163,7 @@
     {
       "hanzi": "烂",
       "pinyin": "làn",
-      "gloss": "soft",
+      "gloss": "rotten",
       "count": 2423,
       "rank": 2144,
       "band": 6
@@ -22251,7 +22251,7 @@
     {
       "hanzi": "心灵",
       "pinyin": "xīn líng",
-      "gloss": "bright",
+      "gloss": "mind",
       "count": 1750,
       "rank": 2780,
       "band": 6
@@ -38107,7 +38107,7 @@
     {
       "hanzi": "理",
       "pinyin": "lǐ",
-      "gloss": "texture",
+      "gloss": "reason",
       "count": 909,
       "rank": 4762,
       "band": 6
@@ -38227,7 +38227,7 @@
     {
       "hanzi": "服",
       "pinyin": "fú",
-      "gloss": "clothes",
+      "gloss": "to be convinced",
       "count": 906,
       "rank": 4777,
       "band": 6
@@ -53587,7 +53587,7 @@
     {
       "hanzi": "款",
       "pinyin": "kuǎn",
-      "gloss": "section",
+      "gloss": "sum of money",
       "count": 562,
       "rank": 6697,
       "band": 6
@@ -56915,7 +56915,7 @@
     {
       "hanzi": "怀",
       "pinyin": "Huái",
-      "gloss": "surname Huai",
+      "gloss": "to cherish",
       "count": 522,
       "rank": 7113,
       "band": 6
@@ -57395,7 +57395,7 @@
     {
       "hanzi": "点击",
       "pinyin": "diǎn jī",
-      "gloss": "to hit",
+      "gloss": "to click",
       "count": 513,
       "rank": 7173,
       "band": 6
@@ -59331,7 +59331,7 @@
     {
       "hanzi": "属",
       "pinyin": "shǔ",
-      "gloss": "category",
+      "gloss": "to belong to",
       "count": 487,
       "rank": 7415,
       "band": 6
@@ -63275,7 +63275,7 @@
     {
       "hanzi": "大方",
       "pinyin": "Dà fāng",
-      "gloss": "see 大方縣|大方县",
+      "gloss": "generous",
       "count": 447,
       "rank": 7908,
       "band": 6
@@ -63915,7 +63915,7 @@
     {
       "hanzi": "地道",
       "pinyin": "dì dào",
-      "gloss": "tunnel",
+      "gloss": "genuine",
       "count": 440,
       "rank": 7988,
       "band": 6
@@ -106379,7 +106379,7 @@
     {
       "hanzi": "倒车",
       "pinyin": "dǎo chē",
-      "gloss": "to change buses",
+      "gloss": "to reverse a vehicle",
       "count": 201,
       "rank": 13296,
       "band": 6
@@ -117027,7 +117027,7 @@
     {
       "hanzi": "盛",
       "pinyin": "Shèng",
-      "gloss": "surname Sheng",
+      "gloss": "flourishing",
       "count": 171,
       "rank": 14627,
       "band": 6
