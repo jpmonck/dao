@@ -14,7 +14,7 @@ import { getWords } from "./load";
  */
 
 const VOCAB_JARGON =
-  /\b(classifier|classifiers|particle|particles|adverb|adverbs|prefix|prefixes|suffix|suffixes|ordinal|ordinals|predicate|adverbial|adverbials|modifier|modifiers|colloquial|interjection|interjections|possessive|structural|modal|modals|nominalising|nominalizing|bound form|measure word|measure words|transitive|intransitive|conjunction|conjunctions|preposition|prepositions|numeral|numerals|clause|clauses)\b|\(fig\.\)|\(coll\.\)|\(old\)|\(math\.\)|\(dialect\)|\(idiom\)|\(TCM\)|\(interj\.\)|\betc\./i;
+  /\b(classifier|classifiers|particle|particles|adverb|adverbs|prefix|prefixes|suffix|suffixes|ordinal|ordinals|predicate|adverbial|adverbials|modifier|modifiers|colloquial|interjection|interjections|possessive|structural|modal|modals|nominalising|nominalizing|bound form|measure word|measure words|transitive|intransitive|conjunction|conjunctions|preposition|prepositions|numeral|numerals|clause|clauses|sb|sth)\b|\(e\.g\.|\(i\.e\.|\(fig\.\)|\(coll\.\)|\(old\)|\(math\.\)|\(dialect\)|\(idiom\)|\(TCM\)|\(interj\.\)|\betc\./i;
 
 describe("vocabulary cards are written in plain English", () => {
   it("does not use dictionary grammar labels or abbreviations", () => {
