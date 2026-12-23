@@ -1383,11 +1383,9 @@
   },
   "挽": {
     "meanings": [
-      "to pull",
-      "to roll up (sleeves)",
-      "to lament"
+      "to pull; to roll up (sleeves); to lament; to save (a life)"
     ],
-    "note": "Keep the everyday senses."
+    "note": "HSK 7 挽 is 'to pull, roll up, lament, rescue'."
   },
   "席": {
     "meanings": [
@@ -7828,5 +7826,170 @@
       "order; method; logical arrangement"
     ],
     "note": "HSK 7 条理 is logical order or method."
+  },
+  "外貌": {
+    "meanings": [
+      "appearance; looks; exterior"
+    ],
+    "note": "HSK 7 外貌 is a person's appearance. The dictionary says only 'profile'."
+  },
+  "玩意儿": {
+    "meanings": [
+      "thing; gadget; toy; stuff (colloquial)"
+    ],
+    "note": "HSK 7 玩意儿 is 'thing, gadget, stuff', not only a toy."
+  },
+  "位子": {
+    "meanings": [
+      "seat; position; place; job"
+    ],
+    "note": "HSK 7 位子 is a seat or a position."
+  },
+  "无能": {
+    "meanings": [
+      "incompetent; lacking ability; incompetence"
+    ],
+    "note": "HSK 7 无能 is 'incompetent, lacking ability'."
+  },
+  "误差": {
+    "meanings": [
+      "error; discrepancy; margin of error"
+    ],
+    "note": "HSK 7 误差 is error or margin of error."
+  },
+  "稳妥": {
+    "meanings": [
+      "safe; reliable; sound; dependable"
+    ],
+    "note": "HSK 7 稳妥 is 'safe, reliable, sound'."
+  },
+  "诬陷": {
+    "meanings": [
+      "to frame (sb); to falsely accuse; to entrap"
+    ],
+    "note": "HSK 7 诬陷 is 'to frame, falsely accuse'."
+  },
+  "污秽": {
+    "meanings": [
+      "filthy; foul; dirty; filth"
+    ],
+    "note": "HSK 7 污秽 is 'filthy, foul'."
+  },
+  "包袱": {
+    "meanings": [
+      "bundle; cloth wrapper",
+      "burden; mental load (figurative)",
+      "comic routine (相声)"
+    ],
+    "note": "HSK 7 包袱 is a bundle or cloth wrapper, and figuratively a burden. Lead with the concrete noun."
+  },
+  "销": {
+    "meanings": [
+      "to sell; to cancel; to melt (metal)"
+    ],
+    "note": "HSK 7 销 is mostly 'to sell, cancel'. The dictionary leads with melting metal."
+  },
+  "下台": {
+    "meanings": [
+      "to step down; to leave office; to go off the stage"
+    ],
+    "note": "HSK 7 下台 is usually 'to step down, leave office'."
+  },
+  "陷害": {
+    "meanings": [
+      "to frame; to set up; to plot against"
+    ],
+    "note": "HSK 7 陷害 is 'to frame, plot against'."
+  },
+  "鲜活": {
+    "meanings": [
+      "fresh; live; vivid; lively"
+    ],
+    "note": "HSK 7 鲜活 is 'fresh, live, vivid'."
+  },
+  "心胸": {
+    "meanings": [
+      "breadth of mind; mind; chest"
+    ],
+    "note": "HSK 7 心胸 is 'breadth of mind' as much as chest."
+  },
+  "显性": {
+    "meanings": [
+      "dominant (gene); explicit; manifest"
+    ],
+    "note": "HSK 7 显性 is the genetics term 'dominant' or 'explicit'."
+  },
+  "邪": {
+    "meanings": [
+      "evil; wicked; heresy; demonic"
+    ],
+    "note": "HSK 7 邪 is 'evil, wicked, heresy'."
+  },
+  "新生": {
+    "meanings": [
+      "newborn; new student; new life; newly born"
+    ],
+    "note": "HSK 7 新生 is 'new student' or 'newborn'."
+  },
+  "效力": {
+    "meanings": [
+      "effect; effectiveness",
+      "to serve (a cause or employer)"
+    ],
+    "note": "HSK 7 效力 is 'effectiveness' or the verb 'to serve'."
+  },
+  "信誉": {
+    "meanings": [
+      "reputation; credibility; trustworthiness"
+    ],
+    "note": "HSK 7 信誉 is reputation or credibility."
+  },
+  "泄": {
+    "meanings": [
+      "to leak; to vent; to discharge; to let out"
+    ],
+    "note": "HSK 7 泄 is 'to leak, vent, discharge'."
+  },
+  "醒目": {
+    "meanings": [
+      "eye-catching; striking; conspicuous; bold (print)"
+    ],
+    "note": "HSK 7 醒目 is 'eye-catching, striking'."
+  },
+  "修养": {
+    "meanings": [
+      "self-cultivation; accomplishment; refinement; culture"
+    ],
+    "note": "HSK 7 修养 is self-cultivation or refinement."
+  },
+  "泻": {
+    "meanings": [
+      "to rush down; to pour out; to have diarrhea"
+    ],
+    "note": "HSK 7 泻 is 'to rush down' or 'to have diarrhea'."
+  },
+  "挟持": {
+    "meanings": [
+      "to hold under duress; to hijack; to kidnap"
+    ],
+    "note": "HSK 7 挟持 is 'to hold under duress, kidnap'."
+  },
+  "泄气": {
+    "meanings": [
+      "to feel discouraged; to lose heart; to leak gas"
+    ],
+    "note": "HSK 7 泄气 is usually 'to feel discouraged'. Lead with that."
+  },
+  "辛酸": {
+    "meanings": [
+      "bitter; sad; hardship; poignant"
+    ],
+    "note": "HSK 7 辛酸 is 'bitter, sad, hardship'. The dictionary gives only the taste sense."
+  },
+  "卸载": {
+    "meanings": [
+      "to uninstall (software); to unload (cargo)"
+    ],
+    "note": "HSK 7 unit 33 (online) uses 卸载 as 'to uninstall'. Lead with that."
   }
 }
