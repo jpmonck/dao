@@ -2277,9 +2277,10 @@
   },
   "收": {
     "meanings": [
-      "to receive (bound form)"
+      "to receive",
+      "to collect (money)"
     ],
-    "note": "收 is bound into compounds; 收到 is to receive something."
+    "note": "HSK 3 收 takes the object in 收到/收钱; the dictionary marks it as bound."
   },
   "收到": {
     "meanings": [
@@ -4051,5 +4052,46 @@
       "building"
     ],
     "note": "HSK 3 房子 is a home or flat first."
+  },
+  "上衣": {
+    "meanings": [
+      "top; upper garment",
+      "jacket"
+    ],
+    "note": "HSK 3 上衣 is a top or upper garment (衬衫 is the shirt itself)."
+  },
+  "试": {
+    "meanings": [
+      "to try",
+      "to try on (clothes)"
+    ],
+    "note": "HSK 3 试 is trying something, especially 试试 'try it'. 'To test' is the dictionary's exam sense."
+  },
+  "短裤": {
+    "meanings": [
+      "shorts"
+    ],
+    "note": "Plain word for short trousers."
+  },
+  "满意": {
+    "meanings": [
+      "satisfied; pleased",
+      "to one's satisfaction"
+    ],
+    "note": "HSK 3 满意 is 'satisfied / pleased'."
+  },
+  "换": {
+    "meanings": [
+      "to exchange; to change",
+      "to substitute; to switch"
+    ],
+    "note": "HSK 3 换 is swapping or changing something (换衣服, 换钱)."
+  },
+  "选择": {
+    "meanings": [
+      "to choose; to select",
+      "choice; option"
+    ],
+    "note": "HSK 3 选择 is the verb and noun 'choose'."
   }
 }

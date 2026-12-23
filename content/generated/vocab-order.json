@@ -13,7 +13,7 @@
     "droppedWithoutGloss": 10001,
     "droppedUnreadable": 427,
     "droppedOutsideRange": 10,
-    "sharedGlosses": 3235
+    "sharedGlosses": 3234
   },
   "entries": [
     {
@@ -3347,7 +3347,7 @@
     {
       "hanzi": "选择",
       "pinyin": "xuǎn zé",
-      "gloss": "to select",
+      "gloss": "to choose",
       "count": 15677,
       "rank": 417,
       "band": 3
@@ -20419,7 +20419,7 @@
     {
       "hanzi": "试",
       "pinyin": "shì",
-      "gloss": "to test",
+      "gloss": "to try",
       "count": 1942,
       "rank": 2551,
       "band": 3
@@ -48003,7 +48003,7 @@
     {
       "hanzi": "上衣",
       "pinyin": "shàng yī",
-      "gloss": "jacket",
+      "gloss": "top",
       "count": 658,
       "rank": 5999,
       "band": 3
@@ -59291,7 +59291,7 @@
     {
       "hanzi": "短裤",
       "pinyin": "duǎn kù",
-      "gloss": "short pants",
+      "gloss": "shorts",
       "count": 486,
       "rank": 7410,
       "band": 3
