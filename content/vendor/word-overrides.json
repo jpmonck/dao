@@ -1369,11 +1369,9 @@
   },
   "坛": {
     "meanings": [
-      "altar",
-      "forum",
-      "earthen jar"
+      "altar; forum; jar; platform"
     ],
-    "note": "Keep the three common senses."
+    "note": "HSK 7 坛 covers altar, forum and jar."
   },
   "托": {
     "meanings": [
@@ -7644,5 +7642,191 @@
       "yarn; gauze; sheer fabric"
     ],
     "note": "HSK 7 纱 covers yarn, gauze and sheer fabric."
+  },
+  "上场": {
+    "meanings": [
+      "to appear on stage; to take the field; to play"
+    ],
+    "note": "HSK 7 上场 is a verb 'to go on stage or field'."
+  },
+  "上演": {
+    "meanings": [
+      "to stage; to put on (a play); to screen (a movie)"
+    ],
+    "note": "HSK 7 上演 covers staging a play as well as screening a film."
+  },
+  "胜任": {
+    "meanings": [
+      "competent; qualified; equal to (a task)"
+    ],
+    "note": "HSK 7 胜任 is 'competent, qualified'."
+  },
+  "盛会": {
+    "meanings": [
+      "grand gathering; gala; great event"
+    ],
+    "note": "HSK 7 盛会 is a grand gathering, not just a 'pageant'."
+  },
+  "声望": {
+    "meanings": [
+      "prestige; reputation; renown"
+    ],
+    "note": "HSK 7 声望 is prestige or renown."
+  },
+  "神态": {
+    "meanings": [
+      "expression; manner; demeanor"
+    ],
+    "note": "HSK 7 神态 is one's expression or manner."
+  },
+  "神气": {
+    "meanings": [
+      "spirited; cocky; lively",
+      "expression; appearance; manner"
+    ],
+    "note": "HSK 7 神气 is usually the adjective 'spirited, cocky'."
+  },
+  "师长": {
+    "meanings": [
+      "teacher; respected elder",
+      "division commander (military)"
+    ],
+    "note": "HSK 7 师长 usually means teachers or elders. Lead with that."
+  },
+  "数码": {
+    "meanings": [
+      "digital; number; numeral"
+    ],
+    "note": "HSK 7 数码 is usually 'digital' (数码相机)."
+  },
+  "势头": {
+    "meanings": [
+      "momentum; trend; impetus",
+      "power; influence"
+    ],
+    "note": "HSK 7 势头 is momentum or trend."
+  },
+  "收敛": {
+    "meanings": [
+      "to restrain oneself; to hold back; to converge; to dwindle"
+    ],
+    "note": "HSK 7 收敛 is 'to restrain oneself' as much as 'to dwindle'."
+  },
+  "收买": {
+    "meanings": [
+      "to buy up; to bribe; to win over"
+    ],
+    "note": "HSK 7 收买 is 'to buy up, bribe, win over'. The dictionary says only 'purchase'."
+  },
+  "梳理": {
+    "meanings": [
+      "to comb; to sort out; to organize; to review"
+    ],
+    "note": "HSK 7 梳理 is 'to comb through, sort out'. Lead with both senses."
+  },
+  "爽": {
+    "meanings": [
+      "pleasant; refreshing; straightforward; invigorating",
+      "(coll.) awesome; great"
+    ],
+    "note": "HSK 7 爽 is 'pleasant, refreshing, straightforward'. The dictionary leads with 'bright'."
+  },
+  "素": {
+    "meanings": [
+      "plain; simple; white; vegetarian",
+      "raw silk; element"
+    ],
+    "note": "HSK 7 素 is mostly 'plain, simple, vegetarian'."
+  },
+  "摊": {
+    "meanings": [
+      "stall; booth; stand",
+      "to spread out; to share (costs); to unfold"
+    ],
+    "note": "HSK 7 摊 is a stall or booth as a noun, or 'to spread out, share' as a verb."
+  },
+  "贪": {
+    "meanings": [
+      "to be greedy; to covet; to crave"
+    ],
+    "note": "HSK 7 贪 is 'to be greedy, covet'."
+  },
+  "算数": {
+    "meanings": [
+      "to count; to matter; to keep one's word; to hold valid"
+    ],
+    "note": "HSK 7 算数 is 'to count, matter, keep one's word'."
+  },
+  "耸": {
+    "meanings": [
+      "to tower; to shrug; to alarm; to excite"
+    ],
+    "note": "HSK 7 耸 is 'to tower, shrug, alarm'."
+  },
+  "态势": {
+    "meanings": [
+      "situation; posture; trend; state of affairs"
+    ],
+    "note": "HSK 7 态势 is a situation or trend."
+  },
+  "天生": {
+    "meanings": [
+      "innate; natural; born with"
+    ],
+    "note": "HSK 7 天生 is 'innate, natural'. The dictionary says only 'nature'."
+  },
+  "坦白": {
+    "meanings": [
+      "to confess; candid; frank; honest"
+    ],
+    "note": "HSK 7 坦白 is 'to confess' or 'candid, frank'."
+  },
+  "帖子": {
+    "meanings": [
+      "post (online); invitation card"
+    ],
+    "note": "HSK 7 帖子 is usually an online post. Lead with that."
+  },
+  "同伙": {
+    "meanings": [
+      "accomplice; partner; confederate"
+    ],
+    "note": "HSK 7 同伙 is 'accomplice, confederate', not a neutral colleague."
+  },
+  "讨好": {
+    "meanings": [
+      "to curry favor with; to please; to ingratiate oneself"
+    ],
+    "note": "HSK 7 讨好 is 'to curry favor, please'."
+  },
+  "特制": {
+    "meanings": [
+      "specially made; custom-made; specialty"
+    ],
+    "note": "HSK 7 特制 is 'specially made'."
+  },
+  "通俗": {
+    "meanings": [
+      "popular; plain; easy to understand"
+    ],
+    "note": "HSK 7 通俗 is 'plain, easy to understand, popular'."
+  },
+  "调侃": {
+    "meanings": [
+      "to tease; to make fun of; to joke"
+    ],
+    "note": "HSK 7 调侃 is 'to tease, make fun of'."
+  },
+  "贴切": {
+    "meanings": [
+      "apt; appropriate; fitting; to the point"
+    ],
+    "note": "HSK 7 贴切 is 'apt, fitting', not 'close-fitting'."
+  },
+  "条理": {
+    "meanings": [
+      "order; method; logical arrangement"
+    ],
+    "note": "HSK 7 条理 is logical order or method."
   }
 }

@@ -13,7 +13,7 @@
     "droppedWithoutGloss": 9991,
     "droppedUnreadable": 411,
     "droppedOutsideRange": 10,
-    "sharedGlosses": 3248
+    "sharedGlosses": 3249
   },
   "entries": [
     {
@@ -20803,7 +20803,7 @@
     {
       "hanzi": "坦白",
       "pinyin": "tǎn bái",
-      "gloss": "honest",
+      "gloss": "to confess",
       "count": 1909,
       "rank": 2599,
       "band": 7
@@ -22907,7 +22907,7 @@
     {
       "hanzi": "天生",
       "pinyin": "tiān shēng",
-      "gloss": "nature",
+      "gloss": "innate",
       "count": 1688,
       "rank": 2862,
       "band": 7
@@ -25219,7 +25219,7 @@
     {
       "hanzi": "爽",
       "pinyin": "shuǎng",
-      "gloss": "bright",
+      "gloss": "pleasant",
       "count": 1514,
       "rank": 3151,
       "band": 7
@@ -28219,7 +28219,7 @@
     {
       "hanzi": "上场",
       "pinyin": "shàng chǎng",
-      "gloss": "on stage",
+      "gloss": "to appear on stage",
       "count": 1312,
       "rank": 3526,
       "band": 7
@@ -42211,7 +42211,7 @@
     {
       "hanzi": "同伙",
       "pinyin": "tóng huǒ",
-      "gloss": "colleague",
+      "gloss": "accomplice",
       "count": 785,
       "rank": 5275,
       "band": 7
@@ -44603,7 +44603,7 @@
     {
       "hanzi": "上演",
       "pinyin": "shàng yǎn",
-      "gloss": "to screen",
+      "gloss": "to stage",
       "count": 729,
       "rank": 5574,
       "band": 7
@@ -48587,7 +48587,7 @@
     {
       "hanzi": "收买",
       "pinyin": "shōu mǎi",
-      "gloss": "to purchase",
+      "gloss": "to buy up",
       "count": 646,
       "rank": 6072,
       "band": 7
@@ -56987,7 +56987,7 @@
     {
       "hanzi": "胜任",
       "pinyin": "shèng rèn",
-      "gloss": "qualified",
+      "gloss": "competent",
       "count": 522,
       "rank": 7122,
       "band": 7
@@ -64075,7 +64075,7 @@
     {
       "hanzi": "讨好",
       "pinyin": "tǎo hǎo",
-      "gloss": "to get the desired outcome",
+      "gloss": "to curry favor with",
       "count": 439,
       "rank": 8008,
       "band": 7
@@ -87843,7 +87843,7 @@
     {
       "hanzi": "素",
       "pinyin": "sù",
-      "gloss": "raw silk",
+      "gloss": "plain",
       "count": 273,
       "rank": 10979,
       "band": 7
@@ -91651,7 +91651,7 @@
     {
       "hanzi": "算数",
       "pinyin": "suàn shù",
-      "gloss": "to count numbers",
+      "gloss": "to count",
       "count": 256,
       "rank": 11455,
       "band": 7
@@ -111235,7 +111235,7 @@
     {
       "hanzi": "盛会",
       "pinyin": "shèng huì",
-      "gloss": "pageant",
+      "gloss": "grand gathering",
       "count": 187,
       "rank": 13903,
       "band": 7
@@ -117475,7 +117475,7 @@
     {
       "hanzi": "摊",
       "pinyin": "tān",
-      "gloss": "to spread out",
+      "gloss": "stall",
       "count": 170,
       "rank": 14683,
       "band": 7
@@ -127603,7 +127603,7 @@
     {
       "hanzi": "神气",
       "pinyin": "shén qì",
-      "gloss": "expression",
+      "gloss": "spirited",
       "count": 148,
       "rank": 15949,
       "band": 7
@@ -131011,7 +131011,7 @@
     {
       "hanzi": "贪",
       "pinyin": "tān",
-      "gloss": "to have a voracious desire for",
+      "gloss": "to be greedy",
       "count": 142,
       "rank": 16375,
       "band": 7
@@ -135891,7 +135891,7 @@
     {
       "hanzi": "收敛",
       "pinyin": "shōu liǎn",
-      "gloss": "to dwindle",
+      "gloss": "to restrain oneself",
       "count": 133,
       "rank": 16985,
       "band": 7
@@ -140155,7 +140155,7 @@
     {
       "hanzi": "声望",
       "pinyin": "shēng wàng",
-      "gloss": "reputation",
+      "gloss": "prestige",
       "count": 126,
       "rank": 17518,
       "band": 7
@@ -141315,7 +141315,7 @@
     {
       "hanzi": "数码",
       "pinyin": "shù mǎ",
-      "gloss": "number",
+      "gloss": "digital",
       "count": 124,
       "rank": 17663,
       "band": 7
@@ -165251,7 +165251,7 @@
     {
       "hanzi": "势头",
       "pinyin": "shì tóu",
-      "gloss": "power",
+      "gloss": "momentum",
       "count": 94,
       "rank": 20655,
       "band": 7
@@ -172971,7 +172971,7 @@
     {
       "hanzi": "贴切",
       "pinyin": "tiē qiè",
-      "gloss": "close-fitting",
+      "gloss": "apt",
       "count": 86,
       "rank": 21620,
       "band": 7
