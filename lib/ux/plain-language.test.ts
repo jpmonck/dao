@@ -58,9 +58,14 @@ function withoutComments(source: string): string {
     );
 }
 
-const FILES = [...walk("app"), ...walk("components")];
+const FILES = [...walk("app"), ...walk("components"), "lib/i18n/language-context.tsx"];
 
 const FORBIDDEN: ReadonlyArray<{ label: string; pattern: RegExp; why: string }> = [
+  {
+    label: "scheduler / scoring-service internals",
+    pattern: /\bscheduler\b|\bconfigured credentials\b|\bISO timestamps?\b|\bafter mount\b|\bsegmental scores\b/i,
+    why: "the learner sees when a word comes back and whether their voice matched the tone shape, not the name of the thing that computed it or how the server is wired.",
+  },
   {
     label: "FSRS",
     pattern: /\bFSRS\b/,

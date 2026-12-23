@@ -253,10 +253,10 @@ export default function ShapesPage() {
           </h2>
           <div className="mt-2 space-y-2 text-sm leading-relaxed text-muted-foreground">
             <p>
-              Move up only after a shape has held for a month. The failure mode is
-              not learning slowly; it is starting at eight hours, missing two days,
-              and quitting. Steady for a year beats Sabbatical for three weeks,
-              every time.
+              Move up only after a shape has held for a month. The usual mistake
+              is not learning slowly; it is starting at eight hours, missing two
+              days, and quitting. Steady for a year beats Sabbatical for three
+              weeks, every time.
             </p>
             <p>
               Moving down is not failure either. Dropping to Spark during a busy

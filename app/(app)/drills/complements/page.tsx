@@ -7,9 +7,9 @@ import { COMPLEMENT_FAILURE_LABELS } from "@/lib/drills/complements-grade";
 import { displaySerif } from "@/lib/fonts/display";
 
 export const metadata: Metadata = {
-  title: "Complements of result, direction and possibility",
+  title: "Result, direction and ability endings",
   description:
-    "Fifteen sentences rewritten with the right ending for the result, direction or possibility. Four choices each, one correct, with the mistake named for every wrong option.",
+    "Fifteen sentences rewritten with the right ending for the result, direction or ability. Four choices each, one correct, with the mistake named for every wrong option.",
 };
 
 const SEEDS = [1, 2, 3] as const;
@@ -55,24 +55,25 @@ export default async function ComplementDrillPage({
             </li>
             <li aria-hidden="true">/</li>
             <li aria-current="page" className="font-medium text-foreground">
-              Complements
+              Verb endings
             </li>
           </ol>
         </nav>
 
         <header className="mt-6 max-w-2xl space-y-3">
           <p className="text-xs font-semibold uppercase tracking-wide text-primary">
-            Grammar · complements
+            Grammar · verb endings
           </p>
           <h1 className="font-display text-display">
-            Complements of result, direction and possibility
+            Result, direction and ability endings
           </h1>
           <p className="text-base leading-relaxed text-muted-foreground">
             Fifteen plain sentences, each with an English gloss that fixes what happened. Choose the
-            rewrite that says it with the right complement: a result (完, 好, 到, 见, 懂), a direction
-            (来, 去, 起来, 出来, 下去), or a potential (看得懂, 听不懂). The other three are the errors
-            the system invites — a bare verb with no outcome, a complement that encodes the wrong
-            one, 得 or 不 in the wrong slot, 来 and 去 chosen from the wrong side, or 得 written as 的.
+            rewrite with the right ending: one that shows the result (完, 好, 到, 见, 懂), the
+            direction (来, 去, 起来, 出来, 下去), or whether it can be done at all (看得懂,
+            听不懂). The other three options are the mistakes learners make — leaving the verb
+            alone with no result, adding the wrong ending, putting 得 or 不 in the wrong spot,
+            choosing 来 or 去 from the wrong side, or writing 的 where 得 belongs.
           </p>
         </header>
 
@@ -86,7 +87,7 @@ export default async function ComplementDrillPage({
           <p className="mt-1 text-sm leading-relaxed">
             Choosing among four rewrites is recognition, not production — it cannot show that you can
             write 想不出来 when the moment comes. The goal&rsquo;s second half, narrating a
-            sequence with directionals, is not tested here at all: no page does it yet, and this one
+            sequence with direction words, is not tested here at all: no page does it yet, and this one
             will not pretend otherwise.
           </p>
         </section>
@@ -101,7 +102,7 @@ export default async function ComplementDrillPage({
             </h2>
             <p className="text-sm text-muted-foreground">
               {items.length} items · {kinds.result} result · {kinds.direction} direction ·{" "}
-              {kinds.potential} potential
+              {kinds.potential} ability
             </p>
           </div>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">

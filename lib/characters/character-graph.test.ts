@@ -180,8 +180,30 @@ describe("character graph", () => {
     assert.equal(bad.length, 0, `stored a "none" cue for ${bad[0]?.[0] ?? ""}`);
   });
 
+  it("gives every character a plain English gloss", () => {
+    const jargon =
+      /\b(classifier|particle|numeral|interjection|transitive|intransitive|pronoun|auxiliary|suffix|prefix|adverb|preposition|conjunction)\b|\(coll\.\)|\(old\)|\(dialect\)|\betc\./i;
+    const offenders = rows.filter((row) => jargon.test(row.gloss));
+    assert.equal(
+      offenders.length,
+      0,
+      `dictionary grammar labels reached the gloss for ${offenders
+        .slice(0, 5)
+        .map((row) => `${row.hanzi} (${row.gloss})`)
+        .join(", ")}`,
+    );
+    const graphOffenders = Object.entries(graph.entries).flatMap(([hanzi, entry]) =>
+      entry.gloss.filter((gloss) => jargon.test(gloss)).map((gloss) => `${hanzi} (${gloss})`),
+    );
+    assert.equal(
+      graphOffenders.length,
+      0,
+      `dictionary grammar labels reached the graph gloss: ${graphOffenders.slice(0, 5).join(", ")}`,
+    );
+  });
+
   it("never prefers dictionary furniture over a real meaning", () => {
-    const furniture = /^(variant of|old variant|archaic variant|see |surname |abbr\.|used in |Taiwan pr)/i;
+    const furniture = /^(another form of|old form of|variant of|old variant|archaic variant|see |surname |abbr\.|used in |Taiwan pr)/i;
     for (const [hanzi, entry] of Object.entries(graph.entries)) {
       const primary = entry.gloss[0];
       if (primary === undefined || !furniture.test(primary)) continue;

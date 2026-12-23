@@ -48,7 +48,7 @@ export function BeiDrill({ items }: BeiDrillProps) {
       variant="bei"
       items={views}
       point={BEI_POINT}
-      instruction="Choose the one grammatical 把 or 被 rendering. Three of the four are the failure modes this construction invites."
+      instruction="Choose the one correct 把 or 被 rendering. Three of the four are common mistakes with this pattern."
       ariaLabel="把 and 被 transformation drill"
       doneNoun="transformed"
     />

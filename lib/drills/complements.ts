@@ -80,30 +80,30 @@ const BANK: readonly ComplementItemSource[] = [
     gloss: "I read that book yesterday — all of it, to the last page.",
     complement: "完",
     why:
-      "完 reports the action reaching its end. 好 would report a good or ready state, and the gloss asks about finishing, not quality.",
+      "完 shows the action reached its end. 好 would show a good or ready state, and the gloss asks about finishing, not quality.",
     options: [
       {
         zh: "我昨天看完了那本书。",
         failure: null,
-        reason: "完 marks the reading as finished, and 了 marks that finish as realised.",
+        reason: "完 shows the reading reached the end, and 了 shows it is done.",
       },
       {
         zh: "我昨天看那本书。",
         failure: "missing-complement",
         reason:
-          "Bare 看 reports an activity, not an outcome. Nothing in the sentence says the book was finished.",
+          "看 on its own says you read, not that you finished. Nothing here says the book was read to the end.",
       },
       {
         zh: "我昨天看好了那本书。",
         failure: "wrong-complement",
         reason:
-          "好看在这里是“准备好了/看得合适”，不是“读完”。The gloss is about reaching the end, which is 完.",
+          "Here 好看 means 'looks good' or 'is ready', not 'finished reading'. The gloss is about reaching the end, which is 完.",
       },
       {
         zh: "我昨天不看完那本书。",
         failure: "potential-form",
         reason:
-          "A negated ability is 看不完, with 不 inside the complement. 不 before the verb negates the intention, not the outcome.",
+          "To say 'cannot finish reading' you need 看不完, with 不 before 完. 不看完 sounds like not intending to finish.",
       },
     ],
   },
@@ -115,12 +115,12 @@ const BANK: readonly ComplementItemSource[] = [
     gloss: "Mum has cooked — the meal is ready to eat.",
     complement: "好",
     why:
-      "好 is the result that means \"done and fit to use\". 完 only says the cooking stopped, which is true of a burnt dinner too.",
+      "好 means 'done and fit to use'. 完 only says the cooking stopped, which is true of a burnt dinner too.",
     options: [
       {
         zh: "妈妈做好饭了。",
         failure: null,
-        reason: "好 marks the meal as ready, which is exactly what the gloss asks for.",
+        reason: "好 shows the meal is ready, which is exactly what the gloss says.",
       },
       {
         zh: "妈妈做饭了。",
@@ -137,7 +137,7 @@ const BANK: readonly ComplementItemSource[] = [
         zh: "妈妈不做好饭。",
         failure: "potential-form",
         reason:
-          "The negative potential is 做不好, with 不 before the complement. Placed before 做 it negates willingness.",
+          "To say 'cannot do it well' you need 做不好, with 不 before 好. 不做好 sounds like refusing to do it well.",
       },
     ],
   },
@@ -149,28 +149,28 @@ const BANK: readonly ComplementItemSource[] = [
     gloss: "He finally managed to buy that book — it was hard to find.",
     complement: "到",
     why:
-      "到 marks attainment: the search ended in the thing being obtained. 见 is for perceiving, so 买见 is not a phrase at all.",
+      "到 shows the search ended in getting the thing. 见 is for seeing and hearing, so 买见 is never used.",
     options: [
       {
         zh: "他终于买到了那本书。",
         failure: null,
-        reason: "到 turns 买 into \"succeed in buying\", which is what the effort was for.",
+        reason: "到 shows the buying succeeded, which is what the effort was for.",
       },
       {
         zh: "他终于买那本书了。",
         failure: "missing-complement",
-        reason: "The effort and the 终于 have nothing to attach to without 到.",
+        reason: "Without 到, nothing shows that the effort led to getting the book.",
       },
       {
         zh: "他终于买见了那本书。",
         failure: "wrong-complement",
-        reason: "见 is a complement of perception (看见, 听见), not of obtaining. 买见 is not a phrase.",
+        reason: "见 is for seeing and hearing (看见, 听见), not for getting. 买见 is not a real phrase.",
       },
       {
         zh: "他终于买得那本书。",
         failure: "potential-form",
         reason:
-          "得 is a potential marker and needs a complement after it (买得到). On its own it introduces nothing.",
+          "得 only shows ability when an ending follows it, as in 买得到. On its own it does not fit here.",
       },
     ],
   },
@@ -182,17 +182,17 @@ const BANK: readonly ComplementItemSource[] = [
     gloss: "I saw him at the station — my eyes caught him.",
     complement: "见",
     why:
-      "见 reports the act of perceiving. 看 alone can mean \"look at\" or \"visit\", neither of which is what the gloss says happened.",
+      "见 reports actually seeing something. 看 alone can mean 'look at' or 'visit', neither of which is what the gloss says happened.",
     options: [
       {
         zh: "我在车站看见他了。",
         failure: null,
-        reason: "见 completes 看 into perception: the looking resulted in seeing.",
+        reason: "见 shows the looking ended in seeing: 看见 means to catch sight of.",
       },
       {
         zh: "我在车站看他了。",
         failure: "missing-complement",
-        reason: "看他 means \"look at him\" or \"visit him\". Neither says you caught sight of him.",
+        reason: "看他 means 'look at him' or 'visit him'. Neither says you caught sight of him.",
       },
       {
         zh: "我在车站看完了。",
@@ -203,7 +203,7 @@ const BANK: readonly ComplementItemSource[] = [
         zh: "我在车站不看见他。",
         failure: "potential-form",
         reason:
-          "The negative potential is 看不见. 不 before the verb would negate a decision to look.",
+          "The way to say 'cannot see' is 看不见. 不 before 看 sounds like refusing to look.",
       },
     ],
   },
@@ -215,12 +215,12 @@ const BANK: readonly ComplementItemSource[] = [
     gloss: "There are too many names — I am unable to remember them.",
     complement: "记不住",
     why:
-      "不住 marks an inability to hold on. 不 sits inside the complement; before the verb it would negate the attempt rather than the capacity.",
+      "不住 shows you cannot hold on. 不 goes inside the ending; before the verb it would say you refuse to try rather than that you cannot.",
     options: [
       {
         zh: "这些名字太多了，我记不住。",
         failure: null,
-        reason: "不住 is the potential negative for holding something in memory, and the gloss is about capacity.",
+        reason: "不住 shows the memory does not hold: you cannot keep them in mind, which is what the gloss says.",
       },
       {
         zh: "这些名字太多了，我记了。",
@@ -231,12 +231,12 @@ const BANK: readonly ComplementItemSource[] = [
         zh: "这些名字太多了，我不记住。",
         failure: "potential-form",
         reason:
-          "不 must sit before the complement: 记不住. Before 记 it reads as a refusal to memorise.",
+          "不 goes inside the ending: 记不住. 我不记住 sounds like refusing to memorise.",
       },
       {
         zh: "这些名字太多了，我记的住。",
         failure: "de-for-de",
-        reason: "The potential marker is 得: 记得住. 的 turns the phrase into a relative clause.",
+        reason: "The right character is 得: 记得住. 的 belongs in sentences like 我写的字, not here.",
       },
     ],
   },
@@ -248,12 +248,12 @@ const BANK: readonly ComplementItemSource[] = [
     gloss: "The writing on the board is too small — I cannot make that line out.",
     complement: "不清楚",
     why:
-      "The inability is a potential complement, 看不清楚, not a plain negated verb. 清楚 is the degree the eye fails to reach.",
+      "The sentence is about not being able to see clearly: 看不清楚. 清楚 is how far seeing fails to reach.",
     options: [
       {
         zh: "黑板上的字太小，我看不清楚。",
         failure: null,
-        reason: "看不清楚 reports the inability the gloss describes, with 不 inside the complement.",
+        reason: "看不清楚 says you cannot make it out, with 不 inside the ending.",
       },
       {
         zh: "黑板上的字太小，我看那行字。",
@@ -264,12 +264,12 @@ const BANK: readonly ComplementItemSource[] = [
         zh: "黑板上的字太小，我不看清楚。",
         failure: "potential-form",
         reason:
-          "不 must sit before 清楚, not before 看. 我不看清楚 describes a refusal, not an inability.",
+          "不 goes before 清楚, not before 看. 我不看清楚 sounds like refusing to look, not being unable to see.",
       },
       {
         zh: "黑板上的字太小，我看的清楚。",
         failure: "de-for-de",
-        reason: "The potential marker is 得, not 的. 看得清楚 is the form; 看的清楚 is a spelling error.",
+        reason: "The right character is 得, not 的. 看得清楚 is correct; 看的清楚 is a spelling mistake.",
       },
     ],
   },
@@ -281,12 +281,12 @@ const BANK: readonly ComplementItemSource[] = [
     gloss: "I wrote that character — with the strokes in the wrong place.",
     complement: "错",
     why:
-      "错 is a result complement: the writing produced a wrong thing. 完 would only say the writing stopped.",
+      "错 shows the writing came out wrong. 完 would only say the writing stopped.",
     options: [
       {
         zh: "那个字我写错了。",
         failure: null,
-        reason: "错 reports the wrong result, which is the whole point of the gloss.",
+        reason: "错 shows the writing came out wrong, which is the whole point of the gloss.",
       },
       {
         zh: "那个字我写了。",
@@ -301,7 +301,7 @@ const BANK: readonly ComplementItemSource[] = [
       {
         zh: "那个字我不写错。",
         failure: "potential-form",
-        reason: "The negative potential is 写不错. 不 before the verb negates the intention.",
+        reason: "To say 'cannot write it right' you need 写不错. 不写错 sounds like not intending to write it wrong.",
       },
     ],
   },
@@ -313,27 +313,27 @@ const BANK: readonly ComplementItemSource[] = [
     gloss: "He knocked; I was inside, and he came in to me.",
     complement: "进来",
     why:
-      "来 is chosen from the speaker's position. I am inside, so movement towards me is 进来; 进去 would describe going into somewhere I am not.",
+      "来 shows movement towards the speaker. I am inside, so coming towards me is 进来; 进去 describes going somewhere I am not.",
     options: [
       {
         zh: "他敲门，我在里面，他进来了。",
         failure: null,
-        reason: "进 is the direction and 来 is towards the speaker, who is inside.",
+        reason: "进 shows the direction and 来 shows movement towards me; I am inside.",
       },
       {
         zh: "他敲门，我在里面，他进去了。",
         failure: "direction-reversed",
-        reason: "进去 moves away from the speaker, into a space the speaker is not in.",
+        reason: "进去 moves away from the speaker, into a place the speaker is not.",
       },
       {
         zh: "他敲门，我在里面，他进。",
         failure: "missing-complement",
-        reason: "进 alone has no deictic anchor: it does not say whether he came in or went in.",
+        reason: "进 on its own does not say whether he came in towards me or went in away from me.",
       },
       {
         zh: "他敲门，我在里面，他进的来。",
         failure: "de-for-de",
-        reason: "The potential marker is 得: 进得来. 的 is the wrong character in that slot.",
+        reason: "The right character is 得: 进得来. 的 is wrong there.",
       },
     ],
   },
@@ -345,12 +345,12 @@ const BANK: readonly ComplementItemSource[] = [
     gloss: "He was upstairs and I was downstairs — he came down to me.",
     complement: "下来",
     why:
-      "来 is chosen from the speaker's position. The speaker is downstairs, so movement towards them is 下来; 下去 would be movement away.",
+      "来 shows movement towards the speaker. The speaker is downstairs, so coming towards them is 下来; 下去 is movement away.",
     options: [
       {
         zh: "他在楼上，我在楼下，他下来了。",
         failure: null,
-        reason: "下 is the direction and 来 is towards the speaker, who is downstairs.",
+        reason: "下 shows the direction and 来 shows movement towards me; I am downstairs.",
       },
       {
         zh: "他在楼上，我在楼下，他下去了。",
@@ -361,12 +361,12 @@ const BANK: readonly ComplementItemSource[] = [
       {
         zh: "他在楼上，我在楼下，他下。",
         failure: "missing-complement",
-        reason: "下 alone is a bare verb with no direction attached to the speaker's position.",
+        reason: "下 on its own does not say whether he came down to me or went down away from me.",
       },
       {
         zh: "他在楼上，我在楼下，他下的来。",
         failure: "de-for-de",
-        reason: "The potential marker is 得: 下得来. 的 is the wrong character in that slot.",
+        reason: "The right character is 得: 下得来. 的 is wrong there.",
       },
     ],
   },
@@ -379,12 +379,12 @@ const BANK: readonly ComplementItemSource[] = [
     gloss: "He looked at the book and burst out laughing.",
     complement: "起来",
     why:
-      "起来 marks the start of a state. 笑 alone is the event; 笑起来 is the burst, which is what \"burst out\" reports.",
+      "起来 shows the start of a state. 笑 alone is just the event; 笑起来 is the sudden burst that 'burst out' describes.",
     options: [
       {
         zh: "他看了那本书，笑了起来。",
         failure: null,
-        reason: "起来 is the inchoative: the laughing began and kept going.",
+        reason: "起来 shows the laughing started suddenly and kept going.",
       },
       {
         zh: "他看了那本书，笑了。",
@@ -395,13 +395,13 @@ const BANK: readonly ComplementItemSource[] = [
         zh: "他看了那本书，笑了下来。",
         failure: "wrong-complement",
         reason:
-          "下来 marks a state continuing or winding down from a high point; the burst is 起来.",
+          "下来 shows a state carrying on or winding down from a high point; a sudden burst is 起来.",
       },
       {
         zh: "他看了那本书，笑得很起来。",
         failure: "de-for-de",
         reason:
-          "得 before a complement introduces degree (笑得很大声). It cannot stand before 起来, which is not a degree.",
+          "得 before an ending shows degree (笑得很大声). It cannot go before 起来, which is not a degree.",
       },
     ],
   },
@@ -413,12 +413,12 @@ const BANK: readonly ComplementItemSource[] = [
     gloss: "I thought about it for ages, and the idea finally came out.",
     complement: "出来",
     why:
-      "出来 marks emergence: something that was inside the head becomes visible. 进去 would be the opposite direction.",
+      "出来 shows something coming into view: an idea that was inside the head comes out. 进去 would be the opposite direction.",
     options: [
       {
         zh: "我想了半天，终于想出来了。",
         failure: null,
-        reason: "出来 is the emergence of an idea: it came out of the thinking.",
+        reason: "出来 shows an idea coming out of the thinking.",
       },
       {
         zh: "我想了半天，终于想了。",
@@ -434,7 +434,7 @@ const BANK: readonly ComplementItemSource[] = [
         zh: "我想了半天，终于不出来。",
         failure: "potential-form",
         reason:
-          "The negative potential is 想不出来, with 不 before 出来. 不 before the verb negates the thinking.",
+          "The way to say 'cannot think it out' is 想不出来, with 不 before 出来. 不 before the verb sounds like not thinking at all.",
       },
     ],
   },
@@ -446,7 +446,7 @@ const BANK: readonly ComplementItemSource[] = [
     gloss: "This is hard — keep at it, from here on, with no end in sight.",
     complement: "下去",
     why:
-      "下去 marks continuation from now forward. 下来 marks having persisted up to a point and stopping there, which is the opposite of an open-ended instruction.",
+      "下去 shows the action continuing from now on. 下来 shows lasting up to a certain point and stopping, the opposite of an open-ended request.",
     options: [
       {
         zh: "这件事很难，请你们坚持下去。",
@@ -456,18 +456,18 @@ const BANK: readonly ComplementItemSource[] = [
       {
         zh: "这件事很难，请你们坚持。",
         failure: "missing-complement",
-        reason: "坚持 alone is the bare verb. Nothing in it points forward from here.",
+        reason: "坚持 on its own does not carry the action forward from now.",
       },
       {
         zh: "这件事很难，请你们坚持下来。",
         failure: "wrong-complement",
         reason:
-          "下来 describes having lasted up to a stopping point. An instruction to keep going is 下去, not 下来.",
+          "下来 describes lasting up to a stopping point. An instruction to keep going is 下去, not 下来.",
       },
       {
         zh: "这件事很难，请你们坚持的下去。",
         failure: "de-for-de",
-        reason: "The potential marker is 得: 坚持得下去. 的 makes it a relative clause instead.",
+        reason: "The right character is 得: 坚持得下去. 的 would turn it into a description like 我写的字 instead.",
       },
     ],
   },
@@ -480,29 +480,29 @@ const BANK: readonly ComplementItemSource[] = [
     gloss: "The book is not hard — you are able to read it.",
     complement: "看得懂",
     why:
-      "Ability is expressed with 得 inside the verb phrase: 看得懂. The bare 看懂 reports that you did understand, which is a different claim.",
+      "得 inside the phrase shows ability: 看得懂. Plain 看懂 says you did understand, which is a different claim.",
     options: [
       {
         zh: "这本书不深，你看得懂。",
         failure: null,
-        reason: "得 marks the ability, and 懂 is the result that ability reaches.",
+        reason: "得 shows ability, and 懂 is the result you reach.",
       },
       {
         zh: "这本书不深，你看懂。",
         failure: "potential-form",
         reason:
-          "看懂 reports a completed act of understanding. As a statement of ability it is missing 得.",
+          "看懂 says you did understand. To say you are able to understand, add 得: 看得懂.",
       },
       {
         zh: "这本书不深，你不看懂。",
         failure: "potential-form",
         reason:
-          "不 belongs inside the complement: 看不懂. Before 看 it reads as a refusal to look.",
+          "不 goes inside the ending: 看不懂. 不看懂 sounds like refusing to look.",
       },
       {
         zh: "这本书不深，你看的懂。",
         failure: "de-for-de",
-        reason: "The potential marker is 得, not 的. 的 would make it a relative clause.",
+        reason: "The right character is 得, not 的. 的 would turn it into a description instead.",
       },
     ],
   },
@@ -514,12 +514,12 @@ const BANK: readonly ComplementItemSource[] = [
     gloss: "It is noisy outside — I am unable to hear him.",
     complement: "听不见",
     why:
-      "The inability is 听不见, with 不 inside the complement. 不听见 negates the act of hearing rather than the ability to hear.",
+      "The inability is 听不见, with 不 inside the ending. 不听见 denies the act of hearing rather than the ability to hear.",
     options: [
       {
         zh: "外面很吵，我听不见他说话。",
         failure: null,
-        reason: "不 inside 听见 is the potential negative: the sound does not reach me.",
+        reason: "不 inside 听见 shows inability: the sound does not reach me.",
       },
       {
         zh: "外面很吵，我听他说话。",
@@ -530,12 +530,12 @@ const BANK: readonly ComplementItemSource[] = [
         zh: "外面很吵，我不听见他说话。",
         failure: "potential-form",
         reason:
-          "不 must sit before 见, not before 听. 我不听见 negates a decision, not an ability.",
+          "不 goes before 见, not before 听. 我不听见 sounds like choosing not to listen, not being unable to hear.",
       },
       {
         zh: "外面很吵，我听的见他说话。",
         failure: "de-for-de",
-        reason: "The potential marker is 得: 听得见. 的 turns the phrase into a relative clause.",
+        reason: "The right character is 得: 听得见. 的 turns the phrase into a description instead.",
       },
     ],
   },
@@ -547,12 +547,12 @@ const BANK: readonly ComplementItemSource[] = [
     gloss: "That book is hard to find — he is unable to find it.",
     complement: "找不着",
     why:
-      "着 (zháo) is the result of a search succeeding, so its potential negative is 找不着. 不 before 找 negates the attempt, which is the one thing he has already made.",
+      "着 (zháo) is a search succeeding, so its 'cannot' form is 找不着. 不 before 找 says he will not try, which is not the point here.",
     options: [
       {
         zh: "那本书很难找，他找不着。",
         failure: null,
-        reason: "不 inside the complement denies the success, not the searching.",
+        reason: "不 inside the ending denies success, not the searching.",
       },
       {
         zh: "那本书很难找，他找了。",
@@ -568,7 +568,7 @@ const BANK: readonly ComplementItemSource[] = [
         zh: "那本书很难找，他不找着。",
         failure: "potential-form",
         reason:
-          "The negative potential is 找不着. 不 before 找 negates his willingness to look.",
+          "To say 'cannot find it' you need 找不着. 不找着 sounds like he is unwilling to look.",
       },
     ],
   },

@@ -98,7 +98,7 @@ export const STUDY_SHAPES: StudyShape[] = [
     forWhom:
       "The default. A commute, a lunch break, or one focused block at the end of the day. Most people who succeed are doing roughly this.",
     honesty: [
-      "Twenty-five minutes is enough to finish the entire lesson spine in about eight months, which is not the same as being good at Chinese.",
+      "Twenty-five minutes a day is enough to finish every lesson in the course in about eight months, which is not the same as being good at Chinese.",
       "Speaking will lag badly unless you deliberately spend the output share. Reading and listening will run ahead of production, and that gap is normal.",
     ],
   },
@@ -145,8 +145,8 @@ export const STUDY_SHAPES: StudyShape[] = [
       "Someone who has cleared their life for this: no job, no other study, and a reason to be in China or in a full-time programme. This is the only shape that reaches real proficiency inside a year.",
     honesty: [
       "Never eight hours in one go. Four sittings of about two hours with real breaks; the deliberate study ceiling is far below eight, and the rest is input and output.",
-      "This is a full-time job with no salary, and the failure mode is quitting entirely in week three rather than learning slowly. If you have not sustained two hours a day for a month, do not start here.",
-      "The lesson spine runs out in about a week. After that this shape is almost entirely immersion, conversation and review — which is precisely what the intensive programmes in Beijing sell, minus the classmates and the accountability.",
+      "This is a full-time job with no salary, and most people fail by quitting entirely in week three rather than learning slowly. If you have not sustained two hours a day for a month, do not start here.",
+      "The lessons run out in about a week. After that this shape is almost entirely immersion, conversation and review — which is precisely what the intensive programmes in Beijing sell, minus the classmates and the accountability.",
       "Adherence is the real constraint. Most people who attempt this do not finish it, and the ones who do usually had external structure.",
     ],
   },
@@ -253,7 +253,7 @@ const REASONS: Record<Exclude<DayBlock["kind"], "break">, string> = {
   review:
     "Retrieval of what is due. The only part of the day where skipping loses ground you already paid for.",
   lesson:
-    "New material from the spine, which is a small and finite thing — about 55 hours total across all nine bands.",
+    "New lessons, which are a small and finite thing — about 55 hours total across all nine bands.",
   input:
     "Listening and reading at 90–98% known words. This is where most of the real gain comes from once the lessons thin out.",
   output:

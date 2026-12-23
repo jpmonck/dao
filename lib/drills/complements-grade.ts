@@ -38,10 +38,10 @@ export const COMPLEMENT_FAILURE_ORDER: readonly ComplementFailureMode[] = [
 
 /** Learner-facing names. Short enough to sit in an option badge. */
 export const COMPLEMENT_FAILURE_LABELS: Record<ComplementFailureMode, string> = {
-  "missing-complement": "Bare verb, no outcome",
-  "wrong-complement": "Complement encodes the wrong outcome",
-  "potential-form": "得/不 in the wrong place",
-  "direction-reversed": "来/去 chosen from the wrong side",
+  "missing-complement": "Verb left alone, no result",
+  "wrong-complement": "Wrong ending",
+  "potential-form": "得 or 不 in the wrong place",
+  "direction-reversed": "来 or 去 pointing the wrong way",
   "de-for-de": "得 written as 的",
 };
 
@@ -52,9 +52,9 @@ export const COMPLEMENT_FAILURE_LABELS: Record<ComplementFailureMode, string> = 
 export type ComplementKind = "result" | "direction" | "potential";
 
 export const COMPLEMENT_KIND_LABELS: Record<ComplementKind, string> = {
-  result: "Result complement",
-  direction: "Directional complement",
-  potential: "Potential complement",
+  result: "Result ending",
+  direction: "Direction ending",
+  potential: "Ability ending",
 };
 
 /**

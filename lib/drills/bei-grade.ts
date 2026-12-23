@@ -35,11 +35,11 @@ export const BEI_FAILURE_ORDER: readonly BeiFailureMode[] = [
 
 /** Learner-facing names. Short enough to sit in an option badge. */
 export const BEI_FAILURE_LABELS: Record<BeiFailureMode, string> = {
-  "marker-order": "Wrong marker position",
-  "bei-verb": "被 with a bare or unpassivisable verb",
-  "missing-complement": "Missing result or place complement",
-  "roles-swapped": "Doer and affected object swapped",
-  "bare-verb": "Bare verb with no endpoint",
+  "marker-order": "把 or 被 in the wrong place",
+  "bei-verb": "被 with no result after the verb",
+  "missing-complement": "Missing result or destination after the verb",
+  "roles-swapped": "Who did it and who it happened to are swapped",
+  "bare-verb": "Verb left with no result",
 };
 
 export type BeiConstruction = "ba" | "bei";

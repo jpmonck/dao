@@ -134,13 +134,13 @@ export default function DrillsPage() {
  <section className="rounded-panel border p-5">
  <h2 className="text-base font-semibold">把 and 被</h2>
  <p className="mt-1 text-sm text-text-muted">
- Fifteen ordinary sentences, each with four renderings: one grammatical, three failing
- in the ways the construction actually fails — marker in the wrong place, a verb with no
- endpoint, doer and object swapped.
+ Fifteen ordinary sentences, each with four versions: one correct, three with the mistakes
+ this pattern invites — the marker in the wrong place, a verb with no endpoint, or the
+ doer and object swapped.
  </p>
  <p className="mt-3 text-xs text-text-muted">
- 15 items across 5 failure modes. Choosing a rendering is not converting one, and the
- page says so.
+ 15 items across 5 common mistakes. Choosing a version is not writing one from scratch, and
+ the page says so.
  </p>
  <Link
  href="/drills/bei"
@@ -378,21 +378,21 @@ export default function DrillsPage() {
  </Link>
  </section>
  <section className="rounded-panel border p-5">
- <h2 className="text-base font-semibold">Complements</h2>
+ <h2 className="text-base font-semibold">Verb endings</h2>
  <p className="mt-1 text-sm text-text-muted">
- Fifteen sentences rewritten with the right complement: what happened as a result, which
- way it went, or whether it could be done at all. Each distractor is a different way
- complements fail, so a wrong answer names the misconception rather than just scoring it.
+ Fifteen sentences rewritten with the right ending: what happened as a result, which
+ way it went, or whether it could be done at all. Each wrong option is a different common
+ mistake, so a wrong answer tells you what went wrong instead of just scoring it.
  </p>
  <p className="mt-3 text-xs text-text-muted">
  {complements.result} result · {complements.direction} direction · {complements.potential}{" "}
- potential. Choosing a rewrite can rule the goal out; it cannot clear it.
+ ability. Choosing a rewrite can rule the goal out; it cannot clear it.
  </p>
  <Link
  href="/drills/complements"
  className="mt-4 inline-flex items-center gap-1 rounded-chip bg-brand px-3 py-1.5 text-sm font-medium text-brand-contrast transition-colors hover:bg-brand/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
  >
- Practise complements
+ Practise verb endings
  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
  </Link>
  </section>

@@ -40,8 +40,8 @@ export function ComplementDrill({ items }: ComplementDrillProps) {
       variant="complements"
       items={views}
       point={COMPLEMENTS_POINT}
-      instruction="Choose the rewrite that carries the meaning in the gloss. Three of the four put the complement, the potential marker or the direction in the wrong place."
-      ariaLabel="Complement of result, direction and possibility drill"
+      instruction="Choose the rewrite that carries the meaning in the gloss. Three of the four put the ending, 得 or 不, or the direction in the wrong place."
+      ariaLabel="Result, direction and ability endings drill"
       doneNoun="rewritten"
     />
   );

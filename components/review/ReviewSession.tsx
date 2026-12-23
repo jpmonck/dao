@@ -137,12 +137,12 @@ export function ReviewSession({ initialQueue }: ReviewSessionProps) {
     return (
       <Card>
         <CardHeader>
-          <h2 className="text-lg font-semibold">Review queue</h2>
+          <h2 className="text-lg font-semibold">Nothing to review right now</h2>
         </CardHeader>
         <CardContent className="space-y-4">
           <p className="text-sm leading-relaxed text-muted-foreground">
-            Nothing due. The scheduler will bring items back when they are about
-            to be forgotten.
+            Dao will bring words and characters back when you are about to
+            forget them.
           </p>
           <Button asChild variant="outline">
             <a href="/hsk">Browse lessons</a>

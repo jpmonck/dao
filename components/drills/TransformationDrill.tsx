@@ -374,7 +374,7 @@ export function TransformationDrill({
  <span className="shrink-0 text-right text-xs">
  {result && isAnswer ? (
  <span className="font-medium text-success">
- Grammatical
+ Correct sentence
  </span>
  ) : null}
  {result && isChoice && !isAnswer ? (
@@ -410,7 +410,7 @@ export function TransformationDrill({
  </p>
  {!result.correct && result.failure ? (
  <p className="mt-1 text-xs font-medium">
- Failure mode: {labels[result.failure] ?? result.failure}
+ What went wrong: {labels[result.failure] ?? result.failure}
  </p>
  ) : null}
  {!result.correct ? (

@@ -234,8 +234,8 @@ function Shell({ children }: { children: ReactNode }) {
             Review
           </h1>
           <p className="text-sm leading-relaxed text-muted-foreground">
-            Spaced retrieval of HSK words and characters. Rate each card
-            honestly; the scheduler decides when it comes back.
+            Spaced review of HSK words and characters. Rate each card
+            honestly; Dao chooses when to bring it back.
           </p>
         </header>
         {children}

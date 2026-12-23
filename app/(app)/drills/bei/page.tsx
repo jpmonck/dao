@@ -8,7 +8,7 @@ import { displaySerif } from "@/lib/fonts/display";
 export const metadata: Metadata = {
   title: "把 / 被 transformations",
   description:
-    "Fifteen sentences converted into 把 or 被 forms. Four renderings each, one grammatical, with the failure mode named for each distractor.",
+    "Fifteen sentences converted into 把 or 被 forms. Four versions each, one correct, with the mistake named for each wrong version.",
 };
 
 const SEEDS = [1, 2, 3] as const;
@@ -59,9 +59,9 @@ export default async function BeiDrillPage({
           </h1>
           <p className="text-base leading-relaxed text-muted-foreground">
             Fifteen ordinary subject–verb–object or topic–comment sentences. For each, choose the one
-            grammatical 把 or 被 rendering. The other three are the mistakes the construction actually
-            invites: the marker in the wrong slot, 被 on a bare or unpassivisable verb, a dropped result
-            or place complement, swapped doer and object, or a bare verb with no endpoint.
+            correct 把 or 被 version. The other three are the mistakes this pattern invites: 把 or
+            被 in the wrong spot, 被 with a verb that has no result after it, a dropped result or
+            destination, swapped doer and object, or a verb left with no endpoint.
           </p>
         </header>
 
@@ -90,13 +90,13 @@ export default async function BeiDrillPage({
               The bank
             </h2>
             <p className="text-sm text-muted-foreground">
-              {items.length} sentences · {corpusItems} from past papers · {authoredItems} written for
+              {items.length} sentences · {corpusItems} from official examples · {authoredItems} written for
               this drill
             </p>
           </div>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            The past-paper prompts are official HSK 3–6 examples with the construction unwound back
-            into an ordinary sentence; their grammatical option is the official sentence itself (the
+            The first prompts are official HSK 3–6 examples with the construction unwound back
+            into an ordinary sentence; the correct option is the official sentence itself (the
             one exception uses 将 in the source, the formal twin of 把). The other prompts were
             written for this drill, and each says so after you answer. Every sentence shows its HSK
             band and where it came from.

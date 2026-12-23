@@ -67,7 +67,7 @@ export function GrammarSearch() {
         type="search"
         value={query}
         onChange={(event) => setQuery(event.target.value)}
-        placeholder="Particle, pattern, or English — 把, 比, result complement"
+        placeholder="Search in Chinese or English — 把, 比, how an action ends"
         autoComplete="off"
         className="mt-1 w-full rounded-chip border border-border bg-background px-3 py-2 text-base outline-none focus-visible:ring-2 focus-visible:ring-ring"
       />

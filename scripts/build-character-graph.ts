@@ -163,8 +163,10 @@ const NOISE = [
   /\bTaiwan pr\./i,
   /\bused in /i,
   /^variant of/i,
+  /\bvariant of\b/i,
   /^old variant/i,
   /^archaic variant/i,
+  /\beuphemistic\b/i,
   /^Japanese /i,
   /^see /i,
   /^see also /i,
@@ -210,19 +212,125 @@ function scoredClauses(meanings: string[] | undefined) {
   return out;
 }
 
-function usefulGloss(meanings: string[] | undefined): string | null {
-  const best = scoredClauses(meanings).sort((a, b) => b.score - a.score)[0]?.text;
-  return best ? best.slice(0, 90) : null;
+/**
+ * Curated plain glosses for the characters beginners meet first. The open
+ * dictionary leads several of these with a grammar label ("exclamatory final
+ * particle", "classifier indicating...") or a bracketed note ("transitive or
+ * intransitive") that means nothing to someone starting out.
+ */
+const PLAIN_CHAR_GLOSS: Record<string, string> = {
+  啊: "exclamation of surprise",
+  么: "word ending, as in 什么 and 怎么",
+  的: "of; word showing possession (我的 = my)",
+  开: "to open; to start; to drive",
+  些: "some; a few; several",
+  份: "word for counting copies, portions, newspapers and reports",
+  嘛: "spoken word like 吗 or 吧",
+  辆: "word for counting vehicles",
+  令: "to order; to make; word for counting a ream of paper",
+  构: "to form; to build; structure",
+  颗: "word for counting small round things",
+  士: "scholar; soldier; person with a skill",
+  艘: "word for counting ships",
+  枚: "word for counting small flat or round things",
+  剂: "word for counting a dose of medicine; potion",
+  栋: "word for counting houses and buildings",
+  陆: "land; six (written form)",
+  棵: "word for counting trees and plants",
+  赖: "to rely on; to blame",
+  矣: "old written word ending, like modern 了",
+  鼎: "ancient bronze pot on three legs",
+  伯: "uncle; eldest brother",
+  吏: "old government official",
+  // Bare strokes and layout parts. The dictionary describes these as
+  // "Kangxi radical N" boilerplate, which tells a beginner nothing.
+  丿: "left-falling stroke",
+  丨: "vertical stroke",
+  亅: "vertical stroke with a hook",
+  丶: "dot stroke",
+  乙: "turning stroke",
+  乚: "curved stroke",
+  乛: "horizontal turning stroke",
+  冂: "open box component",
+  冖: "cover component",
+  亠: "lid component",
+  丷: "two-dot top component",
+  宀: "roof component",
+  匚: "open box component",
+  匸: "hiding box component",
+  彳: "stepping component",
+  攴: "tapping component",
+  攵: "tapping component",
+};
+
+/** Rewrite dictionary grammar labels in a character gloss as plain English. */
+function plainCharGloss(text: string): string {
+  return text
+    .replace(/\s*\(transitive or intransitive\)\s*/gi, " ")
+    .replace(/banker's anti-fraud numeral/gi, "written form")
+    .replace(/\(adjective\)\s*/gi, "")
+    .replace(/\(\s*coll\.\s*\)/g, "(spoken)")
+    .replace(/\(old\)/g, "(old-fashioned)")
+    .replace(/\(dialect\)/g, "(regional)")
+    .replace(/\(\s*interjection\b/gi, "(exclamation")
+    .replace(/\bclassifier for\b/gi, "word for counting")
+    .replace(/\bclassifier indicating\b/gi, "word indicating")
+    .replace(/\bclassifiers\b/gi, "counting words")
+    .replace(/\bclassifier\b/gi, "counting word")
+    .replace(/\binterjections\b/gi, "exclamations")
+    .replace(/\binterjection\b/gi, "exclamation")
+    .replace(/\bexclamatory final particle\b/gi, "word ending that shows feeling")
+    .replace(/\b(?:final|sentence-final|modal|possessive) particle\b/gi, "ending word")
+    .replace(/\bparticles\b/gi, "words")
+    .replace(/\bparticle\b/gi, "word")
+    .replace(/\bnumeral\b/gi, "number")
+    .replace(/\bsuffix\b/gi, "ending")
+    .replace(/\bprefix\b/gi, "beginning")
+    .replace(/\bpronoun\b/gi, "word")
+    .replace(/\bauxiliary\b/gi, "helper word")
+    // Dictionary radical and stroke boilerplate: keep the plain name only.
+    .replace(/^"([^"]+)"\s+(?:or\s+"([^"]+)"\s+)?(radical|component)\s+in Chinese characters.*$/i, (_m, a: string, b: string | undefined, kind: string) =>
+      b ? `${a} or ${b} ${kind}` : `${a} ${kind}`,
+    )
+    .replace(/^"([^"]+)"\s+(radical|component)\s*\(Kangxi radical \d+\).*$/i, "$1 $2")
+    .replace(/^"([^"]+)"\s+(radical|component)\s*\(Kangxi radical \d+\),.*$/i, "$1 $2")
+    .replace(/^radical in Chinese characters.*$/i, "basic character component")
+    .replace(/\s*\(in Chinese characters\).*$/i, "")
+    .replace(/\s*\(Kangxi radical \d+\)\s*$/i, "")
+    .replace(/^Kangxi radical \d+,\s*(?:known as|aka)\s*/i, "")
+    .replace(/\bold variants? of\b/gi, "old form of")
+    .replace(/\beuphemistic variant of\b/gi, "old form of")
+    .replace(/\bvariants? of\b/gi, "another form of")
+    .replace(/\s*,?\s*\betc\.?\b/gi, "")
+    .replace(/\(\s+/g, "(")
+    .replace(/\s+\)/g, ")")
+    .replace(/\s{2,}/g, " ")
+    .replace(/[\s,;:]+$/, "")
+    .trim();
 }
 
-function rankedGlosses(meanings: string[] | undefined, limit = 3): string[] {
+function usefulGloss(meanings: string[] | undefined, hanzi?: string): string | null {
+  const curated = hanzi ? PLAIN_CHAR_GLOSS[hanzi] : undefined;
+  if (curated) return curated;
+  const best = scoredClauses(meanings).sort((a, b) => b.score - a.score)[0]?.text;
+  return best ? plainCharGloss(best).slice(0, 90) : null;
+}
+
+function rankedGlosses(
+  meanings: string[] | undefined,
+  limit = 3,
+  hanzi?: string,
+): string[] {
+  const curated = hanzi ? PLAIN_CHAR_GLOSS[hanzi] : undefined;
+  if (curated) return [curated];
   const seen = new Set<string>();
   const out: string[] = [];
   const ranked = scoredClauses(meanings).sort((a, b) => b.score - a.score);
   for (const { text } of ranked) {
-    if (text.length === 0 || seen.has(text)) continue;
-    seen.add(text);
-    out.push(text);
+    const plain = plainCharGloss(text);
+    if (plain.length === 0 || seen.has(plain)) continue;
+    seen.add(plain);
+    out.push(plain);
     if (out.length === limit) break;
   }
   return out;
@@ -403,7 +511,7 @@ function build() {
               : "other";
       const base = meaningChar ?? radicalBase(glyph);
       const gloss =
-        (base ? usefulGloss(cedict.get(base)) : null) ?? usefulGloss(cedict.get(glyph));
+        (base ? usefulGloss(cedict.get(base), base) : null) ?? usefulGloss(cedict.get(glyph), glyph);
       return {
         char: glyph,
         pinyin: reading ? pinyin(meaningChar ?? glyph, { toneType: "symbol" }) : null,
@@ -418,7 +526,7 @@ function build() {
       phonetic:
         analysis.phonetic && analysis.phonetic.cue !== "none" ? analysis.phonetic : null,
       family: [],
-      gloss: rankedGlosses(cedict.get(character.hanzi)),
+      gloss: rankedGlosses(cedict.get(character.hanzi), 3, character.hanzi),
     };
 
     if (analysis.phonetic && analysis.phonetic.cue !== "none") {
@@ -474,7 +582,7 @@ function build() {
       analysis.components.join(""),
       cue?.char ?? null,
       cue?.cue ?? null,
-      rankedGlosses(cedict.get(hanzi), 2).join("; "),
+      rankedGlosses(cedict.get(hanzi), 2, hanzi).join("; "),
     ]);
   }
 
