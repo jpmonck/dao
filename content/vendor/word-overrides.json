@@ -3672,5 +3672,384 @@
       "length"
     ],
     "note": "HSK 2 cháng is 'long' (长头发). Drop the 'forever; always' senses."
+  },
+  "阿姨": {
+    "meanings": [
+      "aunt (mother's sister)",
+      "auntie (polite word for a woman of one's parents' age)"
+    ],
+    "note": "HSK 3 阿姨 is both the family word and the everyday polite address. Trim the dictionary list."
+  },
+  "搬": {
+    "meanings": [
+      "to move (something)",
+      "to move house"
+    ],
+    "note": "HSK 3 搬 is carrying or relocating things; 搬家 is moving home."
+  },
+  "办": {
+    "meanings": [
+      "to do; to handle; to manage",
+      "to set up"
+    ],
+    "note": "HSK 3 办 is to handle or go about something (怎么办). Trim the dictionary list."
+  },
+  "笔记": {
+    "meanings": [
+      "notes (written down)"
+    ],
+    "note": "HSK 3 笔记 is notes. Drop the literary-genre sense."
+  },
+  "冰": {
+    "meanings": [
+      "ice",
+      "cold; iced"
+    ],
+    "note": "HSK 3 冰 is ice. The dictionary's drug slang is unsuitable for a beginner's word list."
+  },
+  "变": {
+    "meanings": [
+      "to change; to become"
+    ],
+    "note": "HSK 3 变 is the verb 'to change'. Drop 'rebellion'."
+  },
+  "表演": {
+    "meanings": [
+      "to perform; performance; show"
+    ],
+    "note": "HSK 3 表演 is performing. Keep it plain."
+  },
+  "差": {
+    "meanings": [
+      "to fall short; to lack",
+      "poor; not up to standard",
+      "different; wrong"
+    ],
+    "note": "HSK 3 差 is 'short of' and 'poor quality'; 差不多 and 出差 use it too."
+  },
+  "常": {
+    "meanings": [
+      "often; frequently",
+      "always"
+    ],
+    "note": "HSK 3 常 is the adjective/adverb 'often'. Drop the bound-form senses."
+  },
+  "除了": {
+    "meanings": [
+      "besides; apart from; except"
+    ],
+    "note": "HSK 3 除了 is the preposition used with 还/也/都. Keep one line."
+  },
+  "大小": {
+    "meanings": [
+      "size; dimensions",
+      "large and small"
+    ],
+    "note": "HSK 3 大小 is 'size' when shopping. Trim the idiom senses."
+  },
+  "电": {
+    "meanings": [
+      "electricity",
+      "electric"
+    ],
+    "note": "HSK 3 电 is electricity and the electric prefix. Trim the dictionary senses."
+  },
+  "段": {
+    "meanings": [
+      "section; paragraph; passage",
+      "classifier for time: 一段时间"
+    ],
+    "note": "HSK 3 段 is a section or a stretch of time."
+  },
+  "方便": {
+    "meanings": [
+      "convenient",
+      "to make things easy"
+    ],
+    "note": "HSK 3 方便 is 'convenient'. Drop the euphemism, which is unsuitable for a beginner's word list."
+  },
+  "放": {
+    "meanings": [
+      "to put; to place",
+      "to let go; to release"
+    ],
+    "note": "HSK 3 放 is 'to put or place'. Trim the list."
+  },
+  "封": {
+    "meanings": [
+      "classifier for letters",
+      "to seal"
+    ],
+    "note": "HSK 3 封 is the counter in 一封信. Lead with it."
+  },
+  "该": {
+    "meanings": [
+      "should; ought to",
+      "it is someone's turn to"
+    ],
+    "note": "HSK 3 该 is the modal verb 'should'. Drop 'that; the above-mentioned'."
+  },
+  "关机": {
+    "meanings": [
+      "to turn off (a device)",
+      "to shut down"
+    ],
+    "note": "HSK 3 关机 is turning off a phone or computer. Drop the film-shooting sense."
+  },
+  "关系": {
+    "meanings": [
+      "relationship; relation",
+      "to matter; to concern"
+    ],
+    "note": "HSK 3 关系 is relationship. Trim the list."
+  },
+  "过节": {
+    "meanings": [
+      "to celebrate a festival",
+      "during the holidays"
+    ],
+    "note": "HSK 3 过节 is celebrating a festival."
+  },
+  "黄色": {
+    "meanings": [
+      "yellow (color)"
+    ],
+    "note": "HSK 3 黄色 is the colour. Drop the slang sense, which is unsuitable for a beginner's word list."
+  },
+  "鸡": {
+    "meanings": [
+      "chicken",
+      "fowl"
+    ],
+    "note": "HSK 3 鸡 is the bird and the food. The dictionary's slang sense is unsuitable for a word list."
+  },
+  "季": {
+    "meanings": [
+      "season",
+      "quarter (of a year)"
+    ],
+    "note": "HSK 3 季 is 'season' (四季). Trim the dictionary list."
+  },
+  "讲": {
+    "meanings": [
+      "to speak; to explain",
+      "to talk about"
+    ],
+    "note": "HSK 3 讲 is 'to speak or explain'. Trim the list."
+  },
+  "角": {
+    "meanings": [
+      "corner; angle",
+      "0.1 yuan (jiao)"
+    ],
+    "note": "HSK 3 角 is the corner and the money unit. Drop the horn sense."
+  },
+  "节": {
+    "meanings": [
+      "measure word for classes: 一节课",
+      "festival; holiday",
+      "section"
+    ],
+    "note": "HSK 3 节 counts lessons and names festivals."
+  },
+  "借": {
+    "meanings": [
+      "to borrow",
+      "to lend"
+    ],
+    "note": "HSK 3 借 is both borrow and lend. The dictionary adds 'by means of'."
+  },
+  "斤": {
+    "meanings": [
+      "jin (500 grams)",
+      "catty"
+    ],
+    "note": "HSK 3 斤 is the weight in a market: half a kilogram."
+  },
+  "酒": {
+    "meanings": [
+      "alcohol; wine; liquor",
+      "drink"
+    ],
+    "note": "HSK 3 酒 is the drink. Trim the dictionary list."
+  },
+  "开花": {
+    "meanings": [
+      "to bloom; to blossom"
+    ],
+    "note": "HSK 3 开花 is a flower blooming. Drop the figurative burst senses."
+  },
+  "开机": {
+    "meanings": [
+      "to turn on (a device)",
+      "to boot up"
+    ],
+    "note": "HSK 3 开机 is turning a device on. Drop the film-shooting sense."
+  },
+  "开心": {
+    "meanings": [
+      "happy; glad",
+      "to have fun"
+    ],
+    "note": "HSK 3 开心 is 'happy'. Drop 'to make fun of'."
+  },
+  "空调": {
+    "meanings": [
+      "air conditioner; air conditioning"
+    ],
+    "note": "HSK 3 空调 is the appliance. Keep one line."
+  },
+  "马上": {
+    "meanings": [
+      "immediately; right away",
+      "at once"
+    ],
+    "note": "HSK 3 马上 is 'right away'. Drop 'on horseback'."
+  },
+  "毛": {
+    "meanings": [
+      "hair; fur",
+      "0.1 yuan (mao)"
+    ],
+    "note": "HSK 3 毛 is hair and the money unit. Trim the dictionary dump."
+  },
+  "难听": {
+    "meanings": [
+      "unpleasant to hear; off-key",
+      "offensive (words)"
+    ],
+    "note": "HSK 3 难听 is 'hard to listen to', about sound or rude speech."
+  },
+  "骑": {
+    "meanings": [
+      "to ride (a bike, horse)",
+      "to sit astride"
+    ],
+    "note": "HSK 3 骑 is 'to ride' a bike. Drop the saddle-horse classifier."
+  },
+  "沙发": {
+    "meanings": [
+      "sofa"
+    ],
+    "note": "HSK 3 沙发 is the furniture. The dictionary's internet slang is not the taught word."
+  },
+  "山": {
+    "meanings": [
+      "mountain; hill"
+    ],
+    "note": "HSK 3 山 is a mountain. Drop the silkworm-straw sense."
+  },
+  "室": {
+    "meanings": [
+      "room",
+      "office; department"
+    ],
+    "note": "HSK 3 室 is 'room' (办公室). Trim the classical senses."
+  },
+  "刷": {
+    "meanings": [
+      "to brush",
+      "to swipe (a card)"
+    ],
+    "note": "HSK 3 刷 is brushing and swiping a card. Drop the class-skipping slang."
+  },
+  "四季": {
+    "meanings": [
+      "the four seasons"
+    ],
+    "note": "HSK 3 四季 is spring, summer, autumn and winter."
+  },
+  "听说": {
+    "meanings": [
+      "to hear (that); I hear",
+      "listening and speaking"
+    ],
+    "note": "HSK 3 听说 is the hearsay verb. Keep both."
+  },
+  "晚点": {
+    "meanings": [
+      "to be late; to be delayed",
+      "late dinner"
+    ],
+    "note": "HSK 3 晚点 is transport running late."
+  },
+  "新鲜": {
+    "meanings": [
+      "fresh (food, air)",
+      "new; novel"
+    ],
+    "note": "HSK 3 新鲜 is fresh. Trim the dictionary phrasing."
+  },
+  "字典": {
+    "meanings": [
+      "dictionary (of characters)",
+      "dictionary"
+    ],
+    "note": "HSK 3 字典 is the dictionary. The raw entry explains the difference from 词典 instead of glossing the word."
+  },
+  "以上": {
+    "meanings": [
+      "above; more than; that level or higher"
+    ],
+    "note": "HSK 3 以上 is 'above that amount or level'. Drop the 'that is all' remark."
+  },
+  "以下": {
+    "meanings": [
+      "below; less than; that level or lower"
+    ],
+    "note": "HSK 3 以下 is 'below that amount or level'."
+  },
+  "以外": {
+    "meanings": [
+      "apart from; other than; outside of"
+    ],
+    "note": "HSK 3 以外 is 'outside of / apart from'."
+  },
+  "以为": {
+    "meanings": [
+      "to think (wrongly); to assume"
+    ],
+    "note": "HSK 3 以为 is thinking something that turns out false. The dictionary's parenthetical is grammar, not a gloss."
+  },
+  "中间": {
+    "meanings": [
+      "middle; between; among",
+      "in the middle"
+    ],
+    "note": "HSK 3 中间 is the middle. Trim the list."
+  },
+  "作业": {
+    "meanings": [
+      "homework; school assignment",
+      "task; operation"
+    ],
+    "note": "HSK 3 作业 is homework first."
+  },
+  "比较": {
+    "meanings": [
+      "comparatively; fairly; quite",
+      "to compare"
+    ],
+    "note": "HSK 3 比较 is used as an adverb before adjectives (比较脏 'fairly dirty'). The dictionary leads with the verb 'to compare'."
+  },
+  "层": {
+    "meanings": [
+      "floor; storey (of a building)",
+      "layer"
+    ],
+    "note": "HSK 3 层 is the floor of a building in 几层, 八层. The dictionary leads with the verb 'to pile'."
+  },
+  "冰箱": {
+    "meanings": [
+      "refrigerator; fridge"
+    ],
+    "note": "'Icebox' is archaic English for the same appliance; use refrigerator."
+  },
+  "房子": {
+    "meanings": [
+      "house; apartment",
+      "building"
+    ],
+    "note": "HSK 3 房子 is a home or flat first."
   }
 }

@@ -1870,5 +1870,251 @@
     "pattern": "数词＋多＋量词",
     "explanation": "Approximate numbers use 几 or add 多 after the numeral: 十多个 “ten-odd”.",
     "example_en": "I've been in China for over three years now."
+  },
+  "g149": {
+    "title_en": "Prefix 老-: friendly names",
+    "pattern": "老 + surname (老张, 老王)",
+    "explanation": "Prefix 老- before a surname forms a familiar way to address someone.",
+    "example_en": "The manager of this restaurant, Old Li, is a friend of mine."
+  },
+  "g153": {
+    "title_en": "Separable verb-object verbs",
+    "pattern": "洗澡 → 洗（个）澡",
+    "explanation": "Separable verbs like 洗澡 can split to take 了, 个 or other material in the middle.",
+    "example_en": "Once the holiday starts I'm planning to travel."
+  },
+  "g154": {
+    "title_en": "Separable verb-complement verbs",
+    "pattern": "打开 → 打得开 / 打不开",
+    "explanation": "Verb-complement words like 打开 and 离开 can split, with 得 or 不 inside: 打得开 'can open', 打不开 'cannot open'.",
+    "example_en": "I can't get this bottle open — could you help me?"
+  },
+  "g155": {
+    "title_en": "怎样: how",
+    "pattern": "怎样 + Verb",
+    "explanation": "怎样 + verb asks “how” something is done.",
+    "example_en": "How can I learn Chinese well?"
+  },
+  "g159": {
+    "title_en": "别的 and 其他: other, else",
+    "pattern": "别的 + Noun; 别的 + 都/也",
+    "explanation": "别的 means “other / something else”.",
+    "example_en": "Besides Beijing, have you been to any other cities?"
+  },
+  "g168": {
+    "title_en": "一边……一边……: doing two things at once",
+    "pattern": "一边 + Verb1 + 一边 + Verb2",
+    "explanation": "一边…一边… marks two actions done at the same time.",
+    "example_en": "The children sang and danced happily at the same time."
+  },
+  "g176": {
+    "title_en": "根据: according to",
+    "pattern": "引出凭借、依据",
+    "explanation": "根据 means “according to, based on”.",
+    "example_en": "You can each choose the sport you like according to your interests."
+  },
+  "g179": {
+    "title_en": "的话: if",
+    "pattern": "Clause + 的话",
+    "explanation": "的话 after a clause marks “if…”, often paired with 就.",
+    "example_en": "If you like it, it's yours."
+  },
+  "g183": {
+    "title_en": "不A不B: neither too A nor too B",
+    "pattern": "不 + Adj + 不 + Adj",
+    "explanation": "不A不B with opposite words means “neither too A nor too B, just right”.",
+    "example_en": "This piece of clothing is neither too big nor too small — it fits perfectly."
+  },
+  "g185": {
+    "title_en": "看来: it seems",
+    "pattern": "其他",
+    "explanation": "看来 means 'it seems'. Use 在……看来 for 'in someone's view'.",
+    "example_en": "The lift is broken — it looks like we'll have to take the stairs."
+  },
+  "g186": {
+    "title_en": "在……看来: in someone's view",
+    "pattern": "在 + Person + 看来",
+    "explanation": "在……看来 means 'in someone's view': 在我看来 'as I see it'.",
+    "example_en": "To her colleagues, she is very serious about her work."
+  },
+  "g187": {
+    "title_en": "越来越: more and more",
+    "pattern": "越来越＋形容词",
+    "explanation": "越来越 means “more and more” over time.",
+    "example_en": "I hear more and more young people are studying Chinese."
+  },
+  "g188": {
+    "title_en": "看起来: it looks like",
+    "pattern": "其他",
+    "explanation": "看起来 means 'it looks like / it seems'.",
+    "example_en": "All these dishes look delicious."
+  },
+  "g189": {
+    "title_en": "看上去: it looks like, at first glance",
+    "pattern": "其他",
+    "explanation": "看上去 means 'it looks like, at first glance'.",
+    "example_en": "This question looks hard, but it's actually simple."
+  },
+  "g190": {
+    "title_en": "一般来说: generally speaking",
+    "pattern": "其他",
+    "explanation": "一般来说 means 'generally speaking'.",
+    "example_en": "Generally speaking, exercising in the morning is better."
+  },
+  "g192": {
+    "title_en": "除了……（以外），……还/也/都……: besides / except",
+    "pattern": "除了 ……（以外），……还/也/都……",
+    "explanation": "除了 means “besides / except”, often with 还, 也 or 都.",
+    "example_en": "Apart from the news, people can also watch films and shop online."
+  },
+  "g193": {
+    "title_en": "从……起: starting from",
+    "pattern": "从 + Time + 起",
+    "explanation": "从……起 means “starting from (a time)”.",
+    "example_en": "From that day on we became good friends."
+  },
+  "g194": {
+    "title_en": "对……来说: as far as… is concerned",
+    "pattern": "对 + Person + 来说",
+    "explanation": "对……来说 means 'as far as… is concerned'.",
+    "example_en": "To him, this opportunity is very important."
+  },
+  "g197": {
+    "title_en": "越……越……: the more…, the more…",
+    "pattern": "越A越B",
+    "explanation": "越…越… means “the more…, the more…”.",
+    "example_en": "I want to get to know Chinese friends — the more the better."
+  },
+  "g198": {
+    "title_en": "（在）……以前/以后/前/后: before and after",
+    "pattern": "（在）……以前/以后/前/后",
+    "explanation": "以前/以后 after a phrase mean “before / after …”.",
+    "example_en": "Before the exam, you must revise carefully."
+  },
+  "g199": {
+    "title_en": "X什么(啊): what are you …-ing for?",
+    "pattern": "X什么(啊)",
+    "explanation": "Verb + 什么（啊） dismisses an action: “what are you …-ing for?”.",
+    "example_en": "What's there to be sad about? Your result is pretty good, isn't it?"
+  },
+  "g200": {
+    "title_en": "该……了: it is time to…",
+    "pattern": "该……了",
+    "explanation": "该…了 means “it is time to…”.",
+    "example_en": "It's eight — time for class."
+  },
+  "g201": {
+    "title_en": "在……上/下/中: in terms of, under, among",
+    "pattern": "在 + Noun + 上/下/中",
+    "explanation": "在…上/下/中 places a topic or condition: 在学习上 'in one's studies', 在…帮助下 'with the help of', 在…中 'among'.",
+    "example_en": "With my studies, the teacher and my classmates helped me a lot."
+  },
+  "g206": {
+    "title_en": "Directional complements: result meaning (出/起/下)",
+    "pattern": "Verb + 出/起/下",
+    "explanation": "Verb + 出/起/下 shows a result: 想出 'come up with', 想起 'remember', 写下 'write down'.",
+    "example_en": "We finally came up with a good idea."
+  },
+  "g207": {
+    "title_en": "Directional complements: starting (上/起来)",
+    "pattern": "Verb + 上/起来",
+    "explanation": "Verb + 上/起来 shows an action starting: 聊起来 'start chatting', 玩上 'start playing'.",
+    "example_en": "After a day of hunger we finally got to eat."
+  },
+  "g208": {
+    "title_en": "Directional complements: continuing (下去/下来)",
+    "pattern": "Verb + 下去/下来",
+    "explanation": "Verb + 下去/下来 shows an action continuing: 坚持下去 'keep at it', 学下去 'keep learning'.",
+    "example_en": "Chinese isn't easy, but I'm definitely going to keep at it."
+  },
+  "g230": {
+    "title_en": "先……，再/然后……: first…, then…",
+    "pattern": "先……，再／然后……",
+    "explanation": "先…然后/再… orders actions in sequence.",
+    "example_en": "Buy the tickets first, then come back here and find me."
+  },
+  "g231": {
+    "title_en": "或者……，或者……: either… or…",
+    "pattern": "或者……，或者……",
+    "explanation": "或者 offers alternatives in statements and suggestions: “or / either… or…”. A question “A or B?” takes 还是.",
+    "example_en": "Every weekend we either play football or basketball."
+  },
+  "g232": {
+    "title_en": "一会儿……，一会儿……: now…, now…",
+    "pattern": "并列复句",
+    "explanation": "一会儿…一会儿… marks quick alternation between actions or states.",
+    "example_en": "He keeps coming in and going out — he's very busy."
+  },
+  "g233": {
+    "title_en": "又……，又……: both… and…",
+    "pattern": "并列复句",
+    "explanation": "又…又… joins two qualities or actions that hold at once.",
+    "example_en": "This piece of clothing is both cheap and good-looking."
+  },
+  "g234": {
+    "title_en": "一边……，一边……: doing two things at once",
+    "pattern": "并列复句",
+    "explanation": "一边…一边… marks two actions done at the same time.",
+    "example_en": "He studies Chinese while working."
+  },
+  "g235": {
+    "title_en": "不但……，而且……: not only… but also…",
+    "pattern": "不但……，而且……",
+    "explanation": "不但…而且… means “not only… but also…”.",
+    "example_en": "Not only do I study Chinese, my little brother does too."
+  },
+  "g236": {
+    "title_en": "虽然……，可是……: although…, but…",
+    "pattern": "虽然……，可是……",
+    "explanation": "虽然…可是… means “although…, but…”.",
+    "example_en": "The room isn't big, but it's clean."
+  },
+  "g237": {
+    "title_en": "如果……，就……: if…, then…",
+    "pattern": "如果……，就……",
+    "explanation": "如果…就… means “if…, then…”.",
+    "example_en": "If it does not rain tomorrow, we will go hiking."
+  },
+  "g238": {
+    "title_en": "……的话，就……: if…, then…",
+    "pattern": "……的话，就……",
+    "explanation": "的话 after a clause marks “if…”, often paired with 就.",
+    "example_en": "If you have time, come along."
+  },
+  "g239": {
+    "title_en": "只有……，才……: only if…",
+    "pattern": "条件复句",
+    "explanation": "只有…才… states a necessary condition: “only if…”.",
+    "example_en": "You only get good results by working hard."
+  },
+  "g240": {
+    "title_en": "只要……，就……: as long as…",
+    "pattern": "条件复句",
+    "explanation": "只要…就… states a sufficient condition: “as long as…”.",
+    "example_en": "As long as you keep at it, you'll definitely learn it well."
+  },
+  "g241": {
+    "title_en": "为了……，……: in order to",
+    "pattern": "为了……，……",
+    "explanation": "为了 introduces the purpose “in order to, for the sake of”.",
+    "example_en": "She studies hard every day in order to get into university."
+  },
+  "g242": {
+    "title_en": "……了……（就）……: as soon as…",
+    "pattern": "……了……（就）……",
+    "explanation": "Compressed clauses: as soon as one action finishes, the next follows with 就.",
+    "example_en": "Once he took the medicine he felt much better."
+  },
+  "g243": {
+    "title_en": "概数表达法：用“大概”表示概数: approximate numbers with 大概",
+    "pattern": "大概＋数量／相邻数词连用",
+    "explanation": "大概 or two adjacent numbers express an approximate amount.",
+    "example_en": "About how long will you take to get here?"
+  },
+  "g244": {
+    "title_en": "概数表达法：相邻数词连用: adjacent numbers as approximation",
+    "pattern": "大概＋数量／相邻数词连用",
+    "explanation": "大概 or two adjacent numbers express an approximate amount.",
+    "example_en": "Seven or eight students have come into the classroom."
   }
 }

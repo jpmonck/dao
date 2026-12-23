@@ -13,7 +13,7 @@
     "droppedWithoutGloss": 10001,
     "droppedUnreadable": 427,
     "droppedOutsideRange": 10,
-    "sharedGlosses": 3233
+    "sharedGlosses": 3235
   },
   "entries": [
     {
@@ -2291,7 +2291,7 @@
     {
       "hanzi": "马上",
       "pinyin": "mǎ shàng",
-      "gloss": "at once",
+      "gloss": "immediately",
       "count": 26720,
       "rank": 285,
       "band": 3
@@ -3371,7 +3371,7 @@
     {
       "hanzi": "关系",
       "pinyin": "guān xi",
-      "gloss": "relation",
+      "gloss": "relationship",
       "count": 15628,
       "rank": 420,
       "band": 3
@@ -3651,7 +3651,7 @@
     {
       "hanzi": "开心",
       "pinyin": "kāi xīn",
-      "gloss": "to feel happy",
+      "gloss": "happy",
       "count": 14205,
       "rank": 455,
       "band": 3
@@ -4411,7 +4411,7 @@
     {
       "hanzi": "除了",
       "pinyin": "chú le",
-      "gloss": "apart from",
+      "gloss": "besides",
       "count": 11587,
       "rank": 550,
       "band": 3
@@ -5611,7 +5611,7 @@
     {
       "hanzi": "比较",
       "pinyin": "bǐ jiào",
-      "gloss": "to compare",
+      "gloss": "comparatively",
       "count": 8668,
       "rank": 700,
       "band": 3
@@ -5667,7 +5667,7 @@
     {
       "hanzi": "表演",
       "pinyin": "biǎo yǎn",
-      "gloss": "play",
+      "gloss": "to perform",
       "count": 8547,
       "rank": 707,
       "band": 3
@@ -5699,7 +5699,7 @@
     {
       "hanzi": "酒",
       "pinyin": "jiǔ",
-      "gloss": "wine",
+      "gloss": "alcohol",
       "count": 8482,
       "rank": 711,
       "band": 3
@@ -9947,7 +9947,7 @@
     {
       "hanzi": "办",
       "pinyin": "bàn",
-      "gloss": "to take care of",
+      "gloss": "to do",
       "count": 4611,
       "rank": 1242,
       "band": 3
@@ -10843,7 +10843,7 @@
     {
       "hanzi": "常",
       "pinyin": "Cháng",
-      "gloss": "surname Chang",
+      "gloss": "often",
       "count": 4112,
       "rank": 1354,
       "band": 3
@@ -11779,7 +11779,7 @@
     {
       "hanzi": "差",
       "pinyin": "chā",
-      "gloss": "difference",
+      "gloss": "to fall short",
       "count": 3759,
       "rank": 1471,
       "band": 3
@@ -12579,7 +12579,7 @@
     {
       "hanzi": "中间",
       "pinyin": "zhōng jiān",
-      "gloss": "the middle",
+      "gloss": "middle",
       "count": 3463,
       "rank": 1571,
       "band": 3
@@ -13523,7 +13523,7 @@
     {
       "hanzi": "室",
       "pinyin": "Shì",
-      "gloss": "surname Shi",
+      "gloss": "room",
       "count": 3215,
       "rank": 1689,
       "band": 3
@@ -13627,7 +13627,7 @@
     {
       "hanzi": "阿姨",
       "pinyin": "ā yí",
-      "gloss": "maternal aunt",
+      "gloss": "aunt",
       "count": 3186,
       "rank": 1702,
       "band": 3
@@ -14507,7 +14507,7 @@
     {
       "hanzi": "山",
       "pinyin": "Shān",
-      "gloss": "surname Shan",
+      "gloss": "mountain",
       "count": 2962,
       "rank": 1812,
       "band": 3
@@ -15899,7 +15899,7 @@
     {
       "hanzi": "毛",
       "pinyin": "Máo",
-      "gloss": "surname Mao",
+      "gloss": "hair",
       "count": 2659,
       "rank": 1986,
       "band": 3
@@ -16363,7 +16363,7 @@
     {
       "hanzi": "骑",
       "pinyin": "jì",
-      "gloss": "saddle horse",
+      "gloss": "to ride",
       "count": 2560,
       "rank": 2044,
       "band": 3
@@ -16451,7 +16451,7 @@
     {
       "hanzi": "鸡",
       "pinyin": "jī",
-      "gloss": "fowl",
+      "gloss": "chicken",
       "count": 2541,
       "rank": 2055,
       "band": 3
@@ -21251,7 +21251,7 @@
     {
       "hanzi": "段",
       "pinyin": "Duàn",
-      "gloss": "surname Duan",
+      "gloss": "section",
       "count": 1855,
       "rank": 2655,
       "band": 3
@@ -21315,7 +21315,7 @@
     {
       "hanzi": "以上",
       "pinyin": "yǐ shàng",
-      "gloss": "that level or higher",
+      "gloss": "above",
       "count": 1848,
       "rank": 2663,
       "band": 3
@@ -25515,7 +25515,7 @@
     {
       "hanzi": "季",
       "pinyin": "Jì",
-      "gloss": "surname Ji",
+      "gloss": "season",
       "count": 1484,
       "rank": 3188,
       "band": 3
@@ -25579,7 +25579,7 @@
     {
       "hanzi": "大小",
       "pinyin": "dà xiǎo",
-      "gloss": "large and small",
+      "gloss": "size",
       "count": 1476,
       "rank": 3196,
       "band": 3
@@ -26011,7 +26011,7 @@
     {
       "hanzi": "以下",
       "pinyin": "yǐ xià",
-      "gloss": "that level or lower",
+      "gloss": "below",
       "count": 1452,
       "rank": 3250,
       "band": 3
@@ -26155,7 +26155,7 @@
     {
       "hanzi": "晚点",
       "pinyin": "wǎn diǎn",
-      "gloss": "late",
+      "gloss": "to be late",
       "count": 1444,
       "rank": 3268,
       "band": 3
@@ -30171,7 +30171,7 @@
     {
       "hanzi": "作业",
       "pinyin": "zuò yè",
-      "gloss": "school assignment",
+      "gloss": "homework",
       "count": 1211,
       "rank": 3770,
       "band": 3
@@ -30891,7 +30891,7 @@
     {
       "hanzi": "封",
       "pinyin": "Fēng",
-      "gloss": "surname Feng",
+      "gloss": "classifier for letters",
       "count": 1175,
       "rank": 3860,
       "band": 3
@@ -33347,7 +33347,7 @@
     {
       "hanzi": "节",
       "pinyin": "jiē",
-      "gloss": "see 節骨眼|节骨眼",
+      "gloss": "measure word for classes: 一节课",
       "count": 1065,
       "rank": 4167,
       "band": 3
@@ -35019,7 +35019,7 @@
     {
       "hanzi": "电",
       "pinyin": "diàn",
-      "gloss": "lightning",
+      "gloss": "electricity",
       "count": 1003,
       "rank": 4376,
       "band": 3
@@ -40563,7 +40563,7 @@
     {
       "hanzi": "笔记",
       "pinyin": "bǐ jì",
-      "gloss": "to take down",
+      "gloss": "notes",
       "count": 828,
       "rank": 5069,
       "band": 3
@@ -43851,7 +43851,7 @@
     {
       "hanzi": "层",
       "pinyin": "céng",
-      "gloss": "to pile on top of one another",
+      "gloss": "floor",
       "count": 744,
       "rank": 5480,
       "band": 3
@@ -46491,7 +46491,7 @@
     {
       "hanzi": "角",
       "pinyin": "Jué",
-      "gloss": "surname Jue",
+      "gloss": "corner",
       "count": 686,
       "rank": 5810,
       "band": 3
@@ -46731,7 +46731,7 @@
     {
       "hanzi": "刷",
       "pinyin": "shuā",
-      "gloss": "a brush",
+      "gloss": "to brush",
       "count": 682,
       "rank": 5840,
       "band": 3
@@ -57323,7 +57323,7 @@
     {
       "hanzi": "空调",
       "pinyin": "kōng tiáo",
-      "gloss": "air conditioning",
+      "gloss": "air conditioner",
       "count": 513,
       "rank": 7164,
       "band": 3
@@ -85779,7 +85779,7 @@
     {
       "hanzi": "字典",
       "pinyin": "zì diǎn",
-      "gloss": "Chinese character dictionary",
+      "gloss": "dictionary",
       "count": 283,
       "rank": 10721,
       "band": 3
@@ -98875,7 +98875,7 @@
     {
       "hanzi": "开机",
       "pinyin": "kāi jī",
-      "gloss": "to start an engine",
+      "gloss": "to turn on",
       "count": 227,
       "rank": 12358,
       "band": 3
@@ -103771,7 +103771,7 @@
     {
       "hanzi": "四季",
       "pinyin": "sì jì",
-      "gloss": "four seasons",
+      "gloss": "the four seasons",
       "count": 210,
       "rank": 12970,
       "band": 3
@@ -144635,7 +144635,7 @@
     {
       "hanzi": "斤",
       "pinyin": "jīn",
-      "gloss": "catty",
+      "gloss": "jin",
       "count": 119,
       "rank": 18078,
       "band": 3
