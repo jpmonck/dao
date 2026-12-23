@@ -40,10 +40,10 @@
   },
   "台": {
     "meanings": [
-      "counter; table; desk",
-      "classifier for machines and vehicles"
+      "classifier for machines and appliances (一台电脑)",
+      "desk; counter; platform; stage"
     ],
-    "note": "HSK 4 unit 5: 台 is a counter or table."
+    "note": "HSK 4 unit 5: 台 counts machines. Lead with the measure word."
   },
   "只": {
     "meanings": [
@@ -5877,5 +5877,61 @@
       "specially; specially for; specialized"
     ],
     "note": "HSK 4 专门 is 'specially, specialized'."
+  },
+  "修": {
+    "meanings": [
+      "to repair; to fix; to mend",
+      "to build; to construct"
+    ],
+    "note": "HSK 4 unit 5 is about a rented flat: 修 is 'to repair'. The dictionary leads with 'to decorate'."
+  },
+  "项": {
+    "meanings": [
+      "classifier for items, projects or tasks (一项计划)",
+      "item; project"
+    ],
+    "note": "HSK 4 unit 20: 项 counts items and projects. The dictionary leads with 'back of neck'."
+  },
+  "篇": {
+    "meanings": [
+      "classifier for articles, essays and writings (一篇文章)",
+      "piece of writing; sheet (of paper)"
+    ],
+    "note": "HSK 4 unit 9: 篇 counts essays and articles."
+  },
+  "琴": {
+    "meanings": [
+      "musical instrument; piano (钢琴)",
+      "a stringed instrument (琴)"
+    ],
+    "note": "HSK 4 unit 18: 琴 is a musical instrument, especially the piano in 钢琴. The dictionary defines only the ancient zither."
+  },
+  "幅": {
+    "meanings": [
+      "classifier for paintings and pictures (一幅画)",
+      "width; breadth"
+    ],
+    "note": "HSK 4 unit 18: 幅 counts paintings."
+  },
+  "原来": {
+    "meanings": [
+      "originally; it turns out that; in fact",
+      "original; former"
+    ],
+    "note": "HSK 4 unit 24: 原来 often means 'it turns out that'. Lead with the everyday sentence adverb."
+  },
+  "恐怕": {
+    "meanings": [
+      "I'm afraid; perhaps; probably",
+      "to fear; to dread"
+    ],
+    "note": "HSK 4 unit 25: 恐怕 is the polite 'I'm afraid', not the literal verb 'to dread'."
+  },
+  "提": {
+    "meanings": [
+      "to lift; to carry (in the hand)",
+      "to mention; to raise (a point)"
+    ],
+    "note": "HSK 4 unit 8 提 is 'to carry or lift'; units 22-24 use 提 'to mention'."
   }
 }
