@@ -805,13 +805,16 @@
     "trap": "The adjective sits between the number and the measure word: 一大碗饭, 一小杯酒. Only a few fit — 大, 小, 满 — and 的 never appears inside the phrase."
   },
   "g269": {
-    "trap": "These are fixed four-character pairs: 一前一后, 一高一低, 一长一短. The two halves are opposites that cannot be freely swapped, and 的 does not go inside."
+    "trap": "These are fixed four-character pairs: 一前一后, 一高一低, 一长一短. The two halves are opposites that cannot be freely swapped, and 的 does not go inside.",
+    "explanation": "Frames like 一前一后 and 一长一短 pair two opposites with 一: first one way, then the other."
   },
   "g270": {
-    "trap": "无…无… is written and usually bleak: 无声无息, 无依无靠. It belongs on the page, so in speech the same idea takes 没有."
+    "trap": "无…无… is written and usually bleak: 无声无息, 无依无靠. It belongs on the page, so in speech the same idea takes 没有.",
+    "explanation": "Written frames like 无声无息 and 无依无靠 repeat 无 to say 'with no A or B at all'."
   },
   "g271": {
-    "trap": "有…有… describes having both at once: 有说有笑, 有钱有势. The pair is fixed and positive in feel, so it cannot be built by rule from any two nouns."
+    "trap": "有…有… describes having both at once: 有说有笑, 有钱有势. The pair is fixed and positive in feel, so it cannot be built by rule from any two nouns.",
+    "explanation": "Frames like 有说有笑 and 有钱有势 repeat 有 to describe two things present together."
   },
   "g272": {
     "trap": "来得及 says there is still time, 来不及 that there is not: 现在走还来得及. The action comes before them (来得及吃饭吗), and neither takes 很 or 了."
@@ -856,19 +859,24 @@
     "trap": "没什么好…的 dismisses the action: 没什么好担心的 is \"nothing to worry about\". The 的 is required, and 有 often drops in speech: 没什么好看的."
   },
   "g286": {
-    "trap": "X是X，Y是Y keeps two things apart: 朋友是朋友，钱是钱. Each half repeats the same word, and the point is that they are not the same kind of thing."
+    "trap": "X是X，Y是Y keeps two things apart: 朋友是朋友，钱是钱. Each half repeats the same word, and the point is that they are not the same kind of thing.",
+    "explanation": "X是X，Y是Y keeps two things separate: 他是他，我是我 'he's him, I'm me'."
   },
   "g287": {
-    "trap": "The pattern insists there is no choice: 走也得走，不走也得走. Both halves use the same verb, and the second adds the negative — the order is fixed."
+    "trap": "The pattern insists there is no choice: 走也得走，不走也得走. Both halves use the same verb, and the second adds the negative — the order is fixed.",
+    "explanation": "X也得X，不X也得X repeats the verb to insist there is no choice: 'whether you like it or not'."
   },
   "g288": {
-    "trap": "就是了 reassures and closes the matter: 你去就是了 is \"just go\". It is spoken, and adding 吗 undoes the reassurance and turns it back into a question."
+    "trap": "就是了 reassures and closes the matter: 你去就是了 is \"just go\". It is spoken, and adding 吗 undoes the reassurance and turns it back into a question.",
+    "explanation": "X就是了 closes a matter with a reassuring 'just do it, that's all'."
   },
   "g289": {
-    "trap": "还…呢 mocks a mismatch between the label and the behaviour: 还大学生呢，连这个都不懂. The tone is sarcastic, so it does not belong in formal writing."
+    "trap": "还…呢 mocks a mismatch between the label and the behaviour: 还大学生呢，连这个都不懂. The tone is sarcastic, so it does not belong in formal writing.",
+    "explanation": "还X呢 mocks a mismatch between a label and reality: 还国际公司呢 'some international company'."
   },
   "g290": {
-    "trap": "你…你的吧 tells someone to carry on and not mind you: 你忙你的吧. The verb repeats, and the 吧 is what makes it polite rather than dismissive."
+    "trap": "你…你的吧 tells someone to carry on and not mind you: 你忙你的吧. The verb repeats, and the 吧 is what makes it polite rather than dismissive.",
+    "explanation": "你X你的吧 tells someone to carry on with what they were doing: 你吃你的吧 'go ahead and eat'."
   },
   "g291": {
     "trap": "The same verb appears twice with 就: 让你去你就去 is \"when you're told to go, go\". The first half is the order and the second the compliance, so they cannot swap."
@@ -877,10 +885,12 @@
     "trap": "说什么也得 means \"no matter what, must\": 说什么也得去. 怎么着也得 is its spoken twin, and both need 也 rather than 就."
   },
   "g293": {
-    "trap": "X就X accepts a cost and moves on: 贵就贵点儿吧 is \"fine, let it be a bit dear\". The verb repeats, and the 吧 closes the concession."
+    "trap": "X就X accepts a cost and moves on: 贵就贵点儿吧 is \"fine, let it be a bit dear\". The verb repeats, and the 吧 closes the concession.",
+    "explanation": "X就X（点儿）吧 accepts something without fuss: 贵就贵点儿吧 'fine, a bit dear, never mind'."
   },
   "g294": {
-    "trap": "X是X concedes one point before a drawback: 好是好，就是太贵. The same word repeats, and the second half almost always opens with 就是 or 不过."
+    "trap": "X是X concedes one point before a drawback: 好是好，就是太贵. The same word repeats, and the second half almost always opens with 就是 or 不过.",
+    "explanation": "X是X concedes one point and hints at a 'but': 累是累 'it is tiring, yes (but…)'."
   },
   "g295": {
     "trap": "死了 after an adjective or verb means \"extremely\": 累死了, 热死了. It is spoken, takes no 很 in front, and 厉害 is the milder variant of the same exaggeration."
@@ -994,7 +1004,8 @@
     "trap": "因此 is the written 所以 and follows the cause: 由于路远，因此他迟到了. It takes a comma before it and never pairs with 但是."
   },
   "g332": {
-    "trap": "好 here means \"so that\": 你早点睡，好明天有精神. It introduces a purpose, so what follows has not happened yet — that is why it is not the 好 of \"good\"."
+    "trap": "好 here means \"so that\": 你早点睡，好明天有精神. It introduces a purpose, so what follows has not happened yet — that is why it is not the 好 of \"good\".",
+    "explanation": "……，好…… introduces the purpose of an action: 'so that'."
   },
   "g333": {
     "trap": "即使 concedes something that may not be true, and 也 states what holds anyway: 即使下雨，我也去. 也 is required, so 即使…就 breaks the frame."
@@ -1006,10 +1017,12 @@
     "trap": "Two clauses can abut with only a comma, and the relation is inferred: 你走我也走. No 如果 is needed, but the second clause usually keeps its own subject."
   },
   "g336": {
-    "trap": "不…也… means even without A, B still holds: 不吃饭也要来. The 也 is required, and the first clause names what is being given up."
+    "trap": "不…也… means even without A, B still holds: 不吃饭也要来. The 也 is required, and the first clause names what is being given up.",
+    "explanation": "不A也B says B still happens even without A: 不睡觉也要写完 'finish it even without sleep'."
   },
   "g337": {
-    "trap": "来 between the number and the measure means \"about\": 十来个人, 三十来岁. The number must be round, so 十三来个人 sounds wrong — and it is not the verb 来."
+    "trap": "来 between the number and the measure means \"about\": 十来个人, 三十来岁. The number must be round, so 十三来个人 sounds wrong — and it is not the verb 来.",
+    "explanation": "来 between a round number and a measure word means 'about': 三百来间 'about three hundred rooms'."
   },
   "g338": {
     "trap": "左右 follows an amount (三十个左右), 前后 follows a time (三点前后), and 大约 goes before either. 三十个前后 is the mismatch to avoid."

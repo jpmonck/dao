@@ -13,7 +13,7 @@
     "droppedWithoutGloss": 10001,
     "droppedUnreadable": 427,
     "droppedOutsideRange": 10,
-    "sharedGlosses": 3234
+    "sharedGlosses": 3235
   },
   "entries": [
     {
@@ -2955,7 +2955,7 @@
     {
       "hanzi": "弄",
       "pinyin": "lòng",
-      "gloss": "lane",
+      "gloss": "to do",
       "count": 18497,
       "rank": 368,
       "band": 4
@@ -5643,7 +5643,7 @@
     {
       "hanzi": "随便",
       "pinyin": "suí biàn",
-      "gloss": "as one wishes",
+      "gloss": "casual",
       "count": 8571,
       "rank": 704,
       "band": 4
@@ -10259,7 +10259,7 @@
     {
       "hanzi": "装",
       "pinyin": "zhuāng",
-      "gloss": "adornment",
+      "gloss": "to install",
       "count": 4416,
       "rank": 1281,
       "band": 4
@@ -10459,7 +10459,7 @@
     {
       "hanzi": "刀",
       "pinyin": "Dāo",
-      "gloss": "surname Dao",
+      "gloss": "knife",
       "count": 4297,
       "rank": 1306,
       "band": 4
@@ -15707,7 +15707,7 @@
     {
       "hanzi": "乱",
       "pinyin": "luàn",
-      "gloss": "in confusion or disorder",
+      "gloss": "messy",
       "count": 2689,
       "rank": 1962,
       "band": 4
@@ -19339,7 +19339,7 @@
     {
       "hanzi": "顿",
       "pinyin": "dùn",
-      "gloss": "to stop",
+      "gloss": "meal",
       "count": 2066,
       "rank": 2416,
       "band": 4
@@ -21803,7 +21803,7 @@
     {
       "hanzi": "片",
       "pinyin": "piān",
-      "gloss": "disk",
+      "gloss": "slice",
       "count": 1793,
       "rank": 2724,
       "band": 4
@@ -35427,7 +35427,7 @@
     {
       "hanzi": "帅",
       "pinyin": "Shuài",
-      "gloss": "surname Shuai",
+      "gloss": "handsome",
       "count": 993,
       "rank": 4427,
       "band": 4
@@ -35435,7 +35435,7 @@
     {
       "hanzi": "倍",
       "pinyin": "bèi",
-      "gloss": "-fold",
+      "gloss": "times",
       "count": 992,
       "rank": 4428,
       "band": 4
@@ -45819,7 +45819,7 @@
     {
       "hanzi": "汗",
       "pinyin": "hán",
-      "gloss": "see 可汗",
+      "gloss": "sweat",
       "count": 699,
       "rank": 5726,
       "band": 4
@@ -48499,7 +48499,7 @@
     {
       "hanzi": "土",
       "pinyin": "Tǔ",
-      "gloss": "surname Tu",
+      "gloss": "earth",
       "count": 646,
       "rank": 6061,
       "band": 4
@@ -64419,7 +64419,7 @@
     {
       "hanzi": "打印",
       "pinyin": "dǎ yìn",
-      "gloss": "to affix a seal",
+      "gloss": "to print",
       "count": 435,
       "rank": 8051,
       "band": 4
@@ -175483,7 +175483,7 @@
     {
       "hanzi": "二维码",
       "pinyin": "èr wéi mǎ",
-      "gloss": "2D barcode",
+      "gloss": "QR code",
       "count": 83,
       "rank": 21934,
       "band": 5

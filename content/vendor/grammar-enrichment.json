@@ -2116,5 +2116,275 @@
     "pattern": "大概＋数量／相邻数词连用",
     "explanation": "大概 or two adjacent numbers express an approximate amount.",
     "example_en": "Seven or eight students have come into the classroom."
+  },
+  "g245": {
+    "title_en": "敢: to dare to",
+    "pattern": "敢 + Verb",
+    "explanation": "敢 before a verb means 'to dare to'. 不敢 is 'don't dare to'.",
+    "example_en": "I've only just learned to drive, so I don't dare go fast."
+  },
+  "g255": {
+    "title_en": "却: yet, however",
+    "pattern": "Clause + 却 + Clause",
+    "explanation": "却 marks a contrast you did not expect: 'yet, however'. It sits after the subject.",
+    "example_en": "Some discounted goods are cheap, but their quality is disappointing."
+  },
+  "g269": {
+    "title_en": "一A一B frames",
+    "pattern": "一 + Verb + 一 + Verb",
+    "explanation": "Frames like 一字一句 'word by word' and 一来一回 'there and back' pair two 一 phrases to describe a careful or repeated pattern.",
+    "example_en": "She speaks quietly, but every word is clear."
+  },
+  "g270": {
+    "title_en": "无A无B frames",
+    "pattern": "无 + Noun + 无 + Noun",
+    "explanation": "Frames like 无儿无女 'with no children' and 无日无夜 'day and night' repeat 无 to say 'without either'.",
+    "example_en": "I have no children — feed me and the whole family is fed."
+  },
+  "g271": {
+    "title_en": "有A有B frames",
+    "pattern": "有 + Noun + 有 + Noun",
+    "explanation": "Frames like 有说有笑 'chatting and laughing' and 有血有肉 'vivid, true to life' repeat 有 to pair two qualities.",
+    "example_en": "When class ended the students walked out chatting and laughing."
+  },
+  "g272": {
+    "title_en": "来得及 / 来不及: have time or not",
+    "pattern": "来得及 + Verb；来不及 + Verb",
+    "explanation": "来得及 says there is still time to do something; 来不及 says it is too late or there was no time.",
+    "example_en": "I've been busy these two days and haven't had time to think about it."
+  },
+  "g273": {
+    "title_en": "有的是: to have plenty of",
+    "pattern": "Noun + 有的是",
+    "explanation": "有的是 says there is plenty of something, often after the noun: 机会有的是.",
+    "example_en": "One failure isn't frightening; there will be plenty more chances."
+  },
+  "g274": {
+    "title_en": "说不定: perhaps, you never know",
+    "pattern": "其他",
+    "explanation": "说不定 says something is uncertain or possible: 'maybe, you never know'.",
+    "example_en": "It's still uncertain whether the guest will come."
+  },
+  "g276": {
+    "title_en": "就是说 / 这就是说: that is to say",
+    "pattern": "其他",
+    "explanation": "就是说 restates what was just said in other words: 'that is to say'.",
+    "example_en": "They didn't turn you down outright but told you to wait for news — that is, you still have a chance, so don't give up."
+  },
+  "g278": {
+    "title_en": "在……方面: in the area of, as regards",
+    "pattern": "在 + Noun + 方面",
+    "explanation": "在…方面 names the area or topic being discussed: 在生活方面 'in daily life'.",
+    "example_en": "Teacher Zhang has a wealth of experience in raising children."
+  },
+  "g279": {
+    "title_en": "够……的: really quite…",
+    "pattern": "够 + Adj + 的",
+    "explanation": "够…的 emphasises a high degree: 真够大的 'really quite big'.",
+    "example_en": "This room is really big — seven or eight people could stay here, I'd guess."
+  },
+  "g280": {
+    "title_en": "拿……来说: take… for example",
+    "pattern": "拿 + Noun + 来说",
+    "explanation": "拿…来说 introduces an example to make a general point.",
+    "example_en": "Customs differ across China: southerners generally prefer rice, while northerners like noodles, steamed buns and other wheat foods."
+  },
+  "g281": {
+    "title_en": "再也不/没……: never again",
+    "pattern": "再也不/没 + Verb",
+    "explanation": "再也 with a negative verb means 'never again' or 'not since'.",
+    "example_en": "I promise I'll never be late again."
+  },
+  "g283": {
+    "title_en": "为了……而……: do B for the sake of A",
+    "pattern": "为了 A 而 B",
+    "explanation": "为了 A 而 B says you do B for the sake of A: 为了梦想而努力.",
+    "example_en": "People who work for their dreams deserve our respect."
+  },
+  "g285": {
+    "title_en": "（没）有什么（好）X的: nothing to be X about",
+    "pattern": "有什么好 + Verb + 的",
+    "explanation": "有什么好X的 means 'what is there to X about?' and 没什么好X的 means 'there is nothing worth X-ing'.",
+    "example_en": "Once you've decided, just do it — what is there to fear?"
+  },
+  "g286": {
+    "title_en": "X是X，Y是Y: keep two things separate",
+    "pattern": "X 是 X，Y 是 Y",
+    "explanation": "X是X，Y是Y says two things should be kept apart: 他是他，我是我 'he's him, I'm me'.",
+    "example_en": "He's him and I'm me — we don't agree."
+  },
+  "g287": {
+    "title_en": "X也得X，不X也得X: no way around it",
+    "pattern": "Verb + 也得 + Verb，不 + Verb + 也得 + Verb",
+    "explanation": "The repeated 也得 frame insists you have no choice: 'whether you like it or not'.",
+    "example_en": "This meeting matters — you'll go whether you like it or not."
+  },
+  "g288": {
+    "title_en": "X就是了: just do it, that's all",
+    "pattern": "Verb + 就是了",
+    "explanation": "X就是了 gives a plain, reassuring instruction: 'just do it, that's all'.",
+    "example_en": "Don't waste time — just say what you think."
+  },
+  "g289": {
+    "title_en": "还X呢: and you call that X?",
+    "pattern": "还 + Noun/Verb + 呢",
+    "explanation": "还X呢 mocks a mismatch between a label and reality: 还国际公司呢 'some international company'.",
+    "example_en": "Some \"international company\" — with service this bad."
+  },
+  "g290": {
+    "title_en": "你X你的吧: carry on with your X",
+    "pattern": "你 + Verb + 你的吧",
+    "explanation": "你X你的吧 tells someone to carry on with what they are doing: 你忙你的吧.",
+    "example_en": "I'm not hungry — go ahead and eat, don't wait for me."
+  },
+  "g293": {
+    "title_en": "X就X（点儿）吧: fine, let it be X",
+    "pattern": "Verb + 就 + Verb (+ 点儿) + 吧",
+    "explanation": "X就X（点儿）吧 accepts something without fuss: 买就买吧 'fine, then buy it'.",
+    "example_en": "Then buy some — it's not that expensive."
+  },
+  "g294": {
+    "title_en": "X是X: it is X, but…",
+    "pattern": "Verb/Adj + 是 + Verb/Adj",
+    "explanation": "Verb+是+Verb concedes a fact and hints at a 'but': 累是累 'it is tiring, yes'.",
+    "example_en": "We did discuss it, but everyone has their own view."
+  },
+  "g297": {
+    "title_en": "难道……吗？: surely not…?",
+    "pattern": "难道 + Clause + 吗？",
+    "explanation": "难道…吗 turns a statement into a rhetorical question of disbelief: 'surely not…?'",
+    "example_en": "As a student, isn't studying the most important thing?"
+  },
+  "g308": {
+    "title_en": "跟……相比: compared with…",
+    "pattern": "跟 + Noun + 相比",
+    "explanation": "跟…相比 sets up a comparison: 'compared with…'.",
+    "example_en": "Compared with shopping in person, buying online suits young people's habits better."
+  },
+  "g310": {
+    "title_en": "不是……，而是……: not A, but B",
+    "pattern": "不是 A，而是 B",
+    "explanation": "不是A而是B corrects a misunderstanding: 'not A, but B'.",
+    "example_en": "It isn't that he doesn't want to help — he genuinely has no time."
+  },
+  "g311": {
+    "title_en": "既……，又/也……: both… and…",
+    "pattern": "既 A，又/也 B",
+    "explanation": "既A又B joins two qualities or actions that both hold.",
+    "example_en": "This brand's milk tea is both tasty and healthy."
+  },
+  "g312": {
+    "title_en": "一方面……，另一方面……: on one hand…, on the other…",
+    "pattern": "一方面 A，另一方面 B",
+    "explanation": "一方面…另一方面… presents two sides of the same matter.",
+    "example_en": "Cultural events broaden your knowledge on one hand and introduce you to new friends on the other."
+  },
+  "g313": {
+    "title_en": "首先……，其次……: first…, second…",
+    "pattern": "首先 A，其次 B",
+    "explanation": "首先…其次… lists points or steps in order.",
+    "example_en": "When choosing a career, first understand your own character and abilities; only then weigh pay and income."
+  },
+  "g315": {
+    "title_en": "……，于是……: and so",
+    "pattern": "Clause，于是 + Clause",
+    "explanation": "于是 introduces what happened as a result of the situation: 'and so'.",
+    "example_en": "People like to chat over coffee, so the city's cafés keep multiplying."
+  },
+  "g316": {
+    "title_en": "……，甚至……: even",
+    "pattern": "Clause，甚至 + Clause",
+    "explanation": "甚至 pushes the statement to an extreme case: 'even'.",
+    "example_en": "To get fit I go to the gym whenever I'm free, and I've even hired a trainer."
+  },
+  "g317": {
+    "title_en": "不仅/不光……，还/而且……: not only… but also…",
+    "pattern": "不仅 A，还/而且 B",
+    "explanation": "不仅A还B means 'not only A, but also B'.",
+    "example_en": "Learning new words means not only knowing what they mean but how to use them."
+  },
+  "g318": {
+    "title_en": "……，并且……: and, moreover",
+    "pattern": "Clause，并且 + Clause",
+    "explanation": "并且 joins clauses or verbs to add a further point: 'and, moreover'.",
+    "example_en": "After four years' effort he graduated smoothly and now has a company of his own."
+  },
+  "g320": {
+    "title_en": "不是……，就是……: either A or B",
+    "pattern": "不是 A，就是 B",
+    "explanation": "不是A就是B says it is always one of the two: 'either A or B'.",
+    "example_en": "After graduating, classmates either stay in China to study or go home to work."
+  },
+  "g321": {
+    "title_en": "尽管……，但是/可是……: even though…",
+    "pattern": "尽管 A，但是/可是 B",
+    "explanation": "尽管 concedes a fact before the contrast: 'even though…, still…'.",
+    "example_en": "Although the pay isn't high, I'm happy with this job."
+  },
+  "g322": {
+    "title_en": "……，然而……: however",
+    "pattern": "Clause，然而 + Clause",
+    "explanation": "然而 is the formal word for 'however'.",
+    "example_en": "I know that film is good, but I've been too busy to see it."
+  },
+  "g323": {
+    "title_en": "……，不过……: but, though",
+    "pattern": "Clause，不过 + Clause",
+    "explanation": "不过 adds a milder reservation: 'but, though'.",
+    "example_en": "I'd love to come to your birthday party, but I have an exam tomorrow and must revise."
+  },
+  "g325": {
+    "title_en": "……，否则……: otherwise",
+    "pattern": "Clause，否则 + Clause",
+    "explanation": "否则 warns what will happen if the first clause is not done: 'otherwise'.",
+    "example_en": "Remember to phone Mum when you land, or she'll keep worrying."
+  },
+  "g326": {
+    "title_en": "要是……，就……: if…, then…",
+    "pattern": "要是 A，就 B",
+    "explanation": "要是…就… is the everyday spoken 'if…, then…'.",
+    "example_en": "If you want success, you must see it through."
+  },
+  "g329": {
+    "title_en": "无论……，都/也……: no matter…",
+    "pattern": "无论/不管 A，都/也 B",
+    "explanation": "无论/不管…都/也… means 'no matter what, still…'.",
+    "example_en": "However tense things get, he stays perfectly calm."
+  },
+  "g330": {
+    "title_en": "既然……，就……: since…, then…",
+    "pattern": "既然 A，就 B",
+    "explanation": "既然…就… draws a conclusion from a fact both speaker and listener accept.",
+    "example_en": "Since you like children so much, be a teacher when you graduate."
+  },
+  "g331": {
+    "title_en": "（由于）……，因此……: therefore",
+    "pattern": "由于 A，因此 B",
+    "explanation": "因此 states the consequence of the cause just given: 'therefore'.",
+    "example_en": "As you didn't bring your passport, we can't issue a bank card."
+  },
+  "g332": {
+    "title_en": "……，好……: so that",
+    "pattern": "Clause，好 + Clause",
+    "explanation": "好 introduces the purpose of an action: 'so that'.",
+    "example_en": "I phone my parents every day so they don't worry."
+  },
+  "g334": {
+    "title_en": "就是……，也……: even if…",
+    "pattern": "就是 A，也 B",
+    "explanation": "就是A也B concedes a hypothetical: 'even if A, still B'.",
+    "example_en": "Even if I don't sleep tonight, I must solve this problem."
+  },
+  "g336": {
+    "title_en": "不……也……: even without A",
+    "pattern": "不 + Verb1 + 也 + Verb2",
+    "explanation": "不A也B says B happens even without A: 不睡觉也要写完.",
+    "example_en": "I'll finish my homework tonight even if it means not sleeping."
+  },
+  "g337": {
+    "title_en": "Approximate numbers: 数词+来+量词",
+    "pattern": "数词 + 来 + 量词",
+    "explanation": "来 after a round number before a measure word means 'about': 三百来间 'about three hundred rooms'.",
+    "example_en": "Our dormitory building has about three hundred rooms."
   }
 }

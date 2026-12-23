@@ -4093,5 +4093,188 @@
       "choice; option"
     ],
     "note": "HSK 3 选择 is the verb and noun 'choose'."
+  },
+  "叶子": {
+    "meanings": [
+      "leaf"
+    ],
+    "note": "HSK 4 叶子 is the leaf of a plant. The dictionary's slang sense is unsuitable for a word list."
+  },
+  "土": {
+    "meanings": [
+      "earth; soil",
+      "local; native",
+      "old-fashioned; unsophisticated"
+    ],
+    "note": "HSK 4 土 is soil and 'local/rustic'. Drop 'crude opium' and the instrument-class sense."
+  },
+  "刀": {
+    "meanings": [
+      "knife; blade"
+    ],
+    "note": "HSK 4 刀 is a knife. Drop the slang 'dollar' and the classifier notes."
+  },
+  "帅": {
+    "meanings": [
+      "handsome; good-looking",
+      "cool; dashing"
+    ],
+    "note": "HSK 4 帅 is 'handsome'. The dictionary leads with the military commander sense, which belongs to 元帅."
+  },
+  "汗": {
+    "meanings": [
+      "sweat; perspiration",
+      "to sweat"
+    ],
+    "note": "HSK 4 汗 is sweat. Drop the internet interjection."
+  },
+  "挂": {
+    "meanings": [
+      "to hang; to hang up",
+      "to be worried about"
+    ],
+    "note": "HSK 4 挂 is hanging something up. Trim the dialect and classifier notes."
+  },
+  "乱": {
+    "meanings": [
+      "messy; in disorder",
+      "to throw into disorder",
+      "random; arbitrary"
+    ],
+    "note": "HSK 4 乱 is 'messy / disorganized'. Drop the unrelated senses."
+  },
+  "随便": {
+    "meanings": [
+      "casual; at ease",
+      "as one wishes",
+      "to do as one likes"
+    ],
+    "note": "HSK 4 随便 is 'casual / whatever you like'. The dictionary adds 'wanton', which is not what the word means here."
+  },
+  "倍": {
+    "meanings": [
+      "times; -fold",
+      "double"
+    ],
+    "note": "HSK 4 倍 is the multiplier in 两倍, 三倍."
+  },
+  "白酒": {
+    "meanings": [
+      "baijiu (Chinese spirit)",
+      "liquor"
+    ],
+    "note": "HSK 4 白酒 is the Chinese grain spirit. The dictionary's '(Tw) white wine' note is a regional label."
+  },
+  "打印": {
+    "meanings": [
+      "to print (from a computer)",
+      "to print out"
+    ],
+    "note": "HSK 4 打印 is printing a document. The dictionary leads with the old 'affix a seal' sense."
+  },
+  "重": {
+    "meanings": [
+      "to repeat; again (chóng)",
+      "heavy; weight (zhòng)"
+    ],
+    "note": "HSK 4 重 is the homograph: chóng 'repeat' (重新) and zhòng 'heavy'. Name both so the sound is not a mystery."
+  },
+  "整": {
+    "meanings": [
+      "whole; entire",
+      "neat; in good order",
+      "to tidy; to repair"
+    ],
+    "note": "HSK 4 整 is 'whole' or 'neat'. Drop 'to mess with'."
+  },
+  "推": {
+    "meanings": [
+      "to push",
+      "to postpone; to delay"
+    ],
+    "note": "HSK 4 推 is 'to push'. Keep the everyday extension short."
+  },
+  "装": {
+    "meanings": [
+      "to install; to fit",
+      "to pack; to load",
+      "to pretend; to act"
+    ],
+    "note": "HSK 4 装 is installing, packing and pretending. The dictionary leads with the noun 'adornment'."
+  },
+  "弄": {
+    "meanings": [
+      "to do; to handle; to make",
+      "to get; to fetch"
+    ],
+    "note": "HSK 4 弄 is the all-purpose verb 'do / handle / make'. Drop 'to fool with'."
+  },
+  "顿": {
+    "meanings": [
+      "meal (classifier: 一顿饭)",
+      "to pause; a spell (一口气)"
+    ],
+    "note": "HSK 4 顿 counts meals in 一顿饭. The dictionary leads with the verb 'to kowtow'."
+  },
+  "片": {
+    "meanings": [
+      "slice; piece; flake",
+      "tablet (medicine)",
+      "film; movie"
+    ],
+    "note": "HSK 4 片 is a slice or a tablet. Trim the long list."
+  },
+  "性": {
+    "meanings": [
+      "nature; character; property",
+      "sex; gender"
+    ],
+    "note": "HSK 4 性 is a noun suffix and the word for sex/gender. The dictionary lists grammar labels."
+  },
+  "熟": {
+    "meanings": [
+      "ripe; cooked",
+      "familiar; skilled"
+    ],
+    "note": "HSK 4 熟 is ripe/cooked and familiar. Keep both everyday senses."
+  },
+  "西红柿": {
+    "meanings": [
+      "tomato"
+    ],
+    "note": "HSK 4 西红柿 is tomato."
+  },
+  "零钱": {
+    "meanings": [
+      "change; small change",
+      "pocket money"
+    ],
+    "note": "HSK 4 零钱 is small change."
+  },
+  "信用卡": {
+    "meanings": [
+      "credit card"
+    ],
+    "note": "HSK 4 信用卡 is the credit card."
+  },
+  "短信": {
+    "meanings": [
+      "text message",
+      "SMS"
+    ],
+    "note": "HSK 4 短信 is a text message."
+  },
+  "二维码": {
+    "meanings": [
+      "QR code"
+    ],
+    "note": "HSK 4 二维码 is a QR code."
+  },
+  "高铁": {
+    "meanings": [
+      "high-speed rail",
+      "high-speed train"
+    ],
+    "note": "HSK 4 高铁 is the high-speed rail line."
   }
 }
