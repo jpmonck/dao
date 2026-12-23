@@ -380,11 +380,11 @@ export function GrammarDrill({ exercises }: GrammarDrillProps) {
                   </span>
                 </p>
                 <p className="mt-2 text-sm font-medium">{exercise.grammarTitle}</p>
-                <p className="mt-1 text-sm text-muted-foreground">
-                  {exercise.explanation
-                    ? `"${exercise.explanation}"`
-                    : "No explanation is written for this point yet."}
-                </p>
+                {exercise.explanation ? (
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    {exercise.explanation}
+                  </p>
+                ) : null}
                 {exercise.trap ? (
                   <p className="mt-2 rounded-chip border border-warning/40 bg-warning/5 p-2 text-sm leading-relaxed">
                     <span className="font-medium">The usual mistake: </span>
