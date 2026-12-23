@@ -225,10 +225,9 @@
   },
   "店": {
     "meanings": [
-      "shop; store",
-      "inn; old-style hotel"
+      "shop; store"
     ],
-    "note": "HSK 1 uses 店 as a shop (商店, 饭店), not the classical inn sense CC-CEDICT lists first."
+    "note": "HSK 1 unit 13: 店 is a shop or store."
   },
   "第": {
     "meanings": [
@@ -489,9 +488,9 @@
   },
   "些": {
     "meanings": [
-      "some (bound form)"
+      "some; a few (bound form)"
     ],
-    "note": "些 cannot stand alone; 一些 is the usable form."
+    "note": "HSK 1 unit 19: 些 is 'some'."
   },
   "本": {
     "meanings": [
@@ -2005,11 +2004,10 @@
   },
   "点": {
     "meanings": [
-      "o'clock",
-      "point",
-      "to order (food)"
+      "o'clock; point",
+      "to order (food); to order a dish"
     ],
-    "note": "HSK 1 unit 4 teaches 点 as the hour in 几点, not as a dot."
+    "note": "HSK 1 unit 4 teaches 点 for the hour and HSK 2 unit 12 teaches 点菜 'to order food'. Keep both."
   },
   "分": {
     "meanings": [
@@ -3246,9 +3244,10 @@
   "对": {
     "meanings": [
       "correct; right",
-      "to; towards; for (someone)"
+      "toward; to; for",
+      "to face"
     ],
-    "note": "HSK 1 对 is 'right/correct' and the preposition 'to, for'. The dictionary runs to sixteen senses, most of them rare."
+    "note": "HSK 1 unit 19 has 对 as both 'correct' and the preposition 'to, toward'. Show both plainly."
   },
   "还": {
     "meanings": [
@@ -5396,10 +5395,9 @@
   },
   "季节": {
     "meanings": [
-      "season",
-      "time (of year)"
+      "time of year; season"
     ],
-    "note": "HSK 3 unit 10: 季节 is a season."
+    "note": "HSK 3 unit 10: 季节 is a season. Lead with 'time of year' so the lesson cue does not collide with 季."
   },
   "风": {
     "meanings": [
@@ -5469,5 +5467,30 @@
       "grounds"
     ],
     "note": "HSK 3 unit 19: 园 is a garden or park."
+  },
+  "您": {
+    "meanings": [
+      "you (polite)"
+    ],
+    "note": "HSK 1 unit 1: 您 is the polite 'you'. The dictionary note about what it is opposed to is noise for a beginner."
+  },
+  "不": {
+    "meanings": [
+      "not; no",
+      "un- (bound form)"
+    ],
+    "note": "HSK 1 unit 1: 不 is 'not'."
+  },
+  "是": {
+    "meanings": [
+      "to be; to be right; yes"
+    ],
+    "note": "HSK 1 unit 1: 是 is 'to be' and also 'yes, that's right'."
+  },
+  "这": {
+    "meanings": [
+      "this; these"
+    ],
+    "note": "HSK 1 unit 2: 这 is 'this'."
   }
 }
