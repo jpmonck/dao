@@ -489,7 +489,12 @@ vocabRows.forEach((row, index) => {
   const rawPinyin = (row.Pinyin || "").replace(/[-–—]/g, " ").replace(/\s+/g, " ").trim();
   // Sense-specific overrides win over whole-word ones so homographs can be
   // fixed independently (本 as a classifier is not 本 as "originally").
-  const override = wordOverrides[`${hanzi}|${sense}`] ?? wordOverrides[hanzi];
+  // A reading-qualified key (调@diao4 vs 调@tiao2) covers the rows the
+  // syllabus lists without a sense digit but with different pinyin.
+  const override =
+    wordOverrides[`${hanzi}|${sense}`] ??
+    (rawPinyin ? wordOverrides[`${hanzi}@${toNumeric(rawPinyin).toLowerCase()}`] : undefined) ??
+    wordOverrides[hanzi];
   let analysed = analyseWord(hanzi, rawPinyin);
   if (override && typeof override === "object" && override.pinyin) {
     const overrideTones = override.tones ?? toneSequence(override.pinyin);

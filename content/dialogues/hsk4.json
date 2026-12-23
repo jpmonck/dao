@@ -408,13 +408,13 @@
         {
           "speaker": "B",
           "hanzi": "你喝酒吗？睡得怎么样？",
-          "pinyin": "nǐ hē jiǔ ma？ shuì dé zěn me yàng？",
+          "pinyin": "nǐ hē jiǔ ma？ shuì de zěn me yàng？",
           "en": "Do you drink? How are you sleeping?"
         },
         {
           "speaker": "A",
           "hanzi": "不喝。最近睡得晚，心情不好。",
-          "pinyin": "bù hē。 zuì jìn shuì dé wǎn， xīn qíng bù hǎo。",
+          "pinyin": "bù hē。 zuì jìn shuì de wǎn， xīn qíng bù hǎo。",
           "en": "No. I've been sleeping late and feeling low."
         },
         {
@@ -801,7 +801,7 @@
         {
           "speaker": "B",
           "hanzi": "我心里压力很大，老是睡不着。",
-          "pinyin": "wǒ xīn lǐ yā lì hěn dà， lǎo shì shuì bù zhe。",
+          "pinyin": "wǒ xīn lǐ yā lì hěn dà， lǎo shì shuì bù zháo。",
           "en": "I feel a lot of pressure; I keep not sleeping."
         },
         {
@@ -870,7 +870,7 @@
         {
           "speaker": "B",
           "hanzi": "也许有，但要详细地谈。",
-          "pinyin": "yě xǔ yǒu， dàn yào xiáng xì dì tán。",
+          "pinyin": "yě xǔ yǒu， dàn yào xiáng xì de tán。",
           "en": "Perhaps, but we'd need to talk it through."
         },
         {
@@ -1005,7 +1005,7 @@
         {
           "speaker": "A",
           "hanzi": "今天的比赛你看了吗？队长打得真好。",
-          "pinyin": "jīn tiān de bǐ sài nǐ kàn le ma？ duì zhǎng dǎ dé zhēn hǎo。",
+          "pinyin": "jīn tiān de bǐ sài nǐ kàn le ma？ duì zhǎng dǎ de zhēn hǎo。",
           "en": "Did you watch today's match? The captain played really well."
         },
         {
@@ -1017,7 +1017,7 @@
         {
           "speaker": "A",
           "hanzi": "教练也厉害，暂停叫得及时。",
-          "pinyin": "jiào liàn yě lì hài， zàn tíng jiào dé jí shí。",
+          "pinyin": "jiào liàn yě lì hài， zàn tíng jiào de jí shí。",
           "en": "The coach was sharp — he called the timeout in time."
         },
         {
@@ -1188,7 +1188,7 @@
         {
           "speaker": "B",
           "hanzi": "很多人只看钱，忘了别的。",
-          "pinyin": "hěn duō rén zhī kàn qián， wàng le bié de。",
+          "pinyin": "hěn duō rén zhǐ kàn qián， wàng le bié de。",
           "en": "Many only see money and forget the rest."
         },
         {
@@ -1347,7 +1347,7 @@
         {
           "speaker": "B",
           "hanzi": "这不容易。我以前只看自己。",
-          "pinyin": "zhè bù róng yì。 wǒ yǐ qián zhī kàn zì jǐ。",
+          "pinyin": "zhè bù róng yì。 wǒ yǐ qián zhǐ kàn zì jǐ。",
           "en": "That's not easy. I used to look only at myself."
         },
         {

@@ -113,7 +113,7 @@
         {
           "speaker": "B",
           "hanzi": "法律只要求提前三十天通知，没要求先谈。",
-          "pinyin": "fǎ lǜ zhī yāo qiú tí qián sān shí tiān tōng zhī ， méi yāo qiú xiān tán 。",
+          "pinyin": "fǎ lǜ zhǐ yāo qiú tí qián sān shí tiān tōng zhī ， méi yāo qiú xiān tán 。",
           "en": "The law only requires thirty days' notice, not prior consultation."
         },
         {
@@ -223,7 +223,7 @@
         {
           "speaker": "B",
           "hanzi": "我认错，也愿意接受处分。但钱追得回来。",
-          "pinyin": "wǒ rèn cuò ， yě yuàn yì jiē shòu chǔ fèn 。 dàn qián zhuī dé huí lái 。",
+          "pinyin": "wǒ rèn cuò ， yě yuàn yì jiē shòu chǔ fèn 。 dàn qián zhuī de huí lái 。",
           "en": "I admit the error and accept discipline. But the money can be recovered."
         },
         {
@@ -260,7 +260,7 @@
         {
           "speaker": "B",
           "hanzi": "不是低估，是标准没写清楚。条件只给了一种。",
-          "pinyin": "bú shì dī gū ， shì biāo zhǔn méi xiě qīng chǔ 。 tiáo jiàn zhī gěi le yì zhǒng 。",
+          "pinyin": "bú shì dī gū ， shì biāo zhǔn méi xiě qīng chǔ 。 tiáo jiàn zhǐ gěi le yì zhǒng 。",
           "en": "Not underestimated: the standard was unclear. Only one load case was given."
         },
         {
@@ -408,7 +408,7 @@
         {
           "speaker": "B",
           "hanzi": "我没说只算你一份。按月分担，比卖房更稳。",
-          "pinyin": "wǒ méi shuō zhī suàn nǐ yí fèn 。 àn yuè fēn dān ， bǐ mài fáng gèng wěn 。",
+          "pinyin": "wǒ méi shuō zhǐ suàn nǐ yí fèn 。 àn yuè fēn dān ， bǐ mài fáng gèng wěn 。",
           "en": "I never said they should. Sharing it monthly is steadier than selling."
         },
         {
@@ -525,13 +525,13 @@
         {
           "speaker": "A",
           "hanzi": "数字可以给，但只作意向。请理解我们的顾虑。",
-          "pinyin": "shù zì kě yǐ gěi ， dàn zhī zuò yì xiàng 。 qǐng lǐ jiě wǒ men de gù lǜ 。",
+          "pinyin": "shù zì kě yǐ gěi ， dàn zhǐ zuò yì xiàng 。 qǐng lǐ jiě wǒ men de gù lǜ 。",
           "en": "A number can be given, but only as intent. Please understand our concern."
         },
         {
           "speaker": "B",
           "hanzi": "只作意向，我没法交代。比例降低，写进合同。",
-          "pinyin": "zhī zuò yì xiàng ， wǒ méi fǎ jiāo dài 。 bǐ lì jiàng dī ， xiě jìn hé tong 。",
+          "pinyin": "zhǐ zuò yì xiàng ， wǒ méi fǎ jiāo dài 。 bǐ lì jiàng dī ， xiě jìn hé tong 。",
           "en": "Intent alone I cannot defend. Lower the ratio and put it in the contract."
         }
       ],
@@ -557,7 +557,7 @@
         {
           "speaker": "B",
           "hanzi": "合约写得很清楚，退出要提前十二个月。",
-          "pinyin": "hé yuē xiě dé hěn qīng chǔ ， tuì chū yào tí qián shí èr gè yuè 。",
+          "pinyin": "hé yuē xiě de hěn qīng chǔ ， tuì chū yào tí qián shí èr gè yuè 。",
           "en": "The contract is clear: exit requires twelve months' notice."
         },
         {
@@ -668,7 +668,7 @@
         {
           "speaker": "B",
           "hanzi": "系统只录画面，不录声音。这是机密。",
-          "pinyin": "xì tǒng zhī lù huà miàn ， bú lù shēng yīn 。 zhè shì jī mì 。",
+          "pinyin": "xì tǒng zhǐ lù huà miàn ， bú lù shēng yīn 。 zhè shì jī mì 。",
           "en": "The system records video only, not audio. It is confidential."
         },
         {
@@ -711,7 +711,7 @@
         {
           "speaker": "A",
           "hanzi": "知道。但上个月那两起感染，你们只提了一句。",
-          "pinyin": "zhī dào 。 dàn shàng gè yuè nà liǎng qǐ gǎn rǎn ， nǐ men zhī tí le yí jù 。",
+          "pinyin": "zhī dào 。 dàn shàng gè yuè nà liǎng qǐ gǎn rǎn ， nǐ men zhǐ tí le yí jù 。",
           "en": "I knew. But last month's two infections got one sentence from you."
         },
         {
@@ -816,7 +816,7 @@
         {
           "speaker": "B",
           "hanzi": "我们只砍人工林，不碰天然林。文件写得很清楚。",
-          "pinyin": "wǒ men zhī kǎn rén gōng lín ， bú pèng tiān rán lín 。 wén jiàn xiě dé hěn qīng chǔ 。",
+          "pinyin": "wǒ men zhǐ kǎn rén gōng lín ， bú pèng tiān rán lín 。 wén jiàn xiě de hěn qīng chǔ 。",
           "en": "We cut plantation only, not natural forest. The document is explicit."
         },
         {
@@ -872,7 +872,7 @@
         {
           "speaker": "A",
           "hanzi": "我看了整个框架。这笔款项的来历要对得上。",
-          "pinyin": "wǒ kàn le zhěng gè kuàng jià 。 zhè bǐ kuǎn xiàng de lái lì yào duì dé shàng 。",
+          "pinyin": "wǒ kàn le zhěng gè kuàng jià 。 zhè bǐ kuǎn xiàng de lái lì yào duì de shàng 。",
           "en": "I have looked at the whole framework. The origin of this payment must reconcile."
         },
         {
@@ -953,7 +953,7 @@
         {
           "speaker": "B",
           "hanzi": "不算。对照组本来就没有药，只免除了费用。",
-          "pinyin": "bú suàn 。 duì zhào zǔ běn lái jiù méi yǒu yào ， zhī miǎn chú le fèi yòng 。",
+          "pinyin": "bú suàn 。 duì zhào zǔ běn lái jiù méi yǒu yào ， zhǐ miǎn chú le fèi yòng 。",
           "en": "No. The control group gets no drug anyway; we only waived the cost."
         },
         {
@@ -971,7 +971,7 @@
         {
           "speaker": "A",
           "hanzi": "那就把门槛写高：只招有稳定收入的病人？",
-          "pinyin": "nà jiù bǎ mén kǎn xiě gāo ： zhī zhāo yǒu wěn dìng shōu rù de bìng rén ？",
+          "pinyin": "nà jiù bǎ mén kǎn xiě gāo ： zhǐ zhāo yǒu wěn dìng shōu rù de bìng rén ？",
           "en": "Then raise the threshold: recruit only patients with stable income?"
         },
         {
@@ -1058,7 +1058,7 @@
         {
           "speaker": "A",
           "hanzi": "可镜头只拍了她一个。缺人是普遍问题。",
-          "pinyin": "kě jìng tóu zhī pāi le tā yí gè 。 quē rén shì pǔ biàn wèn tí 。",
+          "pinyin": "kě jìng tóu zhǐ pāi le tā yí gè 。 quē rén shì pǔ biàn wèn tí 。",
           "en": "But the camera caught only her. Understaffing is a systemic problem."
         },
         {
@@ -1163,7 +1163,7 @@
         {
           "speaker": "B",
           "hanzi": "我承认处理得不好。但公开谴责会毁掉实验室。",
-          "pinyin": "wǒ chéng rèn chǔ lǐ dé bù hǎo 。 dàn gōng kāi qiǎn zé huì huǐ diào shí yàn shì 。",
+          "pinyin": "wǒ chéng rèn chǔ lǐ de bù hǎo 。 dàn gōng kāi qiǎn zé huì huǐ diào shí yàn shì 。",
           "en": "I admit it was handled badly. But public condemnation would destroy the lab."
         },
         {
@@ -1404,7 +1404,7 @@
         {
           "speaker": "A",
           "hanzi": "花得多，是因为你们那部分临时加了三个。",
-          "pinyin": "huā dé duō ， shì yīn wèi nǐ men nà bù fen lín shí jiā le sān gè 。",
+          "pinyin": "huā de duō ， shì yīn wèi nǐ men nà bù fen lín shí jiā le sān gè 。",
           "en": "We spent more because three items were added to your part at short notice."
         },
         {
@@ -1540,7 +1540,7 @@
         {
           "speaker": "A",
           "hanzi": "你把千分之一的概率放头条，读者只会记住害怕。",
-          "pinyin": "nǐ bǎ qiān fēn zhī yī de gài lǜ fàng tóu tiáo ， dú zhě zhī huì jì zhù hài pà 。",
+          "pinyin": "nǐ bǎ qiān fēn zhī yī de gài lǜ fàng tóu tiáo ， dú zhě zhǐ huì jì zhù hài pà 。",
           "en": "You put a one-in-a-thousand risk on the front page; readers will remember only fear."
         },
         {
@@ -1570,7 +1570,7 @@
         {
           "speaker": "B",
           "hanzi": "我承认处理得不好。但提醒风险不是狭隘。",
-          "pinyin": "wǒ chéng rèn chǔ lǐ dé bù hǎo 。 dàn tí xǐng fēng xiǎn bú shì xiá ài 。",
+          "pinyin": "wǒ chéng rèn chǔ lǐ de bù hǎo 。 dàn tí xǐng fēng xiǎn bú shì xiá ài 。",
           "en": "I admit it was handled badly. But warning of risk is not narrow-minded."
         }
       ],
@@ -1793,7 +1793,7 @@
         {
           "speaker": "B",
           "hanzi": "四成是周围的行情。我的房子也要还贷款。",
-          "pinyin": "sì chéng shì zhōu wéi de háng qíng 。 wǒ de fáng zi yě yào hái dài kuǎn 。",
+          "pinyin": "sì chéng shì zhōu wéi de háng qíng 。 wǒ de fáng zi yě yào huán dài kuǎn 。",
           "en": "Forty percent is the local market. I have a mortgage on the building too."
         },
         {
@@ -1811,7 +1811,7 @@
         {
           "speaker": "A",
           "hanzi": "三年可以，但我债务还没还完。第一年涨两成。",
-          "pinyin": "sān nián kě yǐ ， dàn wǒ zhài wù hái méi hái wán 。 dì yī nián zhǎng liǎng chéng 。",
+          "pinyin": "sān nián kě yǐ ， dàn wǒ zhài wù hái méi huán wán 。 dì yī nián zhǎng liǎng chéng 。",
           "en": "Three years is fine, but my debt is not paid off. Twenty percent in year one."
         },
         {
@@ -1940,7 +1940,7 @@
         {
           "speaker": "B",
           "hanzi": "算过。所以上限只针对新签的租赁合同。",
-          "pinyin": "suàn guò 。 suǒ yǐ shàng xiàn zhī zhēn duì xīn qiān de zū lìn hé tong 。",
+          "pinyin": "suàn guò 。 suǒ yǐ shàng xiàn zhǐ zhēn duì xīn qiān de zū lìn hé tong 。",
           "en": "We calculated that. So the cap applies only to new leases."
         },
         {

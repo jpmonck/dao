@@ -4850,10 +4850,10 @@
   },
   "量": {
     "meanings": [
-      "quantity; amount",
-      "to measure"
+      "to measure; to estimate (size or amount)",
+      "to weigh up"
     ],
-    "note": "HSK 4 unit 20 business: 量 is quantity or volume."
+    "note": "HSK 4 量 is the verb liáng 'to measure'. The noun liàng 'quantity' is the HSK 5 reading and is not this entry."
   },
   "推出": {
     "meanings": [
@@ -5188,10 +5188,9 @@
   },
   "调": {
     "meanings": [
-      "to adjust; to harmonize (tiáo)",
-      "to transfer; to move (diào)"
+      "to adjust; to transfer"
     ],
-    "note": "HSK 5 调 is a homograph: tiáo 'adjust' and diào 'transfer'. Name both so the reading is clear."
+    "note": "Fallback for prompt ordering; the per-reading entries 调@diao4 and 调@tiao2 supply the card glosses."
   },
   "伟大": {
     "meanings": [
@@ -7198,9 +7197,10 @@
   },
   "豁": {
     "meanings": [
-      "to open up; to clear; to risk; open-minded (豁达)"
+      "to open up; to clear away; to risk",
+      "to slit; to tear"
     ],
-    "note": "HSK 7 豁 is a bound verb 'to open, to risk' or in 豁达 'open-minded'."
+    "note": "HSK 7 豁 is the verb huō 'to open, risk' as in 豁出去. 豁达 'open-minded' is huòdá, a different reading."
   },
   "火爆": {
     "meanings": [
@@ -8500,5 +8500,19 @@
       "autonomous region (a provincial-level division for ethnic minorities)"
     ],
     "note": "HSK 7 unit 40: 自治区 is an autonomous region."
+  },
+  "调@diao4": {
+    "meanings": [
+      "to transfer; to move; to tune",
+      "to investigate; to look into"
+    ],
+    "note": "HSK 5 调1 diào: to transfer or reassign. The tiáo reading 'adjust' is a separate word."
+  },
+  "调@tiao2": {
+    "meanings": [
+      "to adjust; to regulate; to harmonize",
+      "to season (flavour); to blend"
+    ],
+    "note": "HSK 5 调 tiáo: to adjust or harmonize. The diào reading 'transfer' is 调1."
   }
 }
