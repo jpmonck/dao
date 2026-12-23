@@ -87,11 +87,10 @@
   },
   "当": {
     "meanings": [
-      "to be",
-      "to act as",
-      "to serve as"
+      "to act as; to serve as; to be",
+      "when; at the time"
     ],
-    "note": "HSK 4 dāng is 'to act as'. The dictionaries lead with 噹, the bell onomatopoeia."
+    "note": "HSK 4 作为/当: 当 is 'to act as' and also 'when'."
   },
   "于": {
     "meanings": [
@@ -1924,11 +1923,9 @@
   },
   "份": {
     "meanings": [
-      "share",
-      "copy",
-      "portion"
+      "share; portion; copy (一份)"
     ],
-    "note": "HSK 份 is 'share, copy'. CC-CEDICT leads with 'classifier for gifts'."
+    "note": "HSK 4 份 is a share or copy."
   },
   "双": {
     "meanings": [
@@ -6816,5 +6813,66 @@
       "to crave; to dream of (something day and night)"
     ],
     "note": "HSK 7 idiom: concise gloss."
+  },
+  "全球": {
+    "meanings": [
+      "global; worldwide; the whole world"
+    ],
+    "note": "HSK 4 unit 20 business: 全球 means global/worldwide. The dictionary leads with 'entire'."
+  },
+  "管理": {
+    "meanings": [
+      "to manage; to run (a business); management"
+    ],
+    "note": "HSK 4 unit 20 business: 管理 is 'to manage' or 'management'."
+  },
+  "收入": {
+    "meanings": [
+      "income; earnings",
+      "to take in"
+    ],
+    "note": "HSK 4 unit 20: 收入 is income."
+  },
+  "提供": {
+    "meanings": [
+      "to provide; to offer; to supply"
+    ],
+    "note": "HSK 4 提供 is 'to provide or offer'."
+  },
+  "值": {
+    "meanings": [
+      "to be worth; value"
+    ],
+    "note": "HSK 4 值得/值: 值 is 'to be worth'."
+  },
+  "增加": {
+    "meanings": [
+      "to increase; to add; to raise"
+    ],
+    "note": "HSK 4 增加 is 'to increase or add'."
+  },
+  "减": {
+    "meanings": [
+      "to reduce; to cut; to decrease"
+    ],
+    "note": "HSK 4 unit 20: 减 is 'to reduce'."
+  },
+  "过程": {
+    "meanings": [
+      "process; course; course of events"
+    ],
+    "note": "HSK 4 过程 is 'process'."
+  },
+  "关键": {
+    "meanings": [
+      "key; crucial; crucial point"
+    ],
+    "note": "HSK 4 unit 20: 关键 is 'key, crucial'."
+  },
+  "共同": {
+    "meanings": [
+      "common; joint; together"
+    ],
+    "note": "HSK 4 共同 is 'common or joint'."
   }
 }
