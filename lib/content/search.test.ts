@@ -55,8 +55,8 @@ describe("searchGrammar", () => {
   });
 
   it("finds a point by an English term", () => {
-    const hits = searchGrammar("result complement");
-    assert.ok(hits.length > 0, "expected grammar hits for result complement");
+    const hits = searchGrammar("completed action");
+    assert.ok(hits.length > 0, "expected grammar hits for completed action");
   });
 
   it("strips the syllabus sense digit from displayed titles", () => {
