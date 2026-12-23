@@ -13,7 +13,7 @@
     "droppedWithoutGloss": 9996,
     "droppedUnreadable": 416,
     "droppedOutsideRange": 10,
-    "sharedGlosses": 3246
+    "sharedGlosses": 3243
   },
   "entries": [
     {
@@ -6715,7 +6715,7 @@
     {
       "hanzi": "表现",
       "pinyin": "biǎo xiàn",
-      "gloss": "to show",
+      "gloss": "to perform",
       "count": 7130,
       "rank": 838,
       "band": 4
@@ -15371,7 +15371,7 @@
     {
       "hanzi": "专业",
       "pinyin": "zhuān yè",
-      "gloss": "specialty",
+      "gloss": "major",
       "count": 2765,
       "rank": 1920,
       "band": 4
@@ -16075,7 +16075,7 @@
     {
       "hanzi": "态度",
       "pinyin": "tài du",
-      "gloss": "manner",
+      "gloss": "attitude",
       "count": 2629,
       "rank": 2008,
       "band": 4
@@ -22947,7 +22947,7 @@
     {
       "hanzi": "符合",
       "pinyin": "fú hé",
-      "gloss": "in accordance with",
+      "gloss": "to fit",
       "count": 1682,
       "rank": 2867,
       "band": 4
@@ -24067,7 +24067,7 @@
     {
       "hanzi": "专门",
       "pinyin": "zhuān mén",
-      "gloss": "specialized",
+      "gloss": "specially",
       "count": 1597,
       "rank": 3007,
       "band": 4
@@ -53539,7 +53539,7 @@
     {
       "hanzi": "优点",
       "pinyin": "yōu diǎn",
-      "gloss": "merit",
+      "gloss": "strong point",
       "count": 563,
       "rank": 6691,
       "band": 4
@@ -82323,7 +82323,7 @@
     {
       "hanzi": "办公",
       "pinyin": "bàn gōng",
-      "gloss": "to handle official business",
+      "gloss": "to work",
       "count": 301,
       "rank": 10289,
       "band": 4
@@ -101643,7 +101643,7 @@
     {
       "hanzi": "招聘",
       "pinyin": "zhāo pìn",
-      "gloss": "to invite applications for a job",
+      "gloss": "to recruit",
       "count": 217,
       "rank": 12704,
       "band": 4
