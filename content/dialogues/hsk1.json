@@ -162,7 +162,7 @@
         "千",
         "零"
       ],
-      "notes": "Numbers are learned in runs: 一二三四五六七八九十 is how a class counts off, 十一个人 shows 十 + 一 with a measure word, and 一千零二十 shows why 零 exists — without it 1200 and 1020 look the same."
+      "notes": "Numbers are learned in runs: 一二三四五六七八九十 is how a class counts off, 十一个人 shows 十 + 一 with a counting word, and 一千零二十 shows why 零 exists — without it 1200 and 1020 look the same."
     },
     {
       "unitId": "hsk1-u004",
@@ -365,7 +365,7 @@
         "买",
         "便宜"
       ],
-      "notes": "贵了，便宜一点儿吧 is the whole haggling move: 了 marks the new state, 一点儿 softens the ask, 吧 turns it into a suggestion. 两个, never 二个, because 两 stands before a measure word."
+      "notes": "贵了，便宜一点儿吧 is the whole haggling move: 了 marks the new state, 一点儿 softens the ask, 吧 turns it into a suggestion. 两个, never 二个, because 两 stands before a counting word."
     },
     {
       "unitId": "hsk1-u008",
@@ -707,7 +707,7 @@
         "冷",
         "下雨"
       ],
-      "notes": "下雨 is the separable verb: the object goes after the verb, so it cannot be split by 很."
+      "notes": "下雨 'rain' is two parts that can be pulled apart: 下雨了, 下大雨, 下着雨. 很 cannot go inside the pair."
     },
     {
       "unitId": "hsk1-u015",
@@ -750,7 +750,7 @@
         "号",
         "星期"
       ],
-      "notes": "Dates run biggest to smallest and take no 的 and no 是: 十一月二十九号 is the whole predicate."
+      "notes": "Dates run biggest to smallest and take no 的 and no 是: 十一月二十九号 is a complete sentence on its own."
     },
     {
       "unitId": "hsk1-u016",
@@ -883,7 +883,7 @@
         "只",
         "也"
       ],
-      "notes": "一只猫 shows that animals take their own measure word, 只, not 个."
+      "notes": "一只猫 shows that animals take their own counting word, 只, not 个."
     },
     {
       "unitId": "hsk1-u019",

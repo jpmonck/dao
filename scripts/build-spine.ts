@@ -467,6 +467,36 @@ const neutralTone: Record<string, string> = fs.existsSync(neutralTonePath)
   : {};
 
 
+/**
+ * Dictionary abbreviations and tags that mean something to a lexicographer and
+ * nothing to a beginner. Curated overrides are written plain already; this is
+ * the safety net for the raw open-dictionary glosses that remain.
+ */
+function plainGloss(value: string): string {
+  return value
+    .replace(/\s*,?\s*\betc\.?\b/gi, "")
+    .replace(/\(\s+/g, "(")
+    .replace(/\s+\)/g, ")")
+    .replace(/\((coll\.)\)/g, "(spoken)")
+    .replace(/\((slang)\)/g, "(spoken)")
+    .replace(/\((fig\.)\)\s*/g, "")
+    .replace(/\((math\.)\)/g, "(mathematics)")
+    .replace(/\((idiom)\)/g, "(set phrase)")
+    .replace(/\((honorific)\)/g, "(polite)")
+    .replace(/\((archaic)\)/g, "(old-fashioned)")
+    .replace(/\(old\)/g, "(old-fashioned)")
+    .replace(/\((dialect)\)/g, "(regional)")
+    .replace(/\((TCM)\)/g, "(traditional Chinese medicine)")
+    .replace(/\((euphemism)\)/g, "(gentle word)")
+    .replace(/\((interj\.)\)/g, "(exclamation)")
+    .replace(/\((Tw)\)/g, "(Taiwan)")
+    .replace(/\(as a correlative conjunction\)\s*/g, "(used in a pair: not only ... but also ...)")
+    .replace(/\(in the passive voice\)/g, "(before the doer in a 被/叫/让 sentence)")
+    .replace(/\s+([;,])/g, "$1")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+}
+
 const words: Word[] = [];
 const seenWords = new Set<string>();
 let repairedPinyin = 0;
@@ -556,6 +586,8 @@ vocabRows.forEach((row, index) => {
     meanings = overrideMeanings;
     glossary = "manual-override";
   }
+
+  meanings = meanings.map((m) => plainGloss(m)).filter(Boolean);
 
   const reviewFlags: string[] = [];
   if (meanings.length === 0) reviewFlags.push("missing-english");
@@ -665,6 +697,8 @@ for (const row of grammarEnRows) {
 interface GrammarEnrichment {
   title_en: string;
   pattern: string;
+  /** Optional plain-English pattern card shown above the official formula. */
+  pattern_plain?: string;
   explanation: string;
   example_en: string;
 }
@@ -811,6 +845,31 @@ function endsSentence(line: string): boolean {
   return /[。？！…]$|[）”』」]$/.test(line.trim());
 }
 
+/**
+ * Plain labels for the grammar browse filters and unit cards.
+ *
+ * The official English glossary names the same things linguists do: "Aspect",
+ * "Multi-clause sentences", "Word classes". Those are accurate and no help to
+ * a beginner deciding what to read next. The mapping is deliberately short —
+ * only labels that leaked terminology.
+ */
+const CATEGORY_PLAIN: Record<string, string> = {
+  "Word classes": "Kinds of words",
+  "Fixed expressions": "Set phrases",
+  "Sentence types": "Kinds of sentences",
+  "Multi-clause sentences": "Joining sentences",
+  "Sentence elements": "Parts of a sentence",
+  "Parts of the sentence": "Parts of a sentence",
+  "Word parts": "Word building",
+  "Special sentence patterns": "Special patterns",
+  "Discourse": "Linking ideas",
+  Aspect: "Finished and ongoing actions",
+};
+
+function plainCategory(label: string): string {
+  return CATEGORY_PLAIN[label] ?? label;
+}
+
 const grammar: GrammarPoint[] = grammarRows.map((row, index) => {
   const levels = parseLevels(row.Level);
   const band = toBand(levels[0] ?? 1);
@@ -881,12 +940,14 @@ const grammar: GrammarPoint[] = grammarRows.map((row, index) => {
     band,
     order: index + 1,
     category: row.Category || "",
-    categoryEnglish: en?.categoryEnglish || GRAMMAR_CATEGORY_EN[row.Category || ""] || "",
+    categoryEnglish: plainCategory(
+      en?.categoryEnglish || GRAMMAR_CATEGORY_EN[row.Category || ""] || "",
+    ),
     subcategory: row.Subcategory || null,
     detail: row.Detail || null,
     title: row.Content || row.Subcategory || row.Category || `Grammar ${index + 1}`,
     titleEnglish: drafted?.title_en ?? null,
-    pattern: en?.pattern || drafted?.pattern || row.Detail || null,
+    pattern: drafted?.pattern_plain || en?.pattern || drafted?.pattern || row.Detail || null,
     explanation: authoredExplanation || en?.explanation || drafted?.explanation || null,
     explanationSource: authoredExplanation
       ? "authored"

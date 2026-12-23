@@ -40,17 +40,17 @@
   },
   "台": {
     "meanings": [
-      "classifier for machines and appliances (一台电脑)",
+      "word for counting machines and appliances (一台电脑)",
       "desk; counter; platform; stage"
     ],
-    "note": "HSK 4 unit 5: 台 counts machines. Lead with the measure word."
+    "note": "HSK 4 unit 5: 台 counts machines. Lead with the counting word."
   },
   "只": {
     "meanings": [
-      "classifier for certain animals (一只猫)",
+      "word for counting certain animals (一只猫)",
       "only; merely"
     ],
-    "note": "HSK 1: lead with the animal measure word."
+    "note": "HSK 1: lead with the animal counting word."
   },
   "中": {
     "meanings": [
@@ -103,16 +103,15 @@
   },
   "回": {
     "meanings": [
-      "to return",
-      "to go back",
+      "to return; to go back",
       "to reply",
-      "classifier for times"
+      "word for counting times (看一回)"
     ],
     "note": "HSK 1 回 is 'return'. The dictionaries lead with 'to circle'."
   },
   "吧": {
     "meanings": [
-      "modal particle: suggestion, agreement, or softened command"
+      "word ending that suggests something or softens a request"
     ],
     "note": "HSK 1 吧 is the sentence particle. The dictionaries lead with the loanword 'bar'."
   },
@@ -133,7 +132,7 @@
   },
   "吗": {
     "meanings": [
-      "question particle for yes-no questions"
+      "word that turns a statement into a yes-or-no question"
     ],
     "note": "HSK 1 吗 is the question particle."
   },
@@ -155,13 +154,13 @@
   },
   "着": {
     "meanings": [
-      "aspect particle: a continuing state or ongoing action"
+      "word after a verb showing a state or action is continuing (开着门, 笑着说)"
     ],
     "note": "HSK 2 zhe is the aspect particle."
   },
   "得": {
     "meanings": [
-      "structural particle linking a verb to its degree complement"
+      "word after a verb showing how it is done or how much (跑得很快)"
     ],
     "note": "HSK 2 de is the complement particle."
   },
@@ -231,13 +230,13 @@
   },
   "第": {
     "meanings": [
-      "prefix for ordinal numbers: 第一 = first, 第二 = second"
+      "marker before a number for order: 第一 = first, 第二 = second"
     ],
     "note": "The dictionary gloss embeds an example that confuses the sense; state the function directly."
   },
   "本|1": {
     "meanings": [
-      "classifier for books, notebooks and bound volumes (一本书)",
+      "word for counting books, notebooks and bound volumes (一本书)",
       "root; origin"
     ],
     "note": "HSK 1 本 is the classifier (一本书). Sense-specific so the HSK 5 adverb sense is untouched."
@@ -309,7 +308,7 @@
     "meanings": [
       "at; in; on (a place)",
       "to be present",
-      "(progressive aspect)"
+      "in the middle of (doing something: 正在)"
     ],
     "note": "HSK 1 teaches 在 as a location verb/preposition. \"To be alive\" is a dictionary-first sense, not the taught one."
   },
@@ -379,7 +378,7 @@
   },
   "块": {
     "meanings": [
-      "yuan (colloquial unit of money)",
+      "yuan (spoken word for money: 三块钱)",
       "piece; chunk; lump"
     ],
     "note": "HSK 1 uses 块 for money (三块钱); the physical-piece sense is second."
@@ -480,7 +479,7 @@
   },
   "个": {
     "meanings": [
-      "general classifier"
+      "word for counting people or things (一个人, 三个苹果)"
     ],
     "note": "The raw entry explains the classifier; the learner needs its name."
   },
@@ -492,8 +491,8 @@
   },
   "本": {
     "meanings": [
-      "classifier for books, notebooks and bound volumes (一本书)",
-      "root; origin; this"
+      "word for counting books, notebooks and bound volumes (一本书)",
+      "root; origin"
     ],
     "note": "HSK 1-5: lead with the measure-word sense taught in the course."
   },
@@ -506,15 +505,14 @@
   },
   "啊": {
     "meanings": [
-      "ah!",
-      "oh!",
-      "modal particle (surprise, agreement, or softening)"
+      "ah!; oh!",
+      "word ending that shows surprise, agreement or softens a remark"
     ],
     "note": "HSK 2 啊 is usually a sentence-final particle, not only an interjection."
   },
   "地": {
     "meanings": [
-      "adverbial particle: links a modifier to its verb"
+      "word after a how/when phrase, before the verb (认真地学习)"
     ],
     "note": "'-ly' is a shorthand that hides the grammar."
   },
@@ -696,9 +694,8 @@
   },
   "子": {
     "meanings": [
-      "child",
-      "seed",
-      "noun suffix"
+      "child; seed",
+      "ending on many everyday nouns (桌子, 椅子)"
     ],
     "note": "HSK 3 uses 子 as a suffix as well as a noun."
   },
@@ -1161,14 +1158,14 @@
   },
   "啦": {
     "meanings": [
-      "modal particle (excitement, urging, or obviousness)",
+      "word ending like 了 + 啊, showing excitement or urging",
       "sound of singing"
     ],
     "note": "Lead with the particle."
   },
   "嘛": {
     "meanings": [
-      "modal particle (obviousness or urging)"
+      "word ending showing something is obvious or gently urging"
     ],
     "note": "Drop the Taiwan slang reading."
   },
@@ -1515,9 +1512,8 @@
   },
   "的": {
     "meanings": [
-      "possessive particle",
-      "of",
-      "nominalising particle"
+      "word that shows who owns or describes something (我的书)",
+      "of"
     ],
     "note": "Drop the unrelated 'taxi' abbreviation."
   },
@@ -1530,8 +1526,8 @@
   },
   "了": {
     "meanings": [
-      "completed action marker",
-      "change-of-state particle",
+      "word after a verb showing it is finished",
+      "word at the end of a sentence showing a new situation",
       "to finish"
     ],
     "note": "Drop the variant-of-瞭 readings and keep the two HSK functions."
@@ -1606,10 +1602,8 @@
   },
   "牛": {
     "meanings": [
-      "cow",
-      "ox",
-      "beef",
-      "awesome (colloquial)"
+      "cow; ox; beef",
+      "great; awesome (spoken)"
     ],
     "note": "Drop the newton abbreviation."
   },
@@ -1681,18 +1675,17 @@
   },
   "门": {
     "meanings": [
-      "door",
-      "gate",
-      "classifier for courses and subjects"
+      "door; gate",
+      "word for counting courses and subjects (两门课)"
     ],
     "note": "Drop the large-gun classifier."
   },
   "位": {
     "meanings": [
-      "polite classifier for people (一位老师)",
+      "polite word for counting people (一位老师)",
       "position; place"
     ],
-    "note": "HSK 2: lead with the polite measure word."
+    "note": "HSK 2: lead with the polite counting word."
   },
   "发": {
     "meanings": [
@@ -1836,16 +1829,15 @@
   },
   "条": {
     "meanings": [
-      "classifier for long thin things (一条路, 一条鱼)",
-      "strip; item"
+      "word for counting long thin things (一条路, 一条鱼)",
+      "item; strip"
     ],
-    "note": "HSK 2: lead with the measure word."
+    "note": "HSK 2: lead with the counting word."
   },
   "场": {
     "meanings": [
-      "classifier for events",
-      "field",
-      "place"
+      "word for counting events (一场比赛)",
+      "field; place"
     ],
     "note": "HSK 场 is the event classifier 一场比赛. The dictionary leads with a definition rather than a gloss."
   },
@@ -1873,10 +1865,10 @@
   },
   "张": {
     "meanings": [
-      "classifier for flat things (一张桌子, 一张纸)",
+      "word for counting flat things (一张桌子, 一张纸)",
       "to open; to spread"
     ],
-    "note": "HSK 3: lead with the flat-things measure word."
+    "note": "HSK 3: lead with the flat-things counting word."
   },
   "进": {
     "meanings": [
@@ -1903,7 +1895,7 @@
   },
   "刚": {
     "meanings": [
-      "just now (adverb)"
+      "just now; only a moment ago"
     ],
     "note": "刚 sits before the verb; 刚才 is a time word."
   },
@@ -1931,9 +1923,8 @@
   },
   "首": {
     "meanings": [
-      "classifier for songs and poems",
-      "first",
-      "head"
+      "word for counting songs and poems (一首歌)",
+      "first"
     ],
     "note": "HSK 首 is the song/poem classifier 一首歌. The dictionary leads with 'head', which is 头."
   },
@@ -1963,9 +1954,9 @@
   },
   "道": {
     "meanings": [
-      "way",
+      "way; road",
       "to say",
-      "classifier for long things"
+      "word for counting long things (一道菜, 一道题)"
     ],
     "note": "HSK 道 is 'way' and the verb 'to say'. The dictionary leads with 'road', which is 道路."
   },
@@ -2101,7 +2092,7 @@
     "meanings": [
       "which one?"
     ],
-    "note": "Paired with 哪; the measure word is part of the question."
+    "note": "Paired with 哪; the counting word is part of the question."
   },
   "一些": {
     "meanings": [
@@ -2219,7 +2210,8 @@
   },
   "句": {
     "meanings": [
-      "sentence (classifier)"
+      "a sentence",
+      "word for counting sentences (一句话)"
     ],
     "note": "句 counts sentences; 句子 is the thing counted."
   },
@@ -2326,8 +2318,8 @@
   },
   "呢": {
     "meanings": [
-      "particle: what about ...?; and ...?",
-      "particle marking an ongoing action"
+      "word asking 'what about ...?' or 'and ...?'",
+      "word showing an action is still going on"
     ],
     "note": "HSK 1 呢 asks 'what about ...?'. The dictionary lists six particles plus the unrelated noun 'woolen material'."
   },
@@ -2423,9 +2415,9 @@
   },
   "匹": {
     "meanings": [
-      "classifier for horses and bolts of cloth (一匹马)"
+      "word for counting horses and bolts of cloth (一匹马, 一匹布)"
     ],
-    "note": "HSK 5: lead with the horse measure word."
+    "note": "HSK 5: lead with the horse counting word."
   },
   "签|1": {
     "meanings": [
@@ -2447,7 +2439,7 @@
     "meanings": [
       "group; organization",
       "to roll into a ball",
-      "classifier for lumps"
+      "word for counting lumps (一团)"
     ],
     "note": "HSK 5 团 is a group first; the ball and classifier senses follow."
   },
@@ -2520,7 +2512,7 @@
     "meanings": [
       "to roll up",
       "roll; scroll",
-      "classifier for rolls"
+      "word for counting rolls (一卷纸)"
     ],
     "note": "HSK 6 juǎn is to roll up. Drop the duplicated classifier wordings."
   },
@@ -2606,7 +2598,7 @@
   },
   "罢了": {
     "meanings": [
-      "modal particle: that's all, nothing more"
+      "word ending meaning 'that's all, nothing more'"
     ],
     "note": "HSK 7-9 罢了 is the limiting particle. The second entry restated the same function."
   },
@@ -2865,10 +2857,10 @@
   },
   "间": {
     "meanings": [
-      "classifier for rooms (一间房)",
+      "word for counting rooms (一间房)",
       "between; among; room"
     ],
-    "note": "HSK 2: lead with the room measure word."
+    "note": "HSK 2: lead with the room counting word."
   },
   "离": {
     "meanings": [
@@ -3154,7 +3146,7 @@
   "口": {
     "meanings": [
       "mouth",
-      "measure word for people in a household (几口人)"
+      "word for counting people in a household (几口人)"
     ],
     "note": "Unit 5 counts people with 几口人. Keep the literal 'mouth' first and name the counting use a beginner meets here."
   },
@@ -3221,7 +3213,7 @@
   },
   "件": {
     "meanings": [
-      "classifier for clothes, events and matters (一件衣服)",
+      "word for counting clothes, events and matters (一件衣服)",
       "item; piece"
     ],
     "note": "HSK 1: lead with the measure-word sense."
@@ -3334,9 +3326,9 @@
     "meanings": [
       "name",
       "famous",
-      "classifier for people (formal)"
+      "word for counting people (一名老师, formal)"
     ],
-    "note": "HSK 2 名 is the noun 'name' (姓名, 名字) and the formal measure word 一名. Drop the grammar labels."
+    "note": "HSK 2 名 is the noun 'name' (姓名, 名字) and the formal counting word 一名. Drop the grammar labels."
   },
   "词": {
     "meanings": [
@@ -3744,7 +3736,7 @@
   "段": {
     "meanings": [
       "section; paragraph; passage",
-      "classifier for time: 一段时间"
+      "word for a stretch of time (一段时间)"
     ],
     "note": "HSK 3 段 is a section or a stretch of time."
   },
@@ -3764,10 +3756,10 @@
   },
   "封": {
     "meanings": [
-      "classifier for letters (一封信)",
+      "word for counting letters (一封信)",
       "to seal"
     ],
-    "note": "HSK 3: lead with the letter measure word."
+    "note": "HSK 3: lead with the letter counting word."
   },
   "该": {
     "meanings": [
@@ -3833,7 +3825,7 @@
   },
   "节": {
     "meanings": [
-      "measure word for classes: 一节课",
+      "word for counting classes: 一节课",
       "festival; holiday",
       "section"
     ],
@@ -4197,8 +4189,8 @@
   },
   "顿": {
     "meanings": [
-      "meal (classifier: 一顿饭)",
-      "to pause; a spell (一口气)"
+      "word for counting meals (一顿饭)",
+      "to pause"
     ],
     "note": "HSK 4 顿 counts meals in 一顿饭. The dictionary leads with the verb 'to kowtow'."
   },
@@ -4314,16 +4306,18 @@
   },
   "批": {
     "meanings": [
-      "classifier for batches and lots (一批货)",
-      "to criticise; to approve (批准)"
+      "word for counting batches and lots (一批货)",
+      "to criticise",
+      "to approve (批准)"
     ],
-    "note": "HSK 5: lead with the measure word."
+    "note": "HSK 5: lead with the counting word."
   },
   "套": {
     "meanings": [
-      "set (classifier: 一套书)",
+      "set (一套书)",
       "to put over; to cover",
-      "to copy; to apply (a formula)"
+      "to copy; to apply (a method)",
+      "word for counting sets (一套书)"
     ],
     "note": "HSK 5 套 counts sets of things. The dictionary leads with 'sheath'."
   },
@@ -4351,8 +4345,8 @@
   "支": {
     "meanings": [
       "to support",
-      "classifier for pens, rods and songs",
-      "branch"
+      "branch",
+      "word for counting pens, rods and songs (一支笔, 一支歌)"
     ],
     "note": "HSK 5 支 supports something or counts pen-like objects."
   },
@@ -4367,13 +4361,13 @@
   "副": {
     "meanings": [
       "deputy; assistant",
-      "classifier for pairs or sets"
+      "word for counting pairs or sets (一副眼镜)"
     ],
-    "note": "HSK 5 副 is 'deputy' and a measure word for sets."
+    "note": "HSK 5 副 is 'deputy' and a counting word for sets."
   },
   "朵": {
     "meanings": [
-      "flower; cloud (classifier: 一朵花)",
+      "word for counting flowers and clouds (一朵花)",
       "earlobe"
     ],
     "note": "HSK 5 朵 counts flowers and clouds."
@@ -5032,10 +5026,10 @@
   },
   "架": {
     "meanings": [
-      "classifier for planes, machines and frames (一架飞机)",
+      "word for counting planes and machines (一架飞机)",
       "frame; rack; to support"
     ],
-    "note": "HSK 5: lead with the measure word."
+    "note": "HSK 5: lead with the counting word."
   },
   "较": {
     "meanings": [
@@ -5046,7 +5040,7 @@
   },
   "届": {
     "meanings": [
-      "session; edition; graduating class (classifier: 这届)",
+      "session; edition; graduating class (一届学生)",
       "to arrive"
     ],
     "note": "HSK 5 届 counts sessions, editions and graduating years (这届会议)."
@@ -5240,8 +5234,9 @@
   },
   "阵": {
     "meanings": [
-      "burst; spell; short period (classifier: 一阵)",
-      "wave; gust"
+      "burst; spell; short period (一阵)",
+      "wave; gust",
+      "word for counting a burst or spell (一阵风)"
     ],
     "note": "HSK 5 阵 counts short spells (一阵掌声). The dictionary leads with troops."
   },
@@ -5338,16 +5333,16 @@
   "碗": {
     "meanings": [
       "bowl",
-      "bowlful (classifier)"
+      "a bowl of (一碗饭)"
     ],
     "note": "HSK 3 unit 6: 碗 is a bowl."
   },
   "遍": {
     "meanings": [
-      "time; once through (classifier: 看一遍)",
+      "once through (看一遍)",
       "everywhere; all over"
     ],
-    "note": "HSK 3 teaches 遍 as the measure word 'once through'. 'Everywhere' is the separate adverb sense."
+    "note": "HSK 3 teaches 遍 as the counting word 'once through'. 'Everywhere' is the separate adverb sense."
   },
   "成绩": {
     "meanings": [
@@ -5440,7 +5435,7 @@
   "可": {
     "meanings": [
       "but; yet; however",
-      "can; may (bound form)"
+      "can; may"
     ],
     "note": "HSK 3 unit 18 可是: 可 is the written 'but'. Lead with that."
   },
@@ -5465,8 +5460,7 @@
   },
   "不": {
     "meanings": [
-      "not; no",
-      "un- (bound form)"
+      "not; no"
     ],
     "note": "HSK 1 unit 1: 不 is 'not'."
   },
@@ -5548,7 +5542,7 @@
   },
   "成语": {
     "meanings": [
-      "Chinese idiom (usually four characters)"
+      "four-character set phrase in Chinese"
     ],
     "note": "HSK 6 成语 is a four-character Chinese idiom."
   },
@@ -5821,7 +5815,7 @@
   },
   "报考": {
     "meanings": [
-      "to apply for (an exam or a school); to register for an exam"
+      "to apply for (an exam or a school); to sign up for an exam"
     ],
     "note": "HSK 4 unit 1: 报考 is applying for an exam or school."
   },
@@ -5876,15 +5870,15 @@
   },
   "项": {
     "meanings": [
-      "classifier for items, projects or tasks (一项计划)",
+      "word for counting items, projects or tasks (一项计划)",
       "item; project"
     ],
     "note": "HSK 4 unit 20: 项 counts items and projects. The dictionary leads with 'back of neck'."
   },
   "篇": {
     "meanings": [
-      "classifier for articles, essays and writings (一篇文章)",
-      "piece of writing; sheet (of paper)"
+      "word for counting articles, essays and writings (一篇文章)",
+      "piece of writing"
     ],
     "note": "HSK 4 unit 9: 篇 counts essays and articles."
   },
@@ -5897,7 +5891,7 @@
   },
   "幅": {
     "meanings": [
-      "classifier for paintings and pictures (一幅画)",
+      "word for counting paintings and pictures (一幅画)",
       "width; breadth"
     ],
     "note": "HSK 4 unit 18: 幅 counts paintings."
@@ -6147,9 +6141,9 @@
   },
   "枚": {
     "meanings": [
-      "classifier for small round objects (coins, rings, medals)"
+      "word for counting small round or flat objects (一枚硬币, 一枚邮票)"
     ],
-    "note": "HSK 7: lead with the measure word."
+    "note": "HSK 7: lead with the counting word."
   },
   "美中不足": {
     "meanings": [
@@ -6335,7 +6329,7 @@
   },
   "叫板": {
     "meanings": [
-      "to challenge; to pick a fight (colloquial)",
+      "to challenge; to pick a fight (spoken)",
       "to signal the musicians (in Chinese opera)"
     ],
     "note": "HSK 7: everyday 叫板 is 'to challenge or call someone out'."
@@ -6421,7 +6415,7 @@
   },
   "颗": {
     "meanings": [
-      "classifier for small round things (pearls, teeth, hearts, stars)"
+      "word for counting small round things (一颗珍珠, 一颗心, 一颗星)"
     ],
     "note": "HSK 5: concise measure-word gloss."
   },
@@ -6451,7 +6445,7 @@
   },
   "呀": {
     "meanings": [
-      "particle like 啊 after a vowel, showing surprise or doubt"
+      "word like 啊 after a vowel, showing surprise or doubt"
     ],
     "note": "HSK 5: concise particle gloss."
   },
@@ -6553,9 +6547,9 @@
   },
   "辆": {
     "meanings": [
-      "classifier for vehicles (一辆车)"
+      "word for counting vehicles (一辆车)"
     ],
-    "note": "HSK 3: lead with the vehicle measure word."
+    "note": "HSK 3: lead with the vehicle counting word."
   },
   "啤酒": {
     "meanings": [
@@ -6632,9 +6626,9 @@
   },
   "栋": {
     "meanings": [
-      "classifier for houses or buildings (一栋楼)"
+      "word for counting houses or buildings (一栋楼)"
     ],
-    "note": "HSK 6: lead with the building measure word."
+    "note": "HSK 6: lead with the building counting word."
   },
   "概率": {
     "meanings": [
@@ -6662,9 +6656,9 @@
   },
   "艘": {
     "meanings": [
-      "classifier for ships (一艘船)"
+      "word for counting ships (一艘船)"
     ],
-    "note": "HSK 6: lead with the ship measure word."
+    "note": "HSK 6: lead with the ship counting word."
   },
   "登顶": {
     "meanings": [
@@ -6754,9 +6748,9 @@
   },
   "亩": {
     "meanings": [
-      "classifier for fields (a unit of land area)"
+      "word for counting fields (a unit of land area)"
     ],
-    "note": "HSK 7: 亩 is a land measure word."
+    "note": "HSK 7: 亩 is a land counting word."
   },
   "腔": {
     "meanings": [
@@ -7185,7 +7179,7 @@
   },
   "忽悠": {
     "meanings": [
-      "to fool; to hoodwink; to sway (colloquial)"
+      "to fool; to trick; to talk someone round (spoken)"
     ],
     "note": "HSK 7 忽悠 is 'to fool, hoodwink'. The dictionary's 'to rock' misses the common sense."
   },
@@ -7234,7 +7228,7 @@
   },
   "家伙": {
     "meanings": [
-      "fellow; guy; chap (colloquial)",
+      "fellow; guy; chap (spoken)",
       "thing; tool; weapon; household item"
     ],
     "note": "HSK 7 家伙 in speech is usually 'fellow, guy'. Lead with that."
@@ -7542,7 +7536,7 @@
   },
   "谱": {
     "meanings": [
-      "score (music); chart; register; to compose (music)"
+      "score (music); chart; to compose (music)"
     ],
     "note": "HSK 7 谱 is a written score or chart."
   },
@@ -7691,7 +7685,7 @@
   },
   "数码": {
     "meanings": [
-      "digital; number; numeral"
+      "digital; digit; number"
     ],
     "note": "HSK 7 数码 is usually 'digital' (数码相机)."
   },
@@ -7833,7 +7827,7 @@
   },
   "玩意儿": {
     "meanings": [
-      "thing; gadget; toy; stuff (colloquial)"
+      "thing; gadget; toy; stuff (spoken)"
     ],
     "note": "HSK 7 玩意儿 is 'thing, gadget, stuff', not only a toy."
   },
@@ -8298,7 +8292,8 @@
   },
   "桩": {
     "meanings": [
-      "stake; post; pile; classifier for events"
+      "stake; post; pile",
+      "word for counting events (一桩事)"
     ],
     "note": "HSK 7 桩 is a stake or post."
   },
@@ -8514,5 +8509,863 @@
       "to season (flavour); to blend"
     ],
     "note": "HSK 5 调 tiáo: to adjust or harmonize. The diào reading 'transfer' is 调1."
+  },
+  "到": {
+    "meanings": [
+      "to reach; to arrive",
+      "to go to; to leave for",
+      "to; until; up to",
+      "considerate; thoughtful"
+    ]
+  },
+  "国": {
+    "meanings": [
+      "country; nation"
+    ]
+  },
+  "好": {
+    "meanings": [
+      "good",
+      "all right!; OK",
+      "easy to (with a verb: 好做)",
+      "so; how (before an adjective: 好多)",
+      "hello (on the phone)"
+    ]
+  },
+  "家": {
+    "meanings": [
+      "home; family",
+      "word for counting families or businesses",
+      "ending for a specialist: 画家 'painter', 作家 'writer'"
+    ]
+  },
+  "来": {
+    "meanings": [
+      "to come",
+      "ever since (自古以来)",
+      "for the past (一段时间)",
+      "about; around (after a number)",
+      "used after 得/不 to show possibility (谈得来, 吃不来)"
+    ]
+  },
+  "说": {
+    "meanings": [
+      "to speak; to talk; to say",
+      "to explain"
+    ]
+  },
+  "要": {
+    "meanings": [
+      "to want; to need",
+      "will; about to",
+      "should; must"
+    ]
+  },
+  "有": {
+    "meanings": [
+      "to have; there is"
+    ]
+  },
+  "住": {
+    "meanings": [
+      "to live; to stay",
+      "to stop"
+    ]
+  },
+  "的话": {
+    "meanings": [
+      "if (at the end of the 'if' part: 下雨的话)"
+    ]
+  },
+  "声": {
+    "meanings": [
+      "sound; voice; noise",
+      "word for counting sounds (一声)"
+    ]
+  },
+  "纸": {
+    "meanings": [
+      "paper"
+    ]
+  },
+  "本科": {
+    "meanings": [
+      "undergraduate course; university study"
+    ]
+  },
+  "部": {
+    "meanings": [
+      "part; section; department",
+      "ministry",
+      "word for counting works of literature, films and machines (一部电影)"
+    ]
+  },
+  "付": {
+    "meanings": [
+      "to pay; to hand over to",
+      "word for counting pairs or sets (一副手套)"
+    ]
+  },
+  "感": {
+    "meanings": [
+      "to feel; feeling; emotion",
+      "ending meaning 'sense of ~' (责任感)"
+    ]
+  },
+  "棵": {
+    "meanings": [
+      "word for counting trees and plants (一棵树)"
+    ]
+  },
+  "口语": {
+    "meanings": [
+      "spoken language; speech"
+    ]
+  },
+  "俩": {
+    "meanings": [
+      "two (spoken way of saying 两个)"
+    ]
+  },
+  "梦": {
+    "meanings": [
+      "dream",
+      "to dream"
+    ]
+  },
+  "排": {
+    "meanings": [
+      "row; line",
+      "to arrange; to line up",
+      "word for counting rows (一排椅子)"
+    ]
+  },
+  "输": {
+    "meanings": [
+      "to lose; to be beaten",
+      "to transport",
+      "to type in (a password, spoken)"
+    ]
+  },
+  "趟": {
+    "meanings": [
+      "word for counting trips or round trips (去一趟)",
+      "a time; a trip"
+    ]
+  },
+  "通": {
+    "meanings": [
+      "to go through; to connect; to communicate",
+      "open; clear",
+      "word for counting phone calls, letters and telegrams (一通电话)"
+    ]
+  },
+  "味": {
+    "meanings": [
+      "taste; smell",
+      "flavor; character; atmosphere"
+    ]
+  },
+  "响": {
+    "meanings": [
+      "sound; noise",
+      "to make a sound; to ring",
+      "loud",
+      "word for counting noises (一声响)"
+    ]
+  },
+  "之": {
+    "meanings": [
+      "formal word like 的 (光荣之家)",
+      "him; her; it"
+    ]
+  },
+  "组": {
+    "meanings": [
+      "group; team",
+      "to form; to organize",
+      "word for counting sets or groups (一组)"
+    ]
+  },
+  "作用": {
+    "meanings": [
+      "action; effect; function",
+      "to act on; to affect"
+    ]
+  },
+  "座": {
+    "meanings": [
+      "word for counting buildings, mountains and other large fixed things (一座山)",
+      "seat; base; stand"
+    ]
+  },
+  "哎": {
+    "meanings": [
+      "hey!; oh!",
+      "exclamation of surprise or annoyance"
+    ]
+  },
+  "哎呀": {
+    "meanings": [
+      "oh!; wow! (surprise, shock or admiration)"
+    ]
+  },
+  "册": {
+    "meanings": [
+      "book; booklet",
+      "word for counting books (一册书)"
+    ]
+  },
+  "曾": {
+    "meanings": [
+      "once; in the past; previously"
+    ]
+  },
+  "曾经": {
+    "meanings": [
+      "once; in the past; previously"
+    ]
+  },
+  "地区": {
+    "meanings": [
+      "region; area; district"
+    ]
+  },
+  "递": {
+    "meanings": [
+      "to hand over; to pass; to deliver",
+      "one by one; in order"
+    ]
+  },
+  "堵": {
+    "meanings": [
+      "to block up (a road, pipe)",
+      "to stop up (a hole)",
+      "choked up; upset",
+      "wall (formal)"
+    ]
+  },
+  "度": {
+    "meanings": [
+      "to pass; to spend (time)",
+      "degree; extent; measure",
+      "degree (temperature, angles)",
+      "kilowatt-hour",
+      "word for counting events (一度)"
+    ]
+  },
+  "方": {
+    "meanings": [
+      "square",
+      "side; party",
+      "direction",
+      "method; way",
+      "just when",
+      "word for counting square things"
+    ]
+  },
+  "根": {
+    "meanings": [
+      "root; basis",
+      "word for counting long thin objects (一根筷子, 一根烟)"
+    ]
+  },
+  "级": {
+    "meanings": [
+      "level; grade; rank",
+      "step (of stairs)",
+      "word for counting steps or levels"
+    ]
+  },
+  "捐": {
+    "meanings": [
+      "to contribute; to donate",
+      "tax; levy (formal)"
+    ]
+  },
+  "领": {
+    "meanings": [
+      "neck; collar",
+      "to lead",
+      "to receive",
+      "word for counting clothes or mats (一领席)"
+    ]
+  },
+  "哦": {
+    "meanings": [
+      "oh! (I see; I just learned that)"
+    ]
+  },
+  "欠": {
+    "meanings": [
+      "to owe",
+      "to lack",
+      "to yawn",
+      "to raise slightly (a part of the body)"
+    ]
+  },
+  "束": {
+    "meanings": [
+      "bunch; bundle",
+      "to bind",
+      "to control",
+      "word for counting bunches, bundles or beams of light (一束花, 一束光)"
+    ]
+  },
+  "贴": {
+    "meanings": [
+      "to stick; to paste; to post",
+      "to keep close to; to fit snugly",
+      "to subsidize; allowance",
+      "sticker",
+      "word for counting a strip of sticking plaster"
+    ]
+  },
+  "外部": {
+    "meanings": [
+      "the outside; exterior; surface",
+      "external; outside"
+    ]
+  },
+  "握": {
+    "meanings": [
+      "to hold; to grasp",
+      "to clench (one's fist)",
+      "word for a handful (一握)"
+    ]
+  },
+  "眼": {
+    "meanings": [
+      "eye",
+      "small hole",
+      "crux (of a matter)",
+      "word for counting big hollow things like wells and pots (一眼井)"
+    ]
+  },
+  "语音": {
+    "meanings": [
+      "speech sounds; pronunciation; voice; audio"
+    ]
+  },
+  "造": {
+    "meanings": [
+      "to make; to build; to manufacture; to invent",
+      "crop",
+      "word for counting crops"
+    ]
+  },
+  "争": {
+    "meanings": [
+      "to strive for; to vie for; to argue or debate"
+    ]
+  },
+  "串": {
+    "meanings": [
+      "to string together; to skewer",
+      "string; bunch; skewer",
+      "word for counting things in a string, bunch or row (一串葡萄, 一串钥匙)",
+      "to move across"
+    ]
+  },
+  "低碳": {
+    "meanings": [
+      "low-carbon; low-carb (diet)"
+    ]
+  },
+  "顶": {
+    "meanings": [
+      "top; roof; apex",
+      "to carry on the head; to push up",
+      "to go against; to substitute",
+      "most",
+      "word for counting hats (一顶帽子)",
+      "to bump a forum post (slang)"
+    ]
+  },
+  "番": {
+    "meanings": [
+      "foreign; non-Chinese (old use)",
+      "word for counting occurrences or bouts (一番话, 三番五次)"
+    ]
+  },
+  "粉": {
+    "meanings": [
+      "powder; cosmetic powder; noodles or pasta made from flour",
+      "to turn to powder",
+      "white; pink",
+      "fan; enthusiast (粉丝)"
+    ]
+  },
+  "壶": {
+    "meanings": [
+      "pot; kettle",
+      "word for counting bottled or potted liquid (一壶茶)"
+    ]
+  },
+  "环": {
+    "meanings": [
+      "ring; hoop; loop; link",
+      "to surround; to encircle",
+      "word for counting scores in archery"
+    ]
+  },
+  "剑": {
+    "meanings": [
+      "double-edged sword",
+      "word for counting sword blows"
+    ]
+  },
+  "科普": {
+    "meanings": [
+      "popular science",
+      "to explain in everyday terms (spoken)"
+    ]
+  },
+  "粒": {
+    "meanings": [
+      "grain; granule",
+      "word for counting small round things (一粒米, 一粒药)"
+    ]
+  },
+  "轮": {
+    "meanings": [
+      "wheel; disk; ring",
+      "steamship",
+      "to take turns; to rotate",
+      "word for counting big round objects or rounds (一轮月亮, 第一轮)"
+    ]
+  },
+  "盘": {
+    "meanings": [
+      "plate; dish; tray; board",
+      "hard drive (computing)",
+      "to coil; to check; to examine",
+      "word for counting dishes or games (一盘菜, 一盘棋)"
+    ]
+  },
+  "泡": {
+    "meanings": [
+      "bubble; foam; blister",
+      "to soak; to steep; to infuse",
+      "to dawdle; to loiter",
+      "word for counting an action or infusion (一泡茶)"
+    ]
+  },
+  "牵": {
+    "meanings": [
+      "to lead along; to pull (an animal on a rope)",
+      "to involve; to draw in"
+    ]
+  },
+  "圈": {
+    "meanings": [
+      "circle; ring; loop",
+      "to surround; to circle",
+      "word for counting loops, orbits or laps (一圈)"
+    ]
+  },
+  "显": {
+    "meanings": [
+      "to make visible; to reveal",
+      "prominent; conspicuous"
+    ]
+  },
+  "限": {
+    "meanings": [
+      "to limit; to restrict",
+      "limit; bound"
+    ]
+  },
+  "样": {
+    "meanings": [
+      "manner; pattern; way",
+      "appearance; shape",
+      "kind; type (一样)"
+    ]
+  },
+  "章": {
+    "meanings": [
+      "chapter; section",
+      "seal; badge",
+      "regulation; order",
+      "movement (of a symphony)"
+    ]
+  },
+  "之所以": {
+    "meanings": [
+      "the reason why (我之所以讨厌他 'the reason why I dislike him')"
+    ]
+  },
+  "枝": {
+    "meanings": [
+      "branch",
+      "word for counting sticks, rods, pencils (一枝铅笔)"
+    ]
+  },
+  "株": {
+    "meanings": [
+      "tree trunk; plant",
+      "word for counting trees or plants (一株树)",
+      "strain (biology)",
+      "to involve others (in shady business)"
+    ]
+  },
+  "巴掌": {
+    "meanings": [
+      "palm of the hand",
+      "a slap (打一巴掌)"
+    ]
+  },
+  "标": {
+    "meanings": [
+      "mark; sign; label",
+      "to mark; to label",
+      "prize; award; bid; target; quota",
+      "word for counting military units"
+    ]
+  },
+  "拨": {
+    "meanings": [
+      "to push aside; to dial; to allocate; to set aside (money)",
+      "to poke (a fire); to pluck (a string)",
+      "to turn round",
+      "word for counting groups or batches (一拨人)"
+    ]
+  },
+  "杆": {
+    "meanings": [
+      "stick; pole; lever",
+      "word for counting long objects such as guns (一杆枪)"
+    ]
+  },
+  "缸": {
+    "meanings": [
+      "jar; vat",
+      "word for counting loads of laundry (一缸衣服)"
+    ]
+  },
+  "股": {
+    "meanings": [
+      "thigh; part of a whole; share (stock)",
+      "strand of a thread",
+      "word for counting long winding things (一股绳, 一股烟)",
+      "word for counting groups of people or sudden bursts (一股劲)"
+    ]
+  },
+  "鬼": {
+    "meanings": [
+      "ghost; spirit; devil",
+      "person with a strong habit or trait (酒鬼, 胆小鬼)",
+      "sly; crafty"
+    ]
+  },
+  "绞": {
+    "meanings": [
+      "to twist; to entangle; to wring",
+      "to hang by the neck",
+      "word for counting skeins of yarn"
+    ]
+  },
+  "军事": {
+    "meanings": [
+      "military affairs",
+      "military"
+    ]
+  },
+  "孔": {
+    "meanings": [
+      "hole",
+      "word for counting cave dwellings (一孔窑洞)"
+    ]
+  },
+  "口子": {
+    "meanings": [
+      "hole; opening; cut; gap; gash",
+      "precedent",
+      "word for counting people in a family (一家五口子)"
+    ]
+  },
+  "缕": {
+    "meanings": [
+      "strand; thread",
+      "detailed; in detail",
+      "word for counting wisps or strands (一缕烟, 一缕头发)"
+    ]
+  },
+  "抹": {
+    "meanings": [
+      "to smear; to wipe; to erase",
+      "word for counting wisps of cloud or beams of light (一抹云)"
+    ]
+  },
+  "人次": {
+    "meanings": [
+      "person-times; visits (参观人数三千人次)"
+    ]
+  },
+  "人品": {
+    "meanings": [
+      "moral standing; character; personality",
+      "appearance; looks (spoken)"
+    ]
+  },
+  "商用": {
+    "meanings": [
+      "commercial; for business use"
+    ]
+  },
+  "屎": {
+    "meanings": [
+      "feces; excrement; stool",
+      "secretion of the ear, eye (耳屎)"
+    ]
+  },
+  "丝": {
+    "meanings": [
+      "silk; thread",
+      "trace; a bit; an iota (一丝希望)",
+      "shreds or julienne strips (cuisine)",
+      "word for counting wisps or hints (一丝)"
+    ]
+  },
+  "俗语": {
+    "meanings": [
+      "common saying; proverb; everyday expression"
+    ]
+  },
+  "胎": {
+    "meanings": [
+      "fetus",
+      "word for counting litters of animals (一胎小狗)",
+      "padding (in clothing or bedding)",
+      "womb carrying a fetus",
+      "origin; source",
+      "tire (loanword)"
+    ]
+  },
+  "堂": {
+    "meanings": [
+      "main hall; large room",
+      "relationship between cousins on the father's side",
+      "word for counting classes or lectures (一堂课)",
+      "word for counting sets of furniture (一堂家具)"
+    ]
+  },
+  "条款": {
+    "meanings": [
+      "term; item; provision (of a contract or law)"
+    ]
+  },
+  "唯": {
+    "meanings": [
+      "only; alone",
+      "-ism (word beginning in words like 唯物主义, 唯心主义)"
+    ]
+  },
+  "窝": {
+    "meanings": [
+      "nest; pit or hollow on the body",
+      "lair; den; place",
+      "to harbor or shelter; to hold in check",
+      "to bend",
+      "word for counting litters and broods (一窝小狗)"
+    ]
+  },
+  "矣": {
+    "meanings": [
+      "old written sentence ending, like modern 了"
+    ]
+  },
+  "应急": {
+    "meanings": [
+      "to respond to an emergency; to meet a contingency",
+      "emergency"
+    ]
+  },
+  "怨": {
+    "meanings": [
+      "to blame",
+      "resentment; hatred; grudge"
+    ]
+  },
+  "宰": {
+    "meanings": [
+      "to slaughter; to butcher; to kill (animals)",
+      "to fleece; to rip off; to overcharge (spoken)",
+      "to govern; to rule (formal)",
+      "title for certain officials in ancient China"
+    ]
+  },
+  "盏": {
+    "meanings": [
+      "small cup",
+      "word for counting lamps (一盏灯)"
+    ]
+  },
+  "幢": {
+    "meanings": [
+      "word for counting buildings (一幢楼)",
+      "carriage curtain (old)"
+    ]
+  },
+  "行政": {
+    "meanings": [
+      "administration",
+      "administrative; executive"
+    ]
+  },
+  "小品": {
+    "meanings": [
+      "short sketch; essay; skit (art or writing)"
+    ]
+  },
+  "发射": {
+    "meanings": [
+      "to shoot; to fire (a rocket, projectile)",
+      "to launch",
+      "to emit (rays, signals)",
+      "emission; launch"
+    ]
+  },
+  "俘获": {
+    "meanings": [
+      "to capture; to seize",
+      "to win over"
+    ]
+  },
+  "变化": {
+    "meanings": [
+      "to change; to vary"
+    ]
+  },
+  "登录": {
+    "meanings": [
+      "to log in; to sign in"
+    ]
+  },
+  "立案": {
+    "meanings": [
+      "to open a case; to register with an official body"
+    ]
+  },
+  "弥补": {
+    "meanings": [
+      "to make up for; to fill (a gap)"
+    ]
+  },
+  "基建": {
+    "meanings": [
+      "infrastructure development; construction"
+    ]
+  },
+  "数字": {
+    "meanings": [
+      "number; figure; digit"
+    ]
+  },
+  "口头": {
+    "meanings": [
+      "spoken; in words"
+    ]
+  },
+  "名义": {
+    "meanings": [
+      "in name; title; in name only"
+    ]
+  },
+  "身份": {
+    "meanings": [
+      "identity; status; one's capacity (as a mayor, father, a permanent resident)"
+    ]
+  },
+  "念": {
+    "meanings": [
+      "to read aloud; to study; to miss",
+      "to think of"
+    ]
+  },
+  "拾": {
+    "meanings": [
+      "to pick up; to collect",
+      "ten (old written form)"
+    ]
+  },
+  "版": {
+    "meanings": [
+      "edition; version",
+      "page (of a newspaper)",
+      "printing block"
+    ]
+  },
+  "合": {
+    "meanings": [
+      "to join; to combine; to suit",
+      "together"
+    ]
+  },
+  "无奈": {
+    "meanings": [
+      "but unfortunately; helpless"
+    ]
+  },
+  "屈服": {
+    "meanings": [
+      "to yield; to give in; to submit"
+    ]
+  },
+  "传递": {
+    "meanings": [
+      "to pass on; to transmit"
+    ]
+  },
+  "口碑": {
+    "meanings": [
+      "public praise; word of mouth"
+    ]
+  },
+  "心甘情愿": {
+    "meanings": [
+      "to be completely willing (to do something)"
+    ]
+  },
+  "相辅相成": {
+    "meanings": [
+      "to work together and bring out each other's strengths (set phrase)"
+    ]
+  },
+  "互补": {
+    "meanings": [
+      "to make up for each other"
+    ]
+  },
+  "报名": {
+    "meanings": [
+      "to sign up; to register"
+    ]
+  },
+  "报到": {
+    "meanings": [
+      "to report for duty; to check in (at school or work)"
+    ]
+  },
+  "投诉": {
+    "meanings": [
+      "to complain; to file a complaint"
+    ]
+  },
+  "登": {
+    "meanings": [
+      "to step up; to climb; to enter (into a record)"
+    ]
+  },
+  "注册": {
+    "meanings": [
+      "to register; to sign up"
+    ]
+  },
+  "框架": {
+    "meanings": [
+      "frame; framework"
+    ]
   }
 }

@@ -616,7 +616,7 @@ describe("spoken prompts a learner can act on", () => {
     const prompts = promptGlosses(unitWords("hsk1-u001"));
     const ma = unitWords("hsk1-u001").find((word) => word.hanzi === "吗");
     assert.ok(ma);
-    assert.equal(prompts.get(ma.id), "question particle");
+    assert.equal(prompts.get(ma.id), "yes-or-no question word");
   });
 
   it("never gives two words in one unit the same cue", () => {
@@ -771,14 +771,14 @@ describe("spoken cues stay speakable", () => {
     }
   });
 
-  it("names a grammatical category, not its definition", () => {
-    // 得 was cued as "structural particle linking"; the category alone is the
-    // usable cue.
+  it("keeps a short plain cue for a grammar word", () => {
+    // 得 was cued as "structural particle linking"; it now says what the word
+    // does in words a beginner has met, and still fits the four-second clock.
     const words = unitWords("hsk2-u020");
     const prompts = promptGlosses(words);
     const de = words.find((word) => word.hanzi === "得");
     assert.ok(de);
-    assert.equal(prompts.get(de.id), "structural particle");
+    assert.equal(prompts.get(de.id), "how an action is done");
   });
 
   it("does not truncate a cue that fits the clock", () => {

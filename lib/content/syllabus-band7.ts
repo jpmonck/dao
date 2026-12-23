@@ -298,7 +298,7 @@ export const BAND7_SYLLABUS: Omit<SyllabusUnit, "grammar">[] = [
     id: "hsk7-u011",
     title: "比例不能进主合同",
     subtitle: "贸易 · 谈判",
-    scenario: "Two delegations argue over a local-content clause",
+    scenario: "Two delegations argue over local-content rules",
     canDo: ["说关税和采购", "说共识和惯例", "区分意向和义务", "各退一步写进合同"],
     words: [
       "鬼", "股", "孤单", "乖", "怪物", "骨折", "孤儿", "股份", "光荣",

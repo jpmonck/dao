@@ -431,6 +431,9 @@ export function usesOnlyMetVocabulary(zh: string, words: Word[]): boolean {
  * of") is not a meaning, so these carry the same sense said as a prompt.
  */
 const SPOKEN_CUES: Record<string, string> = {
+  吗: "yes-or-no question word",
+  得: "how an action is done",
+  的话: "if (at the end)",
   正: "in the middle of doing",
   体检: "medical check-up",
   之: "literary possessive particle",

@@ -82,11 +82,13 @@ export default async function GrammarPointPage({ params }: PageProps) {
               </span>
             ) : null}
           </div>
-          <h1 lang="zh-CN" className="font-display text-display">
-            {grammarTitle(point.title)}
+          <h1 className="font-display text-display">
+            {point.titleEnglish ?? grammarTitle(point.title)}
           </h1>
           {point.titleEnglish ? (
-            <p className="text-lg text-muted-foreground">{point.titleEnglish}</p>
+            <p lang="zh-CN" className="text-lg text-muted-foreground">
+              {grammarTitle(point.title)}
+            </p>
           ) : null}
         </header>
 

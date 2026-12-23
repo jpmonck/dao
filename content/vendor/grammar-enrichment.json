@@ -1,21 +1,22 @@
 {
   "g001": {
-    "title_en": "Prefixes 小- and 第-",
+    "title_en": "Names with 小- and order with 第-",
     "pattern": "小- + surname; 第- + number",
     "explanation": "小- before a surname makes a friendly name, and 第- before a number makes an ordinal.",
     "example_en": "Where did Xiao Gao go?"
   },
   "g002": {
-    "title_en": "Suffixes -们 and -边",
+    "title_en": "Endings -们 and -边",
     "pattern": "person noun + 们; direction word + 边",
     "explanation": "The suffix 们 marks plural people, while 边 attaches to direction words to form location words.",
     "example_en": "Hello, classmates!"
   },
   "g007": {
-    "title_en": "Separable verbs",
+    "title_en": "Words that split: 看病, 上课, 睡觉",
     "pattern": "Verb + Object, separable",
-    "explanation": "Separable verbs like 看病 and 上课 split so 了 or a measure word can go between the parts.",
-    "example_en": "He went to the hospital to see a doctor."
+    "explanation": "Separable verbs like 看病 and 上课 split so 了 or a counting word can go between the parts.",
+    "example_en": "He went to the hospital to see a doctor.",
+    "pattern_plain": "Verb + thing (splits apart)"
   },
   "g008": {
     "title_en": "Question pronouns",
@@ -24,10 +25,11 @@
     "example_en": "How old is your younger brother?"
   },
   "g009": {
-    "title_en": "Personal pronouns",
+    "title_en": "Words for people: 我, 你, 您…",
     "pattern": "Pronoun + Verb",
     "explanation": "Personal pronouns refer to the speaker, the listener, or other people; 您 is the polite form of 你.",
-    "example_en": "I am a student."
+    "example_en": "I am a student.",
+    "pattern_plain": "Who + verb"
   },
   "g010": {
     "title_en": "Demonstrative pronouns",
@@ -38,68 +40,70 @@
   "g011": {
     "title_en": "Numbers",
     "pattern": "Number (+ Measure + Noun)",
-    "explanation": "Numbers count quantities; before a measure word, two is 两 rather than 二.",
+    "explanation": "Numbers count quantities; before a counting word, two is 两 rather than 二.",
     "example_en": "one, two hundred, fifty-eight, one hundred and six, two thousand three hundred and fifty, half past nine, half an hour"
   },
   "g012": {
-    "title_en": "Measure words for nouns",
+    "title_en": "Counting words for nouns",
     "pattern": "Number + Measure + Noun",
-    "explanation": "Measure words like 本, 个, and 件 stand between a number and its noun.",
+    "explanation": "Counting words like 本, 个, and 件 stand between a number and its noun.",
     "example_en": "This book is a Chinese book."
   },
   "g013": {
-    "title_en": "Borrowed measure word 杯",
+    "title_en": "Borrowed counting word 杯",
     "pattern": "Number + 杯 + Noun",
-    "explanation": "The noun 杯 'cup' is borrowed as a measure word for drinks, as in 一杯茶.",
+    "explanation": "The noun 杯 'cup' is borrowed as a counting word for drinks, as in 一杯茶.",
     "example_en": "Have a cup of tea."
   },
   "g015": {
-    "title_en": "Degree adverbs",
+    "title_en": "Words that show degree: 很, 太, 非常",
     "pattern": "Degree adverb + Adjective/Verb",
     "explanation": "Degree adverbs like 很, 太, and 非常 before an adjective or verb show how strong a quality is.",
-    "example_en": "I like learning Chinese very much."
+    "example_en": "I like learning Chinese very much.",
+    "pattern_plain": "Degree word + adjective/verb"
   },
   "g016": {
-    "title_en": "Range adverb 都",
+    "title_en": "都: all, every one",
     "pattern": "Plural subject + 都 + Verb",
     "explanation": "The adverb 都 before the verb means 'all' and covers everyone or everything mentioned before it.",
     "example_en": "We all study Chinese."
   },
   "g018": {
-    "title_en": "Frequency adverb 再",
+    "title_en": "再: again (not yet happened)",
     "pattern": "再 + Verb",
     "explanation": "The adverb 再 before a verb means 'again' for a repeated action that has not happened yet.",
     "example_en": "I want to buy another one."
   },
   "g019": {
-    "title_en": "Linking adverbs 还 and 也",
+    "title_en": "还 and 也: still, also",
     "pattern": "Subject + 还/也 + Verb",
     "explanation": "也 adds 'also' and 还 adds 'also' or 'still' when linking a second, parallel statement.",
     "example_en": "I want noodles, and I also want steamed buns."
   },
   "g020": {
-    "title_en": "Negative adverbs",
+    "title_en": "Not: 不, 没, 没有, 不要",
     "pattern": "不/没(有) + Verb/Adjective",
     "explanation": "不 negates present or habitual states, while 没(有) negates possession and completed actions.",
     "example_en": "She is not a teacher."
   },
   "g022": {
-    "title_en": "Prepositions 和 and 对",
+    "title_en": "和 and 对: with; to, toward",
     "pattern": "和 + Person + Verb; 对 + Person + Verb",
     "explanation": "和 introduces the person you do something with, and 对 introduces the person you act toward.",
     "example_en": "I did not go to the supermarket with her."
   },
   "g023": {
-    "title_en": "Conjunction 和",
+    "title_en": "和: and",
     "pattern": "Noun + 和 + Noun",
     "explanation": "The conjunction 和 links two nouns or noun phrases and means 'and'.",
     "example_en": "My older sister and I both like singing."
   },
   "g024": {
-    "title_en": "Possessive particle 的",
+    "title_en": "的: possession and linking",
     "pattern": "Noun/Pronoun + 的 + Noun",
     "explanation": "The particle 的 marks possession or a modifying relation before a noun.",
-    "example_en": "Is this your phone?"
+    "example_en": "Is this your phone?",
+    "pattern_plain": "Owner + 的 + thing"
   },
   "g025": {
     "title_en": "了 for a completed action",
@@ -108,13 +112,13 @@
     "example_en": "Today we learned ten Chinese characters."
   },
   "g026": {
-    "title_en": "Sentence-final particles",
+    "title_en": "Endings 吧, 了, 吗, 呢",
     "pattern": "Sentence + 吧/了/吗/呢",
     "explanation": "Final particles 吧, 了, 吗, and 呢 mark suggestion, change, question, and ongoing context.",
     "example_en": "Let us go."
   },
   "g028": {
-    "title_en": "Coordinate phrase",
+    "title_en": "Joining words with 和: 茶和咖啡",
     "pattern": "Word + 和/或 + Word",
     "explanation": "A coordinate phrase joins two words of the same type with 和, 或, or nothing.",
     "example_en": "older brothers and sisters, today and tomorrow, have or not"
@@ -123,10 +127,11 @@
     "title_en": "Describing a noun with 的",
     "pattern": "Modifier + (的) + Head",
     "explanation": "A describing word comes before the noun or verb it describes: 红苹果, 慢慢走.",
-    "example_en": "a good friend, my schoolbag, like very much"
+    "example_en": "a good friend, my schoolbag, like very much",
+    "pattern_plain": "Describing word + (的) + noun"
   },
   "g030": {
-    "title_en": "Verb-object phrase",
+    "title_en": "Action + thing: 吃饭, 看书",
     "pattern": "Verb + Object",
     "explanation": "A verb-object phrase pairs an action verb with the thing it acts on.",
     "example_en": "buy things, return to school, go to the company"
@@ -135,73 +140,82 @@
     "title_en": "Building a sentence: subject + comment",
     "pattern": "Subject + Predicate",
     "explanation": "A small subject-and-comment phrase (他写书) can sit inside a bigger sentence, but on its own it is not a complete sentence.",
-    "example_en": "we study, the child is happy, the room is big"
+    "example_en": "we study, the child is happy, the room is big",
+    "pattern_plain": "Who/what + what is said about it"
   },
   "g032": {
-    "title_en": "Number-measure phrase",
+    "title_en": "A number + counting word: 三本书",
     "pattern": "Number + Measure",
-    "explanation": "A number-measure phrase combines a number with a measure word and acts like a noun.",
+    "explanation": "A number-measure phrase combines a number with a counting word and acts like a noun.",
     "example_en": "one cup, two of them"
   },
   "g033": {
-    "title_en": "Prepositional phrase",
+    "title_en": "从, 对, 给 + noun: where, with, for",
     "pattern": "Preposition + Noun",
     "explanation": "A prepositional phrase puts a preposition before a noun to show place, target, or company.",
-    "example_en": "study at school, say to the teacher, speak Chinese with a friend"
+    "example_en": "study at school, say to the teacher, speak Chinese with a friend",
+    "pattern_plain": "从/对/给 + noun"
   },
   "g034": {
-    "title_en": "Locality phrase",
+    "title_en": "上面, 里面, 下边: position words",
     "pattern": "Noun + 方位词",
     "explanation": "A locality phrase puts a direction word like 上, 里, or 下边 after a noun to show position.",
-    "example_en": "on the table, in the restaurant, under the chair"
+    "example_en": "on the table, in the restaurant, under the chair",
+    "pattern_plain": "Noun + position word (上, 里, 下边)"
   },
   "g035": {
-    "title_en": "Noun as subject",
+    "title_en": "Who or what a sentence is about",
     "pattern": "Noun phrase + Predicate",
     "explanation": "A noun, pronoun, or noun phrase can serve as the subject of a sentence.",
-    "example_en": "The movie is very good."
+    "example_en": "The movie is very good.",
+    "pattern_plain": "Person/thing + comment"
   },
   "g036": {
-    "title_en": "Saying what something is: subject + noun",
+    "title_en": "Saying what something is",
     "pattern": "Subject + Noun phrase",
     "explanation": "A noun, pronoun, number or measure phrase can follow the subject directly, mainly for dates, age and price.",
-    "example_en": "Tomorrow is Wednesday."
+    "example_en": "Tomorrow is Wednesday.",
+    "pattern_plain": "Subject + naming word"
   },
   "g037": {
-    "title_en": "Saying what happens: subject + verb",
+    "title_en": "Saying what happens or how it is",
     "pattern": "Subject + Verb/Adjective (+ Object)",
     "explanation": "A verb or adjective phrase can be the main part of a sentence: 他来了, 天气很好.",
     "example_en": "The teacher has come."
   },
   "g038": {
-    "title_en": "Noun as object",
+    "title_en": "What the action is done to",
     "pattern": "Verb + Noun phrase",
     "explanation": "A noun, pronoun, or noun phrase can serve as the object after a verb.",
-    "example_en": "I drink tea."
+    "example_en": "I drink tea.",
+    "pattern_plain": "Verb + thing"
   },
   "g039": {
     "title_en": "Attributives",
     "pattern": "Attributive + 的 + Noun",
     "explanation": "Nouns, adjective phrases, and measure phrases can modify a noun as its attributive.",
-    "example_en": "She cannot sing Chinese songs."
+    "example_en": "She cannot sing Chinese songs.",
+    "pattern_plain": "Describing phrase + 的 + noun"
   },
   "g040": {
-    "title_en": "Adverbials",
+    "title_en": "Before the verb: how, when and where",
     "pattern": "Adverb/Time/Place + Verb",
     "explanation": "Adverbs and words for time or place can stand before the verb as adverbials.",
-    "example_en": "They are all Chinese students."
+    "example_en": "They are all Chinese students.",
+    "pattern_plain": "Time/place word + verb"
   },
   "g041": {
     "title_en": "Counting how often (次/下/遍)",
     "pattern": "Verb + Number + 次/下/遍",
-    "explanation": "A verb plus a number and an action measure word states how many times an action happens.",
+    "explanation": "A verb plus a number and an action counting word states how many times an action happens.",
     "example_en": "Take a short rest."
   },
   "g046": {
     "title_en": "Declarative sentence",
     "pattern": "Subject + Predicate",
     "explanation": "A declarative sentence states a fact or an opinion and ends with a full stop.",
-    "example_en": "She is my friend."
+    "example_en": "She is my friend.",
+    "pattern_plain": "Who/what + what is said about it"
   },
   "g047": {
     "title_en": "Yes-no question",
@@ -216,7 +230,7 @@
     "example_en": "What country is he from?"
   },
   "g050": {
-    "title_en": "Imperative sentence",
+    "title_en": "Telling someone to do something",
     "pattern": "Verb (+ 吧/请)",
     "explanation": "An imperative sentence tells someone to do or not do something, often with 请 or 吧.",
     "example_en": "Please sit down."
@@ -264,7 +278,7 @@
     "example_en": "I go to Shanghai by plane."
   },
   "g058": {
-    "title_en": "Double-object sentence",
+    "title_en": "Two things after the verb: 给我一本书",
     "pattern": "Subject + Verb + Object1 + Object2",
     "explanation": "Some verbs take two objects: a person who receives and the thing given.",
     "example_en": "The teacher gave me a book."
@@ -294,7 +308,7 @@
     "example_en": "Teacher Wang is making a phone call."
   },
   "g068": {
-    "title_en": "Ordinals with 第",
+    "title_en": "第 + number: first, second, third",
     "pattern": "第 + Number",
     "explanation": "The prefix 第 before a number forms an ordinal number: first, second, third.",
     "example_en": "Today we study lesson six."
@@ -318,79 +332,83 @@
     "example_en": "Why does he study so well?"
   },
   "g081": {
-    "title_en": "Measure words for people and things",
+    "title_en": "Counting words for people and things",
     "pattern": "Number + 条/位/间/名 + Noun",
-    "explanation": "Measure words like 条, 位, 间, and 名 pair with particular nouns.",
+    "explanation": "Counting words like 条, 位, 间, and 名 pair with particular nouns.",
     "example_en": "one pair of trousers, one teacher, one classroom, one student"
   },
   "g082": {
-    "title_en": "Borrowed measure word 包",
+    "title_en": "Borrowed counting word 包",
     "pattern": "Number + 包 + Noun",
-    "explanation": "The noun 包 'bag' is borrowed as a measure word for bagged goods.",
+    "explanation": "The noun 包 'bag' is borrowed as a counting word for bagged goods.",
     "example_en": "a bag of clothes, a bag of books"
   },
   "g086": {
-    "title_en": "Time adverbs",
+    "title_en": "Time words: 已经, 快, 正在",
     "pattern": "Time adverb + Verb",
     "explanation": "Time adverbs like 已经, 快, and 正在 place an action at a point or stage in time.",
-    "example_en": "He has not gotten up yet."
+    "example_en": "He has not gotten up yet.",
+    "pattern_plain": "Time word + verb"
   },
   "g089": {
-    "title_en": "Linking adverbs 再 and 就",
+    "title_en": "再 and 就: linking two actions",
     "pattern": "Verb1 + 再/就 + Verb2",
     "explanation": "再 links a later action after another, and 就 marks an immediate or resulting action.",
     "example_en": "I will rest a while and then work."
   },
   "g090": {
-    "title_en": "Emphatic adverbs 都, 就, 还是",
+    "title_en": "都, 就 and 还是: emphasis and choice",
     "pattern": "都/就 + Number + 了",
     "explanation": "The adverbs 都 and 就 stress that a point has already been reached, and 还是 suggests a choice.",
     "example_en": "It is already twelve, so go to sleep."
   },
   "g091": {
-    "title_en": "Preposition 从: from",
+    "title_en": "从: from",
     "pattern": "从 + Time/Place + Verb",
     "explanation": "The preposition 从 marks the starting point in time or space.",
     "example_en": "We have class from eight to twelve."
   },
   "g093": {
-    "title_en": "Preposition 从: through",
+    "title_en": "从: through, via",
     "pattern": "从 + Place + Verb",
     "explanation": "从 also marks the route or point that a movement passes through.",
     "example_en": "This bus route does not pass the school gate."
   },
   "g096": {
-    "title_en": "Preposition 跟: with",
+    "title_en": "跟: with",
     "pattern": "跟 + Person + Verb",
     "explanation": "The preposition 跟 introduces the person one does something together with.",
     "example_en": "Tell me about your hobbies."
   },
   "g097": {
-    "title_en": "Preposition 因为: because of",
+    "title_en": "因为: because of",
     "pattern": "因为 + Noun + Clause",
     "explanation": "The preposition 因为 introduces a noun as the cause of a result.",
-    "example_en": "Because of Chinese films, I started learning Chinese."
+    "example_en": "Because of Chinese films, I started learning Chinese.",
+    "pattern_plain": "因为 + noun + A"
   },
   "g098": {
-    "title_en": "Conjunction 跟: and",
+    "title_en": "跟: and",
     "pattern": "Noun + 跟 + Noun",
     "explanation": "The conjunction 跟 links two nouns and means 'and' or 'with'.",
     "example_en": "Neither Dad nor Mom is at home."
   },
   "g099": {
-    "title_en": "Sentence-linking conjunctions",
+    "title_en": "Words that link sentences: 但是, 虽然, 所以",
     "pattern": "Clause, 但/所以 + Clause",
     "explanation": "Words like 但是, 虽然 and 所以 join two parts of a sentence to show contrast or cause.",
-    "example_en": "The food at this restaurant is delicious, but a bit expensive."
+    "example_en": "The food at this restaurant is delicious, but a bit expensive.",
+    "pattern_plain": "A，但/所以 B"
   },
   "g100": {
-    "title_en": "Structural particles 得 and 地",
+    "title_en": "得 and 地: how an action is done",
     "pattern": "Verb + 得 + Complement; Adverb + 地 + Verb",
     "explanation": "得 links a verb to what follows it, while 地 links a describing word to the verb it describes: 慢慢地走.",
-    "example_en": "He speaks Chinese very well."
+    "example_en": "He speaks Chinese very well.",
+    "pattern_plain": "Verb + 得 + result; how-word + 地 + verb"
   },
   "g103": {
-    "title_en": "Final particles 呢, 吧, 的, 啊",
+    "title_en": "Endings 呢, 吧, 的, 啊",
     "pattern": "Sentence + 呢/吧/的/啊",
     "explanation": "These final particles soften a question, a suggestion, a statement, or an exclamation.",
     "example_en": "Why is she not at home?"
@@ -399,13 +417,15 @@
     "title_en": "Verb + extra detail",
     "pattern": "Verb + Complement",
     "explanation": "Verb + extra detail: a result (吃完), a direction (走进来) or a degree (好得很).",
-    "example_en": "understand by hearing, go back, run very fast, wait a moment"
+    "example_en": "understand by hearing, go back, run very fast, wait a moment",
+    "pattern_plain": "Verb + result"
   },
   "g105": {
-    "title_en": "的-phrase",
+    "title_en": "…的: 'the one that…'",
     "pattern": "Modifier + 的",
     "explanation": "A describing word + 的 names 'the one that...': 我买的书 'the book I bought'.",
-    "example_en": "the teacher's, the white one, the cheap one, the one Mom made"
+    "example_en": "the teacher's, the white one, the cheap one, the one Mom made",
+    "pattern_plain": "Describing phrase + 的"
   },
   "g106": {
     "title_en": "Two verb phrases in one sentence",
@@ -414,46 +434,51 @@
     "example_en": "come to class, go to Shanghai for a trip, take the subway to school"
   },
   "g107": {
-    "title_en": "The object does the next action",
+    "title_en": "Doing two actions with one person: 请他吃饭",
     "pattern": "Verb1 + Object + Verb2",
     "explanation": "The object of the first verb is also the doer of the second: 请他吃饭 'invite him to eat'.",
     "example_en": "invite him to come, ask a friend to help, have Mom wash clothes"
   },
   "g108": {
-    "title_en": "Noun phrase",
+    "title_en": "Describing a thing: a word + noun",
     "pattern": "Modifier + Noun",
     "explanation": "A noun phrase has a noun at its center and can serve as subject or object.",
-    "example_en": "a new computer, the teacher's book, a train ticket, a boy, two of them, this room"
+    "example_en": "a new computer, the teacher's book, a train ticket, a boy, two of them, this room",
+    "pattern_plain": "Describing word + noun"
   },
   "g109": {
-    "title_en": "Verb phrase",
+    "title_en": "Action words at the centre",
     "pattern": "Verb (+ Object/Complement)",
     "explanation": "A verb phrase is built around a verb and can be the main part of a sentence: 我学习中文.",
-    "example_en": "write Chinese characters, understand, go back, often go online, may go in"
+    "example_en": "write Chinese characters, understand, go back, often go online, may go in",
+    "pattern_plain": "Verb (+ object/result)"
   },
   "g110": {
-    "title_en": "Adjective phrase",
+    "title_en": "Saying how something is: degree word + adjective",
     "pattern": "Adverb + Adjective",
     "explanation": "An adjective phrase centers on an adjective and describes a quality or state.",
-    "example_en": "very tired, extremely busy, a little slower"
+    "example_en": "very tired, extremely busy, a little slower",
+    "pattern_plain": "Degree word + adjective"
   },
   "g115": {
-    "title_en": "Patient as subject",
+    "title_en": "Putting the receiver first",
     "pattern": "Object + Verb + 了/完",
     "explanation": "The thing acted on can stand as the subject of a passive-sense sentence.",
     "example_en": "All the fruit has been eaten."
   },
   "g116": {
-    "title_en": "Describing someone with a noun phrase",
+    "title_en": "Describing someone: 他高高的个子",
     "pattern": "Subject + Noun Phrase",
     "explanation": "A noun phrase after the subject describes someone: 他高高的个子 'he has a tall build'.",
-    "example_en": "She is tall, has big eyes, and is very pretty."
+    "example_en": "She is tall, has big eyes, and is very pretty.",
+    "pattern_plain": "Subject + description"
   },
   "g117": {
     "title_en": "Using an action + 的 to describe a noun",
     "pattern": "Verb Phrase + 的 + Noun",
     "explanation": "An action + 的 describes the noun after it: 我买的书 'the book I bought'.",
-    "example_en": "Who is that girl singing?"
+    "example_en": "Who is that girl singing?",
+    "pattern_plain": "Verb + 的 + noun"
   },
   "g118": {
     "title_en": "How an action turns out (错/懂/好/完)",
@@ -477,7 +502,8 @@
     "title_en": "Direction with 出来/起来/过来",
     "pattern": "Verb + 出来/起来/过来 etc.",
     "explanation": "Two direction words combine to show the path of movement: 跑出来, 走上来.",
-    "example_en": "The bus is coming; everyone get on."
+    "example_en": "The bus is coming; everyone get on.",
+    "pattern_plain": "Verb + 出来 / 起来 / 过来 (out, up, over)"
   },
   "g122": {
     "title_en": "Describing how an action goes with 得",
@@ -504,7 +530,7 @@
     "example_en": "Am I going alone, or are you coming with me?"
   },
   "g127": {
-    "title_en": "Negative imperative with 别",
+    "title_en": "别: don't do it",
     "pattern": "别 + Verb",
     "explanation": "别 before a verb tells someone not to do something.",
     "example_en": "It is raining, so do not go out."
@@ -564,7 +590,7 @@
     "example_en": "Mom told me to go to the supermarket to buy fruit."
   },
   "g137": {
-    "title_en": "Double object with 给",
+    "title_en": "Who gets what: 他给我一本书",
     "pattern": "Subject + Verb + 给 + Person + Thing",
     "explanation": "The verb 给 introduces the receiver before the thing that is given.",
     "example_en": "Dad gave me a new phone."
@@ -588,13 +614,13 @@
     "example_en": "They are eating right now."
   },
   "g145": {
-    "title_en": "Ordinals with measure words",
+    "title_en": "Order with numbers: 三楼, 第二次",
     "pattern": "Number + Measure",
-    "explanation": "A number before a measure word can name an ordinal position, as in 三楼 'third floor'.",
+    "explanation": "A number before a counting word can name an ordinal position, as in 三楼 'third floor'.",
     "example_en": "My room is on the third floor."
   },
   "g150": {
-    "title_en": "Suffixes -家, -子, -员",
+    "title_en": "Endings -家, -子, -员",
     "pattern": "Noun stem + 家/子/员",
     "explanation": "These suffixes form nouns for people or things: 画家 'painter', 桌子 'table', 服务员 'waiter'.",
     "example_en": "Have you heard of this painter?"
@@ -630,97 +656,99 @@
     "example_en": "I am not sure; ask someone else."
   },
   "g160": {
-    "title_en": "Measure words for objects",
+    "title_en": "Counting words for objects",
     "pattern": "Number + Measure + Noun",
-    "explanation": "Different measure words pair with particular nouns: 把 for umbrellas, 张 for paper, 辆 for vehicles.",
+    "explanation": "Different counting words pair with particular nouns: 把 for umbrellas, 张 for paper, 辆 for vehicles.",
     "example_en": "It is raining; remember to bring an umbrella."
   },
   "g161": {
-    "title_en": "Borrowed measure words 碗 and 盘",
+    "title_en": "Borrowed counting words 碗 and 盘",
     "pattern": "Number + 碗/盘 + Noun",
     "explanation": "The nouns 碗 'bowl' and 盘 'plate' are borrowed to measure food.",
     "example_en": "I want a bowl of noodles and a bowl of rice."
   },
   "g162": {
-    "title_en": "Action measure words",
+    "title_en": "Action counting words",
     "pattern": "Verb + Number + 口/回/遍/声",
-    "explanation": "Action measure words count how many times a movement or utterance happens.",
+    "explanation": "Action counting words count how many times a movement or utterance happens.",
     "example_en": "He took a sip of tea and then started working."
   },
   "g163": {
-    "title_en": "Reduplicated measure words",
+    "title_en": "Reduplicated counting words",
     "pattern": "Measure + Measure",
-    "explanation": "A repeated measure word means 'every one' of the group.",
+    "explanation": "A repeated counting word means 'every one' of the group.",
     "example_en": "Every one of these apples is big."
   },
   "g164": {
-    "title_en": "Degree adverbs",
+    "title_en": "Degree words: 比较, 更, 特别",
     "pattern": "Degree adverb + Adjective",
     "explanation": "Degree adverbs like 更, 挺, and 特别 fine-tune how strong an adjective is.",
-    "example_en": "The content of this book is fairly simple, so I read it quickly."
+    "example_en": "The content of this book is fairly simple, so I read it quickly.",
+    "pattern_plain": "Degree word + adjective"
   },
   "g165": {
-    "title_en": "Range adverbs",
+    "title_en": "Only, all and together: 只, 一共, 就",
     "pattern": "只/一共/就 + Verb",
     "explanation": "Range adverbs like 只, 一共, and 就 limit or total the scope of what is said.",
     "example_en": "I only want two jin of apples, nothing else."
   },
   "g166": {
-    "title_en": "Time adverbs",
+    "title_en": "Time words: 才, 刚, 一直",
     "pattern": "才/刚/一直 + Verb",
     "explanation": "Time adverbs like 才, 刚, and 一直 place an action in time or show its duration.",
     "example_en": "He has just gotten home and has not eaten yet."
   },
   "g167": {
-    "title_en": "Frequency adverbs",
+    "title_en": "How often: 总, 又, 常常",
     "pattern": "总/又/常常 + Verb",
     "explanation": "Frequency adverbs like 总, 又, and 常常 state how often an action occurs.",
     "example_en": "Whenever winter comes, the child is always getting sick."
   },
   "g169": {
-    "title_en": "Modal adverbs",
+    "title_en": "大概, 必须, 好像: how sure?",
     "pattern": "大概/必须/好像 + Verb",
     "explanation": "Modal adverbs like 大概, 必须, and 好像 express certainty, obligation, or appearance.",
     "example_en": "He has probably already gone home."
   },
   "g170": {
-    "title_en": "Tone adverbs",
+    "title_en": "当然, 其实, 终于: the speaker's attitude",
     "pattern": "当然/其实/终于 + Verb",
     "explanation": "Tone adverbs like 当然, 其实, and 终于 show the speaker's attitude toward the statement.",
     "example_en": "Of course I am willing to help you."
   },
   "g171": {
-    "title_en": "Negative adverbs 不必 and 不用",
+    "title_en": "不必 and 不用: don't need to",
     "pattern": "不必/不用 + Verb",
     "explanation": "不必 and 不用 before a verb mean 'need not' or 'do not have to'.",
     "example_en": "You can buy tickets on your phone; you need not go to the station."
   },
   "g172": {
-    "title_en": "Prepositions 为, 向, 关于",
+    "title_en": "为, 向 and 关于: for, toward, about",
     "pattern": "为/向/关于 + Noun + Verb",
     "explanation": "为 introduces the beneficiary, 向 the target, and 关于 the topic.",
     "example_en": "Happy birthday; this is the cake I made for you."
   },
   "g173": {
-    "title_en": "Preposition 向: toward",
+    "title_en": "向: toward",
     "pattern": "向 + Place + Verb",
     "explanation": "The preposition 向 marks the direction in which a movement goes.",
     "example_en": "He walked toward the door, as if ready to leave."
   },
   "g174": {
-    "title_en": "Prepositions 为了 and 为",
+    "title_en": "为了 and 为: for; in order to",
     "pattern": "为了 + Purpose + Clause",
     "explanation": "为了 introduces a purpose or reason for an action.",
-    "example_en": "For good health, we should keep exercising."
+    "example_en": "For good health, we should keep exercising.",
+    "pattern_plain": "为了 + purpose + A"
   },
   "g175": {
-    "title_en": "Prepositions 把 and 被",
+    "title_en": "把 and 被: handling things and who did it",
     "pattern": "把 + Object + Verb; 被 + Doer + Verb",
     "explanation": "把 marks the object being handled, while 被 marks the doer in a passive sentence.",
     "example_en": "Put the box here."
   },
   "g177": {
-    "title_en": "Conjunctions 或 and 或者",
+    "title_en": "或 and 或者: or",
     "pattern": "A + 或/或者 + B",
     "explanation": "或 and 或者 link alternatives in a statement and mean 'or'.",
     "example_en": "I am fine with tea or coffee."
@@ -729,10 +757,11 @@
     "title_en": "If and only-if connectors (只有/只要/如果)",
     "pattern": "只有/只要/如果 + Clause",
     "explanation": "Words like 只有, 只要 and 如果 set the condition in one part of the sentence: 只要下雨，我就不去.",
-    "example_en": "Only if we all think of a solution can we solve this problem."
+    "example_en": "Only if we all think of a solution can we solve this problem.",
+    "pattern_plain": "只有/只要/如果 + A"
   },
   "g180": {
-    "title_en": "Appositive phrase",
+    "title_en": "Two names for the same thing: 首都北京",
     "pattern": "Noun + Noun (same referent)",
     "explanation": "An appositive phrase places two expressions for the same thing side by side.",
     "example_en": "the capital Beijing, she alone, we students"
@@ -741,7 +770,8 @@
     "title_en": "Verb/adjective + extra detail",
     "pattern": "Verb/Adjective + Complement",
     "explanation": "This adds a degree or result after a verb or adjective: 好得很, 说清楚.",
-    "example_en": "extremely pretty, exhausted, cannot read it, able to finish writing"
+    "example_en": "extremely pretty, exhausted, cannot read it, able to finish writing",
+    "pattern_plain": "Verb/adjective + result"
   },
   "g182": {
     "title_en": "Reduplicated quantity phrases",
@@ -750,40 +780,43 @@
     "example_en": "Work should be done step by step."
   },
   "g184": {
-    "title_en": "Fixed phrase 不一会儿",
+    "title_en": "不一会儿: in a moment",
     "pattern": "不一会儿 + Clause",
     "explanation": "不一会儿 means 'in a moment' or 'before long' and introduces a quick result.",
-    "example_en": "Before long, Principal Zhang arrived."
+    "example_en": "Before long, Principal Zhang arrived.",
+    "pattern_plain": "不一会儿 + A"
   },
   "g191": {
-    "title_en": "Fixed phrase 不怎么样",
+    "title_en": "不怎么样: not very good",
     "pattern": "不怎么样",
     "explanation": "不怎么样 means 'not very good' and evaluates something mildly negatively.",
     "example_en": "I think these photos were not taken very well."
   },
   "g195": {
-    "title_en": "Emphatic negation with 一...也",
+    "title_en": "一…也/都 + 不/没: not even one",
     "pattern": "一 + Measure + 也/都 + 不/没 + Verb",
-    "explanation": "一 plus a measure word and 也/都 before a negative verb means 'not even one'.",
+    "explanation": "一 plus a counting word and 也/都 before a negative verb means 'not even one'.",
     "example_en": "Before coming to China, I could not speak a single sentence of Chinese."
   },
   "g196": {
-    "title_en": "Emphatic 一点儿也不",
+    "title_en": "一点儿也不: not at all",
     "pattern": "一点儿也不 + Adjective/Verb",
     "explanation": "一点儿也不 means 'not at all' and denies a quality completely.",
     "example_en": "The exam is coming; why are you not worried at all?"
   },
   "g202": {
-    "title_en": "Verb or adjective as subject",
+    "title_en": "An action or quality as the topic",
     "pattern": "Verb/Adjective + Predicate",
     "explanation": "A verb or adjective phrase can serve as the subject of a sentence.",
-    "example_en": "Crying is no use."
+    "example_en": "Crying is no use.",
+    "pattern_plain": "Verb/adjective + comment"
   },
   "g203": {
-    "title_en": "Using a whole action as the subject",
+    "title_en": "A whole action as the topic",
     "pattern": "Clause + Predicate",
     "explanation": "A whole action can be the subject of a judgement: 你去比较好 'it is better that you go'.",
-    "example_en": "It is also fine if you come."
+    "example_en": "It is also fine if you come.",
+    "pattern_plain": "Topic + comment"
   },
   "g204": {
     "title_en": "Multiple attributives",
@@ -831,7 +864,8 @@
     "title_en": "Rhetorical question 不是...吗",
     "pattern": "不是 + Clause + 吗？",
     "explanation": "不是...吗 asks a rhetorical question that actually confirms the statement.",
-    "example_en": "Haven't you already finished your homework?"
+    "example_en": "Haven't you already finished your homework?",
+    "pattern_plain": "不是 + A + 吗？"
   },
   "g215": {
     "title_en": "把-sentence: placement",
@@ -849,16 +883,17 @@
     "title_en": "把-sentence: result",
     "pattern": "Subject + 把 + Object + Verb + Complement",
     "explanation": "把 moves the affected thing before the verb, and the end of the sentence says what happened to it.",
-    "example_en": "I have already prepared dinner."
+    "example_en": "I have already prepared dinner.",
+    "pattern_plain": "Subject + 把 + object + verb + result"
   },
   "g218": {
-    "title_en": "Passive with 被 and doer",
+    "title_en": "被: say who did it",
     "pattern": "Subject + 被 + Doer + Verb + Other",
     "explanation": "被 marks the doer of an action that happens to the subject.",
     "example_en": "My dictionary was borrowed by a friend."
   },
   "g219": {
-    "title_en": "Passive with 被",
+    "title_en": "被: something is done to it",
     "pattern": "Subject + 被 + Verb + Other",
     "explanation": "被 before a verb shows the subject receives an action, with or without the doer.",
     "example_en": "The homework on the desk was taken away."
@@ -921,7 +956,8 @@
     "title_en": "Repeated-verb sentence",
     "pattern": "Subject + Verb + Object + Verb + Complement",
     "explanation": "The verb is repeated around the object so extra detail can go at the end: 吃饭吃得很慢.",
-    "example_en": "We played basketball all afternoon yesterday."
+    "example_en": "We played basketball all afternoon yesterday.",
+    "pattern_plain": "Subject + verb + object + verb + result"
   },
   "g246": {
     "title_en": "Demonstratives 各 and 任何",
@@ -930,133 +966,143 @@
     "example_en": "On this question, the students each have their own views."
   },
   "g247": {
-    "title_en": "Specific noun measure words",
+    "title_en": "Specific noun counting words",
     "pattern": "Number + Measure + Noun",
-    "explanation": "These measure words pair with beer, bags, trees, machines, and pictures.",
+    "explanation": "These counting words pair with beer, bags, trees, machines, and pictures.",
     "example_en": "Last night Lao Zhang bought a dozen beers."
   },
   "g248": {
-    "title_en": "Borrowed measure words 脸, 手, 盒",
+    "title_en": "Borrowed counting words 脸, 手, 盒",
     "pattern": "Number + 脸/手/盒 + Noun",
     "explanation": "Nouns like 脸, 手, and 盒 are borrowed to measure what fills or covers them.",
     "example_en": "Holding the gift, she ran in with a face full of excitement."
   },
   "g249": {
-    "title_en": "Action measure words 场, 顿, 趟",
+    "title_en": "Action counting words 场, 顿, 趟",
     "pattern": "Verb + Number + 场/顿/趟",
     "explanation": "场 counts events, 顿 counts meals or scoldings, and 趟 counts trips.",
     "example_en": "David took part in a cultural event and experienced food and music."
   },
   "g250": {
-    "title_en": "Degree adverbs",
+    "title_en": "Degree words: 十分, 更加, 尤其",
     "pattern": "Degree adverb + Adjective/Verb",
     "explanation": "Degree adverbs like 十分, 更加, and 尤其 adjust the strength or focus of a quality.",
-    "example_en": "She thanked us very excitedly."
+    "example_en": "She thanked us very excitedly.",
+    "pattern_plain": "Degree word + adjective/verb"
   },
   "g251": {
-    "title_en": "Range adverbs",
+    "title_en": "Only and all: 共, 全, 仅, 至少",
     "pattern": "共/全/仅 + Verb/Number",
     "explanation": "Range adverbs like 共, 全, and 仅 total or limit the scope.",
     "example_en": "How much do tuition and living costs total for one year of university?"
   },
   "g252": {
-    "title_en": "Time adverbs",
+    "title_en": "Time words: 按时, 从来, 忽然",
     "pattern": "Time adverb + Verb",
     "explanation": "Time adverbs like 按时, 从来, and 忽然 place an action in time or sequence.",
-    "example_en": "Time is tight, but we must finish the task on time."
+    "example_en": "Time is tight, but we must finish the task on time.",
+    "pattern_plain": "Time word + verb"
   },
   "g253": {
-    "title_en": "Frequency adverbs",
+    "title_en": "How often and again: 重新, 往往, 偶尔",
     "pattern": "重新/往往/偶尔 + Verb",
     "explanation": "Frequency adverbs like 重新, 往往, and 偶尔 state how often or how newly an action occurs.",
     "example_en": "We need to reschedule the meeting time."
   },
   "g254": {
-    "title_en": "Manner adverbs",
+    "title_en": "How it is done: 故意, 互相",
     "pattern": "故意/互相 + Verb",
     "explanation": "Manner adverbs like 故意 and 互相 describe how an action is carried out.",
     "example_en": "I am really sorry; I did not do it on purpose, so please do not be angry."
   },
   "g256": {
-    "title_en": "Modal adverbs 也许 and 恐怕",
+    "title_en": "也许 and 恐怕: maybe, I'm afraid",
     "pattern": "也许/恐怕 + Clause",
     "explanation": "也许 expresses possibility, and 恐怕 expresses a worried guess.",
-    "example_en": "You can add a little sugar; the taste may be good."
+    "example_en": "You can add a little sugar; the taste may be good.",
+    "pattern_plain": "也许/恐怕 + A"
   },
   "g257": {
-    "title_en": "Tone adverbs",
+    "title_en": "才, 就, 竟然, 到底: surprise and certainty",
     "pattern": "Tone adverb + Verb/Adjective",
     "explanation": "Tone adverbs like 竟然, 到底, and 确实 show surprise, insistence, or certainty.",
-    "example_en": "Yesterday's match was really exciting!"
+    "example_en": "Yesterday's match was really exciting!",
+    "pattern_plain": "Attitude word + verb/adjective"
   },
   "g258": {
-    "title_en": "Prepositions of time and place",
+    "title_en": "自, 当, 由, 随着: time and place",
     "pattern": "自/当/随着 + Noun/Clause",
     "explanation": "Prepositions like 自, 当, and 随着 mark a starting point or a changing circumstance.",
-    "example_en": "Since 1978, China has undergone great changes."
+    "example_en": "Since 1978, China has undergone great changes.",
+    "pattern_plain": "自/当/随着 + noun/A"
   },
   "g259": {
-    "title_en": "Prepositions of agent and object",
+    "title_en": "将, 由, 叫, 让: who does what",
     "pattern": "将 + Object + Verb; 由/叫/让 + Doer",
     "explanation": "将 marks the object, while 由, 叫, and 让 introduce the doer.",
     "example_en": "When leaving the classroom, please take the trash and close the doors and windows."
   },
   "g260": {
-    "title_en": "Preposition 由于",
+    "title_en": "由于: because of",
     "pattern": "由于 + Noun + Clause",
     "explanation": "The preposition 由于 introduces a noun as the cause of a result.",
-    "example_en": "Because of her last failure, she lost confidence in herself."
+    "example_en": "Because of her last failure, she lost confidence in herself.",
+    "pattern_plain": "由于 + noun + A"
   },
   "g261": {
-    "title_en": "Prepositions 对于 and 与",
+    "title_en": "对于 and 与: about; with",
     "pattern": "对于 + Noun + Clause; 与 + Noun",
     "explanation": "对于 introduces the topic, and 与 is a formal 'with' or 'and'.",
-    "example_en": "For any language, the emergence of writing is very important."
+    "example_en": "For any language, the emergence of writing is very important.",
+    "pattern_plain": "对于 + noun + A；与 + noun"
   },
   "g262": {
-    "title_en": "Prepositions of basis",
+    "title_en": "作为, 按, 按照: as; according to",
     "pattern": "作为/按照 + Noun + Clause",
     "explanation": "作为 means 'as', and 按/按照 mean 'according to'.",
-    "example_en": "As a foreigner living in China, I very much want to understand Chinese living habits."
+    "example_en": "As a foreigner living in China, I very much want to understand Chinese living habits.",
+    "pattern_plain": "作为/按照 + noun + A"
   },
   "g263": {
-    "title_en": "Conjunctions 并, 而, 与",
+    "title_en": "并, 而, 与: and, but, and",
     "pattern": "Verb + 并 + Verb; A + 与 + B",
     "explanation": "并 joins verbs, 而 joins contrasting or complementary ideas, and 与 is a formal 和.",
     "example_en": "The school agrees with and supports the students' ideas."
   },
   "g264": {
-    "title_en": "Sentence-linking conjunctions",
+    "title_en": "Words that link sentences: 此外, 既然, 甚至",
     "pattern": "Clause; 此外/既然/甚至 + Clause",
     "explanation": "Conjunctions like 此外, 既然, and 甚至 add information, reasons, or extremes.",
-    "example_en": "I have two Chinese classes daily, and besides that, I attend a cultural event once a week."
+    "example_en": "I have two Chinese classes daily, and besides that, I attend a cultural event once a week.",
+    "pattern_plain": "A；此外/既然/甚至 B"
   },
   "g265": {
-    "title_en": "Conjunctions of addition",
+    "title_en": "Adding a point: 不光, 不仅, 另外",
     "pattern": "不光/不仅 + A, 还 + B",
     "explanation": "不光 and 不仅 introduce what is not the only case, with 还 adding more.",
     "example_en": "I not only want to study Chinese but also Chinese history and culture."
   },
   "g266": {
-    "title_en": "Other particles",
+    "title_en": "等, 者, 之, 就是: other linking words",
     "pattern": "Noun + 等; Verb + 者",
     "explanation": "等 means 'and so on', 者 means 'one who', and 之 is a formal possessive.",
     "example_en": "I can speak many languages such as English, Chinese, and French."
   },
   "g267": {
-    "title_en": "Interjections 啊 and 嗯",
-    "pattern": "啊/嗯 + Clause",
+    "title_en": "啊 and 嗯: reacting aloud",
+    "pattern": "啊/嗯 + statement",
     "explanation": "啊 shows surprise, and 嗯 shows agreement or hesitation.",
-    "example_en": "Ah, so that is how it is!"
+    "example_en": "Ah, so that is how it is!",
+    "pattern_plain": "啊/嗯 + statement"
   },
   "g268": {
     "title_en": "Number + adjective + measure",
     "pattern": "Number + Adjective + Measure + Noun",
-    "explanation": "An adjective can stand between the number and measure word to describe size.",
+    "explanation": "An adjective can stand between the number and counting word to describe size.",
     "example_en": "Grandma put a small box of chocolates into her grandson's schoolbag."
   },
   "g275": {
-    "title_en": "Fixed phrase 不怎么",
+    "title_en": "不怎么: not very",
     "pattern": "不怎么 + Verb/Adjective",
     "explanation": "不怎么 means 'not very' and softens a negative evaluation.",
     "example_en": "She has never cared much about others' opinions."
@@ -1128,13 +1174,14 @@
     "example_en": "Because he did not tidy his room, Mom scolded him."
   },
   "g302": {
-    "title_en": "把-sentence with adverbial",
+    "title_en": "把 with when/where/how before the verb",
     "pattern": "Subject + 把 + Object + Adverbial + Verb",
     "explanation": "An adverbial can stand between the object and the verb in a 把-sentence.",
-    "example_en": "Do not throw the trash on the ground."
+    "example_en": "Do not throw the trash on the ground.",
+    "pattern_plain": "Subject + 把 + object + when/where/how word + verb"
   },
   "g303": {
-    "title_en": "Passive with 叫 or 让",
+    "title_en": "叫 and 让: say who did it",
     "pattern": "Subject + 叫/让 + Doer + Verb",
     "explanation": "叫 and 让 can replace 被 to mark the doer in a passive sentence.",
     "example_en": "My bicycle was borrowed by a friend."
@@ -1155,7 +1202,8 @@
     "title_en": "Making or letting something happen",
     "pattern": "Subject + 使/让 + Person + Verb Phrase",
     "explanation": "使 and 让 introduce the person who is caused to do or feel something.",
-    "example_en": "This matter made me change my impression of her."
+    "example_en": "This matter made me change my impression of her.",
+    "pattern_plain": "Subject + 使/让 + person + action"
   },
   "g307": {
     "title_en": "Comparison with 不如",
@@ -1173,7 +1221,8 @@
     "title_en": "Sequential sentence",
     "pattern": "首先 + Clause, 然后 + Clause",
     "explanation": "首先 and 然后 order two events or steps one after the other.",
-    "example_en": "First find a suitable goal, then keep studying; only then can you learn Chinese well."
+    "example_en": "First find a suitable goal, then keep studying; only then can you learn Chinese well.",
+    "pattern_plain": "首先 + A，然后 B"
   },
   "g319": {
     "title_en": "Progressive sentence with 连...也",
@@ -1185,7 +1234,8 @@
     "title_en": "Concession with X是X",
     "pattern": "X + 是 + X, 就是 + Clause",
     "explanation": "X是X concedes a point before 就是 introduces a drawback.",
-    "example_en": "These clothes are cheap, but the quality does not feel very good."
+    "example_en": "These clothes are cheap, but the quality does not feel very good.",
+    "pattern_plain": "X + 是 + X，就是 B"
   },
   "g327": {
     "title_en": "Hypothetical sentence with 要是",
@@ -1209,7 +1259,8 @@
     "title_en": "Compressed sentence",
     "pattern": "Clause + Clause (no conjunction)",
     "explanation": "Two simple sentences sit side by side tightly with no linking word; the link is understood: 你走我也走.",
-    "example_en": "If you are in a hurry, you go first."
+    "example_en": "If you are in a hurry, you go first.",
+    "pattern_plain": "Sentence A + sentence B (no linking word)"
   },
   "g338": {
     "title_en": "Approximate numbers",
@@ -1224,25 +1275,27 @@
     "example_en": "zero point five, one third, twenty percent, two times"
   },
   "g344": {
-    "title_en": "Degree adverbs",
+    "title_en": "Degree words: 过于, 相当, 格外",
     "pattern": "Degree adverb + Adjective",
     "explanation": "Degree adverbs like 过于, 相当, and 格外 adjust the strength of a quality.",
-    "example_en": "He was so nervous during the interview that he could not speak clearly."
+    "example_en": "He was so nervous during the interview that he could not speak clearly.",
+    "pattern_plain": "Degree word + adjective"
   },
   "g350": {
-    "title_en": "Tone adverbs",
+    "title_en": "毕竟, 居然, 简直: attitude and surprise",
     "pattern": "Tone adverb + Clause",
     "explanation": "Tone adverbs like 毕竟, 居然, and 简直 show the speaker's attitude or surprise.",
-    "example_en": "After all, he joined the company only a month ago and needs time to adjust."
+    "example_en": "After all, he joined the company only a month ago and needs time to adjust.",
+    "pattern_plain": "Attitude word + A"
   },
   "g353": {
-    "title_en": "Prepositions 替, 同, 较",
+    "title_en": "替, 同, 较: for; with; compared with",
     "pattern": "替/同 + Person + Verb",
     "explanation": "替 means 'for' or 'on behalf of', 同 means 'with', and 较 compares.",
     "example_en": "I hope this interview can promote our company's new product for us."
   },
   "g357": {
-    "title_en": "Conjunctions 以及 and 同",
+    "title_en": "以及 and 同: and, as well as",
     "pattern": "A + 以及/同 + B",
     "explanation": "以及 and 同 are formal conjunctions meaning 'and' or 'as well as'.",
     "example_en": "He is responsible for the project's design, execution, and final summary."
@@ -1257,13 +1310,15 @@
     "title_en": "Describing a result: verb + 得 + action",
     "pattern": "Verb + 得 + Verb Phrase",
     "explanation": "得 links a verb to a verb phrase describing how the action unfolds.",
-    "example_en": "The children played so hard they forgot the time and went home only after dark."
+    "example_en": "The children played so hard they forgot the time and went home only after dark.",
+    "pattern_plain": "Verb + 得 + action"
   },
   "g386": {
     "title_en": "Describing a result: verb + 得 + full sentence",
     "pattern": "Verb + 得 + Clause",
     "explanation": "得 introduces a full comment on how the action went: 笑得大家都笑了.",
-    "example_en": "He ran until he was covered in sweat and finally reached the company on time."
+    "example_en": "He ran until he was covered in sweat and finally reached the company on time.",
+    "pattern_plain": "Verb + 得 + A"
   },
   "g387": {
     "title_en": "Describing a result: verb + 得 + idiom",
@@ -1290,7 +1345,7 @@
     "example_en": "The child threw down the schoolbag and sat on the ground crying."
   },
   "g391": {
-    "title_en": "把-sentence with a second object",
+    "title_en": "把 with a second thing after the verb",
     "pattern": "Subject + 把 + Object1 + Verb + Object2",
     "explanation": "The object after 把 is affected by an action that produces another object.",
     "example_en": "He spent all his savings on a car."
@@ -1302,16 +1357,18 @@
     "example_en": "Her husband fell ill and was hospitalized. (cause and effect)"
   },
   "g450": {
-    "title_en": "把 with a non-human subject",
+    "title_en": "A thing does it: 把 with a non-person subject",
     "pattern": "Inanimate Subject + 把 + Object + Verb + Complement",
     "explanation": "A non-human subject can act on an object in a 把-sentence, often figuratively.",
-    "example_en": "Sunlight dyed the earth red."
+    "example_en": "Sunlight dyed the earth red.",
+    "pattern_plain": "Thing + 把 + object + verb + result"
   },
   "g451": {
     "title_en": "把-sentence with an affected person",
     "pattern": "Subject + 把 + Person + Verb + Complement",
     "explanation": "The object after 把 can be a person affected by the action.",
-    "example_en": "The child made Mom so angry that she could not sleep."
+    "example_en": "The child made Mom so angry that she could not sleep.",
+    "pattern_plain": "Subject + 把 + person + verb + result"
   },
   "g463": {
     "title_en": "Pronoun 我 in formal style",
@@ -1332,70 +1389,81 @@
     "example_en": "One task of historians is to dig out of vast historical records when, where, and what kind of events happened."
   },
   "g470": {
-    "title_en": "Literary degree adverbs",
+    "title_en": "Formal written degree words",
     "pattern": "Literary adverb + Adjective/Verb",
     "explanation": "Formal degree adverbs like 大为, 颇, and 尤为 strengthen an adjective or verb in writing.",
-    "example_en": "When they first tasted this exquisite dish, they were greatly amazed, and their taste buds felt unprecedented satisfaction."
+    "example_en": "When they first tasted this exquisite dish, they were greatly amazed, and their taste buds felt unprecedented satisfaction.",
+    "pattern_plain": "Formal written word + adjective/verb"
   },
   "g471": {
-    "title_en": "Literary range adverbs",
+    "title_en": "Formal written 'all' words",
     "pattern": "Literary adverb + Verb",
     "explanation": "Formal range adverbs like 皆, 均, and 统统 mean 'all' or 'without exception'.",
-    "example_en": "His health has largely recovered, and I think he can do some basic training."
+    "example_en": "His health has largely recovered, and I think he can do some basic training.",
+    "pattern_plain": "Formal written word + verb"
   },
   "g472": {
-    "title_en": "Literary time adverbs",
+    "title_en": "Formal written time words",
     "pattern": "Literary adverb + Verb",
     "explanation": "Formal time adverbs like 随即, 向来, and 暂且 place actions precisely in time.",
-    "example_en": "To protect the person involved, we hid his real name and used 'Zhang' as a temporary substitute."
+    "example_en": "To protect the person involved, we hid his real name and used 'Zhang' as a temporary substitute.",
+    "pattern_plain": "Formal written word + verb"
   },
   "g473": {
-    "title_en": "Literary frequency adverbs",
+    "title_en": "Formal written 'again' words",
     "pattern": "Literary adverb + Verb",
     "explanation": "Formal frequency adverbs like 屡次, 时常, and 相继 state repeated occurrence.",
-    "example_en": "This restaurant's food is generous and affordable and looks and smells great; every diner praised it repeatedly."
+    "example_en": "This restaurant's food is generous and affordable and looks and smells great; every diner praised it repeatedly.",
+    "pattern_plain": "Formal written word + verb"
   },
   "g474": {
-    "title_en": "Literary manner adverbs",
+    "title_en": "Formal written 'how' words",
     "pattern": "Literary adverb + Verb",
     "explanation": "Formal manner adverbs like 特意, 竭力, and 逐一 describe how an action is performed.",
-    "example_en": "By rights I should have visited the gentleman as soon as I reached Guangzhou, but the busy schedule kept me from going."
+    "example_en": "By rights I should have visited the gentleman as soon as I reached Guangzhou, but the busy schedule kept me from going.",
+    "pattern_plain": "Formal written word + verb"
   },
   "g475": {
-    "title_en": "Literary negative adverbs",
+    "title_en": "Formal written negatives",
     "pattern": "Literary negative + Verb",
     "explanation": "Formal negative adverbs like 绝不, 无须, and 勿 negate with emphasis or politeness.",
-    "example_en": "Literary classification reflects only the features of works, not their value; popular fiction is not necessarily inelegant,"
+    "example_en": "Literary classification reflects only the features of works, not their value; popular fiction is not necessarily inelegant,",
+    "pattern_plain": "Formal negative + verb"
   },
   "g476": {
-    "title_en": "Literary tone adverbs",
+    "title_en": "Formal written attitude words",
     "pattern": "Literary adverb + Clause",
     "explanation": "Formal tone adverbs like 必定, 偏偏, and 幸亏 show certainty, contrast, or relief.",
-    "example_en": "Happy people are surely those with deep insight into life and a poetic inner world."
+    "example_en": "Happy people are surely those with deep insight into life and a poetic inner world.",
+    "pattern_plain": "Formal written word + A"
   },
   "g479": {
-    "title_en": "Preposition 当着",
+    "title_en": "当着: in front of someone",
     "pattern": "当着 + Person + Clause",
     "explanation": "当着 means 'in front of' or 'in the presence of' someone.",
-    "example_en": "In front of so many people, the man had to swallow his words."
+    "example_en": "In front of so many people, the man had to swallow his words.",
+    "pattern_plain": "当着 + person + A"
   },
   "g480": {
-    "title_en": "Formal prepositions of basis",
+    "title_en": "本着, 基于, 鉴于: on the basis of",
     "pattern": "本着/基于/鉴于 + Noun + Clause",
     "explanation": "These formal prepositions introduce the principle, basis, or reason for an action.",
-    "example_en": "In the spirit of 'friendship first, competition second', we fully enjoyed the fun of the match."
+    "example_en": "In the spirit of 'friendship first, competition second', we fully enjoyed the fun of the match.",
+    "pattern_plain": "本着/基于/鉴于 + noun + A"
   },
   "g483": {
-    "title_en": "Classical final particles",
+    "title_en": "罢了, 也罢, 矣: older sentence endings",
     "pattern": "Clause + 罢了/也罢/矣",
     "explanation": "罢了 and 也罢 mean 'that is all', while 矣 is a classical final particle.",
-    "example_en": "He modestly attributed his success simply to good luck."
+    "example_en": "He modestly attributed his success simply to good luck.",
+    "pattern_plain": "A + 罢了 / 也罢 / 矣"
   },
   "g500": {
     "title_en": "Discourse marker 不是",
     "pattern": "不是, + Clause",
     "explanation": "In conversation 不是 can open a reminder or a mild protest.",
-    "example_en": "You two should talk it out calmly instead of haggling; each give a little and the matter will pass, right?"
+    "example_en": "You two should talk it out calmly instead of haggling; each give a little and the matter will pass, right?",
+    "pattern_plain": "不是，A"
   },
   "g501": {
     "title_en": "Discourse marker 不是我说你",
@@ -1407,7 +1475,8 @@
     "title_en": "Discourse marker 反过来",
     "pattern": "反过来(说), + Clause",
     "explanation": "反过来 introduces the reverse side of a relation just stated.",
-    "example_en": "Human quality is a product of social practice; conversely, it also affects social practice."
+    "example_en": "Human quality is a product of social practice; conversely, it also affects social practice.",
+    "pattern_plain": "反过来（说），A"
   },
   "g503": {
     "title_en": "Discourse marker 概括来说",
@@ -1419,13 +1488,15 @@
     "title_en": "Discourse marker 话是这么说",
     "pattern": "话是这么说, + Clause",
     "explanation": "话是这么说 concedes a statement before the speaker notes a remaining doubt.",
-    "example_en": "He asked his colleagues if they were afraid, and they always said, 'What is there to fear?' That is what they said, but he was still somewhat afraid. Yet fear was useless, because the work had to be done; afraid or not, you had to do it!"
+    "example_en": "He asked his colleagues if they were afraid, and they always said, 'What is there to fear?' That is what they said, but he was still somewhat afraid. Yet fear was useless, because the work had to be done; afraid or not, you had to do it!",
+    "pattern_plain": "话是这么说，A"
   },
   "g506": {
     "title_en": "Discourse marker 话说回来",
     "pattern": "话说回来, + Clause",
     "explanation": "话说回来 returns to the main point after a digression.",
-    "example_en": "Many buses now have enclosures beside the driver's seat to keep drivers focused. Then again, only if the driver drives safely can passengers arrive safely."
+    "example_en": "Many buses now have enclosures beside the driver's seat to keep drivers focused. Then again, only if the driver drives safely can passengers arrive safely.",
+    "pattern_plain": "话说回来，A"
   },
   "g508": {
     "title_en": "Discourse marker 简言之",
@@ -1461,7 +1532,8 @@
     "title_en": "Discourse marker 无论如何",
     "pattern": "无论如何, + Clause",
     "explanation": "无论如何 means 'in any case' or 'no matter what'.",
-    "example_en": "In any case, I must find out where she bought that outfit."
+    "example_en": "In any case, I must find out where she bought that outfit.",
+    "pattern_plain": "无论如何，A"
   },
   "g517": {
     "title_en": "Discourse marker 要我说",
@@ -1497,7 +1569,8 @@
     "title_en": "Fixed pattern Verb + 个",
     "pattern": "Verb + 个 + Complement",
     "explanation": "Verb + 个 + extra detail means doing something fully: 吃个饱 'eat one's fill'.",
-    "example_en": "Come to my home, and I will treat you with wine I have kept for years and let you drink your fill."
+    "example_en": "Come to my home, and I will treat you with wine I have kept for years and let you drink your fill.",
+    "pattern_plain": "Verb + 个 + result"
   },
   "g553": {
     "title_en": "Fixed pattern 有什么...头",
@@ -1506,16 +1579,18 @@
     "example_en": "It is just an intercollegiate basketball game; what is there worth watching?"
   },
   "g582": {
-    "title_en": "Multiple coordinate sentence",
+    "title_en": "Listing several things in a row",
     "pattern": "Clause1; Clause2; Clause3",
     "explanation": "A multi-part sentence joins several parallel parts without making one less important: 他爱读书，爱运动，也爱交朋友.",
-    "example_en": "I began learning the erhu at eight and have reached level seven; I began piano at eleven and have passed the level eight exam."
+    "example_en": "I began learning the erhu at eight and have reached level seven; I began piano at eleven and have passed the level eight exam.",
+    "pattern_plain": "A; B; C (in a row)"
   },
   "g583": {
-    "title_en": "Multiple contrast sentence",
+    "title_en": "Topic extension",
     "pattern": "虽然 + Clause, 但 + Clause",
     "explanation": "Several contrast pairs can be stacked in one sentence: 虽然难，但是值得，不过要时间.",
-    "example_en": "Although low temperatures delayed watermelons' arrival this year, total output rose nearly twenty percent year on year."
+    "example_en": "Although low temperatures delayed watermelons' arrival this year, total output rose nearly twenty percent year on year.",
+    "pattern_plain": "虽然 + A，但 B"
   },
   "g584": {
     "title_en": "Multiple hypothetical sentence",
@@ -1554,25 +1629,25 @@
     "example_en": "Global warming results from both natural and human factors. On the one hand, exceptionally strong El Nino events in recent years have significantly raised sea temperatures, making the air above the ocean warmer. On the other hand, human activities such as large-scale industrial emissions and deforestation are the main cause."
   },
   "g590": {
-    "title_en": "Topic extension",
+    "title_en": "Staying on one topic",
     "pattern": "Topic sentence → Supporting details",
     "explanation": "A paragraph extends a topic by adding details about the same subject.",
     "example_en": "Licorice grows across northern China, Mongolia, Siberia in Russia, Kazakhstan, Pakistan, and other parts of Eurasia; in China it grows specifically in the northeast, north, and northwest. Licorice prefers abundant sunlight, dry weather, distinct winters and summers, and large day-night temperature differences; it is light-loving, drought-tolerant, heat-tolerant, cold-tolerant, and salt-alkali-tolerant."
   },
   "g591": {
-    "title_en": "Topic shift",
+    "title_en": "Switching to a new topic",
     "pattern": "Topic A; 至于 + Topic B",
     "explanation": "A paragraph shifts to a related new topic with a transition such as 至于.",
     "example_en": "When I created this work, I hoped to reflect the figures' emotions and inner state through their backs. As for where the work will be exhibited, special arrangements were made when planning the gallery layout."
   },
   "g592": {
-    "title_en": "Subject omission (anaphoric)",
+    "title_en": "Leaving out the subject: mentioned before",
     "pattern": "Subject ... + Verb (subject omitted later)",
     "explanation": "The subject is omitted after it is first mentioned and understood from context.",
     "example_en": "Although my grandmother had no schooling, she acted very decisively; hearing this, she found her bankbook, picked me up, and went straight out to the bank to withdraw money."
   },
   "g593": {
-    "title_en": "Subject omission (cataphoric)",
+    "title_en": "Leaving out the subject: named later",
     "pattern": "(omitted subject)+ Verb ... Subject",
     "explanation": "The subject is omitted at first and supplied later in the sentence or paragraph.",
     "example_en": "Although Wang Changxu had not been given the chance to sacrifice himself for the country, he had always been ready; if that day came, he would not hesitate in the slightest."
@@ -1604,20 +1679,22 @@
   "g014": {
     "title_en": "Time words: 年, 月, 日, 号, 点, 分, 岁",
     "pattern": "Number + 年/月/日/号/点/分/岁",
-    "explanation": "These count dates, clock time and age directly, without a measure word: 2026年, 五月, 三号, 两点, 二十分, 二十岁.",
-    "example_en": "What is today date?"
+    "explanation": "These count dates, clock time and age directly, without a counting word: 2026年, 五月, 三号, 两点, 二十分, 二十岁.",
+    "example_en": "What is today's date?"
   },
   "g017": {
     "title_en": "在 / 正在: right now",
     "pattern": "（正）在 + verb（+ 呢）",
     "explanation": "Put 在 or 正在 before the verb for an action in progress, often closing with 呢: 他在打电话呢 (he is on the phone).",
-    "example_en": "What are they doing?"
+    "example_en": "What are they doing?",
+    "pattern_plain": "（正）在 + verb（+ 呢）"
   },
   "g021": {
     "title_en": "在: at, in, on",
     "pattern": "在 + place + verb",
     "explanation": "The place phrase comes before the verb: 我在家吃饭 (I eat at home). Before a verb, 在 can instead mark progress: 他在打电话.",
-    "example_en": "I want to work in China."
+    "example_en": "I want to work in China.",
+    "pattern_plain": "在 + place + verb"
   },
   "g027": {
     "title_en": "喂: hello, on the phone",
@@ -1629,19 +1706,22 @@
     "title_en": "Sentences about actions",
     "pattern": "Subject + verb (+ object)",
     "explanation": "The default sentence shape. The verb never changes form: 我喝茶, 他喝茶, 昨天我喝茶.",
-    "example_en": "I bought a loaf of bread."
+    "example_en": "I bought a loaf of bread.",
+    "pattern_plain": "Who/what + action (+ thing)"
   },
   "g043": {
     "title_en": "Sentences about qualities",
     "pattern": "Subject + (adverb +) adjective",
     "explanation": "An adjective can be the main part of a sentence with no 是: 今天很热, never 今天是热. A bare adjective sounds like a comparison, so 很 is the neutral default.",
-    "example_en": "The weather is very hot today."
+    "example_en": "The weather is very hot today.",
+    "pattern_plain": "Who/what + (很/太) + adjective"
   },
   "g044": {
     "title_en": "Sentences that name dates, ages and prices",
     "pattern": "Subject + noun phrase",
     "explanation": "Dates, weekdays, ages, prices and identity stand after the subject with no 是: 今天星期一, 我二十岁.",
-    "example_en": "Tomorrow is Monday."
+    "example_en": "Tomorrow is Monday.",
+    "pattern_plain": "Topic + date/age/price"
   },
   "g045": {
     "title_en": "Sentences with no subject",
@@ -1653,25 +1733,29 @@
     "title_en": "Verb-not-verb questions",
     "pattern": "verb + 不 + verb",
     "explanation": "Ask a yes/no question by offering both answers: 你想不想学中文? It does the job of 吗 but leans on the listener to choose.",
-    "example_en": "Do you want to study Chinese?"
+    "example_en": "Do you want to study Chinese?",
+    "pattern_plain": "Verb + 不 + verb (去不去)"
   },
   "g060": {
     "title_en": "…, and … too (也)",
     "pattern": "Clause, subject + 也 + verb",
     "explanation": "也 means also and sits before the verb, after the subject: 我喜欢唱歌，我弟弟也喜欢唱歌.",
-    "example_en": "I like singing, and my younger brother likes singing too."
+    "example_en": "I like singing, and my younger brother likes singing too.",
+    "pattern_plain": "A, subject + 也 + verb"
   },
   "g061": {
     "title_en": "…, and also … (还)",
     "pattern": "Clause, (subject +) 还 + adjective/verb",
     "explanation": "还 adds a second quality or action (这个房间很大，还很漂亮). Before a verb it means still: 他还在睡.",
-    "example_en": "This room is big, and pretty too."
+    "example_en": "This room is big, and pretty too.",
+    "pattern_plain": "A, (subject +) 还 + B"
   },
   "g062": {
     "title_en": "了 after a verb: completed action",
     "pattern": "verb + 了 (+ object)",
     "explanation": "了 marks an action as finished, not as past tense: 我买了两个包子. The past is often told without it, and 了 can even appear in the future.",
-    "example_en": "How many characters have you learned?"
+    "example_en": "How many characters have you learned?",
+    "pattern_plain": "Verb + 了（+ object）"
   },
   "g066": {
     "title_en": "呢: what about …?",
@@ -1683,10 +1767,11 @@
     "title_en": "Prices",
     "pattern": "number + 块（钱）",
     "explanation": "块 is the spoken unit for yuan and 元 the written one: 二十四块, and 两块五 for 2.50.",
-    "example_en": "This book is twenty-four yuan."
+    "example_en": "This book is twenty-four yuan.",
+    "pattern_plain": "Number + 块（钱）"
   },
   "g071": {
-    "title_en": "Suffix -面: location words",
+    "title_en": "上面, 里面, 外面: position words",
     "pattern": "Noun + 面（上面、里面、外面）",
     "explanation": "The suffix -面 attaches to direction words to form location words: 上面, 里面, 外面.",
     "example_en": "I want to sit at the front of the classroom."
@@ -1695,10 +1780,11 @@
     "title_en": "Left and right: 左、右",
     "pattern": "方位名词",
     "explanation": "The locality nouns 左 “left” and 右 “right” combine with 边/面 to give directions.",
-    "example_en": "How much is that one on the left?"
+    "example_en": "How much is that one on the left?",
+    "pattern_plain": "左, 右: left and right"
   },
   "g073": {
-    "title_en": "Verb reduplication: 看看, 看一看",
+    "title_en": "Saying a verb twice: 看看, 看一看",
     "pattern": "AA／A一A／A了A／ABAB",
     "explanation": "Reduplicating a verb (看看, 看一看) makes the action brief, casual, or tentative.",
     "example_en": "Can you let me have a look at that book?"
@@ -1707,10 +1793,11 @@
     "title_en": "可能: might, maybe",
     "pattern": "能愿动词",
     "explanation": "The modal verb 可能 expresses possibility: “might / maybe”.",
-    "example_en": "She's probably gone home."
+    "example_en": "She's probably gone home.",
+    "pattern_plain": "可能/能/会 + verb"
   },
   "g075": {
-    "title_en": "Separable activity verbs",
+    "title_en": "More splitting words: 帮忙, 游泳, 跳舞",
     "pattern": "游泳 → 游（半个小时的）泳",
     "explanation": "More separable verbs: activity words like 游泳 and 跑步 behave as verb+object compounds, and split when you say how long or how often.",
     "example_en": "Can you do me a favour?"
@@ -1719,16 +1806,18 @@
     "title_en": "为什么: why?",
     "pattern": "疑问代词",
     "explanation": "为什么 asks for the reason: “why?”.",
-    "example_en": "Why didn't he come to class yesterday?"
+    "example_en": "Why didn't he come to class yesterday?",
+    "pattern_plain": "Question word: 为什么, 谁, 什么"
   },
   "g077": {
     "title_en": "自己: oneself",
     "pattern": "人称代词",
     "explanation": "自己 “oneself” reflects back on the subject or emphasizes doing something personally.",
-    "example_en": "I'm busy this afternoon — can you go by yourself?"
+    "example_en": "I'm busy this afternoon — can you go by yourself?",
+    "pattern_plain": "Self words: 自己, 我们"
   },
   "g079": {
-    "title_en": "Adjective reduplication",
+    "title_en": "Saying an adjective twice: 高高",
     "pattern": "AA／AABB",
     "explanation": "Reduplicated adjectives (好好, 高高兴兴) intensify and vivify the description.",
     "example_en": "She's tall, with big eyes — very pretty."
@@ -1737,67 +1826,78 @@
     "title_en": "万, 好多 and 多: big and approximate numbers",
     "pattern": "万；好多；数词 + 多 + 量词",
     "explanation": "万 counts ten-thousands; Chinese numbers group by 万, not by thousand.",
-    "example_en": "twenty-three thousand; fifty thousand eight hundred; lots of things; lots of people; more than twenty years; more than fifty people"
+    "example_en": "twenty-three thousand; fifty thousand eight hundred; lots of things; lots of people; more than twenty years; more than fifty people",
+    "pattern_plain": "Number + 多 + counting word (十多个)"
   },
   "g083": {
     "title_en": "次: counting times",
     "pattern": "动词＋数词＋次",
     "explanation": "次 counts how many times an action happens: 看三次 'read three times'.",
-    "example_en": "go once; look once"
+    "example_en": "go once; look once",
+    "pattern_plain": "Verb + number + 次 (去两次)"
   },
   "g084": {
-    "title_en": "多, 好 and 最: degree adverbs",
+    "title_en": "最, 好 and 多: 'most', 'so', 'how'",
     "pattern": "程度副词",
     "explanation": "The degree adverb 最 marks the superlative: “the most”.",
-    "example_en": "Isn't this puppy cute!"
+    "example_en": "Isn't this puppy cute!",
+    "pattern_plain": "最/好/多 + adjective"
   },
   "g085": {
     "title_en": "一起: together",
     "pattern": "范围副词",
     "explanation": "The adverb 一起 before the verb means doing something together.",
-    "example_en": "Let's have dinner together this evening."
+    "example_en": "Let's have dinner together this evening.",
+    "pattern_plain": "一起 + verb"
   },
   "g087": {
     "title_en": "常 and 经常: often",
     "pattern": "频率副词",
     "explanation": "The adverb 经常 before the verb means “often / frequently”.",
-    "example_en": "I don't often take the subway."
+    "example_en": "I don't often take the subway.",
+    "pattern_plain": "常/经常 + verb"
   },
   "g088": {
     "title_en": "别: don't",
     "pattern": "别＋动词（＋了）",
     "explanation": "别 before a verb tells someone not to do something: “don’t”.",
-    "example_en": "It's raining — don't go out."
+    "example_en": "It's raining — don't go out.",
+    "pattern_plain": "别 + verb（+ 了）"
   },
   "g092": {
     "title_en": "往: toward",
     "pattern": "往＋方向＋动词",
     "explanation": "The preposition 往 marks the direction of movement: “toward”.",
-    "example_en": "Go straight ahead from here."
+    "example_en": "Go straight ahead from here.",
+    "pattern_plain": "往 + direction + verb"
   },
   "g094": {
     "title_en": "给: for, to (someone)",
     "pattern": "给＋对象＋动词",
     "explanation": "The preposition 给 introduces the beneficiary or recipient of an action: “for / to”.",
-    "example_en": "I often call my parents."
+    "example_en": "I often call my parents.",
+    "pattern_plain": "给 + person + verb"
   },
   "g095": {
     "title_en": "比: comparing two things",
     "pattern": "A＋比＋B＋形容词",
     "explanation": "比 compares two things: A is more … than B; a measure of difference can follow.",
-    "example_en": "Today is hotter than yesterday."
+    "example_en": "Today is hotter than yesterday.",
+    "pattern_plain": "A + 比 + B + adjective"
   },
   "g101": {
     "title_en": "过: have ever done",
     "pattern": "动词＋过",
     "explanation": "过 after a verb marks past experience: 'have (ever) done': 我去过北京.",
-    "example_en": "Have you ever studied Chinese?"
+    "example_en": "Have you ever studied Chinese?",
+    "pattern_plain": "Verb + 过"
   },
   "g102": {
     "title_en": "着: ongoing state",
     "pattern": "动词＋着",
     "explanation": "着 after a verb marks an ongoing state or continuing action: 门开着, 他笑着说.",
-    "example_en": "He's wearing black trousers."
+    "example_en": "He's wearing black trousers.",
+    "pattern_plain": "Verb + 着"
   },
   "g111": {
     "title_en": "什么的: and so on",
@@ -1815,7 +1915,8 @@
     "title_en": "要/快要/就要……了: about to happen",
     "pattern": "要/快要/就要＋动词＋了",
     "explanation": "The frame 要……了 (also 快要/就要……了) marks something about to happen.",
-    "example_en": "The film is about to start."
+    "example_en": "The film is about to start.",
+    "pattern_plain": "要/快要/就要 + verb + 了"
   },
   "g114": {
     "title_en": "都……了: it's already...",
@@ -1827,7 +1928,8 @@
     "title_en": "A full comment after the topic (我身体很好)",
     "pattern": "主语＋[主语＋谓语]",
     "explanation": "A small subject-and-comment phrase acts as the comment: 我身体很好 'my health is good'.",
-    "example_en": "She's tall."
+    "example_en": "She's tall.",
+    "pattern_plain": "Topic + [who + what]"
   },
   "g139": {
     "title_en": "虽然……，但是……: although... but...",
@@ -1845,40 +1947,45 @@
     "title_en": "一……就……: as soon as...",
     "pattern": "一＋动词1＋就＋动词2",
     "explanation": "The frame 一…就… means “as soon as A happens, B happens”.",
-    "example_en": "As soon as class ended he went to play basketball."
+    "example_en": "As soon as class ended he went to play basketball.",
+    "pattern_plain": "一 + verb + 就 + verb (一坐下就吃)"
   },
   "g144": {
     "title_en": "Experiential 过",
     "pattern": "动词＋过",
     "explanation": "过 after a verb marks past experience: 'have (ever) done': 我去过北京.",
-    "example_en": "Have you ever studied Chinese?"
+    "example_en": "Have you ever studied Chinese?",
+    "pattern_plain": "Verb + 过"
   },
   "g146": {
     "title_en": "Approximate numbers with 几",
     "pattern": "数词＋多＋量词",
-    "explanation": "Approximate numbers use 几 or add 多 after the numeral: 十多个 “ten-odd”.",
-    "example_en": "Wash these clothes for me, would you?"
+    "explanation": "Use 几 or put 多 after a number to mean 'a few' or 'a little more': 几个, 十多个.",
+    "example_en": "Wash these clothes for me, would you?",
+    "pattern_plain": "几 + counting word (几个)"
   },
   "g147": {
-    "title_en": "Approximate numbers: 数词+多+量词",
+    "title_en": "Numbers with 多: about ten (十多个)",
     "pattern": "数词＋多＋量词",
-    "explanation": "Approximate numbers use 几 or add 多 after the numeral: 十多个 “ten-odd”.",
-    "example_en": "There are over twenty students in the classroom."
+    "explanation": "Put 多 after a number before the counting word to mean 'more than': 十多个 'ten-odd'.",
+    "example_en": "There are over twenty students in the classroom.",
+    "pattern_plain": "Number + 多 + counting word (十多个)"
   },
   "g148": {
-    "title_en": "Approximate numbers: 数词+量词+多",
+    "title_en": "Numbers with 多 after the counting word (十块多)",
     "pattern": "数词＋多＋量词",
-    "explanation": "Approximate numbers use 几 or add 多 after the numeral: 十多个 “ten-odd”.",
-    "example_en": "I've been in China for over three years now."
+    "explanation": "Put 多 after the counting word to mean 'and a bit more': 十块多 'ten yuan and change'.",
+    "example_en": "I've been in China for over three years now.",
+    "pattern_plain": "Number + counting word + 多 (十块多)"
   },
   "g149": {
-    "title_en": "Prefix 老-: friendly names",
+    "title_en": "老 + surname: calling someone 老王",
     "pattern": "老 + surname (老张, 老王)",
     "explanation": "Prefix 老- before a surname forms a familiar way to address someone.",
     "example_en": "The manager of this restaurant, Old Li, is a friend of mine."
   },
   "g153": {
-    "title_en": "Separable verb-object verbs",
+    "title_en": "Splitting words like 洗澡 (放假, 见面)",
     "pattern": "洗澡 → 洗（个）澡",
     "explanation": "Separable verbs like 洗澡 can split to take 了, 个 or other material in the middle.",
     "example_en": "Once the holiday starts I'm planning to travel."
@@ -1887,7 +1994,8 @@
     "title_en": "Open vs can open (打开 / 打得开)",
     "pattern": "打开 → 打得开 / 打不开",
     "explanation": "Words like 打开 and 离开 can split, with 得 or 不 in the middle: 打得开 'can open', 打不开 'cannot open'.",
-    "example_en": "I can't get this bottle open — could you help me?"
+    "example_en": "I can't get this bottle open — could you help me?",
+    "pattern_plain": "打开 → 打得开 / 打不开"
   },
   "g155": {
     "title_en": "怎样: how",
@@ -1941,7 +2049,8 @@
     "title_en": "越来越: more and more",
     "pattern": "越来越＋形容词",
     "explanation": "越来越 means “more and more” over time.",
-    "example_en": "I hear more and more young people are studying Chinese."
+    "example_en": "I hear more and more young people are studying Chinese.",
+    "pattern_plain": "越来越 + adjective"
   },
   "g188": {
     "title_en": "看起来: it looks like",
@@ -2013,19 +2122,22 @@
     "title_en": "Direction with 出/起/下 (result)",
     "pattern": "Verb + 出/起/下",
     "explanation": "Verb + 出/起/下 shows a result: 想出 'come up with', 想起 'remember', 写下 'write down'.",
-    "example_en": "We finally came up with a good idea."
+    "example_en": "We finally came up with a good idea.",
+    "pattern_plain": "Verb + 出/起/下 (result)"
   },
   "g207": {
     "title_en": "Direction with 上/起来 (start)",
     "pattern": "Verb + 上/起来",
     "explanation": "Verb + 上/起来 shows an action starting: 聊起来 'start chatting', 玩上 'start playing'.",
-    "example_en": "After a day of hunger we finally got to eat."
+    "example_en": "After a day of hunger we finally got to eat.",
+    "pattern_plain": "Verb + 上/起来 (start)"
   },
   "g208": {
     "title_en": "Direction with 下去/下来 (continue)",
     "pattern": "Verb + 下去/下来",
     "explanation": "Verb + 下去/下来 shows an action continuing: 坚持下去 'keep at it', 学下去 'keep learning'.",
-    "example_en": "Chinese isn't easy, but I'm definitely going to keep at it."
+    "example_en": "Chinese isn't easy, but I'm definitely going to keep at it.",
+    "pattern_plain": "Verb + 下去/下来 (continue)"
   },
   "g230": {
     "title_en": "先……，再/然后……: first…, then…",
@@ -2043,19 +2155,22 @@
     "title_en": "一会儿……，一会儿……: now…, now…",
     "pattern": "并列复句",
     "explanation": "一会儿…一会儿… marks quick alternation between actions or states.",
-    "example_en": "He keeps coming in and going out — he's very busy."
+    "example_en": "He keeps coming in and going out — he's very busy.",
+    "pattern_plain": "一会儿 A，一会儿 B"
   },
   "g233": {
     "title_en": "又……，又……: both… and…",
     "pattern": "并列复句",
     "explanation": "又…又… joins two qualities or actions that hold at once.",
-    "example_en": "This piece of clothing is both cheap and good-looking."
+    "example_en": "This piece of clothing is both cheap and good-looking.",
+    "pattern_plain": "又 A，又 B"
   },
   "g234": {
     "title_en": "一边……，一边……: doing two things at once",
     "pattern": "并列复句",
     "explanation": "一边…一边… marks two actions done at the same time.",
-    "example_en": "He studies Chinese while working."
+    "example_en": "He studies Chinese while working.",
+    "pattern_plain": "一边 A，一边 B"
   },
   "g235": {
     "title_en": "不但……，而且……: not only… but also…",
@@ -2085,13 +2200,15 @@
     "title_en": "只有……，才……: only if…",
     "pattern": "条件复句",
     "explanation": "只有…才… states a necessary condition: “only if…”.",
-    "example_en": "You only get good results by working hard."
+    "example_en": "You only get good results by working hard.",
+    "pattern_plain": "只有 A，才 B"
   },
   "g240": {
     "title_en": "只要……，就……: as long as…",
     "pattern": "条件复句",
     "explanation": "只要…就… states a sufficient condition: “as long as…”.",
-    "example_en": "As long as you keep at it, you'll definitely learn it well."
+    "example_en": "As long as you keep at it, you'll definitely learn it well.",
+    "pattern_plain": "只要 A，就 B"
   },
   "g241": {
     "title_en": "为了……，……: in order to",
@@ -2106,16 +2223,18 @@
     "example_en": "Once he took the medicine he felt much better."
   },
   "g243": {
-    "title_en": "概数表达法：用“大概”表示概数: approximate numbers with 大概",
+    "title_en": "大概: about, probably",
     "pattern": "大概＋数量／相邻数词连用",
     "explanation": "大概 or two adjacent numbers express an approximate amount.",
-    "example_en": "About how long will you take to get here?"
+    "example_en": "About how long will you take to get here?",
+    "pattern_plain": "大概 + number / amount"
   },
   "g244": {
-    "title_en": "概数表达法：相邻数词连用: adjacent numbers as approximation",
+    "title_en": "Two numbers in a row: about two or three (两三个)",
     "pattern": "大概＋数量／相邻数词连用",
     "explanation": "大概 or two adjacent numbers express an approximate amount.",
-    "example_en": "Seven or eight students have come into the classroom."
+    "example_en": "Seven or eight students have come into the classroom.",
+    "pattern_plain": "Two numbers in a row (两三个)"
   },
   "g245": {
     "title_en": "敢: to dare to",
@@ -2127,7 +2246,8 @@
     "title_en": "却: yet, however",
     "pattern": "Clause + 却 + Clause",
     "explanation": "却 marks a contrast you did not expect: 'yet, however'. It sits after the subject.",
-    "example_en": "Some discounted goods are cheap, but their quality is disappointing."
+    "example_en": "Some discounted goods are cheap, but their quality is disappointing.",
+    "pattern_plain": "A，却 B"
   },
   "g269": {
     "title_en": "一A一B frames",
@@ -2192,7 +2312,7 @@
   "g281": {
     "title_en": "再也不/没……: never again",
     "pattern": "再也不/没 + Verb",
-    "explanation": "再也 with a negative verb means 'never again' or 'not since'.",
+    "explanation": "再也 before a negative word means 'never again': 再也不去, 再也没见.",
     "example_en": "I promise I'll never be late again."
   },
   "g283": {
@@ -2289,13 +2409,15 @@
     "title_en": "……，于是……: and so",
     "pattern": "Clause，于是 + Clause",
     "explanation": "于是 introduces what happened as a result of the situation: 'and so'.",
-    "example_en": "People like to chat over coffee, so the city's cafés keep multiplying."
+    "example_en": "People like to chat over coffee, so the city's cafés keep multiplying.",
+    "pattern_plain": "A，于是 B"
   },
   "g316": {
     "title_en": "……，甚至……: even",
     "pattern": "Clause，甚至 + Clause",
     "explanation": "甚至 pushes the statement to an extreme case: 'even'.",
-    "example_en": "To get fit I go to the gym whenever I'm free, and I've even hired a trainer."
+    "example_en": "To get fit I go to the gym whenever I'm free, and I've even hired a trainer.",
+    "pattern_plain": "A，甚至 B"
   },
   "g317": {
     "title_en": "不仅/不光……，还/而且……: not only… but also…",
@@ -2307,7 +2429,8 @@
     "title_en": "……，并且……: and, moreover",
     "pattern": "Clause，并且 + Clause",
     "explanation": "并且 joins verbs or clauses to add a further point: 'and, moreover'.",
-    "example_en": "After four years' effort he graduated smoothly and now has a company of his own."
+    "example_en": "After four years' effort he graduated smoothly and now has a company of his own.",
+    "pattern_plain": "A，并且 B"
   },
   "g320": {
     "title_en": "不是……，就是……: either A or B",
@@ -2325,19 +2448,22 @@
     "title_en": "……，然而……: however",
     "pattern": "Clause，然而 + Clause",
     "explanation": "然而 is the formal word for 'however'.",
-    "example_en": "I know that film is good, but I've been too busy to see it."
+    "example_en": "I know that film is good, but I've been too busy to see it.",
+    "pattern_plain": "A，然而 B"
   },
   "g323": {
     "title_en": "……，不过……: but, though",
     "pattern": "Clause，不过 + Clause",
     "explanation": "不过 adds a milder reservation: 'but, though'.",
-    "example_en": "I'd love to come to your birthday party, but I have an exam tomorrow and must revise."
+    "example_en": "I'd love to come to your birthday party, but I have an exam tomorrow and must revise.",
+    "pattern_plain": "A，不过 B"
   },
   "g325": {
     "title_en": "……，否则……: otherwise",
     "pattern": "Clause，否则 + Clause",
     "explanation": "否则 warns what will happen if the first part is not done: 'otherwise'.",
-    "example_en": "Remember to phone Mum when you land, or she'll keep worrying."
+    "example_en": "Remember to phone Mum when you land, or she'll keep worrying.",
+    "pattern_plain": "A，否则 B"
   },
   "g326": {
     "title_en": "要是……，就……: if…, then…",
@@ -2367,7 +2493,8 @@
     "title_en": "……，好……: so that",
     "pattern": "Clause，好 + Clause",
     "explanation": "好 introduces the purpose of an action: 'so that'.",
-    "example_en": "I phone my parents every day so they don't worry."
+    "example_en": "I phone my parents every day so they don't worry.",
+    "pattern_plain": "A，好 B"
   },
   "g334": {
     "title_en": "就是……，也……: even if…",
@@ -2382,13 +2509,14 @@
     "example_en": "I'll finish my homework tonight even if it means not sleeping."
   },
   "g337": {
-    "title_en": "Approximate numbers: 数词+来+量词",
+    "title_en": "Numbers with 来: about ten (十来个人)",
     "pattern": "数词 + 来 + 量词",
-    "explanation": "来 after a round number before a measure word means 'about': 三百来间 'about three hundred rooms'.",
-    "example_en": "Our dormitory building has about three hundred rooms."
+    "explanation": "来 after a round number before a counting word means 'about': 三百来间 'about three hundred rooms'.",
+    "example_en": "Our dormitory building has about three hundred rooms.",
+    "pattern_plain": "Number + 来 + counting word (十来个人)"
   },
   "g340": {
-    "title_en": "Noun suffix -头",
+    "title_en": "-头: 石头, 木头, 念头",
     "pattern": "Noun + 头",
     "explanation": "Suffix -头 turns a word into an everyday noun: 石头 'stone', 木头 'wood', 念头 'thought'.",
     "example_en": "Some Chinese characters are carved into that stone."
@@ -2400,43 +2528,47 @@
     "example_en": "In everyday dealings we should respect one another."
   },
   "g342": {
-    "title_en": "Measure words 册, 朵, 届, 颗, 匹, 支, 群, 束",
-    "pattern": "Number + Measure word + Noun",
-    "explanation": "Each noun takes its own measure word: 册 for books, 朵 for flowers, 颗 for small round things, 匹 for horses, 群 for groups.",
-    "example_en": "This volume of history covers the development of ancient China."
+    "title_en": "Counting words 册, 朵, 届, 颗, 匹, 支, 群, 束",
+    "pattern": "Number + Counting word + Noun",
+    "explanation": "Each noun takes its own counting word: 册 for books, 朵 for flowers, 颗 for small round things, 匹 for horses, 群 for groups.",
+    "example_en": "This volume of history covers the development of ancient China.",
+    "pattern_plain": "Number + counting word + noun"
   },
   "g343": {
-    "title_en": "Action measure word 眼: a glance",
+    "title_en": "Action counting word 眼: a glance",
     "pattern": "Verb + 一眼",
     "explanation": "眼 counts a quick look: 看了一眼 'took one glance'.",
     "example_en": "The bride glanced at the groom and lowered her head shyly."
   },
   "g345": {
-    "title_en": "Time adverbs 时刻, 曾经, 立刻, 连忙, 始终, 早已, 即将, 急忙, 渐渐, 尽快",
+    "title_en": "Time words: 曾经, 立刻, 渐渐",
     "pattern": "Time adverb + Verb",
     "explanation": "These adverbs place the action in time: 曾经 'once in the past', 立刻 'at once', 始终 'all along', 即将 'be about to'.",
-    "example_en": "Parents should always pay attention to their children's mental health."
+    "example_en": "Parents should always pay attention to their children's mental health.",
+    "pattern_plain": "Time word + verb"
   },
   "g346": {
-    "title_en": "Frequency adverbs 老是, 通常, 时常",
+    "title_en": "How often: 老是, 通常, 时常",
     "pattern": "Frequency adverb + Verb",
     "explanation": "These say how often: 老是 'always (often with a complaint)', 通常 'usually', 时常 'often'.",
-    "example_en": "He's been staying up late lately, so he looks awful."
+    "example_en": "He's been staying up late lately, so he looks awful.",
+    "pattern_plain": "How-often word + verb"
   },
   "g347": {
-    "title_en": "Manner adverbs 尽量, 亲自",
+    "title_en": "How it is done: 尽量, 亲自",
     "pattern": "尽量 / 亲自 + Verb",
     "explanation": "尽量 means 'as much as possible' and 亲自 means 'in person, personally'.",
     "example_en": "Try to eat less ice cream in winter — it's easy to catch a chill."
   },
   "g348": {
-    "title_en": "Linking adverbs 便, 一旦",
+    "title_en": "便 and 一旦: then; once",
     "pattern": "Clause，便 + Verb；一旦 + Clause",
     "explanation": "便 is the written word for 就 'then'; 一旦 marks the moment something happens: 'once'.",
-    "example_en": "As soon as the meeting ended I hurried back to the office."
+    "example_en": "As soon as the meeting ended I hurried back to the office.",
+    "pattern_plain": "A，便 + verb；一旦 B"
   },
   "g349": {
-    "title_en": "Modal adverbs 似乎, 仿佛",
+    "title_en": "似乎 and 仿佛: it seems",
     "pattern": "似乎 / 仿佛 + Verb",
     "explanation": "似乎 and 仿佛 mean 'seem, appear': 似乎在犹豫 'seems to be hesitating'.",
     "example_en": "He seems to be hesitating over whether to take the new job."
@@ -2445,7 +2577,8 @@
     "title_en": "自从: ever since",
     "pattern": "自从 + Time, Clause",
     "explanation": "自从 marks the starting point in the past and the action has continued since: 自从毕业 'ever since graduating'.",
-    "example_en": "Since divorcing her husband she has travelled to many places on her own."
+    "example_en": "Since divorcing her husband she has travelled to many places on her own.",
+    "pattern_plain": "自从 + time，A"
   },
   "g352": {
     "title_en": "朝, 沿着: toward, along",
@@ -2472,7 +2605,7 @@
     "example_en": "Changes to the law should be based on social reality."
   },
   "g358": {
-    "title_en": "Conjunctions 从而, 可见, 假如, 总之",
+    "title_en": "Linking ideas: 从而, 可见, 假如, 总之",
     "pattern": "从而 / 可见 / 假如 / 总之",
     "explanation": "从而 introduces a result 'thereby'; 可见 means 'from this one can see'; 假如 means 'if'; 总之 sums up 'in short'.",
     "example_en": "The school updated its teaching equipment, thereby giving students a better learning environment."
@@ -2496,7 +2629,7 @@
     "example_en": "I was so tired today that I fell asleep while doing my homework."
   },
   "g362": {
-    "title_en": "没A没B: emphatic negation",
+    "title_en": "没A没B: completely without",
     "pattern": "没 + Noun/Verb + 没 + Noun/Verb",
     "explanation": "没A没B repeats 没 for emphasis: 没完没了 'endless', 没日没夜 'day and night'.",
     "example_en": "Working day and night like this, your health will give out sooner or later."
@@ -2604,40 +2737,46 @@
     "example_en": "Listening to them all, the opinions were much of a muchness."
   },
   "g380": {
-    "title_en": "动词+什么（就）是什么: whatever someone says goes",
+    "title_en": "…什么（就）是什么: whatever someone says goes",
     "pattern": "Verb + 什么（就）是什么",
     "explanation": "In 父母说什么就是什么, 'whatever the parents say is what counts'.",
-    "example_en": "The child has grown up; it's not like before, when whatever the parents said went."
+    "example_en": "The child has grown up; it's not like before, when whatever the parents said went.",
+    "pattern_plain": "Verb + 什么（就）是什么"
   },
   "g381": {
-    "title_en": "Order of adverbials: time, place, manner",
+    "title_en": "Order before the verb: time, place, how",
     "pattern": "Time + Place + Manner + Verb",
     "explanation": "When several adverbials appear together, time comes first, then place, then manner, then the verb.",
-    "example_en": "To keep fit he runs in the park every morning."
+    "example_en": "To keep fit he runs in the park every morning.",
+    "pattern_plain": "Time + place + how + verb"
   },
   "g382": {
-    "title_en": "动词+得/不得: can or must not",
+    "title_en": "Verb + 得/不得: can or cannot",
     "pattern": "Verb + 得 / 不得",
     "explanation": "Verb+不得 says the action must not or cannot be done: 开不得 'must not be made'.",
-    "example_en": "Jokes that hurt people are not to be made."
+    "example_en": "Jokes that hurt people are not to be made.",
+    "pattern_plain": "Verb + 得/不得"
   },
   "g383": {
     "title_en": "得 + 不得了: to an extreme degree",
     "pattern": "Adj/Verb + 得 + 不得了",
     "explanation": "After 得, 不得了 means 'to an extreme degree': 激动得不得了 'beside oneself with excitement'.",
-    "example_en": "When the university offer arrived she was beside herself with excitement."
+    "example_en": "When the university offer arrived she was beside herself with excitement.",
+    "pattern_plain": "Adjective / feeling word + 得 + 不得了"
   },
   "g393": {
     "title_en": "Comparison with an amount: 大我三岁",
     "pattern": "A + Adj + B + Amount",
     "explanation": "Without 比, a quantity after the adjective shows the difference: 大我三岁 'three years older than me'.",
-    "example_en": "He's a head taller than me."
+    "example_en": "He's a head taller than me.",
+    "pattern_plain": "A + adjective + B + amount (大我三岁)"
   },
   "g394": {
-    "title_en": "Passive with 被/叫/让 … 给",
+    "title_en": "被/叫/让 … 给: who did it",
     "pattern": "Subject + 被/叫/让 + Object + 给 + Verb",
     "explanation": "被, 叫 and 让 mark the doer in a passive sentence; 给 before the verb adds emphasis: 被他给洗坏了.",
-    "example_en": "He ruined the clothes I'd just bought by washing them."
+    "example_en": "He ruined the clothes I'd just bought by washing them.",
+    "pattern_plain": "Subject + 被/叫/让 + person + 给 + verb + other part"
   },
   "g395": {
     "title_en": "……，便……: and then",
@@ -2730,16 +2869,18 @@
     "example_en": "I could listen to this song any number of times without tiring of it."
   },
   "g410": {
-    "title_en": "Prefixes 超-, 多-, 反-, 无-, 亚-, 准-",
+    "title_en": "Starting with 超-, 多-, 反-, 无-, 亚-, 准-",
     "pattern": "Prefix + Noun/Verb",
     "explanation": "These prefixes build new words: 超- 'super-, ultra-', 多- 'multi-', 反- 'anti-', 无- 'without', 亚- 'sub-', 准- 'quasi-'.",
-    "example_en": "I never expected him to play above himself and win the match in the end."
+    "example_en": "I never expected him to play above himself and win the match in the end.",
+    "pattern_plain": "Word beginning (超, 多, 反…) + noun/verb"
   },
   "g411": {
-    "title_en": "Suffixes -化, -式, -型, -性",
+    "title_en": "Ending in -化, -式, -型, -性",
     "pattern": "Root + Suffix",
     "explanation": "These suffixes build new words: -化 '-ize, -ification', -式 '-style', -型 '-type', -性 '-ness, -ity'.",
-    "example_en": "With the advance of technology we have entered the digital age."
+    "example_en": "With the advance of technology we have entered the digital age.",
+    "pattern_plain": "Root + ending"
   },
   "g412": {
     "title_en": "人家: someone else, that person",
@@ -2748,46 +2889,51 @@
     "example_en": "That belongs to someone else — we can't just take it."
   },
   "g413": {
-    "title_en": "Measure words 串, 滴, 枝, 扇, 卷",
-    "pattern": "Number + Measure word + Noun",
-    "explanation": "Each noun takes its own measure word: 串 for a string or bunch, 滴 for a drop, 枝 for a pen or branch, 扇 for a door, 卷 for a roll.",
-    "example_en": "This necklace is the engagement gift my husband gave me."
+    "title_en": "Counting words 串, 滴, 枝, 扇, 卷",
+    "pattern": "Number + Counting word + Noun",
+    "explanation": "Each noun takes its own counting word: 串 for a string or bunch, 滴 for a drop, 枝 for a pen or branch, 扇 for a door, 卷 for a roll.",
+    "example_en": "This necklace is the engagement gift my husband gave me.",
+    "pattern_plain": "Number + counting word + noun"
   },
   "g414": {
-    "title_en": "Measure word 番: a round of effort",
+    "title_en": "Counting word 番: a round of effort",
     "pattern": "Verb + 一番",
     "explanation": "番 counts a round of effortful action: 经过一番争论 'after a round of argument'.",
     "example_en": "After a heated argument we finally reached agreement."
   },
   "g415": {
-    "title_en": "Degree adverbs 特, 异常, 较为",
+    "title_en": "Degree words: 特, 异常, 较为",
     "pattern": "Degree adverb + Adj/Verb",
     "explanation": "These adverbs turn up or down the strength of a quality: 特 'especially', 异常 'unusually', 较为 'relatively'.",
-    "example_en": "When the classmates heard I'd won a scholarship they were all rather envious."
+    "example_en": "When the classmates heard I'd won a scholarship they were all rather envious.",
+    "pattern_plain": "Degree word + adjective/verb"
   },
   "g416": {
-    "title_en": "Scope adverbs 净, 一同, 大都",
+    "title_en": "Only and all: 净, 一同, 大都",
     "pattern": "Scope adverb + Verb",
     "explanation": "净 means 'nothing but, all', 一同 means 'together', and 大都 means 'mostly'.",
-    "example_en": "We were so busy talking we even forgot to pour the guest tea."
+    "example_en": "We were so busy talking we even forgot to pour the guest tea.",
+    "pattern_plain": "Only/all word + verb"
   },
   "g417": {
-    "title_en": "Time adverbs 一时, 不时, 仍旧, 依旧, 一向",
+    "title_en": "Time words: 一时, 仍旧, 一向",
     "pattern": "Time adverb + Verb",
     "explanation": "一时 'for the moment', 不时 'now and then', 仍旧/依旧 'still, as before', 一向 'all along'.",
-    "example_en": "He got nervous and for the moment forgot what he meant to say."
+    "example_en": "He got nervous and for the moment forgot what he meant to say.",
+    "pattern_plain": "Time word + verb"
   },
   "g418": {
-    "title_en": "Frequency adverbs 一再, 再三",
+    "title_en": "Again and again: 一再, 再三",
     "pattern": "一再 / 再三 + Verb",
     "explanation": "一再 and 再三 both mean 'again and again, repeatedly'.",
     "example_en": "Before we left the teacher reminded us again and again to bring our passports, and I still forgot."
   },
   "g419": {
-    "title_en": "Manner adverbs 不禁, 赶忙, 特地, 特意, 偷偷",
+    "title_en": "How it is done: 不禁, 赶忙, 偷偷",
     "pattern": "Manner adverb + Verb",
     "explanation": "不禁 'cannot help but', 赶忙 'hastily', 特地/特意 'specially', 偷偷 'secretly'.",
-    "example_en": "At that terrible news my heart sank."
+    "example_en": "At that terrible news my heart sank.",
+    "pattern_plain": "How-word + verb"
   },
   "g420": {
     "title_en": "未必: not necessarily",
@@ -2796,10 +2942,11 @@
     "example_en": "She's been very busy lately — she may not have time to go home."
   },
   "g421": {
-    "title_en": "Tone adverbs 恰好, 倒是, 干脆, 明明, 总算",
+    "title_en": "恰好, 倒是, 明明, 总算: attitude words",
     "pattern": "Tone adverb + Clause",
     "explanation": "These add the speaker's attitude: 恰好 'happened to', 干脆 'simply', 明明 'clearly', 总算 'finally, at last'.",
-    "example_en": "The wedding day happened to be the bride's birthday."
+    "example_en": "The wedding day happened to be the bride's birthday.",
+    "pattern_plain": "Attitude word + A"
   },
   "g422": {
     "title_en": "于: at, in, on (formal)",
@@ -2811,25 +2958,29 @@
     "title_en": "至于: as for",
     "pattern": "至于 + Topic，Clause",
     "explanation": "至于 shifts to a new topic: 'as for, as to'.",
-    "example_en": "When I first came to China I couldn't understand or make myself understood, and as for writing and reading, even less."
+    "example_en": "When I first came to China I couldn't understand or make myself understood, and as for writing and reading, even less.",
+    "pattern_plain": "至于 + topic，A"
   },
   "g424": {
     "title_en": "因: because of",
     "pattern": "因 + Noun + Clause",
     "explanation": "因 is the formal word for 'because of, due to': 因天气原因 'due to the weather'.",
-    "example_en": "Because of the weather the sports meet has been postponed to Saturday."
+    "example_en": "Because of the weather the sports meet has been postponed to Saturday.",
+    "pattern_plain": "因 + noun + A"
   },
   "g425": {
     "title_en": "除……外: except for, apart from",
     "pattern": "除 + Noun + 外，Clause",
     "explanation": "除…外 means 'except for, apart from': 除特殊情况外 'apart from emergencies'.",
-    "example_en": "Apart from emergencies, you may not leave your post."
+    "example_en": "Apart from emergencies, you may not leave your post.",
+    "pattern_plain": "除 + noun + 外，A"
   },
   "g426": {
     "title_en": "不料: unexpectedly",
     "pattern": "Clause，不料 + Clause",
     "explanation": "不料 introduces a surprise turn: 'unexpectedly, who would have thought'.",
-    "example_en": "I'd meant to read in my room, but the power went off and I had to go to the library."
+    "example_en": "I'd meant to read in my room, but the power went off and I had to go to the library.",
+    "pattern_plain": "A，不料 B"
   },
   "g427": {
     "title_en": "所: the thing that is…",
@@ -2838,7 +2989,7 @@
     "example_en": "The film is adapted from a story everyone knows."
   },
   "g428": {
-    "title_en": "Particles 啦, 嘛",
+    "title_en": "Endings 啦 and 嘛",
     "pattern": "Sentence + 啦 / 嘛",
     "explanation": "啦 is a lively 了+啊 ending; 嘛 marks something obvious or urges mildly: 不懂就问嘛.",
     "example_en": "I handed my homework to the teacher yesterday!"
@@ -2865,13 +3016,15 @@
     "title_en": "好（不）容易: only with great difficulty",
     "pattern": "好（不）容易 + Clause",
     "explanation": "好不容易 and 好容易 both mean 'only with great difficulty'.",
-    "example_en": "I worked hard to get this interview — I certainly won't give it up easily."
+    "example_en": "I worked hard to get this interview — I certainly won't give it up easily.",
+    "pattern_plain": "好（不）容易 + A"
   },
   "g433": {
     "title_en": "那倒（也）是: that's true, actually",
     "pattern": "那倒（也）是 + Clause",
     "explanation": "那倒（也）是 concedes a point: 'that's true, actually'.",
-    "example_en": "If working at that company would give you more room to grow, it would actually be a good choice."
+    "example_en": "If working at that company would give you more room to grow, it would actually be a good choice.",
+    "pattern_plain": "那倒（也）是 + A"
   },
   "g434": {
     "title_en": "算了: forget it, let it go",
@@ -2886,10 +3039,11 @@
     "example_en": "Come on, stop thinking about it — the result can't change."
   },
   "g436": {
-    "title_en": "A一+量词，B一+量词: one from A, one from B",
+    "title_en": "A一…，B一…: one from A, one from B",
     "pattern": "Verb + 一 + Measure, Verb + 一 + Measure",
-    "explanation": "Repeat a verb with 一 and a measure word to say people take turns chiming in: 左一句、右一句.",
-    "example_en": "We comforted her this way and that until at last she stopped crying."
+    "explanation": "Repeat a verb with 一 and a counting word to say people take turns chiming in: 左一句、右一句.",
+    "example_en": "We comforted her this way and that until at last she stopped crying.",
+    "pattern_plain": "A 一 + counting word，B 一 + counting word"
   },
   "g437": {
     "title_en": "东一A，西一A: scattered here and there",
@@ -2928,10 +3082,11 @@
     "example_en": "Of all times to turn up, you come just as I'm going out."
   },
   "g443": {
-    "title_en": "看/瞧 + 把 + 宾语 + X得: look how X!",
+    "title_en": "看/瞧 + 把 + thing + 得: look how…!",
     "pattern": "看/瞧 + 把 + Object + Verb + 得",
     "explanation": "This forms an exclamation at someone's state: 瞧把他兴奋得 'look how excited he is'.",
-    "example_en": "Look how excited he is — just like a child."
+    "example_en": "Look how excited he is — just like a child.",
+    "pattern_plain": "看/瞧 + 把 + thing + verb + 得"
   },
   "g444": {
     "title_en": "放着X不Y: leave X aside and do Y",
@@ -2967,7 +3122,8 @@
     "title_en": "Verb/Adj + 透 + 了: thoroughly",
     "pattern": "Verb/Adj + 透 + 了",
     "explanation": "透了 after a verb or adjective means 'thoroughly, utterly', often with dislike: 恨透了 'utterly detest'.",
-    "example_en": "I utterly detest dishonest traders."
+    "example_en": "I utterly detest dishonest traders.",
+    "pattern_plain": "Verb / adjective + 透 + 了"
   },
   "g452": {
     "title_en": "一时……一时……: now…, now…",
@@ -3018,49 +3174,55 @@
     "example_en": "Please leave your contact details so we can reach you later."
   },
   "g460": {
-    "title_en": "Prefixes 后- and 亲-",
+    "title_en": "Starting with 后- and 亲-",
     "pattern": "后- / 亲- + Noun",
     "explanation": "后- means 'post-', as in 后奥运时代; 亲- means 'pro-', as in 亲环境 'environmentally friendly'.",
     "example_en": "Before work starts on an Olympic venue, the needs of the post-Games era must already be taken into account."
   },
   "g461": {
-    "title_en": "Suffixes -观, -鬼, -界, -然, -坛, -为, -制",
+    "title_en": "Endings -观, -鬼, -界, -然, -坛, -为, -制",
     "pattern": "Root + Suffix",
     "explanation": "These suffixes build nouns: 价值观 'values', 胆小鬼 'coward', 学术界 'academia', 忽然 'suddenly', 体坛 'sports world', 行为 'behaviour', 终身制 'life tenure'.",
-    "example_en": "Farmers today hold values, spending habits and ideas of beauty very different from the past."
+    "example_en": "Farmers today hold values, spending habits and ideas of beauty very different from the past.",
+    "pattern_plain": "Root + ending"
   },
   "g462": {
     "title_en": "Formal words 巴不得, 并非, 所谓, 予以…",
     "pattern": "巴不得 / 并非 / 所谓 / 予以",
     "explanation": "Formal and idiomatic words: 巴不得 'can't wait to', 并非 'is not', 除外 'except', 恨不得 'wish one could', 所谓 'so-called', 予以 'to grant, to give'.",
-    "example_en": "He can't wait to retire so he can travel about enjoying the mountains and rivers."
+    "example_en": "He can't wait to retire so he can travel about enjoying the mountains and rivers.",
+    "pattern_plain": "巴不得 / 并非 / 所谓 / 予以"
   },
   "g466": {
     "title_en": "若干: several, a certain number",
     "pattern": "若干 + Noun",
     "explanation": "若干 is the formal word for 'several, a certain number of': 若干问题.",
-    "example_en": "Through heats, semi-finals and final the contest produced ten best singers and several outstanding ones."
+    "example_en": "Through heats, semi-finals and final the contest produced ten best singers and several outstanding ones.",
+    "pattern_plain": "若干 +（counting word）+ noun"
   },
   "g467": {
-    "title_en": "Measure words 重, 截, 缕, 码, 枚, 摊, 丸, 则, 幢, 宗",
-    "pattern": "Number + Measure word + Noun",
-    "explanation": "Each noun takes its own measure word: 枚 for small objects like medals, 幢 for buildings, 则 for news items, 宗 for cases.",
-    "example_en": "The project's delay had several causes, including a short budget and too few staff."
+    "title_en": "Counting words 重, 截, 缕, 码, 枚, 摊, 丸, 则, 幢, 宗",
+    "pattern": "Number + Counting word + Noun",
+    "explanation": "Each noun takes its own counting word: 枚 for small objects like medals, 幢 for buildings, 则 for news items, 宗 for cases.",
+    "example_en": "The project's delay had several causes, including a short budget and too few staff.",
+    "pattern_plain": "Number + counting word + noun"
   },
   "g468": {
-    "title_en": "Measure word 通: a whole bout of",
+    "title_en": "Counting word 通: a whole bout of",
     "pattern": "Verb + 一 + 通",
     "explanation": "通 counts a whole bout of scolding, phoning or drumming: 批评了一通 'scolded him soundly'.",
-    "example_en": "Once the doctor had learned my eating habits he gave me a thorough scolding for not watching my mouth."
+    "example_en": "Once the doctor had learned my eating habits he gave me a thorough scolding for not watching my mouth.",
+    "pattern_plain": "Verb + 了 +（一）通"
   },
   "g469": {
     "title_en": "人次: person-times",
     "pattern": "Number + 人次",
     "explanation": "人次 counts visits by people: 一万人次 'ten thousand visits'.",
-    "example_en": "Tourism data show Liaoning received 171 million visits in the first quarter, up 68.2 per cent year on year."
+    "example_en": "Tourism data show Liaoning received 171 million visits in the first quarter, up 68.2 per cent year on year.",
+    "pattern_plain": "Number + 人次"
   },
   "g477": {
-    "title_en": "乃: is precisely (literary)",
+    "title_en": "乃: it is precisely (formal, written)",
     "pattern": "Noun + 乃 + Noun",
     "explanation": "乃 is the literary 'is precisely, is indeed': 真乃一部佳作 'truly a fine work'.",
     "example_en": "The plot is tight and every performance is strong — truly a gem of a film."
@@ -3069,19 +3231,22 @@
     "title_en": "打: from (a time or place)",
     "pattern": "打 + Time/Place + 起",
     "explanation": "打 is the colloquial 从 'from': 打这天起 'from that day on'.",
-    "example_en": "From that day on, Xiao Zhao took his father's place and carried the whole family's burden."
+    "example_en": "From that day on, Xiao Zhao took his father's place and carried the whole family's burden.",
+    "pattern_plain": "打 + time/place + 起"
   },
   "g481": {
-    "title_en": "Formal conjunctions 鉴于, 况且, 免得, 若, 倘若, 以防",
+    "title_en": "Formal linking words: 鉴于, 况且, 免得, 若, 倘若, 以防",
     "pattern": "鉴于 / 况且 / 免得 / 若 / 倘若 / 以防",
     "explanation": "鉴于 'in view of', 况且 'moreover', 免得 'so as not to', 若/倘若 'if', 以防 'in case'.",
-    "example_en": "In view of the frequent equipment failures lately, the technical department has decided to carry out a thorough overhaul of the equipment concerned."
+    "example_en": "In view of the frequent equipment failures lately, the technical department has decided to carry out a thorough overhaul of the equipment concerned.",
+    "pattern_plain": "鉴于 / 况且 / 免得 / 若 / 倘若 / 以防"
   },
   "g482": {
-    "title_en": "Additive conjunctions 加之, 乃至, 且",
+    "title_en": "加之, 乃至, 且: adding or strengthening",
     "pattern": "Clause，加之 / 乃至 / 且 + Clause",
     "explanation": "加之 means 'in addition', 乃至 'and even', 且 'and' (literary).",
-    "example_en": "The air was damp and close, and the noise outside the window would not stop; she did not sleep a wink all night."
+    "example_en": "The air was damp and close, and the noise outside the window would not stop; she did not sleep a wink all night.",
+    "pattern_plain": "A，加之 / 乃至 / 且 B"
   },
   "g484": {
     "title_en": "爱A不A: do it or not, as you please",
@@ -3177,49 +3342,57 @@
     "title_en": "不瞒你说: to be frank",
     "pattern": "不瞒你说，Clause",
     "explanation": "不瞒你说 opens a candid remark: 'to be frank with you'.",
-    "example_en": "What you have said has really opened my eyes; to be frank, though I am a few years older than you, my understanding falls far short of yours."
+    "example_en": "What you have said has really opened my eyes; to be frank, though I am a few years older than you, my understanding falls far short of yours.",
+    "pattern_plain": "不瞒你说，A"
   },
   "g504": {
     "title_en": "归根到底: in the final analysis",
     "pattern": "归根到底，Clause",
     "explanation": "归根到底 sums up after reasoning: 'in the final analysis, after all'.",
-    "example_en": "Everything I have done — in the last analysis, was it not all for you?"
+    "example_en": "Everything I have done — in the last analysis, was it not all for you?",
+    "pattern_plain": "归根到底，A"
   },
   "g507": {
     "title_en": "换句话说: in other words",
     "pattern": "Clause，换句话说，Clause",
     "explanation": "换句话说 restates what was just said in another way: 'in other words'.",
-    "example_en": "The great majority of Kashgar's people are Uyghur, with Han making up only ten per cent. In other words, only one in ten is Han."
+    "example_en": "The great majority of Kashgar's people are Uyghur, with Han making up only ten per cent. In other words, only one in ten is Han.",
+    "pattern_plain": "A，换句话说，B"
   },
   "g510": {
     "title_en": "老实说: honestly speaking",
     "pattern": "老实说，Clause",
     "explanation": "老实说 opens a blunt, honest remark: 'honestly speaking'.",
-    "example_en": "Honestly, I am deeply disappointed in you."
+    "example_en": "Honestly, I am deeply disappointed in you.",
+    "pattern_plain": "老实说，A"
   },
   "g514": {
     "title_en": "说真的: to tell the truth",
     "pattern": "说真的，Clause",
     "explanation": "说真的 opens a frank remark: 'to tell the truth, seriously'.",
-    "example_en": "Honestly, Lao Zhang, I'm really afraid of him! Not just me — everyone is. If he turns up, I won't be able to get a single word out."
+    "example_en": "Honestly, Lao Zhang, I'm really afraid of him! Not just me — everyone is. If he turns up, I won't be able to get a single word out.",
+    "pattern_plain": "说真的，A"
   },
   "g515": {
     "title_en": "退一步说: even putting it more mildly",
     "pattern": "退一步说，Clause",
     "explanation": "退一步说 concedes ground before making a point: 'even granting that, put more mildly'.",
-    "example_en": "Explaining to someone who simply dislikes maths why you fell in love with it is almost impossible. Going a step further, he couldn't even explain it clearly to himself."
+    "example_en": "Explaining to someone who simply dislikes maths why you fell in love with it is almost impossible. Going a step further, he couldn't even explain it clearly to himself.",
+    "pattern_plain": "退一步说，A"
   },
   "g521": {
     "title_en": "综上所述: in summary",
     "pattern": "综上所述，Clause",
     "explanation": "综上所述 sums up what came before: 'to sum up, in summary'.",
-    "example_en": "Ecological economics holds that all economic activity takes place within an ecological-economic system, formed by the organic union of an ecosystem and an economic system. Economic activity goes on not only within the economic system but also within the ecosystem — that is, it is subject to the twin constraints of economic and ecological law. Some regions develop better than others and have broader prospects precisely because their leaders can both follow the laws of business and meet the natural law of ecological balance. In sum, creating economic benefit and strengthening a region's competitiveness cannot be separated from sustainable development, and the crux is whether people are using resources rationally and improving and protecting the environment."
+    "example_en": "Ecological economics holds that all economic activity takes place within an ecological-economic system, formed by the organic union of an ecosystem and an economic system. Economic activity goes on not only within the economic system but also within the ecosystem — that is, it is subject to the twin constraints of economic and ecological law. Some regions develop better than others and have broader prospects precisely because their leaders can both follow the laws of business and meet the natural law of ecological balance. In sum, creating economic benefit and strengthening a region's competitiveness cannot be separated from sustainable development, and the crux is whether people are using resources rationally and improving and protecting the environment.",
+    "pattern_plain": "综上所述，A"
   },
   "g523": {
     "title_en": "总而言之: all in all",
     "pattern": "总而言之，Clause",
     "explanation": "总而言之 pulls the points together: 'all in all, in short'.",
-    "example_en": "In this age you can not only study on your own from books in the traditional way but also take MOOCs run by proper universities online, and even have the credits recognised afterwards. All in all, anyone determined to learn will certainly find a path of study that suits him, and so set out on a wonderful life."
+    "example_en": "In this age you can not only study on your own from books in the traditional way but also take MOOCs run by proper universities online, and even have the credits recognised afterwards. All in all, anyone determined to learn will certainly find a path of study that suits him, and so set out on a wonderful life.",
+    "pattern_plain": "总而言之，A"
   },
   "g524": {
     "title_en": "X到这个地步/份上: to such a point",
@@ -3231,7 +3404,8 @@
     "title_en": "X得要命/要死: terribly, to death",
     "pattern": "Adj/Verb + 得 + 要命/要死",
     "explanation": "得要命/要死 adds extreme degree: 喜欢得要命 'fond of to death'.",
-    "example_en": "He is desperately fond of his twin son and daughter."
+    "example_en": "He is desperately fond of his twin son and daughter.",
+    "pattern_plain": "Adjective / verb + 得 + 要命/要死"
   },
   "g526": {
     "title_en": "连…都不/没…: not even…",
@@ -3261,7 +3435,8 @@
     "title_en": "别提（有）多…了: indescribably…",
     "pattern": "别提（有）多 + Adj + 了",
     "explanation": "It intensifies an adjective in an exclamation: 别提多伤心了 'you can't imagine how sad'.",
-    "example_en": "She did badly in this exam and cried for a whole day — you can't imagine how sad she was."
+    "example_en": "She did badly in this exam and cried for a whole day — you can't imagine how sad she was.",
+    "pattern_plain": "别提（有）多 + adjective + 了"
   },
   "g531": {
     "title_en": "不亚于…: no less than…",
@@ -3279,13 +3454,15 @@
     "title_en": "动不动就…: at the slightest thing",
     "pattern": "动不动就 + Verb",
     "explanation": "动不动就 criticises doing something too easily or too often: 'at the slightest provocation'.",
-    "example_en": "That girl phones him at the slightest thing, till everyone assumes they are a couple."
+    "example_en": "That girl phones him at the slightest thing, till everyone assumes they are a couple.",
+    "pattern_plain": "动不动就 + verb/action"
   },
   "g534": {
-    "title_en": "动词+得个…: V to a thorough result",
+    "title_en": "Verb + 得个…: to a thorough result",
     "pattern": "Verb + 得个 + Result",
     "explanation": "Verb + 得个 + extra detail gives a casual, strong result: 输了个彻底 'lost completely'.",
-    "example_en": "Little Huang could never have imagined that this employment agreement would land him in court: besides twenty thousand yuan in penalty, he came away with a name for dishonesty."
+    "example_en": "Little Huang could never have imagined that this employment agreement would land him in court: besides twenty thousand yuan in penalty, he came away with a name for dishonesty.",
+    "pattern_plain": "Verb +（得/了）个 + result"
   },
   "g536": {
     "title_en": "该X（就）X，该Y（就）Y: do X when it's time",
@@ -3312,16 +3489,18 @@
     "example_en": "The only reason I let him off today is out of regard for you."
   },
   "g540": {
-    "title_en": "没什么+动词+头儿: nothing worth doing",
+    "title_en": "没什么 + verb + 头儿: nothing worth doing",
     "pattern": "没什么 + Verb + 头儿",
     "explanation": "It says something is not worth doing: 没什么吃头儿 'not worth eating'.",
-    "example_en": "I really don't think there's much worth eating in the dishes of posh restaurants; a plain home-style place at the roadside is far more satisfying."
+    "example_en": "I really don't think there's much worth eating in the dishes of posh restaurants; a plain home-style place at the roadside is far more satisfying.",
+    "pattern_plain": "有/没什么 + verb + 头儿"
   },
   "g541": {
-    "title_en": "没什么好+动词+的: nothing worth V-ing",
+    "title_en": "没什么好 + verb + 的: nothing worth doing",
     "pattern": "没什么好 + Verb + 的",
     "explanation": "It dismisses the need for an action: 没什么好说的 'nothing more to say'.",
-    "example_en": "Stop explaining — there's nothing more to say between you and me."
+    "example_en": "Stop explaining — there's nothing more to say between you and me.",
+    "pattern_plain": "没什么好 + verb + 的"
   },
   "g542": {
     "title_en": "莫过于…: nothing surpasses…",
@@ -3387,7 +3566,8 @@
     "title_en": "有何X: what X is there?",
     "pattern": "有何 + Noun",
     "explanation": "有何 is the formal 'what … is there?': 有何看法 'what is your view?'.",
-    "example_en": "If the government cannot lift the people out of poverty on local strength alone, what is wrong with bringing in outside resources?"
+    "example_en": "If the government cannot lift the people out of poverty on local strength alone, what is wrong with bringing in outside resources?",
+    "pattern_plain": "有何 + noun"
   },
   "g554": {
     "title_en": "（在）……之余: in the time left over from…",
@@ -3402,10 +3582,11 @@
     "example_en": "On the occasion of the Spring Festival, we sincerely thank you for your constant care and support of our company!"
   },
   "g556": {
-    "title_en": "A+形容词+于/过+B: literary comparison",
+    "title_en": "A + adjective + 于/过 + B: formal comparison",
     "pattern": "A + Adj + 于/过 + B",
     "explanation": "于 and 过 after an adjective compare A with B in writing: 高于 'higher than', 强过 'stronger than'.",
-    "example_en": "The new titanium-alloy doors and windows are not only handsome but far outlast iron and aluminium-alloy ones."
+    "example_en": "The new titanium-alloy doors and windows are not only handsome but far outlast iron and aluminium-alloy ones.",
+    "pattern_plain": "A + adjective + 于/过 + B"
   },
   "g557": {
     "title_en": "一来……，二来……: for one thing…, for another…",
@@ -3543,7 +3724,8 @@
     "title_en": "……，以……: so as to…",
     "pattern": "Clause，以 + Verb",
     "explanation": "以 before a verb introduces the purpose: 'so as to, in order to'.",
-    "example_en": "After listening widely to views from all sides, the Ministry of Industry and Information Technology decided to carry out a broadband speed-up plan so that our connection speeds match the international average."
+    "example_en": "After listening widely to views from all sides, the Ministry of Industry and Information Technology decided to carry out a broadband speed-up plan so that our connection speeds match the international average.",
+    "pattern_plain": "…，以 + verb"
   },
   "g580": {
     "title_en": "非得……才……: only when… will…",

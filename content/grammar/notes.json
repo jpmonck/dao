@@ -1,9 +1,11 @@
 {
   "g001": {
-    "trap": "第 only works with a number after it — 第一, 第二 — and the measure word comes after that: 第一个. On its own it is never \"first\"."
+    "trap": "第 only works with a number after it — 第一, 第二 — and the counting word comes after that: 第一个. On its own it is never \"first\".",
+    "explanation": "小 before a surname makes a friendly name (小王), and 第 before a number makes a position in order (第一 'first')."
   },
   "g002": {
-    "trap": "们 is for people only, so 书们 is not a word. And it does not follow a number: say 三个朋友, never 三个朋友们."
+    "trap": "们 is for people only, so 书们 is not a word. And it does not follow a number: say 三个朋友, never 三个朋友们.",
+    "explanation": "们 after a person word makes it plural (同学们), and 边 after a direction word makes a place word (上边, 里边)."
   },
   "g003": {
     "trap": "上, 下 and 里 attach to the noun — 桌子上 — but you still need 在 in front to say where something is: 书在桌子上."
@@ -18,7 +20,8 @@
     "trap": "可以 is about permission — 我可以进来吗？ For lacking the ability, use 不会 or 不能, not 不可以."
   },
   "g007": {
-    "trap": "When the phrase splits, the verb repeats: 我上课上了三个小时, not 我上课了三个小时."
+    "trap": "When the phrase splits, the verb repeats: 我上课上了三个小时, not 我上课了三个小时.",
+    "explanation": "Words like 看病, 上课, 睡觉 and 说话 split so 了 or a counting word can go between the two parts: 看了一次病."
   },
   "g008": {
     "trap": "The question word stays where the answer goes — 他是谁？, not 谁是他？. English moves it to the front; Chinese does not."
@@ -27,31 +30,35 @@
     "trap": "A mixed group is 他们, and 她们 is only for women. 您 is polite and singular — 您们 is unusual, so say 你们 or 大家 for a group. And 它 is for things: using 它 about a person insults them."
   },
   "g010": {
-    "trap": "这儿 and 那儿 already mean \"here\" and \"there\", so no measure word goes after them: 这儿, not 这个儿. 这些 and 那些 are \"these\" and \"those\" and still need a noun: 这些人."
+    "trap": "这儿 and 那儿 already mean \"here\" and \"there\", so no counting word goes after them: 这儿, not 这个儿. 这些 and 那些 are \"these\" and \"those\" and still need a noun: 这些人."
   },
   "g011": {
-    "trap": "两 comes before a measure word — 两个人, 两点 — while the counting sequence uses 二: 一、二、三. Two o'clock is 两点, never 二点."
+    "trap": "两 comes before a counting word — 两个人, 两点 — while the counting sequence uses 二: 一、二、三. Two o'clock is 两点, never 二点."
   },
   "g012": {
-    "trap": "Every counted noun takes a measure word, and it is the right one for that noun: 三本书, not 三个书."
+    "trap": "Every counted noun takes a counting word, and it is the right one for that noun: 三本书, not 三个书."
   },
   "g013": {
     "trap": "杯 is for a cup or glass of something. A bottle is 一瓶水 and a can is 一听. Adding 子 makes it the object 杯子, so say 一杯茶, never 一杯子茶."
   },
   "g014": {
-    "trap": "岁 counts age only — 我二十岁. Dates use 年, 月 and 日 in writing or 号 in speech: 2026年12月4日."
+    "trap": "岁 counts age only — 我二十岁. Dates use 年, 月 and 日 in writing or 号 in speech: 2026年12月4日.",
+    "explanation": "These count dates, clock time and age directly, without a counting word: 2026年, 五月, 三号, 两点, 二十分, 二十岁."
   },
   "g015": {
-    "trap": "很 usually just joins a subject to its adjective and does not mean \"very\" — 我很忙 is plain \"I am busy\". Drop it and the sentence starts to sound like a comparison."
+    "trap": "很 usually just joins a subject to its adjective and does not mean \"very\" — 我很忙 is plain \"I am busy\". Drop it and the sentence starts to sound like a comparison.",
+    "explanation": "很, 太, 非常, 真 and 有点儿 sit before an adjective or verb and say how strong it is: 很好, 太贵了, 非常喜欢."
   },
   "g016": {
-    "trap": "都 comes after the subject and before the verb — 我们都说 — and it needs more than one person or thing to cover."
+    "trap": "都 comes after the subject and before the verb — 我们都说 — and it needs more than one person or thing to cover.",
+    "explanation": "都 comes before the verb and means 'all' — everyone or everything mentioned earlier: 我们都很高兴."
   },
   "g017": {
     "trap": "在 marks an action in progress, so it does not fit a state: 我知道, never 我在知道."
   },
   "g018": {
-    "trap": "再 is for a repetition still to come; for one that already happened use 又. 请再说一次, but 他又来了."
+    "trap": "再 is for a repetition still to come; for one that already happened use 又. 请再说一次, but 他又来了.",
+    "explanation": "再 before a verb means 'again' for something that will happen once more: 再吃一个."
   },
   "g019": {
     "trap": "也 and 还 sit before the verb, not before the subject — 我也去, never 也我去. In a negative sentence 还 means \"still\": 他还没来."
@@ -66,58 +73,74 @@
     "trap": "和 means \"together with\" while 对 means \"toward\". 我对他很好 is \"I am good to him\", which is not the same claim as doing things together."
   },
   "g023": {
-    "trap": "和 joins nouns, not clauses. 我喜欢茶和咖啡 is fine; for two sentences use 也 or a comma instead."
+    "trap": "和 joins nouns, not whole sentences. 我喜欢茶和咖啡 is fine; for two sentences use 也 or a comma instead.",
+    "explanation": "和 joins two nouns and means 'and': 茶和咖啡."
   },
   "g024": {
-    "trap": "Close family often drops 的 — 我爸爸, 我妈妈 — while a real modifier keeps it: 我的书, 中国的茶."
+    "trap": "Close family often drops 的 — 我爸爸, 我妈妈 — while a longer description keeps it: 我的书, 中国的茶.",
+    "explanation": "的 links a person or thing to what they own or describe: 我的书, 中国的地图."
   },
   "g025": {
-    "trap": "了 goes straight after the verb and before the object: 我买了书. A negative past drops it and uses 没: 我没买书."
+    "trap": "了 goes straight after the verb and before the object: 我买了书. A negative past drops it and uses 没: 我没买书.",
+    "explanation": "了 right after a verb shows the action is finished: 我买了三个苹果."
   },
   "g026": {
-    "trap": "One final particle per sentence. 吗 already asks the question, so 谁去吗？ is wrong — either 谁去？ or 他去吗？"
+    "trap": "One sentence ending per sentence. 吗 already asks the question, so 谁去吗？ is wrong — either 谁去？ or 他去吗？",
+    "explanation": "Endings 吧, 了, 吗 and 呢 change the feel of a sentence: a suggestion, a change, a question, or something already known."
   },
   "g027": {
-    "trap": "喂 is for the phone and is said on its own. Face to face, say 你好 — 喂 to someone standing in front of you sounds as if you are answering a call instead of greeting them."
+    "trap": "喂 is for the phone and is said on its own. Face to face, say 你好 — 喂 to someone standing in front of you sounds as if you are answering a call instead of greeting them.",
+    "explanation": "喂 is what you say when a phone call starts, or to call someone's attention: 喂，你好！"
   },
   "g028": {
-    "trap": "和 joins two words of the same kind. A noun and a verb cannot share it: 我喜欢茶和看书 is wrong, so repeat the verb (我喜欢喝茶，也喜欢看书) or use 也."
+    "trap": "和 joins two words of the same kind. A noun and a verb cannot share it: 我喜欢茶和看书 is wrong, so repeat the verb (我喜欢喝茶，也喜欢看书) or use 也.",
+    "explanation": "A 联合短语 joins two words of the same kind with 和 or 或, or with nothing between them: 茶和咖啡."
   },
   "g029": {
-    "trap": "The modifier comes before what it describes: 中国茶, not 茶中国. When the modifier is longer than a word or two, keep 的: 很好喝的茶, not 很好喝茶."
+    "trap": "The describing word comes before what it describes: 中国茶, not 茶中国. When the description is longer than a word or two, keep 的: 很好喝的茶, not 很好喝茶."
   },
   "g030": {
-    "trap": "Some verbs already contain their object — 睡觉, 见面, 帮忙 — so they take no second one: 我跟他见面 or 见了他一面, never 见面他. The same verbs split around 了: 睡了两个小时觉."
+    "trap": "Some verbs already contain their object — 睡觉, 见面, 帮忙 — so they take no second one: 我跟他见面 or 见了他一面, never 见面他. The same verbs split around 了: 睡了两个小时觉.",
+    "explanation": "An action word followed by the thing it acts on makes a 动宾短语: 吃饭, 看书."
   },
   "g031": {
-    "trap": "A subject-predicate phrase used to describe something needs 的: 他写的书, not 他写书. Without it the two halves stay separate statements instead of one noun."
+    "trap": "A phrase with its own subject and verb used to describe something needs 的: 他写的书, not 他写书. Without it the two halves stay separate statements instead of one noun."
   },
   "g032": {
-    "trap": "A number-measure phrase can be the whole answer, with no noun after it: 我要两个. But 两 is used before the measure word, so 两个人, and a bare number without its measure word is not a noun."
+    "trap": "A number-measure phrase can be the whole answer, with no noun after it: 我要两个. But 两 is used before the counting word, so 两个人, and a bare number without its counting word is not a noun.",
+    "explanation": "A 数量短语 — a number plus a counting word — works like a noun: 三本书, 五个人."
   },
   "g033": {
-    "trap": "A preposition cannot be left hanging at the end the way English leaves it: 我跟谁去, not 我跟去谁. The noun it introduces stays right after it, before the verb."
+    "trap": "A word like 从 or 对 cannot be left hanging at the end the way English leaves it: 我跟谁去, not 我跟去谁. The noun it introduces stays right after it, before the verb.",
+    "explanation": "A 介宾短语 like 在教室 or 跟朋友 puts 在, 跟, 给 or 对 before a noun to say where, who with, or who for."
   },
   "g034": {
-    "trap": "上, 下 and 里 come after the noun, and the position word comes before them: 桌子上边. 上桌子 puts 上 in the verb position and changes the meaning to \"get up on the table\"."
+    "trap": "上, 下 and 里 come after the noun, and the position word comes before them: 桌子上边. 上桌子 puts 上 in the verb position and changes the meaning to \"get up on the table\".",
+    "explanation": "A 方位短语 puts a position word like 上, 里 or 下边 after a noun to say where: 桌子上, 家里."
   },
   "g035": {
-    "trap": "Chinese leaves out a subject that is obvious, so 下雨了 needs no \"it\" — 它下雨了 is wrong. Adding a pronoun to fill the English gap is the commonest beginner sentence."
+    "trap": "Chinese leaves out a subject that is obvious, so 下雨了 needs no \"it\" — 它下雨了 is wrong. Adding an extra word to fill the English gap is the commonest beginner sentence.",
+    "explanation": "A naming word (名词), a word like 我 or 他, or a longer phrase can be the subject of a sentence."
   },
   "g036": {
-    "trap": "Age, price, date and weekday are stated as the predicate itself, with no 是: 我二十岁, 今天星期一, 三块钱. 是 turns it into an equation you did not mean."
+    "trap": "Age, price, date and weekday are stated directly, with no 是: 我二十岁, 今天星期一, 三块钱. 是 turns it into an equation you did not mean.",
+    "explanation": "A 名词, a word like 我, or a number with a counting word can follow the subject directly, mainly for dates, age and price."
   },
   "g037": {
-    "trap": "A verb is a complete predicate — 我吃饭 — but an adjective is not. 我忙 needs 很 or a comparison to stand: 我很忙. A bare adjective predicate sounds unfinished."
+    "trap": "A verb can be a whole sentence — 我吃饭 — but an adjective cannot stand alone without 很 or a comparison: 我忙 needs 我很忙. A bare adjective sounds unfinished.",
+    "explanation": "A 动词 or 形容词 can be the main part of a sentence: 他来了, 天气很好."
   },
   "g038": {
-    "trap": "The object follows the verb directly, with no preposition inserted as English does: 我等你, not 我等你 for. If the object is the topic, move it to the front and leave a comma: 这本书，我看过."
+    "trap": "The thing acted on follows the verb directly, with no extra word inserted as English does: 我等你, not 我等你 for. If it is the topic, move it to the front and leave a comma: 这本书，我看过.",
+    "explanation": "A 名词, a word like 我, or a longer phrase can follow a verb as the thing the action is done to."
   },
   "g039": {
-    "trap": "Several modifiers keep a fixed order — possession, then demonstrative, then description: 我的这本新书. Putting the description first (新我的书) is the mistake, and 的 stays with the possessor."
+    "trap": "Several describing words keep a fixed order — owner, then this/that, then description: 我的这本新书. Putting the description first (新我的书) is the mistake, and 的 stays with the owner.",
+    "explanation": "A noun, an adjective phrase or a number + counting word can sit before 的 as a 定语 to describe a noun: 蓝色的衣服, 三本新书."
   },
   "g040": {
-    "trap": "Time words and adverbs go before the verb, never after it: 我明天去, not 我去明天. When both a time and a place appear, the time comes first: 我明天在学校见他."
+    "trap": "Time words and words like 也/很 go before the verb, never after it: 我明天去, not 我去明天. When both a time and a place appear, the time comes first: 我明天在学校见他.",
+    "explanation": "Words like 很, 突然, 今天 and 在家里 can come before the verb (作状语) to say how, when or where."
   },
   "g041": {
     "trap": "次 counts how many occurrences; 遍 counts doing something through from start to finish. 这本书我看了两遍 means you read every page twice."
@@ -126,7 +149,7 @@
     "trap": "The pattern is subject, verb, object, and 是 is only the verb when the sentence says what something is. 我吃饭 has no 是, and 我是吃饭 would read as \"I am eat\", which is not a sentence."
   },
   "g043": {
-    "trap": "No 是 before a plain adjective: 我很忙, not 我是很忙. Adding 是 turns it into an emphatic correction.",
+    "trap": "No 是 before a plain adjective: 我很忙, not 我是很忙. Adding 是 turns it into an strong correction.",
     "explanation": "In 形容词谓语句 (an adjective sentence), an adjective is the main part of the sentence with no 是: 今天很热, never 今天是热. A bare adjective sounds like a comparison, so 很 is the neutral default."
   },
   "g044": {
@@ -134,7 +157,8 @@
     "explanation": "In 名词谓语句 (a noun sentence), dates, weekdays, ages, prices and identity follow the subject with no 是: 今天星期一, 我二十岁."
   },
   "g045": {
-    "trap": "Greetings and requests are complete without a subject: 谢谢, 请进, 下雨了. Putting 我 in front turns a greeting into a report about yourself, which is why 我谢谢 sounds like an announcement."
+    "trap": "Greetings and requests are complete without a subject: 谢谢, 请进, 下雨了. Putting 我 in front turns a greeting into a report about yourself, which is why 我谢谢 sounds like an announcement.",
+    "explanation": "A short sentence with no separate 'who' and 'does what' (非主谓句) is normal for greetings and requests: 谢谢！, 请坐。"
   },
   "g046": {
     "trap": "A statement takes no 吗 — adding one turns it into a question, so 我很好 is a statement and 我很好吗 is not. And a written statement ends with the full-width 。, not a Latin full stop after hanzi."
@@ -149,7 +173,8 @@
     "trap": "The negative half follows the verb: 你去不去？ For 有 it is 有没有, never 有不有."
   },
   "g050": {
-    "trap": "吧 turns a command into a suggestion — 走吧 is \"let's go\". 请 makes it polite: 请进."
+    "trap": "吧 turns a command into a suggestion — 走吧 is \"let's go\". 请 makes it polite: 请进.",
+    "explanation": "A sentence of this kind (句类) tells someone what to do — or not to do — often with 请 or 吧: 请坐, 别走."
   },
   "g051": {
     "trap": "太 needs 了 to sound finished — 太好了 — while 真 does not: 真好. A 太 with no 了 stops mid-sentence, and 真 never takes 了."
@@ -170,41 +195,48 @@
     "trap": "The purpose comes second, with no 为了: 我去商店买东西. To put the purpose first you need 为了 — 为了买东西我去商店 — and 我去商店为了买东西 is never said."
   },
   "g057": {
-    "trap": "The manner comes before the place: 我坐飞机去北京, not 我去北京坐飞机. Say how you travel first, then where you are going."
+    "trap": "The manner comes before the place: 我坐飞机去北京, not 我去北京坐飞机. Say how you travel first, then where you are going.",
+    "explanation": "前一动作是后一动作的方式: the first action phrase describes how the second action is carried out."
   },
   "g058": {
-    "trap": "The person comes first and the thing second: 我给他一本书, not 我给一本书他."
+    "trap": "The person comes first and the thing second: 我给他一本书, not 我给一本书他.",
+    "explanation": "Some 动词 take two things after them: first the person who receives, then what is given: 给我一本书."
   },
   "g059": {
-    "trap": "Two clauses can simply sit side by side with a comma: 下雨了，我们不去. Do not put 和 between them, and do not repeat the subject in the second clause when it is the same person."
+    "trap": "Two sentences can simply sit side by side with a comma: 下雨了，我们不去. Do not put 和 between them, and do not repeat the subject in the second half when it is the same person."
   },
   "g060": {
-    "trap": "也 covers what follows it, so its position changes the meaning: 我也想去 is \"I want to go too\". It also needs something to echo — a sentence cannot open with 也, and 我去也 is never right."
+    "trap": "也 covers what follows it, so its position changes the meaning: 我也想去 is \"I want to go too\". It also needs something to echo — a sentence cannot open with 也, and 我去也 is never right.",
+    "explanation": "也 comes before the verb and means 'also' or 'too', adding a second statement just like the first: 我是学生，他也是学生."
   },
   "g061": {
     "explanation": "还 adds a second fact (\"also, in addition\") and in a negative or continuing sentence means \"still\": 我还有问题 \"I have another question\", 他还没来 \"he still has not come\".",
     "trap": "还 and 也 are not interchangeable. 也 repeats the same fact about someone else; 还 adds another fact or continues the situation."
   },
   "g062": {
-    "trap": "Verb-了 reports a completed action and sentence-final 了 reports a change. Use one, not both: 我吃了饭 already says you have eaten."
+    "trap": "Verb-了 reports a completed action and sentence-final 了 reports a change. Use one, not both: 我吃了饭 already says you have eaten.",
+    "explanation": "了 right after a verb says the action is completed, not that it is in the past: 我买了两本书."
   },
   "g063": {
-    "trap": "Sentence-final 了 means \"now it is different\" — 下雨了 is \"it is raining now\". It is not a past-tense marker on its own."
+    "trap": "Sentence-final 了 means \"now it is different\" — 下雨了 is \"it is raining now\". It does not simply mean the past.",
+    "explanation": "了 at the end of a sentence says things have changed to a new situation: 下雨了, 我饿了."
   },
   "g064": {
     "trap": "在 before the verb marks right now, so it clashes with a habit: 我每天在看书 is wrong — say 我每天看书. Keep 在 for the moment you are actually describing."
   },
   "g065": {
-    "trap": "正在 … 呢 is the emphatic pair, and the 呢 is not making a question — it softens the statement. Adding 吗 on top of 呢 is the usual doubling mistake: 我在看书呢，别说话."
+    "trap": "正在 … 呢 is the matching pair, and the 呢 is not making a question — it softens the statement. Adding 吗 on top of 呢 is the usual doubling mistake: 我在看书呢，别说话."
   },
   "g066": {
-    "trap": "呢 asks \"and what about…?\" and follows a noun on its own: 我呢？ It is not the yes-no particle — that is 吗 — and 我在看书呢 marks an action in progress rather than asking anything."
+    "trap": "呢 asks \"and what about…?\" and follows a noun on its own: 我呢？ It is not the yes-no word — that is 吗 — and 我在看书呢 marks an action in progress rather than asking anything."
   },
   "g067": {
-    "trap": "块 is what people say and 元 is what a price tag says. 两块五 is two yuan fifty, not two hundred and five."
+    "trap": "块 is what people say and 元 is what a price tag says. 两块五 is two yuan fifty, not two hundred and five.",
+    "explanation": "Prices use 块 in speech and 元 in formal writing: 三块钱, 五十元."
   },
   "g068": {
-    "trap": "第 takes a number, and the measure word follows: 第三个. Without 第 the same number is a count, not an order."
+    "trap": "第 takes a number, and the counting word follows: 第三个. Without 第 the same number is a count, not an order.",
+    "explanation": "第 before a number makes a position in order: 第一, 第二, 第三."
   },
   "g069": {
     "trap": "Dates run biggest to smallest — 2026年12月4日. Weekdays are 星期 plus a number: 星期五."
@@ -213,19 +245,21 @@
     "trap": "Two o'clock is 两点, not 二点. 半 means half past, so 两点半 is 2:30."
   },
   "g071": {
-    "trap": "上面 and 里面 are whole words; 面 alone is a face or a bowl of noodles, never \"up\". So the location word follows the noun and keeps its second character: 在桌子上面, not 在桌面."
+    "trap": "上面 and 里面 are whole words; 面 alone is a face or a bowl of noodles, never \"up\". So the location word follows the noun and keeps its second character: 在桌子上面, not 在桌面.",
+    "explanation": "面 joins direction words to make place words: 上面, 里面, 外面, 前面."
   },
   "g072": {
     "trap": "左 and 右 take 边 or 面 when they name a place — 在左边 — but stay bare on a body part: 左手, 右手. And 左右 after a number means \"about\": 二十个左右."
   },
   "g073": {
-    "trap": "Reduplication already means \"for a bit\", so it cannot carry 正在 or 很. 看看 and 看一看 are the two shapes; 看了看看 is not one of them, though 看了看 is."
+    "trap": "Repeating the word already means \"for a bit\", so it cannot carry 正在 or 很. 看看 and 看一看 are the two shapes; 看了看看 is not one of them, though 看了看 is."
   },
   "g074": {
     "trap": "可能 means \"maybe\", not \"is able to\". For ability use 会 or 能: 他会游泳. 他可能游泳 means he might swim, which is a guess about the future rather than a skill."
   },
   "g075": {
-    "trap": "帮忙 and 游泳 split when something gets in: 帮他的忙, 游了半个小时的泳. Never 帮忙他, and a duration goes inside rather than after the whole word."
+    "trap": "帮忙 and 游泳 split when something gets in: 帮他的忙, 游了半个小时的泳. Never 帮忙他, and a duration goes inside rather than after the whole word.",
+    "explanation": "More splitting words: 游泳, 跑步 and 跳舞 split to say how long or how often: 游了半个小时的泳."
   },
   "g076": {
     "trap": "为什么 asks the reason and the answer opens with 因为. It is already a question, so it takes no 吗, and 为什么 sits before the verb: 你为什么不来？"
@@ -234,7 +268,7 @@
     "trap": "自己 reflects the subject back onto itself, so 我自己去 means I go alone. It cannot stand as a subject with nothing to point back at — 自己来了 leaves the listener asking who."
   },
   "g078": {
-    "trap": "这么 and 那么 before an adjective mean \"so\": 这么贵 is \"so expensive\", not \"this expensive thing\". And 每 needs a measure word: 每本书, though 每天 is fixed."
+    "trap": "这么 and 那么 before an adjective mean \"so\": 这么贵 is \"so expensive\", not \"this expensive thing\". And 每 needs a counting word: 每本书, though 每天 is fixed."
   },
   "g079": {
     "trap": "A doubled adjective already means \"very\", so 很 does not go with it: 高高兴兴, not 很高高兴兴. Before a noun it keeps 的: 干干净净的房间."
@@ -246,23 +280,27 @@
     "trap": "位 is polite for a person, 名 is for lists and forms, 条 is for long things: 一条河, 一条裤子. 一间房子 is one room, and 个 works for all of them but sounds careless."
   },
   "g082": {
-    "trap": "一包糖 is a bag of sweets, but 一包子 is one steamed bun — the 子 changes the word, not the amount. The measure word stays bare: 一包烟."
+    "trap": "一包糖 is a bag of sweets, but 一包子 is one steamed bun — the 子 changes the word, not the amount. The counting word stays bare: 一包烟."
   },
   "g083": {
     "trap": "次 counts occurrences and follows the verb: 我去过两次. For a rate the period comes first: 一个星期两次 — saying 两次一个星期 puts the count where the period belongs.",
     "explanation": "次 counts how many times an action happens: 看三次 'read three times'."
   },
   "g084": {
-    "trap": "最 already means \"the most\", so 很 does not go in front: 最好, not 很最好. In an exclamation 多 comes before the adjective and 啊 closes it: 多好啊."
+    "trap": "最 already means \"the most\", so 很 does not go in front: 最好, not 很最好. In an exclamation 多 comes before the adjective and 啊 closes it: 多好啊.",
+    "explanation": "最 means 'the most'; 好 and 多 before adjectives ask 'so…!' or 'how…!': 最好, 好漂亮, 多好."
   },
   "g085": {
-    "trap": "一起 goes before the verb — 我们一起去 — and needs at least two people. Paired with 一个人 it contradicts itself, so say 我一个人去."
+    "trap": "一起 goes before the verb — 我们一起去 — and needs at least two people. Paired with 一个人 it contradicts itself, so say 我一个人去.",
+    "explanation": "一起 before the verb says people do something together: 我们一起吃饭."
   },
   "g086": {
-    "trap": "快 and 快要 both need 了 at the end to mean \"about to\": 快下雨了. Without it 快 is only \"fast\", and 快下雨 sounds like an order to hurry the rain."
+    "trap": "快 and 快要 both need 了 at the end to mean \"about to\": 快下雨了. Without it 快 is only \"fast\", and 快下雨 sounds like an order to hurry the rain.",
+    "explanation": "已经, 快/快要, 正在 and 有时 place an action at a stage in time: 已经开始了, 快要下雨了."
   },
   "g087": {
-    "trap": "经常 and 常常 mean \"often\" and sit before the verb; 常 alone is mostly for set phrases like 常来. None of them means \"always\" — that is 总是."
+    "trap": "经常 and 常常 mean \"often\" and sit before the verb; 常 alone is mostly for set phrases like 常来. None of them means \"always\" — that is 总是.",
+    "explanation": "经常 before the verb means something happens often: 我经常喝茶."
   },
   "g088": {
     "trap": "别 is a command about now, never about the past: for what already happened use 没 — 他没走. And 别 takes the verb directly, with no 是 between them."
@@ -271,31 +309,38 @@
     "trap": "再 looks forward to a repeat or a later step, 又 looks back at one that happened: 明天再去, but 他又迟到了. In a sequence 再 comes first and 就 marks the second step: 我吃了饭就去."
   },
   "g090": {
-    "trap": "都 covers the subject and sits before the verb: 我们都去过. 就 also means \"only\", so 我就有一个 reads as \"I have only one\" rather than \"then I have one\"."
+    "trap": "都 covers the subject and sits before the verb: 我们都去过. 就 also means \"only\", so 我就有一个 reads as \"I have only one\" rather than \"then I have one\".",
+    "explanation": "都 and 就 stress that something is already true or done; 还是 offers a choice: 都来了, 还是打车吧."
   },
   "g091": {
-    "trap": "从 marks a starting point and usually pairs with 到: 从九点到五点. It is not the word for distance — 我家离学校很近, never 我家从学校很近."
+    "trap": "从 marks a starting point and usually pairs with 到: 从九点到五点. It is not the word for distance — 我家离学校很近, never 我家从学校很近.",
+    "explanation": "从 marks the place or time something starts: 从这儿走, 从早上开始."
   },
   "g092": {
-    "trap": "往 comes before the direction word, and the verb follows: 往前走, 往左拐. It cannot follow the verb — 走往 is not a word; that job belongs to 走向."
+    "trap": "往 comes before the direction word, and the verb follows: 往前走, 往左拐. It cannot follow the verb — 走往 is not a word; that job belongs to 走向.",
+    "explanation": "往 marks the direction of movement: 往北走, 往前走."
   },
   "g093": {
     "trap": "从 marks where a movement starts or passes, 往 marks where it heads: 从这儿往北走. Swapping them gives a sentence with a destination and no path."
   },
   "g094": {
-    "trap": "给 introduces the person who benefits and sits before the verb: 我给妈妈打电话. After the verb it also works (我打电话给妈妈), but 我给打电话妈妈 does not."
+    "trap": "给 introduces the person who benefits and sits before the verb: 我给妈妈打电话. After the verb it also works (我打电话给妈妈), but 我给打电话妈妈 does not.",
+    "explanation": "给 before the person says who receives something or benefits from it: 给我一本书, 他给我打电话."
   },
   "g095": {
     "trap": "A 比 sentence takes no 很 or 非常: 他比我高, never 他比我很高. The amount of difference goes after the adjective — 一点儿 — and 比 stands between the two things."
   },
   "g096": {
-    "trap": "跟 means \"with\" and needs the other person right after it: 我跟朋友去. With 一样 it becomes a comparison — 我跟他一样高 — and without it there is no comparison at all."
+    "trap": "跟 means \"with\" and needs the other person right after it: 我跟朋友去. With 一样 it becomes a comparison — 我跟他一样高 — and without it there is no comparison at all.",
+    "explanation": "跟 after a verb says who you do something with: 我跟他一起去."
   },
   "g097": {
-    "trap": "因为 can introduce a noun (因为天气) or a clause (因为下雨), but the result has to arrive in the same sentence: 因为下雨，我们不去. It cannot open a sentence and stop there."
+    "trap": "因为 can introduce a noun (因为天气) or a full statement (因为下雨), but the result has to arrive in the same sentence: 因为下雨，我们不去. It cannot open a sentence and stop there.",
+    "explanation": "因为 before a noun or thing gives the cause: 因为下雨, 因为工作."
   },
   "g098": {
-    "trap": "As \"and\", 跟 joins nouns only: 我跟他是朋友. Two clauses cannot share it — 我去了跟他也去了 is wrong — so use 也 or a comma instead."
+    "trap": "As \"and\", 跟 joins nouns only: 我跟他是朋友. Two sentences cannot share it — 我去了跟他也去了 is wrong — so use 也 or a comma instead.",
+    "explanation": "跟 between nouns means 'and': 我跟他都是学生."
   },
   "g099": {
     "trap": "虽然 takes 但是 or 可是 in the second half, and 因为 takes 所以. In speech 那 opens a conclusion — 那我就走了 — and is not the 哪 that asks \"where\"."
@@ -312,28 +357,33 @@
     "explanation": "着 after a verb marks an ongoing state or continuing action: 门开着, 他笑着说."
   },
   "g103": {
-    "trap": "One final particle per sentence, not two: 他来吗吧 is not a sentence. 吧 turns a statement into a guess or a suggestion (你是老师吧), while 吗 asks a real question."
+    "trap": "One sentence ending per sentence, not two: 他来吗吧 is not a sentence. 吧 turns a statement into a guess or a suggestion (你是老师吧), while 吗 asks a real question.",
+    "explanation": "Endings like 呢, 吧, 的 and 啊 soften a question, a suggestion, a statement or an exclamation."
   },
   "g104": {
-    "trap": "The complement stays with the verb, so the object follows it: 我吃完饭了, not 我吃饭完了. With 得 the pattern describes how: 我吃得很快."
+    "trap": "The ending stays with the verb, so the object follows it: 我吃完饭了, not 我吃饭完了. With 得 the pattern describes how: 我吃得很快."
   },
   "g105": {
-    "trap": "A modifier plus 的 can stand in for the noun: 我的比你的大. It only works when the listener already knows what is being compared — 我要的 on its own leaves them waiting."
+    "trap": "A describing phrase + 的 can stand in for the noun: 我的比你的大. It only works when the listener already knows what is being compared — 我要的 on its own leaves them waiting.",
+    "explanation": "A describing phrase + 的 names 'the one that…': 我买的书 'the book I bought'."
   },
   "g106": {
     "trap": "Two verb phrases follow one subject with nothing between them: 我坐车去学校, 他笑着说. Do not join them with 和, and keep the order of what happens first."
   },
   "g107": {
-    "trap": "In 我请他吃饭 the person is both the object of 请 and the doer of 吃饭. Do not give the second verb its own subject: 我请他我去吃饭 is not a sentence."
+    "trap": "In 我请他吃饭 the person is both the object of 请 and the doer of 吃饭. Do not give the second verb its own subject: 我请他我去吃饭 is not a sentence.",
+    "explanation": "The person or thing after the first verb also does the second action (兼语短语): 请他吃饭 'invite him to eat'."
   },
   "g108": {
-    "trap": "A noun phrase can be a subject or an object, but only names a category as a predicate: 他是老师. 他老师 on its own sounds like an item on a list, not a sentence."
+    "trap": "A noun phrase can be a subject or an object, but only names a category after 是: 他是老师. 他老师 on its own sounds like an item on a list, not a sentence.",
+    "explanation": "功能类型: a describing word + noun names a person or thing; it can be the subject or the thing acted on: 新书."
   },
   "g109": {
-    "trap": "A verb phrase is its own predicate — 我学习中文 needs no 是. To use an action as the subject, comment on it instead: 学习中文不容易."
+    "trap": "A phrase with a verb needs no 是 — 我学习中文 needs no 是. To use an action as the subject, comment on it instead: 学习中文不容易.",
+    "explanation": "功能类型: a verb with what goes with it can be the main part of a sentence: 我学习中文."
   },
   "g110": {
-    "trap": "An adjective phrase keeps 的 before a noun (很忙的人) and needs 很 to stand as a predicate. Adding 是 in front (我是很忙) turns a description into a correction."
+    "trap": "A description keeps 的 before a noun (很忙的人) and needs 很 to stand on its own. Adding 是 in front (我是很忙) turns a description into a correction."
   },
   "g111": {
     "trap": "什么的 closes a list and means \"and so on\": 苹果、香蕉什么的. Do not put 和 in front of it, and it never opens a sentence — it needs something to follow."
@@ -348,38 +398,40 @@
     "trap": "都…了 means \"already, by now\": 都十二点了. It is not the 都 of \"all\" — with a time or a number it marks how far things have got, and it needs 了 to close."
   },
   "g115": {
-    "trap": "The thing acted on often comes first with no 被 at all: 饭做好了, 书我看完了. 被 is for when something went wrong, so 饭被做好了 sounds as if the meal was a misfortune."
+    "trap": "The thing acted on often comes first with no 被 at all: 饭做好了, 书我看完了. 被 is for when something went wrong, so 饭被做好了 sounds as if the meal was a misfortune.",
+    "explanation": "The thing that receives the action (受事主语) can come first in the sentence: 饭做好了, 门开了."
   },
   "g116": {
-    "trap": "A noun phrase can describe a feature directly: 她黄头发, 他中等个子. No 是 here — 她是黄头发 turns a description into a claim about identity."
+    "trap": "A description can come directly after the subject: 她黄头发, 他中等个子. No 是 here — 她是黄头发 turns a description into a claim about identity.",
+    "explanation": "A description after the subject (often a 名词 phrase) tells what someone or something is like: 他高高的个子."
   },
   "g117": {
-    "trap": "A clause used to describe a noun keeps 的: 我买的书, 他昨天写的信. Without it the two halves stay separate statements, and the time word stays inside the clause."
+    "trap": "A description with its own verb keeps 的: 我买的书, 他昨天写的信. Without it the two halves stay separate statements, and the time word stays inside that description."
   },
   "g118": {
-    "trap": "The result comes straight after the verb, and 了 follows both: 我吃完了, 我听懂了. The negative goes before the verb — 我没听懂 — never before the complement."
+    "trap": "The result comes straight after the verb, and 了 follows both: 我吃完了, 我听懂了. The negative goes before the verb — 我没听懂 — never before the ending."
   },
   "g119": {
     "trap": "来 moves toward the speaker, 去 away from them: 他来了, 他去了. With a place the order is verb, place, then 来 or 去: 他回北京去了."
   },
   "g120": {
-    "trap": "The place sits between the verb and the direction word: 他走进教室, 我跑下楼. Separating the verb from its own complement — 他进教室走 — breaks the phrase apart."
+    "trap": "The place sits between the verb and the direction word: 他走进教室, 我跑下楼. Separating the verb from its own ending — 他进教室走 — breaks the phrase apart."
   },
   "g121": {
-    "trap": "With a compound complement the object goes inside it: 他拿出一本书来. And 起来 usually means \"start to\" rather than \"stand up\": 他哭起来了."
+    "trap": "With a two-part ending the object goes inside it: 他拿出一本书来. And 起来 usually means \"start to\" rather than \"stand up\": 他哭起来了."
   },
   "g122": {
-    "trap": "The complement after 得 says how, and its negative 不 goes inside the complement: 他跑得不快. Not 没 — 他没跑得快 is wrong — and the object comes first: 他中文说得很好."
+    "trap": "The words after 得 say how, and 不 goes inside them: 他跑得不快. Not 没 — 他没跑得快 is wrong — and the thing acted on comes first: 他中文说得很好."
   },
   "g123": {
     "trap": "A duration follows the verb: 我睡了八个小时. With an object either repeat the verb (我学中文学了三年) or move the object in front, but never 我学三年中文了."
   },
   "g124": {
-    "trap": "The small amount goes after the adjective: 快一点儿, 好一些. Putting it first — 一点儿快 — moves it into the adverb slot and changes what is being described."
+    "trap": "The small amount goes after the adjective: 快一点儿, 好一些. Putting it first — 一点儿快 — moves it into the 'how' slot and changes what is being described."
   },
   "g125": {
-    "trap": "The topic comes first and the comment is a whole clause: 我身体很好, 他中文说得好. Do not add 是, and keep the smaller subject right after the topic.",
-    "explanation": "主谓谓语句: a small subject-and-comment phrase acts as the comment: 我身体很好 'my health is good'."
+    "trap": "The topic comes first and the comment is a whole statement: 我身体很好, 他中文说得好. Do not add 是, and keep the smaller subject right after the topic.",
+    "explanation": "A small 'who + what' pair can come after the main topic in a 主谓谓语句: 我身体很好 'my health is good'."
   },
   "g126": {
     "trap": "A choice question uses 还是: 你喝茶还是咖啡？ A statement uses 或者: 茶或者咖啡都行. Swapping them turns a question into a statement, or the reverse."
@@ -400,7 +452,7 @@
     "trap": "比 stands between the two things and the adjective closes the sentence: 他比我高. The order cannot flip, and 不比 is not \"not as\" — it only says \"not more than\"."
   },
   "g132": {
-    "trap": "The difference goes after the adjective: 他比我高三厘米, 我比他大两岁. Putting the number first — 他比我三厘米高 — uses the slot a modifier would need."
+    "trap": "The difference goes after the adjective: 他比我高三厘米, 我比他大两岁. Putting the number first — 他比我三厘米高 — uses the slot a describing word would need."
   },
   "g133": {
     "trap": "有 here means \"as … as\": 他有我这么高. The negative is 没有 — 我没有他那么高 — not 不比, which only denies being taller."
@@ -415,7 +467,8 @@
     "trap": "请 is polite, 叫 is plain, and 让 also means \"allow\": 妈妈不让我去. All three take a person and then a verb, with no 是 and no second subject."
   },
   "g137": {
-    "trap": "With 给 the receiver comes first and the thing second: 我寄给他一封信. The reverse also works (我寄一封信给他), but 给 must follow a verb that means giving."
+    "trap": "With 给 the receiver comes first and the thing second: 我寄给他一封信. The reverse also works (我寄一封信给他), but 给 must follow a verb that means giving.",
+    "explanation": "给 comes before the person who receives, before the thing given: 他给我一本书."
   },
   "g138": {
     "trap": "In a statement 还是 still offers a choice: 我们还是坐地铁吧. Without a question mark it is a decision — 或者 would make it a plain either/or instead."
@@ -428,7 +481,7 @@
     "trap": "因为 pairs with 所以, and either half can be dropped in speech. Do not reverse them into 所以…因为, and never pair 因为 with 但是."
   },
   "g141": {
-    "trap": "一…就… means \"as soon as\": 我一到家就给你打电话. The first clause takes no 了, and 就 marks the second action rather than the first."
+    "trap": "一…就… means \"as soon as\": 我一到家就给你打电话. The first half takes no 了, and 就 marks the second action rather than the first."
   },
   "g142": {
     "trap": "State 着 holds a position: 他站着, 她坐着. These are not actions in progress, so 正在 is redundant with them — 他站着 already says he is standing."
@@ -441,22 +494,28 @@
     "explanation": "过 after a verb marks past experience: 'have (ever) done': 我去过北京."
   },
   "g145": {
-    "trap": "A number plus a measure word can name a position: 三楼, 二号. It is still a count without context, so 我住三个 is not a sentence about a flat."
+    "trap": "A number plus a counting word can name a position: 三楼, 二号. It is still a count without context, so 我住三个 is not a sentence about a flat.",
+    "explanation": "A 数词 + 量词 can name an order or floor: 三楼 'third floor', 第二间 'the second room'."
   },
   "g146": {
-    "trap": "几 means \"a few\" and also asks \"how many\": 你有几个孩子？ It needs a measure word, and on its own it stays under ten — for bigger guesses use 十几 or 几十."
+    "trap": "几 means \"a few\" and also asks \"how many\": 你有几个孩子？ It needs a counting word, and on its own it stays under ten — for bigger guesses use 十几 or 几十.",
+    "explanation": "Use 几 or put 多 after a number to mean 'a few' or 'a little more': 几个, 十多个."
   },
   "g147": {
-    "trap": "多 between the number and the measure word means \"-odd\": 十多个人 is more than ten people. Put it after the measure word and it counts in a different direction."
+    "trap": "多 between the number and the counting word means \"-odd\": 十多个人 is more than ten people. Put it after the counting word and it counts in a different direction.",
+    "explanation": "Put 多 after a number before the counting word to mean 'more than': 十多个 'ten-odd'."
   },
   "g148": {
-    "trap": "After the measure word, 多 means a bit more: 一个多月 is over a month, 三斤多 is over three jin. The two positions are not interchangeable — 十多个人 counts people."
+    "trap": "After the counting word, 多 means a bit more: 一个多月 is over a month, 三斤多 is over three jin. The two positions are not interchangeable — 十多个人 counts people.",
+    "explanation": "Put 多 after the counting word to mean 'and a bit more': 十块多 'ten yuan and change'."
   },
   "g149": {
-    "trap": "老 plus a surname is friendly address for someone older you know — 老王 — and never for yourself or a superior. In 老师 and 老板 the 老 is part of the word, not this prefix."
+    "trap": "老 plus a surname is friendly address for someone older you know — 老王 — and never for yourself or a superior. In 老师 and 老板 the 老 is part of the word, not this word beginning.",
+    "explanation": "老 before a surname is a friendly way to call someone older you know: 老王, 老李."
   },
   "g150": {
-    "trap": "The suffix belongs to the word and cannot be added freely: 画家 is a painter but 画人 is not, 桌子 needs 子 while 书桌 does not. 员 appears in job names — 服务员, 演员, 职员."
+    "trap": "The ending belongs to the word and cannot be added freely: 画家 is a painter but 画人 is not, 桌子 needs 子 while 书桌 does not. 员 appears in job names — 服务员, 演员, 职员.",
+    "explanation": "These word endings make nouns for people or things: 画家 'painter', 桌子 'table', 服务员 'waiter'."
   },
   "g151": {
     "trap": "东 on its own is a compass word and needs 边 or 面 to be a place: 在东边. 北方 names a region, and 中间 is the space between two things, so it takes no 里."
@@ -465,7 +524,8 @@
     "trap": "应该 is advice, 必须 is obligation, and 得 (děi) is spoken obligation with no negative of its own — say 不用 or 不必. 需要 states a requirement rather than a duty."
   },
   "g153": {
-    "trap": "These split when something goes inside: 见了面, 洗了个澡, 放了三天假. And 结婚 takes 跟 — 我跟他结婚, never 结婚他 — exactly as 见面 takes 跟."
+    "trap": "These split when something goes inside: 见了面, 洗了个澡, 放了三天假. And 结婚 takes 跟 — 我跟他结婚, never 结婚他 — exactly as 见面 takes 跟.",
+    "explanation": "Words like 洗澡 can split to take 了, 个 or other words in the middle: 洗了个澡."
   },
   "g154": {
     "trap": "The two halves separate only to say whether the result is possible: 打得开, 打不开, 看得见. An ordinary past keeps them together: 我打开了窗户.",
@@ -490,7 +550,7 @@
     "trap": "The awkward ones: 一把椅子, 一张纸, 一双鞋, 一所学校, 一节课, 一头牛. 个 covers many nouns but not 鞋 — 一个鞋 is simply wrong."
   },
   "g161": {
-    "trap": "The container is the measure word and stays bare: 一碗饭, 一盘菜, never 一个碗饭. Adding 子 turns it back into a thing — 一个碗 is an object, not an amount."
+    "trap": "The container is the counting word and stays bare: 一碗饭, 一盘菜, never 一个碗饭. Adding 子 turns it back into a thing — 一个碗 is an object, not an amount."
   },
   "g162": {
     "trap": "口 counts mouthfuls and 声 counts utterances: 喝了一口水, 喊了一声. 遍 is start to finish, so 这本书我看过两遍 means every page, twice."
@@ -499,40 +559,48 @@
     "trap": "个个 means every single one and can stand as the subject: 个个都很高兴. It cannot come before the noun — 个个学生 is wrong, while 学生们个个 is right."
   },
   "g164": {
-    "trap": "更 compares and takes no 很: 这个更好. 极 does not stand before a noun on its own — say 好极了 — and 有些 means \"somewhat\", so 有些贵 is milder than 特别贵."
+    "trap": "更 compares and takes no 很: 这个更好. 极 does not stand before a noun on its own — say 好极了 — and 有些 means \"somewhat\", so 有些贵 is milder than 特别贵.",
+    "explanation": "比较, 更, 特别, 挺 and 越 before an adjective say how strong or changed it is: 更好, 特别热."
   },
   "g165": {
-    "trap": "只 sits before the verb and limits what comes after it: 我只喝茶. Moving it moves the claim. 一共 totals a group, and 到处 means \"everywhere\", not \"all the way\"."
+    "trap": "只 sits before the verb and limits what comes after it: 我只喝茶. Moving it moves the claim. 一共 totals a group, and 到处 means \"everywhere\", not \"all the way\".",
+    "explanation": "只, 一共, 就 and 到处 say how much or how far: only, in total, just, everywhere: 只有两个, 一共三十块."
   },
   "g166": {
-    "trap": "才 means \"only then\" and often carries impatience: 他八点才来. 刚 is a moment ago and needs a verb (我刚到), while 刚才 is a time word that can stand on its own."
+    "trap": "才 means \"only then\" and often carries impatience: 他八点才来. 刚 is a moment ago and needs a verb (我刚到), while 刚才 is a time word that can stand on its own.",
+    "explanation": "才, 刚, 一直, 马上 and 先 place an action in time or show how long it lasts: 刚到家, 一直等."
   },
   "g167": {
-    "trap": "总是 means \"always\" and usually carries a complaint. 又 marks a repeat that already happened — 他又迟到了 — while 再 looks forward to one still to come."
+    "trap": "总是 means \"always\" and usually carries a complaint. 又 marks a repeat that already happened — 他又迟到了 — while 再 looks forward to one still to come.",
+    "explanation": "总, 总是, 又 and 常常 say how often: always, again, often: 他总是迟到."
   },
   "g168": {
     "trap": "一边…一边… joins two things one person can do at once: 我一边走一边听. It cannot join two states — 一边累一边忙 is not a sentence — and the subject is stated once."
   },
   "g169": {
-    "trap": "大概 and 差不多 hedge, 一定 commits: 他大概来 is \"he will probably come\", 他一定来 is \"he will certainly come\". 好像 needs a clause after it, not a noun."
+    "trap": "大概 and 差不多 hedge, 一定 commits: 他大概来 is \"he will probably come\", 他一定来 is \"he will certainly come\". 好像 needs a full statement after it, not a noun.",
+    "explanation": "大概, 必须, 差不多, 一定 and 好像 say how sure, necessary or probable: 大概三点, 你必须来."
   },
   "g170": {
-    "trap": "其实 corrects what the listener assumes: 其实他不忙 means you thought he was. 终于 marks relief after a wait, and 当然 agrees without adding anything new."
+    "trap": "其实 corrects what the listener assumes: 其实他不忙 means you thought he was. 终于 marks relief after a wait, and 当然 agrees without adding anything new.",
+    "explanation": "当然, 其实, 终于, 才 and 就 show the speaker's attitude: of course, actually, finally."
   },
   "g171": {
-    "trap": "不必 and 不用 both mean \"no need\", 不必 being the more formal. Neither is a past tense — 你不用来了 covers now and later — and 不用 plus a noun means \"no need to use\"."
+    "trap": "不必 and 不用 both mean \"no need\", 不必 being the more formal. Neither is only about the past — 你不用来了 covers now and later — and 不用 plus a noun means \"no need to use\"."
   },
   "g172": {
     "trap": "为 introduces who benefits (我为你高兴), 向 who is addressed or followed (我向你学习), and 关于 the topic (关于这个问题). Swapping 为 and 向 swaps who receives."
   },
   "g173": {
-    "trap": "向 comes before the direction or the person, and the verb follows: 向前走, 向老师请教. Unlike 往 it can also mark a person — 向他学习 is right, 往他学习 is not."
+    "trap": "向 comes before the direction or the person, and the verb follows: 向前走, 向老师请教. Unlike 往 it can also mark a person — 向他学习 is right, 往他学习 is not.",
+    "explanation": "向 marks the direction a movement faces: 向前走, 向东开."
   },
   "g174": {
     "trap": "为了 states a purpose and usually opens the sentence: 为了学好中文，他每天听广播. 因为 gives a cause instead — 为了 answers \"what for\", 因为 answers \"why it happened\"."
   },
   "g175": {
-    "trap": "把 must be followed by what happens to the thing, not the bare verb: 我把书放在桌子上, not 我把书放. 被 reverses the direction, so the subject is the one receiving the action."
+    "trap": "把 must be followed by what happens to the thing, not the bare verb: 我把书放在桌子上, not 我把书放. 被 reverses the direction, so the subject is the one receiving the action.",
+    "explanation": "把 puts the thing being handled after the subject; 被 says who did it: 把书放在桌子上; 杯子被他打破了."
   },
   "g176": {
     "trap": "根据 takes a noun: 根据调查, 根据规定, and stands at the front. Do not use it for one person's opinion — that is 据……说, and 根据他说 is not the phrase."
@@ -545,13 +613,14 @@
   },
   "g179": {
     "trap": "的话 closes the condition and 就 opens the result: 下雨的话，我们就不去. It cannot begin a sentence, and it does not replace 如果 — the two often appear together.",
-    "explanation": "的话 at the end of a clause marks 'if…', often with 就 in the result: 下雨的话，我就不去."
+    "explanation": "的话 at the end of a first part marks a condition, and 就 often begins the result: 下雨的话，我就不去."
   },
   "g180": {
-    "trap": "Two names for the same thing stand side by side with nothing between them: 我们大家, 首都北京. Do not insert 的, and the more specific name comes second."
+    "trap": "Two names for the same thing stand side by side with nothing between them: 我们大家, 首都北京. Do not insert 的, and the more specific name comes second.",
+    "explanation": "Two names for the same person or thing sit side by side in a 同位短语: 首都北京 'the capital, Beijing'."
   },
   "g181": {
-    "trap": "A degree complement follows the adjective and closes it: 好极了, 累得很. Bare 很 cannot stand after the adjective — 好很 is not a phrase — because 很 belongs before it."
+    "trap": "A degree phrase follows the adjective and closes it: 好极了, 累得很. Bare 很 cannot stand after the adjective — 好很 is not a phrase — because 很 belongs before it."
   },
   "g182": {
     "trap": "The whole measure phrase repeats, not just the number: 一个一个地进来, 一家一家地找. 地 is usual when it describes a verb, and 一个一个 without 地 is still fine."
@@ -563,7 +632,7 @@
     "trap": "不一会儿 means \"before long\", and the result usually carries 就: 不一会儿他就来了. It is not the negative of 一会儿 — it does not mean \"not for a while\"."
   },
   "g185": {
-    "trap": "看来 opens a conclusion drawn from the situation: 看来他不来了. It belongs at the front and takes a clause, while 看起来 judges how something appears."
+    "trap": "看来 opens a conclusion drawn from the situation: 看来他不来了. It belongs at the front and takes a full statement, while 看起来 judges how something appears."
   },
   "g186": {
     "trap": "在……看来 gives whose opinion it is: 在我看来，这个办法不好. The 在 is required, and the person sits inside the frame — 我看来 on its own is not the phrase."
@@ -584,7 +653,7 @@
     "trap": "不怎么样 means \"not much good\": 这家饭馆不怎么样. It is a mild judgement, not a question, so it takes no 吗 and no question mark."
   },
   "g192": {
-    "trap": "With 还 or 也, 除了 adds something: 除了中文，他还学日语. With 都 it excludes: 除了他，我们都去了. The adverb after the comma decides which meaning you get."
+    "trap": "With 还 or 也, 除了 adds something: 除了中文，他还学日语. With 都 it excludes: 除了他，我们都去了. The word after the comma decides which meaning you get."
   },
   "g193": {
     "trap": "从……起 names a start that keeps going: 从今天起我八点起床. It is not 从……到……, which has an end — 起 has none, so adding 到 would contradict it."
@@ -593,7 +662,7 @@
     "trap": "对……来说 frames whose point of view it is: 对学生来说，这很难. The 来说 is what makes it a view rather than a judgement about the person, and it sits inside the frame."
   },
   "g195": {
-    "trap": "一 plus a measure word and 也 or 都 before a negative means \"not one\": 我一句话也没说, 一个人都没有. The negative is required — without it 一 is just a number."
+    "trap": "一 plus a counting word and 也 or 都 before a negative means \"not one\": 我一句话也没说, 一个人都没有. The negative is required — without it 一 is just a number."
   },
   "g196": {
     "trap": "一点儿也不 denies a quality completely: 一点儿也不冷 is \"not cold at all\". It takes no 有 and no 是, and with a noun the shape is 一点儿都没."
@@ -614,31 +683,36 @@
     "trap": "在……下 frames a condition (在老师的帮助下) and 在……中 a process or field (在比赛中). These are not places you can stand, so only the literal ones take 上 or 里."
   },
   "g202": {
-    "trap": "An action can be a subject, but it needs a comment: 学中文很难. Adding 是 requires 的 at the end too — 学中文是很难的 — so 学中文是很难 is caught halfway."
+    "trap": "An action can be a subject, but it needs a comment: 学中文很难. Adding 是 requires 的 at the end too — 学中文是很难的 — so 学中文是很难 is caught halfway.",
+    "explanation": "A 动词 or adjective can be what the sentence is about: 学习中文很有意思."
   },
   "g203": {
-    "trap": "A whole clause can be the subject of a judgement: 你去比较好 means \"it is better that you go\". Do not add 的 or 是, and leave the inner subject where it is."
+    "trap": "A whole statement can be the subject of a judgement: 你去比较好 means \"it is better that you go\". Do not add 的 or 是, and leave the inner subject where it is.",
+    "explanation": "A whole action can be the subject (主语) of a comment: 你去比较好 'it is better that you go'."
   },
   "g204": {
-    "trap": "Only some modifiers take 的: possession always (我的书), descriptions usually (新的书), a single-syllable adjective often drops it (新书). Measure phrases come last: 我的那三本新书."
+    "trap": "Only some descriptions take 的: possession always (我的书), descriptions usually (新的书), a single-syllable adjective often drops it (新书). Measure phrases come last: 我的那三本新书."
   },
   "g205": {
-    "trap": "These complements change the verb's meaning: 找到 is \"find\" rather than \"look for\", 记住 is \"memorise\", 拿走 is \"take away\". The negative goes before the verb — 我没找到."
+    "trap": "These endings change the verb's meaning: 找到 is \"find\" rather than \"look for\", 记住 is \"memorise\", 拿走 is \"take away\". The negative goes before the verb — 我没找到."
   },
   "g206": {
-    "trap": "These are extended meanings, not directions: 看出 is \"see that\", 想起 is \"remember\", 留下 is \"leave behind\". With 得 or 不 they say whether it can be done: 看不出, 想不起来."
+    "trap": "These are extended meanings, not directions: 看出 is \"see that\", 想起 is \"remember\", 留下 is \"leave behind\". With 得 or 不 they say whether it can be done: 看不出, 想不起来.",
+    "explanation": "Words like 起来, 下去 and 下来 after a verb add meanings like starting or continuing: 笑起来, 学下去."
   },
   "g207": {
-    "trap": "上 and 起来 can mark the start of something: 他哭起来了, 我喜欢上她了. Do not read them as movement — 喜欢上 is not \"like upward\"."
+    "trap": "上 and 起来 can mark the start of something: 他哭起来了, 我喜欢上她了. Do not read them as movement — 喜欢上 is not \"like upward\".",
+    "explanation": "Words like 上 and 起来 after a verb can mark the start of something: 他哭起来了, 我喜欢上她了."
   },
   "g208": {
-    "trap": "下去 means carrying on: 你要学下去. 下来 means coming to rest or slowing: 车停下来了. They point opposite ways, so 学下来 sounds like finishing rather than continuing."
+    "trap": "下去 means carrying on: 你要学下去. 下来 means coming to rest or slowing: 车停下来了. They point opposite ways, so 学下来 sounds like finishing rather than continuing.",
+    "explanation": "Words like 下去 and 下来 after a verb say carrying on or slowing to a stop: 学下去, 停下来."
   },
   "g209": {
     "trap": "得 between two verbs says it can be done, 不 says it cannot: 看得懂, 看不懂. This is a potential, not a past — 我昨天看得懂 is wrong; say 我昨天看懂了."
   },
   "g210": {
-    "trap": "得很 follows the adjective and means \"very\": 累得很. It cannot come first, and the plain 很 before the adjective is the neutral form rather than this emphatic one."
+    "trap": "得很 follows the adjective and means \"very\": 累得很. It cannot come first, and the plain 很 before the adjective is the neutral form rather than this strong one."
   },
   "g211": {
     "trap": "极了 and 坏了 both mean \"extremely\" and close the phrase: 好极了, 急坏了. Do not add 很 in front — the degree is already at the top of the scale."
@@ -695,7 +769,7 @@
     "trap": "是……的 can carry the speaker's judgement: 他是不会同意的. The 是 goes before what is stressed and 的 closes it; without 的 it is a plain prediction."
   },
   "g229": {
-    "trap": "When a complement follows an object, the verb repeats: 他看书看得很快. Saying 他看得书很快 separates the object from the verb that governs it."
+    "trap": "When an ending follows the object, the verb repeats: 他看书看得很快. Saying 他看得书很快 separates the object from the verb that takes it."
   },
   "g230": {
     "trap": "先 opens the first step and 再 or 然后 the second: 先洗手再吃饭. 再 is the immediate next step, 然后 a later one, and neither stands in for the other."
@@ -716,14 +790,14 @@
     "trap": "不但 opens the smaller claim and 而且 the larger: 他不但会中文，而且会日语. With a negative it becomes 不但不…反而: 他不但不帮忙，反而笑我."
   },
   "g236": {
-    "trap": "虽然 can sit before or after the subject — 他虽然忙，可是…… — while 可是 always opens the second clause. It never pairs with 所以."
+    "trap": "虽然 can sit before or after the subject — 他虽然忙，可是…… — while 可是 always opens the second half. It never pairs with 所以."
   },
   "g237": {
     "trap": "如果 opens the condition and 就 the result: 如果下雨，我们就不去. The 就 can be dropped, but 才 is wrong here — 才 belongs with 只有."
   },
   "g238": {
-    "trap": "的话 can carry the condition without 如果: 下雨的话，我就不去. It always closes its clause, so 的话下雨 is the wrong way round.",
-    "explanation": "的话 at the end of a clause marks 'if…', often with 就 in the result: 下雨的话，我就不去."
+    "trap": "的话 can carry the condition without 如果: 下雨的话，我就不去. It always closes its half, so 的话下雨 is the wrong way round.",
+    "explanation": "的话 marks the condition and 就 introduces the result: 下雨的话，我就不去."
   },
   "g239": {
     "trap": "只有 states the one necessary condition and 才 follows in the result: 只有多听才能听懂. 就 is the wrong partner here — that pairing is 只要……就……."
@@ -735,20 +809,22 @@
     "trap": "为了 can open the sentence or follow the subject: 我为了这件事跑了三天. It takes a purpose rather than a cause, and it needs a comma when it opens."
   },
   "g242": {
-    "trap": "The first clause ends with 了 and the second opens with 就: 我下了课就回家. Do not put 了 in the second clause — that second action has not happened yet.",
+    "trap": "The first half ends with 了 and the second opens with 就: 我下了课就回家. Do not put 了 in the second half — that second action has not happened yet.",
     "explanation": "一…就…: as soon as one action finishes, the next follows: 我下了课就回家."
   },
   "g243": {
-    "trap": "大概 before a number means \"about\": 大概三十个人. With a verb it means \"probably\": 他大概来了. Either way it sits before whatever it is hedging."
+    "trap": "大概 before a number means \"about\": 大概三十个人. With a verb it means \"probably\": 他大概来了. Either way it sits before whatever it is hedging.",
+    "explanation": "大概 before a number means 'about': 大概三十个人. With a verb it means 'probably': 他大概来了."
   },
   "g244": {
-    "trap": "Two adjacent numbers mean \"about\": 两三个, 十七八岁, 三四个小时. The order is fixed — 三两 is not a phrase — and the pair takes a measure word like one number."
+    "trap": "Two adjacent numbers mean \"about\": 两三个, 十七八岁, 三四个小时. The order is fixed — 三两 is not a phrase — and the pair takes a counting word like one number.",
+    "explanation": "Two 数词 in a row mean 'about': 两三个, 十七八岁, 三四个小时."
   },
   "g245": {
     "trap": "敢 takes a verb and its negative is 不敢: 我不敢说. It is not \"can\" — 我敢游泳 is about willingness, not ability, so 会 is the wrong word for nerve."
   },
   "g246": {
-    "trap": "各 is usually followed by a measure word in speech — 各种, 各位 — and 任何 needs 都 in the predicate: 任何人都知道. 此 is the written 这个, so it does not belong in conversation."
+    "trap": "各 is usually followed by a counting word in speech — 各种, 各位 — and 任何 needs 都 in the second half: 任何人都知道. 此 is the written 这个, so it does not belong in conversation."
   },
   "g247": {
     "trap": "一打 is twelve, not one hit. Machines take 台, trees 棵, pictures 幅, bagged goods 袋. 个 will be understood for all of them but sounds like a guess."
@@ -760,19 +836,24 @@
     "trap": "场 counts events and weather (一场雨, 一场比赛), 顿 meals and scoldings (一顿饭, 被骂了一顿), 趟 trips (去了一趟). 次 fits all three but loses the shape of each."
   },
   "g250": {
-    "trap": "稍微 needs a small amount after it: 稍微贵了一点儿. 十分 is written and formal, 更加 compares, and 尤其 singles one out of a group — 尤其是我."
+    "trap": "稍微 needs a small amount after it: 稍微贵了一点儿. 十分 is written and formal, 更加 compares, and 尤其 singles one out of a group — 尤其是我.",
+    "explanation": "十分, 更加, 稍微, 尤其 and 多么 adjust how strong a quality is: 更加重要, 尤其喜欢."
   },
   "g251": {
-    "trap": "光 means \"only\" with a hint of surprise: 光今天就来了一百人. 仅 is its written twin, 共 totals a figure, and 全 covers a whole — 全班, 全家."
+    "trap": "光 means \"only\" with a hint of surprise: 光今天就来了一百人. 仅 is its written twin, 共 totals a figure, and 全 covers a whole — 全班, 全家.",
+    "explanation": "共, 全, 光, 仅 and 至少 add up or limit: 共五个人, 至少有十个."
   },
   "g252": {
-    "trap": "从来 needs a negative: 从来没去过, 从来不喝酒. Positive 从来 sounds unfinished, and 本来 means \"originally\", which the next clause usually overturns."
+    "trap": "从来 needs a negative: 从来没去过, 从来不喝酒. Positive 从来 sounds unfinished, and 本来 means \"originally\", which the next part usually overturns.",
+    "explanation": "按时, 从来, 赶紧, 忽然, 将 and 本来 place an action in time or show habit: 按时到, 从来没去."
   },
   "g253": {
-    "trap": "往往 describes a general tendency, so it resists one specific time: 他往往迟到 is fine, 他昨天往往迟到 is not. 老 in 老是 carries irritation."
+    "trap": "往往 describes a general tendency, so it resists one specific time: 他往往迟到 is fine, 他昨天往往迟到 is not. 老 in 老是 carries irritation.",
+    "explanation": "重新, 往往, 偶尔, 再次 and 老 say how often or how newly: 往往迟到, 偶尔来."
   },
   "g254": {
-    "trap": "互相 needs more than one person: 我们互相帮助. 故意 means \"on purpose\" and usually implies blame, so 他不是故意的 is the natural denial."
+    "trap": "互相 needs more than one person: 我们互相帮助. 故意 means \"on purpose\" and usually implies blame, so 他不是故意的 is the natural denial.",
+    "explanation": "故意 and 互相 describe how an action is done: on purpose, to each other."
   },
   "g255": {
     "trap": "却 goes after the subject and before the verb: 他却不知道. It marks a contrast with what came before, so a sentence cannot begin with 却."
@@ -781,40 +862,45 @@
     "trap": "也许 is neutral possibility; 恐怕 adds worry: 恐怕来不及了. Both go before the verb, and 恐怕 can open bad news as \"I'm afraid that\"."
   },
   "g257": {
-    "trap": "差点儿 with a bad event means it nearly happened: 差点儿摔倒了. Add 没 and it means it almost did not: 差点儿没赶上. 千万 is only for warnings — 千万别忘了."
+    "trap": "差点儿 with a bad event means it nearly happened: 差点儿摔倒了. Add 没 and it means it almost did not: 差点儿没赶上. 千万 is only for warnings — 千万别忘了.",
+    "explanation": "才, 就, 竟然, 到底, 确实 and 只好 show surprise, insistence or certainty: 竟然赢了, 到底是谁?"
   },
   "g258": {
-    "trap": "自 is the written 从: 自二〇二〇年起. 随着 needs both halves to change together — 随着天气变冷，人越来越少 — and 当 introduces a time, not a place."
+    "trap": "自 is the written 从: 自二〇二〇年起. 随着 needs both halves to change together — 随着天气变冷，人越来越少 — and 当 introduces a time, not a place.",
+    "explanation": "Words like 自, 当, 由 and 随着 mark a starting point or a changing circumstance: 自从, 随着."
   },
   "g259": {
-    "trap": "将 is the written 把 and sounds formal; 由 introduces who carries something out: 由他负责. In speech 叫 and 让 do the passive work that 被 does in writing."
+    "trap": "将 is the written 把 and sounds formal; 由 introduces who carries something out: 由他负责. In speech 叫 and 让 do the work of 被 in writing."
   },
   "g260": {
-    "trap": "由于 is the formal 因为 and usually opens the sentence with a noun: 由于天气的原因. The result follows, often with 因此, and 所以 is not required."
+    "trap": "由于 is the formal 因为 and usually opens the sentence with a noun: 由于天气的原因. The result follows, often with 因此, and 所以 is not required.",
+    "explanation": "由于 gives a cause before the result, often in writing: 由于时间太短, 我们没有完成."
   },
   "g261": {
-    "trap": "对于 introduces what a view is about: 对于这个问题，我们有不同看法. 与 is the written 和 and joins nouns — it cannot join two clauses."
+    "trap": "对于 introduces what a view is about: 对于这个问题，我们有不同看法. 与 is the written 和 and joins nouns — it cannot join two statements."
   },
   "g262": {
     "trap": "作为 names a capacity: 作为老师，我不能迟到. 按照 takes a rule or a plan: 按照计划, and 按 is its shorter spoken form."
   },
   "g263": {
-    "trap": "并 before a negative strengthens the denial: 我并不生气. As a conjunction it joins verbs in writing, and 而 links contrast — 不是……而是…… — rather than adding a point."
+    "trap": "并 before a negative strengthens the denial: 我并不生气. As a linking word it joins verbs in writing, and 而 links contrast — 不是……而是…… — rather than adding a point."
   },
   "g264": {
-    "trap": "既然 takes a fact both sides accept and pairs with 就: 既然来了，就多坐一会儿. 此外 adds a further point and needs a comma after it."
+    "trap": "既然 takes a fact both sides accept and pairs with 就: 既然来了，就多坐一会儿. 此外 adds a further point and needs a comma after it.",
+    "explanation": "Words like 此外, 既然 and 甚至 add information, a reason, or an extreme: 此外, 既然, 甚至."
   },
   "g265": {
     "trap": "不光 and 不仅 need 还, 也 or 而且 in the second half: 不仅会说，还会写. 另外 adds a separate point, and 要是 is the spoken 如果."
   },
   "g266": {
-    "trap": "等 after a list means \"and so on\": 苹果、香蕉等. 之 is the written 的 (之一, 三分之一), and 者 makes a person from a verb — 读者, 作者."
+    "trap": "等 after a list means \"and so on\": 苹果、香蕉等. 之 is the written 的 (之一, 三分之一), and 者 makes a person from a verb — 读者, 作者.",
+    "explanation": "等 means 'and so on', 者 means 'the person who', and 之 is the written word like 的: 之一, 三分之一."
   },
   "g267": {
     "trap": "啊 reads as surprise or a soft question depending on tone, so it is risky in writing. 嗯 shows agreement or hesitation and never opens a formal sentence."
   },
   "g268": {
-    "trap": "The adjective sits between the number and the measure word: 一大碗饭, 一小杯酒. Only a few fit — 大, 小, 满 — and 的 never appears inside the phrase."
+    "trap": "The adjective sits between the number and the counting word: 一大碗饭, 一小杯酒. Only a few fit — 大, 小, 满 — and 的 never appears inside the phrase."
   },
   "g269": {
     "trap": "These are fixed four-character pairs: 一前一后, 一高一低, 一长一短. The two halves are opposites that cannot be freely swapped, and 的 does not go inside.",
@@ -835,7 +921,7 @@
     "trap": "有的是 means plenty, not \"there are some\": 时间有的是. The thing you have plenty of comes first, and the phrase takes no 很."
   },
   "g274": {
-    "trap": "说不定 means \"perhaps\": 说不定他已经走了. It is not \"cannot say\" — it hedges the whole clause after it, not a single word."
+    "trap": "说不定 means \"perhaps\": 说不定他已经走了. It is not \"cannot say\" — it hedges the whole statement after it, not a single word."
   },
   "g275": {
     "trap": "不怎么 softens a negative: 不怎么好吃 is \"not very good\". It cannot take 很 as well, and it is milder than 一点儿也不."
@@ -844,7 +930,7 @@
     "trap": "就是说 restates in plainer words: 他辞职了，就是说他不干了. It needs a comma in front and cannot open a sentence by itself."
   },
   "g277": {
-    "trap": "The same measure word repeats around 比: 一天比一天热, 一年比一年好. The two halves must match, and the adjective takes no 很."
+    "trap": "The same counting word repeats around 比: 一天比一天热, 一年比一年好. The two halves must match, and the adjective takes no 很."
   },
   "g278": {
     "trap": "在…方面 marks the field being judged: 在语法方面，他比我强. It takes a noun, and the comment follows after a comma — 在方面 on its own says nothing."
@@ -856,7 +942,8 @@
     "trap": "拿…来说 introduces an example: 拿北京来说，房价很高. The comma and the comment after it are part of the pattern, and 来说 cannot be dropped."
   },
   "g281": {
-    "trap": "再也 needs a negative and usually 了: 我再也不去了. The 也 is what carries \"never again\", and the pattern looks forward, not back."
+    "trap": "再也 needs a negative and usually 了: 我再也不去了. The 也 is what carries \"never again\", and the pattern looks forward, not back.",
+    "explanation": "再也 before a negative word means 'never again': 再也不去, 再也没见."
   },
   "g282": {
     "trap": "怎么 with 都 or 也 before a negative means \"no matter how\": 怎么找也找不到. The negative is required, and 都 or 也 must come before it rather than after."
@@ -887,7 +974,7 @@
     "explanation": "还X呢 mocks a mismatch between a label and reality: 还国际公司呢 'some international company'."
   },
   "g290": {
-    "trap": "你…你的吧 tells someone to carry on and not mind you: 你忙你的吧. The verb repeats, and the 吧 is what makes it polite rather than dismissive.",
+    "trap": "你…你的吧 tells someone to carry on and not mind you: 你忙你的吧. The verb repeats, and the 吧 is what makes it polite rather than brushing you off.",
     "explanation": "你X你的吧 tells someone to carry on with what they were doing: 你吃你的吧 'go ahead and eat'."
   },
   "g291": {
@@ -926,13 +1013,15 @@
     "trap": "The count comes after the verb: 我把书看了一遍, 把他批评了一顿. Putting the count before the verb — 把一遍书看了 — breaks the order."
   },
   "g302": {
-    "trap": "Place phrases and adverbs sit between the object and the verb: 把书放在桌子上, 把话又说了一遍. The 把 phrase itself comes right after the subject."
+    "trap": "Place phrases and words like 也 sit between the object and the verb: 把书放在桌子上, 把话又说了一遍. The 把 phrase itself comes right after the subject.",
+    "explanation": "When/where/how words like 认真地 can come between the object and the verb in a 把 sentence: 把书认真地看了一遍."
   },
   "g303": {
-    "trap": "叫 and 让 can mark the doer instead of 被: 我的车让人偷了. The verb still needs 了 or a complement after it, so a bare verb ends the sentence badly."
+    "trap": "叫 and 让 can mark the doer instead of 被: 我的车让人偷了. The verb still needs 了 or an ending after it, so a bare verb ends the sentence badly.",
+    "explanation": "叫 and 让 can replace 被 to say who did something: 杯子叫/让他打破了."
   },
   "g304": {
-    "trap": "The person comes first and the deed second: 老师表扬他学习认真. The second half is a whole clause, not a noun, and no 的 or 得 goes between them."
+    "trap": "The person comes first and the deed second: 老师表扬他学习认真. The second half is a whole statement, not a noun, and no 的 or 得 goes between them."
   },
   "g305": {
     "trap": "The role follows 当 or 为: 大家选他当班长. 做 is more casual and 为 belongs in writing, but the person always comes before the role."
@@ -947,7 +1036,7 @@
     "trap": "跟…相比 sets a broad comparison and needs a comma before the comment: 跟去年相比，今年冷多了. For two people or things, 比 is the natural choice."
   },
   "g309": {
-    "trap": "Two negatives make a strong positive: 不得不去 is \"must go\", 没有人不知道 is \"everyone knows\". It is emphatic rather than cautious, so do not soften it with 可能."
+    "trap": "Two negatives make a strong positive: 不得不去 is \"must go\", 没有人不知道 is \"everyone knows\". It is strong rather than cautious, so do not soften it with 可能."
   },
   "g310": {
     "trap": "不是…而是 corrects a wrong assumption: 不是他不想去，而是他没时间. 而是 cannot be replaced by 但是, and the first half needs its 是."
@@ -971,11 +1060,11 @@
     "trap": "甚至 pushes to an extreme case: 他连饭都不吃，甚至不喝水. It usually follows a comma and names something stronger than what came before it."
   },
   "g317": {
-    "trap": "不仅 opens and 还, 也 or 而且 continues: 不仅会中文，还会日语. Leave out the adverb in the second half and the pair falls apart."
+    "trap": "不仅 opens and 还, 也 or 而且 continues: 不仅会中文，还会日语. Leave out the extra word in the second half and the pair falls apart."
   },
   "g318": {
-    "trap": "并且 adds a second point of equal weight: 他参加了比赛，并且得了第一. It is written style, and 和 cannot do this job between two clauses.",
-    "explanation": "并且 joins verbs or clauses to add a further point: 'and, moreover'."
+    "trap": "并且 adds a second point of equal weight: 他参加了比赛，并且得了第一. It is written style, and 和 cannot do this job between two statements.",
+    "explanation": "并且 joins verbs or sentences to add another point: 他来了，并且带了很多书."
   },
   "g319": {
     "trap": "连 marks the extreme case and 也 or 都 follows: 连他都来了. Drop the 连 and the sentence loses its point, and the 也 is not optional."
@@ -996,11 +1085,12 @@
     "trap": "The concession repeats the word: 便宜是便宜，就是质量差. 就是 introduces the drawback, so reversing the order praises what is actually the complaint."
   },
   "g325": {
-    "trap": "否则 gives the alternative if the first clause fails: 快走，否则要迟到. It takes a comma in front and cannot open the sentence by itself.",
+    "trap": "否则 gives the alternative if the first part fails: 快走，否则要迟到. It takes a comma in front and cannot open the sentence by itself.",
     "explanation": "否则 warns what will happen if the first part is not done: 'otherwise'."
   },
   "g326": {
-    "trap": "要是 is the spoken 如果 and pairs with 就: 要是下雨，我们就不去. 的话 can close the same clause, but 就 still belongs in the second half."
+    "trap": "要是 is the spoken 如果 and pairs with 就: 要是下雨，我们就不去. 的话 can close the same half, but 就 still belongs in the second half.",
+    "explanation": "要是…就… is a spoken 'if…, then…': 要是下雨，我就带伞."
   },
   "g327": {
     "trap": "Three parts: condition, result, alternative: 要是下雨，我们就不去，否则就骑车. 否则 covers the case where the condition fails, so it cannot repeat the same result."
@@ -1028,69 +1118,79 @@
     "trap": "就是…也 is the spoken 即使…也: 就是下雨，我也去. The 就是 here is not \"is exactly\" — the 也 in the second half is what marks the concession."
   },
   "g335": {
-    "trap": "Two clauses can abut with only a comma, and the relation is inferred: 你走我也走. No 如果 is needed, but the second clause usually keeps its own subject."
+    "trap": "Two statements can abut with only a comma, and the relation is inferred: 你走我也走. No 如果 is needed, but the second half usually keeps its own subject."
   },
   "g336": {
-    "trap": "不…也… means even without A, B still holds: 不吃饭也要来. The 也 is required, and the first clause names what is being given up.",
+    "trap": "不…也… means even without A, B still holds: 不吃饭也要来. The 也 is required, and the first statement names what is being given up.",
     "explanation": "不A也B says B still happens even without A: 不睡觉也要写完 'finish it even without sleep'."
   },
   "g337": {
     "trap": "来 between the number and the measure means \"about\": 十来个人, 三十来岁. The number must be round, so 十三来个人 sounds wrong — and it is not the verb 来.",
-    "explanation": "来 between a round number and a measure word means 'about': 三百来间 'about three hundred rooms'."
+    "explanation": "来 between a round number and a counting word means 'about': 三百来间 'about three hundred rooms'."
   },
   "g338": {
-    "trap": "左右 follows an amount (三十个左右), 前后 follows a time (三点前后), and 大约 goes before either. 三十个前后 is the mismatch to avoid."
+    "trap": "左右 follows an amount (三十个左右), 前后 follows a time (三点前后), and 大约 goes before either. 三十个前后 is the mismatch to avoid.",
+    "explanation": "大约, 左右 and 前后 make a number vague: 三十个左右, 三点前后, 大约三十个."
   },
   "g339": {
     "trap": "Fractions run denominator first: 三分之一 is a third, 百分之五十 is fifty per cent. 倍 is for multiplying only, so it cannot describe a fall or a half."
   },
   "g340": {
-    "trap": "The suffix makes an everyday noun and is unstressed: 石头, 木头, 念头. It cannot be added at will — 山头 and 车头 exist, 书头 does not — so learn each word whole.",
-    "explanation": "Suffix -头 turns a word into an everyday noun: 石头 'stone', 木头 'wood', 念头 'thought'."
+    "trap": "The ending makes an everyday noun and is unstressed: 石头, 木头, 念头. It cannot be added at will — 山头 and 车头 exist, 书头 does not — so learn each word whole.",
+    "explanation": "-头 makes everyday nouns: 石头, 木头, 念头, 甜头."
   },
   "g341": {
     "trap": "彼此 needs two parties: 彼此帮助 is mutual help. 如此 is written \"like this\", and 本 as \"this\" appears only in fixed written phrases — 本人, 本书."
   },
   "g342": {
     "trap": "The ones learners mix: 一匹马, 一朵花, 一颗牙, 一根头发, 一支笔, 一副眼镜, 一束花, 一群鸟, 一架飞机. 个 is understood for all of them but flat.",
-    "explanation": "Each noun takes its own measure word: 册 for books, 朵 for flowers, 颗 for small round things, 匹 for horses, 群 for groups."
+    "explanation": "Each noun takes its own counting word: 册 for books, 朵 for flowers, 颗 for small round things, 匹 for horses, 群 for groups."
   },
   "g343": {
     "trap": "眼 counts a glance rather than eyes: 看一眼, 他看了我一眼. The body part is 眼睛, and 一眼 alone can also mean \"at a glance\" in 一眼就看出.",
     "explanation": "眼 counts a quick look: 看了一眼 'took one glance'."
   },
   "g344": {
-    "trap": "过于 carries a complaint: 过于紧张 is too nervous. 相当 is \"fairly\" and stronger than 比较, and 可 before an adjective is exclamatory — 可好了."
+    "trap": "过于 carries a complaint: 过于紧张 is too nervous. 相当 is \"fairly\" and stronger than 比较, and 可 before an adjective is exclamatory — 可好了.",
+    "explanation": "过于, 相当, 较, 格外 and 极其 say how strong a quality is: 相当好, 格外安静."
   },
   "g345": {
-    "trap": "曾经 needs 过 on the verb: 我曾经去过. 即将 is the written 快要 and takes no 了, and 连忙 marks a hurried reaction inside past narration."
+    "trap": "曾经 needs 过 on the verb: 我曾经去过. 即将 is the written 快要 and takes no 了, and 连忙 marks a hurried reaction inside past narration.",
+    "explanation": "时刻, 曾经, 立刻, 连忙, 始终, 早已, 即将, 渐渐, 尽快 and 早晚 place an action in time; 曾经 marks a past experience: once."
   },
   "g346": {
-    "trap": "老是 carries irritation: 你怎么老是这样？ 通常 states a general rule, so it resists one specific occasion — 他通常迟到 is fine, 他昨天通常迟到 is not."
+    "trap": "老是 carries irritation: 你怎么老是这样？ 通常 states a general rule, so it resists one specific occasion — 他通常迟到 is fine, 他昨天通常迟到 is not.",
+    "explanation": "老是, 通常 and 时常 say how often; 老是 often sounds like a complaint: 他老是迟到."
   },
   "g347": {
-    "trap": "尽量 means \"as far as possible\" and takes a verb: 尽量早点来. 亲自 means you do it yourself rather than sending someone — 我亲自去."
+    "trap": "尽量 means \"as far as possible\" and takes a verb: 尽量早点来. 亲自 means you do it yourself rather than sending someone — 我亲自去.",
+    "explanation": "尽量 and 亲自 say how: as much as possible, and in person: 亲自去一趟."
   },
   "g348": {
-    "trap": "便 is the written 就 and sounds formal. 一旦 means \"once\" and takes 就 in the second half: 一旦决定，就不改."
+    "trap": "便 is the written 就 and sounds formal. 一旦 means \"once\" and takes 就 in the second half: 一旦决定，就不改.",
+    "explanation": "便 is a written form of 就 ('then'), and 一旦 means 'once': 一旦决定，便去做."
   },
   "g349": {
-    "trap": "似乎 hedges a judgement: 他似乎不高兴. 仿佛 is more literary and usually pairs with 一样 or 似的 — 仿佛在做梦."
+    "trap": "似乎 hedges a judgement: 他似乎不高兴. 仿佛 is more formal and written and usually pairs with 一样 or 似的 — 仿佛在做梦.",
+    "explanation": "似乎 and 仿佛 mean 'it seems' or 'as if': 他似乎不太高兴."
   },
   "g350": {
-    "trap": "居然 is surprise at the unexpected; 果然 is the reverse, it happened as predicted. 反而 marks a result contrary to expectation: 越帮反而越乱."
+    "trap": "居然 is surprise at the unexpected; 果然 is the reverse, it happened as predicted. 反而 marks a result contrary to expectation: 越帮反而越乱.",
+    "explanation": "毕竟, 居然, 反正, 果然, 简直, 绝对, 的确 and 反而 show attitude or surprise: 居然成功了."
   },
   "g351": {
-    "trap": "自从 takes a past starting point and the sentence carries 了 or 以来: 自从去年起，他一直在学中文. It is not 从 — 自从 is only ever for time."
+    "trap": "自从 takes a past starting point and the sentence carries 了 or 以来: 自从去年起，他一直在学中文. It is not 从 — 自从 is only ever for time.",
+    "explanation": "自从 marks a past starting point and goes with a time word: 自从去年开始."
   },
   "g352": {
-    "trap": "朝 faces a direction or a person: 朝前走, 朝他笑了笑. 沿着 follows a line — 沿着河边走 — and cannot take a person."
+    "trap": "朝 faces a direction or a person: 朝前走, 朝他笑了笑. 沿着 follows a line — 沿着河边走 — and cannot take a person.",
+    "explanation": "Words like 朝 say which way an action faces: 朝前走, 朝东开."
   },
   "g353": {
-    "trap": "替 means doing something in someone's place: 我替你去. 同 is the written 跟, and 较 as an adverb means \"relatively\" — 较好."
+    "trap": "替 means doing something in someone's place: 我替你去. 同 is the written 跟, and 较 means \"relatively\" — 较好."
   },
   "g354": {
-    "trap": "凭 takes the basis you personally rely on: 凭什么？ is \"on what grounds?\". It wants a noun rather than a clause, and it is more personal than 根据.",
+    "trap": "凭 takes the basis you personally rely on: 凭什么？ is \"on what grounds?\". It wants a noun rather than a full statement, and it is more personal than 根据.",
     "explanation": "凭 says what you rely on to do something: 凭自己的努力 'by one's own effort'."
   },
   "g355": {
@@ -1102,23 +1202,26 @@
     "explanation": "依据 is the formal word for 'according to, on the basis of': 依据法律规定 'according to the law'."
   },
   "g357": {
-    "trap": "以及 introduces the last item of a formal list: 中文、日文以及韩文. 同 is the written 和, so both live on the page rather than in conversation."
+    "trap": "以及 introduces the last item of a formal list: 中文、日文以及韩文. 同 is the written 和, so both live on the page rather than in conversation.",
+    "explanation": "以及 and 同 are formal linking words meaning 'and' or 'as well as': 以及, 同."
   },
   "g358": {
     "trap": "从而 links an action to its consequence: 他努力练习，从而提高了水平. 可见 draws a conclusion from evidence, and 总之 sums up — none of them means plain \"and\".",
     "explanation": "从而 introduces a result 'thereby'; 可见 means 'from this one can see'; 假如 means 'if'; 总之 sums up 'in short'."
   },
   "g359": {
-    "trap": "似的 follows what something resembles: 他像孩子似的笑了. It needs 像 or 跟 in front of it, and 的 cannot take its place."
+    "trap": "似的 follows what something resembles: 他像孩子似的笑了. It needs 像 or 跟 in front of it, and 的 cannot take its place.",
+    "explanation": "似的 after a noun or phrase means 'like' or 'as if': 像孩子似的笑了."
   },
   "g360": {
     "trap": "The verb repeats around 来 and 去: 走来走去, 说来说去. It marks back and forth or over and over, so a one-way action does not fit the frame."
   },
   "g361": {
-    "trap": "The verb repeats with 着 and a new development follows: 说着说着就哭了. The second clause has to bring something new, not a continuation."
+    "trap": "The verb repeats with 着 and a new development follows: 说着说着就哭了. The second half has to bring something new, not a continuation."
   },
   "g362": {
-    "trap": "没…没… is idiomatic and usually critical: 没完没了, 没大没小. It is not the plain negative of 有 — 没完 only works inside this kind of pair."
+    "trap": "没…没… is idiomatic and usually critical: 没完没了, 没大没小. It is not the plain negative of 有 — 没完 only works inside this kind of pair.",
+    "explanation": "没A没B says 'completely without': 没完没了 'endless'."
   },
   "g363": {
     "trap": "The verb repeats and the action happens at once: 说走就走, 说干就干. The 就 is required, and the tone is admiring or exasperated rather than neutral."
@@ -1142,13 +1245,13 @@
     "trap": "The whole comes first and the parts follow: 这个队由五个人组成. Reversing the frame breaks it, and a permanent fact needs no 了."
   },
   "g370": {
-    "trap": "The dilemma repeats 也不是: 去也不是，不去也不是. The two halves must be opposing options, and 也不是 here is not a plain negation."
+    "trap": "The dilemma repeats 也不是: 去也不是，不去也不是. The two halves must be opposing options, and 也不是 here is not a plain negative."
   },
   "g371": {
     "trap": "The verb repeats with 不得: 走也走不得，坐也坐不得. It is stronger than 不能 — nothing is allowed at all — and needs both halves to make the dilemma."
   },
   "g372": {
-    "trap": "One thing plays every part: 好是它，坏也是它. The same pronoun repeats, and the tone usually complains that there is no alternative.",
+    "trap": "One thing plays every part: 好是它，坏也是它. The same word repeats, and the tone usually complains that there is no alternative.",
     "explanation": "X是它，Y也是它 says both roads lead to the same thing: 好是它，坏也是它 'good or bad, it's that same thing'."
   },
   "g373": {
@@ -1178,7 +1281,8 @@
     "explanation": "In 父母说什么就是什么, 'whatever the parents say is what counts'."
   },
   "g381": {
-    "trap": "Several adverbials keep an order — time, then place, then manner: 我昨天在图书馆认真地看书. Manner pushed to the front is the common slip."
+    "trap": "Several 'when/where/how' words keep an order — time, then place, then manner: 我昨天在图书馆认真地看书. Manner pushed to the front is the common slip.",
+    "explanation": "When several 'when/where/how' phrases come before the verb (多项状语), time goes first, then place, then how: 我今天在公司认真工作."
   },
   "g382": {
     "trap": "得 and 不得 here say whether the action is permitted: 这种东西吃不得. It is not about ability — that is 吃得了 and 吃不了.",
@@ -1192,13 +1296,14 @@
     "trap": "下来 settles into a state (冷静下来), 起来 starts one (好起来), 下去 continues one (坚持下去). The three point in different directions and cannot be swapped."
   },
   "g385": {
-    "trap": "The complement after 得 can be a whole verb phrase: 气得说不出话. The 得 is required, and the phrase gives the result rather than the manner."
+    "trap": "The words after 得 can be a whole action phrase: 气得说不出话. The 得 is required, and the phrase gives the result rather than the manner.",
+    "explanation": "得 links a verb to an action phrase describing how it unfolds."
   },
   "g386": {
-    "trap": "The complement can be a whole clause: 笑得大家都笑了. 得 separates it from the verb, and the inner subject is usually new information."
+    "trap": "The ending can be a whole statement: 笑得大家都笑了. 得 separates it from the verb, and the inner subject is usually new information."
   },
   "g387": {
-    "trap": "The complement can be an idiom: 高兴得手舞足蹈. It is vivid written style, and the 得 is still required — dropping it leaves two clauses."
+    "trap": "The words after 得 can be a set phrase: 高兴得手舞足蹈. It is vivid written style, and the 得 is still required — dropping it leaves two separate statements."
   },
   "g388": {
     "trap": "有…着 states a quality that persists: 他有着丰富的经验. It is written style, so everyday speech simply says 他有经验."
@@ -1213,20 +1318,22 @@
     "trap": "The thing comes forward and the receiver follows the verb: 把这本书给他. The receiver cannot be pulled in front of the 把 phrase."
   },
   "g392": {
-    "trap": "Two verb phrases can carry cause or condition with no conjunction: 他推开门走了出去. The relation is read from the order, so reversing it changes the meaning."
+    "trap": "Two action phrases can carry cause or condition with no linking word: 他推开门走了出去. The relation is read from the order, so reversing it changes the meaning."
   },
   "g393": {
-    "trap": "Without 比 the adjective sits between the two things and the amount follows: 他大我三岁. The 比 form is 他比我大三岁, and the two orders are not mixed in one clause."
+    "trap": "Without 比 the adjective sits between the two things and the amount follows: 他大我三岁. The 比 form is 他比我大三岁, and the two orders are not mixed in one sentence."
   },
   "g394": {
-    "trap": "The 给 before the verb is optional emphasis in a passive: 我的车让人给偷了. It adds nothing to the meaning and cannot replace 被, 让 or 叫."
+    "trap": "The 给 before the verb is optional emphasis in a 被 sentence: 我的车让人给偷了. It adds nothing to the meaning and cannot replace 被, 让 or 叫.",
+    "explanation": "These words put the doer after 被, 叫 or 让 and sometimes add 给 before the verb: 书被他给拿走了."
   },
   "g395": {
     "trap": "便 is the written 就 and links a sequence: 他吃完饭便走了. It belongs to narration rather than speech, and it never pairs with 但是.",
     "explanation": "便 after the first part links what happens next, like 就: 'and then'."
   },
   "g396": {
-    "trap": "或是 repeats for alternatives in a statement: 或是你去，或是我去. Like 或者 it is not for questions — a choice question takes 还是."
+    "trap": "或是 repeats for alternatives in a statement: 或是你去，或是我去. Like 或者 it is not for questions — a choice question takes 还是.",
+    "explanation": "或是…或是… lists two alternatives: either … or …: 或是明天，或是后天."
   },
   "g397": {
     "trap": "一旦 marks a single future trigger and 就 the consequence: 一旦开始，就不能停. For a repeated habit, 一…就… is the frame instead."
@@ -1238,7 +1345,7 @@
     "trap": "万一 is for an unlikely mishap and pairs with 就: 万一下雨，我们就改天. Aimed at good news it sounds ironic, so 如果 is the natural word there."
   },
   "g400": {
-    "trap": "不然 gives the alternative if the first clause fails: 快走，不然迟到. It takes a comma in front, and 要不然 is the same word with a softer tone."
+    "trap": "不然 gives the alternative if the first part fails: 快走，不然迟到. It takes a comma in front, and 要不然 is the same word with a softer tone."
   },
   "g401": {
     "trap": "因而 is the written 因此 and follows the cause: 他准备充分，因而很有信心. It takes a comma and never pairs with 但是."
@@ -1253,7 +1360,7 @@
     "trap": "The negative form of 不但…而且… is 不但不…反而…: 他不但不帮忙，反而笑我. 反而 is required, and 而且 is wrong in this slot."
   },
   "g405": {
-    "trap": "It escalates: 他不道歉，还怪我. The second clause adds a worse action, and 还是 would soften it into a choice, so 还 is the sharper word."
+    "trap": "It escalates: 他不道歉，还怪我. The second half adds a worse action, and 还是 would soften it into a choice, so 还 is the sharper word."
   },
   "g406": {
     "trap": "为的是 gives the purpose after the action: 他每天跑步，为的是健康. It takes a comma in front and cannot open the sentence."
@@ -1262,70 +1369,82 @@
     "trap": "The frame repeats 没有: 没有付出就没有收获. The first half is the missing thing and the second the consequence, so reversing them swaps cause and result."
   },
   "g408": {
-    "trap": "Two 不 clauses can form a condition: 不见不散 is \"we leave only when we meet\". The second 不 gives the result rather than a second negation."
+    "trap": "Two 不 statements can form a condition: 不见不散 is \"we leave only when we meet\". The second 不 gives the result rather than a second negative."
   },
   "g409": {
     "trap": "再…也… means \"no matter how\": 再贵也要买. The second half needs 也, and the adjective after 再 takes no 很."
   },
   "g410": {
-    "trap": "These are written-and-headline prefixes, not free adverbs: 超市场 is not \"supermarket\" — that is 超市. 多- means \"multi-\" (多功能), not 多少's 多."
+    "trap": "These are written-and-headline word beginnings, not free-standing words: 超市场 is not \"supermarket\" — that is 超市. 多- means \"multi-\" (多功能), not 多少's 多.",
+    "explanation": "These word beginnings build new words; 超- means 'super-', 'ultra-': 超人 'superman', 超大 'extra large'."
   },
   "g411": {
-    "trap": "The suffix turns a word into a category: 现代化 is modernisation, 中式 is Chinese-style, 新型 a new type. It cannot be added to anything — 书性 and 吃式 are not words."
+    "trap": "The ending turns a word into a category: 现代化 is modernisation, 中式 is Chinese-style, 新型 a new type. It cannot be added to anything — 书性 and 吃式 are not words.",
+    "explanation": "These word endings build new words; -化 turns a word into 'make or become': 现代化, 简化, 绿化."
   },
   "g412": {
     "trap": "人家 can mean \"other people\" (人家都走了) or a coy \"I\" (人家不想去). The coy use is intimate and slightly childish, so it is wrong in a formal letter, and it has no 们.",
     "explanation": "人家 means 'someone else' or 'that person'. It can also coyly mean 'I'."
   },
   "g413": {
-    "trap": "一扇 for doors and windows, 一滴 for drops, 一枝 for flowers and pens, 一串 for a string of things. 卷 reads juǎn for a roll (一卷纸) and juàn for a volume (第二卷)."
+    "trap": "一扇 for doors and windows, 一滴 for drops, 一枝 for flowers and pens, 一串 for a string of things. 卷 reads juǎn for a roll (一卷纸) and juàn for a volume (第二卷).",
+    "explanation": "Counting words like 串, 滴, 枝, 扇 and 卷 count things one by one: 一串葡萄 'a bunch of grapes'."
   },
   "g414": {
     "trap": "番 counts effortful rounds or a stretch of talk: 一番努力, 一番话. It suits effort and speech, not ordinary objects, so 一番苹果 is wrong.",
     "explanation": "番 counts a round of effortful action: 经过一番争论 'after a round of argument'."
   },
   "g415": {
-    "trap": "特 is colloquial \"especially\" (特好). 异常 marks something abnormal as well as extreme, and 较为 is the written 比较 — putting 很 in front of either doubles the degree."
+    "trap": "特 is everyday spoken \"especially\" (特好). 异常 marks something abnormal as well as extreme, and 较为 is the written 比较 — putting 很 in front of either doubles the degree.",
+    "explanation": "These words say how strong a quality is: 特好, 异常安静, 较为容易."
   },
   "g416": {
-    "trap": "净 means \"nothing but\" with a complaint: 他净说废话. 一同 is the written 一起, and 大都 is \"mostly\" — none of them is the 都 that covers a whole subject."
+    "trap": "净 means \"nothing but\" with a complaint: 他净说废话. 一同 is the written 一起, and 大都 is \"mostly\" — none of them is the 都 that covers a whole subject.",
+    "explanation": "净, 一同 and 大都 limit or group: 净说好话, 一同去."
   },
   "g417": {
-    "trap": "一时 means for the moment, not once upon a time: 我一时想不起来. 一向 means \"all along\" and takes no 了, and 仍旧 is 仍然 with the same \"still\"."
+    "trap": "一时 means for the moment, not once upon a time: 我一时想不起来. 一向 means \"all along\" and takes no 了, and 仍旧 is 仍然 with the same \"still\".",
+    "explanation": "一时, 不时, 仍旧, 依旧 and 一向 place an action in time or habit: 一如既往, 不时问."
   },
   "g418": {
-    "trap": "一再 and 再三 both mean again and again, 再三 being the more spoken of the two. Neither counts twice — 再三两次 is not a phrase — and both need a verb after them."
+    "trap": "一再 and 再三 both mean again and again, 再三 being the more spoken of the two. Neither counts twice — 再三两次 is not a phrase — and both need a verb after them.",
+    "explanation": "一再 and 再三 mean 'again and again': 一再强调, 再三考虑."
   },
   "g419": {
-    "trap": "不禁 means cannot help but, so it describes the speaker's loss of control: 我不禁笑了. 特地 and 特意 mean doing something for a particular person or reason, not \"specially\" in the sense of very."
+    "trap": "不禁 means cannot help but, so it describes the speaker's loss of control: 我不禁笑了. 特地 and 特意 mean doing something for a particular person or reason, not \"specially\" in the sense of very.",
+    "explanation": "不禁, 赶忙, 特地, 特意 and 偷偷 describe how an action is done: 不禁笑了, 特意来看你."
   },
   "g420": {
     "trap": "未必 denies certainty rather than fact: 他未必来 is \"he may not come\", not \"he will not come\". Putting 不 before it — 不未必 — is not a phrase."
   },
   "g421": {
-    "trap": "明明 introduces evidence against what someone said: 明明是你错了. 倒是 turns the question back on the other person, and 干脆 means \"just\" — do it without more fuss."
+    "trap": "明明 introduces evidence against what someone said: 明明是你错了. 倒是 turns the question back on the other person, and 干脆 means \"just\" — do it without more fuss.",
+    "explanation": "恰好, 倒是, 干脆, 明明 and 总算 show the speaker's attitude or surprise: 明明是他, 总算到了."
   },
   "g422": {
-    "trap": "于 is written style and follows the verb: 生于一九九〇年, 位于市中心. In speech 在 does the same job, and 于 cannot replace 在 as a standalone \"at\" before a place."
+    "trap": "于 is written style and follows the verb: 生于一九九〇年, 位于市中心. In speech 在 does the same job, and 于 cannot replace 在 as a standalone \"at\" before a place.",
+    "explanation": "于 is a formal 在 meaning 'at, in, on': 出生于1990年."
   },
   "g423": {
     "trap": "至于 shifts to a new topic after the main point: 至于钱，我们以后再说. It is not 关于 — 至于 changes the subject, while 关于 introduces the subject being discussed."
   },
   "g424": {
-    "trap": "因 is the written 因为 and usually takes a noun: 因故取消, 因病请假. 因 alone at the head of a spoken sentence sounds like a news bulletin, so speech uses 因为."
+    "trap": "因 is the written 因为 and usually takes a noun: 因故取消, 因病请假. 因 alone at the head of a spoken sentence sounds like a news bulletin, so speech uses 因为.",
+    "explanation": "因 is a formal 因为 meaning 'because of': 因天气原因, 活动取消."
   },
   "g425": {
-    "trap": "除…外 excludes, while 除了…还 includes: 除他以外都来了 is \"everyone came except him\". Adding 还 flips the meaning, so the adverb after the comma decides it."
+    "trap": "除…外 excludes, while 除了…还 includes: 除他以外都来了 is \"everyone came except him\". Adding 还 flips the meaning, so the word after the comma decides it."
   },
   "g426": {
-    "trap": "不料 opens the surprising turn, usually a bad one: 不料半路下雨了. It is a clause opener rather than a verb, so 我不料他不来 needs 没想到 instead."
+    "trap": "不料 opens the surprising turn, usually a bad one: 不料半路下雨了. It is a statement opener rather than a verb, so 我不料他不来 needs 没想到 instead."
   },
   "g427": {
-    "trap": "所 before a verb makes it a noun phrase: 所说, 所做, 有所提高. It is not the 所 of 厕所 or 住所, where it is part of the word, and 为…所… is passive in writing.",
+    "trap": "所 before a verb makes a phrase like 所说 or 所做: 有所提高. It is not the 所 of 厕所 or 住所, where it is part of the word, and 为…所… is a 被 sentence in writing.",
     "explanation": "所 sits before a verb to make it describe a noun: 所熟悉的故事 'the story that everyone knows'."
   },
   "g428": {
-    "trap": "啦 is 了啊 collapsed and stays spoken: 好啦, 走啦. 嘛 marks something as obvious — 不懂就问嘛 — and is not 吗, so it does not make the sentence a question."
+    "trap": "啦 is 了啊 collapsed and stays spoken: 好啦, 走啦. 嘛 marks something as obvious — 不懂就问嘛 — and is not 吗, so it does not make the sentence a question.",
+    "explanation": "啦 and 嘛 are spoken sentence endings; 嘛 often sounds obvious or gently urging."
   },
   "g429": {
     "trap": "The frame needs both halves and means it makes no difference: 你去也好，不去也好. A single 也好 at the end of a sentence means \"that's fine too\", which is a different claim."
@@ -1337,7 +1456,7 @@
     "trap": "左 and 右 are not directions here: 左思右想 is thinking it over from every side. The pair is idiomatic, so it cannot be used to mean actually looking left and right."
   },
   "g432": {
-    "trap": "好不容易 and 好容易 mean the same thing — with great difficulty. Learners read the 不 as a negation and get the sentence backwards, so 好不容易才找到 is \"found it after a struggle\"."
+    "trap": "好不容易 and 好容易 mean the same thing — with great difficulty. Learners read the 不 as a negative and get the sentence backwards, so 好不容易才找到 is \"found it after a struggle\"."
   },
   "g433": {
     "trap": "那倒是 concedes that the other person has a point: 那倒是，我没想过. It agrees with the objection rather than the original proposal, and 倒 cannot be dropped without losing that tone."
@@ -1349,16 +1468,17 @@
     "trap": "得了 at the end of a sentence means \"just do it and be done\": 吃点儿得了. It is not the 得了 of 得了奖 (\"won a prize\") — the place in the sentence and the reading both differ."
   },
   "g436": {
-    "trap": "Each half repeats a verb with 一 and a measure word: 你一言我一语, 你一句我一句. The measure words must match, and the pair describes people chiming in, not two actions."
+    "trap": "Each half repeats a verb with 一 and a counting word: 你一言我一语, 你一句我一句. The counting words must match, and the pair describes people chiming in, not two actions."
   },
   "g437": {
-    "trap": "东 and 西 mean here and there, not east and west: 东一句西一句 is scattered remarks. The verb and measure word repeat on both sides, which is what makes it a pattern."
+    "trap": "东 and 西 mean here and there, not east and west: 东一句西一句 is scattered remarks. The verb and counting word repeat on both sides, which is what makes it a pattern."
   },
   "g438": {
     "trap": "到…为止 marks a cut-off: 到昨天为止, 到目前为止. It takes a time or an extent, not a place, and the sentence usually states what held up to that point."
   },
   "g439": {
-    "trap": "It means trouble has landed on someone: 欺负到我头上来了. The 到…头上来 cannot be shortened — dropping 头上来 loses the sense of it landing on the speaker."
+    "trap": "It means trouble has landed on someone: 欺负到我头上来了. The 到…头上来 cannot be shortened — dropping 头上来 loses the sense of it landing on the speaker.",
+    "explanation": "This pattern says trouble or an action has reached Y's doorstep: 麻烦总算找到你头上来了."
   },
   "g440": {
     "trap": "The frame is \"don't do X and you won't know, do it and you're shocked\": 不看不知道，一看吓一跳. Both halves repeat the verb, and the second one carries the surprise."
@@ -1395,7 +1515,7 @@
     "trap": "A non-human subject can act on something in a 把 sentence: 这场雨把我淋湿了. The subject is a thing or an event, not a person, and the verb still needs a result after it."
   },
   "g451": {
-    "trap": "A person can follow 把 when they are affected: 把我吓了一跳, 把他批评了一顿. The verb still needs a complement or 了, so 把他批评 alone is unfinished."
+    "trap": "A person can follow 把 when they are affected: 把我吓了一跳, 把他批评了一顿. The verb still needs an ending or 了, so 把他批评 alone is unfinished."
   },
   "g452": {
     "trap": "The two halves alternate: 一时冷，一时热. It is not 一会儿…一会儿…, which is quicker and spoken — 一时 describes swings in state over a longer stretch."
@@ -1404,7 +1524,7 @@
     "trap": "要么…要么… offers an exclusive choice: 要么现在走，要么别去了. It states rather than asks, so it takes no 吗, and the two options cannot both be taken."
   },
   "g454": {
-    "trap": "虽 is the written 虽然 and needs 但, 可, 却 or 也 in the second half: 虽难，却值得. On its own at the head of a spoken sentence it sounds literary."
+    "trap": "虽 is the written 虽然 and needs 但, 可, 却 or 也 in the second half: 虽难，却值得. On its own at the head of a spoken sentence it sounds formal and written."
   },
   "g455": {
     "trap": "凡是…都… states a rule without exception: 凡是他说的，我都信. The 都 is required, and the frame fits rules and general claims rather than one event."
@@ -1422,10 +1542,12 @@
     "trap": "以便 gives a purpose after the action: 请提前登记，以便安排. It follows a comma, and it is written style — speech says 这样就能 or 好."
   },
   "g460": {
-    "trap": "These bind to a word rather than standing alone: 后疫情时代 is post-pandemic times, 亲美 is pro-American. The prefix is written style and cannot be used as a sentence word on its own."
+    "trap": "These bind to a word rather than standing alone: 后疫情时代 is post-pandemic times, 亲美 is pro-American. The word beginning is written style and cannot be used as a sentence word on its own.",
+    "explanation": "Word beginnings 后 (post-) and 亲 (pro-) make new words: 后疫情 'post-pandemic', 亲环境 'eco-friendly'."
   },
   "g461": {
-    "trap": "The suffix makes the category the word belongs to: 世界观, 教育界, 公有制, 饮食文化. It cannot be added freely — 书界 is rare, 饭馆界 is not a word — so learn each whole."
+    "trap": "The ending makes the category the word belongs to: 世界观, 教育界, 公有制, 饮食文化. It cannot be added freely — 书界 is rare, 饭馆界 is not a word — so learn each whole.",
+    "explanation": "Endings like -观, -鬼, -界, -然, -坛, -为, -制 build new nouns: 价值观, 学术界, 体坛, 终身制, 胆小鬼."
   },
   "g462": {
     "trap": "巴不得 wants a good thing to happen soon; 恨不得 wants to do something circumstances prevent. 并非 is the formal 并不是, and 予以 takes a noun — 予以表扬, never 予以表扬他.",
@@ -1441,62 +1563,78 @@
     "trap": "何 is the written 什么 or 哪: 何人, 何时, 何必. 怎么着 is its spoken opposite, meaning \"what about it\" and often challenging — they belong to different registers, not different meanings."
   },
   "g466": {
-    "trap": "若干 is the formal \"several\" and takes a measure word: 若干问题, 若干次. It is not \"a certain\" in the sense of one known thing — that is 某个."
+    "trap": "若干 is the formal \"several\" and takes a counting word: 若干问题, 若干次. It is not \"a certain\" in the sense of one known thing — that is 某个."
   },
   "g467": {
-    "trap": "The precise ones: 一枚硬币, 一则新闻, 一幢楼, 一缕阳光, 一截木头, 一摊水, 一宗交易. 个 will be understood for all of them but marks the speaker as a learner."
+    "trap": "The precise ones: 一枚硬币, 一则新闻, 一幢楼, 一缕阳光, 一截木头, 一摊水, 一宗交易. 个 will be understood for all of them but marks the speaker as a learner.",
+    "explanation": "These counting words count particular things; 枚 counts small round or flat things like coins, medals and stamps."
   },
   "g468": {
-    "trap": "通 counts a whole bout of talking or scolding: 说了一通, 骂了一通. It is critical in tone, so 表扬了一通 sounds odd — a compliment is not usually a 通."
+    "trap": "通 counts a whole bout of talking or scolding: 说了一通, 骂了一通. It is critical in tone, so 表扬了一通 sounds odd — a compliment is not usually a 通.",
+    "explanation": "通 counts a whole round of an action like scolding, phoning or drumming: 批评了一通."
   },
   "g469": {
-    "trap": "人次 counts visits, not people: 一百人次 means a hundred visits by however many people. Reading it as a headcount overstates the crowd, and 人 alone is the headcount."
+    "trap": "人次 counts visits, not people: 一百人次 means a hundred visits by however many people. Reading it as a headcount overstates the crowd, and 人 alone is the headcount.",
+    "explanation": "人次 counts visits or uses one person at a time: 参观人数三千人次 '3,000 visits'."
   },
   "g470": {
-    "trap": "These are formal and take no 很: 颇为重要, 尤为重要, 越发明显. 略 and 略微 need a small amount after them, and 极力 describes effort rather than feeling."
+    "trap": "These are formal and take no 很: 颇为重要, 尤为重要, 越发明显. 略 and 略微 need a small amount after them, and 极力 describes effort rather than feeling.",
+    "explanation": "Formal written words like 大为, 颇 and 尤为 strengthen an adjective or verb: 颇为满意."
   },
   "g471": {
-    "trap": "皆, 均 and 一概 are written \"all\" and replace 都 rather than joining it: 众人皆知其名. 唯独 and 唯有 single one out, and 无非 is \"nothing but\" with a shrug."
+    "trap": "皆, 均 and 一概 are written \"all\" and replace 都 rather than joining it: 众人皆知其名. 唯独 and 唯有 single one out, and 无非 is \"nothing but\" with a shrug.",
+    "explanation": "Formal written words like 皆, 均 and 统统 mean 'all' or 'without exception': 皆大欢喜."
   },
   "g472": {
-    "trap": "尚 is the written 还, usually in 尚未 and 尚可. 一经 takes 就 in the second half (一经发现就处理), and 向来 means \"all along\", so it takes no 了."
+    "trap": "尚 is the written 还, usually in 尚未 and 尚可. 一经 takes 就 in the second half (一经发现就处理), and 向来 means \"all along\", so it takes no 了.",
+    "explanation": "Formal written time words: 随即, 向来, 暂且 place an action precisely in time."
   },
   "g473": {
-    "trap": "These count repetition rather than occasions: 连连点头, 屡次失败, 相继离开. 一连 needs an amount after it (一连三天), and 时而 alternates rather than repeating."
+    "trap": "These count repetition rather than occasions: 连连点头, 屡次失败, 相继离开. 一连 needs an amount after it (一连三天), and 时而 alternates rather than repeating.",
+    "explanation": "Formal written frequency words: 屡次, 时而, 相继 say something happens again and again."
   },
   "g474": {
-    "trap": "按说 and 按理 introduce what ought to be true, usually before a surprise: 按说他该到了. 大肆 is always critical (大肆宣传), and 断然 refuses flatly."
+    "trap": "按说 and 按理 introduce what ought to be true, usually before a surprise: 按说他该到了. 大肆 is always critical (大肆宣传), and 断然 refuses flatly.",
+    "explanation": "Formal written manner words like 竭力, 逐一 and 特意 describe how an action is done."
   },
   "g475": {
-    "trap": "不见得 argues against an assumption (未必 is its neutral twin). 无从 needs a verb and means there is no way to begin, 无须 is the written 不用, and 勿 appears on signs."
+    "trap": "不见得 argues against an assumption (未必 is its neutral twin). 无从 needs a verb and means there is no way to begin, 无须 is the written 不用, and 勿 appears on signs.",
+    "explanation": "Formal written negatives like 绝不, 无须 and 勿 say 'not at all' or 'no need' with emphasis."
   },
   "g476": {
-    "trap": "怪不得 and 难怪 mean \"no wonder\" and come after the explanation: 下雪了，怪不得这么冷. 莫非 is a written guess, and 何必 asks why bother — neither takes 吗."
+    "trap": "怪不得 and 难怪 mean \"no wonder\" and come after the explanation: 下雪了，怪不得这么冷. 莫非 is a written guess, and 何必 asks why bother — neither takes 吗.",
+    "explanation": "Formal written attitude words like 必定, 偏偏 and 幸亏 show certainty, contrast or relief."
   },
   "g477": {
-    "trap": "乃 is the literary 是: 失败乃成功之母. It belongs on the page, so using it in conversation sounds like quoting a proverb, and it cannot take 很."
+    "trap": "乃 is the formal and written 是: 失败乃成功之母. It belongs on the page, so using it in conversation sounds like quoting a proverb, and it cannot take 很.",
+    "explanation": "乃 is a formal, written 'is precisely' or 'is indeed': 真乃一部佳作."
   },
   "g478": {
-    "trap": "打 as \"from\" is spoken and takes a time: 打今天起, 打小. It cannot mark a place — 打北京走 is dialectal — so 从 is the safe word for origin."
+    "trap": "打 as \"from\" is spoken and takes a time: 打今天起, 打小. It cannot mark a place — 打北京走 is dialectal — so 从 is the safe word for origin.",
+    "explanation": "打 is an everyday spoken 'from' for a time or place, much like 从: 打明天起, 打这儿走."
   },
   "g479": {
-    "trap": "当着 means in someone's presence and needs 面 or 着: 当着他的面说. The person comes right after 当着, and 就 here is the written 就是 rather than the adverb."
+    "trap": "当着 means in someone's presence and needs 面 or 着: 当着他的面说. The person comes right after 当着, and 就 here is the written 就是 rather than the shorter word 就."
   },
   "g480": {
-    "trap": "These introduce a formal basis: 本着原则, 基于事实, 鉴于情况, 经研究, 依规定. 经 also means \"through\" a process, and 基于 takes a noun rather than a clause."
+    "trap": "These introduce a formal basis: 本着原则, 基于事实, 鉴于情况, 经研究, 依规定. 经 also means \"through\" a process, and 基于 takes a noun rather than a full statement.",
+    "explanation": "These formal words put the basis or reason before an action: 本着公平的原则, 基于调查, 鉴于情况复杂."
   },
   "g481": {
     "trap": "鉴于 opens with a fact already known: 鉴于时间有限. 倘若 is the written 如果, 免得 and 以防 both head off a bad result, and 若 alone is the shortest written 如果.",
     "explanation": "鉴于 'in view of', 况且 'moreover', 免得 'so as not to', 若/倘若 'if', 以防 'in case'."
   },
   "g482": {
-    "trap": "加之 and 乃至 are written additions: 天气不好，加之路远. 且 as \"and\" is literary — 且慢 means wait a moment — so it does not replace 和 in speech."
+    "trap": "加之 and 乃至 are written additions: 天气不好，加之路远. 且 as \"and\" is formal and written — 且慢 means wait a moment — so it does not replace 和 in speech.",
+    "explanation": "加之, 乃至 and 且 add or even strengthen: 加之时间太紧, 乃至没人到场, 且不说钱."
   },
   "g483": {
-    "trap": "罢了 and 也罢 close a matter as \"that is all\": 我只是说说罢了. 矣 is the classical 了 and belongs to quotations, so 好矣 is not modern Chinese."
+    "trap": "罢了 and 也罢 close a matter as \"that is all\": 我只是说说罢了. 矣 is the classical 了 and belongs to quotations, so 好矣 is not modern Chinese.",
+    "explanation": "罢了 and 也罢 mean 'that's all' or 'either way'; 矣 is an older written sentence ending."
   },
   "g484": {
-    "trap": "爱…不… dismisses the other person's choice with irritation: 爱来不来. The verb repeats, the tone is cold, and it is not the 爱 of affection."
+    "trap": "爱…不… dismisses the other person's choice with irritation: 爱来不来. The verb repeats, the tone is cold, and it is not the 爱 of affection.",
+    "explanation": "爱A不A says 'do A or don't, as you please': 你爱信不信."
   },
   "g485": {
     "trap": "半…半… says two things at once, often mixed: 半信半疑, 半睡半醒. The two halves are fixed pairs rather than free combinations.",
@@ -1543,7 +1681,7 @@
     "explanation": "时A时B describes alternation over time: 时好时坏 'up and down, good and bad by turns'."
   },
   "g496": {
-    "trap": "无…不… is a double negative meaning \"not one is left out\": 无微不至 is attentive to every detail. Reading 不 as a plain negation reverses the praise.",
+    "trap": "无…不… is a double negative meaning \"not one is left out\": 无微不至 is attentive to every detail. Reading 不 as a plain negative reverses the praise.",
     "explanation": "无A不B says every A is B: 无话不谈 'talk about everything with one another'."
   },
   "g497": {
@@ -1585,7 +1723,7 @@
     "trap": "简言之 and 简而言之 are written shortcuts to a summary: 简言之，我们缺钱. They take a comma and belong on the page, so speech uses 简单说."
   },
   "g509": {
-    "trap": "可不 and 可不是嘛 agree emphatically: 可不，我也这么想. They are spoken, and 可不是嘛 is not a question despite the 嘛."
+    "trap": "可不 and 可不是嘛 agree strongally: 可不，我也这么想. They are spoken, and 可不是嘛 is not a question despite the 嘛."
   },
   "g510": {
     "trap": "老实说 opens a candid opinion: 老实说，我不喜欢. It is spoken, takes a comma, and signals that what follows may be unwelcome."
@@ -1594,7 +1732,7 @@
     "trap": "还别说 introduces a fact that surprised even the speaker: 还别说，这办法真管用. It is spoken and approving, and it cannot open a formal argument."
   },
   "g512": {
-    "trap": "你看你 points at the listener's condition with mild reproach: 你看你，衣服都湿了. The pronoun repeats, and the tone is affectionate scolding."
+    "trap": "你看你 points at the listener's condition with mild reproach: 你看你，衣服都湿了. The same word repeats, and the tone is affectionate scolding."
   },
   "g513": {
     "trap": "说到哪儿去了 rejects a misunderstanding politely: 说到哪儿去了，这是我应该做的. It is spoken and self-deprecating, and it answers an apology or thanks rather than a question."
@@ -1633,7 +1771,8 @@
     "trap": "到这个地步 marks how far something has gone, usually badly: 闹到这个地步. The 地步 is required, and the tone is regretful rather than neutral."
   },
   "g525": {
-    "trap": "得要命 and 要死 follow an adjective or a feeling: 累得要命, 想得要死. They are spoken and emphatic, and they cannot modify a noun."
+    "trap": "得要命 and 要死 follow an adjective or a feeling: 累得要命, 想得要死. They are spoken and strong, and they cannot modify a noun.",
+    "explanation": "得要命 or 得要死 after a word means 'extremely' — very strong, conversational: 累得要命."
   },
   "g526": {
     "trap": "都不 or 没 with a repeated verb stresses not even one: 他看都不看. The verb is copied, the negative follows 都, and the order cannot be swapped."
@@ -1688,7 +1827,7 @@
     "trap": "莫过于 names the single most extreme case: 最痛苦的莫过于等待. It follows the category, and it is written rather than spoken."
   },
   "g543": {
-    "trap": "你说你一个… picks on the listener's role: 你说你一个学生，操什么心. The pronoun repeats, and the 什么 continues the rhetorical complaint."
+    "trap": "你说你一个… picks on the listener's role: 你说你一个学生，操什么心. The same word repeats, and the 什么 continues the rhetorical complaint."
   },
   "g544": {
     "trap": "什么A的B的 bundles a list dismissively: 什么钱的车的问题. It needs at least two items with 的, and the tone is impatient."
@@ -1703,7 +1842,7 @@
     "trap": "无非 or 不过 with 罢了 or 而已 narrows the claim to \"nothing more than\": 我无非是想帮你罢了. The closing 罢了 or 而已 is required."
   },
   "g548": {
-    "trap": "想…之所想 means thinking what that person thinks: 想群众之所想. The 之 is required, and the frame is formal and public-service in register."
+    "trap": "想…之所想 means thinking what that person thinks: 想群众之所想. The 之 is required, and the frame is formal, public-service style."
   },
   "g549": {
     "trap": "向…致以… is formal thanks or greetings: 向老师致以崇高的敬意. The 致以 takes a noun object, and it belongs in speeches rather than conversation."
@@ -1727,7 +1866,8 @@
     "trap": "值此…之际 opens formal greetings: 值此新年之际，祝大家… It is ceremonial, needs both halves, and belongs on a card or at a podium."
   },
   "g556": {
-    "trap": "A plus adjective plus 于 or 过 plus B compares without 比: 他高我一头, 今年冷过去年. 于 is written and 过 is spoken, and neither takes 很."
+    "trap": "A plus adjective plus 于 or 过 plus B compares without 比: 他高我一头, 今年冷过去年. 于 is written and 过 is spoken, and neither takes 很.",
+    "explanation": "For a formal comparison, 于 or 过 can follow the adjective: 高于 'higher than', 强过 'stronger than'."
   },
   "g557": {
     "trap": "一来…二来… lists reasons in order: 一来路远，二来没时间. The numbers must run in order, and the third is 三来 rather than 再来."
@@ -1739,7 +1879,8 @@
     "trap": "所谓…就是… defines a term: 所谓内卷，就是无意义的竞争. The 所谓 marks the term being defined, and the 就是 introduces the plain definition."
   },
   "g560": {
-    "trap": "或…或… is the literary 或者: 或去或留，由你决定. It belongs on the page, and it states alternatives rather than asking a choice question."
+    "trap": "或…或… is the formal and written 或者: 或去或留，由你决定. It belongs on the page, and it states alternatives rather than asking a choice question.",
+    "explanation": "或…或… lists alternatives in writing: 或去或留 'either go or stay'."
   },
   "g561": {
     "trap": "宁可…也不… prefers the first: 宁可饿着也不吃. The second half must be negative, and swapping the halves reverses the preference."
@@ -1751,10 +1892,11 @@
     "trap": "X是X了 concedes the fact before the objection: 好是好，就是太贵. The 了 softens the concession, and the second half almost always opens with 就是 or 不过."
   },
   "g564": {
-    "trap": "别看… introduces an appearance that is overturned: 别看他小，力气不小. The 别看 takes a fact, and the second clause contradicts the expectation."
+    "trap": "别看… introduces an appearance that is overturned: 别看他小，力气不小. The 别看 takes a fact, and the second half contradicts the expectation."
   },
   "g565": {
-    "trap": "虽说 is the spoken 虽然 and pairs with 但 or 可: 虽说贵，但值得. It never pairs with 所以, and 虽 alone is the written form."
+    "trap": "虽说 is the spoken 虽然 and pairs with 但 or 可: 虽说贵，但值得. It never pairs with 所以, and 虽 alone is the written form.",
+    "explanation": "虽说…但/可… is a spoken-formal 'although…, (yet)…': 虽说贵，但质量好."
   },
   "g566": {
     "trap": "无论…与否… is the formal no-matter: 无论同意与否，都要回复. The 与否 replaces the two options, and 都 or 也 is still required."
@@ -1763,25 +1905,28 @@
     "trap": "凡…（者），均… states an unconditional rule: 凡报名者，均需面试. Both 者 and 均 are written, and 都 cannot take 均's place in formal prose."
   },
   "g568": {
-    "trap": "假若 and 假使 are the written 如果 and pair with 就: 假若明天下雨，就延期. They take a hypothetical, not a fact, so the second half stays open."
+    "trap": "假若 and 假使 are the written 如果 and pair with 就: 假若明天下雨，就延期. They take a hypothetical, not a fact, so the second half stays open.",
+    "explanation": "假若 or 假使 introduces a formal 'if, supposing': 假若明天下雨，就取消."
   },
   "g569": {
     "trap": "幸亏…不然… says a lucky escape: 幸亏你提醒，不然我就忘了. The 不然 or 否则 half is required — without it the luck has no consequence."
   },
   "g570": {
-    "trap": "纵然 and 纵使 are the written 即使 and need 也: 纵然失败，也不后悔. The 也 is required, and the frame is literary rather than conversational."
+    "trap": "纵然 and 纵使 are the written 即使 and need 也: 纵然失败，也不后悔. The 也 is required, and the frame is formal and written rather than conversational.",
+    "explanation": "纵然 or 纵使 means 'even if…, still…' in formal writing: 纵然困难，也要坚持."
   },
   "g571": {
-    "trap": "因…故… is the written cause and result: 因故取消. Set phrases like 因故 take no 所以, and using it in speech sounds like a notice."
+    "trap": "因…故… is the written cause and result: 因故取消. Set phrases like 因故 take no 所以, and using it in speech sounds like a notice.",
+    "explanation": "因…故… is a formal cause-and-result pair: 因事请假，故未到场."
   },
   "g572": {
-    "trap": "以至 and 以至于 mark a result that follows from the extent: 他太累了，以至于睡着了. The 于 version takes a clause, and 以致 (no 于) usually marks a bad result."
+    "trap": "以至 and 以至于 mark a result that follows from the extent: 他太累了，以至于睡着了. The 于 version takes a full statement, and 以致 (no 于) usually marks a bad result."
   },
   "g573": {
     "trap": "别说…都… pushes to a stronger case: 别说你，我都不知道. The first half names a lesser case, and the second the stronger one — reversing them breaks the logic."
   },
   "g574": {
-    "trap": "…不说，还… adds a further point: 他会中文不说，还会日语. The 不说 closes the first clause, and 还 opens the addition — it is not the 不说 of \"not saying\"."
+    "trap": "…不说，还… adds a further point: 他会中文不说，还会日语. The 不说 closes the first statement, and 还 opens the addition — it is not the 不说 of \"not saying\"."
   },
   "g575": {
     "trap": "连…都…，更不用说…了 escalates: 连门都没进，更不用说吃饭了. The 了 closes it, and both halves lean the same way rather than contrasting."
@@ -1796,7 +1941,8 @@
     "trap": "为…起见 states a precautionary purpose: 为安全起见，请系好安全带. The 起见 is required, and the phrase opens the sentence before a comma."
   },
   "g579": {
-    "trap": "…以… gives a written purpose: 请提前预约，以便安排. The 以 cannot stand alone, and it links to a verb phrase rather than a noun."
+    "trap": "…以… gives a written purpose: 请提前预约，以便安排. The 以 cannot stand alone, and it links to an action rather than a noun.",
+    "explanation": "以 after the first part says 'so as to': 他早起了，以赶上第一班车."
   },
   "g580": {
     "trap": "非得…才… means only by doing this: 非得你同意才行. The 才 is required, and 非得 never takes 就."
@@ -1805,16 +1951,16 @@
     "trap": "任…也… means no matter what: 任你怎么说，我也不信. The 也 is required, and 任 here is the written 无论 rather than the 任 of 任务."
   },
   "g582": {
-    "trap": "A multi-clause parallel keeps the same structure in each clause: 他爱读书，爱运动，也爱交朋友. Breaking the parallel mid-list is what makes it read as a mistake."
+    "trap": "A multi-statement parallel keeps the same structure in each statement: 他爱读书，爱运动，也爱交朋友. Breaking the parallel mid-list is what makes it read as a mistake."
   },
   "g583": {
-    "trap": "In a multi-turn concession each turn needs its own conjunction: 虽然难，但是值得，不过要时间. Dropping a conjunction leaves a clause that does not connect."
+    "trap": "In a multi-turn concession each turn needs its own linking word: 虽然难，但是值得，不过要时间. Dropping a linking word leaves a statement that does not connect."
   },
   "g584": {
-    "trap": "In nested conditions each clause keeps its own if-word and result word: 如果下雨，就改期；如果不下，就照常. Mixing the pairs across clauses scrambles which result belongs where."
+    "trap": "In nested conditions each statement keeps its own if-word and result word: 如果下雨，就改期；如果不下，就照常. Mixing the pairs across statements scrambles which result belongs where."
   },
   "g585": {
-    "trap": "A multi-clause cause chain pairs 因为 with 所以 once, then adds further results with 因此 or 于是. Repeating 所以 in every clause sounds like a list."
+    "trap": "A multi-statement cause chain pairs 因为 with 所以 once, then adds further results with 因此 or 于是. Repeating 所以 in every statement sounds like a list."
   },
   "g586": {
     "trap": "A multi-step escalation uses 不但…而且…, then 甚至 for the last step: 不但会说，而且会写，甚至会翻译. Each step must be stronger than the one before."
@@ -1835,9 +1981,11 @@
     "trap": "Topic change is signalled, not silent: 至于价格，我们再谈. Without 至于 or 说到 the reader assumes the new sentence continues the old topic."
   },
   "g592": {
-    "trap": "承前省略 drops a subject already named: 他走进来，(他)坐下. The omitted word must be recoverable from what came before, or the sentence loses its subject."
+    "trap": "承前省略 drops a subject already named: 他走进来，(他)坐下. The omitted word must be recoverable from what came before, or the sentence loses its subject.",
+    "explanation": "The subject is left out to match what came before (承前省略): 小明来了，买了书."
   },
   "g593": {
-    "trap": "蒙后省略 drops a subject that appears later: (他)一进门就喊，他母亲正在做饭. The reader only learns the subject afterwards, which is why it belongs in narration rather than speech."
+    "trap": "蒙后省略 drops a subject that appears later: (他)一进门就喊，他母亲正在做饭. The reader only learns the subject afterwards, which is why it belongs in narration rather than speech.",
+    "explanation": "The subject is left out at first and named later (蒙后省略)."
   }
 }
