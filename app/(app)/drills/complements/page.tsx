@@ -9,7 +9,7 @@ import { displaySerif } from "@/lib/fonts/display";
 export const metadata: Metadata = {
   title: "Complements of result, direction and possibility",
   description:
-    "Fifteen sentences rewritten with the right 结果/趋向/可能补语. Four rewrites each, one grammatical, with the failure named for every distractor.",
+    "Fifteen sentences rewritten with the right ending for the result, direction or possibility. Four choices each, one correct, with the mistake named for every wrong option.",
 };
 
 const SEEDS = [1, 2, 3] as const;
@@ -105,9 +105,9 @@ export default async function ComplementDrillPage({
             </p>
           </div>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            Every item was written for this drill, and each is labelled as written-for-practice
-            after you answer. The syllabus ships no complement transformation set, so none claims an
-            official source. Each wrong option carries exactly one failure mode:{" "}
+            Every item was written for this drill, not taken from the syllabus, and each is labelled
+            as written-for-practice after you answer. Each wrong option is built around one
+            mistake:{" "}
             {Object.entries(failures)
               .map(([mode, count]) => `${COMPLEMENT_FAILURE_LABELS[mode as keyof typeof COMPLEMENT_FAILURE_LABELS]} (${count})`)
               .join(", ")}

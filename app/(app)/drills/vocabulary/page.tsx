@@ -144,17 +144,16 @@ export default async function VocabularyPage({
             rule out.
           </p>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-            The order itself comes from a 50,000-line list of film and TV subtitles, not from the
-            syllabus:{" "}
+            The word order comes from how often each word appears in film and TV subtitles, not from
+            the syllabus:{" "}
             {source ? source.source : "the frequency list is not available yet"}
-            {source ? `, ${source.licence}` : ""}. {corpus.toLocaleString("en")} words remain after
-            that list is cleaned, which is why 20,000 can be measured at all — the syllabus list
-            stopped at just over ten thousand. Two honest consequences: subtitles are dialogue, so
-            spoken vocabulary is over-weighted against written; and{" "}
+            {source ? `, ${source.licence}` : ""}. About {corpus.toLocaleString("en")} words remain
+            once that list is cleaned, which is how a 20,000-word test is possible — the syllabus
+            itself stops at just over ten thousand. Two honest limits: subtitles are dialogue, so
+            spoken words come up more often than written ones; and{" "}
             {source ? source.stats.droppedWithoutGloss.toLocaleString("en") : "several thousand"}{" "}
-            Chinese tokens in the source are phrases no dictionary glosses (这是, 我要), so they are
-            dropped before ranking rather than asked with invented meanings. Answers recorded before
-            the order changed are not counted: the ranks would be from a different ruler.
+            entries in the list are phrases no dictionary glosses (这是, 我要), so they are dropped
+            rather than asked with invented meanings.
           </p>
           <nav aria-label="Related" className="mt-3 flex flex-wrap gap-2">
             <Link
