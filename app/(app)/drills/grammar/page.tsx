@@ -10,7 +10,7 @@ import { displaySerif } from "@/lib/fonts/display";
 export const metadata = {
   title: "Grammar drills",
   description:
-    "Cloze, word order and translation drills generated from the official HSK grammar example sentences.",
+    "Fill-in-the-blank, word order and translation drills built from the official HSK grammar example sentences.",
 };
 
 const BANDS: Array<{ band: HskBand; label: string }> = [
@@ -204,8 +204,8 @@ export default async function GrammarDrillPage({
           </p>
           <h1 className="font-display text-display">Grammar drills</h1>
           <p className="text-base leading-relaxed text-muted-foreground">
-            Cloze, word order and translation built only from the official HSK grammar example
-            sentences. Every answer is an official sentence or a span of one; every wrong option is
+            Fill-in-the-blank, word order and translation built only from the official HSK grammar
+            example sentences. Every answer is an official sentence or a span of one; every wrong option is
             a span of another example at the same band. Nothing is invented, and a short band
             returns a short set.
           </p>
