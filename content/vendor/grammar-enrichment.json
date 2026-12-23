@@ -2386,5 +2386,347 @@
     "pattern": "数词 + 来 + 量词",
     "explanation": "来 after a round number before a measure word means 'about': 三百来间 'about three hundred rooms'.",
     "example_en": "Our dormitory building has about three hundred rooms."
+  },
+  "g340": {
+    "title_en": "Noun suffix -头",
+    "pattern": "Noun + 头",
+    "explanation": "Suffix -头 turns a word into an everyday noun: 石头 'stone', 木头 'wood', 念头 'thought'.",
+    "example_en": "Some Chinese characters are carved into that stone."
+  },
+  "g341": {
+    "title_en": "Pronouns 彼此, 如此, 本",
+    "pattern": "彼此 / 如此 / 本 + Noun",
+    "explanation": "彼此 means 'each other', 如此 means 'like this, so', and 本 before a noun means 'this' or 'one's own'.",
+    "example_en": "In everyday dealings we should respect one another."
+  },
+  "g342": {
+    "title_en": "Measure words 册, 朵, 届, 颗, 匹, 支, 群, 束",
+    "pattern": "Number + Measure word + Noun",
+    "explanation": "Each noun takes its own measure word: 册 for books, 朵 for flowers, 颗 for small round things, 匹 for horses, 群 for groups.",
+    "example_en": "This volume of history covers the development of ancient China."
+  },
+  "g343": {
+    "title_en": "Action measure word 眼: a glance",
+    "pattern": "Verb + 一眼",
+    "explanation": "眼 counts a quick look: 看了一眼 'took one glance'.",
+    "example_en": "The bride glanced at the groom and lowered her head shyly."
+  },
+  "g345": {
+    "title_en": "Time adverbs 时刻, 曾经, 立刻, 连忙, 始终, 早已, 即将, 急忙, 渐渐, 尽快",
+    "pattern": "Time adverb + Verb",
+    "explanation": "These adverbs place the action in time: 曾经 'once in the past', 立刻 'at once', 始终 'all along', 即将 'be about to'.",
+    "example_en": "Parents should always pay attention to their children's mental health."
+  },
+  "g346": {
+    "title_en": "Frequency adverbs 老是, 通常, 时常",
+    "pattern": "Frequency adverb + Verb",
+    "explanation": "These say how often: 老是 'always (often with a complaint)', 通常 'usually', 时常 'often'.",
+    "example_en": "He's been staying up late lately, so he looks awful."
+  },
+  "g347": {
+    "title_en": "Manner adverbs 尽量, 亲自",
+    "pattern": "尽量 / 亲自 + Verb",
+    "explanation": "尽量 means 'as much as possible' and 亲自 means 'in person, personally'.",
+    "example_en": "Try to eat less ice cream in winter — it's easy to catch a chill."
+  },
+  "g348": {
+    "title_en": "Linking adverbs 便, 一旦",
+    "pattern": "Clause，便 + Verb；一旦 + Clause",
+    "explanation": "便 is the written word for 就 'then'; 一旦 marks the moment something happens: 'once'.",
+    "example_en": "As soon as the meeting ended I hurried back to the office."
+  },
+  "g349": {
+    "title_en": "Modal adverbs 似乎, 仿佛",
+    "pattern": "似乎 / 仿佛 + Verb",
+    "explanation": "似乎 and 仿佛 mean 'seem, appear': 似乎在犹豫 'seems to be hesitating'.",
+    "example_en": "He seems to be hesitating over whether to take the new job."
+  },
+  "g351": {
+    "title_en": "自从: ever since",
+    "pattern": "自从 + Time, Clause",
+    "explanation": "自从 marks the starting point in the past and the action has continued since: 自从毕业 'ever since graduating'.",
+    "example_en": "Since divorcing her husband she has travelled to many places on her own."
+  },
+  "g352": {
+    "title_en": "朝, 沿着: toward, along",
+    "pattern": "朝 / 沿着 + Noun + Verb",
+    "explanation": "朝 shows direction 'toward' and 沿着 follows a path 'along'.",
+    "example_en": "Follow this road east and you'll come to the hotel we're staying in tonight."
+  },
+  "g354": {
+    "title_en": "凭: on the basis of",
+    "pattern": "凭 + Noun + Verb",
+    "explanation": "凭 says what you rely on to do something: 凭自己的努力 'by one's own effort'.",
+    "example_en": "This film made her this year's best director."
+  },
+  "g355": {
+    "title_en": "据: according to",
+    "pattern": "据 + Noun + Verb",
+    "explanation": "据 introduces the source or basis of what you say: 据天气预报 'according to the weather report'.",
+    "example_en": "According to the data we have, this region is rich in oil."
+  },
+  "g356": {
+    "title_en": "依据: according to, based on",
+    "pattern": "依据 + Noun + Verb",
+    "explanation": "依据 is the formal word for 'according to, on the basis of': 依据法律规定 'according to the law'.",
+    "example_en": "Changes to the law should be based on social reality."
+  },
+  "g358": {
+    "title_en": "Conjunctions 从而, 可见, 假如, 总之",
+    "pattern": "从而 / 可见 / 假如 / 总之",
+    "explanation": "从而 introduces a result 'thereby'; 可见 means 'from this one can see'; 假如 means 'if'; 总之 sums up 'in short'.",
+    "example_en": "The school updated its teaching equipment, thereby giving students a better learning environment."
+  },
+  "g359": {
+    "title_en": "似的: like, as if",
+    "pattern": "像 + Noun + 似的",
+    "explanation": "似的 after a noun or phrase means 'like, as if': 像个孩子似的 'like a child'.",
+    "example_en": "She laughed like a child."
+  },
+  "g360": {
+    "title_en": "V来V去: back and forth",
+    "pattern": "Verb + 来 + Verb + 去",
+    "explanation": "Repeating a verb with 来 and 去 says the action goes back and forth or over and over: 争来争去 'argue back and forth'.",
+    "example_en": "We argued back and forth and still didn't find the best plan."
+  },
+  "g361": {
+    "title_en": "V着V着: while doing…",
+    "pattern": "Verb + 着 + Verb + 着",
+    "explanation": "Repeating a verb with 着 says that while doing it, something else happened: 写着写着就睡着了 'fell asleep while writing'.",
+    "example_en": "I was so tired today that I fell asleep while doing my homework."
+  },
+  "g362": {
+    "title_en": "没A没B: emphatic negation",
+    "pattern": "没 + Noun/Verb + 没 + Noun/Verb",
+    "explanation": "没A没B repeats 没 for emphasis: 没完没了 'endless', 没日没夜 'day and night'.",
+    "example_en": "Working day and night like this, your health will give out sooner or later."
+  },
+  "g363": {
+    "title_en": "说A就A: do it right away",
+    "pattern": "说 + Verb + 就 + Verb",
+    "explanation": "说走就走 says someone acts without hesitation: 'says go and just goes'.",
+    "example_en": "More and more young people are choosing to travel at a moment's notice."
+  },
+  "g364": {
+    "title_en": "不得了: extremely, to no end",
+    "pattern": "Adj + 得 + 不得了",
+    "explanation": "After 得, 不得了 means 'to an extreme degree': 好得不得了 'extraordinarily good'.",
+    "example_en": "His performance lately has been extraordinarily good — even the teacher says he's improved a lot."
+  },
+  "g365": {
+    "title_en": "用不着: no need to",
+    "pattern": "用不着 + Verb",
+    "explanation": "用不着 says there is no need to do something: 用不着去医院 'no need to go to hospital'.",
+    "example_en": "A little illness like this doesn't need a hospital visit."
+  },
+  "g366": {
+    "title_en": "从……来看: judging from…",
+    "pattern": "从 + Noun + 来看",
+    "explanation": "从…来看 introduces the evidence or angle you are judging from: 从成绩来看 'judging by the results'.",
+    "example_en": "Judging by this exam's results, everyone put in a lot of effort."
+  },
+  "g367": {
+    "title_en": "A的A，B的B: some A, some B",
+    "pattern": "Adj/Verb + 的 + Adj/Verb",
+    "explanation": "Repeating a word with 的 describes a mixed scene: 大的大、小的小 'some big, some small'.",
+    "example_en": "These characters are written some big and some small — not neat at all."
+  },
+  "g368": {
+    "title_en": "（自）……以来: since…",
+    "pattern": "自 + Time + 以来",
+    "explanation": "以来 marks a starting point that continues up to now: 自改革开放以来 'since reform and opening up'.",
+    "example_en": "Since reform and opening up, Chinese society has changed enormously."
+  },
+  "g369": {
+    "title_en": "由……组成: be made up of",
+    "pattern": "由 + Part + 组成",
+    "explanation": "由 A 组成 says something is made up of A: 由两部分组成 'consist of two parts'.",
+    "example_en": "The course consists of two parts: theory and practical work."
+  },
+  "g370": {
+    "title_en": "X也不是，Y也不是: neither feels right",
+    "pattern": "Verb + 也不是，Verb + 也不是",
+    "explanation": "Repeating two options with 也不是 describes being so uneasy that neither sitting nor standing feels right.",
+    "example_en": "With the interview about to start he was so nervous he couldn't sit or stand still."
+  },
+  "g371": {
+    "title_en": "X也X不得，Y也Y不得: can't do either",
+    "pattern": "Verb + 也 + Verb + 不得，Verb + 也 + Verb + 不得",
+    "explanation": "The double frame says neither option is allowed: 打也打不得，说也说不得 'can't hit him and can't scold him either'.",
+    "example_en": "He's at his wits' end with this child — he can't hit him and can't tell him off either."
+  },
+  "g372": {
+    "title_en": "X是它，Y也是它: it's the same thing either way",
+    "pattern": "X 是它，Y 也是它",
+    "explanation": "X是它，Y也是它 says both roads lead to the same thing: 好是它，坏也是它 'good or bad, it's that same thing'.",
+    "example_en": "Good or bad, that's the way it is — you have no other choice."
+  },
+  "g373": {
+    "title_en": "X着也是X着: might as well while idle",
+    "pattern": "Verb + 着 + 也是 + Verb + 着",
+    "explanation": "X着也是X着 means 'since I'm doing X anyway' or 'since it's just sitting there': 闲着也是闲着.",
+    "example_en": "I'd be idle anyway — tomorrow I'm going to clean out the garage."
+  },
+  "g374": {
+    "title_en": "不管怎样说: in any case",
+    "pattern": "不管怎样说 / 不管怎么说",
+    "explanation": "不管怎么说 says 'however you put it, in any case'.",
+    "example_en": "However you look at it, health comes first — take care of yourself."
+  },
+  "g375": {
+    "title_en": "真有你的: you really are something",
+    "pattern": "真有 + 你/他/她的",
+    "explanation": "真有你的 praises or teases someone: 'you really are something!'",
+    "example_en": "You're really something — you got even that hard question right!"
+  },
+  "g376": {
+    "title_en": "X什么X: stop X-ing!",
+    "pattern": "Verb + 什么 + Verb",
+    "explanation": "Repeating a verb around 什么 is an impatient rebuke: 吵什么吵 'stop making such a noise'.",
+    "example_en": "What's all the noise? No loud talking in public places!"
+  },
+  "g377": {
+    "title_en": "什么X不X（的）: no need for X",
+    "pattern": "什么 + Verb + 不 + Verb（的）",
+    "explanation": "什么谢不谢的 dismisses a polite formula as unnecessary: 'what's all this thanking for?'",
+    "example_en": "What's all this thanking for? No need to be so formal with me."
+  },
+  "g378": {
+    "title_en": "不X白不X: might as well X",
+    "pattern": "不 + Verb + 白 + 不 + Verb",
+    "explanation": "不X白不X says if you don't do X it goes to waste, so you may as well: 不听白不听.",
+    "example_en": "The concert tickets were a gift from a client — we may as well go."
+  },
+  "g379": {
+    "title_en": "X来X去，都是/就是……: after all that, it's all…",
+    "pattern": "Verb + 来 + Verb + 去，都是 + Noun",
+    "explanation": "After doing something back and forth, the result is always the same: 听来听去，都是一些差不多的意见.",
+    "example_en": "Listening to them all, the opinions were much of a muchness."
+  },
+  "g380": {
+    "title_en": "动词+什么（就）是什么: whatever someone says goes",
+    "pattern": "Verb + 什么（就）是什么",
+    "explanation": "In 父母说什么就是什么, 'whatever the parents say is what counts'.",
+    "example_en": "The child has grown up; it's not like before, when whatever the parents said went."
+  },
+  "g381": {
+    "title_en": "Order of adverbials: time, place, manner",
+    "pattern": "Time + Place + Manner + Verb",
+    "explanation": "When several adverbials appear together, time comes first, then place, then manner, then the verb.",
+    "example_en": "To keep fit he runs in the park every morning."
+  },
+  "g382": {
+    "title_en": "动词+得/不得: can or must not",
+    "pattern": "Verb + 得 / 不得",
+    "explanation": "Verb+不得 says the action must not or cannot be done: 开不得 'must not be made'.",
+    "example_en": "Jokes that hurt people are not to be made."
+  },
+  "g383": {
+    "title_en": "得 + 不得了: to an extreme degree",
+    "pattern": "Adj/Verb + 得 + 不得了",
+    "explanation": "After 得, 不得了 means 'to an extreme degree': 激动得不得了 'beside oneself with excitement'.",
+    "example_en": "When the university offer arrived she was beside herself with excitement."
+  },
+  "g393": {
+    "title_en": "Comparison with an amount: 大我三岁",
+    "pattern": "A + Adj + B + Amount",
+    "explanation": "Without 比, a quantity after the adjective shows the difference: 大我三岁 'three years older than me'.",
+    "example_en": "He's a head taller than me."
+  },
+  "g394": {
+    "title_en": "Passive with 被/叫/让 … 给",
+    "pattern": "Subject + 被/叫/让 + Object + 给 + Verb",
+    "explanation": "被, 叫 and 让 mark the doer in a passive sentence; 给 before the verb adds emphasis: 被他给洗坏了.",
+    "example_en": "He ruined the clothes I'd just bought by washing them."
+  },
+  "g395": {
+    "title_en": "……，便……: and then",
+    "pattern": "Clause，便 + Verb",
+    "explanation": "便 after the first clause links what happens next, like 就: 'and then'.",
+    "example_en": "Before the boss had finished speaking he left early."
+  },
+  "g396": {
+    "title_en": "或是……，或是……: either… or…",
+    "pattern": "或是 A，或是 B",
+    "explanation": "或是 A，或是 B lists two alternatives: 'either A or B'.",
+    "example_en": "For dinner I either have noodles or have congee."
+  },
+  "g397": {
+    "title_en": "一旦……，就……: once…, then…",
+    "pattern": "一旦 A，就 B",
+    "explanation": "一旦 sets a condition that will trigger B: 'once A happens, then B'.",
+    "example_en": "Once a bad habit forms, it's hard to break."
+  },
+  "g398": {
+    "title_en": "假如……，（就）……: if…, then…",
+    "pattern": "假如 A，（就）B",
+    "explanation": "假如 is the formal 'if': 'supposing A, then B'.",
+    "example_en": "If they agree too, we'll start work according to plan."
+  },
+  "g399": {
+    "title_en": "万一……，（就）……: in case…",
+    "pattern": "万一 A，（就）B",
+    "explanation": "万一 introduces an unlikely bad event: 'just in case A, then B'.",
+    "example_en": "If he doesn't cooperate, we'll have to think of another way."
+  },
+  "g400": {
+    "title_en": "……，要不然/不然……: otherwise",
+    "pattern": "Clause，要不然/不然 + Clause",
+    "explanation": "要不然/不然 warns what happens if the first part is not followed: 'otherwise'.",
+    "example_en": "The company needs young people who dare to think and act, or it won't grow."
+  },
+  "g401": {
+    "title_en": "……，因而……: and therefore",
+    "pattern": "Clause，因而 + Clause",
+    "explanation": "因而 introduces the result of the cause just stated: 'and therefore'.",
+    "example_en": "She always listens carefully in class, and so her marks are consistently excellent."
+  },
+  "g402": {
+    "title_en": "……，可见……: from which one can see",
+    "pattern": "Clause，可见 + Clause",
+    "explanation": "可见 draws a conclusion from what was just said: 'from this one can see that…'.",
+    "example_en": "The project went so smoothly — clearly the team worked together very effectively."
+  },
+  "g403": {
+    "title_en": "哪怕……，也……: even if…",
+    "pattern": "哪怕 A，也 B",
+    "explanation": "哪怕 A 也 B concedes an extreme condition: 'even if A, still B'.",
+    "example_en": "Even if time is tight, the task must be finished on schedule."
+  },
+  "g404": {
+    "title_en": "不但不/没有……，反而……: far from…, instead…",
+    "pattern": "不但不 A，反而 B",
+    "explanation": "It says A is not done, and B happens instead: 不但不改正，反而继续犯 'not only does he not correct it, he keeps doing worse'.",
+    "example_en": "Not only does he not correct his mistakes — he goes on to make bigger ones."
+  },
+  "g405": {
+    "title_en": "不是……，还/还是……: not only…, but also…",
+    "pattern": "不是 A，还 B",
+    "explanation": "不是 A 还 B says A is not enough and B must follow: 不是光有目标就可以，还要行动起来.",
+    "example_en": "Having a goal isn't enough — you have to act."
+  },
+  "g406": {
+    "title_en": "……，为的是……: in order to",
+    "pattern": "Clause，为的是 + Clause",
+    "explanation": "为的是 explains the purpose of the action: 'so as to, in order to'.",
+    "example_en": "He gets up early to exercise in order to stay healthy."
+  },
+  "g407": {
+    "title_en": "没有……就没有……: without…, no…",
+    "pattern": "没有 A 就没有 B",
+    "explanation": "没有 A 就没有 B says B cannot exist without A.",
+    "example_en": "Without the teacher's hard work we wouldn't have the results we do."
+  },
+  "g408": {
+    "title_en": "不……不……: if not…, then not…",
+    "pattern": "不 A 不 B",
+    "explanation": "不A不B links two verbs so the second only happens after the first: 不尝不知道 'you won't know until you taste it'.",
+    "example_en": "You have to taste it to know — this fruit really does have a distinctive flavour."
+  },
+  "g409": {
+    "title_en": "再……也……: no matter how…, still…",
+    "pattern": "再 A 也 B",
+    "explanation": "再 A 也 B says B stays true however much A: 再听多少遍也不会烦 'won't get tired of it however many times I listen'.",
+    "example_en": "I could listen to this song any number of times without tiring of it."
   }
 }

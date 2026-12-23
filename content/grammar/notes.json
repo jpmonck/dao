@@ -1031,16 +1031,19 @@
     "trap": "Fractions run denominator first: 三分之一 is a third, 百分之五十 is fifty per cent. 倍 is for multiplying only, so it cannot describe a fall or a half."
   },
   "g340": {
-    "trap": "The suffix makes an everyday noun and is unstressed: 石头, 木头, 念头. It cannot be added at will — 山头 and 车头 exist, 书头 does not — so learn each word whole."
+    "trap": "The suffix makes an everyday noun and is unstressed: 石头, 木头, 念头. It cannot be added at will — 山头 and 车头 exist, 书头 does not — so learn each word whole.",
+    "explanation": "Suffix -头 turns a word into an everyday noun: 石头 'stone', 木头 'wood', 念头 'thought'."
   },
   "g341": {
     "trap": "彼此 needs two parties: 彼此帮助 is mutual help. 如此 is written \"like this\", and 本 as \"this\" appears only in fixed written phrases — 本人, 本书."
   },
   "g342": {
-    "trap": "The ones learners mix: 一匹马, 一朵花, 一颗牙, 一根头发, 一支笔, 一副眼镜, 一束花, 一群鸟, 一架飞机. 个 is understood for all of them but flat."
+    "trap": "The ones learners mix: 一匹马, 一朵花, 一颗牙, 一根头发, 一支笔, 一副眼镜, 一束花, 一群鸟, 一架飞机. 个 is understood for all of them but flat.",
+    "explanation": "Each noun takes its own measure word: 册 for books, 朵 for flowers, 颗 for small round things, 匹 for horses, 群 for groups."
   },
   "g343": {
-    "trap": "眼 counts a glance rather than eyes: 看一眼, 他看了我一眼. The body part is 眼睛, and 一眼 alone can also mean \"at a glance\" in 一眼就看出."
+    "trap": "眼 counts a glance rather than eyes: 看一眼, 他看了我一眼. The body part is 眼睛, and 一眼 alone can also mean \"at a glance\" in 一眼就看出.",
+    "explanation": "眼 counts a quick look: 看了一眼 'took one glance'."
   },
   "g344": {
     "trap": "过于 carries a complaint: 过于紧张 is too nervous. 相当 is \"fairly\" and stronger than 比较, and 可 before an adjective is exclamatory — 可好了."
@@ -1073,19 +1076,23 @@
     "trap": "替 means doing something in someone's place: 我替你去. 同 is the written 跟, and 较 as an adverb means \"relatively\" — 较好."
   },
   "g354": {
-    "trap": "凭 takes the basis you personally rely on: 凭什么？ is \"on what grounds?\". It wants a noun rather than a clause, and it is more personal than 根据."
+    "trap": "凭 takes the basis you personally rely on: 凭什么？ is \"on what grounds?\". It wants a noun rather than a clause, and it is more personal than 根据.",
+    "explanation": "凭 says what you rely on to do something: 凭自己的努力 'by one's own effort'."
   },
   "g355": {
-    "trap": "据 introduces a source: 据调查, 据他说. 据说 is fixed as \"reportedly\" and never takes a subject of its own."
+    "trap": "据 introduces a source: 据调查, 据他说. 据说 is fixed as \"reportedly\" and never takes a subject of its own.",
+    "explanation": "据 introduces the source or basis of what you say: 据天气预报 'according to the weather report'."
   },
   "g356": {
-    "trap": "依据 is the formal 根据 and belongs in contracts and reports: 依据合同，你必须赔偿. In everyday speech 根据 is the natural word."
+    "trap": "依据 is the formal 根据 and belongs in contracts and reports: 依据合同，你必须赔偿. In everyday speech 根据 is the natural word.",
+    "explanation": "依据 is the formal word for 'according to, on the basis of': 依据法律规定 'according to the law'."
   },
   "g357": {
     "trap": "以及 introduces the last item of a formal list: 中文、日文以及韩文. 同 is the written 和, so both live on the page rather than in conversation."
   },
   "g358": {
-    "trap": "从而 links an action to its consequence: 他努力练习，从而提高了水平. 可见 draws a conclusion from evidence, and 总之 sums up — none of them means plain \"and\"."
+    "trap": "从而 links an action to its consequence: 他努力练习，从而提高了水平. 可见 draws a conclusion from evidence, and 总之 sums up — none of them means plain \"and\".",
+    "explanation": "从而 introduces a result 'thereby'; 可见 means 'from this one can see'; 假如 means 'if'; 总之 sums up 'in short'."
   },
   "g359": {
     "trap": "似的 follows what something resembles: 他像孩子似的笑了. It needs 像 or 跟 in front of it, and 的 cannot take its place."
@@ -1127,7 +1134,8 @@
     "trap": "The verb repeats with 不得: 走也走不得，坐也坐不得. It is stronger than 不能 — nothing is allowed at all — and needs both halves to make the dilemma."
   },
   "g372": {
-    "trap": "One thing plays every part: 好是它，坏也是它. The same pronoun repeats, and the tone usually complains that there is no alternative."
+    "trap": "One thing plays every part: 好是它，坏也是它. The same pronoun repeats, and the tone usually complains that there is no alternative.",
+    "explanation": "X是它，Y也是它 says both roads lead to the same thing: 好是它，坏也是它 'good or bad, it's that same thing'."
   },
   "g373": {
     "trap": "It argues that something idle may as well be used: 闲着也是闲着，不如帮我. The verb repeats with 着 on both sides of 也是."
@@ -1139,7 +1147,8 @@
     "trap": "真有你的 praises or teases: 真有你的，这都想得到. It is spoken and familiar, so it has no place in formal writing."
   },
   "g376": {
-    "trap": "Repeating the verb around 什么 makes an impatient rebuke: 看什么看！ It takes no 吗, and between strangers it is rude."
+    "trap": "Repeating the verb around 什么 makes an impatient rebuke: 看什么看！ It takes no 吗, and between strangers it is rude.",
+    "explanation": "Repeating a verb around 什么 is an impatient rebuke: 吵什么吵 'stop making such a noise'."
   },
   "g377": {
     "trap": "什么…不…的 dismisses a concern as irrelevant: 什么好看不好看的，能穿就行. Both halves carry the same word, and the tone is spoken."
@@ -1151,16 +1160,19 @@
     "trap": "After all the back and forth, one thing is the cause: 说来说去，都是钱的问题. The verb repeats, and 都是 or 就是 introduces it."
   },
   "g380": {
-    "trap": "The verb repeats around 什么: 他做什么是什么 means his own choice settles it. 就 is optional, and the verb is the same in both positions."
+    "trap": "The verb repeats around 什么: 他做什么是什么 means his own choice settles it. 就 is optional, and the verb is the same in both positions.",
+    "explanation": "In 父母说什么就是什么, 'whatever the parents say is what counts'."
   },
   "g381": {
     "trap": "Several adverbials keep an order — time, then place, then manner: 我昨天在图书馆认真地看书. Manner pushed to the front is the common slip."
   },
   "g382": {
-    "trap": "得 and 不得 here say whether the action is permitted: 这种东西吃不得. It is not about ability — that is 吃得了 and 吃不了."
+    "trap": "得 and 不得 here say whether the action is permitted: 这种东西吃不得. It is not about ability — that is 吃得了 and 吃不了.",
+    "explanation": "Verb+不得 says the action must not or cannot be done: 开不得 'must not be made'."
   },
   "g383": {
-    "trap": "The frame is adjective plus 得 plus 不得了: 高兴得不得了. Without the 得 it becomes the other 不得了, which means disaster."
+    "trap": "The frame is adjective plus 得 plus 不得了: 高兴得不得了. Without the 得 it becomes the other 不得了, which means disaster.",
+    "explanation": "After 得, 不得了 means 'to an extreme degree': 激动得不得了 'beside oneself with excitement'."
   },
   "g384": {
     "trap": "下来 settles into a state (冷静下来), 起来 starts one (好起来), 下去 continues one (坚持下去). The three point in different directions and cannot be swapped."

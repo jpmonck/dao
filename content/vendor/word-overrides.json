@@ -4276,5 +4276,120 @@
       "high-speed train"
     ],
     "note": "HSK 4 高铁 is the high-speed rail line."
+  },
+  "玻璃": {
+    "meanings": [
+      "glass"
+    ],
+    "note": "HSK 5 玻璃 is glass. Drop the unrelated slang sense."
+  },
+  "靠": {
+    "meanings": [
+      "to lean against; to lean on",
+      "to depend on",
+      "to come near"
+    ],
+    "note": "HSK 5 靠 is leaning or relying on something. Drop the vulgar sense."
+  },
+  "小姐": {
+    "meanings": [
+      "Miss; young lady"
+    ],
+    "note": "HSK 5 小姐 is a polite way to address a young woman. Drop the slang sense."
+  },
+  "鸭子": {
+    "meanings": [
+      "duck"
+    ],
+    "note": "HSK 5 鸭子 is a duck. Drop the slang sense."
+  },
+  "亲": {
+    "meanings": [
+      "to kiss",
+      "close; intimate",
+      "relative; parent",
+      "in person"
+    ],
+    "note": "HSK 5 亲 is 'to kiss' or 'close/own family'. Drop the internet-slang 'dear'."
+  },
+  "哈": {
+    "meanings": [
+      "ha! (sound of laughter)",
+      "to breathe out; to exhale"
+    ],
+    "note": "HSK 5 哈 is the sound of laughter in 哈哈大笑. Drop the slang sense."
+  },
+  "晒": {
+    "meanings": [
+      "to dry in the sun; to bask in the sun",
+      "to share (photos, experiences) online"
+    ],
+    "note": "HSK 5 晒 is sun-drying; the online sense is common too. Drop the loanword note."
+  },
+  "批": {
+    "meanings": [
+      "classifier for batches, lots",
+      "to criticise; to comment on"
+    ],
+    "note": "HSK 5 批 counts batches (一批货) and means 'to criticise'. The dictionary leads with two rare senses."
+  },
+  "套": {
+    "meanings": [
+      "set (classifier: 一套书)",
+      "to put over; to cover",
+      "to copy; to apply (a formula)"
+    ],
+    "note": "HSK 5 套 counts sets of things. The dictionary leads with 'sheath'."
+  },
+  "安": {
+    "meanings": [
+      "safe; secure",
+      "peaceful; calm",
+      "to install; to fit"
+    ],
+    "note": "HSK 5 安 is 'safe / at ease' and 'to install'. Trim the long dictionary list."
+  },
+  "甲": {
+    "meanings": [
+      "first; grade A",
+      "shell; nail (甲)"
+    ],
+    "note": "HSK 5 甲 is the first in a sequence. The Heavenly Stems explanation is not needed for beginners."
+  },
+  "乙": {
+    "meanings": [
+      "second; grade B"
+    ],
+    "note": "HSK 5 乙 is the second in a sequence, after 甲."
+  },
+  "支": {
+    "meanings": [
+      "to support",
+      "classifier for pens, rods and songs",
+      "branch"
+    ],
+    "note": "HSK 5 支 supports something or counts pen-like objects."
+  },
+  "集": {
+    "meanings": [
+      "to gather; to collect",
+      "episode (of a series)",
+      "collection"
+    ],
+    "note": "HSK 5 集 gathers things and counts episodes."
+  },
+  "副": {
+    "meanings": [
+      "deputy; assistant",
+      "classifier for pairs or sets"
+    ],
+    "note": "HSK 5 副 is 'deputy' and a measure word for sets."
+  },
+  "朵": {
+    "meanings": [
+      "flower (classifier: 一朵花)",
+      "earlobe (耳垂)"
+    ],
+    "note": "HSK 5 朵 counts flowers and clouds."
   }
 }
