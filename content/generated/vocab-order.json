@@ -13,7 +13,7 @@
     "droppedWithoutGloss": 10003,
     "droppedUnreadable": 432,
     "droppedOutsideRange": 10,
-    "sharedGlosses": 3227
+    "sharedGlosses": 3229
   },
   "entries": [
     {
@@ -211,7 +211,7 @@
     {
       "hanzi": "也",
       "pinyin": "Yě",
-      "gloss": "surname Ye",
+      "gloss": "also",
       "count": 336670,
       "rank": 25,
       "band": 1
@@ -291,7 +291,7 @@
     {
       "hanzi": "对",
       "pinyin": "duì",
-      "gloss": "right",
+      "gloss": "correct",
       "count": 257560,
       "rank": 35,
       "band": 1
@@ -299,7 +299,7 @@
     {
       "hanzi": "没有",
       "pinyin": "méi yǒu",
-      "gloss": "haven't",
+      "gloss": "to not have",
       "count": 257229,
       "rank": 36,
       "band": 1
@@ -307,7 +307,7 @@
     {
       "hanzi": "做",
       "pinyin": "zuò",
-      "gloss": "to make",
+      "gloss": "to do",
       "count": 256927,
       "rank": 37,
       "band": 1
@@ -379,7 +379,7 @@
     {
       "hanzi": "还",
       "pinyin": "Huán",
-      "gloss": "surname Huan",
+      "gloss": "still",
       "count": 192818,
       "rank": 46,
       "band": 1
@@ -611,7 +611,7 @@
     {
       "hanzi": "不要",
       "pinyin": "bù yào",
-      "gloss": "don't!",
+      "gloss": "don't",
       "count": 114532,
       "rank": 75,
       "band": 1
@@ -747,7 +747,7 @@
     {
       "hanzi": "觉得",
       "pinyin": "jué de",
-      "gloss": "to think that ...",
+      "gloss": "to think",
       "count": 90238,
       "rank": 92,
       "band": 1
@@ -1891,7 +1891,7 @@
     {
       "hanzi": "新",
       "pinyin": "Xīn",
-      "gloss": "abbr. for Xinjiang 新疆",
+      "gloss": "new",
       "count": 33132,
       "rank": 235,
       "band": 1
@@ -2651,7 +2651,7 @@
     {
       "hanzi": "穿",
       "pinyin": "chuān",
-      "gloss": "to bore through",
+      "gloss": "to wear",
       "count": 21460,
       "rank": 330,
       "band": 1
@@ -10747,7 +10747,7 @@
     {
       "hanzi": "件",
       "pinyin": "jiàn",
-      "gloss": "item",
+      "gloss": "classifier for clothes",
       "count": 4149,
       "rank": 1342,
       "band": 1

@@ -3191,5 +3191,142 @@
       "to drive; to start (a vehicle)"
     ],
     "note": "Unit 9 teaches 开车 and 不开车. The dictionary leads with 'to open' and buries the vehicle sense; name it second."
+  },
+  "会": {
+    "meanings": [
+      "can; to know how to",
+      "will; to be likely to",
+      "to meet; to get together"
+    ],
+    "note": "HSK 1 会 is the learned-ability verb (我会说汉语) and the 'will' helper. Drop the suffix and union senses."
+  },
+  "好看": {
+    "meanings": [
+      "good-looking; nice to look at",
+      "good (of a film, book, show)"
+    ],
+    "note": "HSK 1 好看 is 'good-looking'. 'Embarrassed; humiliated' is a separate idiom and only confuses the gloss."
+  },
+  "认识": {
+    "meanings": [
+      "to know (a person); to recognize"
+    ],
+    "note": "HSK 1 认识 is knowing or recognising someone. Drop the noun senses."
+  },
+  "觉得": {
+    "meanings": [
+      "to think (that ...); to feel (that ...)"
+    ],
+    "note": "HSK 1 觉得 is the opinion verb 你觉得怎么样. Drop the 'uncomfortable' example."
+  },
+  "新": {
+    "meanings": [
+      "new",
+      "newly"
+    ],
+    "note": "HSK 1 新 is 'new'. The chemistry prefix is not taught."
+  },
+  "小学生": {
+    "meanings": [
+      "primary school student",
+      "schoolchild"
+    ],
+    "note": "HSK 1 小学生 is a pupil. Drop the figurative 'beginner' sense."
+  },
+  "件": {
+    "meanings": [
+      "classifier for clothes, events, and things",
+      "item; matter"
+    ],
+    "note": "HSK 1 件 is the measure word 一件衣服. Lead with the counter."
+  },
+  "也": {
+    "meanings": [
+      "also; too"
+    ],
+    "note": "HSK 1 也 is the adverb 'also'. The grammar label is not a meaning."
+  },
+  "对": {
+    "meanings": [
+      "correct; right",
+      "to; towards; for (someone)"
+    ],
+    "note": "HSK 1 对 is 'right/correct' and the preposition 'to, for'. The dictionary runs to sixteen senses, most of them rare."
+  },
+  "还": {
+    "meanings": [
+      "still; yet",
+      "also; in addition",
+      "fairly; passably"
+    ],
+    "note": "HSK 1 还 is 'still' (还没来) and 'also' (还有). Trim the dictionary dump."
+  },
+  "穿": {
+    "meanings": [
+      "to wear; to put on"
+    ],
+    "note": "HSK 1 穿 is to wear clothes. Drop the 'bore through, pierce' senses."
+  },
+  "见": {
+    "meanings": [
+      "to see; to meet",
+      "to appear (to be)"
+    ],
+    "note": "HSK 1 见 is in 再见 and 看见. Drop the noun 'opinion'."
+  },
+  "早": {
+    "meanings": [
+      "early",
+      "morning"
+    ],
+    "note": "HSK 1 早 is the morning/early word. Drop 'long ago' and 'prematurely'."
+  },
+  "哪些": {
+    "meanings": [
+      "which ones?"
+    ],
+    "note": "Paired with 哪; the plural form of the question word."
+  },
+  "有的": {
+    "meanings": [
+      "some (of them)"
+    ],
+    "note": "The dictionary gloss is a grammar diagram. 有的 names some of a group."
+  },
+  "病": {
+    "meanings": [
+      "illness; disease",
+      "to fall ill"
+    ],
+    "note": "HSK 1 病 is illness and being ill. Drop 'defect'."
+  },
+  "做": {
+    "meanings": [
+      "to do; to make",
+      "to write; to compose"
+    ],
+    "note": "HSK 1 做 is 'to do, to make' (做饭, 做作业). Drop the dictionary essay."
+  },
+  "多": {
+    "meanings": [
+      "many; much",
+      "how (as in 多大, 多少)",
+      "more than"
+    ],
+    "note": "HSK 1 多 is 'many/much' and the question word in 多少/多大. Drop the bound-form label and the odd-number sense."
+  },
+  "不要": {
+    "meanings": [
+      "don't; must not",
+      "to not want (不要钱 = costs nothing)"
+    ],
+    "note": "HSK 1 不要 is the negative imperative. 不要钱 is the free-school phrase in unit 19."
+  },
+  "没有": {
+    "meanings": [
+      "to not have; there is not",
+      "no (answering a question)"
+    ],
+    "note": "HSK 1 没有 is both 'there isn't' and the plain 'no' in answer to 正在上课吗."
   }
 }

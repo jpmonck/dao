@@ -5,9 +5,11 @@
  * distinction.
  */
 export function grammarTitle(title: string): string {
-  const stripped = title
-    .replace(/(?<=\p{Script=Han})\d+/gu, "")
-    .replace(/\s+/g, " ")
-    .trim();
+  const segments = title
+    .split("、")
+    .map((part) => part.replace(/(?<=\p{Script=Han})\d+/gu, "").trim())
+    .filter(Boolean);
+  const unique = [...new Set(segments)];
+  const stripped = unique.join("、").replace(/\s+/g, " ").trim();
   return stripped.length > 0 ? stripped : title;
 }

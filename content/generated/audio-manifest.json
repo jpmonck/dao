@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T11:38:37.898Z",
+  "generatedAt": "2026-12-23T00:50:05.363Z",
   "provider": "azure",
   "entries": {
     "w00004": {
@@ -139920,6 +139920,14 @@
       "file": "/audio/zh/d10b49008f03cf973e3f255c2d3af40ab2b47dc2.mp3",
       "bytes": 13536,
       "durationMs": 2256,
+      "voice": "zh-CN-XiaoxiaoNeural"
+    },
+    "s:你是来面试的，对吧？": {
+      "lang": "zh",
+      "text": "你是来面试的，对吧？",
+      "file": "/audio/zh/32d78ca99b62461d4410abb699982f670a5c3ed9.mp3",
+      "bytes": 18864,
+      "durationMs": 3144,
       "voice": "zh-CN-XiaoxiaoNeural"
     }
   }

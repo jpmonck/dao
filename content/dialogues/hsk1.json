@@ -658,7 +658,7 @@
         "桌子",
         "电脑"
       ],
-      "notes": "A position word only means something after a noun: the dialogue never uses 上 on its own."
+      "notes": "A position word needs a noun in front of it: 桌子上, 椅子上, 家里. It never stands on its own."
     },
     {
       "unitId": "hsk1-u014",
@@ -791,7 +791,7 @@
       "targetWords": [
         "哪个"
       ],
-      "notes": "这个/那个 are the first words a learner uses to avoid naming a thing, which is why they come before 这些."
+      "notes": "这个 and 那个 point at one thing; 这些 and 那些 point at several."
     },
     {
       "unitId": "hsk1-u017",
@@ -883,7 +883,7 @@
         "只",
         "也"
       ],
-      "notes": "只 is the first measure word that is not 个: 一只猫 teaches that nouns come with a counter."
+      "notes": "一只猫 shows that animals take their own measure word, 只, not 个."
     },
     {
       "unitId": "hsk1-u019",
@@ -984,7 +984,7 @@
         "学习",
         "学"
       ],
-      "notes": "The first three hundred words in one exchange: nationality, study, and what you do with the language. Age comes back for review in unit 19."
+      "notes": "One exchange that brings together age, nationality, and study."
     }
   ]
 }
