@@ -96,7 +96,7 @@ export default async function GrammarDrillPage({
               </li>
               <li aria-hidden="true">/</li>
               <li aria-current="page" className="font-medium text-foreground">
-                Sentence building
+                Unit practice
               </li>
             </ol>
           </nav>
@@ -106,7 +106,7 @@ export default async function GrammarDrillPage({
               {unitLabel} · unit {requestedUnit.index}
             </p>
             <h1 className="font-display text-display">
-              Sentence building
+              Unit practice
             </h1>
             <p className="text-base leading-relaxed text-muted-foreground">
               {`Every Chinese word here is from Unit ${requestedUnit.index} or earlier — ${

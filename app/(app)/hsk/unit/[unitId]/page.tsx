@@ -535,9 +535,10 @@ export default async function HskUnitPage({
             </div>
             <p className="mt-2 max-w-[64ch] text-body leading-[1.625] text-text-muted">
               Drills stay inside {bandLabel} vocabulary. The tone drill is aimed at
-              the tones that actually appear in these words; sentence building and
-              listening draw on the whole band, so they can include words from
-              units you have not reached yet — every prompt carries its English.
+              the tones that actually appear in these words, and unit practice uses
+              only words met up to this unit. Listening draws on the whole band, so
+              it can include words from units you have not reached yet — every
+              prompt carries its English.
             </p>
             {unit.band === 1 && unit.index === 1 ? (
               <p className="mt-3 max-w-[64ch] border-l-2 border-brand pl-4 text-body leading-[1.625] text-text">
@@ -566,14 +567,14 @@ export default async function HskUnitPage({
                 </span>
               </Link>
               <Link
-                href={`/drills/grammar?band=${unit.band}`}
+                href={`/drills/grammar?unit=${unit.id}`}
                 className="group border-b border-border py-5 transition-colors duration-[160ms] hover:text-brand sm:border-b-0 sm:border-l sm:border-border sm:pl-5 sm:first:border-l-0 sm:first:pl-0"
               >
                 <span className="block text-body font-medium text-text transition-colors duration-[160ms] group-hover:text-brand">
-                  Sentence building
+                  Unit practice
                 </span>
                 <span className="mt-1 block text-small leading-snug text-text-muted">
-                  Put {bandLabel} sentences back in order.
+                  Fill blanks and reorder sentences from this unit.
                 </span>
               </Link>
               <Link
