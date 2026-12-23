@@ -693,12 +693,10 @@
   },
   "照": {
     "meanings": [
-      "to shine",
-      "to illuminate",
-      "according to",
-      "to photograph"
+      "to shine; to light up",
+      "to take (a photo); to photograph"
     ],
-    "note": "HSK 3 uses 照 in several everyday senses."
+    "note": "HSK 3 unit 17 照相: 照 is to shine or to photograph."
   },
   "子": {
     "meanings": [
@@ -1728,18 +1726,17 @@
   },
   "被": {
     "meanings": [
-      "passive marker, by",
-      "to be covered",
-      "quilt"
+      "by (marker in a passive sentence)",
+      "quilt; blanket"
     ],
-    "note": "HSK 被 is the passive marker. CC-CEDICT leads with 被子 'quilt', which teaches the noun and hides the grammar."
+    "note": "HSK 3 grammar 被: say what it does in plain words. The noun 被 is a quilt."
   },
   "把": {
     "meanings": [
-      "disposal marker, to hold",
-      "handle"
+      "to hold; to take (marker putting the object before the verb)",
+      "handle; bundle"
     ],
-    "note": "HSK 把 is the disposal construction. The dictionary leads with the verb 'to grasp'."
+    "note": "HSK 3 grammar 把: explain its job in learner words, not with the label 'disposal marker'."
   },
   "让": {
     "meanings": [
@@ -2288,9 +2285,10 @@
   },
   "受": {
     "meanings": [
-      "to suffer (a setback)"
+      "to receive; to be subjected to",
+      "to suffer; to endure"
     ],
-    "note": "受 takes hardship and effects; 收 takes things."
+    "note": "HSK 3 unit 12: 受 is 'to receive / be affected by'."
   },
   "一般": {
     "meanings": [
@@ -3967,10 +3965,10 @@
   },
   "晚点": {
     "meanings": [
-      "to be late; to be delayed",
+      "to be delayed; to be late",
       "late dinner"
     ],
-    "note": "HSK 3 晚点 is transport running late."
+    "note": "HSK 3 unit 8 trains: 晚点 is 'to be delayed'."
   },
   "新鲜": {
     "meanings": [
@@ -4407,7 +4405,7 @@
       "yellow",
       "to fall through; to fail to happen"
     ],
-    "note": "HSK 6 黄 is the colour yellow and the colloquial 'fall through'. Drop the slang sense."
+    "note": "HSK 3 unit 7 colours: 黄 is yellow."
   },
   "和谐": {
     "meanings": [
@@ -5300,5 +5298,176 @@
       "family of things"
     ],
     "note": "HSK 5 族 is an ethnic group or family of things."
+  },
+  "锻炼": {
+    "meanings": [
+      "to exercise; to work out; to train",
+      "to toughen; to temper"
+    ],
+    "note": "HSK 3 unit 11 is about sport and health: 锻炼 is 'to exercise'. The dictionary only lists the older sense 'to toughen'."
+  },
+  "检查": {
+    "meanings": [
+      "to check; to examine",
+      "inspection; check-up"
+    ],
+    "note": "HSK 3 unit 11 doctor scene: 检查 is 'to examine'. Lead with the verb."
+  },
+  "不行": {
+    "meanings": [
+      "not okay; not allowed; won't do",
+      "not capable; no good"
+    ],
+    "note": "HSK 3 unit 11 doctor says 不行 'not allowed'. Lead with that sense."
+  },
+  "羽毛球": {
+    "meanings": [
+      "badminton",
+      "shuttlecock"
+    ],
+    "note": "HSK 3 unit 11 sport: 羽毛球 is badminton."
+  },
+  "运动会": {
+    "meanings": [
+      "sports meet; sports day",
+      "sports competition"
+    ],
+    "note": "HSK 3 unit 11: 运动会 is a school sports meet."
+  },
+  "勺子": {
+    "meanings": [
+      "spoon; ladle"
+    ],
+    "note": "HSK 3 unit 6 tableware: 勺子 is a spoon."
+  },
+  "盘子": {
+    "meanings": [
+      "plate; dish",
+      "tray"
+    ],
+    "note": "HSK 3 unit 6: 盘子 is a plate."
+  },
+  "碗": {
+    "meanings": [
+      "bowl",
+      "bowlful (classifier)"
+    ],
+    "note": "HSK 3 unit 6: 碗 is a bowl."
+  },
+  "遍": {
+    "meanings": [
+      "time; once through (classifier: 看一遍)",
+      "everywhere; all over"
+    ],
+    "note": "HSK 3 teaches 遍 as the measure word 'once through'. 'Everywhere' is the separate adverb sense."
+  },
+  "成绩": {
+    "meanings": [
+      "result; grade; achievement",
+      "scores"
+    ],
+    "note": "HSK 3 unit 5 exam: 成绩 is the grade or result."
+  },
+  "难": {
+    "meanings": [
+      "difficult; hard",
+      "problem; trouble"
+    ],
+    "note": "HSK 3 unit 5: 难 is 'difficult'."
+  },
+  "检票": {
+    "meanings": [
+      "to check tickets",
+      "ticket inspection"
+    ],
+    "note": "HSK 3 unit 8 station: 检票 is checking tickets."
+  },
+  "司机": {
+    "meanings": [
+      "driver; chauffeur"
+    ],
+    "note": "HSK 3 unit 8: 司机 is a driver."
+  },
+  "凉快": {
+    "meanings": [
+      "pleasantly cool; nice and cool"
+    ],
+    "note": "HSK 3 unit 10 weather: 凉快 is pleasantly cool, not 'cold'."
+  },
+  "季节": {
+    "meanings": [
+      "season",
+      "time (of year)"
+    ],
+    "note": "HSK 3 unit 10: 季节 is a season."
+  },
+  "风": {
+    "meanings": [
+      "wind",
+      "news (as in 风声)"
+    ],
+    "note": "HSK 3 unit 10 weather: 风 is wind."
+  },
+  "矮": {
+    "meanings": [
+      "short (in height); low"
+    ],
+    "note": "HSK 3 unit 12 appearance: 矮 is short in height."
+  },
+  "爱人": {
+    "meanings": [
+      "spouse; husband or wife",
+      "lover"
+    ],
+    "note": "HSK 3 unit 13 family: 爱人 is a spouse. The regional labels are not needed."
+  },
+  "屋子": {
+    "meanings": [
+      "room",
+      "house"
+    ],
+    "note": "HSK 3 unit 13: 屋子 is a room."
+  },
+  "关": {
+    "meanings": [
+      "to close; to shut",
+      "to turn off (a machine)",
+      "mountain pass"
+    ],
+    "note": "HSK 3 unit 15 关机: 关 is 'to close / turn off'. The dictionary leads with 'mountain pass'."
+  },
+  "冻": {
+    "meanings": [
+      "to freeze; to feel very cold",
+      "jelly; aspic"
+    ],
+    "note": "HSK 5 weather: 冻 is 'to freeze'."
+  },
+  "极": {
+    "meanings": [
+      "extremely; very",
+      "pole; extreme"
+    ],
+    "note": "HSK 3 unit 18: 极 is 'extremely' as an adverb."
+  },
+  "可": {
+    "meanings": [
+      "but; yet; however",
+      "can; may (bound form)"
+    ],
+    "note": "HSK 3 unit 18 可是: 可 is the written 'but'. Lead with that."
+  },
+  "大熊猫": {
+    "meanings": [
+      "giant panda"
+    ],
+    "note": "HSK 3 unit 19: 大熊猫 is a giant panda."
+  },
+  "园": {
+    "meanings": [
+      "garden; park",
+      "grounds"
+    ],
+    "note": "HSK 3 unit 19: 园 is a garden or park."
   }
 }
