@@ -40,12 +40,10 @@
   },
   "台": {
     "meanings": [
-      "desk; table; counter",
-      "platform",
-      "stage",
+      "counter; table; desk",
       "classifier for machines and vehicles"
     ],
-    "note": "HSK 3 台 is a surface or stand. 'Taiwan (abbr.)' is a place name, not the taught sense."
+    "note": "HSK 4 unit 5: 台 is a counter or table."
   },
   "只": {
     "meanings": [
@@ -4635,5 +4633,317 @@
       "to have; to be equipped with"
     ],
     "note": "HSK 7 备 is to prepare or be equipped with."
+  },
+  "按": {
+    "meanings": [
+      "according to; in line with",
+      "to press; to push"
+    ],
+    "note": "HSK 4 unit 2 teaches 按计划 (according to plan). The dictionary leads with 'to press'."
+  },
+  "闻": {
+    "meanings": [
+      "to smell",
+      "to hear"
+    ],
+    "note": "HSK 4 unit 6 teaches 闻 'to smell (food)'. The dictionary leads with 'to hear'."
+  },
+  "拍": {
+    "meanings": [
+      "to take (a photo); to shoot",
+      "to pat; to clap"
+    ],
+    "note": "HSK 4 unit 10 teaches 拍照片 'take a photo'. The dictionary leads with 'to pat'."
+  },
+  "生意": {
+    "meanings": [
+      "business; trade"
+    ],
+    "note": "HSK 4 unit 20 is about running a small business. The dictionary's leading sense 'life force' is the wrong reading."
+  },
+  "说法": {
+    "meanings": [
+      "way of saying; statement; view",
+      "to expound Buddhist teachings"
+    ],
+    "note": "HSK 4 unit 22 teaches 说法 as 'a way of saying / a statement'. The dictionary leads with a Buddhist term."
+  },
+  "加油站": {
+    "meanings": [
+      "petrol station; gas station"
+    ],
+    "note": "HSK 4 unit 4 is about city directions; 加油站 is a petrol station."
+  },
+  "入口": {
+    "meanings": [
+      "entrance",
+      "to import"
+    ],
+    "note": "HSK 4 unit 3 signs: 入口 is the entrance. Lead with the place sense."
+  },
+  "出口": {
+    "meanings": [
+      "exit",
+      "to export; to speak"
+    ],
+    "note": "HSK 4 unit 3 signs: 出口 is the exit. Lead with the place sense."
+  },
+  "转机": {
+    "meanings": [
+      "to change planes; connecting flight",
+      "turning point"
+    ],
+    "note": "HSK 4 unit 3 travel dialogue uses 转机 for changing flights."
+  },
+  "背包": {
+    "meanings": [
+      "backpack; rucksack"
+    ],
+    "note": "HSK 4 背包 is a backpack."
+  },
+  "单位": {
+    "meanings": [
+      "workplace; employer; work unit",
+      "unit (of measure)"
+    ],
+    "note": "HSK 4 unit 1 is a job interview; 单位 is the workplace or employer."
+  },
+  "博士": {
+    "meanings": [
+      "doctorate; PhD",
+      "person with a doctorate"
+    ],
+    "note": "HSK 4 unit 1 lists qualifications; 博士 is a doctorate or PhD holder."
+  },
+  "应聘": {
+    "meanings": [
+      "to apply for a job",
+      "to accept a job offer"
+    ],
+    "note": "HSK 4 unit 1 is a job interview; 应聘 is applying for a post."
+  },
+  "订": {
+    "meanings": [
+      "to book; to reserve",
+      "to order"
+    ],
+    "note": "HSK 4 unit 3 travel: 订票 is booking a ticket."
+  },
+  "电动车": {
+    "meanings": [
+      "electric bike; electric scooter",
+      "electric vehicle"
+    ],
+    "note": "HSK 4 unit 4 city life: 电动车 is an e-bike."
+  },
+  "城": {
+    "meanings": [
+      "city; town",
+      "city wall"
+    ],
+    "note": "HSK 4 unit 4 is about the city; 城 is the city."
+  },
+  "客厅": {
+    "meanings": [
+      "living room"
+    ],
+    "note": "HSK 4 unit 5 moving house: 客厅 is the living room."
+  },
+  "院子": {
+    "meanings": [
+      "courtyard; yard"
+    ],
+    "note": "HSK 4 unit 5 moving house: 院子 is the yard."
+  },
+  "收拾": {
+    "meanings": [
+      "to tidy up; to put in order",
+      "to pack"
+    ],
+    "note": "HSK 4 unit 5 moving in: 收拾 is tidying up."
+  },
+  "倒": {
+    "meanings": [
+      "to pour; to tip out",
+      "to turn upside down; to reverse",
+      "contrary to what one expects"
+    ],
+    "note": "HSK 4 teaches 倒垃圾 and 倒水: 'to pour / dump' first, then the reversal sense."
+  },
+  "牌子": {
+    "meanings": [
+      "brand",
+      "sign; plate"
+    ],
+    "note": "HSK 4 unit 7 shopping: 牌子 is the brand."
+  },
+  "牌": {
+    "meanings": [
+      "brand; sign; plate",
+      "playing card; mahjong tile"
+    ],
+    "note": "HSK 4 unit 7 shopping: 牌 is the brand or label."
+  },
+  "省": {
+    "meanings": [
+      "to save; to economise",
+      "province"
+    ],
+    "note": "HSK 4 unit 7: 省 is 'to save'. The province sense is separate."
+  },
+  "脾气": {
+    "meanings": [
+      "temper; temperament",
+      "bad temper"
+    ],
+    "note": "HSK 4 unit 15 feelings: 脾气 is temper."
+  },
+  "厉害": {
+    "meanings": [
+      "formidable; severe; intense",
+      "amazing; awesome"
+    ],
+    "note": "HSK 4 unit 15: 厉害 describes someone or something intense. Trim the dictionary note."
+  },
+  "实在": {
+    "meanings": [
+      "really; indeed",
+      "honest; genuine"
+    ],
+    "note": "HSK 4 unit 17: 实在 is the adverb 'really'. Trim the dictionary fragments."
+  },
+  "演": {
+    "meanings": [
+      "to perform; to act; to play (a role)",
+      "to develop; to evolve"
+    ],
+    "note": "HSK 4 unit 18 is about performances: 演 is 'to perform'."
+  },
+  "流行": {
+    "meanings": [
+      "popular; in fashion; fashionable",
+      "to spread (of a disease)"
+    ],
+    "note": "HSK 4 unit 18 music: 流行 is 'popular / in fashion'."
+  },
+  "棒": {
+    "meanings": [
+      "excellent; great; awesome",
+      "stick; baton"
+    ],
+    "note": "HSK 4 unit 19 sport: 棒 is 'great / awesome'."
+  },
+  "加油": {
+    "meanings": [
+      "to cheer somebody on",
+      "to refuel; to top up with fuel",
+      "to make an extra effort"
+    ],
+    "note": "HSK 4 unit 19 sport: 加油 is cheering a team on."
+  },
+  "奖金": {
+    "meanings": [
+      "bonus; prize money"
+    ],
+    "note": "HSK 4 unit 19 sport: 奖金 is prize money."
+  },
+  "大大": {
+    "meanings": [
+      "greatly; enormously; substantially"
+    ],
+    "note": "HSK 4 unit 20 business: 大大 is the adverb 'greatly'. Drop the dialect word for dad."
+  },
+  "管": {
+    "meanings": [
+      "to be in charge of; to manage; to control",
+      "tube; pipe"
+    ],
+    "note": "HSK 4 unit 20 business: 管 is to manage or be in charge of."
+  },
+  "量": {
+    "meanings": [
+      "quantity; amount",
+      "to measure"
+    ],
+    "note": "HSK 4 unit 20 business: 量 is quantity or volume."
+  },
+  "推出": {
+    "meanings": [
+      "to launch; to release; to put on the market",
+      "to push out; to recommend"
+    ],
+    "note": "HSK 4 unit 21 plans: 推出 is launching a product."
+  },
+  "使馆": {
+    "meanings": [
+      "embassy; diplomatic mission"
+    ],
+    "note": "HSK 4 unit 22 is about society: 使馆 is the embassy."
+  },
+  "院长": {
+    "meanings": [
+      "head of an institution; dean; hospital director"
+    ],
+    "note": "HSK 4 unit 22: 院长 is the head of a hospital, college or institute."
+  },
+  "爱心": {
+    "meanings": [
+      "love; compassion; kindness; care"
+    ],
+    "note": "HSK 4 unit 23: 爱心 is love or kindness. Drop the charity-event note."
+  },
+  "红包": {
+    "meanings": [
+      "red envelope (money given as a gift)",
+      "bonus; red packet"
+    ],
+    "note": "HSK 4 unit 23 Mid-Autumn: 红包 is a red envelope of gift money."
+  },
+  "祝": {
+    "meanings": [
+      "to wish (someone luck, happiness etc); to congratulate"
+    ],
+    "note": "HSK 4 unit 23: 祝 is wishing someone well."
+  },
+  "中餐": {
+    "meanings": [
+      "Chinese food; Chinese meal"
+    ],
+    "note": "HSK 4 unit 23: 中餐 is Chinese food."
+  },
+  "抬头": {
+    "meanings": [
+      "to raise one's head",
+      "account holder name (on a bill or receipt)"
+    ],
+    "note": "HSK 4 unit 24: 抬头 is raising one's head."
+  },
+  "戴": {
+    "meanings": [
+      "to wear (glasses, hat, gloves)",
+      "to put on"
+    ],
+    "note": "HSK 4 unit 24: 戴 is wearing glasses or a hat."
+  },
+  "寄": {
+    "meanings": [
+      "to send; to mail",
+      "to entrust"
+    ],
+    "note": "HSK 4 unit 24: 寄 is posting or sending something."
+  },
+  "火": {
+    "meanings": [
+      "fire",
+      "urgent; emergency"
+    ],
+    "note": "HSK 4 unit 24: 火 is fire. Drop the radical and military notes."
+  },
+  "千万": {
+    "meanings": [
+      "be sure to; by all means (often with 别/不要)",
+      "ten million"
+    ],
+    "note": "HSK 4 unit 25: 千万 is the emphatic 'be sure to / must not'."
   }
 }
