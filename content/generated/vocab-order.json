@@ -13,7 +13,7 @@
     "droppedWithoutGloss": 9996,
     "droppedUnreadable": 415,
     "droppedOutsideRange": 10,
-    "sharedGlosses": 3240
+    "sharedGlosses": 3243
   },
   "entries": [
     {
@@ -29371,7 +29371,7 @@
     {
       "hanzi": "钉",
       "pinyin": "dīng",
-      "gloss": "nail",
+      "gloss": "to nail",
       "count": 1250,
       "rank": 3670,
       "band": 7
@@ -31699,7 +31699,7 @@
     {
       "hanzi": "出局",
       "pinyin": "chū jú",
-      "gloss": "to be put out",
+      "gloss": "to be eliminated",
       "count": 1145,
       "rank": 3961,
       "band": 7
@@ -37635,7 +37635,7 @@
     {
       "hanzi": "回合",
       "pinyin": "huí hé",
-      "gloss": "one of a sequence of contests…",
+      "gloss": "round",
       "count": 924,
       "rank": 4703,
       "band": 7
@@ -59899,7 +59899,7 @@
     {
       "hanzi": "理所当然",
       "pinyin": "lǐ suǒ dāng rán",
-      "gloss": "as it should be by rights",
+      "gloss": "as a matter of course",
       "count": 481,
       "rank": 7486,
       "band": 7
@@ -65443,7 +65443,7 @@
     {
       "hanzi": "袖手旁观",
       "pinyin": "xiù shǒu páng guān",
-      "gloss": "to watch with folded arms",
+      "gloss": "to stand by with folded arms",
       "count": 425,
       "rank": 8179,
       "band": 7
@@ -77283,7 +77283,7 @@
     {
       "hanzi": "枚",
       "pinyin": "Méi",
-      "gloss": "surname Mei",
+      "gloss": "classifier for small round objects",
       "count": 332,
       "rank": 9659,
       "band": 7
@@ -90611,7 +90611,7 @@
     {
       "hanzi": "陶醉",
       "pinyin": "táo zuì",
-      "gloss": "to be intoxicated with",
+      "gloss": "to be enchanted",
       "count": 261,
       "rank": 11325,
       "band": 7
@@ -92267,7 +92267,7 @@
     {
       "hanzi": "懂事",
       "pinyin": "dǒng shì",
-      "gloss": "to grow beyond the naivete of…",
+      "gloss": "sensible",
       "count": 253,
       "rank": 11532,
       "band": 7
@@ -93523,7 +93523,7 @@
     {
       "hanzi": "束手无策",
       "pinyin": "shù shǒu wú cè",
-      "gloss": "lit. to have one's hands bound…",
+      "gloss": "helpless",
       "count": 248,
       "rank": 11689,
       "band": 7
@@ -98699,7 +98699,7 @@
     {
       "hanzi": "叼",
       "pinyin": "diāo",
-      "gloss": "to hold with one's mouth",
+      "gloss": "to hold in one's mouth",
       "count": 228,
       "rank": 12336,
       "band": 7
@@ -102195,7 +102195,7 @@
     {
       "hanzi": "入手",
       "pinyin": "rù shǒu",
-      "gloss": "to begin",
+      "gloss": "to start from",
       "count": 215,
       "rank": 12773,
       "band": 7
@@ -103115,7 +103115,7 @@
     {
       "hanzi": "替补",
       "pinyin": "tì bǔ",
-      "gloss": "to replace",
+      "gloss": "substitute",
       "count": 212,
       "rank": 12888,
       "band": 7
@@ -107555,7 +107555,7 @@
     {
       "hanzi": "颠簸",
       "pinyin": "diān bǒ",
-      "gloss": "to be jolted around",
+      "gloss": "bumpy",
       "count": 197,
       "rank": 13443,
       "band": 7
@@ -110171,7 +110171,7 @@
     {
       "hanzi": "青睐",
       "pinyin": "qīng lài",
-      "gloss": "to fix one's gaze on",
+      "gloss": "to favour",
       "count": 190,
       "rank": 13770,
       "band": 7
@@ -118291,7 +118291,7 @@
     {
       "hanzi": "相提并论",
       "pinyin": "xiāng tí bìng lùn",
-      "gloss": "to discuss two disparate things…",
+      "gloss": "to mention in the same breath",
       "count": 168,
       "rank": 14785,
       "band": 7
@@ -123763,7 +123763,7 @@
     {
       "hanzi": "似曾相识",
       "pinyin": "sì céng xiāng shí",
-      "gloss": "déjà vu",
+      "gloss": "to seem familiar",
       "count": 156,
       "rank": 15469,
       "band": 7
@@ -143795,7 +143795,7 @@
     {
       "hanzi": "鼓动",
       "pinyin": "gǔ dòng",
-      "gloss": "to urge",
+      "gloss": "to encourage",
       "count": 120,
       "rank": 17973,
       "band": 7
@@ -148075,7 +148075,7 @@
     {
       "hanzi": "动不动",
       "pinyin": "dòng bu dòng",
-      "gloss": "apt to",
+      "gloss": "easily",
       "count": 114,
       "rank": 18508,
       "band": 7
@@ -158875,7 +158875,7 @@
     {
       "hanzi": "脚踏实地",
       "pinyin": "jiǎo tà shí dì",
-      "gloss": "to have one's feet firmly planted…",
+      "gloss": "down-to-earth",
       "count": 101,
       "rank": 19858,
       "band": 7
@@ -161499,7 +161499,7 @@
     {
       "hanzi": "力所能及",
       "pinyin": "lì suǒ néng jí",
-      "gloss": "as far as one's capabilities…",
+      "gloss": "within one's ability",
       "count": 98,
       "rank": 20186,
       "band": 7
