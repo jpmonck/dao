@@ -3328,5 +3328,349 @@
       "no (answering a question)"
     ],
     "note": "HSK 1 没有 is both 'there isn't' and the plain 'no' in answer to 正在上课吗."
+  },
+  "班": {
+    "meanings": [
+      "class (a group of students)",
+      "work shift; team"
+    ],
+    "note": "HSK 2 班 is the school class 二班. Lead with that; keep the shift/team sense short."
+  },
+  "介绍": {
+    "meanings": [
+      "to introduce (someone)",
+      "to present; introduction"
+    ],
+    "note": "HSK 2 介绍 is introducing people. Trim the dictionary's job-presentation essay."
+  },
+  "名": {
+    "meanings": [
+      "name",
+      "famous",
+      "classifier for people (formal)"
+    ],
+    "note": "HSK 2 名 is the noun 'name' (姓名, 名字) and the formal measure word 一名. Drop the grammar labels."
+  },
+  "词": {
+    "meanings": [
+      "word; term",
+      "lyrics"
+    ],
+    "note": "HSK 2 词 is 'word'. Drop 'statement; speech'."
+  },
+  "准备": {
+    "meanings": [
+      "to prepare; preparation",
+      "to plan; to intend"
+    ],
+    "note": "HSK 2 准备 is preparing or intending. Drop the finance sense."
+  },
+  "笔": {
+    "meanings": [
+      "pen",
+      "pencil"
+    ],
+    "note": "HSK 2 笔 is a pen. The dictionary adds the brush, strokes and money classifier, none of which a beginner needs."
+  },
+  "快": {
+    "meanings": [
+      "quick; fast",
+      "soon; almost"
+    ],
+    "note": "HSK 2 快 is both 'fast' and 'soon' (快开学了). Trim the rest."
+  },
+  "快要": {
+    "meanings": [
+      "about to; nearly (快要……了)"
+    ],
+    "note": "HSK 2 快要 pairs with 了 to say something is about to happen."
+  },
+  "一会儿": {
+    "meanings": [
+      "a moment; a while",
+      "in a moment"
+    ],
+    "note": "HSK 2 一会儿 is a short while. Keep it plain."
+  },
+  "经常": {
+    "meanings": [
+      "often; frequently",
+      "regularly"
+    ],
+    "note": "HSK 2 经常 is 'often'. Trim the dictionary list."
+  },
+  "有时": {
+    "meanings": [
+      "sometimes"
+    ],
+    "note": "HSK 2 有时 is 'sometimes' (sometimes 有时候)."
+  },
+  "阴": {
+    "meanings": [
+      "overcast (weather); cloudy",
+      "shade; shaded"
+    ],
+    "note": "HSK 2 阴 is the weather word for overcast. The dictionary leads into the Yin-Yang principle and anatomy, which is not the taught sense."
+  },
+  "颜色": {
+    "meanings": [
+      "color"
+    ],
+    "note": "HSK 2 颜色 is 'color'. Drop the figurative face/countenance senses."
+  },
+  "红色": {
+    "meanings": [
+      "red (color)"
+    ],
+    "note": "HSK 2 红色 is the color. Drop the political sense."
+  },
+  "白色": {
+    "meanings": [
+      "white"
+    ],
+    "note": "HSK 2 白色 is the color. Drop the political sense."
+  },
+  "踢": {
+    "meanings": [
+      "to kick",
+      "to play (soccer)"
+    ],
+    "note": "HSK 2 踢 is to kick or play football. Drop the slang sense, which is unsuitable for a beginner's word list."
+  },
+  "足球": {
+    "meanings": [
+      "soccer; football",
+      "soccer ball"
+    ],
+    "note": "HSK 2 足球 is the sport and the ball. Lead with the sport, matching 打篮球."
+  },
+  "身体": {
+    "meanings": [
+      "body",
+      "health"
+    ],
+    "note": "HSK 2 身体 is the body and one's health. Drop 'in person'."
+  },
+  "累": {
+    "meanings": [
+      "tired; weary"
+    ],
+    "note": "HSK 2 累 is 'tired'. Drop the verb senses."
+  },
+  "疼": {
+    "meanings": [
+      "(it) hurts; sore; painful"
+    ],
+    "note": "HSK 2 疼 is pain (我头疼). Drop 'to love dearly', which points the learner at the wrong word."
+  },
+  "洗": {
+    "meanings": [
+      "to wash",
+      "to bathe"
+    ],
+    "note": "HSK 2 洗 is 'to wash'. Drop photography and card senses."
+  },
+  "头": {
+    "meanings": [
+      "head",
+      "top; end",
+      "beginning"
+    ],
+    "note": "HSK 2 头 is 'head' (头疼). Trim the dictionary dump."
+  },
+  "手": {
+    "meanings": [
+      "hand"
+    ],
+    "note": "HSK 2 手 is 'hand' (洗手间). Drop the compound-suffix essay."
+  },
+  "床": {
+    "meanings": [
+      "bed"
+    ],
+    "note": "HSK 2 床 is 'bed'. Drop the classifier note."
+  },
+  "外面": {
+    "meanings": [
+      "outside"
+    ],
+    "note": "HSK 2 外面 is 'outside'. Drop the surface/appearance senses."
+  },
+  "上面": {
+    "meanings": [
+      "on top of; above",
+      "the top; the surface"
+    ],
+    "note": "HSK 2 上面 is the position 'on top / above'."
+  },
+  "前面": {
+    "meanings": [
+      "in front of; ahead",
+      "the front"
+    ],
+    "note": "HSK 2 前面 is 'in front / ahead'. Drop the preceding-document sense."
+  },
+  "后面": {
+    "meanings": [
+      "behind; at the back",
+      "the back; the rear"
+    ],
+    "note": "HSK 2 后面 is 'behind / at the back'."
+  },
+  "旁边": {
+    "meanings": [
+      "beside; next to",
+      "the side"
+    ],
+    "note": "HSK 2 旁边 is 'beside / next to'."
+  },
+  "右": {
+    "meanings": [
+      "right (direction)",
+      "right-hand side"
+    ],
+    "note": "HSK 2 右 is the direction. Drop the politics and archaic-west tags."
+  },
+  "远": {
+    "meanings": [
+      "far; distant",
+      "remote"
+    ],
+    "note": "HSK 2 远 is 'far'. Drop the comparison intensifier."
+  },
+  "从": {
+    "meanings": [
+      "from",
+      "through; via"
+    ],
+    "note": "HSK 2 从 is the preposition 'from' and the route 'via'. Trim the dictionary's unrelated verb senses."
+  },
+  "路": {
+    "meanings": [
+      "road; way",
+      "route",
+      "sort; kind"
+    ],
+    "note": "HSK 2 路 is the road or way. Keep the senses short."
+  },
+  "站": {
+    "meanings": [
+      "station; stop",
+      "to stand",
+      "branch (of a company)"
+    ],
+    "note": "HSK 2 站 is the station 车站 and the verb 'to stand'."
+  },
+  "地铁": {
+    "meanings": [
+      "subway; metro"
+    ],
+    "note": "HSK 2 地铁 is the subway. Drop the railway-infrastructure phrasing."
+  },
+  "公交车": {
+    "meanings": [
+      "city bus; public bus"
+    ],
+    "note": "HSK 2 公交车 is the city bus."
+  },
+  "机场": {
+    "meanings": [
+      "airport"
+    ],
+    "note": "HSK 2 机场 is the airport. Drop the software slang."
+  },
+  "票": {
+    "meanings": [
+      "ticket",
+      "banknote; bill"
+    ],
+    "note": "HSK 2 票 is a ticket. The dictionary adds 'person held for ransom' and opera performance, which are not the taught word."
+  },
+  "商场": {
+    "meanings": [
+      "shopping mall; department store"
+    ],
+    "note": "HSK 2 商场 is the mall/department store. Drop 'the business world'."
+  },
+  "最": {
+    "meanings": [
+      "most; the most"
+    ],
+    "note": "HSK 2 最 is the superlative adverb 最好, 最大. Drop the suffix description."
+  },
+  "万": {
+    "meanings": [
+      "ten thousand"
+    ],
+    "note": "HSK 2 万 is the number. Drop 'a great number'."
+  },
+  "肉": {
+    "meanings": [
+      "meat",
+      "flesh"
+    ],
+    "note": "HSK 2 肉 is meat. Drop the fruit-pulp and flabby senses."
+  },
+  "绿茶": {
+    "meanings": [
+      "green tea"
+    ],
+    "note": "HSK 2 绿茶 is the drink. The dictionary's slang sense about women is unsuitable for a beginner's word list."
+  },
+  "奶奶": {
+    "meanings": [
+      "grandma (paternal grandmother)",
+      "grandmother"
+    ],
+    "note": "HSK 2 奶奶 is the father's mother. The dictionary's slang sense is unsuitable for a word list."
+  },
+  "上网": {
+    "meanings": [
+      "to go online; to use the Internet"
+    ],
+    "note": "HSK 2 上网 is going online. Drop the net-sport and file-upload senses."
+  },
+  "就": {
+    "meanings": [
+      "then; in that case",
+      "as soon as; right after",
+      "just; only"
+    ],
+    "note": "HSK 2 就 is the adverb of immediate sequence and emphasis. The dictionary lists sixty senses as a single paragraph."
+  },
+  "过": {
+    "meanings": [
+      "to cross; to pass",
+      "to spend (time)",
+      "to celebrate (a holiday)",
+      "too; excessively"
+    ],
+    "note": "HSK 2 过 in 过来/出去 is the verb 'to cross, pass'. Lead with that; the experiential particle is taught as its own point."
+  },
+  "下来": {
+    "meanings": [
+      "to come down",
+      "to come off; to finish",
+      "(after a verb) to continue"
+    ]
+  },
+  "上去": {
+    "meanings": [
+      "to go up",
+      "(after a verb) to add on"
+    ]
+  },
+  "上来": {
+    "meanings": [
+      "to come up",
+      "(after a verb) to succeed in doing"
+    ]
+  },
+  "长": {
+    "meanings": [
+      "long",
+      "length"
+    ],
+    "note": "HSK 2 cháng is 'long' (长头发). Drop the 'forever; always' senses."
   }
 }

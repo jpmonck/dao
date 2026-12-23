@@ -342,7 +342,7 @@
     "example_en": "I will rest a while and then work."
   },
   "g090": {
-    "title_en": "Tone adverbs 都, 就, 还是",
+    "title_en": "Emphatic adverbs 都, 就, 还是",
     "pattern": "都/就 + Number + 了",
     "explanation": "The adverbs 都 and 就 stress that a point has already been reached, and 还是 suggests a choice.",
     "example_en": "It is already twelve, so go to sleep."
@@ -1684,5 +1684,191 @@
     "pattern": "number + 块（钱）",
     "explanation": "块 is the spoken unit for yuan and 元 the written one: 二十四块, and 两块五 for 2.50.",
     "example_en": "This book is twenty-four yuan."
+  },
+  "g071": {
+    "title_en": "Suffix -面: location words",
+    "pattern": "Noun + 面（上面、里面、外面）",
+    "explanation": "The suffix -面 attaches to direction words to form location words: 上面, 里面, 外面.",
+    "example_en": "I want to sit at the front of the classroom."
+  },
+  "g072": {
+    "title_en": "Left and right: 左、右",
+    "pattern": "方位名词",
+    "explanation": "The locality nouns 左 “left” and 右 “right” combine with 边/面 to give directions.",
+    "example_en": "How much is that one on the left?"
+  },
+  "g073": {
+    "title_en": "Verb reduplication: 看看, 看一看",
+    "pattern": "AA／A一A／A了A／ABAB",
+    "explanation": "Reduplicating a verb (看看, 看一看) makes the action brief, casual, or tentative.",
+    "example_en": "Can you let me have a look at that book?"
+  },
+  "g074": {
+    "title_en": "可能: might, maybe",
+    "pattern": "能愿动词",
+    "explanation": "The modal verb 可能 expresses possibility: “might / maybe”.",
+    "example_en": "She's probably gone home."
+  },
+  "g075": {
+    "title_en": "Separable activity verbs",
+    "pattern": "游泳 → 游（半个小时的）泳",
+    "explanation": "More separable verbs: activity words like 游泳 and 跑步 behave as verb+object compounds, and split when you say how long or how often.",
+    "example_en": "Can you do me a favour?"
+  },
+  "g076": {
+    "title_en": "为什么: why?",
+    "pattern": "疑问代词",
+    "explanation": "为什么 asks for the reason: “why?”.",
+    "example_en": "Why didn't he come to class yesterday?"
+  },
+  "g077": {
+    "title_en": "自己: oneself",
+    "pattern": "人称代词",
+    "explanation": "自己 “oneself” reflects back on the subject or emphasizes doing something personally.",
+    "example_en": "I'm busy this afternoon — can you go by yourself?"
+  },
+  "g079": {
+    "title_en": "Adjective reduplication",
+    "pattern": "AA／AABB",
+    "explanation": "Reduplicated adjectives (好好, 高高兴兴) intensify and vivify the description.",
+    "example_en": "She's tall, with big eyes — very pretty."
+  },
+  "g080": {
+    "title_en": "万, 好多 and 多: big and approximate numbers",
+    "pattern": "万；好多；数词 + 多 + 量词",
+    "explanation": "万 counts ten-thousands; Chinese numbers group by 万, not by thousand.",
+    "example_en": "twenty-three thousand; fifty thousand eight hundred; lots of things; lots of people; more than twenty years; more than fifty people"
+  },
+  "g083": {
+    "title_en": "次: counting times",
+    "pattern": "动词＋数词＋次",
+    "explanation": "The verbal measure word 次 counts how many times an action happens.",
+    "example_en": "go once; look once"
+  },
+  "g084": {
+    "title_en": "多, 好 and 最: degree adverbs",
+    "pattern": "程度副词",
+    "explanation": "The degree adverb 最 marks the superlative: “the most”.",
+    "example_en": "Isn't this puppy cute!"
+  },
+  "g085": {
+    "title_en": "一起: together",
+    "pattern": "范围副词",
+    "explanation": "The adverb 一起 before the verb means doing something together.",
+    "example_en": "Let's have dinner together this evening."
+  },
+  "g087": {
+    "title_en": "常 and 经常: often",
+    "pattern": "频率副词",
+    "explanation": "The adverb 经常 before the verb means “often / frequently”.",
+    "example_en": "I don't often take the subway."
+  },
+  "g088": {
+    "title_en": "别: don't",
+    "pattern": "别＋动词（＋了）",
+    "explanation": "别 before a verb tells someone not to do something: “don’t”.",
+    "example_en": "It's raining — don't go out."
+  },
+  "g092": {
+    "title_en": "往: toward",
+    "pattern": "往＋方向＋动词",
+    "explanation": "The preposition 往 marks the direction of movement: “toward”.",
+    "example_en": "Go straight ahead from here."
+  },
+  "g094": {
+    "title_en": "给: for, to (someone)",
+    "pattern": "给＋对象＋动词",
+    "explanation": "The preposition 给 introduces the beneficiary or recipient of an action: “for / to”.",
+    "example_en": "I often call my parents."
+  },
+  "g095": {
+    "title_en": "比: comparing two things",
+    "pattern": "A＋比＋B＋形容词",
+    "explanation": "比 compares two things: A is more … than B; a measure of difference can follow.",
+    "example_en": "Today is hotter than yesterday."
+  },
+  "g101": {
+    "title_en": "过: have ever done",
+    "pattern": "动词＋过",
+    "explanation": "The aspect particle 过 after a verb marks past experience: “have (ever) done”.",
+    "example_en": "Have you ever studied Chinese?"
+  },
+  "g102": {
+    "title_en": "着: ongoing state",
+    "pattern": "动词＋着",
+    "explanation": "The aspect particle 着 after a verb marks an ongoing state or continuing action.",
+    "example_en": "He's wearing black trousers."
+  },
+  "g111": {
+    "title_en": "什么的: and so on",
+    "pattern": "……、……什么的",
+    "explanation": "什么的 after a list means “and so on / and such”.",
+    "example_en": "He likes singing, dancing and that sort of thing."
+  },
+  "g112": {
+    "title_en": "还是……吧: we'd better...",
+    "pattern": "还是＋……＋吧",
+    "explanation": "还是……吧 proposes the better alternative after weighing options: “we’d better…”.",
+    "example_en": "I haven't tried any of these dishes — you order."
+  },
+  "g113": {
+    "title_en": "要/快要/就要……了: about to happen",
+    "pattern": "要/快要/就要＋动词＋了",
+    "explanation": "The frame 要……了 (also 快要/就要……了) marks something about to happen.",
+    "example_en": "The film is about to start."
+  },
+  "g114": {
+    "title_en": "都……了: it's already...",
+    "pattern": "都＋……＋了",
+    "explanation": "The frame 都……了 stresses that a point has already been reached: “it’s already…”.",
+    "example_en": "It's so late — why aren't you asleep?"
+  },
+  "g125": {
+    "title_en": "Subject-predicate as predicate",
+    "pattern": "主语＋[主语＋谓语]",
+    "explanation": "A subject-predicate phrase itself serves as the predicate: 我身体很好 “my health is good”.",
+    "example_en": "She's tall."
+  },
+  "g139": {
+    "title_en": "虽然……，但是……: although... but...",
+    "pattern": "虽然……，但是……",
+    "explanation": "虽然…但是… links two clauses with a contrast: “although… , but…”.",
+    "example_en": "He hasn't studied long, but he speaks Chinese well."
+  },
+  "g140": {
+    "title_en": "因为……，所以……: because... so...",
+    "pattern": "因为……，所以……",
+    "explanation": "因为…所以… links cause and result: “because… , therefore…”.",
+    "example_en": "The airfare is too expensive, so I'll take the train."
+  },
+  "g141": {
+    "title_en": "一……就……: as soon as...",
+    "pattern": "一＋动词1＋就＋动词2",
+    "explanation": "The frame 一…就… means “as soon as A happens, B happens”.",
+    "example_en": "As soon as class ended he went to play basketball."
+  },
+  "g144": {
+    "title_en": "Experiential 过",
+    "pattern": "动词＋过",
+    "explanation": "The aspect particle 过 after a verb marks past experience: “have (ever) done”.",
+    "example_en": "Have you ever studied Chinese?"
+  },
+  "g146": {
+    "title_en": "Approximate numbers with 几",
+    "pattern": "数词＋多＋量词",
+    "explanation": "Approximate numbers use 几 or add 多 after the numeral: 十多个 “ten-odd”.",
+    "example_en": "Wash these clothes for me, would you?"
+  },
+  "g147": {
+    "title_en": "Approximate numbers: 数词+多+量词",
+    "pattern": "数词＋多＋量词",
+    "explanation": "Approximate numbers use 几 or add 多 after the numeral: 十多个 “ten-odd”.",
+    "example_en": "There are over twenty students in the classroom."
+  },
+  "g148": {
+    "title_en": "Approximate numbers: 数词+量词+多",
+    "pattern": "数词＋多＋量词",
+    "explanation": "Approximate numbers use 几 or add 多 after the numeral: 十多个 “ten-odd”.",
+    "example_en": "I've been in China for over three years now."
   }
 }
