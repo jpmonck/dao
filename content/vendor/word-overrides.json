@@ -4898,9 +4898,9 @@
   },
   "祝": {
     "meanings": [
-      "to wish (someone luck, happiness etc); to congratulate"
+      "to wish (sb well); to congratulate"
     ],
-    "note": "HSK 4 unit 23: 祝 is wishing someone well."
+    "note": "HSK 4 祝 is to wish someone well or to congratulate."
   },
   "中餐": {
     "meanings": [
@@ -5769,5 +5769,59 @@
       "carnival"
     ],
     "note": "HSK 7 嘉年华 is a carnival."
+  },
+  "词语": {
+    "meanings": [
+      "words; expressions; vocabulary"
+    ],
+    "note": "HSK 4 词语 is a general word for words and expressions."
+  },
+  "梦想": {
+    "meanings": [
+      "dream; to dream of"
+    ],
+    "note": "HSK 4 梦想 is a dream or to dream of something."
+  },
+  "巧克力": {
+    "meanings": [
+      "chocolate"
+    ],
+    "note": "HSK 4 巧克力 is chocolate."
+  },
+  "深": {
+    "meanings": [
+      "deep; profound; dark (of colour)"
+    ],
+    "note": "HSK 4 深 is deep, literally or figuratively."
+  },
+  "污染": {
+    "meanings": [
+      "to pollute; pollution"
+    ],
+    "note": "HSK 4 污染 is to pollute or pollution."
+  },
+  "星星": {
+    "meanings": [
+      "star; stars"
+    ],
+    "note": "HSK 4 星星 is a star, or stars."
+  },
+  "要是": {
+    "meanings": [
+      "if; in case"
+    ],
+    "note": "HSK 4 要是 is 'if'."
+  },
+  "幽默": {
+    "meanings": [
+      "humorous; humour"
+    ],
+    "note": "HSK 4 幽默 is humorous or humour."
+  },
+  "起到": {
+    "meanings": [
+      "to play (a role); to have (an effect)"
+    ],
+    "note": "HSK 4 起到…作用 is 'to play a role, to have an effect'."
   }
 }
