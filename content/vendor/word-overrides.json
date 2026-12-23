@@ -6912,10 +6912,10 @@
   },
   "盛": {
     "meanings": [
-      "flourishing; prosperous; grand (shèng)",
-      "to hold; to contain; to fill (chéng)"
+      "to hold; to contain; to fill (chéng)",
+      "flourishing; prosperous; grand (shèng)"
     ],
-    "note": "HSK 6 盛 is a homograph: shèng 'prosperous' and chéng 'to hold'."
+    "note": "HSK 7 盛 is a homograph; the syllabus reads chéng 'to hold', so lead with that."
   },
   "人家": {
     "meanings": [
@@ -6978,5 +6978,39 @@
       "category; kind; genus"
     ],
     "note": "HSK 6 属 is mostly 'to belong to'."
+  },
+  "标致": {
+    "meanings": [
+      "pretty; beautiful (usually of a woman)",
+      "Peugeot (car brand)"
+    ],
+    "note": "HSK 7 标致 is the adjective 'pretty, beautiful'. The dictionary leads with the car brand."
+  },
+  "霸道": {
+    "meanings": [
+      "domineering; overbearing; bossy",
+      "the Way of the Hegemon (ancient)"
+    ],
+    "note": "HSK 7 霸道 in everyday use is 'overbearing'. Lead with that."
+  },
+  "澄清": {
+    "meanings": [
+      "to clarify; to clear up (a misunderstanding)",
+      "clear; transparent (of liquid)"
+    ],
+    "note": "HSK 7 澄清 is usually the verb 'to clarify'. The dictionary leads with the liquid adjective."
+  },
+  "抽签": {
+    "meanings": [
+      "to draw lots; to draw a ballot"
+    ],
+    "note": "HSK 7 抽签 is drawing lots. The dictionary gives only the ancient divination sense."
+  },
+  "本事": {
+    "meanings": [
+      "ability; capability; skill (běnshi, often neutral tone)",
+      "source material; original story (běnshì)"
+    ],
+    "note": "HSK 7 本事 is most often 'ability'. Give the everyday reading first, with the syllabus reading second."
   }
 }
