@@ -13,7 +13,7 @@
     "droppedWithoutGloss": 10001,
     "droppedUnreadable": 426,
     "droppedOutsideRange": 10,
-    "sharedGlosses": 3240
+    "sharedGlosses": 3246
   },
   "entries": [
     {
@@ -26451,7 +26451,7 @@
     {
       "hanzi": "铁",
       "pinyin": "Tiě",
-      "gloss": "surname Tie",
+      "gloss": "iron",
       "count": 1426,
       "rank": 3305,
       "band": 7
@@ -34643,7 +34643,7 @@
     {
       "hanzi": "戳",
       "pinyin": "chuō",
-      "gloss": "to jab",
+      "gloss": "to poke",
       "count": 1015,
       "rank": 4329,
       "band": 7
@@ -37779,7 +37779,7 @@
     {
       "hanzi": "文",
       "pinyin": "Wén",
-      "gloss": "surname Wen",
+      "gloss": "language",
       "count": 918,
       "rank": 4721,
       "band": 7
@@ -50891,7 +50891,7 @@
     {
       "hanzi": "猛",
       "pinyin": "měng",
-      "gloss": "ferocious",
+      "gloss": "fierce",
       "count": 604,
       "rank": 6360,
       "band": 7
@@ -79795,7 +79795,7 @@
     {
       "hanzi": "掐",
       "pinyin": "qiā",
-      "gloss": "to pick",
+      "gloss": "to pinch",
       "count": 316,
       "rank": 9973,
       "band": 7
@@ -114171,7 +114171,7 @@
     {
       "hanzi": "交接",
       "pinyin": "jiāo jiē",
-      "gloss": "to come into contact",
+      "gloss": "to hand over",
       "count": 178,
       "rank": 14270,
       "band": 7
@@ -140011,7 +140011,7 @@
     {
       "hanzi": "人道",
       "pinyin": "rén dào",
-      "gloss": "human sympathy",
+      "gloss": "humane",
       "count": 126,
       "rank": 17500,
       "band": 7
@@ -151563,7 +151563,7 @@
     {
       "hanzi": "油腻",
       "pinyin": "yóu nì",
-      "gloss": "greasy food",
+      "gloss": "greasy",
       "count": 110,
       "rank": 18944,
       "band": 7

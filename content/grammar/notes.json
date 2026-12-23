@@ -1413,7 +1413,8 @@
     "trap": "The suffix makes the category the word belongs to: 世界观, 教育界, 公有制, 饮食文化. It cannot be added freely — 书界 is rare, 饭馆界 is not a word — so learn each whole."
   },
   "g462": {
-    "trap": "巴不得 wants a good thing to happen soon; 恨不得 wants to do something circumstances prevent. 并非 is the formal 并不是, and 予以 takes a noun — 予以表扬, never 予以表扬他."
+    "trap": "巴不得 wants a good thing to happen soon; 恨不得 wants to do something circumstances prevent. 并非 is the formal 并不是, and 予以 takes a noun — 予以表扬, never 予以表扬他.",
+    "explanation": "Formal and idiomatic words: 巴不得 'can't wait to', 并非 'is not', 除外 'except', 恨不得 'wish one could', 所谓 'so-called', 予以 'to grant, to give'."
   },
   "g463": {
     "trap": "In institutional writing 我 plus a noun means \"our\": 我校, 我国, 我公司. It is not the personal 我的, so 我朋友 in a formal notice reads as \"our friend\", which is not what you meant."
@@ -1470,7 +1471,8 @@
     "trap": "These introduce a formal basis: 本着原则, 基于事实, 鉴于情况, 经研究, 依规定. 经 also means \"through\" a process, and 基于 takes a noun rather than a clause."
   },
   "g481": {
-    "trap": "鉴于 opens with a fact already known: 鉴于时间有限. 倘若 is the written 如果, 免得 and 以防 both head off a bad result, and 若 alone is the shortest written 如果."
+    "trap": "鉴于 opens with a fact already known: 鉴于时间有限. 倘若 is the written 如果, 免得 and 以防 both head off a bad result, and 若 alone is the shortest written 如果.",
+    "explanation": "鉴于 'in view of', 况且 'moreover', 免得 'so as not to', 若/倘若 'if', 以防 'in case'."
   },
   "g482": {
     "trap": "加之 and 乃至 are written additions: 天气不好，加之路远. 且 as \"and\" is literary — 且慢 means wait a moment — so it does not replace 和 in speech."
@@ -1482,46 +1484,60 @@
     "trap": "爱…不… dismisses the other person's choice with irritation: 爱来不来. The verb repeats, the tone is cold, and it is not the 爱 of affection."
   },
   "g485": {
-    "trap": "半…半… says two things at once, often mixed: 半信半疑, 半睡半醒. The two halves are fixed pairs rather than free combinations."
+    "trap": "半…半… says two things at once, often mixed: 半信半疑, 半睡半醒. The two halves are fixed pairs rather than free combinations.",
+    "explanation": "半A半B describes a mixed or in-between state: 半信半疑 'half believing, half doubting', 半睡半醒 'half awake'."
   },
   "g486": {
-    "trap": "不…不… with two related words describes a settled state: 不慌不忙, 不闻不问. With opposites it means \"neither too much nor too little\", so the two halves have to be read together."
+    "trap": "不…不… with two related words describes a settled state: 不慌不忙, 不闻不问. With opposites it means \"neither too much nor too little\", so the two halves have to be read together.",
+    "explanation": "不A不B pairs two words for an in-between middle: 不好不坏 'not good, not bad'; 不慌不忙 'unhurried'."
   },
   "g487": {
-    "trap": "不A而B means the result came without the expected means: 不劳而获, 不翼而飞. 而 is required, and the pattern is written and usually disapproving."
+    "trap": "不A而B means the result came without the expected means: 不劳而获, 不翼而飞. 而 is required, and the pattern is written and usually disapproving.",
+    "explanation": "不A而B says B happens without A: 不劳而获 'reap without sowing', 不约而同 'agree without prior arrangement'."
   },
   "g488": {
-    "trap": "东…西… scatters the action: 东奔西走, 东张西望. It is not literal east and west, and the two halves take related verbs rather than any pair."
+    "trap": "东…西… scatters the action: 东奔西走, 东张西望. It is not literal east and west, and the two halves take related verbs rather than any pair.",
+    "explanation": "东A西B says an action or movement goes all over the place: 东奔西走 'rush about'."
   },
   "g489": {
-    "trap": "非…非… sides with neither: 非驴非马 is neither donkey nor horse. Both halves are the same kind of noun, and the tone is critical."
+    "trap": "非…非… sides with neither: 非驴非马 is neither donkey nor horse. Both halves are the same kind of noun, and the tone is critical.",
+    "explanation": "非A非B says something is neither A nor B: 非亲非故 'no relative or old friend'."
   },
   "g490": {
-    "trap": "忽…忽… alternates quickly: 忽冷忽热, 忽明忽暗. It describes swings rather than a steady change, so 忽好忽坏 is a personality, not progress."
+    "trap": "忽…忽… alternates quickly: 忽冷忽热, 忽明忽暗. It describes swings rather than a steady change, so 忽好忽坏 is a personality, not progress.",
+    "explanation": "忽A忽B describes quick alternation: 忽冷忽热 'hot and cold by turns'."
   },
   "g491": {
-    "trap": "或…或… is the written 或者…或者: 或去或留. It states alternatives rather than asking, and it cannot be used for a question — that takes 还是."
+    "trap": "或…或… is the written 或者…或者: 或去或留. It states alternatives rather than asking, and it cannot be used for a question — that takes 还是.",
+    "explanation": "或A或B describes people or things in different states: 或坐或立 'some sitting, some standing'."
   },
   "g492": {
-    "trap": "可…可… means \"can be either\": 可有可无 is dispensable, 可大可小 is flexible. The two halves are adjectives, and the frame judges rather than describes."
+    "trap": "可…可… means \"can be either\": 可有可无 is dispensable, 可大可小 is flexible. The two halves are adjectives, and the frame judges rather than describes.",
+    "explanation": "可A可B says something can be A or B: 可有可无 'dispensable, nice to have or not'."
   },
   "g493": {
-    "trap": "连…带… bundles two things together: 连人带车, 连哭带笑. It is not 连…都… — there is no \"even\" here, only \"together with\"."
+    "trap": "连…带… bundles two things together: 连人带车, 连哭带笑. It is not 连…都… — there is no \"even\" here, only \"together with\".",
+    "explanation": "连A带B joins two actions happening together: 连说带笑 'talking and laughing'."
   },
   "g494": {
-    "trap": "七…八… is fixed and often chaotic: 七上八下, 乱七八糟, 七嘴八舌. The numbers are part of the idiom, so they cannot be swapped for other numbers."
+    "trap": "七…八… is fixed and often chaotic: 七上八下, 乱七八糟, 七嘴八舌. The numbers are part of the idiom, so they cannot be swapped for other numbers.",
+    "explanation": "七A八B describes messy or disorderly action: 七嘴八舌 'all talking at once', 七拐八绕 'winding around'."
   },
   "g495": {
-    "trap": "时…时… alternates over a longer stretch: 时好时坏, 时快时慢. It is steadier than 忽…忽…, so it describes a period rather than a flicker."
+    "trap": "时…时… alternates over a longer stretch: 时好时坏, 时快时慢. It is steadier than 忽…忽…, so it describes a period rather than a flicker.",
+    "explanation": "时A时B describes alternation over time: 时好时坏 'up and down, good and bad by turns'."
   },
   "g496": {
-    "trap": "无…不… is a double negative meaning \"not one is left out\": 无微不至 is attentive to every detail. Reading 不 as a plain negation reverses the praise."
+    "trap": "无…不… is a double negative meaning \"not one is left out\": 无微不至 is attentive to every detail. Reading 不 as a plain negation reverses the praise.",
+    "explanation": "无A不B says every A is B: 无话不谈 'talk about everything with one another'."
   },
   "g497": {
-    "trap": "无…可… means there is nothing to do the action with or to: 无话可说, 无可奉告. It is written and final in tone, so it closes a matter rather than opening one."
+    "trap": "无…可… means there is nothing to do the action with or to: 无话可说, 无可奉告. It is written and final in tone, so it closes a matter rather than opening one.",
+    "explanation": "无A可B says there is no A available to do B: 无处可去 'nowhere to go', 无话可说 'nothing to say'."
   },
   "g498": {
-    "trap": "自…自… is usually a fault or an extreme: 自言自语, 自暴自弃, 自由自在. Both halves take the same verb, and the pair is fixed rather than freely built."
+    "trap": "自…自… is usually a fault or an extreme: 自言自语, 自暴自弃, 自由自在. Both halves take the same verb, and the pair is fixed rather than freely built.",
+    "explanation": "自A自B says someone acts on their own: 自言自语 'talk to oneself', 自觉自愿 'of one's own accord'."
   },
   "g499": {
     "trap": "不瞒你说 opens a frank admission: 不瞒你说，我也没去过. It is spoken, takes a comma, and cannot be used to open a formal statement."

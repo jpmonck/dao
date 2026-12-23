@@ -3016,5 +3016,545 @@
     "pattern": "Clause，以便 + Clause",
     "explanation": "以便 introduces a purpose that makes something easier: 以便日后联系 'so that we can get in touch later'.",
     "example_en": "Please leave your contact details so we can reach you later."
+  },
+  "g460": {
+    "title_en": "Prefixes 后- and 亲-",
+    "pattern": "后- / 亲- + Noun",
+    "explanation": "后- means 'post-', as in 后奥运时代; 亲- means 'pro-', as in 亲环境 'environmentally friendly'.",
+    "example_en": "Before work starts on an Olympic venue, the needs of the post-Games era must already be taken into account."
+  },
+  "g461": {
+    "title_en": "Suffixes -观, -鬼, -界, -然, -坛, -为, -制",
+    "pattern": "Root + Suffix",
+    "explanation": "These suffixes build nouns: 价值观 'values', 胆小鬼 'coward', 学术界 'academia', 忽然 'suddenly', 体坛 'sports world', 行为 'behaviour', 终身制 'life tenure'.",
+    "example_en": "Farmers today hold values, spending habits and ideas of beauty very different from the past."
+  },
+  "g462": {
+    "title_en": "Formal words 巴不得, 并非, 所谓, 予以…",
+    "pattern": "巴不得 / 并非 / 所谓 / 予以",
+    "explanation": "Formal and idiomatic words: 巴不得 'can't wait to', 并非 'is not', 除外 'except', 恨不得 'wish one could', 所谓 'so-called', 予以 'to grant, to give'.",
+    "example_en": "He can't wait to retire so he can travel about enjoying the mountains and rivers."
+  },
+  "g466": {
+    "title_en": "若干: several, a certain number",
+    "pattern": "若干 + Noun",
+    "explanation": "若干 is the formal word for 'several, a certain number of': 若干问题.",
+    "example_en": "Through heats, semi-finals and final the contest produced ten best singers and several outstanding ones."
+  },
+  "g467": {
+    "title_en": "Measure words 重, 截, 缕, 码, 枚, 摊, 丸, 则, 幢, 宗",
+    "pattern": "Number + Measure word + Noun",
+    "explanation": "Each noun takes its own measure word: 枚 for small objects like medals, 幢 for buildings, 则 for news items, 宗 for cases.",
+    "example_en": "The project's delay had several causes, including a short budget and too few staff."
+  },
+  "g468": {
+    "title_en": "Measure word 通: a whole bout of",
+    "pattern": "Verb + 一 + 通",
+    "explanation": "通 counts a whole bout of scolding, phoning or drumming: 批评了一通 'scolded him soundly'.",
+    "example_en": "Once the doctor had learned my eating habits he gave me a thorough scolding for not watching my mouth."
+  },
+  "g469": {
+    "title_en": "人次: person-times",
+    "pattern": "Number + 人次",
+    "explanation": "人次 counts visits by people: 一万人次 'ten thousand visits'.",
+    "example_en": "Tourism data show Liaoning received 171 million visits in the first quarter, up 68.2 per cent year on year."
+  },
+  "g477": {
+    "title_en": "乃: is precisely (literary)",
+    "pattern": "Noun + 乃 + Noun",
+    "explanation": "乃 is the literary 'is precisely, is indeed': 真乃一部佳作 'truly a fine work'.",
+    "example_en": "The plot is tight and every performance is strong — truly a gem of a film."
+  },
+  "g478": {
+    "title_en": "打: from (a time or place)",
+    "pattern": "打 + Time/Place + 起",
+    "explanation": "打 is the colloquial 从 'from': 打这天起 'from that day on'.",
+    "example_en": "From that day on, Xiao Zhao took his father's place and carried the whole family's burden."
+  },
+  "g481": {
+    "title_en": "Formal conjunctions 鉴于, 况且, 免得, 若, 倘若, 以防",
+    "pattern": "鉴于 / 况且 / 免得 / 若 / 倘若 / 以防",
+    "explanation": "鉴于 'in view of', 况且 'moreover', 免得 'so as not to', 若/倘若 'if', 以防 'in case'.",
+    "example_en": "In view of the frequent equipment failures lately, the technical department has decided to carry out a thorough overhaul of the equipment concerned."
+  },
+  "g482": {
+    "title_en": "Additive conjunctions 加之, 乃至, 且",
+    "pattern": "Clause，加之 / 乃至 / 且 + Clause",
+    "explanation": "加之 means 'in addition', 乃至 'and even', 且 'and' (literary).",
+    "example_en": "The air was damp and close, and the noise outside the window would not stop; she did not sleep a wink all night."
+  },
+  "g484": {
+    "title_en": "爱A不A: do it or not, as you please",
+    "pattern": "爱 + Verb + 不 + Verb",
+    "explanation": "爱A不A is dismissive: 'do A or don't, as you please'.",
+    "example_en": "Group-buy products are very cheap, but the trader is far from warm to customers using group-buy vouchers, always wearing the look of eat it or leave it, stay or don't, buy it or not."
+  },
+  "g485": {
+    "title_en": "半A半B: half A, half B",
+    "pattern": "半 + A + 半 + B",
+    "explanation": "半A半B describes a mixed or in-between state: 半信半疑 'half believing, half doubting', 半睡半醒 'half awake'.",
+    "example_en": "I've been under a lot of pressure at work these two days and have been half asleep half awake at night, so I'm in poor shape the next day."
+  },
+  "g486": {
+    "title_en": "不A不B: neither A nor B; not at all A",
+    "pattern": "不 + A + 不 + B",
+    "explanation": "不A不B pairs two words for an in-between middle: 不好不坏 'not good, not bad'; 不慌不忙 'unhurried'.",
+    "example_en": "It is exactly a month today since I opened the clothes shop; business is neither good nor bad."
+  },
+  "g487": {
+    "title_en": "不A而B: B without A",
+    "pattern": "不 + A + 而 + B",
+    "explanation": "不A而B says B happens without A: 不劳而获 'reap without sowing', 不约而同 'agree without prior arrangement'.",
+    "example_en": "After his promotion this professor ignored his unfinished employment contract, said not a word to anyone and simply left without notice."
+  },
+  "g488": {
+    "title_en": "东A西B: here and there",
+    "pattern": "东 + Verb + 西 + Verb",
+    "explanation": "东A西B says an action or movement goes all over the place: 东奔西走 'rush about'.",
+    "example_en": "These past months I have been rushing here and there, visiting almost every branch of the group — enough to show that I have kept my eye on the group's development."
+  },
+  "g489": {
+    "title_en": "非A非B: neither A nor B",
+    "pattern": "非 + A + 非 + B",
+    "explanation": "非A非B says something is neither A nor B: 非亲非故 'no relative or old friend'.",
+    "example_en": "He is no relative or old friend of mine, yet he has run about for my sake, and I am so moved I hardly know what to say."
+  },
+  "g490": {
+    "title_en": "忽A忽B: now A, now B",
+    "pattern": "忽 + A + 忽 + B",
+    "explanation": "忽A忽B describes quick alternation: 忽冷忽热 'hot and cold by turns'.",
+    "example_en": "That mountain road is treacherous, with one hairpin after another; the car wound along like a yangge dancer, up and down, left and right."
+  },
+  "g491": {
+    "title_en": "或A或B: some A, some B",
+    "pattern": "或 + A + 或 + B",
+    "explanation": "或A或B describes people or things in different states: 或坐或立 'some sitting, some standing'.",
+    "example_en": "The customers in the bar held their glasses, some sitting and some standing, each in a different pose."
+  },
+  "g492": {
+    "title_en": "可A可B: can be A or B",
+    "pattern": "可 + A + 可 + B",
+    "explanation": "可A可B says something can be A or B: 可有可无 'dispensable, nice to have or not'.",
+    "example_en": "Xiaowan felt not a particle of jealousy towards this brilliant colleague; from the first she admired her from the heart and cared for her sincerely, quite like a respected and loving elder sister."
+  },
+  "g493": {
+    "title_en": "连A带B: A-ing and B-ing together",
+    "pattern": "连 + A + 带 + B",
+    "explanation": "连A带B joins two actions happening together: 连说带笑 'talking and laughing'.",
+    "example_en": "A group of young people came towards us talking and laughing, and the whole street was suddenly full of cheerful noise."
+  },
+  "g494": {
+    "title_en": "七A八B: in a scattered, disorderly way",
+    "pattern": "七 + A + 八 + B",
+    "explanation": "七A八B describes messy or disorderly action: 七嘴八舌 'all talking at once', 七拐八绕 'winding around'.",
+    "example_en": "The driver didn't know the roads here well and wound about so much that he drove down to the seafront, and is now stuck in the mud."
+  },
+  "g495": {
+    "title_en": "时A时B: A at times, B at times",
+    "pattern": "时 + A + 时 + B",
+    "explanation": "时A时B describes alternation over time: 时好时坏 'up and down, good and bad by turns'.",
+    "example_en": "His health has been up and down lately, but so long as he can hold up he will certainly come to our wedding."
+  },
+  "g496": {
+    "title_en": "无A不B: not a single one that isn't B",
+    "pattern": "无 + A + 不 + B",
+    "explanation": "无A不B says every A is B: 无话不谈 'talk about everything with one another'.",
+    "example_en": "In just a few days we became friends who talked about everything, and the thought of parting made me sad."
+  },
+  "g497": {
+    "title_en": "无A可B: no A to B with",
+    "pattern": "无 + A + 可 + B",
+    "explanation": "无A可B says there is no A available to do B: 无处可去 'nowhere to go', 无话可说 'nothing to say'.",
+    "example_en": "The workplace is far from town and there is nowhere to go at rest time, so he can only fish to relieve the boredom."
+  },
+  "g498": {
+    "title_en": "自A自B: doing A to oneself",
+    "pattern": "自 + A + 自 + B",
+    "explanation": "自A自B says someone acts on their own: 自言自语 'talk to oneself', 自觉自愿 'of one's own accord'.",
+    "example_en": "This director studied abroad in his early years and has a formidable grounding in screenwriting; today's play is one he wrote and directed himself."
+  },
+  "g499": {
+    "title_en": "不瞒你说: to be frank",
+    "pattern": "不瞒你说，Clause",
+    "explanation": "不瞒你说 opens a candid remark: 'to be frank with you'.",
+    "example_en": "What you have said has really opened my eyes; to be frank, though I am a few years older than you, my understanding falls far short of yours."
+  },
+  "g504": {
+    "title_en": "归根到底: in the final analysis",
+    "pattern": "归根到底，Clause",
+    "explanation": "归根到底 sums up after reasoning: 'in the final analysis, after all'.",
+    "example_en": "Everything I have done — in the last analysis, was it not all for you?"
+  },
+  "g507": {
+    "title_en": "换句话说: in other words",
+    "pattern": "Clause，换句话说，Clause",
+    "explanation": "换句话说 restates what was just said in another way: 'in other words'.",
+    "example_en": "The great majority of Kashgar's people are Uyghur, with Han making up only ten per cent. In other words, only one in ten is Han."
+  },
+  "g510": {
+    "title_en": "老实说: honestly speaking",
+    "pattern": "老实说，Clause",
+    "explanation": "老实说 opens a blunt, honest remark: 'honestly speaking'.",
+    "example_en": "Honestly, I am deeply disappointed in you."
+  },
+  "g514": {
+    "title_en": "说真的: to tell the truth",
+    "pattern": "说真的，Clause",
+    "explanation": "说真的 opens a frank remark: 'to tell the truth, seriously'.",
+    "example_en": "Honestly, Lao Zhang, I'm really afraid of him! Not just me — everyone is. If he turns up, I won't be able to get a single word out."
+  },
+  "g515": {
+    "title_en": "退一步说: even putting it more mildly",
+    "pattern": "退一步说，Clause",
+    "explanation": "退一步说 concedes ground before making a point: 'even granting that, put more mildly'.",
+    "example_en": "Explaining to someone who simply dislikes maths why you fell in love with it is almost impossible. Going a step further, he couldn't even explain it clearly to himself."
+  },
+  "g521": {
+    "title_en": "综上所述: in summary",
+    "pattern": "综上所述，Clause",
+    "explanation": "综上所述 sums up what came before: 'to sum up, in summary'.",
+    "example_en": "Ecological economics holds that all economic activity takes place within an ecological-economic system, formed by the organic union of an ecosystem and an economic system. Economic activity goes on not only within the economic system but also within the ecosystem — that is, it is subject to the twin constraints of economic and ecological law. Some regions develop better than others and have broader prospects precisely because their leaders can both follow the laws of business and meet the natural law of ecological balance. In sum, creating economic benefit and strengthening a region's competitiveness cannot be separated from sustainable development, and the crux is whether people are using resources rationally and improving and protecting the environment."
+  },
+  "g523": {
+    "title_en": "总而言之: all in all",
+    "pattern": "总而言之，Clause",
+    "explanation": "总而言之 pulls the points together: 'all in all, in short'.",
+    "example_en": "In this age you can not only study on your own from books in the traditional way but also take MOOCs run by proper universities online, and even have the credits recognised afterwards. All in all, anyone determined to learn will certainly find a path of study that suits him, and so set out on a wonderful life."
+  },
+  "g524": {
+    "title_en": "X到这个地步/份上: to such a point",
+    "pattern": "Verb + 到 + 这个地步/份上",
+    "explanation": "It marks an extreme, usually regrettable degree: 闹到这个地步 'things got this far'.",
+    "example_en": "His intentions were good; he simply never imagined things would come to this pass."
+  },
+  "g525": {
+    "title_en": "X得要命/要死: terribly, to death",
+    "pattern": "Adj/Verb + 得 + 要命/要死",
+    "explanation": "得要命/要死 adds extreme degree: 喜欢得要命 'fond of to death'.",
+    "example_en": "He is desperately fond of his twin son and daughter."
+  },
+  "g526": {
+    "title_en": "连…都不/没…: not even…",
+    "pattern": "连 + Noun + 都不/没 + Verb",
+    "explanation": "连…都… stresses the extreme case: 连听都不听 'didn't even listen'.",
+    "example_en": "His son rang again, but he hung up without even listening and then left the receiver off the hook, so that his son could never get through again."
+  },
+  "g527": {
+    "title_en": "X就X个Y: if you do X, do it thoroughly",
+    "pattern": "Verb + 就 + Verb + 个 + Complement",
+    "explanation": "It urges doing something wholeheartedly: 玩就玩个痛快 'if you play, play properly'.",
+    "example_en": "If you are going to play, play properly — it's still a holiday tomorrow."
+  },
+  "g528": {
+    "title_en": "X了Y，Y了X: doing X and Y over and over",
+    "pattern": "Verb+了 + Noun，Noun+了 + Verb",
+    "explanation": "It describes two actions cycling back and forth: 晕船晕得… (晕了吐，吐了晕) 'seasick again and again'.",
+    "example_en": "Life at sea is no simple matter. These past days we were so seasick we ate and threw up, threw up and ate, with no appetite at all."
+  },
+  "g529": {
+    "title_en": "X也好，Y也罢: whether X or Y",
+    "pattern": "X 也好，Y 也罢",
+    "explanation": "X也好，Y也罢 says either way it makes no difference: 相信也好，不相信也罢.",
+    "example_en": "Believe it or not, I have never said a bad word about you behind your back."
+  },
+  "g530": {
+    "title_en": "别提（有）多…了: indescribably…",
+    "pattern": "别提（有）多 + Adj + 了",
+    "explanation": "It intensifies an adjective in an exclamation: 别提多伤心了 'you can't imagine how sad'.",
+    "example_en": "She did badly in this exam and cried for a whole day — you can't imagine how sad she was."
+  },
+  "g531": {
+    "title_en": "不亚于…: no less than…",
+    "pattern": "A 不亚于 B",
+    "explanation": "不亚于 says A is no less than B: 'second to none compared with'.",
+    "example_en": "From high on the Mutianyu stretch of the Great Wall it looks like a great winding dragon, in no way inferior to Badaling."
+  },
+  "g532": {
+    "title_en": "不知…是/才好: at a loss what to do",
+    "pattern": "不知 + Verb + 是/才好",
+    "explanation": "It expresses being at a loss: 不知怎么办才好 'not know what to do for the best'.",
+    "example_en": "Many young people have drive at work but are rather impetuous, and when they hit a setback they never know what to do."
+  },
+  "g533": {
+    "title_en": "动不动就…: at the slightest thing",
+    "pattern": "动不动就 + Verb",
+    "explanation": "动不动就 criticises doing something too easily or too often: 'at the slightest provocation'.",
+    "example_en": "That girl phones him at the slightest thing, till everyone assumes they are a couple."
+  },
+  "g534": {
+    "title_en": "动词+得个…: V to a thorough result",
+    "pattern": "Verb + 得个 + Result",
+    "explanation": "Verb + 得个 + complement gives a casual emphatic result: 输了个彻底 'lost completely'.",
+    "example_en": "Little Huang could never have imagined that this employment agreement would land him in court: besides twenty thousand yuan in penalty, he came away with a name for dishonesty."
+  },
+  "g536": {
+    "title_en": "该X（就）X，该Y（就）Y: do X when it's time",
+    "pattern": "该 + Verb +（就）+ Verb",
+    "explanation": "It says do each thing when its time comes: 该吃吃，该喝喝 'eat when it's time to eat'.",
+    "example_en": "Don't overthink things: eat when it's time to eat, drink when it's time to drink — the sky won't fall."
+  },
+  "g537": {
+    "title_en": "何至于…: how could it come to…",
+    "pattern": "何至于 + Verb",
+    "explanation": "何至于 asks in disbelief how things could have gone so far: 'why would it ever come to…'.",
+    "example_en": "If I could think of any other way, why would I come troubling you?"
+  },
+  "g538": {
+    "title_en": "仅次于X: second only to X",
+    "pattern": "A 仅次于 B",
+    "explanation": "仅次于 says A is second only to B in rank.",
+    "example_en": "In this private company his position is second only to the chairman's."
+  },
+  "g539": {
+    "title_en": "看在X的面子上: for X's sake",
+    "pattern": "看在 + Person + 的面子上",
+    "explanation": "看在X的面子上 says you do something out of regard for X.",
+    "example_en": "The only reason I let him off today is out of regard for you."
+  },
+  "g540": {
+    "title_en": "没什么+动词+头儿: nothing worth doing",
+    "pattern": "没什么 + Verb + 头儿",
+    "explanation": "It says something is not worth doing: 没什么吃头儿 'not worth eating'.",
+    "example_en": "I really don't think there's much worth eating in the dishes of posh restaurants; a plain home-style place at the roadside is far more satisfying."
+  },
+  "g541": {
+    "title_en": "没什么好+动词+的: nothing worth V-ing",
+    "pattern": "没什么好 + Verb + 的",
+    "explanation": "It dismisses the need for an action: 没什么好说的 'nothing more to say'.",
+    "example_en": "Stop explaining — there's nothing more to say between you and me."
+  },
+  "g542": {
+    "title_en": "莫过于…: nothing surpasses…",
+    "pattern": "莫过于 + Noun/Clause",
+    "explanation": "莫过于 says nothing surpasses it: 'the greatest … is'.",
+    "example_en": "Climbers can enjoy the stone inscriptions left by many famous calligraphers and painters. The densest cluster of inscriptions is none other than the cliff face we see before us."
+  },
+  "g543": {
+    "title_en": "你说你一个X，…: you, of all people…",
+    "pattern": "你说你一个 + Noun，…",
+    "explanation": "It reproaches someone by their own position: 你说你一个成年人 'you, an adult of all people'.",
+    "example_en": "You're an adult in your twenties, not a child — how is it you can't even speak clearly?"
+  },
+  "g544": {
+    "title_en": "什么A的B的: things like A and B",
+    "pattern": "什么 + A + 的 + B + 的",
+    "explanation": "什么A的B的 lists things loosely or dismissively: 'all that A and B stuff'.",
+    "example_en": "You know what I cannot bring myself to say; I can't explain our relationship to anyone. So whatever is good or bad I have to swallow and bear in silence."
+  },
+  "g545": {
+    "title_en": "视……而定: depending on…",
+    "pattern": "视 + Noun + 而定",
+    "explanation": "视…而定 says something is decided by a factor: 'depending on…'.",
+    "example_en": "This minimum-living-guarantee allowance is paid to low-income households, from five hundred to three thousand five hundred yuan each depending on household income."
+  },
+  "g546": {
+    "title_en": "谈何……: how can one speak of…",
+    "pattern": "谈何 + Verb/Noun",
+    "explanation": "谈何 asks rhetorically how something could even be discussed: 谈何容易 'easier said than done'.",
+    "example_en": "A dozen or so years ago the county had more than twenty primary schools, most of them with dilapidated buildings and worn-out facilities. In such conditions, what talk could there be of quality education?"
+  },
+  "g547": {
+    "title_en": "无非/不过/只是……罢了/而已: nothing more than…",
+    "pattern": "无非 / 不过 / 只是 + Clause + 罢了/而已",
+    "explanation": "The frame downplays significance: 'nothing more than…, that's all'.",
+    "example_en": "He has nothing but a little cleverness; he is far from a genius."
+  },
+  "g548": {
+    "title_en": "想X之所想，急X之所急: share X's every concern",
+    "pattern": "想 + X + 之所想，急 + X + 之所急",
+    "explanation": "It says you think what X thinks and worry what X worries: total devotion to someone's needs.",
+    "example_en": "Leading cadres must have no self-seeking thoughts, but serve the people wholeheartedly — thinking what the people think and anxious for what the people are anxious about."
+  },
+  "g549": {
+    "title_en": "向……致以……: extend (greetings) to…",
+    "pattern": "向 + Person + 致以 + Noun",
+    "explanation": "致以 is the formal phrase for offering greetings, thanks or respects: 致以问候 'extend regards'.",
+    "example_en": "We hereby send our most sincere greetings to our readers, and thank you all for your support, encouragement and criticism of this journal over the past year."
+  },
+  "g550": {
+    "title_en": "要X有/没X…: have everything / nothing one asks for",
+    "pattern": "要 + A + 有/没 + A，要 + B + 有/没 + B",
+    "explanation": "It says someone has (or lacks) everything they could ask for: 要长相没长相，要身材没身材.",
+    "example_en": "I have neither looks nor figure — how could I ever be a star?"
+  },
+  "g551": {
+    "title_en": "因……而……: because of…, therefore…",
+    "pattern": "因 + Cause + 而 + Result",
+    "explanation": "It links a cause to its result: 因一时冲动而犯错 'err because of a moment's impulse'.",
+    "example_en": "Seeing how others ended up, Manager Yu felt very lucky not to have made a great mistake in a moment of impulse."
+  },
+  "g552": {
+    "title_en": "有何X: what X is there?",
+    "pattern": "有何 + Noun",
+    "explanation": "有何 is the formal 'what … is there?': 有何看法 'what is your view?'.",
+    "example_en": "If the government cannot lift the people out of poverty on local strength alone, what is wrong with bringing in outside resources?"
+  },
+  "g554": {
+    "title_en": "（在）……之余: in the time left over from…",
+    "pattern": "在 + Verb/Noun + 之余",
+    "explanation": "It says 'in the time left over from something' or 'beyond doing something'.",
+    "example_en": "After his promotion work grew busier by the day, and he could publish only in his spare time."
+  },
+  "g555": {
+    "title_en": "值此……之际: on the occasion of…",
+    "pattern": "值此 + Event + 之际",
+    "explanation": "It is a ceremonial opener: 'on the occasion of…'.",
+    "example_en": "On the occasion of the Spring Festival, we sincerely thank you for your constant care and support of our company!"
+  },
+  "g556": {
+    "title_en": "A+形容词+于/过+B: literary comparison",
+    "pattern": "A + Adj + 于/过 + B",
+    "explanation": "于 and 过 after an adjective compare A with B in writing: 高于 'higher than', 强过 'stronger than'.",
+    "example_en": "The new titanium-alloy doors and windows are not only handsome but far outlast iron and aluminium-alloy ones."
+  },
+  "g557": {
+    "title_en": "一来……，二来……: for one thing…, for another…",
+    "pattern": "一来 A，二来 B",
+    "explanation": "It lists reasons in order: 'for one thing A, for another B'.",
+    "example_en": "Though he is hesitating, for now he won't tell her they're finished: first, he can't bear to; second, after all these years he is more or less used to it; third, he's afraid of what people would say."
+  },
+  "g558": {
+    "title_en": "一则……，二则……: first…, second…",
+    "pattern": "一则 A，二则 B",
+    "explanation": "It is the formal listing of reasons: 'firstly…, secondly…'.",
+    "example_en": "This medicine is, first, very expensive; second, in short supply; third, has marked side effects — and so is hard to promote."
+  },
+  "g559": {
+    "title_en": "所谓……，就是……: what is called X is…",
+    "pattern": "所谓 A，就是 B",
+    "explanation": "It defines a term: 'what is called A is precisely B'.",
+    "example_en": "Suede-effect paint is simply a new decorative material with a superb visual effect that doesn't cause dizziness, soft and springy to the touch."
+  },
+  "g560": {
+    "title_en": "或……，或……: either… or…",
+    "pattern": "或 A，或 B",
+    "explanation": "It is the literary alternative listing: 'either… or…'.",
+    "example_en": "A life may be full of setbacks or plain sailing. Those who suffer setbacks have their character tempered; those always on an even keel are often simple-minded."
+  },
+  "g561": {
+    "title_en": "宁可/宁愿……，也不……: would rather… than…",
+    "pattern": "宁可/宁愿 A，也不 B",
+    "explanation": "It states a preference by rejecting B: 'would rather A than B'.",
+    "example_en": "In the first half of this year the shop's turnover was as much as 2.5 million yuan, yet profit was only ten thousand-odd. The manager said: We would rather have less profit than forget our purpose of serving customers."
+  },
+  "g562": {
+    "title_en": "与其……，宁愿/宁可……: rather than…, better to…",
+    "pattern": "与其 A，宁愿/宁可 B",
+    "explanation": "It compares and picks B over A: 'rather than A, would prefer B'.",
+    "example_en": "Rather than sit here letting my imagination run wild, I would rather go and ask him face to face."
+  },
+  "g563": {
+    "title_en": "X（倒）是X（了），……: X it is, but…",
+    "pattern": "X（倒）是X（了），Clause",
+    "explanation": "It concedes X is true before adding a reservation: 好吃是好吃，不过… 'tasty it is, but…'.",
+    "example_en": "Chongqing hotpot is tasty enough, but for anyone not used to numbing spice it may be hard to get down."
+  },
+  "g564": {
+    "title_en": "别看……，……: despite appearances…",
+    "pattern": "别看 + Clause，Clause",
+    "explanation": "别看 says 'never mind that…, despite appearances…'.",
+    "example_en": "Young as he is, his ambitions are large."
+  },
+  "g565": {
+    "title_en": "虽说……，但/可……: though…, yet…",
+    "pattern": "虽说 A，但/可 B",
+    "explanation": "虽说 is the spoken 'although', paired with 但 or 可 in the second half.",
+    "example_en": "Poor as my health is, I will not give up the ideal I have held all along."
+  },
+  "g566": {
+    "title_en": "无论……与否，都……: whether or not…",
+    "pattern": "无论 + Clause + 与否，都 + Clause",
+    "explanation": "与否 is the written 'or not': 无论同意与否 'whether you agree or not'.",
+    "example_en": "Whether you agree or not, he will handle this according to his own plan."
+  },
+  "g567": {
+    "title_en": "凡……（者），均（可）……: all who…",
+    "pattern": "凡 + Clause +（者），均（可）+ Clause",
+    "explanation": "凡…均… is the formal 'everyone/everything that… all…'.",
+    "example_en": "The competition offers first, second and third prizes and awards of merit; every winner receives a certificate of honour."
+  },
+  "g568": {
+    "title_en": "假若/假使……，……: if, supposing…",
+    "pattern": "假若/假使 A，B",
+    "explanation": "假若 and 假使 are the literary 'if, supposing'.",
+    "example_en": "If you don't want to stay at home, you can stroll by the lake, or drink tea and play chess in the park."
+  },
+  "g569": {
+    "title_en": "幸亏/幸好……，不然/否则……: luckily…, otherwise…",
+    "pattern": "幸亏/幸好 A，不然/否则 B",
+    "explanation": "It credits luck for avoiding B: 'luckily A, otherwise B'.",
+    "example_en": "Good thing you brought me lunch today, or I would have had nothing to do but go hungry."
+  },
+  "g570": {
+    "title_en": "纵然/纵使……，也……: even if…, still…",
+    "pattern": "纵然/纵使 A，也 B",
+    "explanation": "纵然 and 纵使 are the literary 'even if', paired with 也.",
+    "example_en": "Even though no one cheered him on, he still took first place in this leg of the race."
+  },
+  "g571": {
+    "title_en": "（因）……，故……: because…, therefore…",
+    "pattern": "因 A，故 B",
+    "explanation": "故 is the literary 'therefore': 'because A, therefore B'.",
+    "example_en": "The wise see through things, and so do not contend; the open-hearted take things in their stride, and so do not fight."
+  },
+  "g572": {
+    "title_en": "……，以至（于）……: to the point that…",
+    "pattern": "Clause，以至（于）+ Clause",
+    "explanation": "以至 introduces a result pushed to an extreme: 'to the point that'.",
+    "example_en": "Since this targeted drug appeared, its cancer-fighting powers have been exalted to the skies, to the point where its price on the black market has been driven above a million."
+  },
+  "g573": {
+    "title_en": "别说……，都/也……: to say nothing of…",
+    "pattern": "别说 A，B + 都/也 + Verb",
+    "explanation": "别说 A 都 B: 'to say nothing of A, even B…'.",
+    "example_en": "Never mind undergraduates — even graduate students find this book heavy going."
+  },
+  "g574": {
+    "title_en": "……不说，还……: not only…, but also…",
+    "pattern": "Clause + 不说，还 + Clause",
+    "explanation": "…不说，还… piles on a further point: 'not only…, but also…'.",
+    "example_en": "Not only do you stay at our house eating and drinking for free — you make trouble for us as well."
+  },
+  "g575": {
+    "title_en": "连……都……，更不用说……了: even…, let alone…",
+    "pattern": "连 A 都 B，更不用说 C 了",
+    "explanation": "It escalates from A to C: 'even A…, let alone C'.",
+    "example_en": "Even the teacher needs ages to work out how to solve this problem, let alone the students."
+  },
+  "g576": {
+    "title_en": "……尚且……，（更）何况……: even…, how much more so…",
+    "pattern": "A 尚且 B，何况 C",
+    "explanation": "It argues a fortiori: 'even A is B, how much more so C'.",
+    "example_en": "Films and television like this are not fit for adults to watch, still less for children who have seen so little of the world."
+  },
+  "g577": {
+    "title_en": "……，更不用说……了: …, let alone…",
+    "pattern": "Clause，更不用说 + Clause + 了",
+    "explanation": "更不用说 adds a stronger case: 'not to mention, let alone'.",
+    "example_en": "Music played too loud damages even an adult's hearing, let alone a baby's. So when letting small children listen, keep the volume moderate."
+  },
+  "g578": {
+    "title_en": "为（了）……起见: for the sake of…",
+    "pattern": "为（了）+ Noun + 起见",
+    "explanation": "It states the purpose or reason: 为安全起见 'for safety's sake'.",
+    "example_en": "A super typhoon will make landfall at Pudong; for safety's sake some trains in the Yangtze River Delta will be suspended."
+  },
+  "g579": {
+    "title_en": "……，以……: so as to…",
+    "pattern": "Clause，以 + Verb",
+    "explanation": "以 before a verb introduces the purpose: 'so as to, in order to'.",
+    "example_en": "After listening widely to views from all sides, the Ministry of Industry and Information Technology decided to carry out a broadband speed-up plan so that our connection speeds match the international average."
+  },
+  "g580": {
+    "title_en": "非得……才……: only when… will…",
+    "pattern": "非得 A 才 B",
+    "explanation": "It says B happens only when A: 'it takes A before B'.",
+    "example_en": "Why was it that all my persuading beforehand came to nothing, and you will only reflect once a great mistake has been made?"
+  },
+  "g581": {
+    "title_en": "任……也……: no matter who/what…, still…",
+    "pattern": "任 + Question word + 也 + Verb",
+    "explanation": "任…也… says nobody/nothing can do it: 任谁也哄不好 'no one can soothe her'.",
+    "example_en": "Once his little daughter starts crying, no one can soothe her."
   }
 }
