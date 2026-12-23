@@ -13,7 +13,7 @@
     "droppedWithoutGloss": 9996,
     "droppedUnreadable": 415,
     "droppedOutsideRange": 10,
-    "sharedGlosses": 3243
+    "sharedGlosses": 3241
   },
   "entries": [
     {
@@ -4931,7 +4931,7 @@
     {
       "hanzi": "本",
       "pinyin": "běn",
-      "gloss": "classifier for books and similar…",
+      "gloss": "classifier for books",
       "count": 10179,
       "rank": 615,
       "band": 1
@@ -30475,7 +30475,7 @@
     {
       "hanzi": "外婆",
       "pinyin": "wài pó",
-      "gloss": "mother's mother",
+      "gloss": "maternal grandmother",
       "count": 1199,
       "rank": 3808,
       "band": 5
@@ -35939,7 +35939,7 @@
     {
       "hanzi": "外公",
       "pinyin": "wài gōng",
-      "gloss": "mother's father",
+      "gloss": "maternal grandfather",
       "count": 979,
       "rank": 4491,
       "band": 5
@@ -41379,7 +41379,7 @@
     {
       "hanzi": "活该",
       "pinyin": "huó gāi",
-      "gloss": "serve sb right",
+      "gloss": "serve you right",
       "count": 806,
       "rank": 5171,
       "band": 7
@@ -58659,7 +58659,7 @@
     {
       "hanzi": "焦点",
       "pinyin": "jiāo diǎn",
-      "gloss": "focal point",
+      "gloss": "focus",
       "count": 495,
       "rank": 7331,
       "band": 6
@@ -70219,7 +70219,7 @@
     {
       "hanzi": "品",
       "pinyin": "pǐn",
-      "gloss": "article",
+      "gloss": "product",
       "count": 385,
       "rank": 8776,
       "band": 5
@@ -74923,7 +74923,7 @@
     {
       "hanzi": "冷却",
       "pinyin": "lěng què",
-      "gloss": "to cool",
+      "gloss": "to cool down",
       "count": 348,
       "rank": 9364,
       "band": 7
@@ -75683,7 +75683,7 @@
     {
       "hanzi": "海绵",
       "pinyin": "hǎi mián",
-      "gloss": "sea sponge",
+      "gloss": "sponge",
       "count": 343,
       "rank": 9459,
       "band": 7
@@ -84235,7 +84235,7 @@
     {
       "hanzi": "梦寐以求",
       "pinyin": "mèng mèi yǐ qiú",
-      "gloss": "to yearn for sth even in one's…",
+      "gloss": "to crave",
       "count": 291,
       "rank": 10528,
       "band": 7
@@ -92947,7 +92947,7 @@
     {
       "hanzi": "光环",
       "pinyin": "guāng huán",
-      "gloss": "ring of light",
+      "gloss": "halo",
       "count": 250,
       "rank": 11617,
       "band": 7
@@ -97611,7 +97611,7 @@
     {
       "hanzi": "匹",
       "pinyin": "pǐ",
-      "gloss": "classifier for horses",
+      "gloss": "classifier for horses and bolts…",
       "count": 232,
       "rank": 12200,
       "band": 5
@@ -108755,7 +108755,7 @@
     {
       "hanzi": "姥姥",
       "pinyin": "lǎo lao",
-      "gloss": "mother's mother",
+      "gloss": "maternal grandmother",
       "count": 194,
       "rank": 13593,
       "band": 5
@@ -111451,7 +111451,7 @@
     {
       "hanzi": "路途",
       "pinyin": "lù tú",
-      "gloss": "route",
+      "gloss": "journey",
       "count": 186,
       "rank": 13930,
       "band": 7
@@ -112419,7 +112419,7 @@
     {
       "hanzi": "批",
       "pinyin": "pī",
-      "gloss": "classifier for batches",
+      "gloss": "classifier for batches and lots",
       "count": 183,
       "rank": 14051,
       "band": 5
@@ -120211,7 +120211,7 @@
     {
       "hanzi": "冷气",
       "pinyin": "lěng qì",
-      "gloss": "cold air",
+      "gloss": "air conditioning",
       "count": 163,
       "rank": 15025,
       "band": 7
@@ -142235,7 +142235,7 @@
     {
       "hanzi": "登顶",
       "pinyin": "dēng dǐng",
-      "gloss": "to get to the top",
+      "gloss": "to reach the summit",
       "count": 122,
       "rank": 17778,
       "band": 7
@@ -143243,7 +143243,7 @@
     {
       "hanzi": "萌芽",
       "pinyin": "méng yá",
-      "gloss": "to germinate",
+      "gloss": "to sprout",
       "count": 121,
       "rank": 17904,
       "band": 7

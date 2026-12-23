@@ -47,9 +47,10 @@
   },
   "只": {
     "meanings": [
-      "classifier for certain animals"
+      "classifier for certain animals (一只猫)",
+      "only; merely"
     ],
-    "note": "Keep the HSK 1 classifier reading clear."
+    "note": "HSK 1: lead with the animal measure word."
   },
   "中": {
     "meanings": [
@@ -494,11 +495,10 @@
   },
   "本": {
     "meanings": [
-      "classifier for books and similar items",
-      "root",
-      "origin"
+      "classifier for books, notebooks and bound volumes (一本书)",
+      "root; origin; this"
     ],
-    "note": "HSK 1 uses 本 as a book classifier."
+    "note": "HSK 1-5: lead with the measure-word sense taught in the course."
   },
   "他": {
     "meanings": [
@@ -1660,9 +1660,10 @@
   },
   "总": {
     "meanings": [
-      "always (bound form)"
+      "always; invariably",
+      "total; overall"
     ],
-    "note": "总 is bound; 总是 is the adverb."
+    "note": "HSK 3: 总 is 'always'."
   },
   "感冒": {
     "meanings": [
@@ -1695,10 +1696,10 @@
   },
   "位": {
     "meanings": [
-      "polite classifier for people",
-      "position"
+      "polite classifier for people (一位老师)",
+      "position; place"
     ],
-    "note": "Taught as 这位是… ('this is…'), a polite counter for people. The literal sense 'position' is useless in that sentence."
+    "note": "HSK 2: lead with the polite measure word."
   },
   "发": {
     "meanings": [
@@ -1842,11 +1843,10 @@
   },
   "条": {
     "meanings": [
-      "classifier for long thin things",
-      "strip",
-      "item"
+      "classifier for long thin things (一条路, 一条鱼)",
+      "strip; item"
     ],
-    "note": "HSK 条 is the classifier 一条. The dictionary leads with the noun 'strip'."
+    "note": "HSK 2: lead with the measure word."
   },
   "场": {
     "meanings": [
@@ -1874,17 +1874,16 @@
   },
   "或": {
     "meanings": [
-      "or (bound form)"
+      "or; either"
     ],
-    "note": "或 is written style; 或者 is what people say."
+    "note": "HSK 3: 或 is 'or'."
   },
   "张": {
     "meanings": [
-      "classifier for flat things",
-      "to open",
-      "surname"
+      "classifier for flat things (一张桌子, 一张纸)",
+      "to open; to spread"
     ],
-    "note": "HSK 张 is the flat-thing classifier. The dictionary leads with the verb 'to open up'."
+    "note": "HSK 3: lead with the flat-things measure word."
   },
   "进": {
     "meanings": [
@@ -2072,9 +2071,10 @@
   },
   "外": {
     "meanings": [
-      "outside (bound form)"
+      "outside; out",
+      "foreign; external"
     ],
-    "note": "外 is a bound form; 外边 is the standalone word for outside."
+    "note": "HSK 1: 外 is 'outside'."
   },
   "外边": {
     "meanings": [
@@ -2144,9 +2144,9 @@
   },
   "出": {
     "meanings": [
-      "to go out (bound form)"
+      "to go out; to come out; to exit"
     ],
-    "note": "出 is a direction bound into compounds; 出门 and 出去 are the usable words."
+    "note": "HSK 2: 出 is 'to go out'."
   },
   "出门": {
     "meanings": [
@@ -2198,9 +2198,9 @@
   },
   "北": {
     "meanings": [
-      "north (bound form)"
+      "north"
     ],
-    "note": "北 is a bound direction; 北方 is the region."
+    "note": "HSK 3: 北 is north."
   },
   "北方": {
     "meanings": [
@@ -2216,9 +2216,9 @@
   },
   "东": {
     "meanings": [
-      "east (bound form)"
+      "east"
     ],
-    "note": "东 is bound; 东方 is the direction as a noun."
+    "note": "HSK 3: 东 is east."
   },
   "或者": {
     "meanings": [
@@ -2240,9 +2240,9 @@
   },
   "练": {
     "meanings": [
-      "to practise (bound form)"
+      "to practise; to drill"
     ],
-    "note": "练 is bound to its object; 练习 is the standalone verb."
+    "note": "HSK 3: 练 is 'to practise'."
   },
   "练习": {
     "meanings": [
@@ -2252,15 +2252,15 @@
   },
   "聊": {
     "meanings": [
-      "to chat (bound form)"
+      "to chat; to talk"
     ],
-    "note": "聊 is bound; 聊天儿 is the usable verb."
+    "note": "HSK 3: 聊 is 'to chat'."
   },
   "南": {
     "meanings": [
-      "south (bound form)"
+      "south"
     ],
-    "note": "南 is bound; 南方 is the region."
+    "note": "HSK 3: 南 is south."
   },
   "南方": {
     "meanings": [
@@ -2432,9 +2432,9 @@
   },
   "匹": {
     "meanings": [
-      "classifier for horses, mules and bolts of cloth"
+      "classifier for horses and bolts of cloth (一匹马)"
     ],
-    "note": "The raw entry mixes two classifiers and a Taiwan pronunciation note."
+    "note": "HSK 5: lead with the horse measure word."
   },
   "签|1": {
     "meanings": [
@@ -2874,10 +2874,10 @@
   },
   "间": {
     "meanings": [
-      "classifier for rooms",
-      "between"
+      "classifier for rooms (一间房)",
+      "between; among; room"
     ],
-    "note": "Taught with 房间; the learner needs the counter."
+    "note": "HSK 2: lead with the room measure word."
   },
   "离": {
     "meanings": [
@@ -3230,10 +3230,10 @@
   },
   "件": {
     "meanings": [
-      "classifier for clothes, events, and things",
-      "item; matter"
+      "classifier for clothes, events and matters (一件衣服)",
+      "item; piece"
     ],
-    "note": "HSK 1 件 is the measure word 一件衣服. Lead with the counter."
+    "note": "HSK 1: lead with the measure-word sense."
   },
   "也": {
     "meanings": [
@@ -3773,10 +3773,10 @@
   },
   "封": {
     "meanings": [
-      "classifier for letters",
+      "classifier for letters (一封信)",
       "to seal"
     ],
-    "note": "HSK 3 封 is the counter in 一封信. Lead with it."
+    "note": "HSK 3: lead with the letter measure word."
   },
   "该": {
     "meanings": [
@@ -4323,10 +4323,10 @@
   },
   "批": {
     "meanings": [
-      "classifier for batches, lots",
-      "to criticise; to comment on"
+      "classifier for batches and lots (一批货)",
+      "to criticise; to approve (批准)"
     ],
-    "note": "HSK 5 批 counts batches (一批货) and means 'to criticise'. The dictionary leads with two rare senses."
+    "note": "HSK 5: lead with the measure word."
   },
   "套": {
     "meanings": [
@@ -5041,11 +5041,10 @@
   },
   "架": {
     "meanings": [
-      "classifier for planes, machines and frames",
-      "frame; rack",
-      "to support"
+      "classifier for planes, machines and frames (一架飞机)",
+      "frame; rack; to support"
     ],
-    "note": "HSK 5 架 counts planes and machines (一架飞机). Lead with the measure word."
+    "note": "HSK 5: lead with the measure word."
   },
   "较": {
     "meanings": [
@@ -6158,9 +6157,9 @@
   },
   "枚": {
     "meanings": [
-      "classifier for small round objects (coins, rings, medals, rockets)"
+      "classifier for small round objects (coins, rings, medals)"
     ],
-    "note": "HSK 7: lead with the measure word, concise."
+    "note": "HSK 7: lead with the measure word."
   },
   "美中不足": {
     "meanings": [
@@ -6555,5 +6554,267 @@
       "zongzi; glutinous rice dumpling wrapped in leaves"
     ],
     "note": "HSK 6: concise learner gloss."
+  },
+  "咖啡": {
+    "meanings": [
+      "coffee"
+    ],
+    "note": "HSK 2: 咖啡 is coffee."
+  },
+  "辆": {
+    "meanings": [
+      "classifier for vehicles (一辆车)"
+    ],
+    "note": "HSK 3: lead with the vehicle measure word."
+  },
+  "啤酒": {
+    "meanings": [
+      "beer"
+    ],
+    "note": "HSK 3: 啤酒 is beer."
+  },
+  "吨": {
+    "meanings": [
+      "ton"
+    ],
+    "note": "HSK 5: 吨 is a ton."
+  },
+  "老公": {
+    "meanings": [
+      "husband"
+    ],
+    "note": "HSK 5: 老公 is husband."
+  },
+  "老婆": {
+    "meanings": [
+      "wife"
+    ],
+    "note": "HSK 5: 老婆 is wife."
+  },
+  "姥姥": {
+    "meanings": [
+      "maternal grandmother; grandma (mother's mother)"
+    ],
+    "note": "HSK 5: 姥姥 is maternal grandmother."
+  },
+  "外公": {
+    "meanings": [
+      "maternal grandfather; grandpa (mother's father)"
+    ],
+    "note": "HSK 5: 外公 is maternal grandfather."
+  },
+  "外婆": {
+    "meanings": [
+      "maternal grandmother; grandma (mother's mother)"
+    ],
+    "note": "HSK 5: 外婆 is maternal grandmother."
+  },
+  "逻辑": {
+    "meanings": [
+      "logic"
+    ],
+    "note": "HSK 5: 逻辑 is logic."
+  },
+  "目光": {
+    "meanings": [
+      "gaze; attention; look in one's eyes"
+    ],
+    "note": "HSK 5: 目光 is gaze or attention."
+  },
+  "品": {
+    "meanings": [
+      "product; article; item",
+      "quality; grade"
+    ],
+    "note": "HSK 5: 品 is a product or article."
+  },
+  "舞台": {
+    "meanings": [
+      "stage; arena"
+    ],
+    "note": "HSK 5: 舞台 is the stage."
+  },
+  "增": {
+    "meanings": [
+      "to increase; to add"
+    ],
+    "note": "HSK 5: 增 is 'to increase'."
+  },
+  "栋": {
+    "meanings": [
+      "classifier for houses or buildings (一栋楼)"
+    ],
+    "note": "HSK 6: lead with the building measure word."
+  },
+  "概率": {
+    "meanings": [
+      "probability; chance"
+    ],
+    "note": "HSK 6: 概率 is probability."
+  },
+  "焦点": {
+    "meanings": [
+      "focus; focal point; centre of attention"
+    ],
+    "note": "HSK 6: 焦点 is focus or focal point."
+  },
+  "就算": {
+    "meanings": [
+      "even if"
+    ],
+    "note": "HSK 6: 就算 is 'even if'."
+  },
+  "桥梁": {
+    "meanings": [
+      "bridge"
+    ],
+    "note": "HSK 6: 桥梁 is a bridge."
+  },
+  "艘": {
+    "meanings": [
+      "classifier for ships (一艘船)"
+    ],
+    "note": "HSK 6: lead with the ship measure word."
+  },
+  "登顶": {
+    "meanings": [
+      "to reach the summit; to reach the top"
+    ],
+    "note": "HSK 7: 登顶 is reaching the top."
+  },
+  "负重": {
+    "meanings": [
+      "to carry a heavy load; to bear a burden"
+    ],
+    "note": "HSK 7: 负重 is carrying a load."
+  },
+  "概": {
+    "meanings": [
+      "general; approximate",
+      "without exception; all"
+    ],
+    "note": "HSK 7: 概 is general or approximate."
+  },
+  "光环": {
+    "meanings": [
+      "halo; ring of light; glory"
+    ],
+    "note": "HSK 7: 光环 is a halo or ring of light."
+  },
+  "海绵": {
+    "meanings": [
+      "sponge"
+    ],
+    "note": "HSK 7: 海绵 is a sponge."
+  },
+  "狐狸": {
+    "meanings": [
+      "fox"
+    ],
+    "note": "HSK 7: 狐狸 is a fox."
+  },
+  "活该": {
+    "meanings": [
+      "serve you right; well deserved"
+    ],
+    "note": "HSK 7: 活该 means 'serve you right'."
+  },
+  "界": {
+    "meanings": [
+      "boundary; border",
+      "field; world; circle (领域)"
+    ],
+    "note": "HSK 7: 界 is a boundary or a field."
+  },
+  "垮": {
+    "meanings": [
+      "to collapse; to break down"
+    ],
+    "note": "HSK 7: 垮 is to collapse."
+  },
+  "冷气": {
+    "meanings": [
+      "air conditioning; air conditioner"
+    ],
+    "note": "HSK 7: 冷气 is air conditioning."
+  },
+  "冷却": {
+    "meanings": [
+      "to cool down; cooling"
+    ],
+    "note": "HSK 7: 冷却 is to cool down."
+  },
+  "立方": {
+    "meanings": [
+      "cube; cubic (measure)"
+    ],
+    "note": "HSK 7: 立方 is cube or cubic."
+  },
+  "路途": {
+    "meanings": [
+      "journey; road; distance"
+    ],
+    "note": "HSK 7: 路途 is a journey or road."
+  },
+  "萌芽": {
+    "meanings": [
+      "to sprout; bud; to begin to emerge"
+    ],
+    "note": "HSK 7: 萌芽 is to sprout."
+  },
+  "亩": {
+    "meanings": [
+      "classifier for fields (a unit of land area)"
+    ],
+    "note": "HSK 7: 亩 is a land measure word."
+  },
+  "腔": {
+    "meanings": [
+      "cavity (of the mouth or body)",
+      "accent; tone of voice (口音)"
+    ],
+    "note": "HSK 7: 腔 is a cavity or accent."
+  },
+  "嫂子": {
+    "meanings": [
+      "older brother's wife; sister-in-law"
+    ],
+    "note": "HSK 7: 嫂子 is an older brother's wife."
+  },
+  "筛": {
+    "meanings": [
+      "sieve; to sieve; to sift"
+    ],
+    "note": "HSK 7: 筛 is a sieve or to sift."
+  },
+  "渗透": {
+    "meanings": [
+      "to permeate; to seep into; infiltration"
+    ],
+    "note": "HSK 7: 渗透 is to permeate."
+  },
+  "腾": {
+    "meanings": [
+      "to gallop; to soar; to make room; to vacate"
+    ],
+    "note": "HSK 7: 腾 is to gallop or soar, or to clear space."
+  },
+  "锦上添花": {
+    "meanings": [
+      "to add flowers to brocade; to make something good even better"
+    ],
+    "note": "HSK 7 idiom: concise gloss."
+  },
+  "井底之蛙": {
+    "meanings": [
+      "a frog at the bottom of a well; someone with a narrow outlook"
+    ],
+    "note": "HSK 7 idiom: concise gloss."
+  },
+  "梦寐以求": {
+    "meanings": [
+      "to crave; to dream of (something day and night)"
+    ],
+    "note": "HSK 7 idiom: concise gloss."
   }
 }
