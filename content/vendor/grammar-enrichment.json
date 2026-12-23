@@ -102,7 +102,7 @@
     "example_en": "Is this your phone?"
   },
   "g025": {
-    "title_en": "Aspect particle 了",
+    "title_en": "了 for a completed action",
     "pattern": "Verb + 了 (+ Object)",
     "explanation": "The particle 了 after a verb marks an action as completed or realized.",
     "example_en": "Today we learned ten Chinese characters."
@@ -120,7 +120,7 @@
     "example_en": "older brothers and sisters, today and tomorrow, have or not"
   },
   "g029": {
-    "title_en": "Modifier-head phrase",
+    "title_en": "Describing a noun with 的",
     "pattern": "Modifier + (的) + Head",
     "explanation": "A modifier-head phrase puts a describing word before the noun or verb it limits.",
     "example_en": "a good friend, my schoolbag, like very much"
@@ -132,7 +132,7 @@
     "example_en": "buy things, return to school, go to the company"
   },
   "g031": {
-    "title_en": "Subject-predicate phrase",
+    "title_en": "Building a sentence: subject + comment",
     "pattern": "Subject + Predicate",
     "explanation": "A subject-predicate phrase has its own subject and predicate but does not form a full sentence.",
     "example_en": "we study, the child is happy, the room is big"
@@ -162,13 +162,13 @@
     "example_en": "The movie is very good."
   },
   "g036": {
-    "title_en": "Nominal predicate",
+    "title_en": "Saying what something is: subject + noun",
     "pattern": "Subject + Noun phrase",
     "explanation": "A noun, pronoun, numeral, or measure phrase can serve directly as the predicate, mainly for dates, age, and price.",
     "example_en": "Tomorrow is Wednesday."
   },
   "g037": {
-    "title_en": "Verbal predicate",
+    "title_en": "Saying what happens: subject + verb",
     "pattern": "Subject + Verb/Adjective (+ Object)",
     "explanation": "A verb or adjective phrase can serve as the predicate of a sentence.",
     "example_en": "The teacher has come."
@@ -192,7 +192,7 @@
     "example_en": "They are all Chinese students."
   },
   "g041": {
-    "title_en": "Action-count complement",
+    "title_en": "Counting how often (次/下/遍)",
     "pattern": "Verb + Number + 次/下/遍",
     "explanation": "A verb plus a number and an action measure word states how many times an action happens.",
     "example_en": "Take a short rest."
@@ -252,13 +252,13 @@
     "example_en": "There is a bookstore outside the school."
   },
   "g056": {
-    "title_en": "Serial verb: purpose",
+    "title_en": "Two verbs: purpose (去吃饭)",
     "pattern": "Verb1 + Verb2 (purpose)",
     "explanation": "Two verb phrases in sequence describe an action and the purpose it serves.",
     "example_en": "I came to China to study Chinese."
   },
   "g057": {
-    "title_en": "Serial verb: manner",
+    "title_en": "Two verbs: manner (笑着说)",
     "pattern": "Verb1 (manner) + Verb2",
     "explanation": "The first verb phrase describes how the second action is carried out.",
     "example_en": "I go to Shanghai by plane."
@@ -396,7 +396,7 @@
     "example_en": "Why is she not at home?"
   },
   "g104": {
-    "title_en": "Verb-complement phrase",
+    "title_en": "Verb + extra detail",
     "pattern": "Verb + Complement",
     "explanation": "A verb-complement phrase adds a result, direction, or degree after the verb.",
     "example_en": "understand by hearing, go back, run very fast, wait a moment"
@@ -408,13 +408,13 @@
     "example_en": "the teacher's, the white one, the cheap one, the one Mom made"
   },
   "g106": {
-    "title_en": "Serial-verb phrase",
+    "title_en": "Two verb phrases in one sentence",
     "pattern": "Verb1 + Verb2",
     "explanation": "A serial-verb phrase puts two verb phrases in sequence under one subject.",
     "example_en": "come to class, go to Shanghai for a trip, take the subway to school"
   },
   "g107": {
-    "title_en": "Pivotal phrase",
+    "title_en": "The object does the next action",
     "pattern": "Verb1 + Object + Verb2",
     "explanation": "A pivotal phrase uses the object of the first verb as the subject of the second.",
     "example_en": "invite him to come, ask a friend to help, have Mom wash clothes"
@@ -444,55 +444,55 @@
     "example_en": "All the fruit has been eaten."
   },
   "g116": {
-    "title_en": "Noun-phrase predicate",
+    "title_en": "Describing someone with a noun phrase",
     "pattern": "Subject + Noun Phrase",
     "explanation": "A noun phrase can act as the predicate to describe someone's features.",
     "example_en": "She is tall, has big eyes, and is very pretty."
   },
   "g117": {
-    "title_en": "Verbal relative clause",
+    "title_en": "Using an action + 的 to describe a noun",
     "pattern": "Verb Phrase + 的 + Noun",
     "explanation": "A verb phrase or subject-predicate phrase plus 的 modifies a following noun.",
     "example_en": "Who is that girl singing?"
   },
   "g118": {
-    "title_en": "Result complement",
+    "title_en": "How an action turns out (错/懂/好/完)",
     "pattern": "Verb + 错/懂/好/完",
     "explanation": "A result complement after a verb shows the outcome of the action.",
     "example_en": "You wrote this character wrong."
   },
   "g119": {
-    "title_en": "Directional complement 来/去",
+    "title_en": "Direction with 来/去",
     "pattern": "Verb + 来/去",
     "explanation": "来 and 去 after a verb show movement toward or away from the speaker.",
     "example_en": "Come up; I am waiting for you upstairs."
   },
   "g120": {
-    "title_en": "Directional complements",
+    "title_en": "Direction with 上/下/进/出/过/回",
     "pattern": "Verb + 上/下/进/出/过/回",
     "explanation": "These complements show the direction of movement relative to a place.",
     "example_en": "The plane flew up into the sky."
   },
   "g121": {
-    "title_en": "Compound directional complements",
+    "title_en": "Direction with 出来/起来/过来",
     "pattern": "Verb + 出来/起来/过来 etc.",
     "explanation": "Compound complements combine two direction words to show a path of movement.",
     "example_en": "The bus is coming; everyone get on."
   },
   "g122": {
-    "title_en": "State complement with 得",
+    "title_en": "Describing how an action goes with 得",
     "pattern": "Verb + 得 + Adjective Phrase",
     "explanation": "得 links a verb to a phrase describing how the action is done.",
     "example_en": "Everyone had a great time."
   },
   "g123": {
-    "title_en": "Duration complement",
+    "title_en": "How long an action lasts",
     "pattern": "Verb + 了 + Duration",
     "explanation": "A duration phrase after the verb states how long an action lasts.",
     "example_en": "I have studied Chinese for two years."
   },
   "g124": {
-    "title_en": "Adjective with degree complement",
+    "title_en": "Adjective + some more (一些/一点儿)",
     "pattern": "Adjective + 一些/一点儿",
     "explanation": "An adjective followed by 一些 or 一点儿 shows a small difference in degree.",
     "example_en": "Taking the subway is a bit faster than taking the bus."
@@ -558,7 +558,7 @@
     "example_en": "I came to China in September last year."
   },
   "g136": {
-    "title_en": "Pivotal sentence: commands",
+    "title_en": "Asking or telling someone to do something",
     "pattern": "Subject + 请/叫/让 + Object + Verb",
     "explanation": "Verbs like 请, 叫, and 让 introduce a person who is told to do something.",
     "example_en": "Mom told me to go to the supermarket to buy fruit."
@@ -726,7 +726,7 @@
     "example_en": "I am fine with tea or coffee."
   },
   "g178": {
-    "title_en": "Clause-linking conjunctions",
+    "title_en": "If and only-if connectors (只有/只要/如果)",
     "pattern": "只有/只要/如果 + Clause",
     "explanation": "Conjunctions like 只有, 只要, and 如果 set conditions for the following clause.",
     "example_en": "Only if we all think of a solution can we solve this problem."
@@ -738,7 +738,7 @@
     "example_en": "the capital Beijing, she alone, we students"
   },
   "g181": {
-    "title_en": "Verb-complement phrase",
+    "title_en": "Verb/adjective + extra detail",
     "pattern": "Verb/Adjective + Complement",
     "explanation": "This phrase adds a degree or result complement to a verb or adjective.",
     "example_en": "extremely pretty, exhausted, cannot read it, able to finish writing"
@@ -780,7 +780,7 @@
     "example_en": "Crying is no use."
   },
   "g203": {
-    "title_en": "Clause as subject",
+    "title_en": "Using a whole action as the subject",
     "pattern": "Clause + Predicate",
     "explanation": "A subject-predicate phrase can itself serve as the subject of a sentence.",
     "example_en": "It is also fine if you come."
@@ -792,31 +792,31 @@
     "example_en": "Where did you put the black trousers I bought yesterday?"
   },
   "g205": {
-    "title_en": "Result complements 到/住/走/上",
+    "title_en": "Result with 到/住/走/上",
     "pattern": "Verb + 到/住/走/上",
     "explanation": "Result complements like 到, 住, and 走 show the outcome of an action.",
     "example_en": "Did you manage to buy the train ticket?"
   },
   "g209": {
-    "title_en": "Potential complement",
+    "title_en": "Can or can't: verb + 得/不 + verb",
     "pattern": "Verb + 得/不 + Verb/Adjective",
     "explanation": "得 or 不 between two verbs states whether the result can be achieved.",
     "example_en": "Can you understand what the teacher says?"
   },
   "g210": {
-    "title_en": "Degree complement 得很",
+    "title_en": "Degree with 得很",
     "pattern": "Adjective + 得很",
     "explanation": "得很 after an adjective means 'very' and raises the degree.",
     "example_en": "The environment here is very good."
   },
   "g211": {
-    "title_en": "Degree complements 极了 and 坏了",
+    "title_en": "Degree with 极了 and 坏了",
     "pattern": "Adjective/Verb + 极了/坏了",
     "explanation": "极了 and 坏了 after an adjective or verb express an extreme degree.",
     "example_en": "When I saw the exam results, I was overjoyed."
   },
   "g212": {
-    "title_en": "Interval complement",
+    "title_en": "How long + 了",
     "pattern": "Verb + Duration + 了",
     "explanation": "A duration phrase states how long it has been since an action ended.",
     "example_en": "It has already been two weeks since school started."
@@ -864,7 +864,7 @@
     "example_en": "The homework on the desk was taken away."
   },
   "g220": {
-    "title_en": "Serial verb with 着",
+    "title_en": "Two actions at once with 着",
     "pattern": "Verb1 + 着 + Verb2",
     "explanation": "Verb1 + 着 describes an accompanying state or manner of the main action.",
     "example_en": "The teacher always answers everyone's questions with a smile."
@@ -1092,13 +1092,13 @@
     "example_en": "He is injured, so I must go see him no matter what."
   },
   "g295": {
-    "title_en": "Extreme degree complements",
+    "title_en": "Extreme degree with 死了/厉害",
     "pattern": "Adjective/Verb + 死了/厉害",
     "explanation": "死了 and 厉害 after an adjective or verb express an extreme degree.",
     "example_en": "During the interview, I was extremely nervous."
   },
   "g296": {
-    "title_en": "Potential complement 得了/不了",
+    "title_en": "Can or can't with 得了/不了",
     "pattern": "Verb + 得/不 + 了",
     "explanation": "得/不 + 了 after a verb states whether the action can be completed.",
     "example_en": "You ordered so much food; can the two of us finish it?"
@@ -1140,19 +1140,19 @@
     "example_en": "My bicycle was borrowed by a friend."
   },
   "g304": {
-    "title_en": "Pivotal sentence: praise or blame",
+    "title_en": "Praising or blaming someone for an action",
     "pattern": "Subject + 表扬/批评 + Person + Verb",
     "explanation": "Verbs like 表扬 and 批评 take a person who is praised or blamed for an action.",
     "example_en": "The teacher praised me for getting good grades."
   },
   "g305": {
-    "title_en": "Pivotal sentence: naming",
+    "title_en": "Choosing or naming someone as something",
     "pattern": "Subject + 选/收 + Person + 做/当/为 + Role",
     "explanation": "Verbs like 选 and 当 state that someone is chosen or regarded as something.",
     "example_en": "My classmates chose me as group leader."
   },
   "g306": {
-    "title_en": "Pivotal sentence: causation",
+    "title_en": "Making or letting something happen",
     "pattern": "Subject + 使/让 + Person + Verb Phrase",
     "explanation": "使 and 让 introduce the person who is caused to do or feel something.",
     "example_en": "This matter made me change my impression of her."
@@ -1248,25 +1248,25 @@
     "example_en": "He is responsible for the project's design, execution, and final summary."
   },
   "g384": {
-    "title_en": "Figurative directional complements",
+    "title_en": "Figurative direction with 下来/下去/起来",
     "pattern": "Verb/Adjective + 下来/下去/起来",
     "explanation": "These complements express a change of state rather than physical direction.",
     "example_en": "Listening to the rain outside, my heart gradually calmed down."
   },
   "g385": {
-    "title_en": "State complement with a verb phrase",
+    "title_en": "Describing a result: verb + 得 + action",
     "pattern": "Verb + 得 + Verb Phrase",
     "explanation": "得 links a verb to a verb phrase describing how the action unfolds.",
     "example_en": "The children played so hard they forgot the time and went home only after dark."
   },
   "g386": {
-    "title_en": "State complement with a clause",
+    "title_en": "Describing a result: verb + 得 + full sentence",
     "pattern": "Verb + 得 + Clause",
     "explanation": "得 can introduce a subject-predicate phrase describing the result of an action.",
     "example_en": "He ran until he was covered in sweat and finally reached the company on time."
   },
   "g387": {
-    "title_en": "State complement with an idiom",
+    "title_en": "Describing a result: verb + 得 + idiom",
     "pattern": "Verb + 得 + Fixed Phrase",
     "explanation": "得 can introduce a fixed phrase that vividly describes the action.",
     "example_en": "Class was about to start, and he ran until he was out of breath."
@@ -1296,13 +1296,13 @@
     "example_en": "He spent all his savings on a car."
   },
   "g392": {
-    "title_en": "Serial verb: cause and result",
+    "title_en": "Two actions: cause and result",
     "pattern": "Verb Phrase1 + Verb Phrase2",
     "explanation": "Two verb phrases can be linked by a cause-result or conditional relation.",
     "example_en": "Her husband fell ill and was hospitalized. (cause and effect)"
   },
   "g450": {
-    "title_en": "把-sentence with a non-human subject",
+    "title_en": "把 with a non-human subject",
     "pattern": "Inanimate Subject + 把 + Object + Verb + Complement",
     "explanation": "A non-human subject can act on an object in a 把-sentence, often figuratively.",
     "example_en": "Sunlight dyed the earth red."
@@ -1626,19 +1626,19 @@
     "example_en": "Hello, is Teacher Li there, please?"
   },
   "g042": {
-    "title_en": "Verb-predicate sentences",
+    "title_en": "Sentences about actions",
     "pattern": "Subject + verb (+ object)",
     "explanation": "The default sentence shape. The verb never changes form: 我喝茶, 他喝茶, 昨天我喝茶.",
     "example_en": "I bought a loaf of bread."
   },
   "g043": {
-    "title_en": "Adjective-predicate sentences",
+    "title_en": "Sentences about qualities",
     "pattern": "Subject + (adverb +) adjective",
     "explanation": "An adjective can be the whole predicate, with no 是 before it: 今天很热, never 今天是热. A bare adjective sounds like a comparison, so 很 is the neutral default.",
     "example_en": "The weather is very hot today."
   },
   "g044": {
-    "title_en": "Noun-predicate sentences",
+    "title_en": "Sentences that name dates, ages and prices",
     "pattern": "Subject + noun phrase",
     "explanation": "Dates, weekdays, ages, prices and identity can stand as the predicate without 是: 今天星期一, 我二十岁, 这本书二十块.",
     "example_en": "Tomorrow is Monday."
@@ -1824,7 +1824,7 @@
     "example_en": "It's so late — why aren't you asleep?"
   },
   "g125": {
-    "title_en": "Subject-predicate as predicate",
+    "title_en": "A full comment after the topic (我身体很好)",
     "pattern": "主语＋[主语＋谓语]",
     "explanation": "A subject-predicate phrase itself serves as the predicate: 我身体很好 “my health is good”.",
     "example_en": "She's tall."
@@ -1884,7 +1884,7 @@
     "example_en": "Once the holiday starts I'm planning to travel."
   },
   "g154": {
-    "title_en": "Separable verb-complement verbs",
+    "title_en": "Open vs can open (打开 / 打得开)",
     "pattern": "打开 → 打得开 / 打不开",
     "explanation": "Verb-complement words like 打开 and 离开 can split, with 得 or 不 inside: 打得开 'can open', 打不开 'cannot open'.",
     "example_en": "I can't get this bottle open — could you help me?"
@@ -2010,19 +2010,19 @@
     "example_en": "With my studies, the teacher and my classmates helped me a lot."
   },
   "g206": {
-    "title_en": "Directional complements: result meaning (出/起/下)",
+    "title_en": "Direction with 出/起/下 (result)",
     "pattern": "Verb + 出/起/下",
     "explanation": "Verb + 出/起/下 shows a result: 想出 'come up with', 想起 'remember', 写下 'write down'.",
     "example_en": "We finally came up with a good idea."
   },
   "g207": {
-    "title_en": "Directional complements: starting (上/起来)",
+    "title_en": "Direction with 上/起来 (start)",
     "pattern": "Verb + 上/起来",
     "explanation": "Verb + 上/起来 shows an action starting: 聊起来 'start chatting', 玩上 'start playing'.",
     "example_en": "After a day of hunger we finally got to eat."
   },
   "g208": {
-    "title_en": "Directional complements: continuing (下去/下来)",
+    "title_en": "Direction with 下去/下来 (continue)",
     "pattern": "Verb + 下去/下来",
     "explanation": "Verb + 下去/下来 shows an action continuing: 坚持下去 'keep at it', 学下去 'keep learning'.",
     "example_en": "Chinese isn't easy, but I'm definitely going to keep at it."
