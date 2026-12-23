@@ -13,7 +13,7 @@
     "droppedWithoutGloss": 9993,
     "droppedUnreadable": 412,
     "droppedOutsideRange": 10,
-    "sharedGlosses": 3249
+    "sharedGlosses": 3247
   },
   "entries": [
     {
@@ -7667,7 +7667,7 @@
     {
       "hanzi": "老大",
       "pinyin": "lǎo dà",
-      "gloss": "old age",
+      "gloss": "eldest",
       "count": 6320,
       "rank": 957,
       "band": 7
@@ -28907,7 +28907,7 @@
     {
       "hanzi": "码",
       "pinyin": "mǎ",
-      "gloss": "agate",
+      "gloss": "number",
       "count": 1276,
       "rank": 3612,
       "band": 7
@@ -40331,7 +40331,7 @@
     {
       "hanzi": "难堪",
       "pinyin": "nán kān",
-      "gloss": "hard to take",
+      "gloss": "embarrassed",
       "count": 838,
       "rank": 5040,
       "band": 7
@@ -58331,7 +58331,7 @@
     {
       "hanzi": "冒昧",
       "pinyin": "mào mèi",
-      "gloss": "bold",
+      "gloss": "presumptuous",
       "count": 500,
       "rank": 7290,
       "band": 7
@@ -60483,7 +60483,7 @@
     {
       "hanzi": "灵",
       "pinyin": "líng",
-      "gloss": "quick",
+      "gloss": "clever",
       "count": 475,
       "rank": 7559,
       "band": 7
@@ -85627,7 +85627,7 @@
     {
       "hanzi": "没劲",
       "pinyin": "méi jìn",
-      "gloss": "to have no strength",
+      "gloss": "to feel weak",
       "count": 284,
       "rank": 10702,
       "band": 7
@@ -90555,7 +90555,7 @@
     {
       "hanzi": "蔑视",
       "pinyin": "miè shì",
-      "gloss": "to loathe",
+      "gloss": "to despise",
       "count": 261,
       "rank": 11318,
       "band": 7
@@ -131931,7 +131931,7 @@
     {
       "hanzi": "冷落",
       "pinyin": "lěng luò",
-      "gloss": "desolate",
+      "gloss": "to snub",
       "count": 140,
       "rank": 16490,
       "band": 7
@@ -157163,7 +157163,7 @@
     {
       "hanzi": "疗养",
       "pinyin": "liáo yǎng",
-      "gloss": "to get well",
+      "gloss": "to recuperate",
       "count": 103,
       "rank": 19644,
       "band": 7
@@ -161555,7 +161555,7 @@
     {
       "hanzi": "埋没",
       "pinyin": "mái mò",
-      "gloss": "to engulf",
+      "gloss": "to bury",
       "count": 98,
       "rank": 20193,
       "band": 7
@@ -170659,7 +170659,7 @@
     {
       "hanzi": "流派",
       "pinyin": "liú pài",
-      "gloss": "tributary",
+      "gloss": "school",
       "count": 88,
       "rank": 21331,
       "band": 7

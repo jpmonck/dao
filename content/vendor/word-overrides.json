@@ -7400,5 +7400,117 @@
       "mechanism; organ; government office; scheme"
     ],
     "note": "HSK 7 机关 covers 'mechanism', 'organ' and 'government office'."
+  },
+  "老大": {
+    "meanings": [
+      "eldest; eldest child; boss; big shot",
+      "to grow old; very (old)"
+    ],
+    "note": "HSK 7 老大 is usually 'eldest child, boss'. The dictionary's 'old age' misses the noun."
+  },
+  "离谱儿": {
+    "meanings": [
+      "far-fetched; off the mark; outrageous; wide of the truth"
+    ],
+    "note": "HSK 7 离谱儿 is 'far-fetched, off the mark'. The dictionary entry says only 'Scientific'."
+  },
+  "阔绰": {
+    "meanings": [
+      "luxurious; extravagant; wealthy"
+    ],
+    "note": "HSK 7 阔绰 is 'luxurious, extravagant'."
+  },
+  "冷落": {
+    "meanings": [
+      "to snub; to treat coldly; deserted; unfrequented"
+    ],
+    "note": "HSK 7 冷落 is 'to snub or treat coldly'."
+  },
+  "冷门": {
+    "meanings": [
+      "unpopular; niche; neglected (field or subject)",
+      "dark horse; surprise winner"
+    ],
+    "note": "HSK 7 冷门 is 'unpopular, niche; a dark horse'."
+  },
+  "灵": {
+    "meanings": [
+      "clever; quick-witted; alert; effective; spirit"
+    ],
+    "note": "HSK 7 灵 as a word is 'clever, alert; effective'."
+  },
+  "码": {
+    "meanings": [
+      "number; code; to stack; yard (unit of length)"
+    ],
+    "note": "HSK 7 码 is 'number, code' or 'to pile up'. 'Weight' in the dictionary is wrong."
+  },
+  "临": {
+    "meanings": [
+      "to face; to approach; on the point of; at the time of"
+    ],
+    "note": "HSK 7 临 is a bound verb/preposition: 'to face; on the point of'."
+  },
+  "疗养": {
+    "meanings": [
+      "to recuperate; to convalesce; to take a rest cure"
+    ],
+    "note": "HSK 7 疗养 is 'to recuperate'."
+  },
+  "领军": {
+    "meanings": [
+      "to lead the troops; leading; industry leader"
+    ],
+    "note": "HSK 7 领军 is 'to lead; leading (figure)'. Fixed the dictionary typo 'troups'."
+  },
+  "流派": {
+    "meanings": [
+      "school (of thought or art); genre; style",
+      "tributary"
+    ],
+    "note": "HSK 7 流派 is a school or genre. The dictionary leads with the stream sense."
+  },
+  "没劲": {
+    "meanings": [
+      "to feel weak; exhausted; boring; pointless"
+    ],
+    "note": "HSK 7 没劲 is 'to have no strength' or 'boring, pointless'."
+  },
+  "落实": {
+    "meanings": [
+      "to implement; to carry out; to put into effect",
+      "practical; implemented"
+    ],
+    "note": "HSK 7 落实 is a verb 'to implement'. The dictionary says only 'practical'."
+  },
+  "蔑视": {
+    "meanings": [
+      "to despise; to disdain; to scorn"
+    ],
+    "note": "HSK 7 蔑视 is 'to despise, disdain'."
+  },
+  "难堪": {
+    "meanings": [
+      "embarrassed; awkward; hard to bear"
+    ],
+    "note": "HSK 7 难堪 is 'embarrassed, awkward'."
+  },
+  "冒昧": {
+    "meanings": [
+      "presumptuous; taking the liberty (to ask)"
+    ],
+    "note": "HSK 7 冒昧 is 'presumptuous, taking the liberty'."
+  },
+  "埋没": {
+    "meanings": [
+      "to bury; to stifle or hide (talent); to submerge"
+    ],
+    "note": "HSK 7 埋没 is 'to bury or stifle'."
+  },
+  "理智": {
+    "meanings": [
+      "reason; rational; sensible; rationality"
+    ],
+    "note": "HSK 7 理智 is 'reason' or 'rational, sensible'."
   }
 }
