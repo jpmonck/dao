@@ -1077,10 +1077,10 @@
   },
   "丑": {
     "meanings": [
-      "ugly",
-      "clown"
+      "ugly; unsightly",
+      "clown (小丑)"
     ],
-    "note": "HSK 5 丑 is 'ugly'."
+    "note": "HSK 5 丑 is 'ugly'. The clown sense belongs to 小丑."
   },
   "伙": {
     "meanings": [
@@ -4385,8 +4385,8 @@
   },
   "朵": {
     "meanings": [
-      "flower (classifier: 一朵花)",
-      "earlobe (耳垂)"
+      "flower; cloud (classifier: 一朵花)",
+      "earlobe"
     ],
     "note": "HSK 5 朵 counts flowers and clouds."
   },
@@ -4945,5 +4945,360 @@
       "ten million"
     ],
     "note": "HSK 4 unit 25: 千万 is the emphatic 'be sure to / must not'."
+  },
+  "朝": {
+    "meanings": [
+      "toward; facing",
+      "to face",
+      "imperial court; dynasty"
+    ],
+    "note": "HSK 5 unit 2 teaches 朝 as the preposition 'toward'. The dictionary leads with the imperial-court sense."
+  },
+  "大爷": {
+    "meanings": [
+      "uncle; elderly man (respectful address)"
+    ],
+    "note": "HSK 5 uses 大爷 as a respectful word for an older man."
+  },
+  "大厦": {
+    "meanings": [
+      "large building; mansion; plaza",
+      "tower block"
+    ],
+    "note": "HSK 5 大厦 is a large building or plaza. The dictionary gives only a note about building names."
+  },
+  "大妈": {
+    "meanings": [
+      "auntie; middle-aged woman",
+      "father's elder brother's wife"
+    ],
+    "note": "HSK 5 大妈 is a friendly way to address a middle-aged woman."
+  },
+  "对象": {
+    "meanings": [
+      "partner; boyfriend or girlfriend",
+      "target; object"
+    ],
+    "note": "HSK 5 对象 is often a partner or date (找对象). Lead with the person, not the grammar term."
+  },
+  "称": {
+    "meanings": [
+      "to call; to name",
+      "to weigh"
+    ],
+    "note": "HSK 5 teaches 称为 'be called' and 称赞. Lead with 'to call, to name'."
+  },
+  "便": {
+    "meanings": [
+      "then; in that case (written 就)",
+      "convenient; handy"
+    ],
+    "note": "HSK 5 grammar teaches 便 as the written word for 就. Lead with that sense."
+  },
+  "洞": {
+    "meanings": [
+      "hole; cave",
+      "zero (spoken form of a digit)"
+    ],
+    "note": "HSK 5 洞 is a hole or cave."
+  },
+  "电动": {
+    "meanings": [
+      "electric; electric-powered"
+    ],
+    "note": "HSK 5 电动 means electric-powered."
+  },
+  "反正": {
+    "meanings": [
+      "anyway; in any case",
+      "either way"
+    ],
+    "note": "HSK 5 反正 is the adverb 'anyway, in any case'. Drop the historical note."
+  },
+  "环节": {
+    "meanings": [
+      "link; part; stage (of a process)",
+      "segment"
+    ],
+    "note": "HSK 5 环节 is a link or step in a process. The dictionary leads with a zoology term."
+  },
+  "经典": {
+    "meanings": [
+      "classic; quintessential",
+      "the classics"
+    ],
+    "note": "HSK 5 经典 is 'classic' or 'classic example'."
+  },
+  "机构": {
+    "meanings": [
+      "organization; institution",
+      "mechanism; structure"
+    ],
+    "note": "HSK 5 机构 is an organization or institution."
+  },
+  "计算机": {
+    "meanings": [
+      "computer"
+    ],
+    "note": "HSK 5 计算机 is a computer."
+  },
+  "架": {
+    "meanings": [
+      "classifier for planes, machines and frames",
+      "frame; rack",
+      "to support"
+    ],
+    "note": "HSK 5 架 counts planes and machines (一架飞机). Lead with the measure word."
+  },
+  "较": {
+    "meanings": [
+      "comparatively; quite; rather",
+      "to compare"
+    ],
+    "note": "HSK 5 较 is the adverb 'comparatively, rather'."
+  },
+  "届": {
+    "meanings": [
+      "session; edition; graduating class (classifier: 这届)",
+      "to arrive"
+    ],
+    "note": "HSK 5 届 counts sessions, editions and graduating years (这届会议)."
+  },
+  "剪": {
+    "meanings": [
+      "to cut (with scissors); to trim",
+      "scissors"
+    ],
+    "note": "HSK 5 剪 is the verb 'to cut with scissors'. 剪刀 is the noun."
+  },
+  "离职": {
+    "meanings": [
+      "to leave one's job; to resign",
+      "to leave a post temporarily"
+    ],
+    "note": "HSK 5 离职 is leaving or resigning from a post."
+  },
+  "临时": {
+    "meanings": [
+      "temporary; provisional",
+      "at the last moment; ad hoc"
+    ],
+    "note": "HSK 5 临时 is 'temporary'. The dictionary leads with 'at the last moment'."
+  },
+  "没法儿": {
+    "meanings": [
+      "cannot; there is no way to",
+      "to be unable to"
+    ],
+    "note": "HSK 5 没法儿 is the colloquial 'cannot, no way to'."
+  },
+  "玫瑰": {
+    "meanings": [
+      "rose"
+    ],
+    "note": "HSK 5 玫瑰 is the rose flower."
+  },
+  "名牌": {
+    "meanings": [
+      "famous brand",
+      "nameplate"
+    ],
+    "note": "HSK 5 unit 7 名牌 is a famous brand."
+  },
+  "木头": {
+    "meanings": [
+      "wood; piece of timber",
+      "wooden; dull"
+    ],
+    "note": "HSK 5 木头 is wood. The dictionary leads with the insult 'blockhead'."
+  },
+  "闹": {
+    "meanings": [
+      "noisy; to make a fuss",
+      "to stir up trouble"
+    ],
+    "note": "HSK 5 闹 is noisy or to make a fuss."
+  },
+  "派": {
+    "meanings": [
+      "to send; to dispatch",
+      "group; faction; school"
+    ],
+    "note": "HSK 5 派 is 'to send' or a group/school (学派). The dictionary leads with 'clique'."
+  },
+  "品牌": {
+    "meanings": [
+      "brand; trademark"
+    ],
+    "note": "HSK 5 品牌 is a brand."
+  },
+  "品质": {
+    "meanings": [
+      "quality (of goods); character",
+      "moral quality"
+    ],
+    "note": "HSK 5 品质 is quality, especially of products or a person's character."
+  },
+  "凭": {
+    "meanings": [
+      "on the basis of; by virtue of",
+      "to rely on; to lean against"
+    ],
+    "note": "HSK 5 grammar 凭 is the preposition 'on the basis of'."
+  },
+  "其": {
+    "meanings": [
+      "his; her; its; their (written)",
+      "that; such"
+    ],
+    "note": "HSK 5 其 is the written possessive 'his, her, its, their'."
+  },
+  "使得": {
+    "meanings": [
+      "to make; to cause; to render",
+      "usable; workable"
+    ],
+    "note": "HSK 5 使得 is the verb 'to make, to cause'."
+  },
+  "怪": {
+    "meanings": [
+      "strange; odd; weird",
+      "to blame",
+      "quite; rather"
+    ],
+    "note": "HSK 5 怪 is 'strange, odd'."
+  },
+  "盒饭": {
+    "meanings": [
+      "boxed meal; packed lunch"
+    ],
+    "note": "HSK 5 盒饭 is a boxed meal."
+  },
+  "好评": {
+    "meanings": [
+      "positive review; praise; good reviews"
+    ],
+    "note": "HSK 5 好评 is a favourable evaluation, not 'criticism'."
+  },
+  "大胆": {
+    "meanings": [
+      "bold; daring; courageous"
+    ],
+    "note": "HSK 5 大胆 is 'bold, daring'. Drop the harsh leading words."
+  },
+  "胆小": {
+    "meanings": [
+      "timid; cowardly"
+    ],
+    "note": "HSK 5 胆小 is 'timid'."
+  },
+  "二手": {
+    "meanings": [
+      "second-hand; used",
+      "indirectly acquired"
+    ],
+    "note": "HSK 5 二手 is second-hand. Drop the odd 'assistant' sense."
+  },
+  "调": {
+    "meanings": [
+      "to adjust; to harmonize (tiáo)",
+      "to transfer; to move (diào)"
+    ],
+    "note": "HSK 5 调 is a homograph: tiáo 'adjust' and diào 'transfer'. Name both so the reading is clear."
+  },
+  "伟大": {
+    "meanings": [
+      "great; mighty; grand"
+    ],
+    "note": "HSK 5 伟大 is 'great, mighty'."
+  },
+  "武术": {
+    "meanings": [
+      "martial arts; wushu"
+    ],
+    "note": "HSK 5 武术 is Chinese martial arts."
+  },
+  "戏": {
+    "meanings": [
+      "drama; play; show",
+      "to tease; to joke"
+    ],
+    "note": "HSK 5 戏 is drama or a play. The dictionary leads with 'trick'."
+  },
+  "相当": {
+    "meanings": [
+      "quite; fairly; rather",
+      "equivalent; corresponding"
+    ],
+    "note": "HSK 5 相当 is mostly the degree adverb 'quite, fairly'."
+  },
+  "糟": {
+    "meanings": [
+      "terrible; bad; messy",
+      "dregs; sediment"
+    ],
+    "note": "HSK 5 糟 is 'bad, messy' in 糟糕."
+  },
+  "赠": {
+    "meanings": [
+      "to give as a present; to present"
+    ],
+    "note": "HSK 5 赠 is to give a gift."
+  },
+  "摘": {
+    "meanings": [
+      "to pick; to pluck",
+      "to take off; to remove"
+    ],
+    "note": "HSK 5 摘 is picking fruit or taking something off."
+  },
+  "阵": {
+    "meanings": [
+      "burst; spell; short period (classifier: 一阵)",
+      "wave; gust"
+    ],
+    "note": "HSK 5 阵 counts short spells (一阵掌声). The dictionary leads with troops."
+  },
+  "挣": {
+    "meanings": [
+      "to earn (money); to make money",
+      "to struggle free"
+    ],
+    "note": "HSK 5 挣 is 'to earn' (挣钱)."
+  },
+  "至": {
+    "meanings": [
+      "to; until; up to",
+      "most; extreme"
+    ],
+    "note": "HSK 5 至 is the written 'to, until, up to'."
+  },
+  "治": {
+    "meanings": [
+      "to treat (an illness); to cure",
+      "to govern; to rule"
+    ],
+    "note": "HSK 5 unit 24 is about medicine: 治 is 'to treat' (治疗)."
+  },
+  "总体": {
+    "meanings": [
+      "overall; total",
+      "in general"
+    ],
+    "note": "HSK 5 总体 is 'overall, total'."
+  },
+  "嘴巴": {
+    "meanings": [
+      "mouth",
+      "to slap someone's face"
+    ],
+    "note": "HSK 5 嘴巴 is the mouth."
+  },
+  "族": {
+    "meanings": [
+      "ethnic group; race; clan",
+      "family of things"
+    ],
+    "note": "HSK 5 族 is an ethnic group or family of things."
   }
 }
