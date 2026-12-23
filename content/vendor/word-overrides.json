@@ -237,9 +237,8 @@
   },
   "本|1": {
     "meanings": [
-      "classifier for books, periodicals, files, etc.",
-      "root; origin",
-      "one's own; this"
+      "classifier for books, notebooks and bound volumes (一本书)",
+      "root; origin"
     ],
     "note": "HSK 1 本 is the classifier (一本书). Sense-specific so the HSK 5 adverb sense is untouched."
   },
@@ -260,10 +259,9 @@
   },
   "热": {
     "meanings": [
-      "hot (of weather, food, etc.)",
-      "to heat up"
+      "hot; warm"
     ],
-    "note": "HSK 1 热 is the adjective. The dictionary leads with the verb."
+    "note": "HSK 1 unit 14: 热 is 'hot, warm'."
   },
   "日": {
     "meanings": [
@@ -488,9 +486,9 @@
   },
   "些": {
     "meanings": [
-      "some; a few (bound form)"
+      "some; a few"
     ],
-    "note": "HSK 1 unit 19: 些 is 'some'."
+    "note": "HSK 1 unit 19: 些 is 'some, a few'."
   },
   "本": {
     "meanings": [
@@ -3370,9 +3368,9 @@
   },
   "快要": {
     "meanings": [
-      "about to; nearly (快要……了)"
+      "about to; nearly; soon"
     ],
-    "note": "HSK 2 快要 pairs with 了 to say something is about to happen."
+    "note": "HSK 1-2: 快要 is 'about to, nearly'."
   },
   "一会儿": {
     "meanings": [
@@ -6210,9 +6208,9 @@
   },
   "入手": {
     "meanings": [
-      "to start from; to begin with (从…入手)"
+      "to start from; to begin with; to approach from"
     ],
-    "note": "HSK 7: concise learner gloss."
+    "note": "HSK 7 unit 25: 入手 is 'to start from, begin with'."
   },
   "失事": {
     "meanings": [
@@ -6382,9 +6380,9 @@
   },
   "青睐": {
     "meanings": [
-      "to favour; to look favourably on; favour (literary)"
+      "to favor; to look favorably on; favor"
     ],
-    "note": "HSK 7: concise learner gloss."
+    "note": "HSK 7 unit 24: 青睐 is 'to favor, look favorably on'."
   },
   "顺延": {
     "meanings": [
@@ -7249,9 +7247,9 @@
   },
   "兼": {
     "meanings": [
-      "simultaneously; concurrently; to hold (two posts) at once"
+      "simultaneously; concurrently; to hold two posts at once"
     ],
-    "note": "HSK 7 兼 is 'concurrently, at the same time'."
+    "note": "HSK 7 unit 14: 兼 is 'concurrently, at the same time'."
   },
   "家教": {
     "meanings": [
@@ -8400,5 +8398,107 @@
       "pet phrase; catchphrase; mantra"
     ],
     "note": "HSK 7 口头禅 is a pet phrase or catchphrase. The dictionary leads with the Zen sense."
+  },
+  "姥爷": {
+    "meanings": [
+      "maternal grandfather (mother's father)"
+    ],
+    "note": "HSK 5: 姥爷 is maternal grandfather; label the family term plainly rather than 'dialectal'."
+  },
+  "给予": {
+    "meanings": [
+      "to give; to grant; to offer"
+    ],
+    "note": "HSK 6 unit 9: 给予 is 'to give, grant' in news and formal writing; drop the '(literary)' label."
+  },
+  "出路": {
+    "meanings": [
+      "a way out; an outlet; a prospect"
+    ],
+    "note": "HSK 7 unit 5: 出路 is 'a way out, an outlet'."
+  },
+  "赐教": {
+    "meanings": [
+      "to grant guidance; to bestow advice (polite)"
+    ],
+    "note": "HSK 7 unit 5: 赐教 is a polite request for advice."
+  },
+  "环比": {
+    "meanings": [
+      "period-on-period comparison; month-on-month or quarter-on-quarter"
+    ],
+    "note": "HSK 7 unit 13: 环比 compares this period with the one immediately before it."
+  },
+  "暨": {
+    "meanings": [
+      "and; as well as (formal)"
+    ],
+    "note": "HSK 7 unit 14: 暨 is a formal 'and, as well as'."
+  },
+  "抉择": {
+    "meanings": [
+      "to choose; to decide between options"
+    ],
+    "note": "HSK 7 unit 17: 抉择 is 'to choose, decide between options'."
+  },
+  "朦胧": {
+    "meanings": [
+      "dim; hazy; misty; obscure"
+    ],
+    "note": "HSK 7 unit 20: 朦胧 is 'hazy, misty, dim'."
+  },
+  "洗礼": {
+    "meanings": [
+      "baptism; a severe trial or test (figurative)"
+    ],
+    "note": "HSK 7 unit 32: 洗礼 is baptism or a figurative trial."
+  },
+  "压轴": {
+    "meanings": [
+      "finale; grand finale; the climactic item (of a show or program)"
+    ],
+    "note": "HSK 7 unit 34: 压轴 is the finale or climactic item."
+  },
+  "沿用": {
+    "meanings": [
+      "to continue to use; to keep using (existing methods)"
+    ],
+    "note": "HSK 7 unit 34: 沿用 is 'to continue to use'."
+  },
+  "阴影": {
+    "meanings": [
+      "shadow; shade; a dark area"
+    ],
+    "note": "HSK 7 unit 35: 阴影 is 'shadow, shade'."
+  },
+  "衣裳": {
+    "meanings": [
+      "clothes; clothing"
+    ],
+    "note": "HSK 7 unit 35: 衣裳 is 'clothes'."
+  },
+  "朝三暮四": {
+    "meanings": [
+      "to change one's mind constantly; fickle; capricious (idiom)"
+    ],
+    "note": "HSK 7 unit 37: concise learner gloss for the idiom."
+  },
+  "滞留": {
+    "meanings": [
+      "to remain stranded; to be detained; to stay put"
+    ],
+    "note": "HSK 7 unit 39: 滞留 is 'to remain stranded, stay put'."
+  },
+  "钻空子": {
+    "meanings": [
+      "to exploit a loophole; to take advantage of a gap"
+    ],
+    "note": "HSK 7 unit 40: 钻空子 is 'to exploit a loophole'."
+  },
+  "自治区": {
+    "meanings": [
+      "autonomous region (a provincial-level division for ethnic minorities)"
+    ],
+    "note": "HSK 7 unit 40: 自治区 is an autonomous region."
   }
 }
