@@ -13,7 +13,7 @@
     "droppedWithoutGloss": 10001,
     "droppedUnreadable": 426,
     "droppedOutsideRange": 10,
-    "sharedGlosses": 3237
+    "sharedGlosses": 3240
   },
   "entries": [
     {
@@ -3035,7 +3035,7 @@
     {
       "hanzi": "哇",
       "pinyin": "wā",
-      "gloss": "Wow!",
+      "gloss": "wow!",
       "count": 17641,
       "rank": 378,
       "band": 6
@@ -9131,7 +9131,7 @@
     {
       "hanzi": "雷",
       "pinyin": "Léi",
-      "gloss": "surname Lei",
+      "gloss": "thunder",
       "count": 5115,
       "rank": 1140,
       "band": 6
@@ -18571,7 +18571,7 @@
     {
       "hanzi": "酷",
       "pinyin": "kù",
-      "gloss": "ruthless",
+      "gloss": "cool",
       "count": 2168,
       "rank": 2320,
       "band": 6
@@ -27979,7 +27979,7 @@
     {
       "hanzi": "黄",
       "pinyin": "Huáng",
-      "gloss": "surname Huang or Hwang",
+      "gloss": "yellow",
       "count": 1324,
       "rank": 3496,
       "band": 6
@@ -104227,7 +104227,7 @@
     {
       "hanzi": "医药",
       "pinyin": "yī yào",
-      "gloss": "medical care and medicines",
+      "gloss": "medicine",
       "count": 209,
       "rank": 13027,
       "band": 6

@@ -4391,5 +4391,106 @@
       "earlobe (耳垂)"
     ],
     "note": "HSK 5 朵 counts flowers and clouds."
+  },
+  "菊花": {
+    "meanings": [
+      "chrysanthemum"
+    ],
+    "note": "HSK 6 菊花 is the chrysanthemum flower. Drop the unrelated slang sense."
+  },
+  "肝": {
+    "meanings": [
+      "liver"
+    ],
+    "note": "HSK 6 肝 is the liver. Drop the gaming slang."
+  },
+  "黄": {
+    "meanings": [
+      "yellow",
+      "to fall through; to fail to happen"
+    ],
+    "note": "HSK 6 黄 is the colour yellow and the colloquial 'fall through'. Drop the slang sense."
+  },
+  "和谐": {
+    "meanings": [
+      "harmonious; harmony"
+    ],
+    "note": "HSK 6 和谐 is harmony. Drop the internet euphemism."
+  },
+  "人事": {
+    "meanings": [
+      "personnel; human resources",
+      "ways of the world; human affairs"
+    ],
+    "note": "HSK 6 人事 is personnel/human resources. Drop the unrelated euphemism."
+  },
+  "雷": {
+    "meanings": [
+      "thunder",
+      "to shock; to stun"
+    ],
+    "note": "HSK 6 雷 is thunder; the everyday extension is 'to stun'. Drop the internet and regional notes."
+  },
+  "绿化": {
+    "meanings": [
+      "to plant trees and grass; to make green"
+    ],
+    "note": "HSK 6 绿化 is planting greenery. Drop the internet slang sense, which is unrelated."
+  },
+  "哇": {
+    "meanings": [
+      "wow!",
+      "sound of a baby crying"
+    ],
+    "note": "HSK 6 哇 is an exclamation. Drop the vomiting note."
+  },
+  "酷": {
+    "meanings": [
+      "cool; hip",
+      "cruel; ruthless"
+    ],
+    "note": "HSK 6 酷 is the loanword 'cool'; the older sense is 'ruthless'."
+  },
+  "汤圆": {
+    "meanings": [
+      "tangyuan (sweet glutinous rice balls)"
+    ],
+    "note": "HSK 6 汤圆 is the Lantern Festival sweet dumpling."
+  },
+  "模特儿": {
+    "meanings": [
+      "(fashion) model"
+    ],
+    "note": "HSK 6 模特儿 is a model."
+  },
+  "摩托车": {
+    "meanings": [
+      "motorbike; motorcycle"
+    ],
+    "note": "HSK 6 摩托车 is a motorbike."
+  },
+  "麦克风": {
+    "meanings": [
+      "microphone"
+    ],
+    "note": "HSK 6 麦克风 is a microphone."
+  },
+  "基因": {
+    "meanings": [
+      "gene"
+    ],
+    "note": "HSK 6 基因 is a gene."
+  },
+  "俱乐部": {
+    "meanings": [
+      "club; clubhouse"
+    ],
+    "note": "HSK 6 俱乐部 is a club."
+  },
+  "医药": {
+    "meanings": [
+      "medicine; medical care and medicines"
+    ],
+    "note": "HSK 6 医药 is medicine and medical care."
   }
 }

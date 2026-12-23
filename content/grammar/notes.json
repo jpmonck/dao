@@ -1259,13 +1259,15 @@
     "trap": "The suffix turns a word into a category: 现代化 is modernisation, 中式 is Chinese-style, 新型 a new type. It cannot be added to anything — 书性 and 吃式 are not words."
   },
   "g412": {
-    "trap": "人家 can mean \"other people\" (人家都走了) or a coy \"I\" (人家不想去). The coy use is intimate and slightly childish, so it is wrong in a formal letter, and it has no 们."
+    "trap": "人家 can mean \"other people\" (人家都走了) or a coy \"I\" (人家不想去). The coy use is intimate and slightly childish, so it is wrong in a formal letter, and it has no 们.",
+    "explanation": "人家 means 'someone else' or 'that person'. It can also coyly mean 'I'."
   },
   "g413": {
     "trap": "一扇 for doors and windows, 一滴 for drops, 一枝 for flowers and pens, 一串 for a string of things. 卷 reads juǎn for a roll (一卷纸) and juàn for a volume (第二卷)."
   },
   "g414": {
-    "trap": "番 counts effortful rounds or a stretch of talk: 一番努力, 一番话. It suits effort and speech, not ordinary objects, so 一番苹果 is wrong."
+    "trap": "番 counts effortful rounds or a stretch of talk: 一番努力, 一番话. It suits effort and speech, not ordinary objects, so 一番苹果 is wrong.",
+    "explanation": "番 counts a round of effortful action: 经过一番争论 'after a round of argument'."
   },
   "g415": {
     "trap": "特 is colloquial \"especially\" (特好). 异常 marks something abnormal as well as extreme, and 较为 is the written 比较 — putting 很 in front of either doubles the degree."
@@ -1304,7 +1306,8 @@
     "trap": "不料 opens the surprising turn, usually a bad one: 不料半路下雨了. It is a clause opener rather than a verb, so 我不料他不来 needs 没想到 instead."
   },
   "g427": {
-    "trap": "所 before a verb makes it a noun phrase: 所说, 所做, 有所提高. It is not the 所 of 厕所 or 住所, where it is part of the word, and 为…所… is passive in writing."
+    "trap": "所 before a verb makes it a noun phrase: 所说, 所做, 有所提高. It is not the 所 of 厕所 or 住所, where it is part of the word, and 为…所… is passive in writing.",
+    "explanation": "所 sits before a verb to make it describe a noun: 所熟悉的故事 'the story that everyone knows'."
   },
   "g428": {
     "trap": "啦 is 了啊 collapsed and stays spoken: 好啦, 走啦. 嘛 marks something as obvious — 不懂就问嘛 — and is not 吗, so it does not make the sentence a question."
@@ -1355,7 +1358,8 @@
     "trap": "看 and 瞧 with 把 plus 得 tease someone about their state: 看把你高兴得. The 把 is required, and the 得 is left hanging on purpose — that is the joke."
   },
   "g444": {
-    "trap": "It points out an obvious good option being ignored: 放着好好的工作不做. The verb after 不 is the thing being avoided, so 放着…不做 is not \"put down and don't do\"."
+    "trap": "It points out an obvious good option being ignored: 放着好好的工作不做. The verb after 不 is the thing being avoided, so 放着…不做 is not \"put down and don't do\".",
+    "explanation": "It says someone leaves the obvious good option aside: 放着自己的车不开 'leave your own car unused'."
   },
   "g445": {
     "trap": "The same verb repeats and the matter is closed: 输了就输了，别想了. It is resigned rather than logical, and 就 cannot be replaced by 也."

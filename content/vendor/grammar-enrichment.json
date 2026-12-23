@@ -2728,5 +2728,293 @@
     "pattern": "再 A 也 B",
     "explanation": "再 A 也 B says B stays true however much A: 再听多少遍也不会烦 'won't get tired of it however many times I listen'.",
     "example_en": "I could listen to this song any number of times without tiring of it."
+  },
+  "g410": {
+    "title_en": "Prefixes 超-, 多-, 反-, 无-, 亚-, 准-",
+    "pattern": "Prefix + Noun/Verb",
+    "explanation": "These prefixes build new words: 超- 'super-, ultra-', 多- 'multi-', 反- 'anti-', 无- 'without', 亚- 'sub-', 准- 'quasi-'.",
+    "example_en": "I never expected him to play above himself and win the match in the end."
+  },
+  "g411": {
+    "title_en": "Suffixes -化, -式, -型, -性",
+    "pattern": "Root + Suffix",
+    "explanation": "These suffixes build new words: -化 '-ize, -ification', -式 '-style', -型 '-type', -性 '-ness, -ity'.",
+    "example_en": "With the advance of technology we have entered the digital age."
+  },
+  "g412": {
+    "title_en": "人家: someone else, that person",
+    "pattern": "人家 + Verb",
+    "explanation": "人家 means 'someone else' or 'that person'. It can also coyly mean 'I'.",
+    "example_en": "That belongs to someone else — we can't just take it."
+  },
+  "g413": {
+    "title_en": "Measure words 串, 滴, 枝, 扇, 卷",
+    "pattern": "Number + Measure word + Noun",
+    "explanation": "Each noun takes its own measure word: 串 for a string or bunch, 滴 for a drop, 枝 for a pen or branch, 扇 for a door, 卷 for a roll.",
+    "example_en": "This necklace is the engagement gift my husband gave me."
+  },
+  "g414": {
+    "title_en": "Measure word 番: a round of effort",
+    "pattern": "Verb + 一番",
+    "explanation": "番 counts a round of effortful action: 经过一番争论 'after a round of argument'.",
+    "example_en": "After a heated argument we finally reached agreement."
+  },
+  "g415": {
+    "title_en": "Degree adverbs 特, 异常, 较为",
+    "pattern": "Degree adverb + Adj/Verb",
+    "explanation": "These adverbs turn up or down the strength of a quality: 特 'especially', 异常 'unusually', 较为 'relatively'.",
+    "example_en": "When the classmates heard I'd won a scholarship they were all rather envious."
+  },
+  "g416": {
+    "title_en": "Scope adverbs 净, 一同, 大都",
+    "pattern": "Scope adverb + Verb",
+    "explanation": "净 means 'nothing but, all', 一同 means 'together', and 大都 means 'mostly'.",
+    "example_en": "We were so busy talking we even forgot to pour the guest tea."
+  },
+  "g417": {
+    "title_en": "Time adverbs 一时, 不时, 仍旧, 依旧, 一向",
+    "pattern": "Time adverb + Verb",
+    "explanation": "一时 'for the moment', 不时 'now and then', 仍旧/依旧 'still, as before', 一向 'all along'.",
+    "example_en": "He got nervous and for the moment forgot what he meant to say."
+  },
+  "g418": {
+    "title_en": "Frequency adverbs 一再, 再三",
+    "pattern": "一再 / 再三 + Verb",
+    "explanation": "一再 and 再三 both mean 'again and again, repeatedly'.",
+    "example_en": "Before we left the teacher reminded us again and again to bring our passports, and I still forgot."
+  },
+  "g419": {
+    "title_en": "Manner adverbs 不禁, 赶忙, 特地, 特意, 偷偷",
+    "pattern": "Manner adverb + Verb",
+    "explanation": "不禁 'cannot help but', 赶忙 'hastily', 特地/特意 'specially', 偷偷 'secretly'.",
+    "example_en": "At that terrible news my heart sank."
+  },
+  "g420": {
+    "title_en": "未必: not necessarily",
+    "pattern": "未必 + Verb",
+    "explanation": "未必 says something may not be true: 未必有时间 'may not have time'.",
+    "example_en": "She's been very busy lately — she may not have time to go home."
+  },
+  "g421": {
+    "title_en": "Tone adverbs 恰好, 倒是, 干脆, 明明, 总算",
+    "pattern": "Tone adverb + Clause",
+    "explanation": "These add the speaker's attitude: 恰好 'happened to', 干脆 'simply', 明明 'clearly', 总算 'finally, at last'.",
+    "example_en": "The wedding day happened to be the bride's birthday."
+  },
+  "g422": {
+    "title_en": "于: at, in, on (formal)",
+    "pattern": "Verb + 于 + Time/Place",
+    "explanation": "于 is the formal preposition for time or place: 成立于1950年 'was founded in 1950'.",
+    "example_en": "This school was founded in 1950."
+  },
+  "g423": {
+    "title_en": "至于: as for",
+    "pattern": "至于 + Topic，Clause",
+    "explanation": "至于 shifts to a new topic: 'as for, as to'.",
+    "example_en": "When I first came to China I couldn't understand or make myself understood, and as for writing and reading, even less."
+  },
+  "g424": {
+    "title_en": "因: because of",
+    "pattern": "因 + Noun + Clause",
+    "explanation": "因 is the formal word for 'because of, due to': 因天气原因 'due to the weather'.",
+    "example_en": "Because of the weather the sports meet has been postponed to Saturday."
+  },
+  "g425": {
+    "title_en": "除……外: except for, apart from",
+    "pattern": "除 + Noun + 外，Clause",
+    "explanation": "除…外 means 'except for, apart from': 除特殊情况外 'apart from emergencies'.",
+    "example_en": "Apart from emergencies, you may not leave your post."
+  },
+  "g426": {
+    "title_en": "不料: unexpectedly",
+    "pattern": "Clause，不料 + Clause",
+    "explanation": "不料 introduces a surprise turn: 'unexpectedly, who would have thought'.",
+    "example_en": "I'd meant to read in my room, but the power went off and I had to go to the library."
+  },
+  "g427": {
+    "title_en": "所: the thing that is…",
+    "pattern": "所 + Verb + 的 + Noun",
+    "explanation": "所 sits before a verb to make it describe a noun: 所熟悉的故事 'the story that everyone knows'.",
+    "example_en": "The film is adapted from a story everyone knows."
+  },
+  "g428": {
+    "title_en": "Particles 啦, 嘛",
+    "pattern": "Sentence + 啦 / 嘛",
+    "explanation": "啦 is a lively 了+啊 ending; 嘛 marks something obvious or urges mildly: 不懂就问嘛.",
+    "example_en": "I handed my homework to the teacher yesterday!"
+  },
+  "g429": {
+    "title_en": "也好: as well, just as well",
+    "pattern": "X 也好，Y 也好",
+    "explanation": "X也好，Y也好 says whether X or Y, it makes no difference; alone it means 'it's just as well'.",
+    "example_en": "It's just as well the children aren't coming back for the holiday — I can get a proper rest."
+  },
+  "g430": {
+    "title_en": "A这A那: doing A to this and that",
+    "pattern": "Verb + 这 + Verb + 那",
+    "explanation": "Repeat the verb with 这 and 那 for fussy, repeated action: 问这问那 'ask about this and that'.",
+    "example_en": "Small children are always tugging at their parents asking this and that."
+  },
+  "g431": {
+    "title_en": "左A右B: turning it over and over",
+    "pattern": "左 + Verb + 右 + Verb",
+    "explanation": "左…右… pairs two verbs to say the action is done from all sides or over and over: 左思右想 'think and think'.",
+    "example_en": "He woke before dawn and lay turning it over and over, unable to sleep."
+  },
+  "g432": {
+    "title_en": "好（不）容易: only with great difficulty",
+    "pattern": "好（不）容易 + Clause",
+    "explanation": "好不容易 and 好容易 both mean 'only with great difficulty'.",
+    "example_en": "I worked hard to get this interview — I certainly won't give it up easily."
+  },
+  "g433": {
+    "title_en": "那倒（也）是: that's true, actually",
+    "pattern": "那倒（也）是 + Clause",
+    "explanation": "那倒（也）是 concedes a point: 'that's true, actually'.",
+    "example_en": "If working at that company would give you more room to grow, it would actually be a good choice."
+  },
+  "g434": {
+    "title_en": "算了: forget it, let it go",
+    "pattern": "算了",
+    "explanation": "算了 closes a matter: 'forget it, let it go'.",
+    "example_en": "Let's just throw these old clothes out — they won't be worn again anyway."
+  },
+  "g435": {
+    "title_en": "得了: come on, stop it",
+    "pattern": "得了",
+    "explanation": "得了 tells someone to stop: 'come on, that's enough'.",
+    "example_en": "Come on, stop thinking about it — the result can't change."
+  },
+  "g436": {
+    "title_en": "A一+量词，B一+量词: one from A, one from B",
+    "pattern": "Verb + 一 + Measure, Verb + 一 + Measure",
+    "explanation": "Repeat a verb with 一 and a measure word to say people take turns chiming in: 左一句、右一句.",
+    "example_en": "We comforted her this way and that until at last she stopped crying."
+  },
+  "g437": {
+    "title_en": "东一A，西一A: scattered here and there",
+    "pattern": "东一 + Measure，西一 + Measure",
+    "explanation": "East one, west one: things scattered disorderly: 东一件，西一件.",
+    "example_en": "Clothes were flung all over the room, one here and one there."
+  },
+  "g438": {
+    "title_en": "到……为止: up until…",
+    "pattern": "到 + Time + 为止",
+    "explanation": "到…为止 marks the end point of a period: 到目前为止 'so far, up to now'.",
+    "example_en": "So far the two sides have reached a preliminary agreement."
+  },
+  "g439": {
+    "title_en": "X到Y头上来了: right to someone's doorstep",
+    "pattern": "Verb + 到 + Person + 头上来",
+    "explanation": "It says trouble or an action has reached someone directly: 骗到我头上来了 'came round to cheat me'.",
+    "example_en": "I treated you as a good friend — I never thought you'd turn round and cheat me."
+  },
+  "g440": {
+    "title_en": "不X不……，一X……: you won't know until…",
+    "pattern": "不 + Verb + 不 + …, 一 + Verb + …",
+    "explanation": "You don't know until you do it, and once you do — surprise: 不学不知道，一学才知道.",
+    "example_en": "You don't know until you learn: Chinese characters have a real fascination."
+  },
+  "g441": {
+    "title_en": "好你个X: well, you…!",
+    "pattern": "好你个 + Name",
+    "explanation": "好你个X is a mock-angry exclamation at someone: 'well, you…!'.",
+    "example_en": "Well, Old Zhang — so it was you talking about me behind my back!"
+  },
+  "g442": {
+    "title_en": "早（也）不X，晚（也）不X: of all times!",
+    "pattern": "早也不 A，晚也不 A",
+    "explanation": "It complains that something happened at the worst possible moment: 早不来，晚不来.",
+    "example_en": "Of all times to turn up, you come just as I'm going out."
+  },
+  "g443": {
+    "title_en": "看/瞧 + 把 + 宾语 + X得: look how X!",
+    "pattern": "看/瞧 + 把 + Object + Verb + 得",
+    "explanation": "This forms an exclamation at someone's state: 瞧把他兴奋得 'look how excited he is'.",
+    "example_en": "Look how excited he is — just like a child."
+  },
+  "g444": {
+    "title_en": "放着X不Y: leave X aside and do Y",
+    "pattern": "放着 + Noun + 不 + Verb",
+    "explanation": "It says someone leaves the obvious good option aside: 放着自己的车不开 'leave your own car unused'.",
+    "example_en": "Why leave your own car unused and go and borrow someone else's?"
+  },
+  "g445": {
+    "title_en": "X了就X了: what's done is done",
+    "pattern": "Verb + 了 + 就 + Verb + 了",
+    "explanation": "X了就X了 dismisses what happened: 'if it's done, it's done — no use dwelling on it'.",
+    "example_en": "He's a grown man — if he's gone, he's gone; what's there to worry about?"
+  },
+  "g446": {
+    "title_en": "这也不X，那也不Y: impossible to please",
+    "pattern": "这也不 + Verb，那也不 + Verb",
+    "explanation": "It describes someone unhappy with everything: 这也不好吃，那也不好吃.",
+    "example_en": "Nothing's good enough for you — you may as well go hungry."
+  },
+  "g447": {
+    "title_en": "X归X，Y归Y: X is one thing, Y is another",
+    "pattern": "X 归 X，Y 归 Y",
+    "explanation": "X归X，Y归Y keeps two things in their own place: 打归打，骂归骂 'scolding and smacking are one thing, but…'.",
+    "example_en": "Scold and smack as they may, your parents will always be the ones who care most."
+  },
+  "g448": {
+    "title_en": "看你X的 / 瞧他X的: look at you, all X!",
+    "pattern": "看你 / 瞧他 + Verb + 的",
+    "explanation": "看你吓的 'look how startled you are' teases or deflects someone's reaction.",
+    "example_en": "I'm teasing you! Look how startled you are!"
+  },
+  "g449": {
+    "title_en": "Verb/Adj + 透 + 了: thoroughly",
+    "pattern": "Verb/Adj + 透 + 了",
+    "explanation": "透了 after a verb or adjective means 'thoroughly, utterly', often with dislike: 恨透了 'utterly detest'.",
+    "example_en": "I utterly detest dishonest traders."
+  },
+  "g452": {
+    "title_en": "一时……一时……: now…, now…",
+    "pattern": "一时 A，一时 B",
+    "explanation": "It describes alternating states: 一时上升一时下降 'rising one minute and falling the next'.",
+    "example_en": "Product prices have been unstable lately, rising one minute and falling the next."
+  },
+  "g453": {
+    "title_en": "要么……，要么……: either… or…",
+    "pattern": "要么 A，要么 B",
+    "explanation": "要么 A，要么 B offers a choice between two options.",
+    "example_en": "Normally I either order takeaway or cook, and rarely eat in the canteen."
+  },
+  "g454": {
+    "title_en": "虽……，但/可/却/也……: although…",
+    "pattern": "虽 A，但/可/却/也 B",
+    "explanation": "虽 is the written 'although', followed by 但, 可, 却 or 也 in the second half.",
+    "example_en": "We didn't win the match, but we gained valuable experience."
+  },
+  "g455": {
+    "title_en": "凡是……，都……: all those that…",
+    "pattern": "凡是 A，都 B",
+    "explanation": "凡是 A 都 B says every case of A without exception gets B: 'whenever there is an opportunity, he takes it'.",
+    "example_en": "Whenever there's an opportunity he goes after it eagerly."
+  },
+  "g456": {
+    "title_en": "除非……，才……: only if…",
+    "pattern": "除非 A，才 B",
+    "explanation": "除非 A，才 B says B can happen only under condition A: 'only if you invite him will he agree'.",
+    "example_en": "He'll only agree to come if you invite him in person."
+  },
+  "g457": {
+    "title_en": "除非……，否则/不然……: unless…",
+    "pattern": "除非 A，否则/不然 B",
+    "explanation": "除非 A 否则/不然 B says if A doesn't happen, then B: 'unless he apologises, I won't forgive him'.",
+    "example_en": "I won't forgive him unless he admits he was wrong and apologises."
+  },
+  "g458": {
+    "title_en": "就算……，也……: even if…",
+    "pattern": "就算 A，也 B",
+    "explanation": "就算 A 也 B concedes an extreme case: 'even if A, still B'.",
+    "example_en": "However tired I am, I'll finish the task."
+  },
+  "g459": {
+    "title_en": "……，以便……: so that",
+    "pattern": "Clause，以便 + Clause",
+    "explanation": "以便 introduces a purpose that makes something easier: 以便日后联系 'so that we can get in touch later'.",
+    "example_en": "Please leave your contact details so we can reach you later."
   }
 }
